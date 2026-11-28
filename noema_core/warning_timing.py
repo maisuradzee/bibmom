@@ -191,6 +191,7 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
             "human_receipt_claimed_by_record": human_receipt_claimed,
             "human_receipt_independently_authenticated": False,
             "clock_synchronization_evidence_status": "caller_declared_not_independently_authenticated",
+            "human_receipt_inferred_from_device_delivery": False,
             "actionability_inference_permitted": False,
             "population_inference_permitted": False,
         }
