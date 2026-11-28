@@ -20,7 +20,7 @@ Can the publicly displayed WiseGeorgia C10 indicator be used as a current operat
 
 ## მოკლე შეჯამება
 
-The official WiseGeorgia C10 page describes BOD5 and ammonium data for **2004–2018**, identifies **17 rivers and 48 monitoring points**, says sampling is mainly monthly, and lists both publication and last update as **June 2020**, while its declared update frequency is annual. As of 2026-11-28, the displayed metadata is 77 months old and the data period ended almost eight years earlier. The page is therefore historical context only for AquaSignal; this does **not** prove that the NEA monitoring network stopped or that newer datasets do not exist elsewhere.
+The official WiseGeorgia C10 page describes BOD5 and ammonium data for **2004–2018**, identifies **17 rivers and 48 monitoring points**, and says sampling is mainly monthly. Its metadata section lists publication and last update as **June 2020** and declares annual update frequency. Separately, the related-indicators list displays **13.04.2021** beside C10 but does not label that date as publication or last update. The validator preserves both dates without reinterpreting the related-list date. The explicit last-update field is 77 months old as of 2026-11-28; the unlabelled related-list date is 67 months old. The data period ended in 2018. This page is historical context only; the metadata ambiguity does **not** prove that the NEA monitoring network stopped or that newer datasets do not exist elsewhere.
 
 The page also documents station-level annual averaging, basin/national aggregation, gap filling up to three years and a complete-series rule for aggregate time series. These choices must be retained when interpreting the historical trend.
 
@@ -44,7 +44,7 @@ The legal act describes the current monitoring framework; it does not authentica
 ## მონაცემთა წარმოშობა და საჭიროებები
 
 - **Data source / owner:** WiseGeorgia indicator page; underlying indicator data are attributed to the National Environmental Agency and the Ministry, within the ENI SEIS II East project.
-- **Version / period / coverage:** C10; 2004-01-01 to 2018-12-31; 17 rivers and 48 monitoring points as stated on the page.
+- **Version / period / coverage:** C10; 2004–2018; 17 rivers and 48 monitoring points as stated on the page.
 - **Acquisition / licence:** public web-page metadata inspected in read-only mode; no bulk download or raw station observations were retrieved.
 - **SHA-256 / manifest:** the frozen JSON snapshot and schema are committed; no hash is claimed for the live web page or underlying raw data.
 - **Units / QA:** BOD5 in mg O2/L at 20°C after five-day incubation; ammonium in mg NH4-N/L. The page reports method-error estimates but does not provide a downloadable station-level QA/QC table in this audit.
