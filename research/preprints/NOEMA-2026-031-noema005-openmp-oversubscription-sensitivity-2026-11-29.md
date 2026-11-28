@@ -63,6 +63,7 @@ Compare quota-aware worker selection, Pairwise, Binned and exact/superaccumulato
 - Frozen report: data/noema-005/raw/run70-openmp-raw-2026-11-29.json.gz.
 - Manifest and JSON Schemas: data/noema-005/run70-openmp-manifest-2026-11-29.json, run70-openmp-manifest.schema.json, run70-openmp-raw.schema.json.
 - Reproduce the frozen result check: python scripts/verify_noema005_run70_openmp_oversubscription.py --check.
+- Safe rerun: bash scripts/run_noema005_run70_openmp_oversubscription.sh. Its default output is run70-openmp-rerun.json.gz and does not overwrite the frozen raw artifact; optional arguments select a different output gzip and GNU time file.
 - Dedicated tests: python -m unittest discover -s tests -p 'test_noema005_run70_openmp_oversubscription.py' -v.
 
 ## Limitations

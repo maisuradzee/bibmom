@@ -52,6 +52,11 @@ class Noema005Run70OversubscriptionTests(unittest.TestCase):
         for digest in (MANIFEST_DATA["source"]["sha256"], MANIFEST_DATA["runner"]["sha256"], MANIFEST_DATA["raw_report"]["artifact_sha256"], MANIFEST_DATA["raw_report"]["raw_sha256"]):
             self.assertRegex(digest, r"^[0-9a-f]{64}$")
 
+    def test_runner_default_does_not_overwrite_frozen_raw_artifact(self):
+        runner = (Path(__file__).resolve().parents[1] / "scripts/run_noema005_run70_openmp_oversubscription.sh").read_text(encoding="utf-8")
+        self.assertIn("run70-openmp-rerun.json.gz", runner)
+        self.assertNotIn("run70-openmp-raw-2026-11-29.json.gz}", runner)
+
     def test_host_identity_is_not_persisted_and_bare_metal_is_not_claimed(self):
         env = MANIFEST_DATA["environment"]
         self.assertFalse(env["bare_metal_verified"])
