@@ -1,0 +1,122 @@
+from __future__ import annotations
+
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+from noema_core.warning_timing import (
+    WarningTimingValidationError,
+    compute_warning_timing_metrics,
+    validate_warning_timing_record,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE_PATH = ROOT / "data/noema-007/warning-timing-synthetic.json"
+SCHEMA_PATH = ROOT / "data/noema-007/warning-timing.schema.json"
+FIXTURE = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+
+
+class Noema007WarningTimingTests(unittest.TestCase):
+    def test_schema_and_fixture_are_valid(self):
+        Draft202012Validator.check_schema(SCHEMA)
+        errors = list(Draft202012Validator(SCHEMA, format_checker=FormatChecker()).iter_errors(FIXTURE["record"]))
+        self.assertEqual(errors, [])
+
+    def test_frozen_synthetic_result_reproduces_exactly(self):
+        self.assertEqual(compute_warning_timing_metrics(FIXTURE["record"]), FIXTURE["expected"])
+
+    def test_device_delivery_is_not_human_receipt(self):
+        result = compute_warning_timing_metrics(FIXTURE["record"])
+        self.assertEqual(result["receipt_to_impact"]["metric_label"], "device_delivery_to_impact_not_human_receipt")
+        self.assertFalse(result["human_receipt_established"])
+        self.assertFalse(result["human_receipt_inferred_from_device_delivery"])
+
+    def test_human_acknowledgement_has_distinct_metric_label(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["warning"]["receipt_basis"] = "human_acknowledged"
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["receipt_to_impact"]["metric_label"], "human_acknowledgement_to_impact")
+        self.assertTrue(result["human_receipt_established"])
+
+    def test_respondent_recall_is_labelled_self_reported(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["warning"]["receipt_basis"] = "respondent_recall"
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["receipt_to_impact"]["metric_label"], "self_reported_receipt_to_impact")
+        self.assertFalse(result["human_receipt_established"])
+
+    def test_missing_receipt_produces_issuance_only_not_human_lead_time(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["warning"]["receipt_at_utc"] = None
+        record["warning"]["receipt_basis"] = "unknown"
+        record["warning"]["receipt_uncertainty_seconds"] = 0
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["status"], "estimable")
+        self.assertIsNotNone(result["issue_to_impact"])
+        self.assertIsNone(result["receipt_to_impact"])
+        self.assertFalse(result["human_receipt_established"])
+
+    def test_forecast_window_is_not_relabelled_observed_onset(self):
+        result = compute_warning_timing_metrics(FIXTURE["record"])
+        self.assertEqual(result["impact_basis"], "forecast_window")
+
+    def test_unknown_impact_is_not_estimable(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["impact"] = {"basis": "unknown", "earliest_at_utc": None, "latest_at_utc": None}
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["status"], "not_estimable_impact_time_unknown")
+        self.assertIsNone(result["issue_to_impact"])
+
+    def test_unverified_clock_sync_fails_closed(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["clock"]["synchronization_status"] = "unverified"
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["status"], "not_estimable_clock_synchronization_unverified")
+        self.assertIsNone(result["receipt_to_impact"])
+
+    def test_interval_crossing_zero_is_indeterminate(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["impact"]["earliest_at_utc"] = "2026-11-28T10:04:00Z"
+        record["impact"]["latest_at_utc"] = "2026-11-28T10:06:00Z"
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["receipt_to_impact"]["status"], "indeterminate_interval_crosses_zero")
+
+    def test_negative_lead_time_is_not_clamped_to_zero(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["impact"]["earliest_at_utc"] = "2026-11-28T10:01:00Z"
+        record["impact"]["latest_at_utc"] = "2026-11-28T10:02:00Z"
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["receipt_to_impact"]["status"], "reference_after_impact")
+        self.assertLess(result["receipt_to_impact"]["upper_seconds"], 0)
+
+    def test_receipt_before_issue_is_rejected(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["warning"]["receipt_at_utc"] = "2026-11-28T09:59:00Z"
+        with self.assertRaises(WarningTimingValidationError):
+            validate_warning_timing_record(record)
+
+    def test_unknown_receipt_basis_cannot_have_receipt_time(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["warning"]["receipt_basis"] = "unknown"
+        with self.assertRaises(WarningTimingValidationError):
+            validate_warning_timing_record(record)
+
+    def test_raw_device_logs_are_rejected(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["privacy"]["raw_device_logs_included"] = True
+        with self.assertRaises(WarningTimingValidationError):
+            validate_warning_timing_record(record)
+
+    def test_unknown_root_field_is_rejected(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["person_id"] = "not-public"
+        with self.assertRaises(WarningTimingValidationError):
+            validate_warning_timing_record(record)
+
+
+if __name__ == "__main__":
+    unittest.main()
