@@ -146,6 +146,8 @@ def validate_chemical_measurement_v2(record: Mapping[str, Any]) -> None:
     if not isinstance(interval, Mapping) or set(interval) != {"lower_limit_kind", "upper_limit_kind"}:
         raise ChemicalMeasurementV2Error("estimated_interval must contain only lower_limit_kind and upper_limit_kind")
     lower_kind, upper_kind = interval["lower_limit_kind"], interval["upper_limit_kind"]
+    if not isinstance(lower_kind, str) or not isinstance(upper_kind, str):
+        raise ChemicalMeasurementV2Error("estimated_interval limit kinds must be strings")
     if lower_kind not in limits or upper_kind not in limits or lower_kind == upper_kind:
         raise ChemicalMeasurementV2Error("estimated_interval must reference two distinct declared limits")
     lower, upper = limits[lower_kind], limits[upper_kind]
