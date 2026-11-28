@@ -19,7 +19,7 @@ class HistoricalIndicatorError(ValueError):
 
 _ROOT = {"schema_version", "record_id", "as_of", "source", "coverage", "methodology", "privacy"}
 _SOURCE = {"publisher", "title", "url", "publication_month", "last_updated_month", "declared_update_frequency", "accessed_at"}
-_COVERAGE = {"parameters", "parameter_units", "period_start", "period_end", "river_count", "monitoring_point_count", "sampling_frequency_note"}
+_COVERAGE = {"parameters", "parameter_units", "period_start_year", "period_end_year", "river_count", "monitoring_point_count", "sampling_frequency_note"}
 _METHODOLOGY = {"annual_station_aggregation", "basin_country_aggregation", "aggregate_series_selection", "gap_filling", "classification_window", "classification_inclusion_rule"}
 _PRIVACY = {"personal_data_included", "precise_site_coordinates_included", "raw_station_rows_included", "restricted_attachment_bytes_included"}
 _OPAQUE = re.compile(r"^opaque-[A-Za-z0-9_-]{3,56}$")
