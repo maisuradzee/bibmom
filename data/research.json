@@ -1205,7 +1205,7 @@
       "title": "AquaSignal — მიწისქვეშა წყლების ნიტრატის ზონების სამართლებრივი მტკიცებულებების crosswalk",
       "date": "2026-11-28",
       "category": "წყლის რესურსები / სამართლებრივი მტკიცებულებების მიკვლევადობა",
-      "summary": "2024 NEAP-4 აქტივობა 5.1.8 ანგარიშში 100%-ით განხორციელებულად არის აღწერილი; 2026 წლის კანონი №1766-Vმს-XIმპ ცალკე ადგენს 2027-09-01 ვადას მიწისქვეშა წყლების ნიტრატის ზონებისთვის. 2026-11-26 NEA-ის განცხადება ადასტურებს ანგარიშისა და საველე მეთოდოლოგიის მომზადებას, მაგრამ RAR ბაიტები ამ გაშვებაში ვერ იქნა მიღებული. ჩანაწერები ერთსა და იმავე ფართო თემას ეხება, თუმცა მათი სამართლებრივი/გეოგრაფიული deliverable-ების იდენტურობა დადგენილი არ არის. შეიქმნა metadata-only gate, რომელიც compliance-ს არ ადგენს. დამატებით, ოფიციალური ხელშეკრულება №T-100801 განსაზღვრავს საბოლოო ინტერაქტიული PDF-ის, 50 ბეჭდური ანგარიშისა და 50 CD-ის მიწოდებას და მიღება-ჩაბარების აქტს; ფაქტობრივი მიღება ამ გაშვებაში არ გადამოწმებულა.",
+      "summary": "2024 NEAP-4 activity 5.1.8 is reported as 100% complete; the current consolidated Water Resources Management Law separately retains a 2027-09-01 ministerial duty to identify groundwater nitrate-polluted/at-risk areas and define nitrate-vulnerable zones. Decree №447/2026 separately requires annual plan submission by 1 December. The NEA 2026-11-26 announcement confirms report/methodology preparation but not archive receipt or formal zone designation. The legal deliverables remain separate; no compliance/breach conclusion is made.",
       "file": "research/preprints/NOEMA-2026-012-georgia-groundwater-nitrate-obligation-crosswalk.md",
       "status": "preliminary",
       "version": "0.1",
@@ -1265,10 +1265,34 @@
           "type": "primary_public_procurement_contract",
           "publication_date": "2026-10-09",
           "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Law on Water Resources Management — current consolidated text",
+          "authors": [
+            "Parliament of Georgia"
+          ],
+          "citation": "Consolidated Law of Georgia on Water Resources Management; includes 2026-06-24 Law No.1766 and 2026-09-16 Law No.1862/2 amendments; Article 37(2)(b)(e), Articles 6 and 32.",
+          "url": "https://matsne.gov.ge/ka/document/view/5846594",
+          "type": "primary_legal_source",
+          "publication_date": "2023-06-30",
+          "accessed_at": "2026-11-28",
+          "note": "Current consolidated page; relevant transitional deadline remains 2027-09-01."
+        },
+        {
+          "title": "Government Decree No.447/2026 — water-resource monitoring planning and implementation rules",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government Decree No.447, 2026-09-15, Articles 3–7; annual plan submission to Minister by 1 December.",
+          "url": "https://matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary_legal_source",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-28",
+          "note": "Annual-plan submission and approval are separate from nitrate-vulnerable-zone designation and public release."
         }
       ],
       "methodology": {
-        "source_review": "Reviewed primary NEAP IV 2024 monitoring report, Law No.1766-Vმს-XIმპ and NEA announcement dated 2026-11-26.",
+        "source_review": "Run 63 rechecked the current consolidated Law on Water Resources Management (including 2026 amendments) and Government Decree No.447/2026 against the earlier Law No.1766 crosswalk; legal duties are tracked as separate deliverables.",
         "crosswalk": "Compared activity ID, responsible actor, statutory deadline, scope and deliverable; no equivalence is inferred from matching subject matter.",
         "prototype": "Metadata-only evidence gate separates historical programme status from current statutory evidence and never returns a legal-compliance decision.",
         "evidence_status": "FACT for quoted official sources; INFERENCE for the non-equivalence/evidence-gap interpretation; REPRODUCED RESULT for synthetic unit/schema tests; no official archive bytes or groundwater measurements."
@@ -1276,7 +1300,8 @@
       "limitations": [
         "Official NEA RAR archive bytes were not retrieved or hashed in this run.",
         "The NEAP-4 activity completion statement does not expose the underlying maps or prove identity with the later statutory task.",
-        "No independent Georgian legal review, groundwater dataset, final map or formal designation instrument was obtained."
+        "No independent Georgian legal review, groundwater dataset, final map or formal designation instrument was obtained.",
+        "The consolidated-law recheck confirms the statutory 2027-09-01 deadline but does not establish whether a ministerial designation or approved nitrate-vulnerability methodology already exists."
       ]
     },
     {
