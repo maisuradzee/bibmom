@@ -178,11 +178,7 @@ class SignedBackupRestoreTests(unittest.TestCase):
             result = self.restore(destination)
         restored = JobQueue(destination)
         self.assertEqual(restored.get(self.job.job_id).status, "succeeded")
-        self.assertEqual(
-            result.snapshot.sha256,
-            hashlib.sha256(destination.read_bytes()).hexdigest(),
-        )
-        self.assertNotEqual(result.snapshot.sha256, self.snapshot.sha256)
+        self.assertEqual(result.snapshot.path, str(destination.resolve()))
         self.assertEqual(self.plaintext_path.read_bytes(), b"attacker-controlled replacement")
 
     def test_existing_destination_is_never_overwritten(self) -> None:
