@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal Georgia drinking-water reporting completeness snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "source",
+    "population_coverage",
+    "sampling_frame",
+    "ecoli",
+    "chemical_quality",
+    "evidence",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-016"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "publisher",
+        "hosted_by",
+        "submitted_date",
+        "generated_date",
+        "reference_period",
+        "url",
+        "pages",
+        "source_type",
+        "independent_measurement_audit"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 10
+        },
+        "publisher": {
+          "const": "Government of Georgia"
+        },
+        "hosted_by": {
+          "type": "string",
+          "minLength": 10
+        },
+        "submitted_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "generated_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "reference_period": {
+          "const": "2022-2024"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "source_type": {
+          "const": "government_self_report"
+        },
+        "independent_measurement_audit": {
+          "const": false
+        }
+      }
+    },
+    "population_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "national_population",
+        "centralized_connection_share_percent",
+        "centralized_share_qualifier",
+        "other_local_supply_share_percent",
+        "naive_sum_percent",
+        "additive_interpretation_allowed",
+        "interpretation_note"
+      ],
+      "properties": {
+        "national_population": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "year",
+            "source_note"
+          ],
+          "properties": {
+            "value": {
+              "const": 3736357
+            },
+            "year": {
+              "const": 2024
+            },
+            "source_note": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        },
+        "centralized_connection_share_percent": {
+          "const": 70
+        },
+        "centralized_share_qualifier": {
+          "const": "up_to"
+        },
+        "other_local_supply_share_percent": {
+          "const": 31
+        },
+        "naive_sum_percent": {
+          "const": 101
+        },
+        "additive_interpretation_allowed": {
+          "const": false
+        },
+        "interpretation_note": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "sampling_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "narrative_sampling_locations",
+        "primary_origin_question_status",
+        "primary_origin_question_page",
+        "interpretation_note"
+      ],
+      "properties": {
+        "narrative_sampling_locations": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "head facilities",
+              "treatment-plant outlets",
+              "consumer intake points"
+            ]
+          }
+        },
+        "primary_origin_question_status": {
+          "const": "not_reported"
+        },
+        "primary_origin_question_page": {
+          "const": 55
+        },
+        "interpretation_note": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "ecoli": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "values",
+        "narrative_attribution"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 10
+        },
+        "values": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "year",
+              "percentage",
+              "denominator_status",
+              "urban_rural_breakdown_status"
+            ],
+            "properties": {
+              "year": {
+                "enum": [
+                  2005,
+                  2019,
+                  2024
+                ]
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "denominator_status": {
+                "const": "not_reported"
+              },
+              "urban_rural_breakdown_status": {
+                "const": "not_reported"
+              }
+            }
+          }
+        },
+        "narrative_attribution": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "chemical_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compliance_percentage_fields",
+        "additional_parameter_studies",
+        "blank_cell_interpretation"
+      ],
+      "properties": {
+        "compliance_percentage_fields": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "parameter",
+              "status",
+              "value",
+              "page"
+            ],
+            "properties": {
+              "parameter": {
+                "enum": [
+                  "arsenic",
+                  "fluoride",
+                  "lead",
+                  "nitrate"
+                ]
+              },
+              "status": {
+                "const": "not_reported"
+              },
+              "value": {
+                "type": "null"
+              },
+              "page": {
+                "const": 58
+              }
+            }
+          }
+        },
+        "additional_parameter_studies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "period",
+            "reason",
+            "scope_note"
+          ],
+          "properties": {
+            "status": {
+              "const": "report_states_not_implemented"
+            },
+            "period": {
+              "const": "2022-2024"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 20
+            },
+            "scope_note": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
+        },
+        "blank_cell_interpretation": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FACT",
+        "INFERENCE",
+        "HYPOTHESIS",
+        "UNTESTED_IDEA"
+      ],
+      "properties": {
+        "FACT": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "INFERENCE": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "HYPOTHESIS": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "UNTESTED_IDEA": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 15
+      }
+    }
+  }
+}
