@@ -1662,7 +1662,7 @@
       "title": "AquaSignal — ქიმიური ლაბორატორიული შედეგების censoring და reporting-limit comparability",
       "date": "2026-11-28",
       "category": "წყლის ხარისხი / ლაბორატორიული მონაცემები / სტატისტიკური სანდოობა",
-      "summary": "შეიქმნა ქიმიური კონცენტრაციის შედეგების დახურული კონტრაქტი, რომელიც ინარჩუნებს less-than/greater-than qualifiers, MDL/LRL/LOQ ტიპსა და QA/QC სტატუსს; აკრძალულია non-detect-ის ნულად ჩანაცვლება და შეუთავსებელი ერთეულების/მეთოდების/ზღვრების ერთ სერიად მიჩნევა. მხოლოდ სინთეზური ტესტები; რეალური ქართული სინჯები არ გამოყენებულა.",
+      "summary": "შეიქმნა ქიმიური კონცენტრაციის შედეგების დახურული კონტრაქტი, რომელიც ინარჩუნებს less-than/greater-than qualifiers, MDL/LRL/LOQ ტიპსა და QA/QC სტატუსს; აკრძალულია non-detect-ის ნულად ჩანაცვლება და შეუთავსებელი ერთეულების/მეთოდების/ზღვრების ერთ სერიად მიჩნევა. მხოლოდ სინთეზური ტესტები; რეალური ქართული სინჯები არ გამოყენებულა. Estimated results requiring separate detection and quantitation limits remain on method-review hold; v1 stores one limit only.",
       "file": "research/preprints/NOEMA-2026-019-aquasignal-censored-chemical-measurements-2026-11-28.md",
       "status": "preliminary",
       "version": "0.1",
@@ -1752,7 +1752,8 @@
         "The comparability gate is conservative metadata screening, not analytical method equivalence or a statistical trend test.",
         "Censored-data estimators are not implemented; method choice requires a pre-specified protocol and independent statistical review.",
         "The contract is limited to quantitative chemical concentrations; microbial enumeration and presence/absence methods require separate treatment.",
-        "No legal drinking-water threshold is encoded and no safety or compliance decision is produced."
+        "No legal drinking-water threshold is encoded and no safety or compliance decision is produced.",
+        "The v1 schema stores one reporting-limit value per result and cannot fully represent method-specific interval-estimated results that require both detection and quantitation thresholds (for example LT-MDL/LRL). Hold such records for method review and do not use them in trend comparison until a multi-limit schema is implemented."
       ]
     },
     {
