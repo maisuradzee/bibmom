@@ -965,7 +965,8 @@
         "Run 65 audit: existing frozen CPU-thread summaries and benchmark reproduction were exercised by CI; no new bare-metal x86-64 or ARM64 experiment was executed in this run.",
         "Run 66 (2026-11-28): native C11/OpenMP thread-clock reproduction on two deterministic binary64 cancellation layouts, 1/2/4 requested workers, two warmups and 20 measured repetitions per case; 16 cases / 320 measured runs.",
         "Run 66 records CLOCK_MONOTONIC, CLOCK_PROCESS_CPUTIME_ID and per-worker CLOCK_THREAD_CPUTIME_ID separately; actual thread counts were checked, process-wide peak RSS was cross-checked with GNU time, and raw timing outliers were retained.",
-        "Run 66 frozen bundle verification recomputes SHA-256 for compressed/raw data, generated input hashes, all medians, matching-serial speedups, case matrix, accuracy counts and RSS cross-check."
+        "Run 66 frozen bundle verification recomputes SHA-256 for compressed/raw data, generated input hashes, all medians, matching-serial speedups, case matrix, accuracy counts and RSS cross-check.",
+        "Run 66 provenance correction: PR #345's exact Main base is aaa0c2ee716d803681e737167039fd24f569a63f; the initial manifest recorded the stale pre-PR-344 SHA 4bb10babdb7f828db839bac7a8565f6d0dca85b3. The manifest and research note now record the exact PR base. Raw benchmark samples and source code are unchanged."
       ],
       "sources": [
         {
@@ -1673,7 +1674,8 @@
         "A coarse AWS/Azure runner-family label is not physical-hardware identity and does not remove VM/job-level confounding.",
         "The new six-cell run is hosted and synthetic; no threaded configuration beat its matching serial baseline and three repetitions do not establish a robust timing distribution.",
         "Run 51 is limited to two synthetic cancellation layouts on one KVM virtualized host; its timing values are noisy and cannot establish general speedup or arbitrary-input accuracy.",
-        "Run 66 performance medians are from one four-CPU-quota virtualized container and include raw timing outliers; they must not be generalized or pooled with other KVM guests as independent hardware evidence."
+        "Run 66 performance medians are from one four-CPU-quota virtualized container and include raw timing outliers; they must not be generalized or pooled with other KVM guests as independent hardware evidence.",
+        "Run 66 serial cases store process CPU elapsed time in the field named thread_cpu_sum_samples_ns as a single-process proxy; it is not a direct CLOCK_THREAD_CPUTIME_ID sample and must not be compared with OpenMP per-worker thread-clock sums."
       ],
       "blockers": [
         "The native experiment still uses two synthetic cancellation fixtures; representative application workloads and memory-bandwidth tests remain outstanding.",
