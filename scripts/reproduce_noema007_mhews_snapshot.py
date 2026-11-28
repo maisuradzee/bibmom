@@ -7,9 +7,12 @@ import json
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data" / "noema-007" / "mhews-2026-source-snapshot.json"
 DEFAULT_OUTPUT = ROOT / "data" / "noema-007" / "mhews-2026-derived-results.json"
+DEFAULT_SCHEMA = ROOT / "data" / "noema-007" / "mhews-2026-source-snapshot.schema.json"
 
 PILLARS = (
     "disaster_risk_knowledge",
@@ -19,7 +22,28 @@ PILLARS = (
 )
 
 
+def validate_snapshot(snapshot: dict[str, Any], schema_path: Path = DEFAULT_SCHEMA) -> None:
+    """Validate source provenance and closed snapshot shape before arithmetic."""
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = sorted(
+        validator.iter_errors(snapshot),
+        key=lambda error: (
+            tuple(str(part) for part in error.absolute_path),
+            error.message,
+        ),
+    )
+    if errors:
+        details = []
+        for error in errors:
+            location = "/".join(str(part) for part in error.absolute_path) or "$"
+            details.append(f"{location}: {error.message}")
+        raise ValueError("MHEWS source snapshot schema validation failed: " + "; ".join(details))
+
+
 def reproduce(snapshot: dict[str, Any]) -> dict[str, Any]:
+    validate_snapshot(snapshot)
     if snapshot.get("schema_version") != 1:
         raise ValueError("unsupported source snapshot schema_version")
     source = snapshot.get("source")
