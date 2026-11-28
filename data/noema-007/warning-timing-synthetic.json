@@ -50,7 +50,8 @@
       "Device delivery is not evidence that a person received, read or understood a warning.",
       "Forecast impact windows are not observed hazard onset times.",
       "A positive lead-time interval does not establish that a protective action was feasible or taken.",
-      "No population estimate or causal effect is calculated."
+      "No population estimate or causal effect is calculated.",
+      "Privacy approval booleans in this fixture are synthetic test values, not real controller or reviewer approvals."
     ]
   },
   "expected": {
