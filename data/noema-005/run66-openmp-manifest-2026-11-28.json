@@ -1,0 +1,92 @@
+{
+  "artifact_bytes": 6584,
+  "artifact_path": "data/noema-005/run66-openmp-raw-2026-11-28.json.gz.b64",
+  "artifact_sha256": "721e6fc98ef34aef443c3254e2a8afc9a3cbc7f90dd794e789ef2c089092de4e",
+  "compiler": {
+    "flags": ["-std=c11", "-O2", "-fopenmp", "-Wall", "-Wextra", "-Werror"],
+    "version": "gcc (Debian 14.2.0-19) 14.2.0"
+  },
+  "environment": {
+    "bare_metal_verified": false,
+    "cgroup_cpu_max_raw": "400000 100000",
+    "cgroup_cpu_quota_cores": 4.0,
+    "cgroup_cpuset_cpu_count": 5,
+    "double_mantissa_bits": 53,
+    "exact_cpu_ids_persisted": false,
+    "execution_scope": "managed Linux container; hypervisor flag present",
+    "host_identifiers_persisted": false,
+    "long_double_mantissa_bits": 64,
+    "machine_architecture": "x86_64",
+    "openmp_processors_reported": 5,
+    "openmp_version": 201511,
+    "process_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "thread_clock": "CLOCK_THREAD_CPUTIME_ID",
+    "virtualization_detected": true,
+    "visible_cpu_count": 5,
+    "wall_clock": "CLOCK_MONOTONIC"
+  },
+  "experiment_id": "NOEMA-2026-005-OPENMP-THREAD-CLOCK-RUN66",
+  "gzip_bytes": 4938,
+  "gzip_sha256": "223a558e119ae93637eb731cac0b29a95a9d3782aa99df074015171a186c951a",
+  "input_hashes_sha256": {
+    "grouped_cancellation": "58816adf6816c463804604dc3004ecc81060492d9e9f8861bd4e8d9c65f457aa",
+    "triplet_order": "3146f2605b0cc09a64f184ab91ac9e447d71fed9741a93c03fa3fccabea7c3ee"
+  },
+  "limitations": [
+    "One managed Linux x86-64 virtualized container only; bare-metal execution was not verified and no ARM64 replication was performed.",
+    "The cgroup exposed five CPUs but limited CPU quota to four cores; no CPU pinning, NUMA control, frequency control or hardware performance counters were available.",
+    "Only two synthetic cancellation layouts and two reduction strategies were measured; Pairwise, long double, Binned and exact superaccumulator methods were not included in this run.",
+    "The workload generates values on the fly and does not represent resident-array memory bandwidth or a production scientific dataset.",
+    "Peak RSS is one process-wide high-water mark for the complete benchmark, not per-method or per-worker memory use.",
+    "The per-thread CPU sum covers the OpenMP parallel region; process CPU time also includes allocation, thread setup and serial partial-state merging, so the two clocks are not expected to be identical.",
+    "Raw timing outliers are retained; medians are descriptive for this one container and must not be pooled with earlier KVM runs as independent hardware samples."
+  ],
+  "memory": {
+    "gnu_time_peak_rss_kib": 896,
+    "input_storage_bytes": 0,
+    "measurement_scope": "one process-wide high-water mark for the complete benchmark, not per method or per worker",
+    "process_peak_rss_kib": 896
+  },
+  "parameters": {
+    "elements_per_layout": 750000,
+    "exact_sum": 250000,
+    "layouts": ["triplet_order", "grouped_cancellation"],
+    "repeat_count": 250000,
+    "repetitions_per_case": 20,
+    "warmups": 2,
+    "workers": [1, 2, 4]
+  },
+  "privacy": {
+    "cpu_model_included": false,
+    "credentials_included": false,
+    "exact_cpu_ids_included": false,
+    "host_name_included": false,
+    "personal_data_included": false,
+    "process_or_thread_ids_included": false
+  },
+  "raw_bytes": 15419,
+  "raw_schema_path": "data/noema-005/run66-openmp-raw.schema.json",
+  "raw_sha256": "eeb07b8b590343a7fe7f39902880db5856db44a8e9e10bc86a25636015cdfdc3",
+  "run_date": "2026-11-28",
+  "runner_path": "scripts/run_noema005_run66_openmp.sh",
+  "runner_sha256": "c6731df11391bb1ca51f2796324e43afe8ea718806f7924bcb7eb9c265144161",
+  "schema_version": 1,
+  "source_main_sha": "4bb10babdb7f828db839bac7a8565f6d0dca85b3",
+  "source_path": "scripts/noema005_run66_openmp.c",
+  "source_sha256": "fc89526f7ddc6e2ae1b40b582a03ad935acbcf87376dbad9336881cd174a3268",
+  "study_id": "NOEMA-2026-005",
+  "summary": {
+    "all_requested_threads_observed": true,
+    "case_count": 16,
+    "four_thread_neumaier_speedup_vs_serial": {
+      "grouped_cancellation": 1.68857077,
+      "triplet_order": 2.018472497
+    },
+    "measured_run_count": 320,
+    "openmp_naive_correct_runs": 0,
+    "openmp_neumaier_correct_runs": 120,
+    "openmp_process_outlier_samples_above_quota_plus_0_25": 1,
+    "openmp_thread_outlier_samples_above_quota_plus_0_25": 0,
+    "serial_outlier_samples_above_quota_plus_0_25": 2
+  }
+}
