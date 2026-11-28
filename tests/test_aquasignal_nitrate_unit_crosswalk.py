@@ -10,13 +10,17 @@ from jsonschema import Draft202012Validator, FormatChecker
 from noema_core.water_chemistry import (
     NitrateBasis,
     NitrateConcentration,
+    NitrateConversionResult,
     WaterChemistryError,
     convert_nitrate_basis,
+    convert_nitrate_basis_with_provenance,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "data" / "noema-006" / "nitrate-unit-basis-crosswalk-2026-11-28.json"
 SCHEMA = ROOT / "data" / "noema-006" / "nitrate-unit-basis-crosswalk-2026-11-28.schema.json"
+CONFLICT_RECORD = ROOT / "data" / "noema-006" / "wisgeorgia-c11-nitrate-basis-conflict-2026-11-29.json"
+CONFLICT_SCHEMA = ROOT / "data" / "noema-006" / "wisgeorgia-c11-nitrate-basis-conflict-2026-11-29.schema.json"
 
 
 class NitrateBasisCrosswalkTests(unittest.TestCase):
@@ -24,6 +28,8 @@ class NitrateBasisCrosswalkTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.record = json.loads(RECORD.read_text(encoding="utf-8"))
         cls.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        cls.conflict_record = json.loads(CONFLICT_RECORD.read_text(encoding="utf-8"))
+        cls.conflict_schema = json.loads(CONFLICT_SCHEMA.read_text(encoding="utf-8"))
 
     def test_record_matches_closed_schema(self) -> None:
         Draft202012Validator.check_schema(self.schema)
@@ -100,6 +106,63 @@ class NitrateBasisCrosswalkTests(unittest.TestCase):
             NitrateConcentration(1, "NO2", "groundwater")
         with self.assertRaises(WaterChemistryError):
             NitrateConcentration(1, "NO3", "groundwater", "µg/L")
+
+
+
+    def test_conversion_result_preserves_source_and_factor_provenance(self) -> None:
+        source = NitrateConcentration(Decimal("45"), NitrateBasis.NO3, "groundwater")
+        result = convert_nitrate_basis_with_provenance(source, NitrateBasis.NO3_N)
+        self.assertIs(result.source, source)
+        self.assertEqual(result.source.value, Decimal("45"))
+        self.assertEqual(result.source.basis, NitrateBasis.NO3)
+        self.assertEqual(result.converted.value, Decimal("10.170"))
+        self.assertEqual(result.converted.basis, NitrateBasis.NO3_N)
+        self.assertEqual(result.converted.matrix, "groundwater")
+        self.assertEqual(result.factor, Decimal("0.226"))
+        self.assertEqual(result.operation, "multiply")
+        self.assertTrue(result.factor_is_rounded)
+        self.assertEqual(result.factor_source_id, "WHO-GDWQ-2026-NITRATE-FACTOR-0.226")
+
+    def test_reverse_conversion_retains_original_nitrogen_basis(self) -> None:
+        source = NitrateConcentration(Decimal("10.2"), NitrateBasis.NO3_N, "surface_water")
+        result = convert_nitrate_basis_with_provenance(source, NitrateBasis.NO3)
+        self.assertIs(result.source, source)
+        self.assertEqual(result.source.basis, NitrateBasis.NO3_N)
+        self.assertEqual(result.converted.value, Decimal("10.2") / Decimal("0.226"))
+        self.assertEqual(result.operation, "divide")
+        self.assertEqual(result.factor, Decimal("0.226"))
+
+    def test_same_basis_provenance_is_exact_identity(self) -> None:
+        source = NitrateConcentration(Decimal("1.25"), NitrateBasis.NO3, "groundwater")
+        result = convert_nitrate_basis_with_provenance(source, NitrateBasis.NO3)
+        self.assertIs(result.source, source)
+        self.assertIs(result.converted, source)
+        self.assertEqual(result.factor, Decimal("1"))
+        self.assertEqual(result.operation, "identity")
+        self.assertFalse(result.factor_is_rounded)
+
+
+
+    def test_c11_groundwater_basis_conflict_snapshot_matches_closed_schema(self) -> None:
+        Draft202012Validator.check_schema(self.conflict_schema)
+        errors = list(Draft202012Validator(self.conflict_schema, format_checker=FormatChecker()).iter_errors(self.conflict_record))
+        self.assertEqual(errors, [])
+
+    def test_c11_groundwater_basis_conflict_is_not_silently_resolved(self) -> None:
+        claims = self.conflict_record["claims"]
+        self.assertEqual({claim["basis"] for claim in claims}, {"NO3", "NO3-N"})
+        self.assertEqual(self.conflict_record["resolution"]["status"], "unresolved_conflict")
+        self.assertEqual(self.conflict_record["scope"]["groundwater_period"], "2016-2017")
+        self.assertFalse(self.conflict_record["privacy"]["raw_sample_records_included"])
+
+    def test_conversion_result_rejects_forged_value_or_factor_provenance(self) -> None:
+        source = NitrateConcentration(Decimal("45"), NitrateBasis.NO3, "groundwater")
+        converted = NitrateConcentration(Decimal("10"), NitrateBasis.NO3_N, "groundwater")
+        with self.assertRaises(WaterChemistryError):
+            NitrateConversionResult(
+                source, converted, Decimal("0.226"), "multiply",
+                "WHO-GDWQ-2026-NITRATE-FACTOR-0.226", True
+            )
 
 
 if __name__ == "__main__":

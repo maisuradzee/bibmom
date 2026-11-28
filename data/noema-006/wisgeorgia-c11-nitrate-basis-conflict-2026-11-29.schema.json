@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-006/wisgeorgia-c11-nitrate-basis-conflict-2026-11-29.schema.json",
+  "title": "WiseGeorgia C11 nitrate reporting-basis conflict snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "stream_id",
+    "evidence_status",
+    "accessed_at",
+    "source",
+    "claims",
+    "resolution",
+    "scope",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "AQUASIGNAL-WISGEORGIA-C11-NITRATE-BASIS-CONFLICT-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-029"
+    },
+    "stream_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "evidence_status": {
+      "const": "FACT"
+    },
+    "accessed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "title",
+        "publication_date",
+        "url"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publication_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "water_matrix",
+          "basis",
+          "unit",
+          "section",
+          "locator"
+        ],
+        "properties": {
+          "water_matrix": {
+            "const": "groundwater"
+          },
+          "basis": {
+            "enum": [
+              "NO3",
+              "NO3-N"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "mg NO3/L",
+              "mg NO3-N/L"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "water_matrix",
+        "safe_action"
+      ],
+      "properties": {
+        "status": {
+          "const": "unresolved_conflict"
+        },
+        "water_matrix": {
+          "const": "groundwater"
+        },
+        "safe_action": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groundwater_period",
+        "listed_monitoring_points",
+        "points_used_in_indicator_analysis",
+        "sampling_frequency_per_year",
+        "values_are_aggregated",
+        "raw_site_values_included"
+      ],
+      "properties": {
+        "groundwater_period": {
+          "const": "2016-2017"
+        },
+        "listed_monitoring_points": {
+          "const": 45
+        },
+        "points_used_in_indicator_analysis": {
+          "const": 34
+        },
+        "sampling_frequency_per_year": {
+          "const": 2
+        },
+        "values_are_aggregated": {
+          "const": true
+        },
+        "raw_site_values_included": {
+          "const": false
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_sample_records_included",
+        "exact_site_coordinates_included",
+        "personal_data_included"
+      ],
+      "properties": {
+        "raw_sample_records_included": {
+          "const": false
+        },
+        "exact_site_coordinates_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}

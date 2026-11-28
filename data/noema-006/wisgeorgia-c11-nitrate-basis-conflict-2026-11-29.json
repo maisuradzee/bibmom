@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "AQUASIGNAL-WISGEORGIA-C11-NITRATE-BASIS-CONFLICT-2026-11-29",
+  "study_id": "NOEMA-2026-029",
+  "stream_id": "NOEMA-2026-006",
+  "evidence_status": "FACT",
+  "accessed_at": "2026-11-29",
+  "source": {
+    "publisher": "Ministry of Environmental Protection and Agriculture of Georgia / National Environmental Agency",
+    "title": "WiseGeorgia C11 — Nutrient concentrations in Georgia's freshwaters",
+    "publication_date": "2020-06",
+    "url": "https://wis.mepa.gov.ge/Wis/C11?Id=2122"
+  },
+  "claims": [
+    {
+      "water_matrix": "groundwater",
+      "basis": "NO3",
+      "unit": "mg NO3/L",
+      "section": "Groundwater chart title and table",
+      "locator": "C11 lines 120-132"
+    },
+    {
+      "water_matrix": "groundwater",
+      "basis": "NO3",
+      "unit": "mg NO3/L",
+      "section": "Groundwater nitrate threshold paragraph",
+      "locator": "C11 lines 135-137"
+    },
+    {
+      "water_matrix": "groundwater",
+      "basis": "NO3-N",
+      "unit": "mg NO3-N/L",
+      "section": "Indicator specification — Unit",
+      "locator": "C11 line 146"
+    }
+  ],
+  "resolution": {
+    "status": "unresolved_conflict",
+    "water_matrix": "groundwater",
+    "safe_action": "Do not convert, pool, trend-compare or threshold-classify groundwater values until NEA supplies an authoritative data dictionary or written clarification."
+  },
+  "scope": {
+    "groundwater_period": "2016-2017",
+    "listed_monitoring_points": 45,
+    "points_used_in_indicator_analysis": 34,
+    "sampling_frequency_per_year": 2,
+    "values_are_aggregated": true,
+    "raw_site_values_included": false
+  },
+  "limitations": [
+    "The source page contains contradictory groundwater nitrate reporting-basis statements; the snapshot records the conflict and does not select one as authoritative.",
+    "The 2016-2017 groundwater values are historical aggregates and are not a current exposure estimate.",
+    "This record does not establish drinking-water potability, Georgian legal compliance or a health outcome.",
+    "The separate EEA C11 reporting-basis metadata must not be silently treated as proof that every WIS page section or source version is consistent."
+  ],
+  "privacy": {
+    "raw_sample_records_included": false,
+    "exact_site_coordinates_included": false,
+    "personal_data_included": false
+  }
+}
