@@ -42,6 +42,13 @@ class Noema007WarningTimingTests(unittest.TestCase):
         self.assertEqual(result["receipt_to_impact"]["metric_label"], "human_acknowledgement_to_impact")
         self.assertTrue(result["human_receipt_established"])
 
+    def test_operator_recorded_receipt_is_not_direct_human_acknowledgement(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["warning"]["receipt_basis"] = "operator_recorded"
+        result = compute_warning_timing_metrics(record)
+        self.assertEqual(result["receipt_to_impact"]["metric_label"], "operator_recorded_receipt_to_impact")
+        self.assertFalse(result["human_receipt_established"])
+
     def test_respondent_recall_is_labelled_self_reported(self):
         record = copy.deepcopy(FIXTURE["record"])
         record["warning"]["receipt_basis"] = "respondent_recall"
