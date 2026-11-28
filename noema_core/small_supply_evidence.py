@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from datetime import datetime
+import re
 from urllib.parse import urlsplit
 from typing import Any
 
@@ -41,6 +42,8 @@ def _validate_common(event: Mapping[str, Any]) -> str:
             "personal or precise-location fields are not accepted: " + ", ".join(forbidden)
         )
     supply_ref = _required_text(event, "supply_ref")
+    if not re.fullmatch(r"opaque-[A-Za-z0-9_-]{3,56}", supply_ref):
+        raise SmallSupplyEvidenceError("supply_ref must be an opaque, non-identifying token")
     observed_at = _required_text(event, "observed_at")
     try:
         parsed = datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
@@ -50,7 +53,7 @@ def _validate_common(event: Mapping[str, Any]) -> str:
         raise SmallSupplyEvidenceError("observed_at must include a timezone offset")
     source_url = _required_text(event, "source_url")
     parsed_url = urlsplit(source_url)
-    if parsed_url.scheme != "https" or not parsed_url.netloc:
+    if parsed_url.scheme != "https" or not parsed_url.netloc or parsed_url.username or parsed_url.password:
         raise SmallSupplyEvidenceError("source_url must be an absolute HTTPS URL")
     _required_text(event, "method_id")
     return supply_ref
@@ -62,7 +65,7 @@ def classify_small_supply_evidence(event: Mapping[str, Any]) -> dict[str, Any]:
         raise SmallSupplyEvidenceError("event must be a mapping")
     supply_ref = _validate_common(event)
     kind = event.get("event_kind")
-    if kind not in _ALLOWED_KINDS:
+    if not isinstance(kind, str) or kind not in _ALLOWED_KINDS:
         raise SmallSupplyEvidenceError("event_kind is not an accepted evidence type")
 
     requires_lab = False
@@ -74,16 +77,16 @@ def classify_small_supply_evidence(event: Mapping[str, Any]) -> dict[str, Any]:
         requires_lab = risk
     elif kind == "laboratory_result":
         qa = event.get("qa_qc_status")
-        if qa not in {"passed", "failed", "not_recorded"}:
+        if not isinstance(qa, str) or qa not in {"passed", "failed", "not_recorded"}:
             raise SmallSupplyEvidenceError("qa_qc_status must be passed, failed or not_recorded")
         state = "LAB_RESULT_REVIEW_REQUIRED" if qa == "passed" else "LAB_RESULT_QUALITY_HOLD"
     elif kind == "sensor_observation":
         calibration = event.get("calibration_status")
         freshness = event.get("freshness_status")
         crossed = event.get("site_limit_crossed")
-        if calibration not in {"valid", "invalid", "unknown"}:
+        if not isinstance(calibration, str) or calibration not in {"valid", "invalid", "unknown"}:
             raise SmallSupplyEvidenceError("calibration_status is invalid")
-        if freshness not in {"current", "stale", "unknown"}:
+        if not isinstance(freshness, str) or freshness not in {"current", "stale", "unknown"}:
             raise SmallSupplyEvidenceError("freshness_status is invalid")
         if type(crossed) is not bool:
             raise SmallSupplyEvidenceError("site_limit_crossed must be boolean")
@@ -95,7 +98,7 @@ def classify_small_supply_evidence(event: Mapping[str, Any]) -> dict[str, Any]:
             state = "SENSOR_OBSERVATION_ONLY"
     elif kind == "water_safety_plan_review":
         review = event.get("review_status")
-        if review not in {"current", "overdue", "incomplete"}:
+        if not isinstance(review, str) or review not in {"current", "overdue", "incomplete"}:
             raise SmallSupplyEvidenceError("review_status is invalid")
         state = "PLAN_REVIEW_REQUIRED" if review != "current" else "PLAN_REVIEW_RECORDED"
     else:
