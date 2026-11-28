@@ -61,7 +61,7 @@ No weighted estimate, confidence interval, nonresponse adjustment, population in
 
 1. AAPOR. Best Practices for Survey Research. https://aapor.org/standards-and-ethics/best-practices/ (accessed 2026-11-28).
 2. Lloyd's Register Foundation. World Risk Poll Data repository and reproduction conventions. https://github.com/lrfoundation/world_risk_poll_data (accessed 2026-11-28).
-3. Lloyd's Register Foundation. World Risk Poll 2024 Report Methodology. https://wrp.lrfoundation.org.uk/sites/default/files/2024-06/World%20Risk%20Poll%202024%20Report%20Methodology.pdf (accessed 2026-11-28).
+3. Lloyd's Register Foundation. World Risk Poll Reports 2026: Methodology (2025 wave). DOI: https://doi.org/10.60743/p021-zg62. https://github.com/lrfoundation/world_risk_poll_data/blob/main/lrf_wrp_2025_methods.pdf (accessed 2026-11-28).
 4. Lloyd's Register Foundation Global Safety Evidence Centre. World Risk Poll Data Explorer, 2025 wave. https://tools.gsec.org.uk/wrp-explorer.html (accessed 2026-11-28).
 5. Lloyd's Register Foundation. From alert to agency: What turns warnings into action? World Risk Poll 2026, published 2026-10-13, DOI: https://doi.org/10.60743/yx1k-t541. Source reproduction notes: https://github.com/lrfoundation/world_risk_poll_data/tree/main/reports/WRP_2025/core_from_alert_to_agency (accessed 2026-11-28).
 6. Lloyd's Register Foundation. WRP_2025 wave README and weighting/base notes. https://github.com/lrfoundation/world_risk_poll_data/tree/main/WRP_2025 (accessed 2026-11-28).
