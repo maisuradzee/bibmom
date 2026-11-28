@@ -32,29 +32,33 @@ class Noema007WarningTimingTests(unittest.TestCase):
     def test_device_delivery_is_not_human_receipt(self):
         result = compute_warning_timing_metrics(FIXTURE["record"])
         self.assertEqual(result["receipt_to_impact"]["metric_label"], "device_delivery_to_impact_not_human_receipt")
-        self.assertFalse(result["human_receipt_established"])
+        self.assertFalse(result["human_receipt_claimed_by_record"])
         self.assertFalse(result["human_receipt_inferred_from_device_delivery"])
+        self.assertFalse(result["human_receipt_independently_authenticated"])
+        self.assertEqual(result["clock_synchronization_evidence_status"], "caller_declared_not_independently_authenticated")
 
     def test_human_acknowledgement_has_distinct_metric_label(self):
         record = copy.deepcopy(FIXTURE["record"])
         record["warning"]["receipt_basis"] = "human_acknowledged"
         result = compute_warning_timing_metrics(record)
         self.assertEqual(result["receipt_to_impact"]["metric_label"], "human_acknowledgement_to_impact")
-        self.assertTrue(result["human_receipt_established"])
+        self.assertTrue(result["human_receipt_claimed_by_record"])
+        self.assertFalse(result["human_receipt_independently_authenticated"])
+        self.assertEqual(result["receipt_to_impact"]["receipt_evidence_status"], "caller_declared_not_independently_authenticated")
 
     def test_operator_recorded_receipt_is_not_direct_human_acknowledgement(self):
         record = copy.deepcopy(FIXTURE["record"])
         record["warning"]["receipt_basis"] = "operator_recorded"
         result = compute_warning_timing_metrics(record)
         self.assertEqual(result["receipt_to_impact"]["metric_label"], "operator_recorded_receipt_to_impact")
-        self.assertFalse(result["human_receipt_established"])
+        self.assertFalse(result["human_receipt_claimed_by_record"])
 
     def test_respondent_recall_is_labelled_self_reported(self):
         record = copy.deepcopy(FIXTURE["record"])
         record["warning"]["receipt_basis"] = "respondent_recall"
         result = compute_warning_timing_metrics(record)
         self.assertEqual(result["receipt_to_impact"]["metric_label"], "self_reported_receipt_to_impact")
-        self.assertFalse(result["human_receipt_established"])
+        self.assertFalse(result["human_receipt_claimed_by_record"])
 
     def test_missing_receipt_produces_issuance_only_not_human_lead_time(self):
         record = copy.deepcopy(FIXTURE["record"])
@@ -65,7 +69,7 @@ class Noema007WarningTimingTests(unittest.TestCase):
         self.assertEqual(result["status"], "estimable")
         self.assertIsNotNone(result["issue_to_impact"])
         self.assertIsNone(result["receipt_to_impact"])
-        self.assertFalse(result["human_receipt_established"])
+        self.assertFalse(result["human_receipt_claimed_by_record"])
 
     def test_forecast_window_is_not_relabelled_observed_onset(self):
         result = compute_warning_timing_metrics(FIXTURE["record"])
