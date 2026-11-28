@@ -8,5 +8,5 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 CC="${CC:-gcc}"
 "$CC" -std=c11 -O2 -fopenmp -Wall -Wextra -Werror "$SOURCE" -lm -o "$TMP/benchmark"
- /usr/bin/time -v -o "$TIME_OUT" env OMP_DYNAMIC=FALSE "$TMP/benchmark" \
+/usr/bin/time -v -o "$TIME_OUT" env OMP_DYNAMIC=FALSE "$TMP/benchmark" \
   --repeat-count 250000 --workers 1,2,4 --warmups 2 --repetitions 20 > "$RAW_OUT"
