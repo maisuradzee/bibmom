@@ -29,7 +29,7 @@ UNDRR/WMO-ის 2026 წლის ანგარიში მიუთით�
 
 **REPRODUCED RESULT:** გაყინული source snapshot-იდან გამოთვლილი ოთხი წილის შედეგებია: risk knowledge 52.9412%; detection/monitoring/forecasting 75.0000%; warning dissemination 90.4412%; preparedness 81.6176%; ოთხივე საყრდენი 47.0588%. Preparedness average score 2022 წლის 0.74-დან 2026 წლის 0.70-მდე შემცირდა, ანუ -0.04 absolute change. ეს არის snapshot arithmetic, არა ახალი ქვეყნების მონაცემების დამოუკიდებელი შეგროვება.
 
-**FACT:** UNDRR-ის გვერდი რისკის ცოდნას ოთხიდან ყველაზე სუსტ საყრდენად აღწერს. WMO-ს ოფიციალური პრესრელიზი იუწყება, რომ უფრო სრულყოფილი MHEWS შესაძლებლობის მქონე ქვეყნებში disaster-related mortality 6.1-ჯერ დაბალი და დაზარალებული ადამიანების რაოდენობა 3.2-ჯერ ნაკლები იყო; ეს არის cross-country association და არა მიზეზობრივი შეფასება.
+**FACT:** UNDRR-ის გვერდი რისკის ცოდნას ოთხიდან ყველაზე სუსტ საყრდენად აღწერს. WMO-ს ოფიციალური პრესრელიზი იუწყება, რომ უფრო სრულყოფილი MHEWS შესაძლებლობის მქონე ქვეყნებში disaster-related mortality დაახლოებით ექვსჯერ დაბალია; ეს არის cross-country association და არა მიზეზობრივი შეფასება. ამ ჩანაწერში დაზარალებული ადამიანების რაოდენობის ზუსტი შეფარდება არ გამოიყენება.
 
 **INFERENCE:** 64/136 = 47.0588% აჩვენებს, რომ ანგარიშგების მქონე ქვეყნების ნახევარზე ნაკლები აღწერს ოთხივე საყრდენს. ეს არ არის მოსახლეობის 47.1%-ის დაცვა ან დაუცველობა. ოთხი საყრდენის მარგინალური რაოდენობები არ გვიჩვენებს თითოეული ქვეყნის გადაფარვას; მხოლოდ გამოქვეყნებული all-four მაჩვენებელი იძლევა intersection-ის რაოდენობას.
 
@@ -41,7 +41,7 @@ UNDRR/WMO-ის 2026 წლის ანგარიში მიუთით�
 
 1. UNDRR. *Global Status of Multi-Hazard Early Warning Systems 2026*. გამოქვეყნდა 2026-11-11; წყარო: Sendai Framework Monitor (2026). https://www.undrr.org/reports/global-status-mhews-2026. წვდომა: 2026-11-28.
 2. WMO. *Global Status of Multi-Hazard Early Warning Systems 2026*. Publication page, 2026-11-11. https://public.wmo.int/resources/publication-series/global-status-of-multi-hazard-early-warning-systems/gsmhews-2026. წვდომა: 2026-11-28.
-3. WMO/UNDRR. *Early warning protection expands worldwide*. 2026-11-11. https://public.wmo.int/media/news/early-warning-protection-expands-worldwide. წვდომა: 2026-11-28.
+3. WMO. *Escalating hazards demand escalated action*. 2026-11-12 (official page updated with the 2026 report). https://wmo.int/media/news/escalating-hazards-demand-escalated-action. წვდომა: 2026-11-28.
 
 ## მონაცემთა წარმოშობა და საჭიროებები
 
@@ -92,7 +92,7 @@ UNDRR/WMO-ის 2026 წლის ანგარიში მიუთით�
 
 - https://www.undrr.org/reports/global-status-mhews-2026
 - https://public.wmo.int/resources/publication-series/global-status-of-multi-hazard-early-warning-systems/gsmhews-2026
-- https://public.wmo.int/media/news/early-warning-protection-expands-worldwide
+- https://wmo.int/media/news/escalating-hazards-demand-escalated-action
 
 ## ცვლილებების ისტორია
 
