@@ -75,7 +75,9 @@ The WMO handbook states that hazard temporal characterization and the window of 
 
 ## შედეგები და ინტერპრეტაცია
 
-The synthetic fixture returns a positive interval for both issue-to-impact and device-delivery-to-impact. The receipt metric is explicitly labelled as device delivery and sets human_receipt_established=false. If receipt is missing, only issue-to-impact remains. If clock synchronization is unverified or impact time is unknown, the timing estimate is null. A negative interval is preserved as negative; it is never clamped to zero.
+The synthetic fixture returns a positive interval for both issue-to-impact and device-delivery-to-impact. The receipt metric is explicitly labelled as device delivery and sets human_receipt_established=false. If receipt is missing, only issue-to-impact remains. If clock synchronization is unverified or impact time is unknown, the timing estimate is null. A caller-declared verified clock is not independently authenticated by this prototype. A negative interval is preserved as negative; it is never clamped to zero.
+
+The synthetic record marks clock synchronization as verified by the caller, but the contract reports that this assertion is not independently authenticated. A direct human-acknowledgement basis is likewise a record claim, not an authenticated identity or message receipt.
 
 These are software-contract results only. They are not observations about any real flood, warning authority or population.
 
@@ -93,7 +95,7 @@ These are software-contract results only. They are not observations about any re
 
 - The fixture is synthetic; no real warning, delivery, receipt or impact data were used.
 - A positive lead-time interval does not prove comprehension, action feasibility or protective action.
-- Device delivery is not human receipt.
+- Device delivery is not human receipt. Receipt-basis and clock-synchronization flags are caller-declared, not independently authenticated.
 - Respondent recall is self-reported and is not equivalent to a synchronized operational timestamp.
 - Forecast impact windows are not observed onset times.
 - Uncertainty intervals only propagate declared timestamp uncertainty; they do not model all sources of clock drift or forecast error.
