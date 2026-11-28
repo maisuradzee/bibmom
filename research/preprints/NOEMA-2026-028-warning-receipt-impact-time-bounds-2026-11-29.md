@@ -2,10 +2,13 @@
 
 - **ID:** NOEMA-2026-028
 - **Date / last updated:** 2026-11-29
-- **Status:** Preliminary
+- **სტატუსი:** preliminary
+- **მტკიცებულების სტატუსი:** FACT / REPRODUCED RESULT (synthetic fixture) / INFERENCE / HYPOTHESIS / UNTESTED IDEA
+- **თარიღი / ბოლო განახლება:** 2026-11-29
+- **სფერო / გეოგრაფიული ფარგლები:** event-level early-warning timing; synthetic fixture only, no geographic inference
+- **ავტორი / მომზადების სისტემა:** NOEMA Research
 - **Research stream:** NOEMA-2026-007
 - **Pillars:** DISCOVERY, RESEARCH, INNOVATION
-- **Evidence status:** FACT / REPRODUCED RESULT (synthetic fixture) / INFERENCE / HYPOTHESIS / UNTESTED IDEA
 
 ## საკვლევი კითხვა
 
@@ -60,6 +63,10 @@ The WMO handbook states that hazard temporal characterization and the window of 
 
 **Discriminating evidence:** synchronized authority/device clocks, documented message semantics, forecast-version history, observed-onset intervals and independently assessed action feasibility.
 
+## კონკურენტი ახსნები და დამოუკიდებელი გამეორება
+
+Clock drift, delayed logging, forecast revisions and retrospective data entry can create apparent timing gaps. A longer warning interval can still be unusable because of mobility, accessibility, transport, shelter, trust or resource constraints. No independent event or device replication has been performed; the only reproduced result is the deterministic synthetic fixture.
+
 ## შემოწმების მეთოდი
 
 - **Protocol:** validate a closed aggregate record; calculate lower and upper bounds for issue-to-impact and receipt-to-impact; preserve receipt basis and impact basis.
@@ -105,6 +112,17 @@ These are software-contract results only. They are not observations about any re
 ## დასკვნა
 
 We know that early-warning guidance treats the time window between warning and impact as relevant to early action. We reproduced a deterministic synthetic timing contract that keeps issuance, receipt basis and impact interval distinct. We infer that device delivery alone cannot establish human receipt. Whether this contract improves real warning operations remains a hypothesis requiring authorised event data and independent review.
+
+## შემდეგი ნაბიჯები
+
+1. Obtain independent emergency-management and hydrometeorological review of receipt-basis definitions.
+2. Obtain an authorised aggregate Georgian warning-event dataset with documented clock synchronization and forecast/observed impact intervals.
+3. Validate timestamp uncertainty and forecast-version provenance before any operational metric is reported.
+4. Keep device delivery, direct acknowledgement, respondent recall and protective action as separate measures.
+
+## შემოწმების სტატუსი
+
+The frozen synthetic fixture and its expected bounds are checked by the dedicated reproduction script and regression tests. PR exact-head CI, site build and publication-boundary results must be read from the current PR checks; no post-merge deployment is claimed by this research note.
 
 ## წყაროები
 
