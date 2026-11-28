@@ -20,6 +20,9 @@ Better measurement labels can prevent decision-makers from mistaking endpoint de
 - AAPOR survey guidance treats sampling frame and probability/nonprobability design as central to interpretation.
 - The Lloyd's Register Foundation World Risk Poll repository states that PROJWT is used by default for population-weighted global/regional analysis and WGT for within-country analysis. Its reporting convention keeps don't-know/refused responses in the denominator unless a report says otherwise.
 - The WRP Data Explorer labels 2025 results as population-weighted and identifies the wave as 143,459 respondents across 140 countries.
+- The source reproduction notes for the 2026 report From alert to agency specify that the warning-channel base is 24,249 impacted adults who named a disaster type; 995 impacted adults who did not name a type were not asked. The ability-to-act question was asked of 16,996 warned respondents. These are distinct conditional bases, not interchangeable denominators.
+- The same report notes that including the 995 not-asked respondents as unwarned would change the reported global warning-coverage figure from 80% to 75%; this is a base-definition sensitivity, not a new independent estimate. It also states that DK/refused remain in the denominator for asked respondents, while people not asked are excluded.
+- The WRP 2025 wave notes that the China sample used an opt-in web panel, unlike the probability samples used elsewhere; country-level interpretation must retain that limitation.
 
 ## REPRODUCED RESULT
 
@@ -60,7 +63,9 @@ No weighted estimate, confidence interval, nonresponse adjustment, population in
 2. Lloyd's Register Foundation. World Risk Poll Data repository and reproduction conventions. https://github.com/lrfoundation/world_risk_poll_data (accessed 2026-11-28).
 3. Lloyd's Register Foundation. World Risk Poll 2024 Report Methodology. https://wrp.lrfoundation.org.uk/sites/default/files/2024-06/World%20Risk%20Poll%202024%20Report%20Methodology.pdf (accessed 2026-11-28).
 4. Lloyd's Register Foundation Global Safety Evidence Centre. World Risk Poll Data Explorer, 2025 wave. https://tools.gsec.org.uk/wrp-explorer.html (accessed 2026-11-28).
+5. Lloyd's Register Foundation. From alert to agency: What turns warnings into action? World Risk Poll 2026, published 2026-10-13, DOI: https://doi.org/10.60743/yx1k-t541. Source reproduction notes: https://github.com/lrfoundation/world_risk_poll_data/tree/main/reports/WRP_2025/core_from_alert_to_agency (accessed 2026-11-28).
+6. Lloyd's Register Foundation. WRP_2025 wave README and weighting/base notes. https://github.com/lrfoundation/world_risk_poll_data/tree/main/WRP_2025 (accessed 2026-11-28).
 
 ## Next step
 
-Specify an event-pilot target population and question-specific bases before collecting data. Obtain an independent survey-methodology review and only then design a separate weighted-estimate contract.
+Specify an event-pilot target population and question-specific bases before collecting data. For every warning funnel, keep the all-impacted, named-disaster, warned-only, and ability-assessed bases distinct. Obtain an independent survey-methodology review and only then design a separate weighted-estimate contract.
