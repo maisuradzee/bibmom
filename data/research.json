@@ -1676,7 +1676,8 @@
           "url": "https://www.epa.gov/n-steps-online/data-considerations",
           "type": "official_guidance",
           "publication_date": "undated",
-          "accessed_at": "2026-11-28"
+          "accessed_at": "2026-11-28",
+          "publication_note": "The EPA page does not state a separate publication date; access date is recorded independently."
         },
         {
           "title": "New reporting procedures based on long-term method detection levels",
@@ -1712,8 +1713,9 @@
           "citation": "Human and Ecological Risk Assessment, 11(6), 1127–1137 (2005).",
           "url": "https://doi.org/10.1080/10807030500278586",
           "type": "peer_reviewed",
-          "publication_date": "2005-01-18",
-          "accessed_at": "2026-11-28"
+          "publication_date": "2005",
+          "accessed_at": "2026-11-28",
+          "publication_note": "Journal volume 11, issue 6 (2005); the publisher page reports online publication on 2007-01-18."
         },
         {
           "title": "Water-Quality Trends in the Nation’s Rivers and Streams, 1972–2012",
