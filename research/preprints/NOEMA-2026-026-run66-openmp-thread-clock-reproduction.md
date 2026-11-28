@@ -58,14 +58,15 @@ Both are peer-reviewed papers. Full citations and DOI links are listed below.
 ## შემოწმების მეთოდი
 
 - **Protocol / measures:** two warmups and 20 measured repetitions per case; two layouts; serial naive, serial Neumaier, OpenMP naive scalar partials and OpenMP Neumaier state merge; 1/2/4 requested workers.
-- **Code / command / base:** C source scripts/noema005_run66_openmp.c; runner scripts/run_noema005_run66_openmp.sh; base Main SHA 4bb10babdb7f828db839bac7a8565f6d0dca85b3. Reproduce with the runner's default arguments.
+- **Code / command / base:** C source scripts/noema005_run66_openmp.c; runner scripts/run_noema005_run66_openmp.sh; base Main SHA aaa0c2ee716d803681e737167039fd24f569a63f (the exact base SHA recorded by PR #345). Reproduce with the runner's default arguments.
 - **Environment:** GCC 14.2.0, -std=c11 -O2 -fopenmp -Wall -Wextra -Werror; x86-64 managed Linux container; five CPUs visible, four-core cgroup quota, hypervisor flag present; bare metal not verified.
 - **Seed / repetitions / controls:** no random seed (deterministic generator); 2 warmups and 20 measured repetitions per case; serial naive and serial Neumaier are matching baselines.
 - **Baseline / comparator:** OpenMP methods are compared with the matching serial algorithm for the same layout.
-- **Timing:** CLOCK_MONOTONIC wall time, CLOCK_PROCESS_CPUTIME_ID process time, CLOCK_THREAD_CPUTIME_ID per-worker time. The per-thread sum covers the parallel region; process CPU also includes allocation, thread setup and serial state merge.
+- **Timing:** CLOCK_MONOTONIC wall time and CLOCK_PROCESS_CPUTIME_ID process time are recorded for all cases. OpenMP cases additionally sum CLOCK_THREAD_CPUTIME_ID across workers for the parallel region. **Serial cases populate the field named `thread_cpu_sum_samples_ns` from process CPU elapsed time as a single-process proxy; they do not directly sample CLOCK_THREAD_CPUTIME_ID.** Do not compare serial proxy values with OpenMP per-worker thread-clock sums. Process CPU also includes allocation, thread setup and serial state merge.
 - **Memory:** C getrusage process-wide high-water mark cross-checked with GNU time; input array is not resident.
 - **Tolerance:** exact equality with the integer reference; no floating tolerance is used for the pass/fail result.
 - **Exclusions / failed runs:** all 20 raw repetitions are retained; two serial process-clock samples and one OpenMP process-clock sample exceeded the four-core quota plus 0.25 outlier threshold. No sample was silently removed.
+- **Provenance correction (Run 66 audit):** PR #345 records `aaa0c2ee716d803681e737167039fd24f569a63f` as its exact Main base; the original manifest value `4bb10babdb7f828db839bac7a8565f6d0dca85b3` was a stale pre-PR-344 baseline and is corrected here. The raw benchmark artifact, source file and measured values are unchanged.
 
 ## შედეგები და ინტერპრეტაცია
 
