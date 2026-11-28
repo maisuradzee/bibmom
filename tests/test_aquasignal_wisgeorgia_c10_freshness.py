@@ -35,12 +35,21 @@ class AquaSignalWiseGeorgiaC10FreshnessTests(unittest.TestCase):
     def test_declared_annual_interval_is_exceeded_by_page_metadata(self):
         result = assess_indicator_freshness(SNAPSHOT)
         self.assertEqual(result["metadata_age_months"], 77)
-        self.assertEqual(result["page_metadata_status"], "older_than_declared_annual_interval")
+        self.assertEqual(result["page_metadata_status"], "explicit_last_update_older_than_declared_annual_interval_with_unlabelled_related_date")
+        self.assertTrue(result["page_metadata_ambiguity"])
+        self.assertEqual(result["unlabelled_related_date_age_months"], 67)
 
     def test_indicator_scope_is_bod5_and_ammonium_only(self):
         self.assertEqual(SNAPSHOT["coverage"]["parameters"], ["BOD5", "ammonium"])
         self.assertEqual(SNAPSHOT["coverage"]["period_start_year"], 2004)
         self.assertEqual(SNAPSHOT["coverage"]["period_end_year"], 2018)
+
+    def test_unlabelled_related_date_is_not_reinterpreted_as_last_update(self):
+        result = assess_indicator_freshness(SNAPSHOT)
+        self.assertEqual(SNAPSHOT["source"]["last_updated_month"], "2020-06")
+        self.assertEqual(SNAPSHOT["source"]["related_indicator_listing_date"], "2021-04-13")
+        self.assertEqual(result["metadata_age_months"], 77)
+        self.assertEqual(result["unlabelled_related_date_age_months"], 67)
 
     def test_private_or_raw_data_is_rejected(self):
         record = copy.deepcopy(SNAPSHOT)
