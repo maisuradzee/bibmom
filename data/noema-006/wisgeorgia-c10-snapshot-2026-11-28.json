@@ -9,7 +9,9 @@
     "publication_month": "2020-06",
     "last_updated_month": "2020-06",
     "declared_update_frequency": "annual",
-    "accessed_at": "2026-11-28"
+    "accessed_at": "2026-11-28",
+    "related_indicator_listing_date": "2021-04-13",
+    "related_indicator_listing_date_semantics": "Date displayed beside C10 in the related-indicators list; the page does not label it as a publication date or last-update date."
   },
   "coverage": {
     "parameters": [
