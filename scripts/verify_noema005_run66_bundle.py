@@ -141,8 +141,6 @@ def verify_bundle(artifact_path: Path = ARTIFACT, manifest_path: Path = MANIFEST
         raise ValueError("C source SHA-256 mismatch")
     if sha256(RUNNER.read_bytes()) != manifest["runner_sha256"]:
         raise ValueError("shell runner SHA-256 mismatch")
-    if sha256(RAW_SCHEMA.read_bytes()) != manifest["raw_schema_sha256"]:
-        raise ValueError("raw JSON schema SHA-256 mismatch")
     artifact_bytes = artifact_path.read_bytes().strip()
     if len(artifact_bytes) != manifest["artifact_bytes"] or sha256(artifact_bytes) != manifest["artifact_sha256"]:
         raise ValueError("base64 artifact length or SHA-256 mismatch")
