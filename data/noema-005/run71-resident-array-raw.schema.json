@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 71 resident-array raw report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "array_bytes",
+    "array_elements",
+    "warmups",
+    "measured_repetitions",
+    "exact_reference_sum",
+    "layouts",
+    "methods",
+    "requested_workers",
+    "runs",
+    "environment",
+    "input_spec",
+    "input_spec_sha256",
+    "source_sha256"
+  ],
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "array_bytes": {
+      "const": 100663296
+    },
+    "array_elements": {
+      "const": 12582912
+    },
+    "warmups": {
+      "const": 2
+    },
+    "measured_repetitions": {
+      "const": 10
+    },
+    "exact_reference_sum": {
+      "const": 6291456
+    },
+    "layouts": {
+      "const": [
+        "interleaved_cancellation",
+        "grouped_cancellation"
+      ]
+    },
+    "methods": {
+      "const": [
+        "serial_naive",
+        "serial_neumaier",
+        "openmp_naive",
+        "openmp_neumaier_full_state"
+      ]
+    },
+    "requested_workers": {
+      "const": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 200,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layout",
+          "method",
+          "requested_workers",
+          "actual_workers",
+          "replicate",
+          "wall_ns",
+          "process_cpu_ns",
+          "result",
+          "exact",
+          "max_rss_kib",
+          "workers"
+        ],
+        "properties": {
+          "layout": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "method": {
+            "enum": [
+              "serial_naive",
+              "serial_neumaier",
+              "openmp_naive",
+              "openmp_neumaier_full_state"
+            ]
+          },
+          "requested_workers": {
+            "enum": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "actual_workers": {
+            "enum": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "replicate": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "wall_ns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "process_cpu_ns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "result": {
+            "type": "number"
+          },
+          "exact": {
+            "type": "boolean"
+          },
+          "max_rss_kib": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "workers": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tid",
+                "cpu_ns"
+              ],
+              "properties": {
+                "tid": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "cpu_ns": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kernel_release",
+        "machine",
+        "cpu_model",
+        "hypervisor",
+        "visible_cpu_count",
+        "process_affinity_cpus",
+        "cgroup_cpu_max",
+        "cgroup_cpuset_cpus_effective",
+        "compiler",
+        "openmp_version"
+      ],
+      "properties": {
+        "kernel_release": {
+          "type": "string",
+          "minLength": 1
+        },
+        "machine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cpu_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hypervisor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visible_cpu_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "process_affinity_cpus": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "cgroup_cpu_max": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cgroup_cpuset_cpus_effective": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compiler": {
+          "type": "string",
+          "minLength": 1
+        },
+        "openmp_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "input_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "array_bytes",
+        "array_elements",
+        "pattern_0",
+        "pattern_1",
+        "exact_sum_formula",
+        "warmups",
+        "measured_repetitions",
+        "requested_workers",
+        "methods",
+        "compile_flags",
+        "openmp_environment"
+      ],
+      "properties": {
+        "array_bytes": {
+          "const": 100663296
+        },
+        "array_elements": {
+          "const": 12582912
+        },
+        "pattern_0": {
+          "const": [
+            "1e16",
+            "1",
+            "-1e16",
+            "1"
+          ]
+        },
+        "pattern_1": {
+          "const": [
+            "1e16",
+            "1",
+            "1",
+            "-1e16"
+          ]
+        },
+        "exact_sum_formula": {
+          "const": "2 * (array_elements / 4)"
+        },
+        "warmups": {
+          "const": 2
+        },
+        "measured_repetitions": {
+          "const": 10
+        },
+        "requested_workers": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "methods": {
+          "const": [
+            "serial_naive",
+            "serial_neumaier",
+            "openmp_naive",
+            "openmp_neumaier_full_state"
+          ]
+        },
+        "compile_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "openmp_environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "input_spec_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

@@ -2542,6 +2542,73 @@
         "Twenty repetitions provide descriptive medians, not a portable performance guarantee.",
         "No production reduction algorithm or default worker policy was changed."
       ]
+    },
+    {
+      "id": "NOEMA-2026-032",
+      "title": "NOEMA-005 — resident-array accuracy and scaling for OpenMP reduction",
+      "date": "2026-11-29",
+      "category": "numerical analysis / parallel reduction / memory-resident benchmark",
+      "summary": "One managed x86-64 KVM experiment on a 96 MiB resident binary64 array: two deterministic cancellation layouts, four methods and 20 configurations with 200 measured runs. Naive methods were exact in 0/100 runs; serial and worker-local full-state Neumaier were exact in 100/100 runs. Under a four-CPU cgroup quota, eight-worker Neumaier medians were close to four-worker medians (8/4 ratios 1.018 and 0.985). This is a frozen virtualized-host result, not independent bare-metal or ARM64 evidence; production code was not changed.",
+      "file": "research/preprints/NOEMA-2026-032-noema005-resident-array-reduction-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). The Accuracy of Floating Point Summation. SIAM Journal on Scientific Computing, 14(4), 783–799.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer-reviewed",
+          "publication_date": "1993-07",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Accurate Sum and Dot Product",
+          "authors": [
+            "Takeshi Ogita",
+            "Siegfried M. Rump",
+            "Shin'ichi Oishi"
+          ],
+          "citation": "Ogita, T., Rump, S. M., & Oishi, S. (2005). Accurate Sum and Dot Product. SIAM Journal on Scientific Computing, 26(6), 1955–1988.",
+          "url": "https://doi.org/10.1137/030601818",
+          "type": "peer-reviewed",
+          "publication_date": "2005-01",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "OpenMP API Specification 4.5",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP Architecture Review Board. OpenMP API Specification 4.5, 2015.",
+          "url": "https://www.openmp.org/wp-content/uploads/openmp-4.5.pdf",
+          "type": "official-standard",
+          "publication_date": "2015",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "protocol": "Native C/OpenMP, GCC 14.2.0, x86-64 KVM; one 96 MiB aligned resident array reused for two deterministic cancellation layouts; serial naive/Neumaier and OpenMP naive partials/worker-local full-state Neumaier; requested/observed workers 1/2/4/8; two warmups and ten measured repetitions per configuration; wall, process CPU and per-worker CPU clocks separated.",
+        "source": "scripts/noema005_run71_resident_array.c",
+        "runner": "scripts/run_noema005_run71_resident_array.py",
+        "raw": "data/noema-005/raw/run71-resident-array-raw-2026-11-29.json.gz",
+        "manifest": "data/noema-005/run71-resident-array-manifest-2026-11-29.json",
+        "verifier": "scripts/verify_noema005_run71_resident_array.py",
+        "tests": "tests/test_noema005_run71_resident_array.py",
+        "result": "200 measured runs, 20 configurations; naive exact 0/100, Neumaier exact 100/100; peak process RSS 99,072 KiB; 8/4 Neumaier median ratios 1.018 and 0.985.",
+        "evidence_status": "FACT for environment and input specification; REPRODUCED RESULT for frozen report and verifier; INFERENCE for the cancellation-fixture accuracy and one-host scaling behavior; HYPOTHESIS for quota-aware worker selection; UNTESTED IDEA for physical x86-64/ARM64 and alternative algorithms.",
+        "memory": "96 MiB resident array; process-wide peak RSS, not DRAM bandwidth or per-thread memory."
+      },
+      "limitations": [
+        "One managed KVM x86-64 host; no bare-metal or physical ARM64 replication.",
+        "One four-CPU cgroup quota and shared-host timing environment.",
+        "Two deterministic cancellation layouts; not a broad scientific workload distribution.",
+        "Ten measured repetitions per configuration; descriptive medians only.",
+        "No hardware counters, DRAM traffic, NUMA or frequency-policy controls.",
+        "No production reduction behavior changed."
+      ]
     }
   ]
 }
