@@ -1812,6 +1812,28 @@
           "publication_date": "undated",
           "publication_note": "The live Data Explorer page does not state a separate publication date.",
           "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "World Risk Poll 2026 report, published 2026-10-13, DOI 10.60743/yx1k-t541; source reproduction notes define warning and ability-to-act bases.",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "primary_report",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "WRP 2025 report reproduction notes — From alert to agency",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Source reproduction notes: 24,249 warning-channel base, 16,996 warned ability-to-act base, 995 impacted respondents not asked.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data/tree/main/reports/WRP_2025/core_from_alert_to_agency",
+          "type": "primary_data_documentation",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-28"
         }
       ],
       "methodology": {
