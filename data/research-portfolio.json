@@ -1687,7 +1687,8 @@
         "Run 62 (2026-11-28): add a closed Draft 2020-12 schema for the UNDRR/WMO MHEWS 2026 source snapshot and require schema validation before derived arithmetic; mutation tests reject boolean counts, unknown source fields, invalid dates and missing interpretation boundaries.",
         "Keep event-level raw respondent ratios explicitly labelled as unweighted observed-sample fractions unless a separate reviewed weight/design/variance contract is supplied.",
         "Keep endpoint delivery confirmation in endpoint units; never infer people reached or comprehension from endpoint receipts.",
-        "Retain caller-declared sampling method as unverified metadata; probability labels alone do not authorise population inference."
+        "Retain caller-declared sampling method as unverified metadata; probability labels alone do not authorise population inference.",
+        "For WRP 2025 From alert to agency, retain the 24,249 named-disaster warning-channel base and 16,996 warned ability-to-act base as distinct conditional estimands; 995 impacted adults were not asked channel questions and must not be silently added to the unwarned denominator."
       ],
       "sources": [
         {
@@ -2154,6 +2155,15 @@
           "type": "official_data_explorer",
           "accessed_at": "2026-11-28",
           "note": "Live page labels figures population-weighted (PROJWT), n=143,459 across 140 countries."
+        },
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "publisher": "Lloyd's Register Foundation",
+          "publication_date": "2026-10-13",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "primary_report",
+          "accessed_at": "2026-11-28",
+          "note": "Source reproduction notes specify the 24,249 warning-channel base and 16,996 warned ability-to-act base."
         }
       ],
       "data_needs": [
@@ -2178,7 +2188,8 @@
         "Formal approval/version/effective date and responsible-agency matrix for the national multi-hazard early-warning protocol.",
         "Official Appendix C country mapping and the underlying Sendai Framework Monitor export/version for independent transcription review; authorised Georgian subnational warning-event and after-action aggregates.",
         "For any future population estimate: target population, question-specific eligible base, final weight variable/version, strata/PSU or replicate weights, nonresponse/calibration adjustments, DK/refused treatment and design-based variance method.",
-        "Authorised Georgian warning-event and after-action aggregates with independent outcome definitions; no respondent-level records in public Git."
+        "Authorised Georgian warning-event and after-action aggregates with independent outcome definitions; no respondent-level records in public Git.",
+        "For any warning funnel, obtain question-specific eligible bases and asked/not-asked counts; keep all-impacted, named-disaster, warned-only and ability-assessed populations distinct."
       ],
       "risks": [
         "ოფიციალურ უწყებებთან დუბლირება ან გაფრთხილების წყაროს ავტორიტეტის დაბნევა",
@@ -2206,7 +2217,8 @@
         "Cross-country mortality associations can be misrepresented as causal impact of MHEWS alone.",
         "Unweighted respondent fractions may be misread as population coverage or warning effectiveness.",
         "Caller-declared probability/stratified labels are not authenticated sampling-design evidence.",
-        "Endpoint delivery receipts can be confused with people reached, read, understood or able to act."
+        "Endpoint delivery receipts can be confused with people reached, read, understood or able to act.",
+        "The WRP 80% warning-coverage figure is conditional on 24,249 impacted adults who named a disaster type; the ability-to-act question has a 16,996 warned-only base. These are not population-wide rates."
       ],
       "blockers": [
         "საქართველოს მოქმედი მუნიციპალური emergency plan-ების და 2026 ICT სისტემის საჯარო data dictionary-ის სრული ვერსიები ჯერ არ არის მოპოვებული",
@@ -2267,7 +2279,8 @@
         "The one-decimal WRP receipt and conditional action aggregates derive to an approximate mutually exclusive 51/29/20 per-100 composition that sums to 100.0 and agrees with the UNDRR published graphic after whole-percent rounding.",
         "Every event-level survey rate states its own numerator, denominator, unit and unweighted observed-sample estimand.",
         "No population estimate or confidence interval is emitted without reviewed weights, design, nonresponse and variance metadata.",
-        "Endpoint delivery confirmation is never labelled as people reached or comprehension."
+        "Endpoint delivery confirmation is never labelled as people reached or comprehension.",
+        "WRP source-specific warning and ability-to-act denominators remain separately named and reproducible; 995 not-asked respondents are not silently classified as unwarned."
       ],
       "last_reviewed": "2026-11-28"
     },
