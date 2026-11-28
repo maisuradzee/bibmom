@@ -45,7 +45,10 @@ def _text(value: Any, field: str, pattern: re.Pattern[str] | None = None, maximu
 def _finite_number(value: Any, field: str, *, positive: bool = False) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ChemicalMeasurementError(f"{field} must be a finite number")
-    number = float(value)
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ChemicalMeasurementError(f"{field} must be finite") from exc
     if not isfinite(number) or (positive and number <= 0):
         raise ChemicalMeasurementError(f"{field} must be finite and {'positive' if positive else 'valid'}")
     return number
@@ -81,7 +84,7 @@ def validate_chemical_measurement(record: Mapping[str, Any]) -> None:
         _text(record[field], field, _OPAQUE)
     _timestamp(record["sampled_at"])
 
-    if record["matrix"] not in _MATRICES:
+    if not isinstance(record["matrix"], str) or record["matrix"] not in _MATRICES:
         raise ChemicalMeasurementError("matrix is unsupported")
     if record["measurement_domain"] != "chemical_concentration":
         raise ChemicalMeasurementError(
