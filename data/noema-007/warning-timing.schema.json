@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-007 aggregate warning timing evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "hazard",
+    "warning",
+    "impact",
+    "clock",
+    "privacy",
+    "evidence_sources",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[a-f0-9]{16}$"
+    },
+    "hazard": {
+      "enum": [
+        "flood",
+        "landslide",
+        "debris_flow",
+        "avalanche",
+        "drought",
+        "heat",
+        "hail",
+        "wind",
+        "other"
+      ]
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issued_at_utc",
+        "issued_uncertainty_seconds",
+        "receipt_at_utc",
+        "receipt_uncertainty_seconds",
+        "receipt_basis"
+      ],
+      "properties": {
+        "issued_at_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "issued_uncertainty_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "receipt_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "receipt_uncertainty_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "receipt_basis": {
+          "enum": [
+            "human_acknowledged",
+            "operator_recorded",
+            "device_delivery",
+            "respondent_recall",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "earliest_at_utc",
+        "latest_at_utc"
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "observed_onset_interval",
+            "forecast_window",
+            "unknown"
+          ]
+        },
+        "earliest_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "latest_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "synchronization_status"
+      ],
+      "properties": {
+        "synchronization_status": {
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aggregation_only",
+        "direct_identifiers_included",
+        "raw_message_content_included",
+        "raw_device_logs_included",
+        "small_cell_suppression_applied",
+        "minimum_cell_size",
+        "data_controller_approved",
+        "privacy_reviewer_approved"
+      ],
+      "properties": {
+        "aggregation_only": {
+          "const": true
+        },
+        "direct_identifiers_included": {
+          "const": false
+        },
+        "raw_message_content_included": {
+          "const": false
+        },
+        "raw_device_logs_included": {
+          "const": false
+        },
+        "small_cell_suppression_applied": {
+          "const": true
+        },
+        "minimum_cell_size": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "data_controller_approved": {
+          "const": true
+        },
+        "privacy_reviewer_approved": {
+          "const": true
+        }
+      }
+    },
+    "evidence_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url",
+          "type"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}
