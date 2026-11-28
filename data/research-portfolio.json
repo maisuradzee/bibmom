@@ -670,14 +670,12 @@
         },
         {
           "title": "New state registration regulation for groundwater fresh drinking-water boreholes enters into force",
-          "authors": [
-            "National Environmental Agency"
-          ],
-          "citation": "NEA announcement, 1 September 2026; states household wells on citizens' homestead plots are excluded whether constructed before or after 1 September 2026.",
+          "publisher": "National Environmental Agency",
+          "publication_date": "2026-09-01",
           "url": "https://nea.gov.ge/ge/News/2430",
           "type": "primary_agency_announcement",
-          "publication_date": "2026-09-01",
-          "accessed_at": "2026-11-28"
+          "accessed_at": "2026-11-28",
+          "note": "The announcement states that household wells on citizens' homestead plots are excluded whether constructed before or after 2026-09-01; this is an agency announcement scope statement, distinct from Article 2 of Decree 424."
         }
       ],
       "data_needs": [
