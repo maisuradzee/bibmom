@@ -1,3 +1,25 @@
+## NOEMA Run 64 — multi-limit water chemistry and question-base survey denominators
+
+**Date:** 2026-11-28  
+**Research baseline Main:** `66fcdc0a8d876d0bb84b32167049bbfba7b1926e`  
+**Active streams reviewed:** 4  
+**Catalogue:** 18 Preliminary / 0 Published  
+**New independent streams:** 0
+
+- **AquaSignal / NOEMA-2026-021:** added a backward-compatible chemical-measurement v2 contract preserving multiple method-specific limits (e.g. LT-MDL and LRL), explicit censoring-limit references and optional method-declared estimated intervals. Existing v1 remains unchanged. Synthetic tests only; no censoring estimator, Georgian sample data, potability or legal-compliance decision. [PR #336](https://github.com/maisuradzee/bibmom/pull/336) merged; exact-head CI [46169771239](https://github.com/maisuradzee/bibmom/actions/runs/46169771239) passed **984 tests, 1 skipped**; site build: 17 Preliminary / 0 Published.
+- **NOEMA-007 / NOEMA-2026-022:** added a question-specific aggregate contract that separately partitions recruitment-frame eligibility, invitation/question dispositions and item outcomes. `all_asked` and `valid_responses_only` are distinct descriptive denominators; not-asked, don't-know, refused and item-missing are preserved. Unknown invitation disposition and zero denominator return null. Population estimates, confidence intervals, AAPOR RR1–RR6 and public release remain disabled. [PR #337](https://github.com/maisuradzee/bibmom/pull/337) merged; exact-head CI [46169964699](https://github.com/maisuradzee/bibmom/actions/runs/46169964699) passed **997 tests, 1 skipped**; site build: 18 Preliminary / 0 Published.
+- **PR #336 test correction:** the first run failed only in a test-label expression that attempted to stringify an intentionally huge integer. The fixture was corrected to label by case index; the new exact head passed all quality gates. No production module failure was reported by that first run.
+- **Main after PR #336:** `61fc2bb161c0d79c671ccf3fbd14982c3e247d59`; Main Quality CI [46169856770](https://github.com/maisuradzee/bibmom/actions/runs/46169856770) passed **984 tests, 1 skipped** and Pages deployment [46169856792](https://github.com/maisuradzee/bibmom/actions/runs/46169856792) succeeded.
+- **Main after PR #337:** `66fcdc0a8d876d0bb84b32167049bbfba7b1926e`; Main Quality CI [46170044612](https://github.com/maisuradzee/bibmom/actions/runs/46170044612) passed **997 tests, 1 skipped** and Pages deployment [46170044610](https://github.com/maisuradzee/bibmom/actions/runs/46170044610) succeeded. Main site build: 18 Preliminary / 0 Published.
+- **NOEMA-005:** no new physical/bare-metal CPU experiment. Existing frozen CPU-thread reports and benchmark reproductions passed CI; x86-64 bare metal and ARM64 remain required.
+- **INFRA-001:** no new security implementation. PR #323 and #291 remain Draft on stale base SHAs and `mergeable=false`; independent security review, external trust anchor and clean-host restore remain blockers.
+- **AquaSignal source access:** the NEA 2021–2025 groundwater RAR link remains identified, but archive bytes were not retrieved or hashed. The 2027 state water-monitoring-plan submission deadline of **2026-12-01** is still upcoming as of 2026-11-28; no breach is inferred. The separate **2027-09-01** nitrate-vulnerable-zone milestone remains a future legal requirement, not evidence that zones have already been designated.
+- Portfolio remains four active streams. The catalogue contains **18 Preliminary / 0 Published**. No new stream was added and no result was promoted to Published.
+
+No respondent-level survey records, personal well coordinates, private laboratory rows, household identities, credentials, signing keys or private backup payloads were added. No Supabase project was created and no other project's database was used.
+
+See [Run 64 full audit](docs/run-audits/2026-11-28-run-64.md).
+
 # NOEMA — დამოუკიდებელი კვლევითი პლატფორმა
 
 [![NOEMA quality checks](https://github.com/maisuradzee/bibmom/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/maisuradzee/bibmom/actions/workflows/ci.yml)
