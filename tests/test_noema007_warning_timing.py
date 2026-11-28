@@ -122,6 +122,12 @@ class Noema007WarningTimingTests(unittest.TestCase):
         with self.assertRaises(WarningTimingValidationError):
             validate_warning_timing_record(record)
 
+    def test_unhashable_hazard_is_rejected_cleanly(self):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["hazard"] = []
+        with self.assertRaises(WarningTimingValidationError):
+            validate_warning_timing_record(record)
+
     def test_unknown_root_field_is_rejected(self):
         record = copy.deepcopy(FIXTURE["record"])
         record["person_id"] = "not-public"
