@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 66 raw OpenMP benchmark output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["study_id", "experiment_id", "status", "methodology", "environment", "input", "warmups", "repetitions", "cases_expected", "cases", "process_peak_rss_kib", "memory_note"],
+  "properties": {
+    "study_id": {"const": "NOEMA-2026-005"},
+    "experiment_id": {"const": "NOEMA-2026-005-OPENMP-001"},
+    "status": {"const": "synthetic_native_openmp_benchmark"},
+    "methodology": {"type": "string", "minLength": 40},
+    "environment": {"type": "object", "additionalProperties": false, "required": ["openmp_version", "processors", "double_mant_dig", "long_double_mant_dig", "sizeof_double", "sizeof_long_double"], "properties": {"openmp_version": {"type": "integer"}, "processors": {"type": "integer", "minimum": 1}, "double_mant_dig": {"const": 53}, "long_double_mant_dig": {"type": "integer", "minimum": 53}, "sizeof_double": {"const": 8}, "sizeof_long_double": {"type": "integer", "minimum": 8}}},
+    "input": {"type": "object", "additionalProperties": false, "required": ["repeat_count", "elements_per_layout", "exact_sum", "input_storage_bytes", "layouts"], "properties": {"repeat_count": {"const": 250000}, "elements_per_layout": {"const": 750000}, "exact_sum": {"const": 250000}, "input_storage_bytes": {"const": 0}, "layouts": {"const": ["triplet_order", "grouped_cancellation"]}}},
+    "warmups": {"const": 2},
+    "repetitions": {"const": 20},
+    "cases_expected": {"const": 16},
+    "cases": {"type": "array", "minItems": 16, "maxItems": 16, "items": {"type": "object", "additionalProperties": false, "required": ["layout", "method", "requested_workers", "actual_threads_min", "actual_threads_max", "median_wall_ns", "median_process_cpu_ns", "median_cpu_wall_ratio", "median_thread_cpu_sum_ns", "median_thread_cpu_wall_ratio", "speedup_vs_matching_serial", "correctly_rounded_runs", "runs", "wall_samples_ns", "process_cpu_samples_ns", "thread_cpu_sum_samples_ns"], "properties": {
+      "layout": {"enum": ["triplet_order", "grouped_cancellation"]}, "method": {"enum": ["serial_naive", "serial_neumaier", "openmp_naive_partials", "openmp_neumaier_state"]}, "requested_workers": {"enum": [1, 2, 4]}, "actual_threads_min": {"type": "integer", "minimum": 1}, "actual_threads_max": {"type": "integer", "minimum": 1}, "median_wall_ns": {"type": "number", "exclusiveMinimum": 0}, "median_process_cpu_ns": {"type": "number", "exclusiveMinimum": 0}, "median_cpu_wall_ratio": {"type": "number", "minimum": 0}, "median_thread_cpu_sum_ns": {"type": "number", "exclusiveMinimum": 0}, "median_thread_cpu_wall_ratio": {"type": "number", "minimum": 0}, "speedup_vs_matching_serial": {"type": "number", "exclusiveMinimum": 0}, "correctly_rounded_runs": {"type": "integer", "enum": [0, 20]}, "runs": {"const": 20}, "wall_samples_ns": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "integer", "minimum": 1}}, "process_cpu_samples_ns": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "integer", "minimum": 1}}, "thread_cpu_sum_samples_ns": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "integer", "minimum": 1}}
+    }}},
+    "process_peak_rss_kib": {"type": "integer", "minimum": 1},
+    "memory_note": {"type": "string", "minLength": 30}
+  }
+}
