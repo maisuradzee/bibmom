@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WiseGeorgia C10 historical indicator freshness snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "as_of",
+    "source",
+    "coverage",
+    "methodology",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "title",
+        "url",
+        "publication_month",
+        "last_updated_month",
+        "declared_update_frequency",
+        "accessed_at"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 5
+        },
+        "title": {
+          "type": "string",
+          "minLength": 10
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publication_month": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        },
+        "last_updated_month": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        },
+        "declared_update_frequency": {
+          "const": "annual"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parameters",
+        "parameter_units",
+        "period_start",
+        "period_end",
+        "river_count",
+        "monitoring_point_count",
+        "sampling_frequency_note"
+      ],
+      "properties": {
+        "parameters": {
+          "const": [
+            "BOD5",
+            "ammonium"
+          ]
+        },
+        "parameter_units": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "BOD5",
+            "ammonium"
+          ],
+          "properties": {
+            "BOD5": {
+              "type": "string",
+              "minLength": 10
+            },
+            "ammonium": {
+              "type": "string",
+              "minLength": 5
+            }
+          }
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "river_count": {
+          "const": 17
+        },
+        "monitoring_point_count": {
+          "const": 48
+        },
+        "sampling_frequency_note": {
+          "const": "mostly monthly"
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "annual_station_aggregation",
+        "basin_country_aggregation",
+        "aggregate_series_selection",
+        "gap_filling",
+        "classification_window",
+        "classification_inclusion_rule"
+      ],
+      "properties": {
+        "annual_station_aggregation": {
+          "type": "string",
+          "minLength": 20
+        },
+        "basin_country_aggregation": {
+          "type": "string",
+          "minLength": 20
+        },
+        "aggregate_series_selection": {
+          "type": "string",
+          "minLength": 20
+        },
+        "gap_filling": {
+          "type": "string",
+          "minLength": 20
+        },
+        "classification_window": {
+          "const": "2016-2018"
+        },
+        "classification_inclusion_rule": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "precise_site_coordinates_included",
+        "raw_station_rows_included",
+        "restricted_attachment_bytes_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "precise_site_coordinates_included": {
+          "const": false
+        },
+        "raw_station_rows_included": {
+          "const": false
+        },
+        "restricted_attachment_bytes_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}
