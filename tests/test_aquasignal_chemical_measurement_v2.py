@@ -81,6 +81,14 @@ class ChemicalMeasurementV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(ChemicalMeasurementV2Error, "lower limit must be below upper limit"):
             validate_chemical_measurement_v2(record)
 
+    def test_unhashable_estimated_limit_references_fail_with_domain_error(self):
+        record = measurement(
+            qualifier="estimated", reported_value=0.007,
+            estimated_interval={"lower_limit_kind": [], "upper_limit_kind": "LRL"},
+        )
+        with self.assertRaisesRegex(ChemicalMeasurementV2Error, "limit kinds must be strings"):
+            validate_chemical_measurement_v2(record)
+
     def test_left_and_right_censoring_reference_the_specific_limit(self):
         for qualifier in ("less_than", "greater_than"):
             record = measurement(qualifier=qualifier, reported_value=None, censoring_limit_kind="LRL")
