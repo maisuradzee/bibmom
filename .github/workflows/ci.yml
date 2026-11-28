@@ -85,6 +85,12 @@ jobs:
           test -f scripts/reproduce_noema007_anticipatory_action.py
           test -f tests/test_noema007_anticipatory_action.py
           test -f tests/test_noema007_action_readiness.py
+          test -f noema_core/warning_timing.py
+          test -f data/noema-007/warning-timing.schema.json
+          test -f data/noema-007/warning-timing-synthetic.json
+          test -f tests/test_noema007_warning_timing.py
+          test -f scripts/reproduce_noema007_warning_timing.py
+          test -f research/preprints/NOEMA-2026-028-warning-receipt-impact-time-bounds-2026-11-29.md
           test -f data/noema-007/georgia-warning-authority-capacity-crosswalk-2026-11-28.json
           test -f data/noema-007/georgia-warning-authority-capacity-crosswalk-2026-11-28.schema.json
           test -f tests/test_noema007_georgia_warning_authority_crosswalk.py
@@ -280,6 +286,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_noema007_hazard_mapping_zoning_signal.py' -v
       - name: Validate NOEMA-007 action-readiness aggregate contract
         run: python -m unittest discover -s tests -p 'test_noema007_action_readiness.py' -v
+      - name: Reproduce NOEMA-007 warning timing synthetic result
+        run: python scripts/reproduce_noema007_warning_timing.py
+      - name: Validate NOEMA-007 warning timing evidence contract
+        run: python -m unittest discover -s tests -p 'test_noema007_warning_timing.py' -v
       - name: Validate Georgia warning authority and capability crosswalk
         run: python -m unittest discover -s tests -p 'test_noema007_georgia_warning_authority_crosswalk.py' -v
       - name: Validate NOEMA-007 WRP 2025 reproduction protocol and frozen aggregate

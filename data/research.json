@@ -1,7 +1,7 @@
 {
   "project": "NOEMA",
   "schema_version": 2,
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "research": [
     {
       "id": "NOEMA-2026-005",
@@ -2289,6 +2289,71 @@
         "The documented gap-filling and aggregation method was frozen from the page but not independently rerun on raw observations.",
         "No current water-quality, potability, regulatory-compliance or public-health conclusion is made.",
         "The C10 page also displays 13.04.2021 beside C10 in a related-indicators list without labelling the date's semantics; it is preserved separately and not treated as an update date."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-028",
+      "title": "NOEMA-007 — გაფრთხილების მიღება, impact window და lead-time მტკიცებულების კონტრაქტი",
+      "date": "2026-11-29",
+      "category": "early-warning",
+      "summary": "შეიქმნა სინთეზური, event-level timing კონტრაქტი, რომელიც ცალკე ინახავს გაფრთხილების გაცემას, device delivery-ს, ადამიანურ acknowledgement-ს, respondent recall-სა და forecast/observed impact interval-ს. დროითი გაურკვევლობა გადადის ქვედა/ზედა lead-time საზღვრებში; device delivery არ ითვლება human receipt-ად; დაუდასტურებელი clock synchronization და უცნობი impact დრო fail-closed რეჟიმში რჩება. რეალური მოვლენის მონაცემები არ გამოყენებულა.",
+      "file": "research/preprints/NOEMA-2026-028-warning-receipt-impact-time-bounds-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Handbook on the use of Risk Knowledge for Multi-Hazard Early Warning Systems",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction",
+            "CIMA Research Foundation"
+          ],
+          "citation": "United Nations Office for Disaster Risk Reduction and CIMA Research Foundation. (2024). Handbook on the Use of Risk Knowledge for Multi-Hazard Early Warning Systems. WMO-hosted publication page dated 2024-09-17.",
+          "url": "https://public.wmo.int/files/handbook-use-of-risk-knowledge-multi-hazard-early-warning-systems",
+          "type": "official-guidance",
+          "publication_date": "2024-09-17",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Definition: Early warning system",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "United Nations Office for Disaster Risk Reduction. (2017). Sendai Framework Terminology on Disaster Risk Reduction: Early warning system.",
+          "url": "https://www.undrr.org/terminology/early-warning-system",
+          "type": "official-definition",
+          "publication_date": "2017",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Creating effective flood warnings: A framework from a critical review",
+          "authors": [
+            "Martijn Kuller",
+            "Kevin Schoenholzer",
+            "Judit Lienert"
+          ],
+          "citation": "Kuller, M., Schoenholzer, K., & Lienert, J. (2021). Creating effective flood warnings: A framework from a critical review. Journal of Hydrology, 602, 126708.",
+          "url": "https://doi.org/10.1016/j.jhydrol.2021.126708",
+          "type": "peer-reviewed",
+          "publication_date": "2021-10",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "protocol": "Closed aggregate record; separate issuance, receipt evidence basis, impact interval and clock synchronization; propagate declared timestamp uncertainty to lower/upper lead-time bounds.",
+        "implementation": "noema_core/warning_timing.py",
+        "reproduction": "scripts/reproduce_noema007_warning_timing.py",
+        "tests": "tests/test_noema007_warning_timing.py",
+        "fixture": "data/noema-007/warning-timing-synthetic.json",
+        "evidence_status": "synthetic deterministic reproduction only"
+      },
+      "limitations": [
+        "No real warning, device delivery, human receipt or impact timestamps were used.",
+        "Device delivery is not evidence that a person received, read or understood a warning.",
+        "Forecast impact windows are not observed hazard onset times.",
+        "Declared uncertainty does not estimate unknown clock drift or forecast error.",
+        "No actionability, population estimate, causal effect or national warning-system performance conclusion is produced.",
+        "Independent emergency-management, hydrometeorological, privacy and survey-methodology review remains outstanding.",
+        "Receipt basis and clock synchronization are caller-declared and are not independently authenticated by the prototype."
       ]
     }
   ]

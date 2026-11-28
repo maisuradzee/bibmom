@@ -1,0 +1,81 @@
+{
+  "record": {
+    "schema_version": 1,
+    "event_id": "evt_4c91a0e7b5d2f813",
+    "hazard": "flood",
+    "warning": {
+      "issued_at_utc": "2026-11-28T10:00:00Z",
+      "issued_uncertainty_seconds": 2,
+      "receipt_at_utc": "2026-11-28T10:05:00Z",
+      "receipt_uncertainty_seconds": 30,
+      "receipt_basis": "device_delivery"
+    },
+    "impact": {
+      "basis": "forecast_window",
+      "earliest_at_utc": "2026-11-28T10:30:00Z",
+      "latest_at_utc": "2026-11-28T10:45:00Z"
+    },
+    "clock": {
+      "synchronization_status": "verified"
+    },
+    "privacy": {
+      "aggregation_only": true,
+      "direct_identifiers_included": false,
+      "raw_message_content_included": false,
+      "raw_device_logs_included": false,
+      "small_cell_suppression_applied": true,
+      "minimum_cell_size": 10,
+      "data_controller_approved": true,
+      "privacy_reviewer_approved": true
+    },
+    "evidence_sources": [
+      {
+        "title": "UNDRR and CIMA Research Foundation (2024) MHEWS risk-knowledge handbook (WMO-hosted page)",
+        "url": "https://public.wmo.int/files/handbook-use-of-risk-knowledge-multi-hazard-early-warning-systems",
+        "type": "official-guidance"
+      },
+      {
+        "title": "UNDRR definition of early warning system",
+        "url": "https://www.undrr.org/terminology/early-warning-system",
+        "type": "official-definition"
+      },
+      {
+        "title": "Kuller et al. 2021, Creating effective flood warnings",
+        "url": "https://doi.org/10.1016/j.jhydrol.2021.126708",
+        "type": "peer-reviewed"
+      }
+    ],
+    "limitations": [
+      "Synthetic fixture only; no real warning, receipt or impact timestamps are represented.",
+      "Device delivery is not evidence that a person received, read or understood a warning.",
+      "Forecast impact windows are not observed hazard onset times.",
+      "A positive lead-time interval does not establish that a protective action was feasible or taken.",
+      "No population estimate or causal effect is calculated.",
+      "Privacy approval booleans in this fixture are synthetic test values, not real controller or reviewer approvals."
+    ]
+  },
+  "expected": {
+    "status": "estimable",
+    "impact_basis": "forecast_window",
+    "issue_to_impact": {
+      "lower_seconds": 1798,
+      "upper_seconds": 2702,
+      "status": "positive_within_bounds"
+    },
+    "receipt_to_impact": {
+      "lower_seconds": 1470,
+      "upper_seconds": 2430,
+      "status": "positive_within_bounds",
+      "metric_label": "device_delivery_to_impact_not_human_receipt",
+      "receipt_basis": "device_delivery",
+      "receipt_evidence_status": "caller_declared_not_independently_authenticated",
+      "human_receipt_claimed_by_record": false
+    },
+    "human_receipt_inferred_from_device_delivery": false,
+    "actionability_inference_permitted": false,
+    "population_inference_permitted": false,
+    "human_receipt_claimed_by_record": false,
+    "human_receipt_independently_authenticated": false,
+    "clock_synchronization_evidence_status": "caller_declared_not_independently_authenticated"
+  }
+}
