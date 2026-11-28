@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal quantitative chemical measurement",
+  "description": "Metadata and result qualifier contract for chemical concentrations only. It is not a potability or legal-compliance decision and does not apply to microbial enumeration or presence/absence methods.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "measurement_id",
+    "supply_ref",
+    "sample_ref",
+    "sampled_at",
+    "matrix",
+    "measurement_domain",
+    "analyte_code",
+    "reported_value",
+    "unit",
+    "qualifier",
+    "reporting_limit_value",
+    "reporting_limit_kind",
+    "method_id",
+    "method_version",
+    "laboratory_ref",
+    "qa_qc_status",
+    "source_record_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "measurement_id": {
+      "type": "string",
+      "pattern": "^m-[A-Za-z0-9_-]{7,56}$"
+    },
+    "supply_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "sample_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "sampled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "matrix": {
+      "enum": [
+        "drinking_water",
+        "raw_groundwater",
+        "surface_water",
+        "marine_water"
+      ]
+    },
+    "measurement_domain": {
+      "const": "chemical_concentration"
+    },
+    "analyte_code": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{1,63}$"
+    },
+    "reported_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "qualifier": {
+      "enum": [
+        "quantified",
+        "estimated",
+        "less_than",
+        "greater_than",
+        "rejected"
+      ]
+    },
+    "reporting_limit_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "reporting_limit_kind": {
+      "enum": [
+        "MDL",
+        "LT_MDL",
+        "LRL",
+        "PQL",
+        "LOQ",
+        "QL",
+        null
+      ]
+    },
+    "method_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{1,63}$"
+    },
+    "method_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "laboratory_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "qa_qc_status": {
+      "enum": [
+        "passed",
+        "failed",
+        "not_recorded"
+      ]
+    },
+    "source_record_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "qualifier": {
+            "enum": [
+              "quantified",
+              "estimated",
+              "less_than",
+              "greater_than"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reporting_limit_value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "reporting_limit_kind": {
+            "enum": [
+              "MDL",
+              "LT_MDL",
+              "LRL",
+              "PQL",
+              "LOQ",
+              "QL"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualifier": {
+            "enum": [
+              "less_than",
+              "greater_than",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reported_value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualifier": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reporting_limit_value": {
+            "type": "null"
+          },
+          "reporting_limit_kind": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualifier": {
+            "enum": [
+              "quantified",
+              "estimated"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reported_value": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ]
+}
