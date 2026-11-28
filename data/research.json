@@ -1875,6 +1875,70 @@
         "Endpoint counts are not people reached and respondent recall is not timestamp-verified delivery.",
         "No Georgian operational warning-event or after-action data is included."
       ]
+    },
+    {
+      "id": "NOEMA-2026-021",
+      "title": "AquaSignal — მრავალი reporting limit და estimated ქიმიური შედეგების შენარჩუნება",
+      "date": "2026-11-28",
+      "category": "წყლის ხარისხი / ლაბორატორიული მონაცემები / censored-data მეთოდოლოგია",
+      "summary": "შეიქმნა ქიმიური გაზომვის v2 კონტრაქტი, რომელიც ერთ ჩანაწერში ინახავს რამდენიმე მეთოდურ ზღვარს (მაგ. LT-MDL და LRL), estimated interval-ს და censoring-ის კონკრეტულ ზღვარს. v1 უცვლელია; ტესტები სინთეზურია და სტატისტიკური estimator არ ხორციელდება.",
+      "file": "research/preprints/NOEMA-2026-021-aquasignal-multiple-reporting-limits-2026-11-28.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "New reporting procedures based on long-term method detection levels",
+          "authors": [
+            "Carolyn J. Oblinger Childress",
+            "William T. Foreman",
+            "Brooke F. Connor",
+            "Thomas J. Maloney"
+          ],
+          "citation": "USGS Open-File Report 99-193 (1999).",
+          "url": "https://doi.org/10.3133/ofr99193",
+          "type": "primary_technical_report",
+          "publication_date": "1999",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Estimation of descriptive statistics for multiply censored water quality data",
+          "authors": [
+            "Dennis R. Helsel",
+            "Timothy A. Cohn"
+          ],
+          "citation": "Water Resources Research, 24(12), 1997–2004 (1988).",
+          "url": "https://doi.org/10.1029/WR024i012p01997",
+          "type": "peer_reviewed",
+          "publication_date": "1988-12",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "WQX Detection Limits Best Practices Guide",
+          "authors": [
+            "U.S. Environmental Protection Agency"
+          ],
+          "citation": "EPA Water Quality eXchange, guide dated 2025-09-09.",
+          "url": "https://www.epa.gov/waterdata/wqx-detection-limits-best-practices-guide",
+          "type": "official_guidance",
+          "publication_date": "2025-09-09",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "closed JSON Schema v2 and deterministic metadata validator with synthetic tests",
+        "input": "synthetic fixtures only; no authorised Georgian laboratory sample rows",
+        "code": "noema_core/chemical_measurement_v2.py",
+        "test": "tests/test_aquasignal_chemical_measurement_v2.py",
+        "boundary": "preserves multiple limits and explicit estimated intervals; no censoring estimator, unit conversion, trend test, potability, legal-compliance or alert decision"
+      },
+      "limitations": [
+        "No authorised Georgian sample-level data or laboratory data dictionary was used.",
+        "The LT-MDL/LRL half-open interval is a method-specific representation, not a universal convention.",
+        "Metadata comparability does not prove analytical method equivalence.",
+        "No censoring-aware estimator, trend test, confidence interval or imputation is implemented.",
+        "Microbial enumeration and presence/absence require a separate method-specific contract.",
+        "Independent water-chemistry and statistical review is required before ingestion or analysis."
+      ]
     }
   ]
 }
