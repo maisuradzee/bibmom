@@ -2012,6 +2012,66 @@
       ]
     },
     {
+      "id": "NOEMA-2026-023",
+      "title": "NOEMA-007 — screener-first two-phase survey disposition და denominator კონტრაქტი",
+      "date": "2026-11-28",
+      "category": "ადრეული გაფრთხილება / survey methodology / two-phase sampling",
+      "summary": "შეიქმნა screener-first ორი ფაზის აგრეგატული კონტრაქტი: frame selection, screening invitation/disposition, eligibility, main-interview invitation და item outcome ცალ-ცალკე აღირიცხება. მხოლოდ main-interview-ის კითხვა-სპეციფიკური descriptive fraction ითვლება; AAPOR RR1-RR6, weighting, population estimate, confidence interval და public release გამორთულია. ტესტები სინთეზურია.",
+      "file": "research/preprints/NOEMA-2026-023-noema007-screener-first-two-phase-dispositions-2026-11-28.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "Standard Definitions: Final Dispositions of Case Codes and Outcome Rates for Surveys, 10th edition",
+          "authors": [
+            "American Association for Public Opinion Research"
+          ],
+          "citation": "AAPOR (2023), Sections 2 pp.36-37 and 7 p.90; separate screening/main phases and two-phase nonresponse subsampling weights.",
+          "url": "https://aapor.org/wp-content/uploads/2024/03/Standards-Definitions-10th-edition.pdf",
+          "type": "official_professional_standard",
+          "publication_date": "2023",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "World Risk Poll 2026 report, 2026-10-13; source-specific warning/action question bases.",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "primary_report",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "WRP 2025 reproduction notes — From alert to agency",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Publisher data documentation and source-specific question bases; no respondent-level rows copied.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data/tree/main/reports/WRP_2025/core_from_alert_to_agency",
+          "type": "primary_data_documentation",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "closed aggregate two-phase screener-first schema and deterministic validator with synthetic tests",
+        "input": "synthetic aggregate fixtures only; no respondent-level or Georgian operational data",
+        "code": "noema_core/survey_screener_flow.py",
+        "test": "tests/test_noema007_survey_screener_flow.py",
+        "boundary": "separate screening and main-interview dispositions; descriptive question fraction only; not AAPOR RR1-RR6, no phase-2 subsampling weights, population estimate, confidence interval or public release"
+      },
+      "limitations": [
+        "The contract is a simplified aggregate model, not a full AAPOR case-level disposition system or RR1-RR6 calculator.",
+        "Only one screener phase and one main-interview phase are supported; multiple frames, multistage household/person selection, proxies and mixed-frame overlap are excluded.",
+        "Two-phase subsampling of nonrespondents requires design weights; this contract does not implement it.",
+        "No probability weights, nonresponse adjustments, design variance, confidence intervals or population estimates are calculated.",
+        "Sampling method is caller-declared and not independently verified.",
+        "No Georgian warning-event, respondent-level or operational after-action data is included."
+      ]
+    },
+    {
       "id": "NOEMA-2026-024",
       "title": "AquaSignal — საქართველოს წყლის მონიტორინგის გეგმის lifecycle მტკიცებულების გამიჯვნა",
       "date": "2026-11-28",
