@@ -12,6 +12,22 @@ NOEMA აერთიანებს ცოდნის მოძიებას
 - გამოქვეყნებამდე მასალა გადის სარედაქციო და ტექნიკურ შემოწმებას.
 - ავტომატიზაცია არ ნიშნავს დაუდასტურებელი შედეგების ავტომატურ გამოქვეყნებას.
 
+## NOEMA Run 63 — censored water chemistry and survey-estimand boundaries
+
+**Date:** 2026-11-28  
+**Final Main after research merges:** 376114c1de6bac25ddfda66365f59e1ea86a5543  
+**Active streams reviewed:** 4  
+**Catalogue:** 16 Preliminary / 0 Published
+
+- **AquaSignal / NOEMA-2026-019:** added a synthetic-only chemical measurement contract that preserves less-than/greater-than qualifiers, MDL/LRL/LOQ metadata and QA/QC; non-detects are never converted to zero. Microbial enumeration is explicitly excluded. [PR #331](https://github.com/maisuradzee/bibmom/pull/331) merged; exact-head CI passed 964 tests.
+- **NOEMA-007 / NOEMA-2026-020:** event-level survey fractions are explicitly unweighted observed-sample fractions; population inference remains disabled without weights/design/variance metadata; endpoint receipts are not people reached. [PR #333](https://github.com/maisuradzee/bibmom/pull/333) merged; exact-head CI passed 969 tests.
+- **NEA source access:** the 2026-11-26 announcement and direct RAR link are verified, but the binary payload was not retrieved or hashed. Decree №447 requires annual plan submission to the Minister by 1 December; as of 28 November the deadline remains upcoming.
+- **NOEMA-005:** no new bare-metal CPU experiment. **INFRA-001:** no new production trust-anchor or clean-host restore implementation.
+- PR #332 was closed as superseded by current-Main PR #333; its branch history was retained.
+- PR site build and publication-boundary checks passed. Main post-merge CI and GitHub Pages deployment remain unverified.
+
+See [Run 63 full audit](docs/run-audits/2026-11-28-run-63.md).
+
 ## NOEMA Run 62 — small-supply evidence routing and MHEWS provenance validation
 
 **Date:** 2026-11-28  
