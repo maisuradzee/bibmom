@@ -2304,10 +2304,10 @@
         {
           "title": "Handbook on the use of Risk Knowledge for Multi-Hazard Early Warning Systems",
           "authors": [
-            "World Meteorological Organization",
-            "CIMA Foundation"
+            "United Nations Office for Disaster Risk Reduction",
+            "CIMA Research Foundation"
           ],
-          "citation": "WMO / CIMA Foundation. (2024-09-17). Handbook on the use of Risk Knowledge for Multi-Hazard Early Warning Systems.",
+          "citation": "United Nations Office for Disaster Risk Reduction and CIMA Research Foundation. (2024). Handbook on the Use of Risk Knowledge for Multi-Hazard Early Warning Systems. WMO-hosted publication page dated 2024-09-17.",
           "url": "https://public.wmo.int/files/handbook-use-of-risk-knowledge-multi-hazard-early-warning-systems",
           "type": "official-guidance",
           "publication_date": "2024-09-17",
@@ -2318,19 +2318,20 @@
           "authors": [
             "United Nations Office for Disaster Risk Reduction"
           ],
-          "citation": "UNDRR. Definition: Early warning system. Official terminology entry.",
+          "citation": "United Nations Office for Disaster Risk Reduction. (2017). Sendai Framework Terminology on Disaster Risk Reduction: Early warning system.",
           "url": "https://www.undrr.org/terminology/early-warning-system",
           "type": "official-definition",
-          "publication_date": "undated",
+          "publication_date": "2017",
           "accessed_at": "2026-11-29"
         },
         {
           "title": "Creating effective flood warnings: A framework from a critical review",
           "authors": [
             "Martijn Kuller",
-            "et al."
+            "Kevin Schoenholzer",
+            "Judit Lienert"
           ],
-          "citation": "Kuller, M., et al. (2021). Creating effective flood warnings: A framework from a critical review. Journal of Hydrology, 602, 126708.",
+          "citation": "Kuller, M., Schoenholzer, K., & Lienert, J. (2021). Creating effective flood warnings: A framework from a critical review. Journal of Hydrology, 602, 126708.",
           "url": "https://doi.org/10.1016/j.jhydrol.2021.126708",
           "type": "peer-reviewed",
           "publication_date": "2021-10",
