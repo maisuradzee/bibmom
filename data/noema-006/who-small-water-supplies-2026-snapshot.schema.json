@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal WHO small-supply evidence snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "sub_study_id",
+    "snapshot_date",
+    "sources",
+    "global_metrics",
+    "small_supply_guidance",
+    "third_addendum_2026",
+    "evidence_boundary",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "sub_study_id": {
+      "const": "NOEMA-2026-017"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "publication_date",
+          "url",
+          "accessed_at",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publisher": {
+            "const": "World Health Organization"
+          },
+          "publication_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://www\\.who\\.int/"
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "global_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safely_managed_2024",
+        "without_safely_managed_2024",
+        "faecally_contaminated_drinking_water_2022",
+        "diarrhoeal_deaths_from_microbially_contaminated_drinking_water_annual_estimate"
+      ],
+      "properties": {
+        "safely_managed_2024": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "population_percent",
+            "people_billions_approx",
+            "reference_year"
+          ],
+          "properties": {
+            "population_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "people_billions_approx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reference_year": {
+              "const": 2024
+            }
+          }
+        },
+        "without_safely_managed_2024": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "people_billions_approx",
+            "reference_year",
+            "service_breakdown_billions_approx",
+            "note"
+          ],
+          "properties": {
+            "people_billions_approx": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reference_year": {
+              "const": 2024
+            },
+            "service_breakdown_billions_approx": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "basic_service",
+                "limited_service",
+                "unprotected_wells_and_springs",
+                "untreated_surface_water"
+              ],
+              "properties": {
+                "basic_service": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "limited_service": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unprotected_wells_and_springs": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "untreated_surface_water": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        },
+        "faecally_contaminated_drinking_water_2022": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "people_billions_at_least",
+            "reference_year"
+          ],
+          "properties": {
+            "people_billions_at_least": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reference_year": {
+              "const": 2022
+            }
+          }
+        },
+        "diarrhoeal_deaths_from_microbially_contaminated_drinking_water_annual_estimate": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "small_supply_guidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publication_date",
+        "supply_governance_scopes",
+        "risk_management_components",
+        "stated_challenge_domains"
+      ],
+      "properties": {
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "supply_governance_scopes": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "household",
+              "community",
+              "professional"
+            ]
+          }
+        },
+        "risk_management_components": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "health_based_targets",
+              "water_safety_planning",
+              "sanitary_inspections",
+              "independent_surveillance"
+            ]
+          }
+        },
+        "stated_challenge_domains": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "operational",
+              "managerial",
+              "technical",
+              "resourcing"
+            ]
+          }
+        }
+      }
+    },
+    "third_addendum_2026": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publication_date",
+        "strengthened_topics",
+        "sanitary_inspection_role"
+      ],
+      "properties": {
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "strengthened_topics": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "small_water_supplies",
+              "proactive_risk_management",
+              "microbial_risks",
+              "selected_chemical_hazards"
+            ]
+          }
+        },
+        "sanitary_inspection_role": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "evidence_boundary": {
+      "type": "string",
+      "minLength": 40
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    }
+  }
+}
