@@ -2012,76 +2012,6 @@
       ]
     },
     {
-      "id": "NOEMA-2026-024",
-      "title": "AquaSignal — საქართველოს წყლის მონიტორინგის გეგმის lifecycle მტკიცებულების გამიჯვნა",
-      "date": "2026-11-28",
-      "category": "წყლის რესურსების მართვა / სამართლებრივი provenance / monitoring-plan governance",
-      "summary": "შეიქმნა metadata-only კონტრაქტი, რომელიც ერთმანეთისგან განასხვავებს გეგმის მინისტრთან წარდგენას, დამტკიცებას, საჯარო გამოქვეყნებას, განხორციელებას და მონიტორინგის მონაცემებზე წვდომას. 2026-11-28 მდგომარეობით 2027 გეგმის წარდგენის ვადა ჯერ არ გასულა; არცერთი milestone არ არის დადასტურებული. Annex-ის ოფიციალური DOCX ჩამოთვლილია, მაგრამ payload ვერ იქნა მიღებული და hash არ არსებობს.",
-      "file": "research/preprints/NOEMA-2026-024-aquasignal-annual-plan-lifecycle-evidence-2026-11-28.md",
-      "status": "preliminary",
-      "version": "0.1",
-      "sources": [
-        {
-          "title": "Government Decree No.447/2026 — Water-resource monitoring planning and implementation rules",
-          "authors": [
-            "Government of Georgia"
-          ],
-          "citation": "საქართველოს მთავრობის დადგენილება №447, 15.09.2026; registration code 400000000.10.003.025997; Articles 3(2), 4, 5, 6 and 7.",
-          "url": "https://matsne.gov.ge/ka/document/view/7000572",
-          "type": "primary_legal_act",
-          "publication_date": "2026-09-16",
-          "accessed_at": "2026-11-28"
-        },
-        {
-          "title": "Official Annex 447-დან.docx",
-          "authors": [
-            "Legislative Herald of Georgia"
-          ],
-          "citation": "Official attachment listed on Government Decree No.447/2026 page; reported 46,049 bytes; payload not retrieved, no SHA-256.",
-          "url": "https://matsne.gov.ge/ka/document/download/7000572/0/1",
-          "type": "primary_legal_attachment_metadata_only",
-          "publication_date": "2026-09-16",
-          "accessed_at": "2026-11-28"
-        },
-        {
-          "title": "Groundwater monitoring report and nitrate-risk field methodology prepared",
-          "authors": [
-            "National Environmental Agency"
-          ],
-          "citation": "NEA announcement dated 2026-11-26; it does not establish submission/approval of the 2027 annual plan.",
-          "url": "https://nea.gov.ge/ajs/News/3461",
-          "type": "primary_agency_announcement",
-          "publication_date": "2026-11-26",
-          "accessed_at": "2026-11-28"
-        },
-        {
-          "title": "Decree No.447/2026 secondary text and Annex transcription",
-          "authors": [
-            "Legali.ge"
-          ],
-          "citation": "Secondary transcription; not used to encode Annex-specific operational schedules.",
-          "url": "https://legali.ge/law/7000572/",
-          "type": "secondary_legal_transcription",
-          "publication_date": "2026-09-15",
-          "accessed_at": "2026-11-28"
-        }
-      ],
-      "methodology": {
-        "type": "closed JSON Schema and deterministic lifecycle validator with synthetic tests",
-        "input": "public legal metadata only; all five plan milestones unverified; no agency submission or execution record",
-        "code": "noema_core/annual_plan_lifecycle.py",
-        "test": "tests/test_aquasignal_annual_plan_lifecycle.py",
-        "boundary": "separates submission, approval, public release, implementation and data access; no legal-compliance conclusion; no Annex schedule operationalization"
-      },
-      "limitations": [
-        "No official 2027 plan submission receipt, ministerial approval, public plan, execution record or monitoring-data export was verified.",
-        "The 2026-12-01 submission deadline had not passed as of the 2026-11-28 snapshot; no breach is inferred.",
-        "The official Annex DOCX payload was not retrieved or hashed; Annex-specific frequency rows remain unverified.",
-        "The validator checks caller-supplied metadata only and does not authenticate government signatures or decide legal compliance.",
-        "No personal data, exact site coordinates, private well records or raw sample results are included."
-      ]
-    },
-    {
       "id": "NOEMA-2026-023",
       "title": "NOEMA-007 — screener-first two-phase survey disposition და denominator კონტრაქტი",
       "date": "2026-11-28",
@@ -2139,6 +2069,76 @@
         "No probability weights, nonresponse adjustments, design variance, confidence intervals or population estimates are calculated.",
         "Sampling method is caller-declared and not independently verified.",
         "No Georgian warning-event, respondent-level or operational after-action data is included."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-024",
+      "title": "AquaSignal — საქართველოს წყლის მონიტორინგის გეგმის lifecycle მტკიცებულების გამიჯვნა",
+      "date": "2026-11-28",
+      "category": "წყლის რესურსების მართვა / სამართლებრივი provenance / monitoring-plan governance",
+      "summary": "შეიქმნა metadata-only კონტრაქტი, რომელიც ერთმანეთისგან განასხვავებს გეგმის მინისტრთან წარდგენას, დამტკიცებას, საჯარო გამოქვეყნებას, განხორციელებას და მონიტორინგის მონაცემებზე წვდომას. 2026-11-28 მდგომარეობით 2027 გეგმის წარდგენის ვადა ჯერ არ გასულა; არცერთი milestone არ არის დადასტურებული. Annex-ის ოფიციალური DOCX ჩამოთვლილია, მაგრამ payload ვერ იქნა მიღებული და hash არ არსებობს.",
+      "file": "research/preprints/NOEMA-2026-024-aquasignal-annual-plan-lifecycle-evidence-2026-11-28.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "Government Decree No.447/2026 — Water-resource monitoring planning and implementation rules",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "საქართველოს მთავრობის დადგენილება №447, 15.09.2026; registration code 400000000.10.003.025997; Articles 3(2), 4, 5, 6 and 7.",
+          "url": "https://matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary_legal_act",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Official Annex 447-დან.docx",
+          "authors": [
+            "Legislative Herald of Georgia"
+          ],
+          "citation": "Official attachment listed on Government Decree No.447/2026 page; reported 46,049 bytes; payload not retrieved, no SHA-256.",
+          "url": "https://matsne.gov.ge/ka/document/download/7000572/0/1",
+          "type": "primary_legal_attachment_metadata_only",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Groundwater monitoring report and nitrate-risk field methodology prepared",
+          "authors": [
+            "National Environmental Agency"
+          ],
+          "citation": "NEA announcement dated 2026-11-26; it does not establish submission/approval of the 2027 annual plan.",
+          "url": "https://nea.gov.ge/ajs/News/3461",
+          "type": "primary_agency_announcement",
+          "publication_date": "2026-11-26",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Decree No.447/2026 secondary text and Annex transcription",
+          "authors": [
+            "Legali.ge"
+          ],
+          "citation": "Secondary transcription; not used to encode Annex-specific operational schedules.",
+          "url": "https://legali.ge/law/7000572/",
+          "type": "secondary_legal_transcription",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "closed JSON Schema and deterministic lifecycle validator with synthetic tests",
+        "input": "public legal metadata only; all five plan milestones unverified; no agency submission or execution record",
+        "code": "noema_core/annual_plan_lifecycle.py",
+        "test": "tests/test_aquasignal_annual_plan_lifecycle.py",
+        "boundary": "separates submission, approval, public release, implementation and data access; no legal-compliance conclusion; no Annex schedule operationalization"
+      },
+      "limitations": [
+        "No official 2027 plan submission receipt, ministerial approval, public plan, execution record or monitoring-data export was verified.",
+        "The 2026-12-01 submission deadline had not passed as of the 2026-11-28 snapshot; no breach is inferred.",
+        "The official Annex DOCX payload was not retrieved or hashed; Annex-specific frequency rows remain unverified.",
+        "The validator checks caller-supplied metadata only and does not authenticate government signatures or decide legal compliance.",
+        "No personal data, exact site coordinates, private well records or raw sample results are included."
       ]
     }
   ]
