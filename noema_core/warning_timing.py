@@ -84,7 +84,7 @@ def validate_warning_timing_record(record: Mapping[str, Any]) -> None:
         raise WarningTimingValidationError("schema_version must be integer 1")
     if not isinstance(root["event_id"], str) or not EVENT_ID.fullmatch(root["event_id"]):
         raise WarningTimingValidationError("event_id must be an opaque non-personal event reference")
-    if root["hazard"] not in HAZARDS:
+    if not isinstance(root["hazard"], str) or root["hazard"] not in HAZARDS:
         raise WarningTimingValidationError("unsupported hazard")
 
     warning = _object(root["warning"], "warning", WARNING_FIELDS)
@@ -93,7 +93,7 @@ def validate_warning_timing_record(record: Mapping[str, Any]) -> None:
     receipt_value = warning["receipt_at_utc"]
     receipt_basis = warning["receipt_basis"]
     receipt_uncertainty = _uncertainty(warning["receipt_uncertainty_seconds"], "warning.receipt_uncertainty_seconds")
-    if receipt_basis not in RECEIPT_BASES:
+    if not isinstance(receipt_basis, str) or receipt_basis not in RECEIPT_BASES:
         raise WarningTimingValidationError("unsupported receipt_basis")
     if receipt_value is None:
         if receipt_basis != "unknown" or receipt_uncertainty != 0:
@@ -106,7 +106,7 @@ def validate_warning_timing_record(record: Mapping[str, Any]) -> None:
             raise WarningTimingValidationError("receipt timestamp cannot precede warning issuance")
 
     impact = _object(root["impact"], "impact", IMPACT_FIELDS)
-    if impact["basis"] not in IMPACT_BASES:
+    if not isinstance(impact["basis"], str) or impact["basis"] not in IMPACT_BASES:
         raise WarningTimingValidationError("unsupported impact basis")
     if impact["basis"] == "unknown":
         if impact["earliest_at_utc"] is not None or impact["latest_at_utc"] is not None:
@@ -118,7 +118,7 @@ def validate_warning_timing_record(record: Mapping[str, Any]) -> None:
             raise WarningTimingValidationError("impact interval end cannot precede its start")
 
     clock = _object(root["clock"], "clock", CLOCK_FIELDS)
-    if clock["synchronization_status"] not in CLOCK_STATES:
+    if not isinstance(clock["synchronization_status"], str) or clock["synchronization_status"] not in CLOCK_STATES:
         raise WarningTimingValidationError("unsupported clock synchronization status")
 
     privacy = _object(root["privacy"], "privacy", PRIVACY_FIELDS)
@@ -187,7 +187,9 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
             "status": "not_estimable_clock_synchronization_unverified",
             "issue_to_impact": None,
             "receipt_to_impact": None,
-            "human_receipt_established": False,
+            "human_receipt_claimed_by_record": False,
+            "human_receipt_independently_authenticated": False,
+            "clock_synchronization_evidence_status": "caller_declared_not_independently_authenticated",
             "actionability_inference_permitted": False,
             "population_inference_permitted": False,
         }
@@ -209,7 +211,7 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
 
     receipt_metric = None
     receipt_basis = warning["receipt_basis"]
-    human_receipt_established = receipt_basis == "human_acknowledged"
+    human_receipt_claimed = receipt_basis == "human_acknowledged"
     if warning["receipt_at_utc"] is not None:
         receipt = _timestamp(warning["receipt_at_utc"], "warning.receipt_at_utc")
         receipt_earliest, receipt_latest = _time_bounds(receipt, warning["receipt_uncertainty_seconds"])
@@ -222,14 +224,17 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
         }
         receipt_metric["metric_label"] = metric_labels[receipt_basis]
         receipt_metric["receipt_basis"] = receipt_basis
-        receipt_metric["human_receipt_established"] = human_receipt_established
+        receipt_metric["human_receipt_claimed_by_record"] = human_receipt_claimed
+        receipt_metric["receipt_evidence_status"] = "caller_declared_not_independently_authenticated"
 
     return {
         "status": "estimable",
         "impact_basis": impact["basis"],
         "issue_to_impact": issue_metric,
         "receipt_to_impact": receipt_metric,
-        "human_receipt_established": human_receipt_established,
+        "human_receipt_claimed_by_record": human_receipt_claimed,
+        "human_receipt_independently_authenticated": False,
+        "clock_synchronization_evidence_status": "caller_declared_not_independently_authenticated",
         "human_receipt_inferred_from_device_delivery": False,
         "actionability_inference_permitted": False,
         "population_inference_permitted": False,
