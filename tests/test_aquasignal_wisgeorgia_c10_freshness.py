@@ -39,7 +39,8 @@ class AquaSignalWiseGeorgiaC10FreshnessTests(unittest.TestCase):
 
     def test_indicator_scope_is_bod5_and_ammonium_only(self):
         self.assertEqual(SNAPSHOT["coverage"]["parameters"], ["BOD5", "ammonium"])
-        self.assertEqual(SNAPSHOT["coverage"]["period_end"], "2018-12-31")
+        self.assertEqual(SNAPSHOT["coverage"]["period_start_year"], 2004)
+        self.assertEqual(SNAPSHOT["coverage"]["period_end_year"], 2018)
 
     def test_private_or_raw_data_is_rejected(self):
         record = copy.deepcopy(SNAPSHOT)
