@@ -2479,7 +2479,7 @@
       "title": "NOEMA-005 — native OpenMP oversubscription sensitivity under a four-core cgroup quota",
       "date": "2026-11-29",
       "category": "numerical analysis / parallel runtime / resource scheduling",
-      "summary": "Native C/OpenMP experiment in one managed x86-64 Linux container: 2 deterministic cancellation layouts, 20 cases and 400 measured runs, with 1/2/4/8 workers requested and actual thread counts observed. Under a four-core cgroup quota, eight-worker median wall time was 1.218x–2.099x the four-worker median in all four layout/method comparisons. Naive partials were exact in 0/160 OpenMP runs; worker-local Neumaier state was exact in 160/160. This is a frozen virtualized-container result, not bare-metal, ARM64 or independent-host evidence; production code was not changed.",
+      "summary": "Native C/OpenMP experiment in one managed x86-64 Linux container: 2 deterministic cancellation layouts, 20 cases and 400 measured runs, with 1/2/4/8 workers requested and actual thread counts observed. Under a four-core cgroup quota, eight-worker median wall time was 1.218x–2.099x the four-worker median in all four layout/method comparisons. Serial naive was exact in 0/40 runs; OpenMP naive partials in 0/160; serial Neumaier in 40/40; OpenMP worker-local Neumaier state in 160/160. This is a frozen virtualized-container result, not bare-metal, ARM64 or independent-host evidence; production code was not changed.",
       "file": "research/preprints/NOEMA-2026-031-noema005-openmp-oversubscription-sensitivity-2026-11-29.md",
       "status": "preliminary",
       "version": "1.0",
