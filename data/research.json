@@ -2571,10 +2571,10 @@
       "title": "NOEMA-005 — resident-array accuracy and scaling for OpenMP reduction",
       "date": "2026-11-29",
       "category": "numerical analysis / parallel reduction / memory-resident benchmark",
-      "summary": "One managed x86-64 KVM experiment on a 96 MiB resident binary64 array: two deterministic cancellation layouts, four methods and 20 configurations with 200 measured runs. Naive methods were exact in 0/100 runs; serial and worker-local full-state Neumaier were exact in 100/100 runs. Under a four-CPU cgroup quota, eight-worker Neumaier medians were close to four-worker medians (8/4 ratios 1.018 and 0.985). This is a frozen virtualized-host result, not independent bare-metal or ARM64 evidence; production code was not changed.",
+      "summary": "96 MiB resident-array OpenMP experiment on one managed x86-64 KVM host: 200 measured runs across 20 configurations. Naive results were exact in 0/100 runs; serial and worker-local full-state Neumaier were exact in 100/100. A deterministic 8-versus-4 median re-analysis is mixed (two comparisons lower at 8 workers, two higher), so no general eight-worker advantage is supported. No physical x86-64/ARM64 or independent-host replication; no production algorithm change.",
       "file": "research/preprints/NOEMA-2026-032-noema005-resident-array-reduction-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "The Accuracy of Floating Point Summation",
@@ -2622,7 +2622,13 @@
         "tests": "tests/test_noema005_run71_resident_array.py",
         "result": "200 measured runs, 20 configurations; naive exact 0/100, Neumaier exact 100/100; peak process RSS 99,072 KiB; 8/4 Neumaier median ratios 1.018 and 0.985.",
         "evidence_status": "FACT for environment and input specification; REPRODUCED RESULT for frozen report and verifier; INFERENCE for the cancellation-fixture accuracy and one-host scaling behavior; HYPOTHESIS for quota-aware worker selection; UNTESTED IDEA for physical x86-64/ARM64 and alternative algorithms.",
-        "memory": "96 MiB resident array; process-wide peak RSS, not DRAM bandwidth or per-thread memory."
+        "memory": "96 MiB resident array; process-wide peak RSS, not DRAM bandwidth or per-thread memory.",
+        "scaling_analysis": "data/noema-005/run71-resident-array-scaling-derived-2026-11-29.json",
+        "scaling_schema": "data/noema-005/run71-resident-array-scaling-derived.schema.json",
+        "scaling_script": "scripts/analyze_noema005_run71_scaling.py",
+        "scaling_tests": "tests/test_noema005_run71_scaling.py",
+        "scaling_result": "8/4 median wall-time ratios: interleaved naive 0.991092, interleaved Neumaier 1.017853, grouped naive 1.000776, grouped Neumaier 0.985363; mixed directions, no consistent 8-worker advantage.",
+        "scaling_evidence_status": "REPRODUCED RESULT for deterministic derivation from the frozen Run 71 manifest; no new benchmark run or independent-host replication."
       },
       "limitations": [
         "One managed KVM x86-64 host; no bare-metal or physical ARM64 replication.",
@@ -2630,7 +2636,8 @@
         "Two deterministic cancellation layouts; not a broad scientific workload distribution.",
         "Ten measured repetitions per configuration; descriptive medians only.",
         "No hardware counters, DRAM traffic, NUMA or frequency-policy controls.",
-        "No production reduction behavior changed."
+        "No production reduction behavior changed.",
+        "The derived 8-versus-4 ratios are descriptive medians from ten repetitions on one managed KVM host; no confidence intervals or inferential test are available."
       ]
     }
   ]
