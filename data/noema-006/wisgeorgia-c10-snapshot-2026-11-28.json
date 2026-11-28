@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "record_id": "opaque-wisgeorgia-c10-2020",
+  "as_of": "2026-11-28",
+  "source": {
+    "publisher": "Ministry of Environmental Protection and Agriculture of Georgia / WiseGeorgia",
+    "title": "C10 — Biochemical oxygen demand (BOD5) and ammonium concentration in Georgian rivers",
+    "url": "https://wis.mepa.gov.ge/Wis/C10?Id=2121",
+    "publication_month": "2020-06",
+    "last_updated_month": "2020-06",
+    "declared_update_frequency": "annual",
+    "accessed_at": "2026-11-28"
+  },
+  "coverage": {
+    "parameters": [
+      "BOD5",
+      "ammonium"
+    ],
+    "parameter_units": {
+      "BOD5": "mg O2/L at 20 degrees Celsius after five-day incubation",
+      "ammonium": "mg NH4-N/L"
+    },
+    "period_start": "2004-01-01",
+    "period_end": "2018-12-31",
+    "river_count": 17,
+    "monitoring_point_count": 48,
+    "sampling_frequency_note": "mostly monthly"
+  },
+  "methodology": {
+    "annual_station_aggregation": "annual mean of samples at each monitoring point",
+    "basin_country_aggregation": "mean of individual station annual time series for the Black Sea basin, Caspian Sea basin and national aggregate",
+    "aggregate_series_selection": "only complete gap-filled station series are included so the same monitoring points remain in the aggregate time series",
+    "gap_filling": "linear interpolation for gaps up to three years; first or last value extrapolation up to three years; series with more than three consecutive missing years are excluded",
+    "classification_window": "2016-2018",
+    "classification_inclusion_rule": "monitoring points with data in the 2016-2018 window are included regardless of the number of years with data"
+  },
+  "privacy": {
+    "personal_data_included": false,
+    "precise_site_coordinates_included": false,
+    "raw_station_rows_included": false,
+    "restricted_attachment_bytes_included": false
+  }
+}
