@@ -128,12 +128,22 @@ class NitrateConversionResult:
         if self.source.basis is self.converted.basis:
             if self.operation != "identity" or self.factor != Decimal("1") or self.factor_is_rounded:
                 raise WaterChemistryError("same-basis conversion must be an exact identity")
+            if self.converted != self.source or self.factor_source_id != "NOEMA-IDENTITY":
+                raise WaterChemistryError("identity result must preserve the exact source measurement")
         elif self.source.basis is NitrateBasis.NO3 and self.converted.basis is NitrateBasis.NO3_N:
             if self.operation != "multiply" or self.factor != NO3_TO_NO3_N_FACTOR or not self.factor_is_rounded:
                 raise WaterChemistryError("NO3 to NO3-N conversion metadata is inconsistent")
+            if self.converted.value != self.source.value * self.factor:
+                raise WaterChemistryError("converted value does not match source multiplied by factor")
+            if self.factor_source_id != "WHO-GDWQ-2026-NITRATE-FACTOR-0.226":
+                raise WaterChemistryError("unsupported factor source identifier")
         elif self.source.basis is NitrateBasis.NO3_N and self.converted.basis is NitrateBasis.NO3:
             if self.operation != "divide" or self.factor != NO3_TO_NO3_N_FACTOR or not self.factor_is_rounded:
                 raise WaterChemistryError("NO3-N to NO3 conversion metadata is inconsistent")
+            if self.converted.value != self.source.value / self.factor:
+                raise WaterChemistryError("converted value does not match source divided by factor")
+            if self.factor_source_id != "WHO-GDWQ-2026-NITRATE-FACTOR-0.226":
+                raise WaterChemistryError("unsupported factor source identifier")
         else:
             raise WaterChemistryError("unsupported nitrate conversion direction")
 
