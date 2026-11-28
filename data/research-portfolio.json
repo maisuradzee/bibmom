@@ -2142,14 +2142,6 @@
           "note": "Repository README describes PROJWT/WGT and DK/refused denominator conventions."
         },
         {
-          "title": "World Risk Poll 2024 Report Methodology",
-          "publisher": "Lloyd's Register Foundation / Gallup",
-          "publication_date": "2024-06",
-          "url": "https://wrp.lrfoundation.org.uk/sites/default/files/2024-06/World%20Risk%20Poll%202024%20Report%20Methodology.pdf",
-          "type": "primary_survey_methodology",
-          "accessed_at": "2026-11-28"
-        },
-        {
           "title": "World Risk Poll Data Explorer — 2025 wave",
           "publisher": "Lloyd's Register Foundation Global Safety Evidence Centre",
           "publication_date": "undated",
@@ -2166,6 +2158,15 @@
           "type": "primary_report",
           "accessed_at": "2026-11-28",
           "note": "Source reproduction notes specify the 24,249 warning-channel base and 16,996 warned ability-to-act base."
+        },
+        {
+          "title": "World Risk Poll Reports 2026: Methodology (2025 wave)",
+          "publisher": "Lloyd's Register Foundation / Gallup",
+          "publication_date": "2026",
+          "url": "https://doi.org/10.60743/p021-zg62",
+          "type": "primary_survey_methodology",
+          "accessed_at": "2026-11-28",
+          "note": "Methodology for the 2025 wave; released with the 2026 reports."
         }
       ],
       "data_needs": [
