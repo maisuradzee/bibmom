@@ -20,11 +20,11 @@
       "BOD5": "mg O2/L at 20 degrees Celsius after five-day incubation",
       "ammonium": "mg NH4-N/L"
     },
-    "period_start": "2004-01-01",
-    "period_end": "2018-12-31",
     "river_count": 17,
     "monitoring_point_count": 48,
-    "sampling_frequency_note": "mostly monthly"
+    "sampling_frequency_note": "mostly monthly",
+    "period_start_year": 2004,
+    "period_end_year": 2018
   },
   "methodology": {
     "annual_station_aggregation": "annual mean of samples at each monitoring point",
