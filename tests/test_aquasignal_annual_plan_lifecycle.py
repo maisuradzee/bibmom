@@ -19,8 +19,18 @@ RECORD_PATH = ROOT / "data/noema-006/annual-plan-lifecycle-2026-11-28.json"
 SCHEMA_PATH = ROOT / "data/noema-006/annual-plan-lifecycle.schema.json"
 
 
-def record():
+def raw_record():
     return json.loads(RECORD_PATH.read_text(encoding="utf-8"))
+
+
+def record():
+    value = raw_record()
+    value["as_of"] = date.fromisoformat(value["as_of"])
+    value["due_date"] = date.fromisoformat(value["due_date"])
+    for item in value["milestones"].values():
+        if item["event_date"] is not None:
+            item["event_date"] = date.fromisoformat(item["event_date"])
+    return value
 
 
 def milestone(status="reported", event_date="2026-11-30", evidence_ref="opaque-evidence-001",
@@ -36,16 +46,12 @@ def milestone(status="reported", event_date="2026-11-30", evidence_ref="opaque-e
 
 class AnnualPlanLifecycleTests(unittest.TestCase):
     def test_frozen_snapshot_is_schema_valid_and_submission_is_upcoming(self):
-        frozen = record()
+        raw = raw_record()
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
-        validator.validate(frozen)
-        frozen["as_of"] = date.fromisoformat(frozen["as_of"])
-        frozen["due_date"] = date.fromisoformat(frozen["due_date"])
-        for item in frozen["milestones"].values():
-            if item["event_date"]:
-                item["event_date"] = date.fromisoformat(item["event_date"])
+        validator.validate(raw)
+        frozen = record()
         validate_annual_plan_lifecycle(frozen)
         result = assess_annual_plan_lifecycle(frozen)
         self.assertEqual(result["submission_deadline_status"], "upcoming")
