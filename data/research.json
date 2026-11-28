@@ -1791,18 +1791,6 @@
           "accessed_at": "2026-11-28"
         },
         {
-          "title": "World Risk Poll 2024 Report Methodology",
-          "authors": [
-            "Lloyd's Register Foundation",
-            "Gallup"
-          ],
-          "citation": "World Risk Poll 2024 Report Methodology; survey weighting and design-effect discussion.",
-          "url": "https://wrp.lrfoundation.org.uk/sites/default/files/2024-06/World%20Risk%20Poll%202024%20Report%20Methodology.pdf",
-          "type": "primary_survey_methodology",
-          "publication_date": "2024-06",
-          "accessed_at": "2026-11-28"
-        },
-        {
           "title": "World Risk Poll Data Explorer — 2025 wave",
           "authors": [
             "Lloyd's Register Foundation Global Safety Evidence Centre"
@@ -1834,6 +1822,18 @@
           "url": "https://github.com/lrfoundation/world_risk_poll_data/tree/main/reports/WRP_2025/core_from_alert_to_agency",
           "type": "primary_data_documentation",
           "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "World Risk Poll Reports 2026: Methodology (2025 wave)",
+          "authors": [
+            "Lloyd's Register Foundation",
+            "Gallup"
+          ],
+          "citation": "Methodology report for World Risk Poll 2025 wave, DOI 10.60743/p021-zg62.",
+          "url": "https://doi.org/10.60743/p021-zg62",
+          "type": "primary_survey_methodology",
+          "publication_date": "2026",
           "accessed_at": "2026-11-28"
         }
       ],
