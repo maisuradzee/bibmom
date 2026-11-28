@@ -1658,6 +1658,104 @@
       ]
     },
     {
+      "id": "NOEMA-2026-019",
+      "title": "AquaSignal — ქიმიური ლაბორატორიული შედეგების censoring და reporting-limit comparability",
+      "date": "2026-11-28",
+      "category": "წყლის ხარისხი / ლაბორატორიული მონაცემები / სტატისტიკური სანდოობა",
+      "summary": "შეიქმნა ქიმიური კონცენტრაციის შედეგების დახურული კონტრაქტი, რომელიც ინარჩუნებს less-than/greater-than qualifiers, MDL/LRL/LOQ ტიპსა და QA/QC სტატუსს; აკრძალულია non-detect-ის ნულად ჩანაცვლება და შეუთავსებელი ერთეულების/მეთოდების/ზღვრების ერთ სერიად მიჩნევა. მხოლოდ სინთეზური ტესტები; რეალური ქართული სინჯები არ გამოყენებულა.",
+      "file": "research/preprints/NOEMA-2026-019-aquasignal-censored-chemical-measurements-2026-11-28.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "Data Considerations — Censored Data",
+          "authors": [
+            "U.S. Environmental Protection Agency"
+          ],
+          "citation": "EPA N-STEPS Online, Data Considerations, Censored Data section.",
+          "url": "https://www.epa.gov/n-steps-online/data-considerations",
+          "type": "official_guidance",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-28",
+          "publication_note": "The EPA page does not state a separate publication date; access date is recorded independently."
+        },
+        {
+          "title": "New reporting procedures based on long-term method detection levels",
+          "authors": [
+            "Carolyn J. Oblinger Childress",
+            "William T. Foreman",
+            "Brooke F. Connor",
+            "Thomas J. Maloney"
+          ],
+          "citation": "USGS Open-File Report 99-193 (1999).",
+          "url": "https://doi.org/10.3133/ofr99193",
+          "type": "primary_technical_report",
+          "publication_date": "1999",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Estimation of descriptive statistics for multiply censored water quality data",
+          "authors": [
+            "Dennis R. Helsel",
+            "Timothy A. Cohn"
+          ],
+          "citation": "Water Resources Research, 24(12), 1997–2004 (1988).",
+          "url": "https://doi.org/10.1029/WR024i012p01997",
+          "type": "peer_reviewed",
+          "publication_date": "1988-12",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Insider censoring: Distortion of data with nondetects",
+          "authors": [
+            "Dennis R. Helsel"
+          ],
+          "citation": "Human and Ecological Risk Assessment, 11(6), 1127–1137 (2005).",
+          "url": "https://doi.org/10.1080/10807030500278586",
+          "type": "peer_reviewed",
+          "publication_date": "2005",
+          "accessed_at": "2026-11-28",
+          "publication_note": "Journal volume 11, issue 6 (2005); the publisher page reports online publication on 2007-01-18."
+        },
+        {
+          "title": "Water-Quality Trends in the Nation’s Rivers and Streams, 1972–2012",
+          "authors": [
+            "U.S. Geological Survey"
+          ],
+          "citation": "Scientific Investigations Report 2017-5006, version 2.0.",
+          "url": "https://pubs.usgs.gov/sir/2017/5006/sir20175006_ver2.0.pdf",
+          "type": "primary_technical_report",
+          "publication_date": "2017",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Learning Something From Nothing: The Critical Importance of Rethinking Microbial Non-detects",
+          "authors": [
+            "McDonald et al."
+          ],
+          "citation": "Frontiers in Microbiology, 9, 2304 (2018).",
+          "url": "https://doi.org/10.3389/fmicb.2018.02304",
+          "type": "peer_reviewed",
+          "publication_date": "2018-10",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "closed-schema validation and deterministic evidence-state classification with synthetic unit tests",
+        "input": "synthetic metadata-only chemical measurement fixtures; no real sample data",
+        "code": "noema_core/chemical_measurement.py",
+        "test": "tests/test_aquasignal_chemical_measurement.py",
+        "boundary": "preserves laboratory qualifiers and metadata; no censoring estimator, unit conversion, potability, compliance or alert decision"
+      },
+      "limitations": [
+        "All tests use synthetic fixtures; no authorised Georgian laboratory or supply data was ingested.",
+        "The comparability gate is conservative metadata screening, not analytical method equivalence or a statistical trend test.",
+        "Censored-data estimators are not implemented; method choice requires a pre-specified protocol and independent statistical review.",
+        "The contract is limited to quantitative chemical concentrations; microbial enumeration and presence/absence methods require separate treatment.",
+        "No legal drinking-water threshold is encoded and no safety or compliance decision is produced."
+      ]
+    },
+    {
       "id": "NOEMA-2026-020",
       "title": "NOEMA-007 — გაფრთხილების მაჩვენებლების estimand, denominator და weighting provenance",
       "date": "2026-11-28",
