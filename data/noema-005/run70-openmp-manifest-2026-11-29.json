@@ -18,7 +18,7 @@
   },
   "runner": {
     "path": "scripts/run_noema005_run70_openmp_oversubscription.sh",
-    "sha256": "eec162c039b763eb243f169dd81a8b224470a9151e1a890f945153b0a8e31ca2"
+    "sha256": "fa6ce449f79981831fcd1ca6e0cd484c62de71277299e1d8b3fa0a909dead789"
   },
   "environment": {
     "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
