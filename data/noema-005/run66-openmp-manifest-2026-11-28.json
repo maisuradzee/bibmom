@@ -3,13 +3,20 @@
   "artifact_path": "data/noema-005/run66-openmp-raw-2026-11-28.json.gz.b64",
   "artifact_sha256": "721e6fc98ef34aef443c3254e2a8afc9a3cbc7f90dd794e789ef2c089092de4e",
   "compiler": {
-    "flags": ["-std=c11", "-O2", "-fopenmp", "-Wall", "-Wextra", "-Werror"],
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-fopenmp",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
     "version": "gcc (Debian 14.2.0-19) 14.2.0"
   },
   "environment": {
     "bare_metal_verified": false,
     "cgroup_cpu_max_raw": "400000 100000",
-    "cgroup_cpu_quota_cores": 4.0,
+    "cgroup_cpu_quota_cores": 4,
     "cgroup_cpuset_cpu_count": 5,
     "double_mantissa_bits": 53,
     "exact_cpu_ids_persisted": false,
@@ -39,7 +46,8 @@
     "The workload generates values on the fly and does not represent resident-array memory bandwidth or a production scientific dataset.",
     "Peak RSS is one process-wide high-water mark for the complete benchmark, not per-method or per-worker memory use.",
     "The per-thread CPU sum covers the OpenMP parallel region; process CPU time also includes allocation, thread setup and serial partial-state merging, so the two clocks are not expected to be identical.",
-    "Raw timing outliers are retained; medians are descriptive for this one container and must not be pooled with earlier KVM runs as independent hardware samples."
+    "Raw timing outliers are retained; medians are descriptive for this one container and must not be pooled with earlier KVM runs as independent hardware samples.",
+    "For serial_naive and serial_neumaier cases, thread_cpu_sum_samples_ns is populated from CLOCK_PROCESS_CPUTIME_ID as a single-process proxy; it is not a direct CLOCK_THREAD_CPUTIME_ID measurement. Do not compare serial proxy values with OpenMP per-worker thread-clock sums."
   ],
   "memory": {
     "gnu_time_peak_rss_kib": 896,
@@ -50,11 +58,18 @@
   "parameters": {
     "elements_per_layout": 750000,
     "exact_sum": 250000,
-    "layouts": ["triplet_order", "grouped_cancellation"],
+    "layouts": [
+      "triplet_order",
+      "grouped_cancellation"
+    ],
     "repeat_count": 250000,
     "repetitions_per_case": 20,
     "warmups": 2,
-    "workers": [1, 2, 4]
+    "workers": [
+      1,
+      2,
+      4
+    ]
   },
   "privacy": {
     "cpu_model_included": false,
@@ -71,7 +86,7 @@
   "runner_path": "scripts/run_noema005_run66_openmp.sh",
   "runner_sha256": "c6731df11391bb1ca51f2796324e43afe8ea718806f7924bcb7eb9c265144161",
   "schema_version": 1,
-  "source_main_sha": "4bb10babdb7f828db839bac7a8565f6d0dca85b3",
+  "source_main_sha": "aaa0c2ee716d803681e737167039fd24f569a63f",
   "source_path": "scripts/noema005_run66_openmp.c",
   "source_sha256": "fc89526f7ddc6e2ae1b40b582a03ad935acbcf87376dbad9336881cd174a3268",
   "study_id": "NOEMA-2026-005",
