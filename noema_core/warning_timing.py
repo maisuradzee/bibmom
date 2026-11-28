@@ -209,7 +209,7 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
 
     receipt_metric = None
     receipt_basis = warning["receipt_basis"]
-    human_receipt_established = receipt_basis in {"human_acknowledged", "operator_recorded"}
+    human_receipt_established = receipt_basis == "human_acknowledged"
     if warning["receipt_at_utc"] is not None:
         receipt = _timestamp(warning["receipt_at_utc"], "warning.receipt_at_utc")
         receipt_earliest, receipt_latest = _time_bounds(receipt, warning["receipt_uncertainty_seconds"])
