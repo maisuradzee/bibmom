@@ -91,10 +91,12 @@ def validate_indicator_snapshot(record: Mapping[str, Any]) -> None:
         raise HistoricalIndicatorError("parameter_units must define only BOD5 and ammonium")
     if any(not isinstance(v, str) or len(v.strip()) < 5 for v in units.values()):
         raise HistoricalIndicatorError("parameter units must be non-empty")
-    period_start = _date(coverage["period_start"], "coverage.period_start")
-    period_end = _date(coverage["period_end"], "coverage.period_end")
-    if period_start > period_end or period_end >= as_of:
-        raise HistoricalIndicatorError("this snapshot must describe a completed historical data period")
+    period_start_year = coverage["period_start_year"]
+    period_end_year = coverage["period_end_year"]
+    if type(period_start_year) is not int or type(period_end_year) is not int:
+        raise HistoricalIndicatorError("coverage period must preserve source year precision as integers")
+    if period_start_year < 1900 or period_start_year > period_end_year or period_end_year >= as_of.year:
+        raise HistoricalIndicatorError("this snapshot must describe a completed historical year range")
     if type(coverage["river_count"]) is not int or coverage["river_count"] != 17:
         raise HistoricalIndicatorError("river_count must match the published C10 metadata")
     if type(coverage["monitoring_point_count"]) is not int or coverage["monitoring_point_count"] != 48:
