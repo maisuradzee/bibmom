@@ -93,7 +93,8 @@
         "Run 64 (2026-11-28): add a backward-compatible chemical measurement v2 contract with an array of method-specific limits, explicit censoring-limit references and optional estimated intervals; v1 remains unchanged.",
         "Run 64: synthetic tests verify LT-MDL/LRL interval references, ordered limits, duplicate-kind rejection, no substitution, complete-limit-set comparability and privacy-safe closed fields; no statistical estimator or real sample data.",
         "Run 65 (2026-11-28): add a metadata-only annual-plan lifecycle contract that keeps statutory submission, ministerial approval, public release, implementation and monitoring-data access as independent evidence states; no compliance inference and no Annex-specific schedule is encoded because the official DOCX payload was not retrieved.",
-        "Run 65 audit: Decree №447/2026 is dated 2026-09-15. Article 3(2)(a) sets the 2026-12-01 submission-to-Minister deadline; Articles 4 and 6 require representative/risk-based, standardized and reviewable monitoring. The official Annex payload remains not retrieved and not hashed."
+        "Run 65 audit: Decree №447/2026 is dated 2026-09-15. Article 3(2)(a) sets the 2026-12-01 submission-to-Minister deadline; Articles 4 and 6 require representative/risk-based, standardized and reviewable monitoring. The official Annex payload remains not retrieved and not hashed.",
+        "Run 65 additional scope review: Government Decree №424/2026 covers only freshwater drinking-water extraction boreholes deeper than 20 m drilled from 2026-09-01; pre-existing boreholes and specified non-drinking-water classes are excluded. NEA's 2026-09-01 announcement also excludes household wells on homestead plots regardless of date. The registry is not a complete sampling frame; no registry count/export or personal records were obtained."
       ],
       "sources": [
         {
@@ -666,6 +667,17 @@
           "url": "https://www.epa.gov/waterdata/wqx-detection-limits-best-practices-guide",
           "type": "official_guidance",
           "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "New state registration regulation for groundwater fresh drinking-water boreholes enters into force",
+          "authors": [
+            "National Environmental Agency"
+          ],
+          "citation": "NEA announcement, 1 September 2026; states household wells on citizens' homestead plots are excluded whether constructed before or after 1 September 2026.",
+          "url": "https://nea.gov.ge/ge/News/2430",
+          "type": "primary_agency_announcement",
+          "publication_date": "2026-09-01",
+          "accessed_at": "2026-11-28"
         }
       ],
       "data_needs": [
@@ -719,7 +731,8 @@
         "A laboratory/statistician-reviewed censoring-aware analysis protocol for multiple reporting limits; no real sample rows in public Git.",
         "For the 2027 nitrate-vulnerable-zone designation: approved methodology and thresholds, groundwater-body/aquifer mapping, authorised nitrate observations and QA/QC, background values, agricultural/land-use pressure data, uncertainty and privacy-safe zone-boundary publication.",
         "Laboratory-specific dictionary for every limit kind, unit, qualifier and interval rule, plus authorised de-identified sample rows and method-version history.",
-        "Official 2027 plan submission receipt, ministerial approval instrument, public plan/annexes, implementation records and published monitoring-data dictionary; each milestone requires separate provenance."
+        "Official 2027 plan submission receipt, ministerial approval instrument, public plan/annexes, implementation records and published monitoring-data dictionary; each milestone requires separate provenance.",
+        "Obtain authorised aggregate registry counts by municipality/depth/purpose and a separately designed inventory of pre-existing boreholes and household wells; do not ingest owner IDs, contact details or exact coordinates into the public repository."
       ],
       "risks": [
         "ცრუ განგაში ან სენსორის drift-ის წყლის რეალურ ცვლილებად მიჩნევა",
@@ -779,7 +792,8 @@
         "The 2027-09-01 statutory duty to identify groundwater nitrate-polluted/at-risk areas and define vulnerable zones is not evidence that any designation has already been made; no breach or zone boundary may be inferred without the official methodology and acts.",
         "A generic estimated interval can be misapplied if a laboratory's method does not define the same lower/upper semantics; v2 therefore requires explicit limit-kind references and remains non-inferential.",
         "A missing public plan does not prove non-submission; approval, publication, implementation and monitoring-data access are independent milestones and must not be inferred from one another.",
-        "Do not infer submission, approval, public release, implementation or monitoring-data access from another milestone; no public copy is not proof of non-submission."
+        "Do not infer submission, approval, public release, implementation or monitoring-data access from another milestone; no public copy is not proof of non-submission.",
+        "Do not use the Decree №424/2026 borehole registry as a complete drinking-water-source sampling frame: pre-2026-09-01 boreholes and household wells on homestead plots are outside its stated scope; the magnitude of under-coverage is unknown."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",
