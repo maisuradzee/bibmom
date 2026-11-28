@@ -91,7 +91,8 @@
         "Use a conservative metadata comparability gate before basic time-series comparison; differing matrix, analyte, unit, method/version, laboratory or reporting limit blocks direct comparison.",
         "Restrict this contract to quantitative chemical concentrations; microbial enumeration/presence-absence requires a separate method-specific model.",
         "Run 64 (2026-11-28): add a backward-compatible chemical measurement v2 contract with an array of method-specific limits, explicit censoring-limit references and optional estimated intervals; v1 remains unchanged.",
-        "Run 64: synthetic tests verify LT-MDL/LRL interval references, ordered limits, duplicate-kind rejection, no substitution, complete-limit-set comparability and privacy-safe closed fields; no statistical estimator or real sample data."
+        "Run 64: synthetic tests verify LT-MDL/LRL interval references, ordered limits, duplicate-kind rejection, no substitution, complete-limit-set comparability and privacy-safe closed fields; no statistical estimator or real sample data.",
+        "Run 65 (2026-11-28): add a metadata-only annual-plan lifecycle contract that keeps statutory submission, ministerial approval, public release, implementation and monitoring-data access as independent evidence states; no compliance inference and no Annex-specific schedule is encoded because the official DOCX payload was not retrieved."
       ],
       "sources": [
         {
@@ -716,7 +717,8 @@
         "Authorised de-identified chemical sample records and laboratory data dictionary including matrix, analyte, units, method/version, MDL/LRL/LOQ definitions, qualifiers, QA/QC and accreditation scope.",
         "A laboratory/statistician-reviewed censoring-aware analysis protocol for multiple reporting limits; no real sample rows in public Git.",
         "For the 2027 nitrate-vulnerable-zone designation: approved methodology and thresholds, groundwater-body/aquifer mapping, authorised nitrate observations and QA/QC, background values, agricultural/land-use pressure data, uncertainty and privacy-safe zone-boundary publication.",
-        "Laboratory-specific dictionary for every limit kind, unit, qualifier and interval rule, plus authorised de-identified sample rows and method-version history."
+        "Laboratory-specific dictionary for every limit kind, unit, qualifier and interval rule, plus authorised de-identified sample rows and method-version history.",
+        "Official 2027 plan submission receipt, ministerial approval instrument, public plan/annexes, implementation records and published monitoring-data dictionary; each milestone requires separate provenance."
       ],
       "risks": [
         "ცრუ განგაში ან სენსორის drift-ის წყლის რეალურ ცვლილებად მიჩნევა",
@@ -774,7 +776,8 @@
         "Matching metadata does not prove inter-laboratory method equivalence or validate a trend model.",
         "The v1 chemical-result schema stores one reporting limit; methods requiring both detection and quantitation thresholds for interval-estimated values must be held until a multi-limit schema is available.",
         "The 2027-09-01 statutory duty to identify groundwater nitrate-polluted/at-risk areas and define vulnerable zones is not evidence that any designation has already been made; no breach or zone boundary may be inferred without the official methodology and acts.",
-        "A generic estimated interval can be misapplied if a laboratory's method does not define the same lower/upper semantics; v2 therefore requires explicit limit-kind references and remains non-inferential."
+        "A generic estimated interval can be misapplied if a laboratory's method does not define the same lower/upper semantics; v2 therefore requires explicit limit-kind references and remains non-inferential.",
+        "A missing public plan does not prove non-submission; approval, publication, implementation and monitoring-data access are independent milestones and must not be inferred from one another."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",
@@ -877,7 +880,8 @@
         "No potability, legal-compliance or automated public-alert decision is emitted by the measurement validator.",
         "No interval-estimated result requiring multiple detection/quantitation limits enters trend analysis under the single-limit v1 schema.",
         "Track the 2026-12-01 annual plan submission separately from the 2027-09-01 groundwater nitrate-vulnerable-zone designation duty; mark each only from its own official evidence.",
-        "V2 preserves every declared method-specific reporting limit and rejects duplicate/missing limit references, reversed intervals, out-of-interval estimates and censored-value substitution."
+        "V2 preserves every declared method-specific reporting limit and rejects duplicate/missing limit references, reversed intervals, out-of-interval estimates and censored-value substitution.",
+        "Annual-plan lifecycle records keep five milestones independent; missing evidence remains not_verified; public-release deadlines and legal-compliance conclusions are never invented."
       ],
       "last_reviewed": "2026-11-28"
     },

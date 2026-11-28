@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "record_id": "opaque-plan-2027",
+  "as_of": "2026-11-28",
+  "due_date": "2026-12-01",
+  "public_release_deadline": null,
+  "legal_compliance_conclusion": "not_assessed",
+  "milestones": {
+    "submission": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "ministerial_approval": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "public_release": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "implementation": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "monitoring_data_access": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    }
+  },
+  "source": {
+    "publisher": "Legislative Herald of Georgia",
+    "instrument": "Government Decree No.447/2026",
+    "articles": [
+      "3(2)(a-c)",
+      "4",
+      "6",
+      "7"
+    ],
+    "url": "https://matsne.gov.ge/ka/document/view/7000572",
+    "accessed_at": "2026-11-28",
+    "annex_url": "https://matsne.gov.ge/ka/document/download/7000572/0/1",
+    "annex_payload_status": "not_retrieved",
+    "annex_byte_length_reported": 46049,
+    "annex_mime_type_reported": "application/msword",
+    "annex_sha256": null
+  },
+  "interpretation_limits": [
+    "Article 3(2)(a) sets a 1 December submission-to-Minister deadline; it does not state a public-release deadline.",
+    "Ministerial approval is a separate event and is not inferred from a reported submission.",
+    "Public release and monitoring-data access are recorded separately from submission and approval.",
+    "Implementation requires its own dated monitoring evidence; an approved or published plan is not proof of execution.",
+    "No submission receipt, approval instrument, public plan or execution record was verified as of 2026-11-28; this is not evidence of non-submission.",
+    "The official 46,049-byte Annex attachment is listed but its payload was not retrieved or hashed; no Annex-specific schedule is operationalized."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "exact_site_coordinates_included": false,
+    "raw_sample_records_included": false
+  }
+}
