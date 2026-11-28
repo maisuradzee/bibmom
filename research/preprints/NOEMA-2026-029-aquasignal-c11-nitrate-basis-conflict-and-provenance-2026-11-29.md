@@ -5,7 +5,7 @@
 - **Date / last updated:** 2026-11-29
 - **Research stream:** NOEMA-2026-006 (AquaSignal)
 - **Pillars:** DISCOVERY, RESEARCH, INNOVATION
-- **Evidence labels:** FACT / REPRODUCED RESULT (synthetic conversion fixture) / INFERENCE / HYPOTHESIS / UNTESTED IDEA
+- **Evidence labels:** FACT / INFERENCE / HYPOTHESIS / UNTESTED IDEA
 
 ## Research question
 
@@ -43,16 +43,16 @@ The factor is rounded. Preserve source-native values and do not use converted ro
 
 Government Decree №58/2014 lists, for water within its scope, nitrate at 50 mg/L as NO3- and nitrite at 0.2 mg/L as NO2-. Its scope contains exclusions. The WHO combined nitrate-plus-nitrite ratio must not be silently imported as a Georgian legal pass/fail rule; legal interpretation remains separate.
 
-### REPRODUCED RESULT — synthetic conversion provenance
+### SOFTWARE VALIDATION — synthetic unit tests (not a standalone research reproduction)
 
-A deterministic unit test uses a synthetic groundwater value of 45 mg/L as NO3:
+A deterministic software regression test uses a synthetic groundwater value of 45 mg/L as NO3:
 - source measurement remains 45 mg/L, basis NO3;
 - converted measurement is 10.170 mg/L, basis NO3-N;
 - factor is 0.226;
 - operation is multiply;
 - factor source ID is WHO-GDWQ-2026-NITRATE-FACTOR-0.226.
 
-The returned immutable conversion result retains both source and converted measurements. This is a synthetic software test, not a Georgian sample result or independent laboratory replication.
+The returned immutable conversion result retains both source and converted measurements. The test checks the arithmetic and provenance contract only. Because this run does not commit a separately hashed frozen input/output bundle or an independent-device rerun, this software test is **not** labelled REPRODUCED RESULT under the NOEMA research standard; it is not a Georgian sample result or independent laboratory replication.
 
 ### INFERENCE
 
@@ -70,7 +70,8 @@ Request an official, versioned C11 data dictionary or written NEA clarification 
 
 - **Source review:** read the official C11 page sections for groundwater chart/table, threshold paragraph, general unit specification, period and sampling metadata.
 - **Code:** `noema_core/water_chemistry.py`.
-- **Tests:** `tests/test_aquasignal_nitrate_unit_crosswalk.py`.
+- **Tests:** `tests/test_aquasignal_nitrate_unit_crosswalk.py`; focused command: `python -m unittest discover -s tests -p test_aquasignal_nitrate_unit_crosswalk.py`.
+- **Evidence boundary:** CI confirms regression-test execution; no separate frozen-result digest or independent replication is claimed.
 - **Conversion:** Decimal arithmetic using the WHO-published rounded factor 0.226.
 - **No raw samples:** no station-level values, coordinates or private records were used.
 - **No threshold classification:** no potability, exposure, legal-compliance or operational alert is produced.

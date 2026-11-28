@@ -2355,6 +2355,69 @@
         "Independent emergency-management, hydrometeorological, privacy and survey-methodology review remains outstanding.",
         "Receipt basis and clock synchronization are caller-declared and are not independently authenticated by the prototype."
       ]
+    },
+    {
+      "id": "NOEMA-2026-029",
+      "title": "AquaSignal — WiseGeorgia C11 nitrate reporting-basis conflict and provenance-preserving conversion",
+      "date": "2026-11-29",
+      "category": "water-quality data provenance / nitrate reporting basis / conversion integrity",
+      "summary": "WiseGeorgia C11-ის ერთსა და იმავე ოფიციალურ გვერდზე მიწისქვეშა წყლების დიაგრამა და ზღვარი ნიტრატს ასახელებს mg NO3/L-ით, ხოლო ზოგადი ერთეულების სექცია — mg NO3-N/L-ით. კონფლიქტი აღირიცხა როგორც unresolved; არც ერთი საფუძველი არ აირჩა ავტომატურად. AquaSignal-ს დაემატა provenance-preserving Decimal conversion result, რომელიც ინარჩუნებს წყაროსა და გარდაქმნილ მნიშვნელობებს, საფუძვლებს, ფაქტორს, ოპერაციას და ფაქტორის წყაროს ID-ს. WHO-ის 0.226 ფაქტორი დამრგვალებულია; რეალური სინჯები, მიმდინარე ექსპოზიცია, potability ან სამართლებრივი შესაბამისობა არ შეფასებულა.",
+      "file": "research/preprints/NOEMA-2026-029-aquasignal-c11-nitrate-basis-conflict-and-provenance-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "C11 — Nutrients in freshwater of Georgia",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia",
+            "National Environmental Agency"
+          ],
+          "citation": "WiseGeorgia C11 indicator; published/last updated June 2020; groundwater chart/table and threshold use mg NO3/L, while the general unit specification states mg NO3-N/L for rivers, lakes and groundwater; accessed 2026-11-29.",
+          "url": "https://wis.mepa.gov.ge/Wis/C11?Id=2122",
+          "type": "primary_official_indicator",
+          "publication_date": "2020-06",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Guidelines for drinking-water quality: fourth edition incorporating the first, second and third addenda — chemical fact sheets",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO consolidated edition published 2026-06-17; nitrate/nitrite chemical fact sheet, printed pp. 466–472, assessment date 2016; 1 mg/L as nitrate ion equals 0.226 mg/L as nitrate-nitrogen.",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/dwq-guidelines-4/gdwq_4ed_with_third-addenda_chemical-fact-sheets.pdf",
+          "type": "primary_international_guidance",
+          "publication_date": "2026-06-17",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Government of Georgia Decree №58/2014 — Drinking Water Technical Regulation",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "2014-01-15; Article 1 scope/exclusions and Article 2/Table 4: nitrate 50 mg/L as NO3- and nitrite 0.2 mg/L as NO2- for water within scope.",
+          "url": "https://www.matsne.gov.ge/ka/document/view/2196792",
+          "type": "primary_legal_act",
+          "publication_date": "2014-01-15",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "evidence_status": "FACT for source-page statements and published conversion factor; INFERENCE for fail-closed handling; deterministic unit tests are software validation only, not a standalone REPRODUCED_RESULT.",
+        "type": "primary-source section-by-section metadata audit plus provenance-preserving Decimal conversion contract",
+        "input": "public WiseGeorgia C11 page metadata and synthetic unit-test values only; no station-level observations or coordinates",
+        "code": "noema_core/water_chemistry.py",
+        "test": "tests/test_aquasignal_nitrate_unit_crosswalk.py",
+        "result": "groundwater basis conflict recorded as unresolved; synthetic regression tests verify that a 45 mg/L as NO3 input converts to 10.170 mg/L as NO3-N with factor 0.226 while retaining source and converted measurements, operation and factor-source ID; no frozen-result digest or independent replication is claimed",
+        "boundary": "does not resolve the source conflict, ingest real samples, estimate current exposure, classify potability or make Georgian legal-compliance decisions"
+      },
+      "limitations": [
+        "The official C11 page contains contradictory groundwater reporting-basis statements; NEA data-dictionary clarification is still required.",
+        "The WHO conversion factor 0.226 is rounded and must not be used to increase precision or as the sole basis for near-threshold legal decisions.",
+        "The groundwater indicator period is 2016-2017 and is historical aggregate evidence, not a 2026 exposure estimate.",
+        "No raw sample values, exact station coordinates, private well-register data or personal data were used.",
+        "The conversion helper preserves a caller-declared source basis but does not authenticate or resolve that basis.",
+        "WHO guidance, Georgian drinking-water regulation and surface-water ecological thresholds remain separate regimes."
+      ]
     }
   ]
 }

@@ -1,3 +1,20 @@
+## NOEMA Run 69 — C11 nitrate-basis conflict and public URL credential guard
+
+**Date:** 2026-11-29  
+**Starting Main:** `46ccfc8abcc66bdcd44784223482274c535cf69d`  
+**Main after PR #351 and PR #352:** `a49fcfec9c2340dac7aeeba38d6a92c8ad2ee050`  
+**Portfolio:** 4 active streams; 25 Preliminary / 0 Published after this run's catalogue update.
+
+- **AquaSignal / NOEMA-2026-029:** the official WiseGeorgia C11 page's groundwater chart/table and threshold use mg NO3/L, while its general unit specification says mg NO3-N/L for groundwater too. The conflict is recorded as unresolved; no automatic basis selection or threshold comparison is allowed. Added a provenance-preserving Decimal conversion result that retains source/converted values, bases, rounded factor, operation and factor-source ID. Synthetic only; no sample-level or current-exposure result. [PR #351](https://github.com/maisuradzee/bibmom/pull/351).
+- **NOEMA-007:** public warning-source URLs now reject credential-like query parameter names after NFKC normalization and bounded percent-decoding, plus user-info, invalid ports, fragments, control characters and excessive query fields. This is metadata hygiene, not source authentication or SSRF protection. [PR #352](https://github.com/maisuradzee/bibmom/pull/352).
+- **NOEMA-005:** frozen CPU-thread reproductions passed CI; no new bare-metal x86-64 or physical ARM64 experiment was run.
+- **INFRA-001:** 39 open PRs and 0 open Issues. PR #323 and #291 remain Draft/diverged; repository rulesets are empty and branch-protection API access is denied to this integration. Owner action is still required.
+- **Research catalogue:** 25 Preliminary / 0 Published; all four portfolio streams reviewed 2026-11-29.
+
+See [Run 69 full audit](docs/run-audits/2026-11-29-run-69.md).
+
+---
+
 ## NOEMA Run 68 — warning receipt and impact-window timing contract
 
 **Date:** 2026-11-29  
