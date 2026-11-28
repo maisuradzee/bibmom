@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-OPENMP-OVERSUBSCRIPTION-RUN70",
+  "run_date": "2026-11-29",
+  "evidence_status": "REPRODUCED_RESULT",
+  "raw_report": {
+    "path": "data/noema-005/raw/run70-openmp-raw-2026-11-29.json.gz",
+    "artifact_bytes": 6263,
+    "artifact_sha256": "8ae856979af253596893508209f075d36a5c6739bc7529cd486867499ffec6c0",
+    "encoding": "gzip(JSON)",
+    "raw_bytes": 19094,
+    "raw_sha256": "bfa427f8787ba3b1c2f7ff6f75f45217a1ee9584f8513a514de3898e17c32d47"
+  },
+  "source": {
+    "path": "scripts/noema005_run70_openmp_oversubscription.c",
+    "sha256": "e7506acbc6902090121e19a94cb89bebf28bdbbc9eb98807bbda193120927b92"
+  },
+  "runner": {
+    "path": "scripts/run_noema005_run70_openmp_oversubscription.sh",
+    "sha256": "eec162c039b763eb243f169dd81a8b224470a9151e1a890f945153b0a8e31ca2"
+  },
+  "environment": {
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "compiler_flags": [
+      "-std=c11",
+      "-O2",
+      "-fopenmp",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "machine_architecture": "x86_64",
+    "operating_system": "Linux container",
+    "python_version": "3.13.5",
+    "openmp_version": 201511,
+    "visible_cpu_count": 5,
+    "cpuset_cpu_count": 5,
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_cpu_quota_cores": 4,
+    "virtualization_detected": true,
+    "bare_metal_verified": false,
+    "host_name_persisted": false,
+    "exact_cpu_ids_persisted": false
+  },
+  "protocol": {
+    "repeat_count": 250000,
+    "elements_per_layout": 750000,
+    "exact_sum": 250000,
+    "input_storage_bytes": 0,
+    "layouts": [
+      "triplet_order",
+      "grouped_cancellation"
+    ],
+    "warmups": 2,
+    "measured_repetitions_per_case": 20,
+    "requested_workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "thread_clock": "CLOCK_THREAD_CPUTIME_ID summed over OpenMP workers",
+    "process_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "wall_clock": "CLOCK_MONOTONIC",
+    "serial_thread_clock_note": "Serial cases store process CPU elapsed as a single-thread proxy; do not compare these values to the OpenMP worker-thread sum."
+  },
+  "input_hashes_sha256": {
+    "triplet_order": "3146f2605b0cc09a64f184ab91ac9e447d71fed9741a93c03fa3fccabea7c3ee",
+    "grouped_cancellation": "58816adf6816c463804604dc3004ecc81060492d9e9f8861bd4e8d9c65f457aa"
+  },
+  "memory": {
+    "process_peak_rss_kib": 896,
+    "measurement_scope": "One process-wide high-water mark for the whole benchmark; values are generated on the fly.",
+    "gnu_time_peak_rss_kib": 896
+  },
+  "summary": {
+    "case_count": 20,
+    "measured_run_count": 400,
+    "openmp_naive_correct_runs": 0,
+    "openmp_neumaier_correct_runs": 160,
+    "all_requested_threads_observed": true,
+    "oversubscription_vs_four_workers": {
+      "triplet_order": {
+        "openmp_naive_partials": {
+          "four_worker_median_wall_ns": 306768,
+          "eight_worker_median_wall_ns": 401472,
+          "eight_over_four_wall_ratio": 1.308715381,
+          "four_worker_median_speedup_vs_serial": 3.101089423,
+          "eight_worker_median_speedup_vs_serial": 2.369564541,
+          "eight_worker_actual_threads_min": 8,
+          "eight_worker_actual_threads_max": 8
+        },
+        "openmp_neumaier_state": {
+          "four_worker_median_wall_ns": 762326,
+          "eight_worker_median_wall_ns": 928491,
+          "eight_over_four_wall_ratio": 1.217971052,
+          "four_worker_median_speedup_vs_serial": 2.066019612,
+          "eight_worker_median_speedup_vs_serial": 1.696280847,
+          "eight_worker_actual_threads_min": 8,
+          "eight_worker_actual_threads_max": 8
+        }
+      },
+      "grouped_cancellation": {
+        "openmp_naive_partials": {
+          "four_worker_median_wall_ns": 255588,
+          "eight_worker_median_wall_ns": 532767,
+          "eight_over_four_wall_ratio": 2.084475797,
+          "four_worker_median_speedup_vs_serial": 2.704498459,
+          "eight_worker_median_speedup_vs_serial": 1.297445225,
+          "eight_worker_actual_threads_min": 8,
+          "eight_worker_actual_threads_max": 8
+        },
+        "openmp_neumaier_state": {
+          "four_worker_median_wall_ns": 318645,
+          "eight_worker_median_wall_ns": 668948,
+          "eight_over_four_wall_ratio": 2.099351943,
+          "four_worker_median_speedup_vs_serial": 3.320946508,
+          "eight_worker_median_speedup_vs_serial": 1.581891268,
+          "eight_worker_actual_threads_min": 8,
+          "eight_worker_actual_threads_max": 8
+        }
+      }
+    }
+  },
+  "limitations": [
+    "One managed Linux x86-64 container only; no bare-metal or independent physical-host replication.",
+    "The cgroup CPU quota is four cores while eight OpenMP workers are requested; results describe oversubscription in this container only.",
+    "No CPU affinity pinning, NUMA control, frequency control or hardware performance counters were available.",
+    "Only two deterministic synthetic cancellation layouts and naive/Neumaier reduction strategies were tested.",
+    "Values are generated on the fly; this is not a resident-array memory-bandwidth benchmark.",
+    "Process peak RSS is a whole-process high-water mark, not per-method or per-thread memory.",
+    "Twenty repetitions support descriptive medians only; they do not establish a portable performance guarantee.",
+    "Serial thread_cpu_sum fields are process-clock proxies; only OpenMP cases sum CLOCK_THREAD_CPUTIME_ID worker clocks."
+  ]
+}
