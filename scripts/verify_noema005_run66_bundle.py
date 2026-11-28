@@ -115,6 +115,17 @@ def validate_raw_report(raw: dict[str, Any], manifest: dict[str, Any]) -> None:
         raise ValueError("manifest naive accuracy count does not match raw report")
     if not summary["all_requested_threads_observed"]:
         raise ValueError("manifest says requested thread counts were not observed")
+    threshold = manifest["environment"]["cgroup_cpu_quota_cores"] + 0.25
+    serial_cases = [case for case in cases if case["method"].startswith("serial_")]
+    serial_outliers = sum(value / wall > threshold for case in serial_cases for value, wall in zip(case["process_cpu_samples_ns"], case["wall_samples_ns"]))
+    process_outliers = sum(value / wall > threshold for case in openmp for value, wall in zip(case["process_cpu_samples_ns"], case["wall_samples_ns"]))
+    thread_outliers = sum(value / wall > threshold for case in openmp for value, wall in zip(case["thread_cpu_sum_samples_ns"], case["wall_samples_ns"]))
+    if summary["serial_outlier_samples_above_quota_plus_0_25"] != serial_outliers:
+        raise ValueError("serial timing-outlier count does not reproduce")
+    if summary["openmp_process_outlier_samples_above_quota_plus_0_25"] != process_outliers:
+        raise ValueError("OpenMP process-clock outlier count does not reproduce")
+    if summary["openmp_thread_outlier_samples_above_quota_plus_0_25"] != thread_outliers:
+        raise ValueError("OpenMP thread-clock outlier count does not reproduce")
     for layout in ("triplet_order", "grouped_cancellation"):
         actual = by_key[(layout, "openmp_neumaier_state", 4)]["speedup_vs_matching_serial"]
         if not math.isclose(summary["four_thread_neumaier_speedup_vs_serial"][layout], actual, rel_tol=2e-5, abs_tol=2e-5):
