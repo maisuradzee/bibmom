@@ -67,8 +67,8 @@
       "status": "positive_within_bounds",
       "metric_label": "device_delivery_to_impact_not_human_receipt",
       "receipt_basis": "device_delivery",
-      "human_receipt_established": false,
-      "receipt_evidence_status": "caller_declared_not_independently_authenticated"
+      "receipt_evidence_status": "caller_declared_not_independently_authenticated",
+      "human_receipt_claimed_by_record": false
     },
     "human_receipt_inferred_from_device_delivery": false,
     "actionability_inference_permitted": false,
