@@ -34,7 +34,9 @@
         "publication_month",
         "last_updated_month",
         "declared_update_frequency",
-        "accessed_at"
+        "accessed_at",
+        "related_indicator_listing_date",
+        "related_indicator_listing_date_semantics"
       ],
       "properties": {
         "publisher": {
@@ -63,6 +65,14 @@
         "accessed_at": {
           "type": "string",
           "format": "date"
+        },
+        "related_indicator_listing_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "related_indicator_listing_date_semantics": {
+          "type": "string",
+          "minLength": 30
         }
       }
     },
