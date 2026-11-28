@@ -232,5 +232,47 @@ class ActionReadinessTests(unittest.TestCase):
         self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
 
 
+    def test_probability_sampling_label_does_not_authorize_population_estimates(self):
+        record = synthetic_record()
+        record["survey"]["sampling_method"] = "probability"
+        result = compute_action_readiness_metrics(record)
+        design = result["survey_design_interpretation"]
+        self.assertEqual(design["sampling_method_declared"], "probability")
+        self.assertEqual(design["sampling_method_evidence_status"], "caller_declared_not_independently_verified")
+        self.assertFalse(design["population_estimate_permitted"])
+        self.assertEqual(design["weighting_status"], "not_supplied")
+        for metric in result["survey_metrics"].values():
+            self.assertEqual(metric["estimate_type"], "unweighted_observed_sample_fraction")
+            self.assertEqual(metric["estimate_scope"], "observed_respondent_subset_only")
+            self.assertFalse(metric["population_estimate_permitted"])
+
+    def test_convenience_sample_is_explicitly_descriptive_only(self):
+        record = synthetic_record()
+        record["survey"]["sampling_method"] = "convenience"
+        result = compute_action_readiness_metrics(record)
+        self.assertFalse(result["survey_design_interpretation"]["population_estimate_permitted"])
+        self.assertIn("convenience sample remains descriptive", result["survey_design_interpretation"]["interpretation_note"])
+
+    def test_endpoint_confirmation_rate_is_not_human_reach(self):
+        result = compute_action_readiness_metrics(synthetic_record())
+        endpoint = result["channel_delivery_confirmation"][0]
+        self.assertEqual(endpoint["metric_type"], "endpoint_delivery_confirmation")
+        self.assertFalse(endpoint["human_reach_inference_permitted"])
+        self.assertEqual(endpoint["denominator_unit"], "message_endpoints_not_people")
+
+    def test_missing_survey_has_unknown_design_interpretation_not_zero(self):
+        record = synthetic_record()
+        record["survey"] = None
+        result = compute_action_readiness_metrics(record)
+        self.assertIsNone(result["survey_metrics"])
+        self.assertIsNone(result["survey_design_interpretation"])
+
+    def test_unhashable_sampling_method_is_rejected_as_validation_error(self):
+        record = synthetic_record()
+        record["survey"]["sampling_method"] = []
+        with self.assertRaisesRegex(ActionReadinessValidationError, "unsupported survey sampling_method"):
+            validate_action_readiness_record(record)
+
+
 if __name__ == "__main__":
     unittest.main()
