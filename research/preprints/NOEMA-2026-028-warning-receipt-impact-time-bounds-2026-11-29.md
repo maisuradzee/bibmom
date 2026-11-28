@@ -24,13 +24,13 @@ How can an event-level warning evaluation distinguish warning issuance, device d
 
 ## მოკლე შეჯამება
 
-WMO's 2024 risk-knowledge handbook treats hazard speed of onset and the time window between warning and impact as inputs to defining an opportunity for early action. UNDRR defines early warning as enabling timely action in advance of hazardous events. A peer-reviewed 2021 flood-warning study distinguishes alert lead time from emergency-warning lead time using the time between warning issuance and predicted impact. These sources support tracking the timing chain, but do not establish that a positive lead-time interval guarantees action.
+UNDRR and CIMA Research Foundation's 2024 risk-knowledge handbook, hosted on the WMO website treats hazard speed of onset and the time window between warning and impact as inputs to defining an opportunity for early action. UNDRR defines early warning as enabling timely action in advance of hazardous events. A peer-reviewed 2021 flood-warning study distinguishes alert lead time from emergency-warning lead time using the time between warning issuance and predicted impact. These sources support tracking the timing chain, but do not establish that a positive lead-time interval guarantees action.
 
 NOEMA adds a synthetic-only contract with separate timestamps and explicit evidence bases. It computes conservative lead-time bounds from timestamp intervals and clock uncertainty. Device-delivery evidence is labelled as device delivery, not human receipt. Forecast impact windows remain distinct from observed onset intervals. No real Georgian or other event data were used.
 
 ## მტკიცებულების ეტიკეტები
 
-- **FACT:** WMO's 2024 Handbook on the use of Risk Knowledge for Multi-Hazard Early Warning Systems describes hazard temporal characterization, including speed of onset and the time lag between precursor signs and impact; it says the potential window between warning and impact informs early-action planning.
+- **FACT:** The 2024 Handbook on the use of Risk Knowledge for Multi-Hazard Early Warning Systems is credited to UNDRR and CIMA Research Foundation and hosted on WMO's website describes hazard temporal characterization, including speed of onset and the time lag between precursor signs and impact; it says the potential window between warning and impact informs early-action planning.
 - **FACT:** UNDRR defines an early warning system as an integrated system that enables people and institutions to take timely action before hazardous events; it identifies risk knowledge, detection/forecasting, warning dissemination and preparedness/response as interrelated elements.
 - **FACT:** Kuller et al. (2021) distinguish flood alerts and emergency warnings partly by lead time between warning issuance and predicted impact.
 - **REPRODUCED RESULT:** the committed synthetic fixture reproduces exact lower/upper lead-time bounds. The fixture's device-delivery receipt remains labelled device delivery, not human receipt; actionability and population inference are disabled.
@@ -40,9 +40,9 @@ NOEMA adds a synthetic-only contract with separate timestamps and explicit evide
 
 ## წყაროები და არსებული ცოდნა
 
-1. **Official guidance:** WMO / CIMA Foundation, Handbook on the use of Risk Knowledge for Multi-Hazard Early Warning Systems, 2024-09-17. https://public.wmo.int/files/handbook-use-of-risk-knowledge-multi-hazard-early-warning-systems
+1. **Official guidance:** United Nations Office for Disaster Risk Reduction and CIMA Research Foundation (2024). Handbook on the Use of Risk Knowledge for Multi-Hazard Early Warning Systems. WMO-hosted publication page dated 2024-09-17. https://public.wmo.int/files/handbook-use-of-risk-knowledge-multi-hazard-early-warning-systems
 2. **Official definition:** UNDRR, Definition: Early warning system. https://www.undrr.org/terminology/early-warning-system
-3. **Peer-reviewed:** Kuller, M., et al. (2021). Creating effective flood warnings: A framework from a critical review. Journal of Hydrology, 602, 126708. https://doi.org/10.1016/j.jhydrol.2021.126708
+3. **Peer-reviewed:** Kuller, M., Schoenholzer, K., & Lienert, J. (2021). Creating effective flood warnings: A framework from a critical review. Journal of Hydrology, 602, 126708. https://doi.org/10.1016/j.jhydrol.2021.126708
 
 The WMO handbook states that hazard temporal characterization and the window of opportunity between warning and impact are relevant to early-action planning. The UNDRR definition describes the end-to-end, people-centred system. Kuller et al. support the distinction between warning issuance and predicted impact. None of these sources licenses NOEMA to infer actual human receipt or protective action from a delivery timestamp.
 
@@ -126,7 +126,7 @@ The frozen synthetic fixture and its expected bounds are checked by the dedicate
 
 ## წყაროები
 
-- WMO / CIMA Foundation (2024-09-17): https://public.wmo.int/files/handbook-use-of-risk-knowledge-multi-hazard-early-warning-systems
+- UNDRR and CIMA Research Foundation (2024; WMO-hosted page dated 2024-09-17): https://public.wmo.int/files/handbook-use-of-risk-knowledge-multi-hazard-early-warning-systems
 - UNDRR, Early warning system: https://www.undrr.org/terminology/early-warning-system
 - Kuller et al. (2021), Journal of Hydrology 602, 126708: https://doi.org/10.1016/j.jhydrol.2021.126708
 
