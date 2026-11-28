@@ -182,12 +182,13 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
     validate_warning_timing_record(record)
     warning = record["warning"]
     impact = record["impact"]
+    human_receipt_claimed = warning["receipt_basis"] == "human_acknowledged"
     if record["clock"]["synchronization_status"] != "verified":
         return {
             "status": "not_estimable_clock_synchronization_unverified",
             "issue_to_impact": None,
             "receipt_to_impact": None,
-            "human_receipt_claimed_by_record": False,
+            "human_receipt_claimed_by_record": human_receipt_claimed,
             "human_receipt_independently_authenticated": False,
             "clock_synchronization_evidence_status": "caller_declared_not_independently_authenticated",
             "actionability_inference_permitted": False,
@@ -198,7 +199,10 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
             "status": "not_estimable_impact_time_unknown",
             "issue_to_impact": None,
             "receipt_to_impact": None,
-            "human_receipt_established": False,
+            "human_receipt_claimed_by_record": human_receipt_claimed,
+            "human_receipt_independently_authenticated": False,
+            "clock_synchronization_evidence_status": "caller_declared_not_independently_authenticated",
+            "human_receipt_inferred_from_device_delivery": False,
             "actionability_inference_permitted": False,
             "population_inference_permitted": False,
         }
@@ -211,7 +215,6 @@ def compute_warning_timing_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
 
     receipt_metric = None
     receipt_basis = warning["receipt_basis"]
-    human_receipt_claimed = receipt_basis == "human_acknowledged"
     if warning["receipt_at_utc"] is not None:
         receipt = _timestamp(warning["receipt_at_utc"], "warning.receipt_at_utc")
         receipt_earliest, receipt_latest = _time_bounds(receipt, warning["receipt_uncertainty_seconds"])
