@@ -33,7 +33,7 @@ def record():
     return value
 
 
-def milestone(status="reported", event_date="2026-11-30", evidence_ref="opaque-evidence-001",
+def milestone(status="reported", event_date="2026-11-27", evidence_ref="opaque-evidence-001",
               source_sha256=None, authority_name=None):
     return {
         "status": status,
