@@ -1,3 +1,18 @@
+## NOEMA Run 66 — biota/sediment transition and native OpenMP reduction
+
+**Date:** 2026-11-28  
+**Final Main:** `dde41f241c899b99fb0abea732f79e85b7febebd`  
+**Portfolio:** 4 active streams; **22 Preliminary / 0 Published**.
+
+- **AquaSignal / NOEMA-2026-025:** added a metadata-only tracker for Decree №447/2026 Articles 7(3)–(5). It separates the five Article 7(5) programme elements from the actual monitoring-start milestone. Article 7(4) sets 2028-01-01 for the start of monitoring substances requiring biota and bottom-sediment matrices. All programme elements and the start milestone remain `not_verified`; no NEA programme or site/substance/frequency list was retrieved. [PR #344](https://github.com/maisuradzee/bibmom/pull/344).
+- **NOEMA-005 / NOEMA-2026-026:** native C11/OpenMP benchmark: 16 cases, 320 repetitions, two synthetic cancellation layouts and 1/2/4 workers. Neumaier state merge matched the exact fixture result in 120/120 OpenMP runs; naive scalar partials in 0/120. Four-worker median speedups were 2.018x and 1.689x versus matching serial Neumaier, but only on one managed virtualized x86-64 host with a four-core quota. No bare-metal or ARM64 replication. [PR #345](https://github.com/maisuradzee/bibmom/pull/345).
+- **INFRA-001 audit:** GitHub reports `main.protected=false`, `protection.enabled=false`, and no repository rulesets. Main therefore has no active branch-protection/ruleset gate. Draft #323 is 1 ahead / 72 behind; Draft #291 is 11 ahead / 116 behind; neither has reviews and neither was merged. Owner/admin action is needed to enable PR-only protection and required quality checks; this connected tool set cannot change repository protection settings.
+- **NOEMA-007:** reviewed; no authorized Georgian warning-event/after-action dataset was available, so no new population estimate or public aggregate was produced.
+- Exact-head CI: #344 [1,041 passed / 1 skipped](https://github.com/maisuradzee/bibmom/actions/runs/46180512991); #345 [1,050 passed / 1 skipped](https://github.com/maisuradzee/bibmom/actions/runs/46181839654). Main Quality CI [1,050 passed / 1 skipped](https://github.com/maisuradzee/bibmom/actions/runs/46181937828) and GitHub Pages deployment [succeeded](https://github.com/maisuradzee/bibmom/actions/runs/46181937848) for the exact Main SHA.
+- No research was promoted to Published; independent peer/editorial review remains required.
+
+See [Run 66 full audit](docs/run-audits/2026-11-28-run-66.md).
+
 ## NOEMA Run 65 — annual-plan lifecycle evidence and two-phase survey dispositions
 
 **Date:** 2026-11-28  
