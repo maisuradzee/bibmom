@@ -88,6 +88,8 @@ class Noema007WarningTimingTests(unittest.TestCase):
         result = compute_warning_timing_metrics(record)
         self.assertEqual(result["status"], "not_estimable_clock_synchronization_unverified")
         self.assertIsNone(result["receipt_to_impact"])
+        self.assertFalse(result["human_receipt_independently_authenticated"])
+        self.assertEqual(result["clock_synchronization_evidence_status"], "caller_declared_not_independently_authenticated")
 
     def test_interval_crossing_zero_is_indeterminate(self):
         record = copy.deepcopy(FIXTURE["record"])
