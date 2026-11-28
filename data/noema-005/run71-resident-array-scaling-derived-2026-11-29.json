@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-032",
+  "source": {
+    "manifest_path": "data/noema-005/run71-resident-array-manifest-2026-11-29.json",
+    "raw_path": "data/noema-005/raw/run71-resident-array-raw-2026-11-29.json.gz",
+    "raw_sha256": "f9848fcb0c0bda1782075428dc7c0a536536e4f0bc476cf85e4577ed1995c777",
+    "source_sha256": "bc3750633de3fd186d3cd3dedb5e3b97037d91bd5b05180349c5bd71fff32d29",
+    "runner_sha256": "6236710254f7ca4c50d4df159b26b7cb74c19821188968d5173eb3ebd558338a",
+    "input_spec_sha256": "b62a31fb0e443d0a24d31376d5096174d1428981f6ca763eb4626e267843bb6c"
+  },
+  "method": "ratio_8_over_4 = median_wall_ns(requested_workers=8) / median_wall_ns(requested_workers=4); rounded to six decimal places with decimal ROUND_HALF_UP",
+  "comparisons": [
+    {
+      "layout": "interleaved_cancellation",
+      "method": "openmp_naive",
+      "workers_4_median_wall_ns": 2987210,
+      "workers_8_median_wall_ns": 2960600,
+      "ratio_8_over_4": 0.991092,
+      "direction": "8_worker_lower_median"
+    },
+    {
+      "layout": "interleaved_cancellation",
+      "method": "openmp_neumaier_full_state",
+      "workers_4_median_wall_ns": 4994772,
+      "workers_8_median_wall_ns": 5083946,
+      "ratio_8_over_4": 1.017853,
+      "direction": "8_worker_higher_median"
+    },
+    {
+      "layout": "grouped_cancellation",
+      "method": "openmp_naive",
+      "workers_4_median_wall_ns": 2898261,
+      "workers_8_median_wall_ns": 2900511,
+      "ratio_8_over_4": 1.000776,
+      "direction": "8_worker_higher_median"
+    },
+    {
+      "layout": "grouped_cancellation",
+      "method": "openmp_neumaier_full_state",
+      "workers_4_median_wall_ns": 5373064,
+      "workers_8_median_wall_ns": 5294421,
+      "ratio_8_over_4": 0.985363,
+      "direction": "8_worker_lower_median"
+    }
+  ],
+  "conclusion": {
+    "directions_mixed": true,
+    "consistent_8_worker_advantage": false,
+    "interpretation": "Two of four descriptive comparisons have a lower eight-worker median and two have a higher eight-worker median. This single KVM host result does not support a general eight-worker advantage or a portable worker-count policy."
+  },
+  "limitations": [
+    "Derived from the frozen Run 71 manifest; no new benchmark run was performed.",
+    "One managed x86-64 KVM host with a four-CPU cgroup quota.",
+    "Ten measured repetitions per configuration; no confidence intervals or inferential test.",
+    "Only two synthetic cancellation layouts and two OpenMP reduction methods.",
+    "No DRAM counters, CPU-frequency controls, NUMA controls or independent-host replication."
+  ]
+}

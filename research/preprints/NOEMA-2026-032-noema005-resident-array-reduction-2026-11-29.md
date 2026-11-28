@@ -76,3 +76,21 @@ One managed KVM host; no bare-metal x86-64 or physical ARM64 replication; one fo
 ## Next step
 
 Repeat on independently administered bare-metal x86-64 and physical ARM64 hosts; add Pairwise, Binned and exact/superaccumulator implementations; record RSS, native memory and DRAM counters; obtain independent reproduction before any production algorithm change.
+
+
+## Run 72 derived scaling audit — eight workers versus four (2026-11-29)
+
+**REPRODUCED RESULT:** a deterministic re-analysis of the frozen Run 71 manifest compares the median wall time at eight workers with the median at four workers for both OpenMP methods and both cancellation layouts. No new benchmark run was performed.
+
+| Layout | Method | 4-worker median (ns) | 8-worker median (ns) | 8/4 ratio |
+|---|---|---:|---:|---:|
+| Interleaved cancellation | OpenMP naive | 2,987,210 | 2,960,600 | 0.991092 |
+| Interleaved cancellation | OpenMP Neumaier full-state | 4,994,772 | 5,083,946 | 1.017853 |
+| Grouped cancellation | OpenMP naive | 2,898,261 | 2,900,511 | 1.000776 |
+| Grouped cancellation | OpenMP Neumaier full-state | 5,373,064 | 5,294,421 | 0.985363 |
+
+**INFERENCE:** the direction is mixed: two comparisons have a lower eight-worker median and two have a higher eight-worker median. This single managed KVM host therefore does not support a general eight-worker advantage or a portable worker-count policy. The small differences are descriptive only; ten repetitions per configuration and no confidence intervals do not establish statistical significance.
+
+The derived JSON is produced by scripts/analyze_noema005_run71_scaling.py after the original raw artifact, source, runner, input specification, manifest and schemas pass the existing Run 71 verifier. The derived output and its schema are frozen separately. No production reduction code or default worker policy changed.
+
+**NEXT:** physical x86-64 and ARM64 runs, Pairwise/Binned/Exact alternatives, memory/DRAM counters, at least 20 repetitions per configuration and independent-host reproduction.
