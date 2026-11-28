@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-016",
+  "source": {
+    "title": "Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (sixth cycle)",
+    "publisher": "Government of Georgia",
+    "hosted_by": "UNECE / WHO Europe Protocol on Water and Health reporting system",
+    "submitted_date": "2025-04-01",
+    "generated_date": "2025-04-11",
+    "reference_period": "2022-2024",
+    "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
+    "pages": [
+      54,
+      55,
+      56,
+      57,
+      58
+    ],
+    "source_type": "government_self_report",
+    "independent_measurement_audit": false
+  },
+  "population_coverage": {
+    "national_population": {
+      "value": 3736357,
+      "year": 2024,
+      "source_note": "Geostat figure cited by the report"
+    },
+    "centralized_connection_share_percent": 70,
+    "centralized_share_qualifier": "up_to",
+    "other_local_supply_share_percent": 31,
+    "naive_sum_percent": 101,
+    "additive_interpretation_allowed": false,
+    "interpretation_note": "The report does not define overlap, rounding or mutually exclusive categories for these two shares; do not add them into a national coverage estimate."
+  },
+  "sampling_frame": {
+    "narrative_sampling_locations": [
+      "head facilities",
+      "treatment-plant outlets",
+      "consumer intake points"
+    ],
+    "primary_origin_question_status": "not_reported",
+    "primary_origin_question_page": 55,
+    "interpretation_note": "The narrative lists possible sampling locations, but the specific question asking where the samples in the following tables were primarily taken is blank."
+  },
+  "ecoli": {
+    "metric": "percentage of samples failing the national E. coli standard",
+    "values": [
+      {
+        "year": 2005,
+        "percentage": 25,
+        "denominator_status": "not_reported",
+        "urban_rural_breakdown_status": "not_reported"
+      },
+      {
+        "year": 2019,
+        "percentage": 34,
+        "denominator_status": "not_reported",
+        "urban_rural_breakdown_status": "not_reported"
+      },
+      {
+        "year": 2024,
+        "percentage": 40.3,
+        "denominator_status": "not_reported",
+        "urban_rural_breakdown_status": "not_reported"
+      }
+    ],
+    "narrative_attribution": "The government report says the 2024 increase was explained by including rural small-scale water-supply systems in the drinking-water laboratory-control programme. This is the report's explanation, not an independently identified causal effect."
+  },
+  "chemical_quality": {
+    "compliance_percentage_fields": [
+      {
+        "parameter": "arsenic",
+        "status": "not_reported",
+        "value": null,
+        "page": 58
+      },
+      {
+        "parameter": "fluoride",
+        "status": "not_reported",
+        "value": null,
+        "page": 58
+      },
+      {
+        "parameter": "lead",
+        "status": "not_reported",
+        "value": null,
+        "page": 58
+      },
+      {
+        "parameter": "nitrate",
+        "status": "not_reported",
+        "value": null,
+        "page": 58
+      }
+    ],
+    "additional_parameter_studies": {
+      "status": "report_states_not_implemented",
+      "period": "2022-2024",
+      "reason": "The report says the 2014 Drinking Water Technical Regulation did not provide for those additional-parameter studies.",
+      "scope_note": "This statement is kept separate from the blank arsenic/fluoride/lead/nitrate compliance table; it does not prove that every listed analyte was unmeasured."
+    },
+    "blank_cell_interpretation": "A blank is not zero, not a pass and not evidence of no exceedances."
+  },
+  "evidence": {
+    "FACT": [
+      "The report gives 2024 national population as 3,736,357 and says up to 70% were connected to centralized supply while 31% were served by other local supply systems (PDF p.54).",
+      "The narrative lists head facilities, treatment-plant outlets and consumer intake points, but the question asking for the primary origin of samples used in the tables is blank (PDF pp.53-55).",
+      "The E. coli table reports 25.0% for 2005, 34.0% for 2019 and 40.3% for 2024; it does not provide exact sample denominators or urban/rural breakdowns in that table (PDF p.56).",
+      "The report attributes the 2024 increase to inclusion of rural small-scale water systems in laboratory control; this is a source-reported explanation (PDF p.57).",
+      "The chemical-quality compliance table has blank percentage fields for arsenic, fluoride, lead and nitrate (PDF p.58).",
+      "The report separately states that additional-parameter studies were not implemented in 2022-2024 because the 2014 drinking-water regulation did not provide for them (PDF p.57)."
+    ],
+    "INFERENCE": [
+      "Without exact denominators and a table-specific sampling frame, the E. coli percentages cannot be independently audited or interpreted as population exposure; the stated sampling-frame expansion also prevents treating the sequence as an unqualified worsening trend.",
+      "The blank chemical table means this report does not disclose the requested national chemical non-compliance percentages; it does not establish zero exceedances or absence of other datasets."
+    ],
+    "HYPOTHESIS": [
+      "A versioned reporting contract that distinguishes actual results, zero, blank/not-reported, not-sampled and not-applicable states will reduce denominator and missingness errors in downstream water-risk analysis."
+    ],
+    "UNTESTED_IDEA": [
+      "A bilingual municipality-facing disclosure view could show water matrix, sample frame, reporting period, source type, denominator, missingness reason and revision history without exposing household-level locations."
+    ]
+  },
+  "limitations": [
+    "The report is a government self-report hosted by UNECE/WHO, not an independent measurement audit.",
+    "The sample denominators behind the E. coli percentages are not stated in the cited table.",
+    "The specific primary sample-origin response field is blank even though the narrative lists several possible sampling locations.",
+    "The chemical-quality compliance percentages for arsenic, fluoride, lead and nitrate are blank; blank is not zero.",
+    "The 70% and 31% supply shares are not assumed mutually exclusive or additive.",
+    "The report's explanation for the 2024 E. coli increase is preserved as source attribution, not treated as a causal estimate.",
+    "No sample-level rows, laboratory records, municipality-level values, private well coordinates or personal data were ingested.",
+    "No national chemical contamination prevalence, potability verdict, legal-compliance conclusion or population exposure estimate is produced.",
+    "This drinking-water-supplied section is kept separate from NEA raw-groundwater monitoring counts and C11 nitrate unit-basis questions."
+  ]
+}

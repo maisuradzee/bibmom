@@ -1494,12 +1494,12 @@
     {
       "id": "NOEMA-2026-016",
       "title": "AquaSignal — საქართველოს სასმელი წყლის მონიტორინგის მნიშვნელები და საჯარო ინფორმაციის ხარვეზი",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "category": "water safety and public data governance",
-      "summary": "საქართველოს ოფიციალური წყაროების შეჯერება განასხვავებს სურსათისა და სასმელი წყლის შერეულ 2023 წლის შედეგებს, 2023–2024 წლების დაგეგმილ სასმელი წყლის სინჯებს და საჯარო მონაცემების გეოგრაფიულ ინტერპრეტირებადობას. დაემატა fail-closed gate, რომელიც გეგმას ან შერეულ მატრიცას წყლის ფაქტობრივ მნიშვნელად არ იღებს.",
+      "summary": "საქართველოს სასმელი წყლის მონიტორინგის საჯარო ინფორმაციის აუდიტს დაემატა მთავრობის UNECE/WHO 2025 თვითანგარიშის კონკრეტული ხარვეზები: E. coli-ის 25.0%/34.0%/40.3% მაჩვენებლებს ცხრილში არ ახლავს მნიშვნელი ან ურბანულ/სოფლად გაყოფა; 2024 წლის ზრდა ანგარიშმა სოფლის მცირე სისტემების ლაბორატორიულ კონტროლში ჩართვას დაუკავშირა; ნიმუშების ძირითადი წყაროს კითხვა და As/fluoride/lead/nitrate ქიმიური შეუსაბამობის პროცენტები ცარიელია. ცარიელი ველი ნულად არ ითვლება; წყლის მიწოდების 70% და 31% წილები არ ჯამდება, რადგან გადაფარვა/დამრგვალება განმარტებული არ არის. დაემატა reporting-cell missingness კონტრაქტი, დახურული snapshot/schema და ტესტები.",
       "file": "research/preprints/NOEMA-2026-016-georgia-drinking-water-monitoring-disclosure-gap.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "Special Report on the Realisation of the Right to Water in Georgia",
@@ -1538,20 +1538,43 @@
           "type": "journal secondary analysis",
           "publication_date": "2025-03-01",
           "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (sixth cycle)",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government of Georgia. Sixth-cycle summary report submitted 2025-04-01, generated 2025-04-11 by the UNECE/WHO reporting system, PDF pp. 54–58.",
+          "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
+          "type": "primary-government-self-report",
+          "publication_date": "2025-04-01",
+          "publication_note": "Government self-report hosted by UNECE/WHO; not an independent measurement audit.",
+          "accessed_at": "2026-11-29"
         }
       ],
       "methodology": {
         "type": "documentary source crosswalk and deterministic metadata gate",
         "input": "official public releases and report text only; no row-level workbook data",
         "reproduction": "python -m unittest tests.test_aquasignal_monitoring_frames",
-        "boundary": "no water-only rate is calculated from mixed or planned frames"
+        "boundary": "no water-only rate is calculated from mixed or planned frames",
+        "reporting_completeness_snapshot": "data/noema-006/georgia-2025-drinking-water-reporting-completeness-2026-11-29.json",
+        "reporting_completeness_schema": "data/noema-006/georgia-2025-drinking-water-reporting-completeness.schema.json",
+        "reporting_status_module": "noema_core/reporting_status.py",
+        "reporting_completeness_tests": "tests/test_aquasignal_georgia_reporting_completeness.py",
+        "result": "The report's E. coli table has percentages but no exact denominators or urban/rural split; the primary sample-origin response and four chemical-quality percentages are blank. Missing cells are preserved as not_reported, never zero.",
+        "evidence_status": "FACT for report fields and stated values; REPRODUCED RESULT for deterministic schema/missingness tests; INFERENCE for trend and denominator limitations; HYPOTHESIS for improved reporting contracts; UNTESTED IDEA for municipality-facing disclosure."
       },
       "limitations": [
         "The NFA 12% figure covers combined food and drinking-water samples and its exact denominator is not published in the release.",
         "The 520 and 850 values are planned drinking-water sample allocations, not observed completed samples.",
         "The official NFA 2023 XLSX payload could not be inspected in this run; raw bytes and SHA-256 are unavailable.",
         "The JECM article's abstract and citation were reviewed, but its PDF tables were not re-extracted.",
-        "No national water-only prevalence, potability, legal-compliance or causal health conclusion is made."
+        "No national water-only prevalence, potability, legal-compliance or causal health conclusion is made.",
+        "The sixth-cycle government report's E. coli percentages (25.0%, 34.0%, 40.3%) have no exact sample denominators or urban/rural breakdown in the cited table.",
+        "The table-specific primary sample-origin response is blank; narrative sampling locations do not identify the actual origin distribution of the reported table samples.",
+        "Arsenic, fluoride, lead and nitrate chemical non-compliance percentages are blank in the report; blank is not zero.",
+        "The report's 70% centralized and 31% other-local supply shares are not assumed mutually exclusive or additive.",
+        "The report's attribution of the 2024 E. coli increase to rural small-system inclusion is preserved as source attribution, not a causal estimate."
       ]
     },
     {
