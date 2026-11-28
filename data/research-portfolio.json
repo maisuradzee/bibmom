@@ -927,7 +927,7 @@
         "Annual-plan lifecycle records keep five milestones independent; missing evidence remains not_verified; public-release deadlines and legal-compliance conclusions are never invented.",
         "Article 7(5) priority substances, sites, methods, laboratory requirements and frequencies are each evidenced separately; Article 7(4) monitoring-start evidence is a separate milestone, and no drinking-water safety or legal-compliance inference is emitted."
       ],
-      "last_reviewed": "2026-11-28"
+      "last_reviewed": "2026-11-29"
     },
     {
       "id": "NOEMA-2026-005",
@@ -1755,7 +1755,7 @@
         "Run 66 synthetic native OpenMP result: Neumaier state exact in 120/120 OpenMP runs and naive scalar partials exact in 0/120; requested 1/2/4 threads observed in all 16 cases; raw sample, median, speedup and RSS provenance independently verified.",
         "A performance conclusion requires physical-device replication, at least 20 repetitions/configuration, uncertainty intervals, native memory and DRAM bandwidth; one KVM median is descriptive only."
       ],
-      "last_reviewed": "2026-11-28"
+      "last_reviewed": "2026-11-29"
     },
     {
       "id": "NOEMA-2026-007",
@@ -2952,7 +2952,7 @@
         "The public credential preflight detects synthetic provider-token, complete private-key, URL user-info, sensitive query and credential-path cases without printing matched values; binary/non-UTF-8 exclusions are reported.",
         "Run 59 design acceptance: demonstrate a trust anchor outside source-host and backup-writer authority; verify canonical signed monotonic checkpoint, immutable object retention, replay/tamper/partial-upload negative tests and a clean-host restore that leaves the active target unchanged until approval."
       ],
-      "last_reviewed": "2026-11-28"
+      "last_reviewed": "2026-11-29"
     }
   ]
 }
