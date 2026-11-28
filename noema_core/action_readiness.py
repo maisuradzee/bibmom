@@ -208,7 +208,7 @@ def validate_action_readiness_record(record: Mapping[str, Any]) -> None:
                 "protective_action_verified_n",
             },
         )
-        if survey["sampling_method"] not in SAMPLING_METHODS:
+        if not isinstance(survey["sampling_method"], str) or survey["sampling_method"] not in SAMPLING_METHODS:
             raise ActionReadinessValidationError("unsupported survey sampling_method")
         counts = {key: _count(survey[key], f"survey.{key}", threshold) for key in (
             "frame_n", "invited_n", "completed_n", "received_warning_n",
@@ -243,7 +243,7 @@ def validate_action_readiness_record(record: Mapping[str, Any]) -> None:
 
 
 def compute_action_readiness_metrics(record: Mapping[str, Any]) -> dict[str, Any]:
-    """Return rates with explicit denominators; never treat endpoint receipts as people."""
+    """Return descriptive rates with explicit units and no unsupported population inference."""
     validate_action_readiness_record(record)
     result: dict[str, Any] = {"channel_delivery_confirmation": []}
     for item in record["channels"]:
@@ -253,12 +253,39 @@ def compute_action_readiness_metrics(record: Mapping[str, Any]) -> dict[str, Any
             "numerator": item["confirmed_endpoints"],
             "denominator": denominator,
             "denominator_unit": "message_endpoints_not_people",
+            "metric_type": "endpoint_delivery_confirmation",
+            "human_reach_inference_permitted": False,
             "rate": round(item["confirmed_endpoints"] / denominator, 6) if denominator else None,
         })
+
     survey = record["survey"]
     if survey is None:
         result["survey_metrics"] = None
+        result["survey_design_interpretation"] = None
         return result
+
+    result["survey_design_interpretation"] = {
+        "sampling_method_declared": survey["sampling_method"],
+        "sampling_method_evidence_status": "caller_declared_not_independently_verified",
+        "weighting_status": "not_supplied",
+        "nonresponse_adjustment_status": "not_supplied",
+        "strata_psu_or_replicate_weight_status": "not_supplied",
+        "design_variance_status": "not_supplied",
+        "estimate_scope": "observed_respondent_subset_only",
+        "population_estimate_permitted": False,
+        "population_estimate_blockers": [
+            "no sampling weights are included in this aggregate contract",
+            "no strata, PSU or replicate-weight design is included",
+            "no nonresponse adjustment or calibration evidence is included",
+            "no design-based variance or confidence interval is calculated",
+            "sampling-method declaration is not independently authenticated",
+        ],
+        "interpretation_note": (
+            "A probability or stratified-probability label alone does not turn raw counts into a population estimate. "
+            "A convenience sample remains descriptive unless a separately reviewed inferential method is supplied."
+        ),
+    }
+
     measures = (
         ("self_reported_warning_receipt", "received_warning_n", "completed_n", "respondents"),
         ("message_comprehension", "comprehension_correct_n", "comprehension_assessed_n", "respondents_who_received_and_were_assessed"),
@@ -275,5 +302,9 @@ def compute_action_readiness_metrics(record: Mapping[str, Any]) -> dict[str, Any
             "denominator": denominator,
             "denominator_unit": unit,
             "rate": round(numerator / denominator, 6) if denominator else None,
+            "estimate_type": "unweighted_observed_sample_fraction",
+            "estimate_scope": "observed_respondent_subset_only",
+            "population_estimate_permitted": False,
+            "weighting_status": "not_supplied",
         }
     return result
