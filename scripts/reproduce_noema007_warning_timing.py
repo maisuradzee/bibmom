@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from noema_core.warning_timing import compute_warning_timing_metrics
 
-ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "data/noema-007/warning-timing-synthetic.json"
 
 
