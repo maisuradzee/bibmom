@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 from noema_core.chemical_measurement import (
     ChemicalMeasurementError,
@@ -93,6 +93,12 @@ class ChemicalMeasurementTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ChemicalMeasurementError):
                 validate_chemical_measurement(measurement(reported_value=value))
 
+    def test_unhashable_matrix_and_extreme_integer_are_rejected_cleanly(self):
+        with self.assertRaises(ChemicalMeasurementError):
+            validate_chemical_measurement(measurement(matrix=[]))
+        with self.assertRaises(ChemicalMeasurementError):
+            validate_chemical_measurement(measurement(reported_value=10**10000))
+
     def test_timezone_is_required(self):
         with self.assertRaisesRegex(ChemicalMeasurementError, "timezone offset"):
             validate_chemical_measurement(measurement(sampled_at="2026-11-28T10:00:00"))
@@ -161,7 +167,7 @@ class ChemicalMeasurementTests(unittest.TestCase):
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
         validator.validate(measurement())
         validator.validate(measurement(qualifier="less_than", reported_value=None))
-        with self.assertRaises(Exception):
+        with self.assertRaises(ValidationError):
             validator.validate(measurement(coordinates=[44.8, 41.7]))
 
 
