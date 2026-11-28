@@ -2351,7 +2351,8 @@
         "Forecast impact windows are not observed hazard onset times.",
         "Declared uncertainty does not estimate unknown clock drift or forecast error.",
         "No actionability, population estimate, causal effect or national warning-system performance conclusion is produced.",
-        "Independent emergency-management, hydrometeorological, privacy and survey-methodology review remains outstanding."
+        "Independent emergency-management, hydrometeorological, privacy and survey-methodology review remains outstanding.",
+        "Receipt basis and clock synchronization are caller-declared and are not independently authenticated by the prototype."
       ]
     }
   ]
