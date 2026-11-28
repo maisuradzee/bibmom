@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-007 aggregate screener-first two-phase survey flow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "as_of",
+    "survey_ref",
+    "question_ref",
+    "instrument_version",
+    "source_snapshot_ref",
+    "sampling_method_declared",
+    "denominator_policy",
+    "frame_n",
+    "selected_n",
+    "not_selected_n",
+    "selection_status_unknown_n",
+    "screening_invited_n",
+    "screening_completed_n",
+    "screening_ineligible_n",
+    "screening_refused_n",
+    "screening_noncontact_n",
+    "screening_other_nonresponse_n",
+    "screening_unknown_eligibility_n",
+    "eligible_after_screen_n",
+    "ineligible_after_screen_n",
+    "eligibility_unknown_after_screen_n",
+    "main_invited_n",
+    "asked_n",
+    "not_asked_n",
+    "invitation_status_unknown_n",
+    "valid_response_n",
+    "dont_know_n",
+    "refused_n",
+    "item_missing_n",
+    "numerator_n"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "opaque-screener-flow-001"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "const": "2026-11-28"
+    },
+    "survey_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "question_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "instrument_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "source_snapshot_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "sampling_method_declared": {
+      "enum": [
+        "probability",
+        "non_probability",
+        "census",
+        "unknown"
+      ]
+    },
+    "denominator_policy": {
+      "enum": [
+        "all_asked",
+        "valid_responses_only"
+      ]
+    },
+    "frame_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "selected_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "not_selected_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "selection_status_unknown_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "screening_invited_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "screening_completed_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "screening_ineligible_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "screening_refused_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "screening_noncontact_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "screening_other_nonresponse_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "screening_unknown_eligibility_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "eligible_after_screen_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "ineligible_after_screen_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "eligibility_unknown_after_screen_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "main_invited_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "asked_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "not_asked_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "invitation_status_unknown_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "valid_response_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "dont_know_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "refused_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "item_missing_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "numerator_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    }
+  }
+}
