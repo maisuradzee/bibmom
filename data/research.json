@@ -8,7 +8,7 @@
       "title": "მცურავი წერტილის ჯამის სიზუსტე: ალგორითმი და რიგითობა",
       "date": "2026-11-28",
       "category": "რიცხვითი ანალიზი",
-      "summary": "კონტროლირებული ტესტები აჩვენებს, რომ შეკრების რიგითობამ შეიძლება შედეგი შეცვალოს. 330-კონფიგურაციან sharded-reduction სიმულაციაში compensation state-მა 330/330 სწორი შედეგი შეინარჩუნა. რეალურ CPU threads-ზე x86-64 და ARM64 გარემოებში Neumaier compensation-state merge-მა ყველა შემოწმებულ კონფიგურაციაში სწორად დამრგვალებული შედეგი მიიღო. ARM64-ზე ოთხ დამოუკიდებელ Actions batch-ში Neumaier-state შედეგი 768/768 იყო; scalar Neumaier — 672/768, naive scalar — 0/768. CPU-time/wall-time >1.05 threshold-ის რაოდენობა batch-ებს შორის იცვლებოდა (free-threaded 208/288→211/288→214/288→207/288; GIL-enabled 2/288→1/288→0/288→0/288), ამიტომ ეს მხოლოდ აღწერითი მაჩვენებელია. Timing შედეგები არასტაბილურია: ერთ batch-ში ერთი macOS free-threaded cell-ის median speedup 1.003 იყო, ხოლო საბოლოო PR-head batch-ში ოთხივე cell 1.0-ზე დაბლა დარჩა. ზოგადი wall-time აჩქარება არ დადასტურებულა. წინასწარი, დამოუკიდებლად არარეცენზირებული შედეგია. 2026-11-26-ის მეორე x86-64 hosted rerun-ზე Neumaier-state კვლავ 48/48 სწორი იყო ორივე runtime-ში. GIL-enabled median speedup 0.7744×, free-threaded — 1.0181×; წინა free-threaded median 0.9519× იყო. ერთი run-ის 1.0181× შედეგი run-to-run variability-ს ფონზე არ ადასტურებს ზოგად აჩქარებას; raw reports და reproduction script დაემატა. 2026-11-27-ის სამ hosted x86-64 GIL/free-threaded workflow pair-ში (6 artifact, 864 timed repetition) Neumaier-state-მა თითოეულ artifact-ში 48/48 correctly-rounded შედეგი მიიღო; scalar Neumaier — 42/48, naive — 0/48. GIL-enabled median speedup-ები იყო 0.7577×, 0.7551× და 0.7603×; free-threaded AWS — 0.7024×, Azure repeat-ები — 1.2494× და 1.1491×. Runner flavor-ები confounded-ია და ერთი ფიზიკური host-ის controlled comparison არ არის; ზოგადი speedup არ დასტურდება. ექვსივე ორიგინალი artifact ZIP და source JSON hash-ით დაემთხვა manifest-ს; ეს კვლავ hosted synthetic evidence-ია და არა physical-device replication. 2026-11-27 Run 33-ის ოთხ hosted ARM64 runner/runtime cell-ში (Ubuntu/macOS × GIL/free-threaded) შესრულდა 192 configuration და 576 measured run: Neumaier-state 192/192 correctly rounded, scalar Neumaier 168/192, naive 0/192. Free-threaded CPU/wall >1.05 იყო 202/288 sample-ში, GIL-enabled — 4/288; თუმცა ოთხივე cell-ში სამივე მეთოდის median speedup 1.0-ზე ნაკლებია. Artifact ZIP SHA-256 ადგილობრივად ხელახლა გამოითვალა და GitHub digest-ს დაემთხვა. ეს hosted synthetic შედეგია; სამი repetition/configuration, RSS/native allocation/DRAM bandwidth და physical-device replication ჯერ არ ჩატარებულა. Run 34 added two further hosted x86-64 GIL/free-threaded workflow pairs (four artifacts, 576 threaded measurements). Across 192 configurations, Neumaier-state was correctly rounded in 192/192 runs; scalar Neumaier in 168/192; naive scalar in 0/192. No threaded configuration exceeded its matching serial baseline (0/192). Free-threaded process CPU/wall ratio exceeded 1.05 in 72/96 configurations, GIL-enabled in 0/96, showing actual multi-thread CPU use without wall-time speedup. Run 1 used the same AWS runner family for both modes; Run 2 used AWS for free-threaded and Azure for GIL-enabled, so the second cross-mode comparison is confounded. Hosted x86-64 only; preliminary. Run 36 adds two more PR-triggered hosted x86-64 GIL/free-threaded pairs (four verified artifact ZIPs, 192 configurations, 576 measured runs). Neumaier-state remained correctly rounded in 192/192 runs, scalar Neumaier in 168/192, naive scalar in 0/192. For Neumaier-state, free-threaded CPU/wall ratio exceeded 1.05 in 72/96 measured runs (24/32 configurations), but median speedup changed from 1.1459x in the first free-threaded report to 0.9474x in the second; GIL-enabled medians were 0.7652x and 0.7973x. These are hosted synthetic x86-64 results from PR validation, not physical-device replication or robust speedup evidence. Raw thread IDs are excluded. Run 38 experiment 002 adds six hosted runtime/runner cells (x86-64 Ubuntu, ARM64 Ubuntu and ARM64 macOS; GIL-enabled and free-threaded), 384 configurations and 1,152 measured runs. Full Neumaier state was correctly rounded in 288/288 runs; scalar Neumaier and worker-local math.fsum partials each in 252/288; naive scalar in 0/288. No threaded configuration beat its matching serial baseline. Six public artifacts were sanitized and hash-verified; six legacy unsanitized artifacts were deleted. These remain synthetic hosted preliminary results, not physical-device replication. Run 59 (2026-11-28) adds an independent x86-64 KVM guest execution of the exact Run 51 C/OpenMP source: two layouts, 48 cells and 960 timed runs (20 repetitions/cell). Full Neumaier state was 20/20 in both layouts across 1/2/4/5/8 workers; naive and pairwise were 0/20; long double failed the grouped layout. The correctness matrix matches Run 51 on a different guest-reported CPU model. This is virtualized synthetic replication, not bare-metal or ARM64 evidence; timing is descriptive, 5/8 workers are oversubscription diagnostics, RSS is process high-water only, and DRAM bandwidth was not measured.",
+      "summary": "კონტროლირებული ტესტები აჩვენებს, რომ შეკრების რიგითობამ შეიძლება შედეგი შეცვალოს. 330-კონფიგურაციან sharded-reduction სიმულაციაში compensation state-მა 330/330 სწორი შედეგი შეინარჩუნა. რეალურ CPU threads-ზე x86-64 და ARM64 გარემოებში Neumaier compensation-state merge-მა ყველა შემოწმებულ კონფიგურაციაში სწორად დამრგვალებული შედეგი მიიღო. ARM64-ზე ოთხ დამოუკიდებელ Actions batch-ში Neumaier-state შედეგი 768/768 იყო; scalar Neumaier — 672/768, naive scalar — 0/768. CPU-time/wall-time >1.05 threshold-ის რაოდენობა batch-ებს შორის იცვლებოდა (free-threaded 208/288→211/288→214/288→207/288; GIL-enabled 2/288→1/288→0/288→0/288), ამიტომ ეს მხოლოდ აღწერითი მაჩვენებელია. Timing შედეგები არასტაბილურია: ერთ batch-ში ერთი macOS free-threaded cell-ის median speedup 1.003 იყო, ხოლო საბოლოო PR-head batch-ში ოთხივე cell 1.0-ზე დაბლა დარჩა. ზოგადი wall-time აჩქარება არ დადასტურებულა. წინასწარი, დამოუკიდებლად არარეცენზირებული შედეგია. 2026-11-26-ის მეორე x86-64 hosted rerun-ზე Neumaier-state კვლავ 48/48 სწორი იყო ორივე runtime-ში. GIL-enabled median speedup 0.7744×, free-threaded — 1.0181×; წინა free-threaded median 0.9519× იყო. ერთი run-ის 1.0181× შედეგი run-to-run variability-ს ფონზე არ ადასტურებს ზოგად აჩქარებას; raw reports და reproduction script დაემატა. 2026-11-27-ის სამ hosted x86-64 GIL/free-threaded workflow pair-ში (6 artifact, 864 timed repetition) Neumaier-state-მა თითოეულ artifact-ში 48/48 correctly-rounded შედეგი მიიღო; scalar Neumaier — 42/48, naive — 0/48. GIL-enabled median speedup-ები იყო 0.7577×, 0.7551× და 0.7603×; free-threaded AWS — 0.7024×, Azure repeat-ები — 1.2494× და 1.1491×. Runner flavor-ები confounded-ია და ერთი ფიზიკური host-ის controlled comparison არ არის; ზოგადი speedup არ დასტურდება. ექვსივე ორიგინალი artifact ZIP და source JSON hash-ით დაემთხვა manifest-ს; ეს კვლავ hosted synthetic evidence-ია და არა physical-device replication. 2026-11-27 Run 33-ის ოთხ hosted ARM64 runner/runtime cell-ში (Ubuntu/macOS × GIL/free-threaded) შესრულდა 192 configuration და 576 measured run: Neumaier-state 192/192 correctly rounded, scalar Neumaier 168/192, naive 0/192. Free-threaded CPU/wall >1.05 იყო 202/288 sample-ში, GIL-enabled — 4/288; თუმცა ოთხივე cell-ში სამივე მეთოდის median speedup 1.0-ზე ნაკლებია. Artifact ZIP SHA-256 ადგილობრივად ხელახლა გამოითვალა და GitHub digest-ს დაემთხვა. ეს hosted synthetic შედეგია; სამი repetition/configuration, RSS/native allocation/DRAM bandwidth და physical-device replication ჯერ არ ჩატარებულა. Run 34 added two further hosted x86-64 GIL/free-threaded workflow pairs (four artifacts, 576 threaded measurements). Across 192 configurations, Neumaier-state was correctly rounded in 192/192 runs; scalar Neumaier in 168/192; naive scalar in 0/192. No threaded configuration exceeded its matching serial baseline (0/192). Free-threaded process CPU/wall ratio exceeded 1.05 in 72/96 configurations, GIL-enabled in 0/96, showing actual multi-thread CPU use without wall-time speedup. Run 1 used the same AWS runner family for both modes; Run 2 used AWS for free-threaded and Azure for GIL-enabled, so the second cross-mode comparison is confounded. Hosted x86-64 only; preliminary. Run 36 adds two more PR-triggered hosted x86-64 GIL/free-threaded pairs (four verified artifact ZIPs, 192 configurations, 576 measured runs). Neumaier-state remained correctly rounded in 192/192 runs, scalar Neumaier in 168/192, naive scalar in 0/192. For Neumaier-state, free-threaded CPU/wall ratio exceeded 1.05 in 72/96 measured runs (24/32 configurations), but median speedup changed from 1.1459x in the first free-threaded report to 0.9474x in the second; GIL-enabled medians were 0.7652x and 0.7973x. These are hosted synthetic x86-64 results from PR validation, not physical-device replication or robust speedup evidence. Raw thread IDs are excluded. Run 38 experiment 002 adds six hosted runtime/runner cells (x86-64 Ubuntu, ARM64 Ubuntu and ARM64 macOS; GIL-enabled and free-threaded), 384 configurations and 1,152 measured runs. Full Neumaier state was correctly rounded in 288/288 runs; scalar Neumaier and worker-local math.fsum partials each in 252/288; naive scalar in 0/288. No threaded configuration beat its matching serial baseline. Six public artifacts were sanitized and hash-verified; six legacy unsanitized artifacts were deleted. These remain synthetic hosted preliminary results, not physical-device replication. Run 59 (2026-11-28) adds an independent x86-64 KVM guest execution of the exact Run 51 C/OpenMP source: two layouts, 48 cells and 960 timed runs (20 repetitions/cell). Full Neumaier state was 20/20 in both layouts across 1/2/4/5/8 workers; naive and pairwise were 0/20; long double failed the grouped layout. The correctness matrix matches Run 51 on a different guest-reported CPU model. This is virtualized synthetic replication, not bare-metal or ARM64 evidence; timing is descriptive, 5/8 workers are oversubscription diagnostics, RSS is process high-water only, and DRAM bandwidth was not measured. Run 70 adds a native C/OpenMP oversubscription run in one managed x86-64 container: 20 cases/400 measured runs under a four-core cgroup quota, with eight actual workers observed. Neumaier-state was exact in 160/160 OpenMP runs; naive partials in 0/160. Eight-worker medians were 1.218x–2.099x slower than four-worker medians in the four fixture/method comparisons. This is one virtualized-container result, not bare-metal or independent-host evidence.",
       "file": "research/preprints/NOEMA-2026-005-floating-point-summation.md",
       "status": "preliminary",
       "version": "2.4",
@@ -2417,6 +2417,130 @@
         "No raw sample values, exact station coordinates, private well-register data or personal data were used.",
         "The conversion helper preserves a caller-declared source basis but does not authenticate or resolve that basis.",
         "WHO guidance, Georgian drinking-water regulation and surface-water ecological thresholds remain separate regimes."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-030",
+      "title": "AquaSignal — 2024 groundwater monitoring denominator and nitrate-risk fieldwork audit",
+      "date": "2026-11-29",
+      "category": "groundwater monitoring data quality / denominator semantics",
+      "summary": "საქართველოს 2024 წლის მთავრობის UNECE/WHO ანგარიშში მითითებულია 72 შეფასების წერტილი, 66 ჭა და 8 წყარო; 66+8=74, თუ კატეგორიები განცალკევებულია, ხოლო წყარო ორ ერთეულით სხვაობას არ ხსნის. 394 ლაბორატორიული ნიმუშის ქვეკატეგორიები არ არის დადასტურებული ურთიერთგამომრიცხავად; 42 ნიტრატის საველე კვლევის წერტილი არ უდრის 42 დადებით აღმოჩენას; 56→88 ქსელის მიზანი 72 შეფასების წერტილთან შედარებადი არ არის. დაემატა fail-closed denominator audit და schema. NEA-ს 2021–2025 RAR არქივი ამ გაშვებაში ვერ იქნა მიღებული; მისი შიგთავსი და reuse terms დაუდასტურებელია.",
+      "file": "research/preprints/NOEMA-2026-030-aquasignal-groundwater-2024-denominator-and-nitrate-fieldwork-audit-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle)",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government of Georgia. Sixth-cycle summary report submitted to the UNECE/WHO Protocol on Water and Health reporting system, submitted 2025-04-01, generated 2025-04-11, PDF pp. 6, 41–42.",
+          "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
+          "type": "primary-government-report",
+          "publication_date": "2025-04-01",
+          "publication_note": "Government self-report hosted by UNECE/WHO; not an independent measurement audit.",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "2021–2025 groundwater monitoring report and nitrate-risk field methodology announcement",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "National Environmental Agency of Georgia. Official announcement dated 2026-11-26 about the 2021–2025 groundwater report and nitrate-risk field methodology.",
+          "url": "https://nea.gov.ge/ajs/News/3461",
+          "type": "primary-official-announcement",
+          "publication_date": "2026-11-26",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "protocol": "Primary-source review of the Government of Georgia sixth-cycle UNECE/WHO report, PDF pp. 6 and 41–42, and the NEA announcement dated 2026-11-26. Preserve source counts and unit/scope semantics; do not derive ratios unless denominators and category relationships are explicit.",
+        "implementation": "noema_core/monitoring_counts.py",
+        "schema": "data/noema-006/groundwater-2024-denominator-audit.schema.json",
+        "snapshot": "data/noema-006/groundwater-2024-denominator-audit-2026-11-29.json",
+        "tests": "tests/test_noema006_groundwater_denominator_audit.py",
+        "result": "72 points vs 66 wells + 8 springs is an unresolved source-internal count discrepancy; 142+137+100+15=394 arithmetically, but category exclusivity is unstated; 42 nitrate field-study points are not positive detections; 56-to-88 target scope is not proven comparable to 72 assessed points.",
+        "evidence_status": "FACT for source statements; REPRODUCED RESULT for deterministic contract tests; INFERENCE for denominator-mixing risk; HYPOTHESIS for typed count-evidence contract; UNTESTED IDEA for reconciliation with the NEA 2021–2025 archive.",
+        "archive_boundary": "The NEA-linked RAR was not retrieved or inspected in this execution. No checksum, archive contents or reuse terms are claimed."
+      },
+      "limitations": [
+        "The UNECE/WHO report is a government self-report, not an independent measurement audit.",
+        "The 72/66/8 source-internal count difference is unresolved; no corrected total is inferred.",
+        "The 394 sample categories may be analysis counts or overlapping groups; category percentages are blocked.",
+        "The 42 nitrate field-study points are not confirmed positive detections.",
+        "The 56-to-88 target is not compared with 72 assessed points until scope and denominator definitions are reconciled.",
+        "The NEA 2021–2025 RAR archive was not retrieved; contents, checksum, data dictionary and reuse terms remain unverified.",
+        "No station identifiers, well coordinates, sample rows, laboratory records or personal data were ingested.",
+        "No current contamination prevalence, population exposure, regulatory compliance or 2026 water-safety conclusion is produced."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-031",
+      "title": "NOEMA-005 — native OpenMP oversubscription sensitivity under a four-core cgroup quota",
+      "date": "2026-11-29",
+      "category": "numerical analysis / parallel runtime / resource scheduling",
+      "summary": "Native C/OpenMP experiment in one managed x86-64 Linux container: 2 deterministic cancellation layouts, 20 cases and 400 measured runs, with 1/2/4/8 workers requested and actual thread counts observed. Under a four-core cgroup quota, eight-worker median wall time was 1.218x–2.099x the four-worker median in all four layout/method comparisons. Naive partials were exact in 0/160 OpenMP runs; worker-local Neumaier state was exact in 160/160. This is a frozen virtualized-container result, not bare-metal, ARM64 or independent-host evidence; production code was not changed.",
+      "file": "research/preprints/NOEMA-2026-031-noema005-openmp-oversubscription-sensitivity-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). The Accuracy of Floating Point Summation. SIAM Journal on Scientific Computing, 14(4), 783–799.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer-reviewed",
+          "publication_date": "1993-07",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Accurate Sum and Dot Product",
+          "authors": [
+            "Takeshi Ogita",
+            "Siegfried M. Rump",
+            "Shin'ichi Oishi"
+          ],
+          "citation": "Ogita, T., Rump, S. M., & Oishi, S. (2005). Accurate Sum and Dot Product. SIAM Journal on Scientific Computing, 26(6), 1955–1988.",
+          "url": "https://doi.org/10.1137/030601818",
+          "type": "peer-reviewed",
+          "publication_date": "2005-01",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "OpenMP API Specification 4.5",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP Architecture Review Board. OpenMP API Specification 4.5, 2015.",
+          "url": "https://www.openmp.org/wp-content/uploads/openmp-4.5.pdf",
+          "type": "official-standard",
+          "publication_date": "2015",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "protocol": "Native C/OpenMP; GCC 14.2.0; x86-64 Linux container; 2 deterministic binary64 cancellation layouts; 2 warmups and 20 measured repetitions per case; serial naive/Neumaier and OpenMP naive-partials/worker-local Neumaier-state; requested and observed workers 1/2/4/8; CLOCK_MONOTONIC, CLOCK_PROCESS_CPUTIME_ID and per-worker CLOCK_THREAD_CPUTIME_ID are separated.",
+        "source": "scripts/noema005_run70_openmp_oversubscription.c",
+        "runner": "scripts/run_noema005_run70_openmp_oversubscription.sh",
+        "raw": "data/noema-005/raw/run70-openmp-raw-2026-11-29.json.gz",
+        "manifest": "data/noema-005/run70-openmp-manifest-2026-11-29.json",
+        "verifier": "scripts/verify_noema005_run70_openmp_oversubscription.py",
+        "tests": "tests/test_noema005_run70_openmp_oversubscription.py",
+        "result": "20 cases, 400 measured runs; four-core cgroup quota with eight actual workers observed; naive OpenMP 0/160 exact, Neumaier-state 160/160 exact; 8/4 median wall-time ratios 1.218x, 1.309x, 2.084x and 2.099x.",
+        "evidence_status": "FACT for environment metadata; REPRODUCED RESULT for frozen raw data and verifier; INFERENCE for this container's oversubscription effect; HYPOTHESIS for quota-aware worker selection; UNTESTED IDEA for physical x86-64/ARM64 and other algorithms.",
+        "memory": "Process-wide peak RSS 896 KiB; generated-on-the-fly inputs; not a resident-array/DRAM bandwidth result."
+      },
+      "limitations": [
+        "One managed x86-64 Linux container only; virtualization detected and bare-metal status not verified.",
+        "Four-core cgroup quota; eight workers are an environment-specific oversubscription condition.",
+        "No CPU pinning, NUMA/frequency controls or hardware performance counters.",
+        "Only two synthetic cancellation layouts and naive/Neumaier methods were measured.",
+        "No resident-array memory-bandwidth test, physical ARM64 run or independent host replication.",
+        "Peak RSS is a process-wide high-water mark, not per-method memory.",
+        "Twenty repetitions provide descriptive medians, not a portable performance guarantee.",
+        "No production reduction algorithm or default worker policy was changed."
       ]
     }
   ]
