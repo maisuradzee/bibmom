@@ -1,3 +1,21 @@
+## NOEMA Run 72 — drinking-water reporting completeness and resident-array scaling re-analysis
+
+**Date:** 2026-11-29  
+**Starting Main:** 4b31d61636264c182fb89975ee8c96e87694a253  
+**Feature Main after PR #360 and PR #361:** 4c7cbc3ffe2344097ebfb4f018c691d8af7a76d7  
+**Portfolio:** 4 active streams; catalogue 28 Preliminary / 0 Published.
+
+- **AquaSignal / NOEMA-2026-016 v1.1:** the Government of Georgia's sixth-cycle UNECE/WHO drinking-water report lists E. coli non-compliance percentages without exact denominators or urban/rural split; the table-specific sample-origin field is blank; arsenic, fluoride, lead and nitrate chemical-compliance percentages are blank. Missing values are preserved as not-reported, not zero. PR [#360](https://github.com/maisuradzee/bibmom/pull/360) merged as 92d5d2aa49edbdf42f90ed6428e93ad450a0a565.
+- **NOEMA-005 / NOEMA-2026-032 v1.1:** Run 71's 96 MiB resident-array experiment remains one managed x86-64 KVM result. Run 72 derived 8/4 median ratios 0.991092, 1.017853, 1.000776 and 0.985363; directions are mixed and do not support a general eight-worker advantage. PR [#361](https://github.com/maisuradzee/bibmom/pull/361) merged as 4c7cbc3ffe2344097ebfb4f018c691d8af7a76d7.
+- **NOEMA-007:** no new authorized Georgian warning-event/receipt data or independent survey review; no new local effectiveness estimate.
+- **INFRA-001:** PR [#358](https://github.com/maisuradzee/bibmom/pull/358) exact-head CI passed but its base is stale/diverged; it was converted to Draft pending current-base refresh and independent security review. Owner action for Main protection is tracked in [issue #362](https://github.com/maisuradzee/bibmom/issues/362).
+
+Exact-head CI: PR #360 [46201079331](https://github.com/maisuradzee/bibmom/actions/runs/46201079331) — 1,117 passed / 1 skipped; PR #361 [46201271520](https://github.com/maisuradzee/bibmom/actions/runs/46201271520) — 1,119 passed / 1 skipped. Both site builds reported 0 Published, 28 Preliminary and 28 generated HTML pages. Post-merge Main CI and Pages deployment were not independently verified; Pages is not claimed updated.
+
+Full audit: [docs/run-audits/2026-11-29-run-72.md](docs/run-audits/2026-11-29-run-72.md).
+
+---
+
 ## NOEMA Run 70 — groundwater denominator audit and native OpenMP oversubscription
 
 **Date:** 2026-11-29  
