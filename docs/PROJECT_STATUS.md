@@ -1,3 +1,27 @@
+## NOEMA — Run 63: censored chemical results and survey-estimand boundaries
+
+**Date:** 2026-11-28  
+**Starting Main:** 5e2fe7fae779cb3746af92875dc4078b2a5b324f  
+**Final Main after research merges:** 376114c1de6bac25ddfda66365f59e1ea86a5543  
+**Active streams reviewed:** 4  
+**Catalogue:** 16 Preliminary / 0 Published  
+**New independent streams:** 0
+
+- **AquaSignal / NOEMA-2026-019:** added a closed schema and fail-closed chemical measurement model. It preserves quantified, estimated, less-than, greater-than and rejected qualifiers, reporting-limit type/value and QA/QC. Censored results are not replaced by zero; basic series comparison fails closed on incompatible matrix/analyte/unit/method/version/laboratory/reporting-limit metadata. The v1 schema stores one limit only, so interval-estimated results requiring both detection and quantitation thresholds remain on hold pending a multi-limit schema. Microbial enumeration is excluded. Synthetic tests only; no Georgian sample-level data.
+- **NOEMA-007 / NOEMA-2026-020:** derived event-level survey ratios are labelled unweighted observed-sample fractions; population-estimate permission remains false without weights, strata/PSU, nonresponse adjustment and design variance. Endpoint delivery remains endpoint telemetry, not people reached. The WRP 2025 warning-channel base (24,249) and warned ability-to-act base (16,996) are distinct; 995 impacted adults were not asked the channel items. Synthetic tests only.
+- **PR #331** merged as 632f419e7a532831a119f9b1fddf8bde7b763b92; exact-head CI [46164896794](https://github.com/maisuradzee/bibmom/actions/runs/46164896794) passed 964 tests; site build: 15 Preliminary / 0 Published.
+- **PR #333** merged as 376114c1de6bac25ddfda66365f59e1ea86a5543; exact-head CI [46165169735](https://github.com/maisuradzee/bibmom/actions/runs/46165169735) passed 969 tests; site build: 16 Preliminary / 0 Published.
+- **PR #332** was closed as superseded by #333 after its stale-base branch failed research-index validation. Its branch/history were retained.
+- The NEA announcement dated 2026-11-26 links the official 2021–2025 groundwater RAR and field methodology. The direct link was re-opened; the web reader rejected the binary application/octet-stream payload and the alternate container download failed. No bytes, SHA-256 or internal archive contents are verified.
+- The consolidated Water Resources Management Law, Article 37(2)(b)(e), sets a separate **2027-09-01** ministerial milestone to identify groundwater nitrate-polluted/at-risk areas and define nitrate-vulnerable zones. No designation or breach is inferred; the approved methodology and official zone evidence remain outstanding.
+- Government Decree №447/2026, Article 3(2)(a), requires the NEA to submit the annual State Water Resources Monitoring Plan to the Minister by 1 December. As of 2026-11-28 this deadline is still upcoming. Submission, approval, public release and execution are separate evidence states; no breach is inferred. Article 4 requires representative/risk-based monitoring and standardized methods supporting time comparability; Articles 5–6 define monitoring programmes and modes.
+- **NOEMA-005:** no new bare-metal x86-64/ARM64 experiment. **INFRA-001:** no new production external trust anchor or clean-host restore; independent security review remains required.
+- PR site build and publication-boundary checks passed. **Main post-merge push CI and GitHub Pages deployment are not independently verified in this run.**
+
+No private coordinates, household identities, sample-level health data, credentials, signing keys or private backup payloads were added. No Supabase project was created and no other project's database was used.
+
+See [Run 63 audit](docs/run-audits/2026-11-28-run-63.md).
+
 ## NOEMA — Run 62: small-supply evidence routing and MHEWS provenance validation
 
 **Date:** 2026-11-28  

@@ -13,6 +13,20 @@ A raw numerator/denominator ratio is therefore an unweighted fraction of the obs
 
 Channel delivery counts are a different measurement unit again: confirmed message endpoints divided by attempted endpoints are not people reached, respondents warned, or people who understood a warning.
 
+## Source-specific WRP warning/action bases
+
+The Lloyd's Register Foundation's source reproduction notes for the 2026 report From alert to agency state:
+
+- the warning-channel base is 24,249 impacted adults who named a disaster type;
+- 995 other impacted adults did not name a disaster type and were not asked the channel questions;
+- the ability-to-act question was asked of 16,996 warned respondents;
+- DK/refused remain in the denominator for respondents asked the question; people not asked are excluded;
+- treating the 995 not-asked respondents as unwarned changes the global warning-coverage figure from 80% to 75%.
+
+Therefore 24,249 and 16,996 are different conditional bases. They must not be combined into one unqualified funnel or treated as the same population. The 80% figure is not the share of all adults reached by warnings, and the ability-to-act result is conditional on having been warned. The 2025 wave also documents that China used an opt-in web panel; country-level interpretation must retain that design caveat.
+
+Source: [From alert to agency reproduction notes](https://github.com/lrfoundation/world_risk_poll_data/tree/main/reports/WRP_2025/core_from_alert_to_agency) and [WRP 2025 wave notes](https://github.com/lrfoundation/world_risk_poll_data/tree/main/WRP_2025).
+
 ## Contract added
 
 The derived output now records:
@@ -63,8 +77,9 @@ A future weight-aware contract should separately bind the target population, que
 
 1. American Association for Public Opinion Research (AAPOR). Best Practices for Survey Research. https://aapor.org/standards-and-ethics/best-practices/ (accessed 2026-11-28).
 2. Lloyd's Register Foundation. World Risk Poll Data, repository README and conventions. https://github.com/lrfoundation/world_risk_poll_data (accessed 2026-11-28).
-3. Lloyd's Register Foundation. World Risk Poll 2024 Report Methodology. https://wrp.lrfoundation.org.uk/sites/default/files/2024-06/World%20Risk%20Poll%202024%20Report%20Methodology.pdf (accessed 2026-11-28).
+3. Lloyd's Register Foundation. World Risk Poll Reports 2026: Methodology (2025 wave). DOI: https://doi.org/10.60743/p021-zg62. https://github.com/lrfoundation/world_risk_poll_data/blob/main/lrf_wrp_2025_methods.pdf (accessed 2026-11-28).
 4. Lloyd's Register Foundation Global Safety Evidence Centre. World Risk Poll Data Explorer, 2025 wave. https://tools.gsec.org.uk/wrp-explorer.html (accessed 2026-11-28).
+5. Lloyd's Register Foundation. From alert to agency: What turns warnings into action? World Risk Poll 2026, 2026-10-13, DOI: https://doi.org/10.60743/yx1k-t541.
 
 ## Next step
 

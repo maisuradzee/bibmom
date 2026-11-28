@@ -58,3 +58,18 @@
 ოფიციალური წყარო: https://tenders.procurement.gov.ge/public/library/files.php?file=677451&mode=contract (ხელშეკრულება №T-100801, 2026-10-09, §§2, 7–8, დანართი №2).
 
 **შემდეგი უსაფრთხო ნაბიჯი:** მოიძებნოს მიღება-ჩაბარების აქტი ან საჯაროდ გასაცემი საბოლოო PDF; ნებისმიერი მიღებული ფაილის SHA-256, ვერსია, თარიღი და reuse პირობები ცალკე ჩაიწეროს. საჯარო საცავში არ განთავსდეს ხელშეკრულებაში არსებული მიმწოდებლის პირადი საკონტაქტო ან საბანკო მონაცემები.
+
+
+## Run 63 — consolidated-law and annual-plan cross-check (2026-11-28)
+
+**FACT:** The current consolidated version of the Law on Water Resources Management (official consolidated text) retains Article 37(2)(b)(e): by 2027-09-01 the Minister must ensure identification of groundwater areas polluted or at risk of nitrate pollution and definition of nitrate-vulnerable zones. The consolidated page records the 2026-09-16 amendment (Law No.1862/2) as well as the 2026-06-24 amendment (Law No.1766). The 2027 deadline remains a future statutory duty; it is not evidence that the zones have already been designated.
+
+**FACT:** Government Decree No.447/2026, Article 3(2)(a), separately requires the NEA to submit the annual State Water Resources Monitoring Plan to the Minister no later than 1 December each year. Article 3(2)(c) addresses data access subject to applicable law; it does not set a public-release deadline of 1 December. Article 4 requires representative, risk-based monitoring and standardized methods/indices supporting comparison over time.
+
+**INFERENCE:** The 2026-12-01 annual-plan submission and the 2027-09-01 nitrate-vulnerable-zone identification are separate legal deliverables. A plan, a historic NEAP-4 activity completion statement, an agency report announcement, a formal zone designation and a public map are not interchangeable evidence.
+
+**Sources added:**
+- Consolidated Law on Water Resources Management: https://matsne.gov.ge/ka/document/view/5846594 (current consolidated text; Article 37(2)(b)(e), Articles 6 and 32).
+- Government Decree No.447/2026: https://matsne.gov.ge/ka/document/view/7000572 (Articles 3–7).
+
+**Limitations unchanged:** the NEA RAR bytes, approved nitrate-vulnerability methodology, final zone boundaries and formal ministerial designation were not obtained or independently reviewed. No designation, non-submission or legal breach is inferred.
