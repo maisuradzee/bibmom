@@ -137,5 +137,42 @@ class Noema007WarningTimingTests(unittest.TestCase):
             validate_warning_timing_record(record)
 
 
+
+    def _record_with_source_url(self, url: str):
+        record = copy.deepcopy(FIXTURE["record"])
+        record["evidence_sources"][0]["url"] = url
+        return record
+
+    def test_rejects_credential_like_public_source_query_names(self):
+        for key in ("token", "api_key", "client-secret", "password", "signature", "X-Amz-Signature"):
+            with self.subTest(key=key), self.assertRaises(WarningTimingValidationError):
+                validate_warning_timing_record(self._record_with_source_url(f"https://example.org/source?{key}=redacted"))
+
+    def test_rejects_percent_encoded_and_nested_encoded_credential_names(self):
+        for key in ("api%5Fkey", "%2574oken", "client%252Dsecret"):
+            with self.subTest(key=key), self.assertRaises(WarningTimingValidationError):
+                validate_warning_timing_record(self._record_with_source_url(f"https://example.org/source?{key}=redacted"))
+
+    def test_allows_noncredential_version_query_parameters(self):
+        record = self._record_with_source_url("https://example.org/source.pdf?sfvrsn=abc123&version=2026")
+        validate_warning_timing_record(record)
+
+    def test_rejects_more_than_64_query_fields(self):
+        query = "&".join(f"field{i}=value" for i in range(65))
+        with self.assertRaises(WarningTimingValidationError):
+            validate_warning_timing_record(self._record_with_source_url(f"https://example.org/source?{query}"))
+
+    def test_rejects_userinfo_invalid_port_fragment_and_control_characters(self):
+        invalid = (
+            "https://user:pass@example.org/source",
+            "https://example.org:99999/source",
+            "https://example.org/source#private",
+            "https://example.org/source\n?version=1",
+        )
+        for url in invalid:
+            with self.subTest(url=url), self.assertRaises(WarningTimingValidationError):
+                validate_warning_timing_record(self._record_with_source_url(url))
+
+
 if __name__ == "__main__":
     unittest.main()

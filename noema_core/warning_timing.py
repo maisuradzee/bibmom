@@ -6,10 +6,11 @@ infers human receipt from device delivery and never infers protective action.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, unquote_plus, urlsplit
 
 
 class WarningTimingValidationError(ValueError):
@@ -65,16 +66,63 @@ def _uncertainty(value: Any, name: str) -> int:
     return value
 
 
+
+CREDENTIAL_QUERY_NAMES = {
+    "token", "accesstoken", "refreshtoken", "idtoken", "bearertoken",
+    "apikey", "xapikey", "clientsecret", "secret", "password",
+    "signature", "sig", "authorization", "auth", "credential",
+    "privatekey", "xauthtoken", "awsaccesskeyid", "xamzsignature",
+    "xamzcredential", "xamzsecuritytoken", "xgoogsignature",
+    "xgoogcredential", "googleaccessid",
+}
+
+
+def _credential_query_parameter(name: str) -> bool:
+    """Detect credential-like query names after bounded decoding/normalization."""
+    candidate = name
+    for _ in range(4):
+        normalized = re.sub(
+            r"[^a-z0-9]+", "", unicodedata.normalize("NFKC", candidate).casefold()
+        )
+        if normalized in CREDENTIAL_QUERY_NAMES:
+            return True
+        decoded = unquote_plus(candidate)
+        if decoded == candidate:
+            break
+        candidate = decoded
+    return False
+
 def _public_https_url(value: Any, name: str) -> None:
-    if not isinstance(value, str) or not value or len(value) > 2048:
-        raise WarningTimingValidationError(f"{name} must be a bounded HTTPS URL")
+    if (
+        not isinstance(value, str)
+        or not value
+        or len(value) > 2048
+        or any(ord(character) <= 0x20 or ord(character) == 0x7F for character in value)
+    ):
+        raise WarningTimingValidationError(f"{name} must be a bounded HTTPS URL without control characters")
     try:
         parsed = urlsplit(value)
-        _ = parsed.port
+        port = parsed.port
+        query_fields = parse_qsl(
+            parsed.query,
+            keep_blank_values=True,
+            strict_parsing=False,
+            max_num_fields=64,
+        )
     except ValueError as exc:
-        raise WarningTimingValidationError(f"{name} is malformed") from exc
-    if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None or parsed.password is not None or parsed.fragment:
-        raise WarningTimingValidationError(f"{name} must be HTTPS without credentials or fragment")
+        raise WarningTimingValidationError(f"{name} is malformed or has too many query fields") from exc
+    if (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.fragment
+        or "\\" in parsed.netloc
+        or (port is not None and not 1 <= port <= 65535)
+    ):
+        raise WarningTimingValidationError(f"{name} must be HTTPS with a valid host/port and without user-info or fragment")
+    if any(_credential_query_parameter(key) for key, _ in query_fields):
+        raise WarningTimingValidationError(f"{name} contains a credential-like query parameter name")
 
 
 def validate_warning_timing_record(record: Mapping[str, Any]) -> None:
