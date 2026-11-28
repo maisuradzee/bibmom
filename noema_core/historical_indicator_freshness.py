@@ -18,7 +18,7 @@ class HistoricalIndicatorError(ValueError):
 
 
 _ROOT = {"schema_version", "record_id", "as_of", "source", "coverage", "methodology", "privacy"}
-_SOURCE = {"publisher", "title", "url", "publication_month", "last_updated_month", "declared_update_frequency", "accessed_at"}
+_SOURCE = {"publisher", "title", "url", "publication_month", "last_updated_month", "related_indicator_listing_date", "related_indicator_listing_date_semantics", "declared_update_frequency", "accessed_at"}
 _COVERAGE = {"parameters", "parameter_units", "period_start_year", "period_end_year", "river_count", "monitoring_point_count", "sampling_frequency_note"}
 _METHODOLOGY = {"annual_station_aggregation", "basin_country_aggregation", "aggregate_series_selection", "gap_filling", "classification_window", "classification_inclusion_rule"}
 _PRIVACY = {"personal_data_included", "precise_site_coordinates_included", "raw_station_rows_included", "restricted_attachment_bytes_included"}
@@ -77,6 +77,11 @@ def validate_indicator_snapshot(record: Mapping[str, Any]) -> None:
         raise HistoricalIndicatorError("source month ordering is invalid")
     if source["declared_update_frequency"] != "annual":
         raise HistoricalIndicatorError("declared_update_frequency must preserve the source's annual metadata")
+    related_listing_date = _date(source["related_indicator_listing_date"], "source.related_indicator_listing_date")
+    if related_listing_date > as_of:
+        raise HistoricalIndicatorError("source.related_indicator_listing_date cannot be after as_of")
+    if not isinstance(source["related_indicator_listing_date_semantics"], str) or len(source["related_indicator_listing_date_semantics"].strip()) < 30:
+        raise HistoricalIndicatorError("related listing date semantics must remain explicitly unclassified")
     accessed_at = _date(source["accessed_at"], "source.accessed_at")
     if accessed_at > as_of:
         raise HistoricalIndicatorError("source.accessed_at cannot be after as_of")
@@ -127,10 +132,14 @@ def assess_indicator_freshness(record: Mapping[str, Any]) -> dict[str, Any]:
     updated_year, updated_month = _month(record["source"]["last_updated_month"], "source.last_updated_month")
     metadata_age_months = (as_of.year - updated_year) * 12 + as_of.month - updated_month
     interval_exceeded = metadata_age_months > 12
+    related_date = _date(record["source"]["related_indicator_listing_date"], "source.related_indicator_listing_date")
+    related_date_age_months = (as_of.year - related_date.year) * 12 + as_of.month - related_date.month
     return {
         "data_period_status": "historical_only",
-        "page_metadata_status": "older_than_declared_annual_interval" if interval_exceeded else "within_declared_annual_interval",
+        "page_metadata_status": "explicit_last_update_older_than_declared_annual_interval_with_unlabelled_related_date" if interval_exceeded else "within_declared_annual_interval_with_unlabelled_related_date",
+        "page_metadata_ambiguity": True,
         "metadata_age_months": metadata_age_months,
+        "unlabelled_related_date_age_months": related_date_age_months,
         "current_operational_baseline_permitted": False,
         "inference_boundary": "This page snapshot does not establish whether newer NEA/WIS datasets exist or whether the underlying monitoring network continued to operate."
     }
