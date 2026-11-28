@@ -1,3 +1,18 @@
+## NOEMA Run 67 — WiseGeorgia C10 data freshness audit
+
+**Date:** 2026-11-28  
+**Base Main:** `f3cf8bcc1def4cfad10bb4155c68003fc5606afe`  
+**Portfolio:** 4 active streams; catalogue before this PR: 22 Preliminary / 0 Published.
+
+- **AquaSignal / NOEMA-2026-027:** official WiseGeorgia C10 metadata shows BOD5 and ammonium coverage for 2004–2018, 17 rivers, 48 monitoring points, mostly monthly sampling; the page was published/last updated in June 2020 despite an annual update-frequency field. A deterministic gate classifies the page as historical-only and not a 2026 operational baseline. This does not prove that newer NEA/WIS data do not exist. [WIS C10 source](https://wis.mepa.gov.ge/Wis/C10?Id=2121).
+- The page documents station annual means, basin/national aggregation, complete-series selection, gap filling up to three years and the 2016–2018 class-analysis inclusion rule. These methods were recorded, not rerun on raw data.
+- **NOEMA-005:** Run 66 base-SHA and serial/process-clock semantics corrections merged in [PR #347](https://github.com/maisuradzee/bibmom/pull/347); raw samples and measured values unchanged.
+- **NOEMA-007:** reviewed; no new authorised Georgian warning-event/after-action dataset was available.
+- **INFRA-001:** Main still reports `protected=false`, `protection.enabled=false`, and zero repository rulesets. Draft #323 is 1 ahead / 74 behind; Draft #291 is 11 ahead / 118 behind. Owner/admin action remains required.
+- No private station rows, precise coordinates, credentials or restricted attachments were added. No Supabase project was created.
+
+See [Run 67 audit](docs/run-audits/2026-11-28-run-67.md).
+
 ## NOEMA Run 66 — biota/sediment transition and native OpenMP reduction
 
 **Date:** 2026-11-28  

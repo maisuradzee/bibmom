@@ -161,6 +161,11 @@ jobs:
           test -f tests/test_aquasignal_who_2026_guidance_scope.py
           test -f tests/test_aquasignal_nitrate_benchmarks.py
           test -f tests/test_aquasignal_nitrate_policy_evidence.py
+          test -f noema_core/historical_indicator_freshness.py
+          test -f data/noema-006/wisgeorgia-c10-snapshot-2026-11-28.json
+          test -f data/noema-006/wisgeorgia-c10-snapshot.schema.json
+          test -f research/preprints/NOEMA-2026-027-wisgeorgia-c10-freshness-and-methodology-audit.md
+          test -f tests/test_aquasignal_wisgeorgia_c10_freshness.py
           test -f research/TEMPLATE.md
           test -f scripts/validate_research.py
           test -f scripts/validate_drafts.py

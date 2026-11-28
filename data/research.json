@@ -2238,6 +2238,58 @@
         "Raw timing outliers are retained; medians are descriptive for this one container and must not be generalized as portable speedup.",
         "Independent numerical-method review and physical-device replication remain outstanding."
       ]
+    },
+    {
+      "id": "NOEMA-2026-027",
+      "title": "AquaSignal — WiseGeorgia C10 indicator freshness and aggregation-method audit",
+      "date": "2026-11-28",
+      "category": "water-quality data provenance / freshness / aggregation",
+      "summary": "ოფიციალური WiseGeorgia C10 გვერდი აღწერს BOD5-ისა და ამონიუმის 2004–2018 მონაცემებს 17 მდინარიდან და 48 წერტილიდან. გვერდის metadata section მიუთითებს 2020-06 last update-ს, ხოლო related-indicators სია C10-ის გვერდით აჩვენებს 13.04.2021-ს დაუზუსტებელი მნიშვნელობით. ორივე თარიღი ცალკე ინახება; მონაცემთა პერიოდი ისტორიულია და არა 2026 ოპერაციული baseline. ეს არ ამტკიცებს, რომ უფრო ახალი NEA/WIS მონაცემები არ არსებობს.",
+      "file": "research/preprints/NOEMA-2026-027-wisgeorgia-c10-freshness-and-methodology-audit.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "WiseGeorgia C10 — Biochemical oxygen demand (BOD5) and ammonium concentration in Georgian rivers",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia",
+            "National Environmental Agency"
+          ],
+          "citation": "WiseGeorgia, C10 indicator; period 2004–2018; published June 2020; last updated June 2020; annual declared update frequency; accessed 2026-11-28.",
+          "url": "https://wis.mepa.gov.ge/Wis/C10?Id=2121",
+          "type": "primary_official_indicator",
+          "publication_date": "2020-06",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Government of Georgia Decree No.447/2026 — Water-resource monitoring planning and implementation rules",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "საქართველოს მთავრობის დადგენილება №447, 15.09.2026; Articles 3(2), 4, 5 and 6.",
+          "url": "https://matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary_legal_act",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "evidence_status": "FACT for the official page metadata and documented aggregation method; REPRODUCED_RESULT for the deterministic freshness classification; no raw station-data reproduction.",
+        "type": "metadata-only public-source audit with a closed JSON Schema and deterministic validator",
+        "input": "official WiseGeorgia C10 page metadata only; no raw station observations or exact coordinates",
+        "code": "noema_core/historical_indicator_freshness.py",
+        "test": "tests/test_aquasignal_wisgeorgia_c10_freshness.py",
+        "result": "explicit last-update metadata age 77 months; unlabelled related-list date age 67 months; historical-only data period; metadata ambiguity surfaced without reinterpreting the related-list date",
+        "boundary": "does not infer monitoring-network cessation, absence of newer datasets, potability, current water quality or legal compliance"
+      },
+      "limitations": [
+        "The 2004–2018 period and June 2020 update metadata apply only to this C10 page; they do not prove that newer NEA/WIS data do not exist.",
+        "The page covers BOD5 and ammonium, not all chemical, microbial or drinking-water parameters.",
+        "No raw station-level observations, station coordinates, current data export or annual sample counts were retrieved.",
+        "The documented gap-filling and aggregation method was frozen from the page but not independently rerun on raw observations.",
+        "No current water-quality, potability, regulatory-compliance or public-health conclusion is made.",
+        "The C10 page also displays 13.04.2021 beside C10 in a related-indicators list without labelling the date's semantics; it is preserved separately and not treated as an update date."
+      ]
     }
   ]
 }
