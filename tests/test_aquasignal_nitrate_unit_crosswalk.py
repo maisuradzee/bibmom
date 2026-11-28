@@ -12,6 +12,7 @@ from noema_core.water_chemistry import (
     NitrateConcentration,
     WaterChemistryError,
     convert_nitrate_basis,
+    convert_nitrate_basis_with_provenance,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +101,40 @@ class NitrateBasisCrosswalkTests(unittest.TestCase):
             NitrateConcentration(1, "NO2", "groundwater")
         with self.assertRaises(WaterChemistryError):
             NitrateConcentration(1, "NO3", "groundwater", "µg/L")
+
+
+
+    def test_conversion_result_preserves_source_and_factor_provenance(self) -> None:
+        source = NitrateConcentration(Decimal("45"), NitrateBasis.NO3, "groundwater")
+        result = convert_nitrate_basis_with_provenance(source, NitrateBasis.NO3_N)
+        self.assertIs(result.source, source)
+        self.assertEqual(result.source.value, Decimal("45"))
+        self.assertEqual(result.source.basis, NitrateBasis.NO3)
+        self.assertEqual(result.converted.value, Decimal("10.170"))
+        self.assertEqual(result.converted.basis, NitrateBasis.NO3_N)
+        self.assertEqual(result.converted.matrix, "groundwater")
+        self.assertEqual(result.factor, Decimal("0.226"))
+        self.assertEqual(result.operation, "multiply")
+        self.assertTrue(result.factor_is_rounded)
+        self.assertEqual(result.factor_source_id, "WHO-GDWQ-2026-NITRATE-FACTOR-0.226")
+
+    def test_reverse_conversion_retains_original_nitrogen_basis(self) -> None:
+        source = NitrateConcentration(Decimal("10.2"), NitrateBasis.NO3_N, "surface_water")
+        result = convert_nitrate_basis_with_provenance(source, NitrateBasis.NO3)
+        self.assertIs(result.source, source)
+        self.assertEqual(result.source.basis, NitrateBasis.NO3_N)
+        self.assertEqual(result.converted.value, Decimal("10.2") / Decimal("0.226"))
+        self.assertEqual(result.operation, "divide")
+        self.assertEqual(result.factor, Decimal("0.226"))
+
+    def test_same_basis_provenance_is_exact_identity(self) -> None:
+        source = NitrateConcentration(Decimal("1.25"), NitrateBasis.NO3, "groundwater")
+        result = convert_nitrate_basis_with_provenance(source, NitrateBasis.NO3)
+        self.assertIs(result.source, source)
+        self.assertIs(result.converted, source)
+        self.assertEqual(result.factor, Decimal("1"))
+        self.assertEqual(result.operation, "identity")
+        self.assertFalse(result.factor_is_rounded)
 
 
 if __name__ == "__main__":
