@@ -114,8 +114,9 @@ class ChemicalMeasurementV2Tests(unittest.TestCase):
             validate_chemical_measurement_v2(measurement(qualifier="rejected", reported_value=0.1))
 
     def test_boolean_nonfinite_and_overflow_numbers_are_rejected(self):
-        for value in (True, float("nan"), float("inf"), float("-inf"), 10**10000):
-            with self.subTest(value=str(value)[:20]), self.assertRaises(ChemicalMeasurementV2Error):
+        cases = (True, float("nan"), float("inf"), float("-inf"), 10**10000)
+        for index, value in enumerate(cases):
+            with self.subTest(case=index), self.assertRaises(ChemicalMeasurementV2Error):
                 validate_chemical_measurement_v2(measurement(reported_value=value))
 
     def test_unapproved_personal_and_precise_location_fields_are_rejected(self):
