@@ -1596,6 +1596,66 @@
         "No Georgian small-supply inventory, sample-level results, sanitary-inspection records or operator action logs were accessed.",
         "Synthetic tests validate only the code contract; no field effectiveness or legal applicability is established."
       ]
+    },
+    {
+      "id": "NOEMA-2026-018",
+      "title": "NOEMA-007 — MHEWS 2026 ოთხი საყრდენის სისრულე და წყაროს snapshot-ის ვალიდაცია",
+      "date": "2026-11-28",
+      "category": "ადრეული გაფრთხილება / წყაროს წარმომავლობა / schema validation",
+      "summary": "UNDRR/WMO-ის 2026 ანგარიშის 136 ქვეყანასა და ოთხ საყრდენზე არსებული აგრეგატები გადამოწმდა. დაემატა დახურული JSON Schema და source validator, რომელიც თარიღებს, publisher metadata-ს, ზუსტ ველებსა და რაოდენობრივ ტიპებს ამოწმებს არითმეტიკამდე. ქვეყნების დონის შესაძლებლობები არ განიხილება მოსახლეობის დაფარვად ან მიზეზობრივ ეფექტად.",
+      "file": "research/preprints/NOEMA-2026-018-mhews-2026-four-pillar-provenance-validation.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction",
+            "World Meteorological Organization"
+          ],
+          "citation": "UNDRR/WMO, published 2026-11-11; source page cites Sendai Framework Monitor 2026 and 136 reporting countries.",
+          "url": "https://www.undrr.org/reports/global-status-mhews-2026",
+          "type": "official_global_assessment",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "authors": [
+            "World Meteorological Organization"
+          ],
+          "citation": "WMO publication page, 2026-11-11.",
+          "url": "https://public.wmo.int/resources/publication-series/global-status-of-multi-hazard-early-warning-systems/gsmhews-2026",
+          "type": "official_publication_page",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Early warning protection expands worldwide",
+          "authors": [
+            "World Meteorological Organization",
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "WMO/UNDRR press release, 2026-11-11; cross-country association is not interpreted causally.",
+          "url": "https://public.wmo.int/media/news/early-warning-protection-expands-worldwide",
+          "type": "official_press_release",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "source-snapshot schema validation and deterministic arithmetic reproduction",
+        "input": "committed UNDRR/WMO aggregate snapshot; no country microdata",
+        "code": "scripts/reproduce_noema007_mhews_snapshot.py",
+        "test": "tests/test_noema007_mhews_snapshot_schema.py",
+        "boundary": "country-level capability counts are not population coverage, individual receipt, action or causal impact"
+      },
+      "limitations": [
+        "The report PDF and underlying Sendai Framework Monitor export were not downloaded or hashed in this run.",
+        "Schema validation verifies structure, not publisher authenticity or manual transcription accuracy.",
+        "Marginal pillar counts do not reveal country-level overlaps beyond the source-published all-four total.",
+        "The reported mortality/affected-person differences are cross-country associations, not causal estimates."
+      ]
     }
   ]
 }
