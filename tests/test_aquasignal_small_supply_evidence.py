@@ -1,6 +1,12 @@
 from __future__ import annotations
 
+import json
 import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
 
 from noema_core.small_supply_evidence import (
     SmallSupplyEvidenceError,
@@ -81,6 +87,25 @@ class SmallSupplyEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(SmallSupplyEvidenceError, "precise-location"):
             classify_small_supply_evidence(event)
 
+    def test_who_source_snapshot_passes_closed_schema(self):
+        snapshot = json.loads((ROOT / "data/noema-006/who-small-water-supplies-2026-snapshot.json").read_text(encoding="utf-8"))
+        schema = json.loads((ROOT / "data/noema-006/who-small-water-supplies-2026-snapshot.schema.json").read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(snapshot)
+
+    def test_supply_reference_must_be_opaque(self):
+        event = base("sanitary_inspection")
+        event["supply_ref"] = "41.7151,44.8271"
+        event["priority_risk_observed"] = True
+        with self.assertRaisesRegex(SmallSupplyEvidenceError, "opaque"):
+            classify_small_supply_evidence(event)
+
+    def test_unknown_or_unhashable_event_kind_is_rejected(self):
+        event = base("sanitary_inspection")
+        event["event_kind"] = []
+        event["priority_risk_observed"] = True
+        with self.assertRaisesRegex(SmallSupplyEvidenceError, "event_kind"):
+            classify_small_supply_evidence(event)
     def test_boolean_is_not_accepted_as_sensor_state(self):
         event = base("sensor_observation")
         event.update(calibration_status="valid", freshness_status="current", site_limit_crossed=1)
