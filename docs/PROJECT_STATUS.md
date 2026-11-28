@@ -15,6 +15,8 @@
 - Portfolio remains four active streams; catalogue is 20 Preliminary / 0 Published. No result was promoted to Published.
 - **Post-merge Main push CI and GitHub Pages deployment are not independently verified in this run.** PR exact-head CI and site builds passed; these are not treated as proof of deployment.
 
+- **AquaSignal registry-scope discovery:** Government Decree №424/2026 applies to freshwater drinking-water boreholes deeper than 20 m drilled from 2026-09-01; it excludes pre-existing boreholes and specified mineral/thermal/medicinal waters. The NEA's 2026-09-01 announcement additionally says household wells on citizens' homestead plots are excluded before and after that date. The registry is therefore not a complete sampling frame for all drinking-water sources. Its form contains owner identity/contact fields and exact coordinates; no such data or registry export was copied. [Decree №424/2026](https://matsne.gov.ge/ka/document/view/6991245) · [NEA announcement](https://nea.gov.ge/ge/News/2430).
+
 No respondent-level survey records, personal well coordinates, raw laboratory rows, credentials, signing keys or private backup payloads were added. No Supabase project was created and no other project's database was used.
 
 See [Run 65 full audit](docs/run-audits/2026-11-28-run-65.md).
