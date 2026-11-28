@@ -1,3 +1,26 @@
+## NOEMA Run 65 — annual-plan lifecycle evidence and two-phase survey dispositions
+
+**Date:** 2026-11-28  
+**Starting Main:** ba037f3e7fd5a3e9f1a3f912b736f45c2586aef3  
+**Final Main after research merges:** dfc555456f897c0db587ec0bcf5483a7e00e3e6d  
+**Active streams reviewed:** 4  
+**Catalogue:** 20 Preliminary / 0 Published  
+**New independent streams:** 0
+
+- **AquaSignal / NOEMA-2026-024:** added a metadata-only annual-plan lifecycle contract that keeps NEA submission to the Minister, ministerial approval, public release, implementation and monitoring-data access independent. Government Decree №447/2026 is dated 2026-09-15; Article 3(2)(a) sets the 2026-12-01 submission deadline. As of the 2026-11-28 snapshot, the deadline is upcoming and no submission/approval/publication/implementation evidence was verified. No legal-compliance verdict or public-release deadline is inferred. The official 46,049-byte Annex attachment is listed but its application/msword payload was not retrieved or hashed; no Annex schedule is encoded. [PR #340](https://github.com/maisuradzee/bibmom/pull/340) merged; exact-head CI [46175029821](https://github.com/maisuradzee/bibmom/actions/runs/46175029821) passed **1,011 tests, 1 skipped**; site build: 19 Preliminary / 0 Published.
+- **NOEMA-007 / NOEMA-2026-023:** added a screener-first two-phase aggregate contract that separately accounts for frame selection, screening dispositions, post-screener eligibility, main-interview invitation and item outcomes. AAPOR 2023 Standard Definitions 10th edition, Section 2 (pp.36–37), specifies separate screening/main-phase dispositions; Section 7 (p.90) requires weights for two-phase nonresponse subsampling. The model calculates only a descriptive question fraction and is not an AAPOR RR1–RR6 calculator; population estimates, confidence intervals, nonresponse-subsampling weights and public release remain disabled. Synthetic example only. [PR #342](https://github.com/maisuradzee/bibmom/pull/342) merged; exact-head CI [46175157228](https://github.com/maisuradzee/bibmom/actions/runs/46175157228) passed **1,027 tests, 1 skipped**; site build: 20 Preliminary / 0 Published.
+- **PR #341** was closed as superseded because it was based on the pre-correction AquaSignal branch and included duplicate AquaSignal history. No changes from #341 were merged; current-Main PR #342 replaced it.
+- **NOEMA-005:** frozen thread/benchmark reproductions passed CI; no new physical bare-metal x86-64 or ARM64 experiment was executed.
+- **INFRA-001:** exact-diff audit completed for Draft PRs #323 and #291. #323 is based on 0938ea8e..., with 50 workflow steps; current Main has 48. Its scanner checks tracked UTF-8 text, skips binary/non-UTF-8 files and does not scan full Git history; the repo-local manifest/validator is not an external trust anchor. #291 is based on 726c9b3..., has 52 workflow steps and a 50-ID manifest, reintroduces research/** and engineering/** push triggers, and duplicates one README bullet. Both are mergeable=false, have no recorded reviews, and were not merged.
+- Portfolio remains four active streams; catalogue is 20 Preliminary / 0 Published. No result was promoted to Published.
+- **Post-merge Main push CI and GitHub Pages deployment are not independently verified in this run.** PR exact-head CI and site builds passed; these are not treated as proof of deployment.
+
+- **AquaSignal registry-scope discovery:** Government Decree №424/2026 applies to freshwater drinking-water boreholes deeper than 20 m drilled from 2026-09-01; it excludes pre-existing boreholes and specified mineral/thermal/medicinal waters. The NEA's 2026-09-01 announcement additionally says household wells on citizens' homestead plots are excluded before and after that date. The registry is therefore not a complete sampling frame for all drinking-water sources. Its form contains owner identity/contact fields and exact coordinates; no such data or registry export was copied. [Decree №424/2026](https://matsne.gov.ge/ka/document/view/6991245) · [NEA announcement](https://nea.gov.ge/ge/News/2430).
+
+No respondent-level survey records, personal well coordinates, raw laboratory rows, credentials, signing keys or private backup payloads were added. No Supabase project was created and no other project's database was used.
+
+See [Run 65 full audit](docs/run-audits/2026-11-28-run-65.md).
+
 # NOEMA — დამოუკიდებელი კვლევითი პლატფორმა
 
 [![NOEMA quality checks](https://github.com/maisuradzee/bibmom/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/maisuradzee/bibmom/actions/workflows/ci.yml)
