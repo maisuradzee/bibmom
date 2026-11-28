@@ -22,6 +22,12 @@ class Noema005Run66BundleTests(unittest.TestCase):
         manifest_schema = __import__("json").loads(MANIFEST_SCHEMA.read_text(encoding="utf-8"))
         self.assertEqual(list(Draft202012Validator(manifest_schema, format_checker=FormatChecker()).iter_errors(MANIFEST_DATA)), [])
 
+    def test_manifest_base_matches_exact_run66_pr_base(self):
+        self.assertEqual(
+            MANIFEST_DATA["source_main_sha"],
+            "aaa0c2ee716d803681e737167039fd24f569a63f",
+        )
+
     def test_frozen_case_and_run_counts(self):
         self.assertEqual(len(RAW["cases"]), 16)
         self.assertEqual(sum(case["runs"] for case in RAW["cases"]), 320)
