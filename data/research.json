@@ -2181,7 +2181,7 @@
       "title": "NOEMA-005 Run 66 — native OpenMP Neumaier state merge and per-thread CPU-clock reproduction",
       "date": "2026-11-28",
       "category": "numerical_analysis_and_parallel_computing",
-      "summary": "ერთი managed Linux x86-64 virtualized container-ის 4-CPU-quota გარემოში შესრულდა 2 synthetic cancellation layout × 16 method/worker case × 20 repetition: 320 measured runs. OpenMP Neumaier (sum, correction) state merge exact binary64 reference-ს დაემთხვა 120/120 run-ში; naive scalar partial sums — 0/120. ოთხივე? No: requested 1/2/4 threads ყველა შემთხვევაში დაკვირვებულია; 4-thread median speedup იყო 2.018x triplet-order და 1.689x grouped-cancellation fixture-ზე. შედეგი Preliminary-ა და hardware-generalization არ კეთდება.",
+      "summary": "ერთი managed Linux x86-64 virtualized container-ის 4-CPU-quota გარემოში შესრულდა 2 synthetic cancellation layout × 16 method/worker case × 20 repetition: 320 measured runs. OpenMP Neumaier (sum, correction) state merge exact binary64 reference-ს დაემთხვა 120/120 run-ში; naive scalar partial sums — 0/120. requested 1/2/4 threads ყველა შემთხვევაში დაკვირვებულია; 4-thread median speedup იყო 2.018x triplet-order და 1.689x grouped-cancellation fixture-ზე. შედეგი Preliminary-ა და hardware-generalization არ კეთდება.",
       "file": "research/preprints/NOEMA-2026-026-run66-openmp-thread-clock-reproduction.md",
       "status": "preliminary",
       "version": "1.0",
