@@ -1939,6 +1939,77 @@
         "Microbial enumeration and presence/absence require a separate method-specific contract.",
         "Independent water-chemistry and statistical review is required before ingestion or analysis."
       ]
+    },
+    {
+      "id": "NOEMA-2026-022",
+      "title": "NOEMA-007 — კითხვა-სპეციფიკური disposition და denominator პოლიტიკა",
+      "date": "2026-11-28",
+      "category": "ადრეული გაფრთხილება / survey methodology / denominator integrity",
+      "summary": "დაემატა კითხვა-სპეციფიკური აგრეგატული კონტრაქტი, რომელიც frame, invitation და item disposition-ებს ცალ-ცალკე და ამომწურავად აღრიცხავს. all_asked და valid_responses_only განსაზღვრავს განსხვავებულ descriptive denominator-ებს; not-asked, DK, refused და item-missing არ იკარგება. მხოლოდ სინთეზური ტესტები; population inference გამორთულია.",
+      "file": "research/preprints/NOEMA-2026-022-noema007-question-base-disposition-contract-2026-11-28.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "Standard Definitions: Final Dispositions of Case Codes and Outcome Rates for Surveys, 10th edition",
+          "authors": [
+            "American Association for Public Opinion Research"
+          ],
+          "citation": "AAPOR Standard Definitions, revised 2023; mutually exclusive/exhaustive case dispositions and RR1–RR6.",
+          "url": "https://aapor.org/wp-content/uploads/2024/03/Standards-Definitions-10th-edition.pdf",
+          "type": "official_professional_standard",
+          "publication_date": "2023",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Response Rates Calculator — Response Rates and Survey Quality",
+          "authors": [
+            "American Association for Public Opinion Research"
+          ],
+          "citation": "AAPOR guidance distinguishing response/cooperation/completion rates and warning that response rate alone does not establish survey quality.",
+          "url": "https://aapor.org/response-rates/",
+          "type": "official_professional_guidance",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "World Risk Poll 2026 report, 2026-10-13; distinct warning-channel and ability-to-act bases.",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "primary_report",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "WRP 2025 report reproduction notes — From alert to agency",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Source reproduction notes documenting 24,249 warning-channel base, 16,996 ability-to-act base and 995 not-asked respondents.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data/tree/main/reports/WRP_2025/core_from_alert_to_agency",
+          "type": "primary_data_documentation",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "closed aggregate question-base schema and deterministic validator with synthetic tests",
+        "input": "synthetic aggregate fixtures only; no respondent-level or Georgian operational data",
+        "code": "noema_core/survey_question_base.py",
+        "test": "tests/test_noema007_survey_question_base.py",
+        "boundary": "question-level descriptive fractions only; not AAPOR RR1-RR6, weighted estimation, confidence intervals, population inference or causal effect"
+      },
+      "limitations": [
+        "No population estimate, confidence interval, weighting or nonresponse adjustment is calculated.",
+        "Sampling method is caller-declared and not independently verified.",
+        "This is not an AAPOR case-level response-rate calculator and does not implement RR1-RR6.",
+        "The simplified recruitment-frame model assumes invitations are sent only to cases with known eligibility; screener-first and two-phase designs require a separate model.",
+        "No Georgian warning event, respondent-level record or operational after-action dataset is used.",
+        "Public release requires separate privacy/data-controller review and a small-cell suppression policy."
+      ]
     }
   ]
 }
