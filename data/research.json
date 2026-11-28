@@ -2402,12 +2402,12 @@
         }
       ],
       "methodology": {
-        "evidence_status": "FACT for source-page statements and published conversion factor; REPRODUCED_RESULT for deterministic synthetic conversion tests; INFERENCE for fail-closed handling of the source conflict.",
+        "evidence_status": "FACT for source-page statements and published conversion factor; INFERENCE for fail-closed handling; deterministic unit tests are software validation only, not a standalone REPRODUCED_RESULT.",
         "type": "primary-source section-by-section metadata audit plus provenance-preserving Decimal conversion contract",
         "input": "public WiseGeorgia C11 page metadata and synthetic unit-test values only; no station-level observations or coordinates",
         "code": "noema_core/water_chemistry.py",
         "test": "tests/test_aquasignal_nitrate_unit_crosswalk.py",
-        "result": "groundwater basis conflict recorded as unresolved; synthetic 45 mg/L as NO3 converts to 10.170 mg/L as NO3-N with factor 0.226 while preserving the immutable source measurement and conversion operation",
+        "result": "groundwater basis conflict recorded as unresolved; synthetic regression tests verify that a 45 mg/L as NO3 input converts to 10.170 mg/L as NO3-N with factor 0.226 while retaining source and converted measurements, operation and factor-source ID; no frozen-result digest or independent replication is claimed",
         "boundary": "does not resolve the source conflict, ingest real samples, estimate current exposure, classify potability or make Georgian legal-compliance decisions"
       },
       "limitations": [
