@@ -27,8 +27,8 @@ Scientific and engineering pipelines can silently lose low-order information dur
 
 ## REPRODUCED RESULT — frozen run
 
-- Naive serial and OpenMP partial reductions returned the exact integer reference in **0/160** measured OpenMP runs across the two fixtures and four worker counts.
-- Serial and OpenMP Neumaier-state reductions returned the exact integer reference in **160/160** measured OpenMP runs.
+- Serial naive returned the exact integer reference in **0/40** runs (two layouts × 20 repetitions); OpenMP naive partials returned it in **0/160** runs (two layouts × four worker counts × 20 repetitions).
+- Serial Neumaier returned the exact integer reference in **40/40** runs; OpenMP worker-local Neumaier state returned it in **160/160** runs.
 - In this run, eight-worker median wall time was slower than four-worker median wall time for both algorithms and both layouts:
 
 | Layout | Method | 8-worker / 4-worker median wall time | 4-worker speedup vs matching serial | 8-worker speedup vs matching serial |

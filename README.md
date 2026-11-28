@@ -1,3 +1,20 @@
+## NOEMA Run 70 — groundwater denominator audit and native OpenMP oversubscription
+
+**Date:** 2026-11-29  
+**Starting Main:** dace04a9c9fbf8a54ec8427cb5505113563e4e2f  
+**Feature Main after PR #354 and PR #355 (before this portfolio-audit PR):** c1250f32c386a60626484b404e14a680715e1af7  
+**Portfolio:** 4 active streams; catalogue after this PR: 27 Preliminary / 0 Published.
+
+- **AquaSignal / NOEMA-2026-030:** the Government of Georgia's sixth-cycle UNECE/WHO report says 72 groundwater assessment points, 66 wells and 8 springs. The component counts sum to 74 if disjoint, two above the stated 72; the report does not reconcile the difference or define the relationship. In 2024 it reports 394 samples and categories 142/137/100/15; arithmetic matches, but category exclusivity is unstated. The 42 nitrate-risk field-study points are not 42 positive detections. The separate 56-to-88 network target is not proven comparable to the 72 assessment points. Added a fail-closed count audit, schema, public aggregate snapshot and seven focused tests. The NEA 2021–2025 report announcement is recorded, but its linked RAR was not retrieved; no archive checksum or reuse terms are claimed. [PR #354](https://github.com/maisuradzee/bibmom/pull/354), merged as b4bbdf59bbdf48c7a4dc82e1ff18aec9de172427; exact-head CI [46196822915](https://github.com/maisuradzee/bibmom/actions/runs/46196822915) succeeded.
+- **NOEMA-005 / NOEMA-2026-031:** native C/OpenMP run, two cancellation layouts, 20 cases and 400 measured runs in one managed x86-64 Linux container. Five CPUs were visible; cgroup quota was four CPU-equivalents; 1/2/4/8 actual worker counts were observed. Naive partials were exact in 0/160 OpenMP runs; worker-local Neumaier state in 160/160. Eight-worker medians were 1.218x–2.099x slower than four-worker medians in all four layout/method comparisons. Raw gzip report, source, runner, manifest, schemas, verifier and tests are included. This is a virtualized-container result, not bare-metal or independent-host replication; no production algorithm changed. [PR #355](https://github.com/maisuradzee/bibmom/pull/355), merged as c1250f32c386a60626484b404e14a680715e1af7; exact-head CI [46196891368](https://github.com/maisuradzee/bibmom/actions/runs/46196891368) succeeded.
+- **NOEMA-007:** reviewed the active stream; no new authorized real warning-event/receipt dataset was acquired. The existing timing contract remains synthetic; no operational effectiveness or population result is claimed.
+- **INFRA-001:** reviewed backup_manifest.py and verified_restore.py. Existing primitives verify exact manifest bytes with Ed25519 and caller-supplied trusted keys, hash regular files through O_NOFOLLOW descriptors, detect descriptor mutation, and stage exact restore bytes in private temporary storage before rechecking digest/length. No new bypass was identified. A usability hardening opportunity remains: callers must manually connect signature verification to verified restore; a high-level signed-restore wrapper would reduce misuse. Main branch protection remains an owner/admin blocker.
+- **Research catalogue:** 27 Preliminary / 0 Published after this PR; all four portfolio streams reviewed 2026-11-29. No fifth stream was added.
+
+The new records remain Preliminary pending independent review. No current groundwater contamination prevalence, population exposure, legal-compliance conclusion or general CPU speedup is claimed. See [Run 70 full audit](docs/run-audits/2026-11-29-run-70.md).
+
+---
+
 ## NOEMA Run 69 — C11 nitrate-basis conflict and public URL credential guard
 
 **Date:** 2026-11-29  
