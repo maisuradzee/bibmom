@@ -26,10 +26,10 @@ The page also documents station-level annual averaging, basin/national aggregati
 
 ## მტკიცებულების ეტიკეტები
 
-- **FACT:** the official WiseGeorgia C10 page names BOD5 and ammonium, reports a 2004–2018 period, 17 rivers, 48 monitoring points, mostly monthly sampling, publication in June 2020, last update in June 2020 and an annual update-frequency field.
+- **FACT:** the official WiseGeorgia C10 page names BOD5 and ammonium, reports a 2004–2018 period, 17 rivers, 48 monitoring points, mostly monthly sampling, publication in June 2020, an explicit last-update field in June 2020 and an annual update-frequency field. The related-indicators list separately displays 13.04.2021 beside C10 without defining the date's meaning.
 - **FACT:** the page says station annual series are calculated from within-year sample means; basin and national series are means of station annual time series; only complete gap-filled series enter the aggregate series to keep the same monitoring points; gaps up to three years are interpolated and first/last values extrapolated; series with more than three consecutive missing years are excluded.
 - **FACT:** the 2016–2018 class analysis includes monitoring points with data in that window regardless of the number of years with data.
-- **REPRODUCED RESULT:** the committed metadata snapshot and deterministic validator classify the page as historical-only and its page metadata as older than the declared annual interval; metadata age is 77 months as of 2026-11-28.
+- **REPRODUCED RESULT:** the committed metadata snapshot and deterministic validator classify the data period as historical-only. The explicit last-update field is 77 months old; the unlabelled related-list date is 67 months old. Both are retained separately and the ambiguity is surfaced.
 - **INFERENCE:** this specific public indicator page is not a current operational baseline for 2026 alerting. The conclusion applies to this page's displayed coverage and metadata, not to the full NEA/WIS monitoring network.
 - **HYPOTHESIS:** newer station-level data or a replacement indicator may exist in other NEA/WIS channels or in a non-indexed attachment; this has not been verified.
 - **UNTESTED IDEA:** build a source-by-source WIS freshness inventory that records period end, publication/update metadata, method version, QA/QC and station coverage without ingesting private site coordinates.
@@ -76,7 +76,7 @@ The legal act describes the current monitoring framework; it does not authentica
 
 ## შედეგები და ინტერპრეტაცია
 
-The deterministic snapshot records a last-update month of 2020-06 and an as-of month of 2026-11, giving 77 elapsed months. This exceeds the declared 12-month interval. The displayed data period ends in 2018, so the snapshot is classified as historical-only and current operational use is denied.
+The deterministic snapshot records the explicit last-update month 2020-06 (77 months before 2026-11) and a separate unlabelled related-list date 2021-04-13 (67 months before the as-of month). The latter is not treated as an update date because the source does not label it. The explicit update field exceeds the declared 12-month interval. The displayed data period ends in 2018, so the snapshot is classified as historical-only and current operational use is denied.
 
 The source itself cautions that some year-to-year variation may reflect smaller annual sample counts at some rivers. Its gap-filling and complete-series rules also affect interpretation of the aggregate time series; this audit does not recompute or independently validate those historical concentrations.
 
