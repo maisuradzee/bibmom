@@ -1528,6 +1528,74 @@
         "The JECM article's abstract and citation were reviewed, but its PDF tables were not re-extracted.",
         "No national water-only prevalence, potability, legal-compliance or causal health conclusion is made."
       ]
+    },
+    {
+      "id": "NOEMA-2026-017",
+      "title": "AquaSignal — მცირე წყლის სისტემების რისკის მართვის მტკიცებულებები და event separation",
+      "date": "2026-11-28",
+      "category": "წყლის უსაფრთხოება / მცირე სისტემები / evidence provenance",
+      "summary": "WHO-ის 2026 fact sheet და მცირე წყლის სისტემების 2024 სახელმძღვანელო აჩვენებს გლობალური საჭიროების მასშტაბს და risk-based მართვის მნიშვნელობას. შეიქმნა სინთეზურად შემოწმებული evidence router, რომელიც სანიტარულ ინსპექციას, ლაბორატორიულ შედეგს, სენსორს, Water Safety Plan-სა და ოპერატორის მოქმედებას აცალკევებს და არ გასცემს potability/compliance გადაწყვეტილებას.",
+      "file": "research/preprints/NOEMA-2026-017-small-water-supplies-evidence-and-risk-management.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "Drinking-water",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO fact sheet, 2026-11-19; service coverage reference year 2024 and faecal-contamination reference year 2022.",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water",
+          "type": "official_global_health_fact_sheet",
+          "publication_date": "2026-11-19",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Guidelines for drinking-water quality: small water supplies",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO guideline, 2024-02-15, ISBN 978-92-4-008874-0.",
+          "url": "https://www.who.int/publications/i/item/9789240088740",
+          "type": "official_guideline",
+          "publication_date": "2024-02-15",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Sanitary inspection packages – a supporting tool for the Guidelines for drinking water quality: small water supplies",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO technical document, 2024-02-15, ISBN 978-92-4-008900-6.",
+          "url": "https://www.who.int/publications/i/item/9789240089006",
+          "type": "official_technical_guidance",
+          "publication_date": "2024-02-15",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "WHO unveils third addendum to Guidelines for drinking-water quality",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO departmental update, 2026-06-18.",
+          "url": "https://www.who.int/news/item/18-06-2026-who-unveils-third-addendum-to-guidelines-for-drinking-water-quality",
+          "type": "official_guideline_update",
+          "publication_date": "2026-06-18",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "primary-source documentary review plus synthetic evidence-routing prototype",
+        "input": "WHO public guidance and fact-sheet text; no Georgian small-supply records",
+        "prototype": "noema_core.small_supply_evidence.classify_small_supply_evidence",
+        "reproduction": "python -m unittest tests.test_aquasignal_small_supply_evidence",
+        "boundary": "no potability, legal-compliance or automated public-alert decision"
+      },
+      "limitations": [
+        "WHO global estimates are not Georgian prevalence estimates.",
+        "No Georgian small-supply inventory, sample-level results, sanitary-inspection records or operator action logs were accessed.",
+        "Synthetic tests validate only the code contract; no field effectiveness or legal applicability is established."
+      ]
     }
   ]
 }
