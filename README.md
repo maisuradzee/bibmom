@@ -12,6 +12,29 @@ NOEMA აერთიანებს ცოდნის მოძიებას
 - გამოქვეყნებამდე მასალა გადის სარედაქციო და ტექნიკურ შემოწმებას.
 - ავტომატიზაცია არ ნიშნავს დაუდასტურებელი შედეგების ავტომატურ გამოქვეყნებას.
 
+## NOEMA Run 62 — small-supply evidence routing and MHEWS provenance validation
+
+**Date:** 2026-11-28  
+**Starting Main:** `609103cfd79d615425fd36164262fb66ebb56a0c`  
+**Final Main after research merges:** `7b69e7db6d5465569aecf505db41358aa749d6a8`  
+**Active streams reviewed:** 4  
+**Catalogue:** 14 Preliminary / 0 Published  
+**New independent streams:** 0
+
+- **AquaSignal / NOEMA-2026-017:** reviewed WHO's 2026 drinking-water fact sheet and small-water-supply guidance. The 2024 service-access estimates, 2022 faecal-contamination estimate and annual disease-burden estimate remain separate by reference year and definition. Added a synthetic-only evidence router that distinguishes sanitary inspection, laboratory result, sensor observation, Water Safety Plan review and operator action. It requires opaque supply references, rejects personal/precise-location fields and never emits potability, legal-compliance or public-alert decisions.
+- **NOEMA-007 / NOEMA-2026-018:** added a closed Draft 2020-12 schema and validation-before-arithmetic for the UNDRR/WMO MHEWS 2026 source snapshot. 64/136 = 47.0588% describes reporting-country capability completeness, not population coverage. Cross-country mortality association is not treated as causal.
+- **PR #327** merged as `fcdd1da3f37a1cc89250fea75d2b0dbffe13a459`; exact-head CI [46159336161](https://github.com/maisuradzee/bibmom/actions/runs/46159336161) passed **940 tests, 1 skipped**; site build: 13 Preliminary / 0 Published.
+- **PR #328** merged as `7b69e7db6d5465569aecf505db41358aa749d6a8`; exact-head CI [46159414707](https://github.com/maisuradzee/bibmom/actions/runs/46159414707) passed **945 tests, 1 skipped**; site build: 14 Preliminary / 0 Published.
+- **Main post-merge push CI and GitHub Pages deployment are not independently verified in this run.** PR site builds passed; this does not prove the post-merge Pages deployment.
+- The official NEA 2021–2025 groundwater RAR remains uninspected and unhashed. The retrieval layer rejected the RAR as inaccessible, and a direct container retrieval attempt failed at DNS resolution. This is a runtime access limitation, not evidence that the NEA server is unavailable.
+- The 2026-12-01 deadline for submitting the 2027 state water-monitoring plan is still upcoming as of this run. Submission, ministerial approval and publication remain separate unverified states; no breach is inferred.
+- NOEMA-005: no new physical CPU benchmark. Existing frozen-result checks were exercised by PR CI.
+- INFRA-001: remains active; independent review of the same-repository trust boundary, external high-water authority and clean-host restore are still required.
+
+No personal well coordinates, sample-level health records, private backup payloads, credentials or signing keys were added. No Supabase project or external project database was created or used.
+
+See [Run 62 audit](docs/run-audits/2026-11-28-run-62.md).
+
 ## NOEMA Run 61 — 2026-11-28
 
 - ოთხივე აქტიური კვლევითი ნაკადი გადაიხედა; ახალი ნაკადი არ დამატებულა. კატალოგი: **12 Preliminary / 0 Published**.
