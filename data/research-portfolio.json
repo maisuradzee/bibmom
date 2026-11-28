@@ -1729,7 +1729,8 @@
         "Retain caller-declared sampling method as unverified metadata; probability labels alone do not authorise population inference.",
         "For WRP 2025 From alert to agency, retain the 24,249 named-disaster warning-channel base and 16,996 warned ability-to-act base as distinct conditional estimands; 995 impacted adults were not asked channel questions and must not be silently added to the unwarned denominator.",
         "Run 64 (2026-11-28): add a question-specific disposition contract that separately partitions recruitment-frame eligibility, invitation/question status and item outcomes; all_asked and valid_responses_only remain distinct descriptive denominators.",
-        "Run 64: synthetic tests verify exhaustive partitions, not-asked exclusion, DK/refused/item-missing policy, unknown-disposition null handling and population-inference denial; no Georgian operational or respondent-level data."
+        "Run 64: synthetic tests verify exhaustive partitions, not-asked exclusion, DK/refused/item-missing policy, unknown-disposition null handling and population-inference denial; no Georgian operational or respondent-level data.",
+        "Run 65 (2026-11-28): add a separate screener-first two-phase aggregate contract. Frame selection, screening dispositions, post-screener eligibility, main-interview invitation and item outcomes are exhaustive and distinct; only a descriptive main-question fraction is calculated. No AAPOR RR1-RR6, nonresponse-subsampling weights, population estimate or confidence interval."
       ],
       "sources": [
         {
@@ -2256,7 +2257,8 @@
         "For any future population estimate: target population, question-specific eligible base, final weight variable/version, strata/PSU or replicate weights, nonresponse/calibration adjustments, DK/refused treatment and design-based variance method.",
         "Authorised Georgian warning-event and after-action aggregates with independent outcome definitions; no respondent-level records in public Git.",
         "For any warning funnel, obtain question-specific eligible bases and asked/not-asked counts; keep all-impacted, named-disaster, warned-only and ability-assessed populations distinct.",
-        "Authorised aggregate question-level dispositions (eligible/ineligible/unknown, invited/asked/not-asked, valid/DK/refused/item-missing), question/instrument version and approved denominator policy; no respondent-level records in public Git."
+        "Authorised aggregate question-level dispositions (eligible/ineligible/unknown, invited/asked/not-asked, valid/DK/refused/item-missing), question/instrument version and approved denominator policy; no respondent-level records in public Git.",
+        "For any local two-phase survey: aggregate phase-one frame/selection/screener dispositions, phase-two eligible sample and invitation outcomes, item bases, design/selection weights and nonresponse-subsampling probabilities; no respondent-level public export."
       ],
       "risks": [
         "ოფიციალურ უწყებებთან დუბლირება ან გაფრთხილების წყაროს ავტორიტეტის დაბნევა",
@@ -2286,7 +2288,8 @@
         "Caller-declared probability/stratified labels are not authenticated sampling-design evidence.",
         "Endpoint delivery receipts can be confused with people reached, read, understood or able to act.",
         "The WRP 80% warning-coverage figure is conditional on 24,249 impacted adults who named a disaster type; the ability-to-act question has a 16,996 warned-only base. These are not population-wide rates.",
-        "Question-level item fractions can be mislabelled as AAPOR case-level response rates; screener-first/two-phase designs are outside the simplified contract."
+        "Question-level item fractions can be mislabelled as AAPOR case-level response rates; screener-first/two-phase designs are outside the simplified contract.",
+        "A screener-first survey cannot be represented by one collapsed denominator. AAPOR's two-phase nonresponse-subsampling design requires weights; this simplified contract does not support it and must not be described as RR1-RR6."
       ],
       "blockers": [
         "საქართველოს მოქმედი მუნიციპალური emergency plan-ების და 2026 ICT სისტემის საჯარო data dictionary-ის სრული ვერსიები ჯერ არ არის მოპოვებული",
@@ -2350,7 +2353,8 @@
         "No population estimate or confidence interval is emitted without reviewed weights, design, nonresponse and variance metadata.",
         "Endpoint delivery confirmation is never labelled as people reached or comprehension.",
         "WRP source-specific warning and ability-to-act denominators remain separately named and reproducible; 995 not-asked respondents are not silently classified as unwarned.",
-        "Every question-level fraction records its own asked base, not-asked and unknown dispositions, valid/DK/refused/item-missing outcomes, denominator policy and explicit non-population interpretation."
+        "Every question-level fraction records its own asked base, not-asked and unknown dispositions, valid/DK/refused/item-missing outcomes, denominator policy and explicit non-population interpretation.",
+        "Screening and main-interview dispositions are separately exhaustive; unknown eligibility and invitation states remain visible; population inference remains disabled without reviewed phase-specific design weights and variance metadata."
       ],
       "last_reviewed": "2026-11-28"
     },
