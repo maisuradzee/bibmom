@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-007 question-specific survey base",
+  "description": "Closed aggregate-only question denominator contract. Not an AAPOR response-rate formula or population estimator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "survey_ref",
+    "question_ref",
+    "instrument_version",
+    "source_snapshot_ref",
+    "sampling_method_declared",
+    "denominator_policy",
+    "recruitment_frame_n",
+    "eligible_n",
+    "ineligible_n",
+    "eligibility_unknown_n",
+    "invited_n",
+    "asked_n",
+    "not_asked_n",
+    "invitation_status_unknown_n",
+    "valid_response_n",
+    "dont_know_n",
+    "refused_n",
+    "item_missing_n",
+    "numerator_n"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "survey_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "question_ref": {
+      "type": "string",
+      "pattern": "^q-[A-Za-z0-9_-]{7,56}$"
+    },
+    "instrument_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "source_snapshot_ref": {
+      "type": "string",
+      "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+    },
+    "sampling_method_declared": {
+      "enum": [
+        "probability",
+        "stratified_probability",
+        "cluster_probability",
+        "non_probability",
+        "unknown"
+      ]
+    },
+    "denominator_policy": {
+      "enum": [
+        "all_asked",
+        "valid_responses_only"
+      ]
+    },
+    "recruitment_frame_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "eligible_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "ineligible_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "eligibility_unknown_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "invited_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "asked_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "not_asked_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "invitation_status_unknown_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "valid_response_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "dont_know_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "refused_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "item_missing_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "numerator_n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    }
+  }
+}
