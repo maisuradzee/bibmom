@@ -30,6 +30,20 @@ def _valid_http_url(value: str, field: str) -> None:
         raise ValueError(f"research.json: {field} must be an absolute HTTP(S) URL")
 
 
+def _valid_source_publication_date(value: str, field: str) -> None:
+    """Accept an explicit undated marker when the source does not state a date."""
+    if value == "undated":
+        return
+    if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", value):
+        raise ValueError(f"research.json: {field} must be YYYY, YYYY-MM, YYYY-MM-DD or undated")
+    try:
+        parts = value.split("-")
+        normalized = value if len(parts) == 3 else value + ("-01" if len(parts) == 2 else "-01-01")
+        date.fromisoformat(normalized)
+    except ValueError as exc:
+        raise ValueError(f"research.json: {field} is not a valid publication date") from exc
+
+
 def validate_index(root: Path = ROOT) -> int:
     root = root.resolve()
     index_path = root / "data" / "research.json"
@@ -141,14 +155,7 @@ def validate_index(root: Path = ROOT) -> int:
                 ):
                     raise ValueError("{}: each source needs at least one author or organization".format(item["id"]))
                 publication_date = source["publication_date"]
-                if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", publication_date):
-                    raise ValueError("{}: source publication_date must be YYYY, YYYY-MM or YYYY-MM-DD".format(item["id"]))
-                try:
-                    parts = publication_date.split("-")
-                    normalized_date = publication_date if len(parts) == 3 else publication_date + ("-01" if len(parts) == 2 else "-01-01")
-                    date.fromisoformat(normalized_date)
-                except ValueError as exc:
-                    raise ValueError("{}: invalid source publication_date".format(item["id"])) from exc
+                _valid_source_publication_date(publication_date, "{}.sources.publication_date".format(item["id"]))
                 _valid_iso_date(source["accessed_at"], "{}.sources.accessed_at".format(item["id"]))
                 _valid_http_url(source["url"], "{}.sources.url".format(item["id"]))
         if "methodology" in item and not isinstance(item["methodology"], dict):
