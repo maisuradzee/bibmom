@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 71 resident-array frozen manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "raw_sha256",
+    "raw_byte_length",
+    "raw_uncompressed_sha256",
+    "raw_uncompressed_byte_length",
+    "source_sha256",
+    "runner_sha256",
+    "input_spec_sha256",
+    "measured_run_count",
+    "unique_configuration_count",
+    "exact_naive_runs",
+    "naive_run_count",
+    "exact_neumaier_runs",
+    "neumaier_run_count",
+    "observed_worker_counts",
+    "max_rss_kib",
+    "summary"
+  ],
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_byte_length": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "raw_uncompressed_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_uncompressed_byte_length": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_spec_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "measured_run_count": {
+      "const": 200
+    },
+    "unique_configuration_count": {
+      "const": 20
+    },
+    "exact_naive_runs": {
+      "const": 0
+    },
+    "naive_run_count": {
+      "const": 100
+    },
+    "exact_neumaier_runs": {
+      "const": 100
+    },
+    "neumaier_run_count": {
+      "const": 100
+    },
+    "observed_worker_counts": {
+      "const": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "max_rss_kib": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "summary": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layout",
+          "method",
+          "requested_workers",
+          "actual_workers",
+          "sample_count",
+          "median_wall_ns",
+          "exact_runs"
+        ],
+        "properties": {
+          "layout": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "method": {
+            "enum": [
+              "serial_naive",
+              "serial_neumaier",
+              "openmp_naive",
+              "openmp_neumaier_full_state"
+            ]
+          },
+          "requested_workers": {
+            "enum": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "actual_workers": {
+            "enum": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          "sample_count": {
+            "const": 10
+          },
+          "median_wall_ns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "exact_runs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      }
+    }
+  }
+}
