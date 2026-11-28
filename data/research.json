@@ -1754,6 +1754,79 @@
         "The contract is limited to quantitative chemical concentrations; microbial enumeration and presence/absence methods require separate treatment.",
         "No legal drinking-water threshold is encoded and no safety or compliance decision is produced."
       ]
+    },
+    {
+      "id": "NOEMA-2026-020",
+      "title": "NOEMA-007 — გაფრთხილების მაჩვენებლების estimand, denominator და weighting provenance",
+      "date": "2026-11-28",
+      "category": "ადრეული გაფრთხილება / survey methodology / საზომების სანდოობა",
+      "summary": "NOEMA-007-ის event-level aggregate პროტოტიპი ახლა raw respondent ratios-ს ცალსახად აღწერს როგორც unweighted observed-sample fractions; population inference აკრძალულია, სანამ weight/design/nonresponse/variance metadata ცალკე არ იქნება მოწოდებული და განხილული. Endpoint delivery რჩება endpoint-level საზომად და არ განიმარტება ადამიანების მიღწევად. მხოლოდ სინთეზური ტესტები.",
+      "file": "research/preprints/NOEMA-2026-020-survey-estimand-weighting-boundary-2026-11-28.md",
+      "status": "preliminary",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "Best Practices for Survey Research",
+          "authors": [
+            "American Association for Public Opinion Research"
+          ],
+          "citation": "AAPOR Best Practices for Survey Research; sampling-frame and probability/nonprobability design guidance.",
+          "url": "https://aapor.org/standards-and-ethics/best-practices/",
+          "type": "official_professional_guidance",
+          "publication_date": "undated",
+          "publication_note": "The live guidance page does not state a publication date.",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "World Risk Poll Data repository and reproduction conventions",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Public data repository README; PROJWT/WGT and DK/refused denominator conventions.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data",
+          "type": "primary_data_documentation",
+          "publication_date": "undated",
+          "publication_note": "Repository README does not state a publication date; the 2025 wave is the latest released wave described.",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "World Risk Poll 2024 Report Methodology",
+          "authors": [
+            "Lloyd's Register Foundation",
+            "Gallup"
+          ],
+          "citation": "World Risk Poll 2024 Report Methodology; survey weighting and design-effect discussion.",
+          "url": "https://wrp.lrfoundation.org.uk/sites/default/files/2024-06/World%20Risk%20Poll%202024%20Report%20Methodology.pdf",
+          "type": "primary_survey_methodology",
+          "publication_date": "2024-06",
+          "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "World Risk Poll Data Explorer — 2025 wave",
+          "authors": [
+            "Lloyd's Register Foundation Global Safety Evidence Centre"
+          ],
+          "citation": "Data Explorer source note: population-weighted (PROJWT), n=143,459 across 140 countries.",
+          "url": "https://tools.gsec.org.uk/wrp-explorer.html",
+          "type": "official_data_explorer",
+          "publication_date": "undated",
+          "publication_note": "The live Data Explorer page does not state a separate publication date.",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "type": "derived-metric contract review and synthetic unit tests",
+        "input": "existing event-level aggregate schema and synthetic fixture only; no respondent-level data",
+        "code": "noema_core/action_readiness.py",
+        "test": "tests/test_noema007_action_readiness.py",
+        "boundary": "labels raw ratios as unweighted observed-sample fractions; does not calculate weighted estimates, variance, population inference or causal effects"
+      },
+      "limitations": [
+        "No survey weights, strata, PSU, replicate weights, nonresponse adjustment or design variance are included in the event-level aggregate schema.",
+        "Sampling-method labels are caller-declared and not independently authenticated.",
+        "Endpoint counts are not people reached and respondent recall is not timestamp-verified delivery.",
+        "No Georgian operational warning-event or after-action data is included."
+      ]
     }
   ]
 }
