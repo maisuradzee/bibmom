@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-006",
+  "record_id": "AQUASIGNAL-GW-2024-DENOMINATOR-AUDIT",
+  "snapshot_date": "2026-11-29",
+  "evidence_status": "FACT_WITH_UNRESOLVED_COUNT_DISCREPANCY",
+  "primary_source": {
+    "publisher": "Government of Georgia, submitted to the UNECE/WHO Protocol on Water and Health reporting system",
+    "title": "Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle)",
+    "submitted_date": "2025-04-01",
+    "generated_at": "2025-04-11T15:29:04Z",
+    "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
+    "relevant_pdf_pages": [6, 41, 42],
+    "source_status": "public_pdf_text_reviewed",
+    "note": "Page references are PDF pages. The report is a government self-report hosted by UNECE/WHO; it is not an independent audit."
+  },
+  "reported_counts": {
+    "groundwater_assessment": {
+      "period": "2022-2024",
+      "monitoring_points": 72,
+      "wells": 66,
+      "springs": 8,
+      "component_disjointness": "not_stated",
+      "component_sum_if_disjoint": 74,
+      "difference_from_reported_points_if_disjoint": 2,
+      "interpretation": "the same source passage reports 72 points and 66 wells plus 8 springs; the latter sum to 74 if disjoint. The report does not reconcile the two-point difference or define the component relationship."
+    },
+    "laboratory_2024": {
+      "monitoring_points": 72,
+      "reported_samples": 394,
+      "analysis_or_sample_counts": {
+        "chemical": 142,
+        "microbiological": 137,
+        "heavy_metals": 100,
+        "petroleum_products": 15
+      },
+      "category_sum": 394,
+      "category_sum_matches_reported_total": true,
+      "categories_mutually_exclusive": "not_stated",
+      "unique_sample_semantics": "not_verifiable_from_report_text"
+    },
+    "nitrate_risk_fieldwork": {
+      "field_study_points": 42,
+      "purpose": "identify groundwater contaminated with nitrates or at risk of nitrate contamination",
+      "confirmed_positive_points": null,
+      "interpretation": "42 field-study points are not 42 confirmed contaminated or at-risk points"
+    },
+    "automatic_monitoring": {
+      "district_units": 11,
+      "regional_administrations": 8,
+      "automatic_device_count": null
+    },
+    "information_bulletins": {
+      "count": 12,
+      "publication_period": "not specified in the cited passage"
+    },
+    "separate_network_target": {
+      "baseline_points": 56,
+      "target_points": 88,
+      "target_year": 2026,
+      "scope": "quantitative and total physical monitoring points at groundwater bodies",
+      "comparable_to_72_assessed_points": false,
+      "comparability_reason": "the report does not establish that the 56-to-88 target and the 72-point quality/quantity assessment use the same point definition, coverage or denominator"
+    }
+  },
+  "related_new_primary_source": {
+    "publisher": "National Environmental Agency of Georgia",
+    "title": "2021-2025 groundwater monitoring results and observation-network development; nitrate-risk field methodology",
+    "announcement_date": "2026-11-26",
+    "url": "https://nea.gov.ge/ajs/News/3461",
+    "observation_period": "2021-2025",
+    "archive_url": "https://ftp.mepa.gov.ge/Public/NEA/%E1%83%B0%E1%83%98%E1%83%93%E1%83%A0%E1%83%9D%E1%83%92%E1%83%94%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98%20-%202026%20-%20%E1%83%94%E1%83%9A-%E1%83%95%E1%83%94%E1%83%A0%E1%83%A1%E1%83%98%E1%83%94%E1%83%91%E1%83%98.rar",
+    "archive_format": "RAR",
+    "archive_retrieved": false,
+    "archive_contents_inspected": false,
+    "archive_sha256": null,
+    "reuse_terms_verified": false,
+    "note": "The official announcement confirms preparation of the report and field methodology. The linked RAR response was not retrieved in this execution environment; no archive content or checksum is claimed."
+  },
+  "guardrails": [
+    "Do not add wells and springs to infer a corrected total unless the source confirms that the categories are disjoint and share the same scope.",
+    "Do not compute analysis-category percentages because the source does not define whether the categories are mutually exclusive or how samples are counted.",
+    "Do not interpret the 42 nitrate-risk field-study points as positive contamination detections.",
+    "Do not calculate 72/88 monitoring-target progress until both counts are proven to use the same denominator and point definition.",
+    "Do not infer the number of automatic devices from the 11 district units or 8 regional administrations.",
+    "Do not treat 12 bulletins as monitoring points, samples or independent observations.",
+    "Do not treat this 2024 self-reported aggregate as current 2026 field status or as an independent audit.",
+    "Keep NEA environmental groundwater monitoring separate from National Food Agency drinking-water compliance records."
+  ],
+  "privacy_boundary": "Public aggregate counts and source metadata only; no well coordinates, station identifiers, sample rows, laboratory records, household data or personal information."
+}
