@@ -1815,7 +1815,8 @@
         "Run 65 (2026-11-28): add a separate screener-first two-phase aggregate contract. Frame selection, screening dispositions, post-screener eligibility, main-interview invitation and item outcomes are exhaustive and distinct; only a descriptive main-question fraction is calculated. No AAPOR RR1-RR6, nonresponse-subsampling weights, population estimate or confidence interval.",
         "Run 65 source review: AAPOR 2023 Standard Definitions 10th edition, Section 2 (pp.36-37) requires separate dispositions for screener and main-interview phases; Section 7 (p.90) requires weights for two-phase nonresponse subsampling. The new aggregate model deliberately does not implement AAPOR RR1-RR6.",
         "Run 66 portfolio review (2026-11-28): no new Georgian warning-event or after-action dataset with documented access authority was available in this cycle. Existing survey-denominator and warning-to-action contracts remain descriptive only; cross-release privacy review and trusted cohort/query lineage remain blockers. No population estimate or public aggregate release was added.",
-        "Keep warning issuance, device delivery, direct human acknowledgement, operator-recorded receipt, respondent recall, forecast impact windows and observed-onset intervals separate; propagate timestamp uncertainty and require verified clock synchronization before calculating lead-time bounds."
+        "Keep warning issuance, device delivery, direct human acknowledgement, operator-recorded receipt, respondent recall, forecast impact windows and observed-onset intervals separate; propagate timestamp uncertainty and require verified clock synchronization before calculating lead-time bounds.",
+        "Treat receipt basis and clock synchronization as caller-declared metadata; expose the lack of independent authentication in every output."
       ],
       "sources": [
         {
@@ -2442,7 +2443,8 @@
         "Screening and main-interview dispositions are separately exhaustive; unknown eligibility and invitation states remain visible; population inference remains disabled without reviewed phase-specific design weights and variance metadata.",
         "A warning-timing record reports issuance-to-impact and receipt-to-impact intervals separately; lower/upper bounds propagate declared timestamp uncertainty.",
         "Device delivery is never labelled as human receipt; operator records and respondent recall retain distinct evidence labels.",
-        "Unknown impact time or unverified clock synchronization returns no timing estimate; negative or zero-crossing intervals are not clamped to positive lead time."
+        "Unknown impact time or unverified clock synchronization returns no timing estimate; negative or zero-crossing intervals are not clamped to positive lead time.",
+        "Receipt-basis and clock-synchronization labels are explicitly caller-declared; no human identity, endpoint delivery or clock source is independently authenticated by this prototype."
       ],
       "last_reviewed": "2026-11-29"
     },
