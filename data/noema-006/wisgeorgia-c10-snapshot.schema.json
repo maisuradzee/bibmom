@@ -72,11 +72,11 @@
       "required": [
         "parameters",
         "parameter_units",
-        "period_start",
-        "period_end",
         "river_count",
         "monitoring_point_count",
-        "sampling_frequency_note"
+        "sampling_frequency_note",
+        "period_start_year",
+        "period_end_year"
       ],
       "properties": {
         "parameters": {
@@ -103,14 +103,6 @@
             }
           }
         },
-        "period_start": {
-          "type": "string",
-          "format": "date"
-        },
-        "period_end": {
-          "type": "string",
-          "format": "date"
-        },
         "river_count": {
           "const": 17
         },
@@ -119,6 +111,12 @@
         },
         "sampling_frequency_note": {
           "const": "mostly monthly"
+        },
+        "period_start_year": {
+          "const": 2004
+        },
+        "period_end_year": {
+          "const": 2018
         }
       }
     },
