@@ -55,7 +55,7 @@ class AquaSignalWiseGeorgiaC10FreshnessTests(unittest.TestCase):
 
     def test_future_data_period_is_rejected(self):
         record = copy.deepcopy(SNAPSHOT)
-        record["coverage"]["period_end"] = "2027-01-01"
+        record["coverage"]["period_end_year"] = 2027
         with self.assertRaises(HistoricalIndicatorError):
             validate_indicator_snapshot(record)
 
