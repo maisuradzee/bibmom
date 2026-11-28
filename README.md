@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29  
 **Starting Main:** `024ffaa9e3f45f509f8dd7b604ebc3bfff954509`  
-**Final Main:** `787941cdf7e834fcd24db8a007d4fdeeab69a9d8`  
+**Feature Main after PR #349 (before audit PR #350):** `787941cdf7e834fcd24db8a007d4fdeeab69a9d8`  
 **Portfolio:** 4 active streams; final catalogue: 24 Preliminary / 0 Published; all four streams reviewed 2026-11-29.
 
 - **NOEMA-007 / NOEMA-2026-028:** added a strict aggregate timing contract separating warning issuance, device delivery, direct human acknowledgement, operator-recorded receipt, respondent recall, forecast impact windows and observed-onset intervals. A synthetic fixture reproduces issue-to-impact bounds of 1,798–2,702 seconds and device-delivery-to-impact bounds of 1,470–2,430 seconds. Device delivery is explicitly not human receipt; actionability and population inference remain disabled. No real event data were used. PR [#349](https://github.com/maisuradzee/bibmom/pull/349) merged as `787941cdf7e834fcd24db8a007d4fdeeab69a9d8`; exact-head CI run [46186205441](https://github.com/maisuradzee/bibmom/actions/runs/46186205441) passed 1,078 tests with one skip. Sources: the UNDRR/CIMA Research Foundation 2024 MHEWS risk-knowledge handbook (WMO-hosted), the UNDRR 2017 early-warning definition and Kuller, Schoenholzer & Lienert (2021), Journal of Hydrology 602, 126708.
