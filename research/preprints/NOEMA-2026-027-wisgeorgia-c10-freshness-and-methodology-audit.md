@@ -67,6 +67,13 @@ The legal act describes the current monitoring framework; it does not authentica
 - **Tolerance:** exact month arithmetic; no statistical estimate is produced.
 - **Exclusions:** no raw observations or site-level data were retrieved or inferred.
 
+
+## კონკურენტი ახსნები და დამოუკიდებელი გამეორება
+
+- **დამოუკიდებელი გამეორება:** ამ ციკლში არ ჩამოტვირთულა NEA-ს raw station-level export და არ გამეორებულა C10-ის 2004–2018 კონცენტრაციების აგრეგაციები. მხოლოდ ოფიციალური გვერდის საჯარო მეტამონაცემები და მისივე აღწერილი მეთოდოლოგია შემოწმდა.
+- **კონკურენტი ახსნა:** C10 გვერდი შეიძლება იყოს განზრახ ისტორიული/სტატიკური ინდიკატორი, ხოლო უფრო ახალი მონაცემები სხვა WIS გვერდზე, NEA ანგარიშში ან უფლებამოსილი მოთხოვნის გზით არსებობდეს.
+- **განმასხვავებელი მტკიცებულება:** საჭიროა ოფიციალური post-2018 dataset ან წერილობითი NEA დადასტურება, რომელშიც ჩანს პერიოდი, წერტილების რაოდენობა, მეთოდების ვერსია, QA/QC და წვდომის პირობები.
+
 ## შედეგები და ინტერპრეტაცია
 
 The deterministic snapshot records a last-update month of 2020-06 and an as-of month of 2026-11, giving 77 elapsed months. This exceeds the declared 12-month interval. The displayed data period ends in 2018, so the snapshot is classified as historical-only and current operational use is denied.
