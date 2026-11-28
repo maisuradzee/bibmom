@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-006",
+  "sub_study_id": "NOEMA-2026-017",
+  "snapshot_date": "2026-11-28",
+  "sources": [
+    {
+      "id": "WHO-DRINKING-WATER-FACT-SHEET-2026",
+      "title": "Drinking-water",
+      "publisher": "World Health Organization",
+      "publication_date": "2026-11-19",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water",
+      "accessed_at": "2026-11-28",
+      "type": "official_global_health_fact_sheet"
+    },
+    {
+      "id": "WHO-SMALL-WATER-SUPPLIES-2024",
+      "title": "Guidelines for drinking-water quality: small water supplies",
+      "publisher": "World Health Organization",
+      "publication_date": "2024-02-15",
+      "url": "https://www.who.int/publications/i/item/9789240088740",
+      "accessed_at": "2026-11-28",
+      "type": "official_guideline"
+    },
+    {
+      "id": "WHO-SANITARY-INSPECTION-PACKAGES-2024",
+      "title": "Sanitary inspection packages – a supporting tool for the Guidelines for drinking water quality: small water supplies",
+      "publisher": "World Health Organization",
+      "publication_date": "2024-02-15",
+      "url": "https://www.who.int/publications/i/item/9789240089006",
+      "accessed_at": "2026-11-28",
+      "type": "official_technical_guidance"
+    },
+    {
+      "id": "WHO-GDWQ-THIRD-ADDENDUM-2026",
+      "title": "WHO unveils third addendum to Guidelines for drinking-water quality",
+      "publisher": "World Health Organization",
+      "publication_date": "2026-06-18",
+      "url": "https://www.who.int/news/item/18-06-2026-who-unveils-third-addendum-to-guidelines-for-drinking-water-quality",
+      "accessed_at": "2026-11-28",
+      "type": "official_guideline_update"
+    }
+  ],
+  "global_metrics": {
+    "safely_managed_2024": {
+      "population_percent": 74,
+      "people_billions_approx": 6,
+      "reference_year": 2024
+    },
+    "without_safely_managed_2024": {
+      "people_billions_approx": 2.1,
+      "reference_year": 2024,
+      "service_breakdown_billions_approx": {
+        "basic_service": 1.4,
+        "limited_service": 0.287,
+        "unprotected_wells_and_springs": 0.302,
+        "untreated_surface_water": 0.106
+      },
+      "note": "Rounded components do not sum exactly to the rounded 2.1 billion headline."
+    },
+    "faecally_contaminated_drinking_water_2022": {
+      "people_billions_at_least": 1.7,
+      "reference_year": 2022
+    },
+    "diarrhoeal_deaths_from_microbially_contaminated_drinking_water_annual_estimate": 505000
+  },
+  "small_supply_guidance": {
+    "publication_date": "2024-02-15",
+    "supply_governance_scopes": [
+      "household",
+      "community",
+      "professional"
+    ],
+    "risk_management_components": [
+      "health_based_targets",
+      "water_safety_planning",
+      "sanitary_inspections",
+      "independent_surveillance"
+    ],
+    "stated_challenge_domains": [
+      "operational",
+      "managerial",
+      "technical",
+      "resourcing"
+    ]
+  },
+  "third_addendum_2026": {
+    "publication_date": "2026-06-18",
+    "strengthened_topics": [
+      "small_water_supplies",
+      "proactive_risk_management",
+      "microbial_risks",
+      "selected_chemical_hazards"
+    ],
+    "sanitary_inspection_role": "supports hazard identification, monitoring and maintenance within water safety planning"
+  },
+  "evidence_boundary": "Global estimates retain their own reference years and are not Georgian prevalence estimates. Sanitary inspection, laboratory result, sensor observation, water-safety-plan review and operator action are separate evidence types. No single non-laboratory event establishes potability or legal compliance.",
+  "limitations": [
+    "WHO global figures are not estimates for Georgia or for any named municipality.",
+    "The 2024 service-access breakdown is rounded; component sums need not equal the rounded headline.",
+    "No Georgian small-supply inventory, supply-level sample results, sanitary-inspection records or operator action logs were accessed.",
+    "No local risk threshold, legal compliance, potability or causal health outcome is calculated."
+  ]
+}
