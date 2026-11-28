@@ -2140,6 +2140,41 @@
         "The validator checks caller-supplied metadata only and does not authenticate government signatures or decide legal compliance.",
         "No personal data, exact site coordinates, private well records or raw sample results are included."
       ]
+    },
+    {
+      "id": "NOEMA-2026-025",
+      "title": "AquaSignal — №447/2026-ის ბიოტისა და ფსკერული ნალექის მონიტორინგის 2028 გარდამავალი ვალდებულება",
+      "date": "2026-11-28",
+      "category": "water_resource_monitoring_and_environmental_chemistry",
+      "summary": "საქართველოს მთავრობის №447/2026 დადგენილების 7(3)-(5) მუხლების მიხედვით ცალკე აღრიცხავს ბიოტისა და ფსკერული ნალექის მატრიცებზე გადასვლის 2028-01-01 ვადას და NEA-ს პროგრამის ხუთ აუცილებელ ელემენტს. შეიცავს მხოლოდ საჯარო სამართლებრივ მეტამონაცემებსა და სინთეზურ validator-ს; არ ადგენს პროგრამის არსებობას, მონიტორინგის დაწყებას ან სამართლებრივ შესაბამისობას.",
+      "file": "research/preprints/NOEMA-2026-025-decree447-biota-sediment-transition.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Government of Georgia Decree No. 447 of 15 September 2026 — Water Resource Monitoring Planning and Implementation Rule",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government of Georgia, Decree No. 447 (2026-09-15), Articles 7(3)-(5), Legislative Herald of Georgia.",
+          "url": "https://matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary_legal_source",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-28"
+        }
+      ],
+      "methodology": {
+        "evidence_status": "FACT for the quoted statutory duties; REPRODUCED_RESULT for the synthetic schema/validator tests; no field or programme result.",
+        "approach": "Inspect official Matsne HTML Articles 7(3)-(5); encode the five programme elements and the separate monitoring-start milestone as independent evidence states; validate a frozen metadata-only record.",
+        "experiment": "14 synthetic unit tests plus Draft 2020-12 JSON Schema validation; no external programme or sample data.",
+        "output": "Metadata-only transition tracker with no site/substance inference, no legal-compliance decision and no drinking-water-safety decision."
+      },
+      "limitations": [
+        "No NEA programme, substance list, monitoring-site list, laboratory method, frequency table or monitoring-start event was retrieved.",
+        "Article 7(4) applies to substances requiring assessment in biota and bottom-sediment matrices; the record does not infer which substances those are.",
+        "Biota and bottom-sediment monitoring is not drinking-water supplier compliance sampling.",
+        "Independent environmental-chemistry and Georgian legal review remains required; this record is Preliminary."
+      ]
     }
   ]
 }

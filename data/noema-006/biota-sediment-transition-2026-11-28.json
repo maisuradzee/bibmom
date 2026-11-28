@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "opaque-biota-sediment-2026",
+  "as_of": "2026-11-28",
+  "statutory_start_deadline": "2028-01-01",
+  "required_matrices": ["biota", "bottom_sediment"],
+  "programme_elements": {
+    "priority_substances": {"status": "not_verified", "event_date": null, "evidence_ref": null, "source_sha256": null, "authority_name": null},
+    "monitoring_sites": {"status": "not_verified", "event_date": null, "evidence_ref": null, "source_sha256": null, "authority_name": null},
+    "analytical_methods": {"status": "not_verified", "event_date": null, "evidence_ref": null, "source_sha256": null, "authority_name": null},
+    "laboratory_requirements": {"status": "not_verified", "event_date": null, "evidence_ref": null, "source_sha256": null, "authority_name": null},
+    "monitoring_frequency": {"status": "not_verified", "event_date": null, "evidence_ref": null, "source_sha256": null, "authority_name": null}
+  },
+  "monitoring_start": {"status": "not_verified", "event_date": null, "evidence_ref": null, "source_sha256": null, "authority_name": null},
+  "legal_compliance_conclusion": "not_assessed",
+  "source": {
+    "publisher": "Legislative Herald of Georgia",
+    "instrument": "Government of Georgia Decree No. 447 of 15 September 2026 — Articles 7(3)-(5)",
+    "articles": ["7(3)", "7(4)", "7(5)"],
+    "url": "https://matsne.gov.ge/ka/document/view/7000572",
+    "accessed_at": "2026-11-28"
+  },
+  "interpretation_limits": [
+    "Article 7(4) concerns substances requiring assessment in biota and bottom-sediment matrices; the record does not infer a substance list from that provision.",
+    "Article 7(5) says the Agency programme is to specify priority substances, monitoring sites, analytical methods, laboratory requirements and monitoring frequencies.",
+    "The 2028-01-01 matrix-specific monitoring-start milestone is separate from the annual state water-monitoring plan submission deadline of 2026-12-01.",
+    "Biota and bottom-sediment monitoring is not drinking-water supplier compliance sampling and cannot establish household or tap-water potability.",
+    "No programme, site, substance, monitoring event or legal-compliance evidence was verified in this snapshot; all six evidence states remain not_verified.",
+    "No raw samples, exact site coordinates, personal data or restricted attachment bytes are included."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "precise_site_coordinates_included": false,
+    "raw_sample_records_included": false,
+    "restricted_attachment_bytes_included": false
+  }
+}

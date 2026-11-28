@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal Decree 447/2026 biota and bottom-sediment transition evidence",
+  "description": "Public-safe metadata contract for Article 7(3)-(5). It does not identify sites or substances, ingest samples, or determine legal compliance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "as_of", "statutory_start_deadline", "required_matrices", "programme_elements", "monitoring_start", "legal_compliance_conclusion", "source", "interpretation_limits", "privacy"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "record_id": {"type": "string", "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"},
+    "as_of": {"type": "string", "format": "date"},
+    "statutory_start_deadline": {"const": "2028-01-01"},
+    "required_matrices": {"const": ["biota", "bottom_sediment"]},
+    "programme_elements": {
+      "type": "object", "additionalProperties": false,
+      "required": ["priority_substances", "monitoring_sites", "analytical_methods", "laboratory_requirements", "monitoring_frequency"],
+      "properties": {
+        "priority_substances": {"$ref": "#/$defs/milestone"},
+        "monitoring_sites": {"$ref": "#/$defs/milestone"},
+        "analytical_methods": {"$ref": "#/$defs/milestone"},
+        "laboratory_requirements": {"$ref": "#/$defs/milestone"},
+        "monitoring_frequency": {"$ref": "#/$defs/milestone"}
+      }
+    },
+    "monitoring_start": {"$ref": "#/$defs/milestone"},
+    "legal_compliance_conclusion": {"const": "not_assessed"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["publisher", "instrument", "articles", "url", "accessed_at"],
+      "properties": {
+        "publisher": {"type": "string", "minLength": 1},
+        "instrument": {"type": "string", "minLength": 1},
+        "articles": {"const": ["7(3)", "7(4)", "7(5)"]},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "accessed_at": {"type": "string", "format": "date"}
+      }
+    },
+    "interpretation_limits": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 20}},
+    "privacy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["personal_data_included", "precise_site_coordinates_included", "raw_sample_records_included", "restricted_attachment_bytes_included"],
+      "properties": {
+        "personal_data_included": {"const": false},
+        "precise_site_coordinates_included": {"const": false},
+        "raw_sample_records_included": {"const": false},
+        "restricted_attachment_bytes_included": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "milestone": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "event_date", "evidence_ref", "source_sha256", "authority_name"],
+      "properties": {
+        "status": {"enum": ["not_verified", "reported", "document_reviewed", "authority_confirmed"]},
+        "event_date": {"type": ["string", "null"], "format": "date"},
+        "evidence_ref": {"type": ["string", "null"], "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"},
+        "source_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "authority_name": {"type": ["string", "null"], "maxLength": 200}
+      }
+    }
+  }
+}
