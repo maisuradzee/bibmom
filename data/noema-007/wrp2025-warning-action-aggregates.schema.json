@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-2026-045 WRP 2025 warning/action aggregates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "source",
+    "methodology",
+    "global",
+    "income_groups",
+    "country_rows",
+    "country_set_git_blob_sha1",
+    "action_country_set_git_blob_sha1",
+    "thresholds",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-045"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset",
+        "repository",
+        "file",
+        "git_blob_sha1",
+        "bytes",
+        "dataset_release_date",
+        "license",
+        "attribution"
+      ],
+      "properties": {
+        "dataset": {
+          "const": "World Risk Poll 2025 (Wave 4)"
+        },
+        "repository": {
+          "const": "https://github.com/lrfoundation/world_risk_poll_data"
+        },
+        "file": {
+          "const": "WRP_2025/WRP_2025.csv"
+        },
+        "git_blob_sha1": {
+          "const": "9b28c00bb0677da58551d90453b67f447f77e39d"
+        },
+        "bytes": {
+          "const": 65728226
+        },
+        "dataset_release_date": {
+          "const": "2026-08-31"
+        },
+        "license": {
+          "const": "CC BY-SA 4.0"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weight",
+        "warning_question_base",
+        "warning_definition",
+        "action_definition",
+        "country_suppression",
+        "uncertainty"
+      ],
+      "properties": {
+        "weight": {
+          "type": "string"
+        },
+        "warning_question_base": {
+          "type": "string"
+        },
+        "warning_definition": {
+          "type": "string"
+        },
+        "action_definition": {
+          "type": "string"
+        },
+        "country_suppression": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "string"
+        }
+      }
+    },
+    "global": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "respondents_n",
+        "impacted_n",
+        "impacted_pct",
+        "warning_base_n",
+        "warned_n",
+        "warning_coverage_pct",
+        "action_base_n",
+        "able_n",
+        "able_pct",
+        "not_able_pct",
+        "action_unknown_pct"
+      ],
+      "properties": {
+        "respondents_n": {
+          "const": 143459
+        },
+        "impacted_n": {
+          "const": 25244
+        },
+        "impacted_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "warning_base_n": {
+          "const": 24249
+        },
+        "warned_n": {
+          "const": 16996
+        },
+        "warning_coverage_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "action_base_n": {
+          "const": 16996
+        },
+        "able_n": {
+          "const": 9479
+        },
+        "able_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "not_able_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "action_unknown_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "income_groups": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "income_code",
+          "income_group",
+          "respondents_n",
+          "warning_base_n",
+          "warning_coverage_pct",
+          "action_base_n",
+          "able_pct",
+          "not_able_pct",
+          "action_suppressed_below_minimum_base"
+        ],
+        "properties": {
+          "income_code": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              9
+            ]
+          },
+          "income_group": {
+            "type": "string"
+          },
+          "respondents_n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "warning_base_n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "warning_coverage_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "action_base_n": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "able_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "not_able_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "action_suppressed_below_minimum_base": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "country_rows": {
+      "type": "array",
+      "minItems": 93,
+      "maxItems": 93,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "iso3",
+          "warning_base_n",
+          "warning_coverage_pct",
+          "action_base_n",
+          "able_pct",
+          "not_able_pct",
+          "action_suppressed_below_minimum_base"
+        ],
+        "properties": {
+          "iso3": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "warning_base_n": {
+            "type": "integer",
+            "minimum": 100
+          },
+          "warning_coverage_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "action_base_n": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "able_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "not_able_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "action_suppressed_below_minimum_base": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "country_set_git_blob_sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "action_country_set_git_blob_sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_warning_base_n",
+        "countries_with_warning_estimates",
+        "countries_with_action_estimates",
+        "countries_with_action_suppressed",
+        "countries_excluded_below_warning_base"
+      ],
+      "properties": {
+        "minimum_warning_base_n": {
+          "const": 100
+        },
+        "countries_with_warning_estimates": {
+          "const": 93
+        },
+        "countries_with_action_estimates": {
+          "const": 55
+        },
+        "countries_with_action_suppressed": {
+          "const": 38
+        },
+        "countries_excluded_below_warning_base": {
+          "const": 47
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}
