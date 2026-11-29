@@ -7,16 +7,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class Run98StatusSyncTests(unittest.TestCase):
-    def test_readme_and_project_status_identify_run98(self):
+class Run100StatusSyncTests(unittest.TestCase):
+    def test_readme_and_project_status_identify_run100(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("# NOEMA Run99"))
-        self.assertTrue(status.startswith("# NOEMA Run99"))
-        self.assertIn("# NOEMA Run98", readme)
-        self.assertIn("# NOEMA Run98", status)
+        self.assertTrue(readme.startswith("# NOEMA Run100"))
+        self.assertTrue(status.startswith("# NOEMA Run100"))
+        self.assertIn("# NOEMA Run99", readme)
+        self.assertIn("# NOEMA Run99", status)
         self.assertIn("b2c0a1a725badd7abfc9729c060879b4a8e99ef2", readme)
         self.assertIn("17f593757df547de397f10c68bf9741dbe41393e", status)
+        self.assertIn("Run100 audit", readme)
+        self.assertIn("Run100 audit", status)
+        self.assertIn("PR #467 exact head", readme)
+        self.assertIn("PR #469 exact head", status)
         self.assertIn("e41257fb75869fe30273071e03c81d538b9e8cb1", readme)
         self.assertIn("e41257fb75869fe30273071e03c81d538b9e8cb1", status)
         self.assertIn("PR #460 exact head", status)
@@ -66,6 +70,20 @@ class Run98StatusSyncTests(unittest.TestCase):
         self.assertIn("not verified bare metal", audit.lower())
         record = json.loads((ROOT / "data/noema-007/georgia-mhews-progress-reconciliation-2026-11-29.json").read_text(encoding="utf-8"))
         self.assertTrue(all(value is False for value in record["privacy"].values()))
+
+
+    def test_run100_aquasignal_cross_source_boundary(self):
+        snapshot = json.loads((ROOT / "data/noema-006/wisgeorgia-c11-nitrate-basis-conflict-2026-11-29.json").read_text(encoding="utf-8"))
+        cross = snapshot["cross_source_check"]
+        self.assertEqual(cross["unit_statement"]["groundwater"], "mg NO3/L")
+        self.assertEqual(cross["unit_statement"]["rivers_and_lakes"], "mg NO3-N/L")
+        self.assertEqual(cross["groundwater_scope"]["points_with_data"], 34)
+        self.assertEqual(snapshot["resolution"]["status"], "unresolved_conflict")
+        self.assertTrue(all(value is False for value in snapshot["privacy"].values()))
+        catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
+        record = next(item for item in catalogue["research"] if item["id"] == "NOEMA-2026-029")
+        self.assertEqual(record["version"], "1.1")
+        self.assertEqual(record["status"], "preliminary")
 
 
 if __name__ == "__main__":
