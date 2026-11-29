@@ -31,8 +31,13 @@ class ArtifactCleanupWorkflowSecurityTests(unittest.TestCase):
     def test_write_permission_is_job_scoped(self):
         global_block = self.text.split("jobs:", 1)[0]
         job_block = self.text.split("delete-legacy-unsanitized-artifacts:", 1)[1]
-        self.assertIn("permissions:\\n  contents: read", global_block)
-        self.assertIn("    permissions:\\n      actions: write", job_block)
+        global_lines = global_block.splitlines()
+        job_lines = job_block.splitlines()
+        self.assertIn("permissions:", global_lines)
+        self.assertIn("  contents: read", global_lines)
+        self.assertNotIn("actions: write", global_block)
+        self.assertIn("    permissions:", job_lines)
+        self.assertIn("      actions: write", job_lines)
 
     def test_dispatch_cannot_select_arbitrary_run_or_artifact_ids(self):
         self.assertNotIn("inputs.run_id", self.text)
