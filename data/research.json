@@ -3696,6 +3696,84 @@
         "No causal effect, national ranking or improvement in Georgian warning outcomes is claimed."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-048",
+      "title": "NOEMA-005 Run87 — 256 MiB OpenMP repeat",
+      "date": "2026-11-29",
+      "category": "numerical analysis / parallel computing",
+      "summary": "Run87-მა 256 MiB cancellation-heavy binary64 დატვირთვაზე ოთხი C11/OpenMP მეთოდი შეადარა 1, 2 და 4 რეალურ worker thread-ზე. სრული Neumaier (sum, compensation) მდგომარეობის serial და tree merge-მა ზუსტი ჯამი შეინარჩუნა 30/30 გაზომილ შემთხვევაში; naive და Kahan scalar partial-ებმა — 0/30. Run82-თან შედარებით tree-merge-ის დროის უპირატესობა არასტაბილურია, ამიტომ სიჩქარის ზოგადი რეკომენდაცია არ კეთდება. ექსპერიმენტი ჩატარდა managed KVM x86-64 გარემოში და არ წარმოადგენს დამოუკიდებელ bare-metal ან ARM64 გამეორებას.",
+      "file": "research/preprints/NOEMA-2026-048-run87-openmp-kvm-repeat-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). The Accuracy of Floating Point Summation. SIAM Journal on Scientific Computing, 14(4), 783–799.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer_reviewed",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Accurate Sum and Dot Product",
+          "authors": [
+            "Takeshi Ogita",
+            "Siegfried M. Rump",
+            "Shin'ichi Oishi"
+          ],
+          "citation": "Ogita, T., Rump, S. M., & Oishi, S. (2005). Accurate Sum and Dot Product. SIAM Journal on Scientific Computing, 26(6), 1955–1988.",
+          "url": "https://doi.org/10.1137/030601818",
+          "type": "peer_reviewed",
+          "publication_date": "2005",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "OpenMP API Specification 5.2",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP Architecture Review Board. (2021). OpenMP API Specification 5.2.",
+          "url": "https://www.openmp.org/spec-html/5.2/openmp.html",
+          "type": "official_specification",
+          "publication_date": "2021",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "GNU Offloading and Multi Processing Runtime Library (libgomp)",
+          "authors": [
+            "GCC Project"
+          ],
+          "citation": "GCC Project. GNU Offloading and Multi Processing Runtime Library (libgomp).",
+          "url": "https://gcc.gnu.org/onlinedocs/libgomp/",
+          "type": "official_technical_documentation",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "native C11/OpenMP repeat with frozen raw measurements",
+        "source": "scripts/noema005/run87_openmp.c",
+        "runner": "scripts/noema005/run87.py",
+        "raw": "data/noema-005/run87-openmp-raw.csv",
+        "manifest": "data/noema-005/run87-openmp-manifest.json",
+        "schema": "data/noema-005/run87-openmp-manifest.schema.json",
+        "test": "tests/test_noema005_run87.py",
+        "method": "Deterministic little-endian binary64 pattern [1e16, 1, -1e16, 1], 33,554,432 values (256 MiB), four algorithms, requested and observed teams of 1/2/4, one warm-up and five measured repetitions per cell. Source/raw/input use SHA-256; runner is pinned by Git blob SHA-1."
+      },
+      "limitations": [
+        "One managed KVM x86-64 execution only; not bare-metal or independent physical-host replication.",
+        "Guest-reported AMD EPYC 9V74, five visible CPUs, four-CPU-equivalent cgroup quota and 4 GiB memory limit; these do not identify or characterize the physical host.",
+        "Synthetic cancellation fixture only; no representative production workload.",
+        "Five repetitions per cell are descriptive; no confidence intervals or general speedup claims.",
+        "Effective scan throughput is input bytes divided by wall time, not measured DRAM bandwidth.",
+        "No physical ARM64, NUMA scaling, hardware DRAM/cache counters or controlled CPU-frequency data.",
+        "Exact agreement is established only for the frozen input, not all binary64 arrays."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-048-run87-openmp-kvm-repeat-2026-11-29.md"
     }
   ]
 }
