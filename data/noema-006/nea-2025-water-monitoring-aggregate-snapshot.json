@@ -130,7 +130,7 @@
           "springs": 17,
           "boreholes": 9,
           "total": 27,
-          "household_wells": 1
+          "control_wells": 1
         },
         {
           "region_code": "SAMEGRELO_ZEMO_SVANETI",
@@ -139,7 +139,7 @@
           "springs": 0,
           "boreholes": 10,
           "total": 10,
-          "household_wells": 0
+          "control_wells": 0
         },
         {
           "region_code": "SAMTSKHE_JAVAKHETI",
@@ -148,7 +148,7 @@
           "springs": 3,
           "boreholes": 0,
           "total": 3,
-          "household_wells": 0
+          "control_wells": 0
         },
         {
           "region_code": "SHIDA_KARTLI",
@@ -157,7 +157,7 @@
           "springs": 7,
           "boreholes": 0,
           "total": 7,
-          "household_wells": 0
+          "control_wells": 0
         },
         {
           "region_code": "MTSKHETA_MTIANETI",
@@ -166,15 +166,15 @@
           "springs": 3,
           "boreholes": 0,
           "total": 3,
-          "household_wells": 0
+          "control_wells": 0
         }
       ],
       "concentration_results_published": false,
       "laboratory_confirmation_published": false,
       "final_vulnerable_zone_designation_in_this_report": false,
-      "household_wells": 1,
-      "source_term_household_well": "საყოფაცხოვრებო ჭა",
-      "household_well_translation": "household well"
+      "control_wells": 1,
+      "source_term_control_well": "საკონტროლო ჭა",
+      "control_well_translation": "control well"
     },
     "overlap_assessment": {
       "unique_site_count_status": "not_reported",
@@ -196,7 +196,7 @@
     "The report lists 74 groundwater laboratory-sampling points. The separate 73-point parameter-coverage count appears in the surface-water section (p. 13), so it is a different matrix and must not be compared with groundwater counts.",
     "The 681 laboratory sample counts by analysis group are not a compliance numerator or denominator and may not represent unique physical samples.",
     "The 50-point nitrate table reports field-instrumental point types and regional counts, not nitrate concentrations, laboratory confirmation or final vulnerable-zone designation.",
-    "The nitrate table's column header is 'საყოფაცხოვრებო ჭა' (household well), not 'საკონტროლო ჭა' (control well).",
+    "The nitrate table's column header is 'საკონტროლო ჭა' (control well), not 'საყოფაცხოვრებო ჭა' (household well).",
     "No station/sample dictionary, coordinates, sample dates, analyte values, units, LOD/LOQ, standard versions, laboratory QA/QC, accreditation scope, correction history or reuse terms are supplied in this aggregate snapshot.",
     "The PDF was inspected through the public browser reader, but its raw bytes were not available to the current retrieval runtime; SHA-256 was not computed.",
     "The 2025 annual report is distinct from the 2021–2025 groundwater RAR announced on 2026-11-26; the RAR archive was not retrieved or inspected.",

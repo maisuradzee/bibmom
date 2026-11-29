@@ -220,9 +220,9 @@
             "total",
             "boreholes",
             "springs",
-            "household_wells",
-            "source_term_household_well",
-            "household_well_translation",
+            "control_wells",
+            "source_term_control_well",
+            "control_well_translation",
             "regional_counts",
             "concentration_results_published",
             "laboratory_confirmation_published",
@@ -254,7 +254,7 @@
                   "region_en",
                   "springs",
                   "boreholes",
-                  "household_wells",
+                  "control_wells",
                   "total"
                 ],
                 "properties": {
@@ -282,7 +282,7 @@
                     "type": "integer",
                     "minimum": 0
                   },
-                  "household_wells": {
+                  "control_wells": {
                     "type": "integer",
                     "minimum": 0
                   }
@@ -298,15 +298,15 @@
             "final_vulnerable_zone_designation_in_this_report": {
               "const": false
             },
-            "household_wells": {
+            "control_wells": {
               "type": "integer",
               "minimum": 0
             },
-            "source_term_household_well": {
-              "const": "საყოფაცხოვრებო ჭა"
+            "source_term_control_well": {
+              "const": "საკონტროლო ჭა"
             },
-            "household_well_translation": {
-              "const": "household well"
+            "control_well_translation": {
+              "const": "control well"
             }
           }
         },

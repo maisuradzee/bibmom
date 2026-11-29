@@ -201,6 +201,10 @@ jobs:
           test -f data/noema-006/groundwater-quantitative-readiness.schema.json
           test -f research/preprints/NOEMA-2026-011-georgia-groundwater-quantitative-readiness.md
           test -f tests/test_aquasignal_groundwater_readiness.py
+          test -f data/noema-006/nea-2025-water-monitoring-aggregate-snapshot.json
+          test -f data/noema-006/nea-2025-water-monitoring-aggregate-snapshot.schema.json
+          test -f research/preprints/NOEMA-2026-059-aquasignal-nea-2025-control-well-terminology-correction-2026-11-29.md
+          test -f tests/test_aquasignal_nea2025_control_well_term.py
           test -f tests/test_aquasignal_nitrate_nitrite.py
           test -f data/noema-006/nitrate-nitrite-guideline-crosswalk-2026-11-28.json
           test -f data/noema-006/nitrate-nitrite-guideline-crosswalk-2026-11-28.schema.json
@@ -333,6 +337,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_aquasignal_nitrate_unit_crosswalk.py' -v
           python -m unittest discover -s tests -p 'test_water_chemistry.py' -v
           python -m unittest discover -s tests -p 'test_aquasignal_who_2026_guidance_scope.py' -v
+      - name: Validate NEA 2025 nitrate field-table control-well terminology
+        run: python -m unittest discover -s tests -p 'test_aquasignal_nea2025_control_well_term.py' -v
       - name: Validate AquaSignal groundwater quantitative-readiness gate and Annex evidence boundary
         run: python -m unittest discover -s tests -p 'test_aquasignal_groundwater_readiness.py' -v
       - name: Validate AquaSignal WRP 2025 water-harm protocol and frozen result

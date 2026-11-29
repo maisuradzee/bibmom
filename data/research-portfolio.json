@@ -1,7 +1,7 @@
 {
   "project": "NOEMA",
   "schema_version": 1,
-  "updated_at": "2026-11-29T18:39:19+04:00",
+  "updated_at": "2026-11-29T19:09:37+04:00",
   "streams": [
     {
       "id": "NOEMA-2026-006",
@@ -118,7 +118,8 @@
         "Track Georgian water-law implementation using the consolidated Water Resources Management Law and official Matsne implementing acts; distinguish enactment, effective date, statutory deadline, submission evidence and operational implementation.",
         "Run90 (2026-11-29): re-open the official NEA 2026-11-26 announcement and follow its direct 2021–2025 groundwater RAR link. The web reader rejected the archive response as application/octet-stream and a separate container download failed; no bytes, checksum, file list, data dictionary, numerical result or reuse permission are claimed. Record source-link resolution and payload retrieval as separate evidence states.",
         "Run91 (2026-11-29): followed the direct RAR link from the 26 November NEA article and retried the exact FTP URL with a separate container download utility. Both attempts failed without retrieving bytes; no hash, contents, data dictionary or reuse terms are claimed.",
-        "Run93 retried the direct official RAR download; no bytes returned, so no SHA-256, archive extraction or internal-data analysis was performed."
+        "Run93 retried the direct official RAR download; no bytes returned, so no SHA-256, archive extraction or internal-data analysis was performed.",
+        "Run94 (2026-11-29): inspected the primary NEA 2025 Annual Report nitrate field-study passage and table (PDF lines 310–369). Corrected the snapshot's mistaken 'საყოფაცხოვრებო ჭა' / household well label to the source-native 'საკონტროლო ჭა' / control well; retained 50 = 30 springs + 19 boreholes + 1 control well. This is a terminology correction only, not a nitrate-positive result."
       ],
       "sources": [
         {
