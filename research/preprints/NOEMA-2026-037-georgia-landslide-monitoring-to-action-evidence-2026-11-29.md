@@ -39,7 +39,7 @@ The current UNDP project page reports:
 - MHDRIS developed and deployed at the Emergency Management Service (EMS), with a data-sharing protocol still to be agreed to enable public access;
 - the project status as Ongoing and the page end date as January 2028.
 
-The same page describes a potential direct-beneficiary target of up to 1.7 million people. This is an intended reach, not a measured number of people already protected.
+The same page describes a potential direct-beneficiary target of up to 1.7 million people (40% of Georgia's population) currently at risk from hydrometeorological hazards. This is an intended reach, not a measured number of people already protected.\n\nThe GCF project catalogue separately lists 3.7 million as the anticipated number of people with increased resilience and an estimated completion date of 12 April 2027. The GCF page body returned HTTP 403 to the browser reader in Run79, so these are search-indexed catalogue metadata only. The 1.7-million UNDP direct-benefit aim and 3.7-million GCF anticipated-resilience figure have different wording/indicator definitions; they are not directly comparable, additive or evidence of a target conflict without the approved indicator framework.
 
 ### FACT — peer-reviewed global review
 
@@ -99,15 +99,15 @@ It provides:
 ## Sources
 
 1. National Environmental Agency of Georgia. “Nino Tandilashvili on the expansion of the hydrometeorological observation network of the National Environmental Agency.” 14 July 2026. https://nea.gov.ge/En/News/2419 . Accessed 2026-11-29. Primary agency source.
-2. United Nations Development Programme Georgia. “Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia.” Undated project page; accessed 2026-11-29. https://www.undp.org/georgia/projects/early-warning-climate-information . Primary implementing-entity source.
-3. Salam, et al. (2026). “Review article: rainfall-induced landslide early warning systems through the lens of the early warnings for all framework – advances, gaps, and perspectives.” *Natural Hazards and Earth System Sciences*, 26, 5469–5505. Published 2 November 2026. https://doi.org/10.5194/nhess-26-5469-2026 . Peer-reviewed review.
+2. Green Climate Fund. *FP068: Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia*. Project catalogue metadata, accessed 2026-11-29. https://www.greenclimate.fund/portfolio/projects/fp068 . Search-indexed metadata reports estimated completion 12 April 2027 and 3.7 million anticipated people with increased resilience; direct page body returned HTTP 403 to the reader, so no full body review is claimed.\n3. United Nations Development Programme Georgia. “Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia.” Undated project page; accessed 2026-11-29. https://www.undp.org/georgia/projects/early-warning-climate-information . Primary implementing-entity source.
+4. Salam, et al. (2026). “Review article: rainfall-induced landslide early warning systems through the lens of the early warnings for all framework – advances, gaps, and perspectives.” *Natural Hazards and Earth System Sciences*, 26, 5469–5505. Published 2 November 2026. https://doi.org/10.5194/nhess-26-5469-2026 . Peer-reviewed review.
 
 ## Limitations
 
 - No raw sensor telemetry, site-level commissioning or uptime logs, rainfall thresholds, forecast-verification data or event warning timestamps were retrieved.
 - No warning delivery receipts, human-receipt measures, protective-action records or independently evaluated impact outcomes were retrieved.
 - NEA and UNDP use different station/location/body units and different reporting dates; their counts must not be treated as a time series.
-- The UNDP page is undated and is an implementer report, not an independent evaluation.
+- The UNDP page is undated and is an implementer report, not an independent evaluation.\n- The GCF project-page values were available only as search-indexed metadata in this run; no indicator codebook or signed amendment was inspected.\n- The 1.7-million and 3.7-million figures must not be combined or compared as if they shared a denominator.
 - The global review does not establish Georgia-specific performance.
 - No exact site coordinates, personal data, community participant records or raw telemetry are stored.
 - Independent operational and community-level review is required before any effectiveness or impact claim.

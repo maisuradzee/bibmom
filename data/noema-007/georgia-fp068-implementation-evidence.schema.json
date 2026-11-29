@@ -74,7 +74,8 @@
               "introduced_to_agencies_reported",
               "reported_partial_completion_with_unreported_sites",
               "reported_outputs_no_outcome_evidence",
-              "cross_source_timeline_mismatch_unresolved"
+              "cross_source_timeline_mismatch_unresolved",
+              "cross_source_target_definitions_not_comparable"
             ]
           },
           "evidence_basis": {

@@ -149,3 +149,11 @@ The GCF Independent Evaluation Unit's *LORTA Synthesis Report 2025* (February 20
 **Primary source:** Green Climate Fund Independent Evaluation Unit, *LORTA Synthesis Report 2025*, February 2026, Table 3 (p. 6) and Annex I (p. 15): https://ieu.greenclimate.fund/sites/default/files/document/lorta-synthesis-report-2025_0.pdf
 
 The report is an official independent-evaluation-unit synthesis, not a peer-reviewed journal article. No household-level data were accessed or added.
+
+## Run79 — beneficiary target definitions remain separate
+
+The UNDP FP068 project page says the project will directly benefit up to 1.7 million people (40% of Georgia's population) currently at risk from hydrometeorological hazards. The GCF project catalogue separately lists 3.7 million as the anticipated number of people with increased resilience and gives an estimated project completion date of 12 April 2027. The GCF page body returned HTTP 403 to the browser reader in this run; its values are retained as search-indexed catalogue metadata only.
+
+These two reach figures have different publisher wording and indicator definitions. They must not be added, subtracted, divided or treated as a contradiction without the approved project indicator framework, calculation notes and signed financing-agreement amendments. Neither figure is an observed count of warnings delivered, people taking protective action or independently measured resilience outcomes.
+
+The LORTA baseline remains a separate evaluation frame: 2,103 households were surveyed in December 2023 (1,065 treatment and 1,038 control); the IEU registry lists the endline report for July 2027. Baseline sample size and target beneficiaries are not impact estimates.

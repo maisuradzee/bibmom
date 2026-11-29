@@ -167,6 +167,28 @@ class GeorgiaFP068EvidenceTests(unittest.TestCase):
             )
         )
 
+    def test_project_reach_targets_keep_distinct_indicator_definitions(self):
+        component = next(
+            item for item in self.data["components"]
+            if item["component_id"] == "beneficiary_reach_targets"
+        )
+        measures = {item["name"]: item for item in component["measures"]}
+        self.assertEqual(component["status"], "cross_source_target_definitions_not_comparable")
+        self.assertEqual(measures["undp_direct_benefit_aim"]["value"], 1700000)
+        self.assertEqual(
+            measures["gcf_anticipated_people_with_increased_resilience"]["value"],
+            3700000,
+        )
+        self.assertEqual(measures["undp_direct_benefit_aim"]["unit"], "people")
+        self.assertEqual(
+            measures["gcf_anticipated_people_with_increased_resilience"]["unit"],
+            "people",
+        )
+        self.assertTrue(any("do not add, subtract, divide" in item for item in component["limitations"]))
+        self.assertIn("undp_fp068_project_page", component["source_refs"])
+        self.assertIn("gcf_fp068_project_page", component["source_refs"])
+        self.assertNotIn("target_ratio", self.data)
+
     def test_undated_project_page_does_not_create_a_false_status_timestamp(self):
         source = next(
             item for item in self.data["sources"]
