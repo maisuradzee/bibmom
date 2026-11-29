@@ -4,8 +4,8 @@
   "snapshot_date": "2026-11-30",
   "repository": "maisuradzee/bibmom",
   "main": {
-    "sha": "d7a2481360b80396d78974fc8728a41d9b05225c",
-    "commit_date_utc": "2026-11-29T22:33:20Z"
+    "sha": "fe14700adc022dcec0cedbc31ab5585c1ab1a978",
+    "commit_date_utc": "2026-11-29T23:29:54Z"
   },
   "branch_protection": {
     "branch_api_protected": false,
@@ -25,25 +25,25 @@
     "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
     "comparison_status": "diverged",
     "ahead_by": 14,
-    "behind_by": 471,
+    "behind_by": 478,
     "changed_files": 8,
     "mergeable": false,
     "submitted_review_count": 0
   },
   "post_merge_ci": {
     "quality": {
-      "run_id": 46318440863,
-      "head_sha": "d7a2481360b80396d78974fc8728a41d9b05225c",
+      "run_id": 46323628781,
+      "head_sha": "fe14700adc022dcec0cedbc31ab5585c1ab1a978",
       "conclusion": "success"
     },
     "wrp_cross_format": {
-      "run_id": 46318440880,
-      "head_sha": "d7a2481360b80396d78974fc8728a41d9b05225c",
+      "run_id": 46323629006,
+      "head_sha": "fe14700adc022dcec0cedbc31ab5585c1ab1a978",
       "conclusion": "success"
     },
     "pages_deployment": {
-      "run_id": 46318440857,
-      "head_sha": "d7a2481360b80396d78974fc8728a41d9b05225c",
+      "run_id": 46323628751,
+      "head_sha": "fe14700adc022dcec0cedbc31ab5585c1ab1a978",
       "conclusion": "success",
       "build_job_conclusion": "success",
       "deploy_job_conclusion": "success",
@@ -61,11 +61,11 @@
     "production_restore_performed": false
   },
   "interpretation_limits": [
-    "The branch API directly reports Main protected=false and required checks enforcement off; the empty rulesets response is an additional current observation.",
-    "The detailed classic branch-protection endpoint's HTTP 403 is an integration access limitation; it does not override the branch metadata response.",
+    "The branch API directly reports Main protected=false, protection.enabled=false and required status checks enforcement off; the repository rulesets collection is empty.",
+    "The detailed classic branch-protection endpoint returned HTTP 403 to this integration; the direct branch metadata and empty rulesets response are preserved separately.",
+    "PR #429 is compared against the exact current Main SHA shown in this record: 14 ahead, 478 behind, diverged, 8 changed files and mergeable=false.",
     "Zero submitted review objects does not prove no off-platform review occurred.",
-    "PR #429 is diverged and mergeable=false; no rebase, merge or restore was attempted.",
     "Successful Pages deployment applies to the exact Main SHA shown above; it does not certify research correctness or repository protection.",
-    "No private backup, production database, signing key or user data was accessed."
+    "No private backup, production database, signing key or user data was accessed; no settings were mutated."
   ]
 }
