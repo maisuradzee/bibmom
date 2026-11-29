@@ -12,9 +12,10 @@
     "publication_date": "2025-08-26",
     "url": "https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true",
     "references": [
-      "Annex 3, PDF p.120: safely managed drinking-water coverage and components",
-      "Annex 3, PDF p.122: at-least-basic drinking-water service levels",
-      "Annex 4, PDF p.138: at-least-basic and safely managed sanitation service levels",
+      "Annex 3, PDF p.120: at-least-basic drinking-water service levels and population context",
+      "Annex 3, PDF p.121: safely managed drinking-water coverage and components",
+      "Annex 4, PDF p.138: at-least-basic sanitation service levels",
+      "Annex 4, PDF p.139: safely managed sanitation service levels",
       "Methods, PDF p.108: minimum-of-three-criteria method",
       "Overview, PDF pp.4–5: global 2024 service gaps"
     ],
@@ -23,12 +24,12 @@
   "population_context": {
     "population_thousands": 3808,
     "urban_population_percent": 61,
-    "source_locator": "Annex 3 p.122 and Annex 4 p.138"
+    "source_locator": "Annex 3 p.120"
   },
   "drinking_water": {
     "unit": "percent_of_population",
     "at_least_basic": {
-      "source_locator": "Annex 3 p.122",
+      "source_locator": "Annex 3 p.120",
       "rural": 94,
       "urban": {
         "operator": ">",
@@ -37,13 +38,13 @@
       "total": 97
     },
     "safely_managed": {
-      "source_locator": "Annex 3 p.120",
+      "source_locator": "Annex 3 p.121",
       "rural": 41,
       "urban": 89,
       "total": 71
     },
     "components": {
-      "source_locator": "Annex 3 p.120",
+      "source_locator": "Annex 3 p.121",
       "rural": {
         "accessible_on_premises": 86,
         "available_when_needed": 70,

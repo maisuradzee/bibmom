@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-009/georgia-jmp-sanitation-trend-2015-2024-2026-11-30.schema.json",
+  "title": "Georgia JMP 2015–2024 safely managed sanitation and drinking-water trend snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "snapshot_date",
+    "evidence_status",
+    "geography",
+    "source",
+    "series",
+    "methodology",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-070"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30"
+    },
+    "evidence_status": {
+      "const": "preliminary"
+    },
+    "geography": {
+      "const": "Georgia"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "title",
+        "publisher",
+        "publication_date",
+        "url",
+        "report_pages",
+        "license",
+        "accessed_at"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "WHO_UNICEF_JMP_2025"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publication_date": {
+          "const": "2025-08-26"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "report_pages": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessed_at": {
+          "const": "2026-11-30"
+        }
+      }
+    },
+    "series": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "indicator_code",
+          "label",
+          "unit",
+          "years"
+        ],
+        "properties": {
+          "indicator_code": {
+            "enum": [
+              "6.1.1",
+              "6.2.1a"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "const": "percent_of_population"
+          },
+          "years": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "year",
+                "rural",
+                "urban",
+                "total"
+              ],
+              "properties": {
+                "year": {
+                  "enum": [
+                    2015,
+                    2024
+                  ]
+                },
+                "rural": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "urban": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          },
+          "reported_total_change_pp": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transcription",
+        "calculation",
+        "estimation_context",
+        "interpretation_guard"
+      ],
+      "properties": {
+        "transcription": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "estimation_context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretation_guard": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "privacy": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

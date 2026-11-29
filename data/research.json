@@ -5303,7 +5303,7 @@
           "authors": [
             "WHO/UNICEF Joint Monitoring Programme"
           ],
-          "citation": "WHO/UNICEF JMP, Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities, published 2025-08-26; Annex 3 pp.120–122, Annex 4 p.138, methods p.108, overview pp.4–5.",
+          "citation": "WHO/UNICEF JMP, Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities, published 2025-08-26; Annex 3 p.120 (at-least-basic/population context), Annex 3 p.121 (safely managed drinking water), Annex 4 p.138 (at-least-basic sanitation), Annex 4 p.139 (safely managed sanitation), methods p.108, overview pp.4–5.",
           "url": "https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true",
           "type": "official_primary_estimate_report",
           "publication_date": "2025-08-26",
@@ -5327,6 +5327,54 @@
         "No subnational utility, NEA groundwater, water-quality sample or health-outcome linkage is established."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-069-georgia-jmp-2024-service-ladder-2026-11-30.md"
+    },
+    {
+      "id": "NOEMA-2026-070",
+      "title": "Georgia safely managed sanitation trend and rural–urban estimate reversal, 2015–2024",
+      "date": "2026-11-30",
+      "category": "Global WASH / Georgia / sanitation inequality and trend attribution",
+      "summary": "The WHO/UNICEF JMP 2025 retrospective series reports safely managed sanitation of 40% rural, 6% urban and 21% total in 2015, versus 50%, 71% and 63% in 2024. Source-rounded arithmetic gives +42 percentage points total and a +55-point shift in the urban-minus-rural difference. WHO methodology uses survey/census and administrative treatment inputs with regression and adjusted/predicted estimates; no causal infrastructure or health effect is inferred.",
+      "file": "research/preprints/NOEMA-2026-070-georgia-jmp-sanitation-trend-2015-2024-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP (2025-08-26), Annex 3 p.121, Annex 4 p.139 and Figure 59 p.50.",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true",
+          "type": "official_primary_estimate_report",
+          "publication_date": "2025-08-26",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WASH safely managed sanitation services, population using (%) — Indicator Metadata Registry, IMRID 4820",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO Global Health Observatory Indicator Metadata Registry, IMRID 4820; publication date not stated on page; accessed 2026-11-30.",
+          "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820",
+          "type": "official_indicator_methodology",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "transcription": "Transcribe 2015 and 2024 residence-specific values from the same 2025 JMP report vintage.",
+        "derivation": "Compute only source-rounded percentage-point changes and urban-minus-rural differences; preserve the source-reported total.",
+        "validation": "Closed JSON Schema, deterministic arithmetic guard and mutation tests; no raw household microdata or treatment records.",
+        "evidence": "FACT for published estimates and methodology; REPRODUCED RESULT for source-rounded arithmetic; INFERENCE for the modelled order reversal; no causal attribution."
+      },
+      "limitations": [
+        "Values are rounded source estimates and the arithmetic is limited to displayed precision.",
+        "WHO describes the estimates as adjusted and predicted, using household survey/census and administrative treatment inputs with regression and extrapolation.",
+        "No underlying Georgian model input series, revision history or country-specific uncertainty intervals were retrieved.",
+        "The apparent rural–urban reversal cannot be attributed to sewer construction, wastewater treatment, fecal-sludge services or policy from the aggregate table.",
+        "No household count, local utility score, health effect or contamination prevalence is inferred."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-070-georgia-jmp-sanitation-trend-2015-2024-2026-11-30.md"
     }
   ]
 }

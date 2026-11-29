@@ -17,6 +17,14 @@ class GeorgiaJmp2024ServiceLadderTests(unittest.TestCase):
         cls.snapshot = json.loads((ROOT / "data/noema-009/georgia-jmp-2024-service-ladder-2026-11-30.json").read_text(encoding="utf-8"))
         cls.schema = json.loads((ROOT / "data/noema-009/georgia-jmp-2024-service-ladder.schema.json").read_text(encoding="utf-8"))
 
+    def test_source_page_locators_match_the_printed_pdf_tables(self):
+        self.assertEqual(self.snapshot["drinking_water"]["at_least_basic"]["source_locator"], "Annex 3 p.120")
+        self.assertEqual(self.snapshot["drinking_water"]["safely_managed"]["source_locator"], "Annex 3 p.121")
+        self.assertEqual(self.snapshot["drinking_water"]["components"]["source_locator"], "Annex 3 p.121")
+        refs = self.snapshot["source"]["references"]
+        self.assertTrue(any("Annex 4, PDF p.138: at-least-basic sanitation" in x for x in refs))
+        self.assertTrue(any("Annex 4, PDF p.139: safely managed sanitation" in x for x in refs))
+
     def test_snapshot_matches_closed_schema(self):
         Draft202012Validator.check_schema(self.schema)
         Draft202012Validator(self.schema).validate(self.snapshot)
