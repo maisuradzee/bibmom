@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-005",
+  "run_id": "NOEMA-005-RUN87-KVM-REPEAT",
+  "date": "2026-11-29",
+  "evidence_status": "REPRODUCED_RESULT",
+  "input": {
+    "generator": "deterministic repeating IEEE-754 binary64 pattern [1e16, 1, -1e16, 1]",
+    "n_values": 33554432,
+    "bytes": 268435456,
+    "pattern_values": [
+      10000000000000000,
+      1,
+      -10000000000000000,
+      1
+    ],
+    "groups": 8388608,
+    "exact_sum": 16777216,
+    "sha256": "f38b214978b0c3adf9e0ea1fb953352d567f812432ebedb30738a80c20325645",
+    "endianness": "little"
+  },
+  "protocol": {
+    "warmups_per_cell": 1,
+    "measured_repetitions_per_cell": 5,
+    "requested_threads": [
+      1,
+      2,
+      4
+    ],
+    "algorithms": [
+      "naive",
+      "kahan",
+      "neumaier_serial",
+      "neumaier_tree"
+    ],
+    "scheduling": "contiguous static partition by OpenMP worker",
+    "compiler_command": [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-O3",
+      "-fopenmp",
+      "-march=native",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "scripts/noema005/run87_openmp.c",
+      "-lm",
+      "-o",
+      "<output-dir>/run87-openmp"
+    ],
+    "command": [
+      "<output-dir>/run87-openmp",
+      "33554432",
+      "5"
+    ],
+    "environment_variables": {
+      "OMP_DYNAMIC": "FALSE",
+      "OMP_PROC_BIND": "close",
+      "OMP_PLACES": "cores"
+    }
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "byteorder": "little",
+    "cpu_model_guest_reported": "AMD EPYC 9V74 80-Core Processor",
+    "numa_nodes": 1,
+    "visible_cpus": 5,
+    "virtualization": "KVM",
+    "cgroup": {
+      "cpu_max": "400000 100000",
+      "cpuset": "0-4",
+      "memory_max": "4294967296",
+      "cpu_stat": "usage_usec 33068661\nuser_usec 27654003\nsystem_usec 5414657\nnice_usec 0\nnr_periods 2255\nnr_throttled 8\nthrottled_usec 206873\nnr_bursts 0\nburst_usec 0"
+    },
+    "cpu_quota_equivalents": 4,
+    "memory_limit_bytes": 4294967296,
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "openmp": "enabled via -fopenmp",
+    "omp_environment": {
+      "OMP_DYNAMIC": "FALSE",
+      "OMP_PROC_BIND": "close",
+      "OMP_PLACES": "cores"
+    },
+    "hardware_dram_counters": "not available",
+    "physical_host_replication": false
+  },
+  "cgroup_before": {
+    "cpu_max": "400000 100000",
+    "cpuset": "0-4",
+    "memory_max": "4294967296",
+    "cpu_stat": "usage_usec 28651419\nuser_usec 23350258\nsystem_usec 5301160\nnice_usec 0\nnr_periods 2230\nnr_throttled 7\nthrottled_usec 206643\nnr_bursts 0\nburst_usec 0"
+  },
+  "cgroup_after": {
+    "cpu_max": "400000 100000",
+    "cpuset": "0-4",
+    "memory_max": "4294967296",
+    "cpu_stat": "usage_usec 32904248\nuser_usec 27493705\nsystem_usec 5410542\nnice_usec 0\nnr_periods 2254\nnr_throttled 8\nthrottled_usec 206873\nnr_bursts 0\nburst_usec 0"
+  },
+  "cgroup_delta": {
+    "nr_throttled": 1,
+    "throttled_usec": 230
+  },
+  "counts": {
+    "rows_total": 72,
+    "warmup_rows": 12,
+    "measured_rows": 60,
+    "cells": 12
+  },
+  "summary": {
+    "expected_exact_result": 16777216,
+    "measured_exact_runs": 30,
+    "measured_runs": 60,
+    "cells": [
+      {
+        "algorithm": "naive",
+        "requested_threads": 1,
+        "actual_team_counts": [
+          1
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.030081939,
+        "min_seconds": 0.02815554,
+        "max_seconds": 0.031291384,
+        "median_effective_scan_GBps": 8.923476,
+        "exact_runs": 0,
+        "results": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "maxrss_kib": 262912
+      },
+      {
+        "algorithm": "naive",
+        "requested_threads": 2,
+        "actual_team_counts": [
+          2
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.014736698,
+        "min_seconds": 0.014562049,
+        "max_seconds": 0.015208148,
+        "median_effective_scan_GBps": 18.215441,
+        "exact_runs": 0,
+        "results": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "naive",
+        "requested_threads": 4,
+        "actual_team_counts": [
+          4
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.00737263,
+        "min_seconds": 0.007297999,
+        "max_seconds": 0.00749343,
+        "median_effective_scan_GBps": 36.409728,
+        "exact_runs": 0,
+        "results": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "kahan",
+        "requested_threads": 1,
+        "actual_team_counts": [
+          1
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.113208722,
+        "min_seconds": 0.112336308,
+        "max_seconds": 0.114402905,
+        "median_effective_scan_GBps": 2.371155,
+        "exact_runs": 0,
+        "results": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "kahan",
+        "requested_threads": 2,
+        "actual_team_counts": [
+          2
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.057318786,
+        "min_seconds": 0.056758755,
+        "max_seconds": 0.060421972,
+        "median_effective_scan_GBps": 4.683202,
+        "exact_runs": 0,
+        "results": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "kahan",
+        "requested_threads": 4,
+        "actual_team_counts": [
+          4
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.029102987,
+        "min_seconds": 0.028649634,
+        "max_seconds": 0.029714394,
+        "median_effective_scan_GBps": 9.223639,
+        "exact_runs": 0,
+        "results": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "neumaier_serial",
+        "requested_threads": 1,
+        "actual_team_counts": [
+          1
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.036151816,
+        "min_seconds": 0.035818181,
+        "max_seconds": 0.037202766,
+        "median_effective_scan_GBps": 7.425227,
+        "exact_runs": 5,
+        "results": [
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "neumaier_serial",
+        "requested_threads": 2,
+        "actual_team_counts": [
+          2
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.018213317,
+        "min_seconds": 0.01775677,
+        "max_seconds": 0.01861273,
+        "median_effective_scan_GBps": 14.738417,
+        "exact_runs": 5,
+        "results": [
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "neumaier_serial",
+        "requested_threads": 4,
+        "actual_team_counts": [
+          4
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.013433845,
+        "min_seconds": 0.009001958,
+        "max_seconds": 0.013694371,
+        "median_effective_scan_GBps": 19.982027,
+        "exact_runs": 5,
+        "results": [
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          167777216
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "neumaier_tree",
+        "requested_threads": 1,
+        "actual_team_counts": [
+          1
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.036862391,
+        "min_seconds": 0.035896668,
+        "max_seconds": 0.038416527,
+        "median_effective_scan_GBps": 7.282096,
+        "exact_runs": 5,
+        "results": [
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "neumaier_tree",
+        "requested_threads": 2,
+        "actual_team_counts": [
+          2
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.018422978,
+        "min_seconds": 0.017813394,
+        "max_seconds": 0.018962859,
+        "median_effective_scan_GBps": 14.570688,
+        "exact_runs": 5,
+        "results": [
+          16777216,
+          16777216,
+          16777216,
+          16777216,
+          16777216
+        ],
+        "maxrss_kib": 263040
+      },
+      {
+        "algorithm": "neumaier_tree",
+        "requested_threads": 4,
+        "actual_team_counts": [
+          4
+        ],
+        "repetitions": 5,
+        "median_seconds": 0.009399728,
+        "min_seconds": 0.009243166,
+        "max_seconds": 0.012541881,
+        "median_effective_scan_GBps": 28.55779,
+        "exact_runs": 5,
+        "results": [
+          16777216,
+          16777216,
+          167777216,
+          16777216,
+          167777216
+        ],
+        "maxrss_kib": 263040
+      }
+    ]
+  },
+  "raw_artifact": {
+    "path": "run87-openmp-raw.csv",
+    "sha256": "6990bc8ba1d78b22517bfd0e07bf6b2e9e2068ba0be51efb94d83f8c7c1aa0d5",
+    "bytes": 3721
+  },
+  "source": {
+    "path": "scripts/noema005/run87_openmp.c",
+    "sha256": "6efc9770789e8ad8209bfe3bfa7a449bfdbff48383d78ebe9b95c5a683f84ed8",
+    "bytes": 3672
+  },
+  "runner": {
+    "path": "scripts/noema005/run87.py",
+    "git_blob_sha1": "2b5873c5a4d23e81850c1776286261c6f682ca43",
+    "bytes": 10398
+  },
+  "limitations": [
+    "This is one managed KVM x86-64 container run, not bare-metal or independent-host replication.",
+    "The guest-reported CPU model and four-CPU-equivalent quota match the recorded Run82 environment class; this is a repeat, not a different architecture or host.",
+    "The input is a synthetic cancellation fixture, not a representative production workload.",
+    "Five measured repetitions per cell are descriptive; no confidence intervals or broad speedup claims are justified.",
+    "Effective scan throughput is input bytes divided by wall time, not measured DRAM bandwidth.",
+    "ru_maxrss is process high-water RSS, not per-algorithm incremental memory.",
+    "No physical ARM64, NUMA scaling, hardware DRAM/cache counters or controlled CPU-frequency data were available."
+  ]
+}
