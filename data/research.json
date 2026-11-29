@@ -4606,6 +4606,172 @@
         "The correction changes a source-native category label only; it does not change the total of 50 or the reported 30/19/1 counts.",
         "The official PDF was inspected through the public browser reader; raw PDF bytes were not available in this runtime, so no SHA-256 is claimed."
       ]
+    },
+    {
+      "id": "NOEMA-2026-060",
+      "title": "NOEMA-005 — three 30-repeat ARM64 real-thread batches and independent artifact reproduction",
+      "date": "2026-11-29",
+      "category": "numerical accuracy / parallel computing / reproducibility",
+      "summary": "Three completed four-cell hosted ARM64 batches measured 30 repetitions per threaded configuration. Neumaier (sum, compensation) state matched the exact rational binary64 reference in 5,760/5,760 runs; scalar partial methods did not. All 12 GitHub Actions ZIP artifacts and embedded JSON report byte counts and SHA-256 digests were independently rechecked in Run95, and the aggregate was recomputed from the reports. Only 1/12 run-cell medians exceeded 1.0, so no general wall-time speedup is supported. Hosted-runner, synthetic-workload and artifact-expiry limits remain.",
+      "file": "research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The accuracy of floating point summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). The accuracy of floating point summation. SIAM Journal on Scientific Computing, 14(4), 783–799.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer_reviewed_paper",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "PEP 703 — Making the Global Interpreter Lock Optional in CPython",
+          "authors": [
+            "Sam Gross"
+          ],
+          "citation": "Python Enhancement Proposal 703.",
+          "url": "https://peps.python.org/pep-0703/",
+          "type": "primary_technical_specification",
+          "publication_date": "2023-06",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 workflow run 64",
+          "authors": [
+            "NOEMA project"
+          ],
+          "citation": "GitHub Actions workflow run 46277191409; four hosted ARM64 cells.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46277191409",
+          "type": "reproducible_computational_record",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 workflow run 65",
+          "authors": [
+            "NOEMA project"
+          ],
+          "citation": "GitHub Actions workflow run 46277739861; four hosted ARM64 cells.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46277739861",
+          "type": "reproducible_computational_record",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 workflow run 66",
+          "authors": [
+            "NOEMA project"
+          ],
+          "citation": "GitHub Actions workflow run 46278000524; four hosted ARM64 cells.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46278000524",
+          "type": "reproducible_computational_record",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 three 30-repeat ARM64 real-thread batches",
+          "authors": [
+            "maisuradzee/bibmom contributors"
+          ],
+          "citation": "Pull request #449; merged at exact head 4a1f529aae93502c31aa56c95d3466b8ff8d28e2.",
+          "url": "https://github.com/maisuradzee/bibmom/pull/449",
+          "type": "repository_change_and_reproduction_record",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "experiment_id": "NOEMA-2026-005-REAL-THREADS-002",
+        "protocol": "Three workflow batches; four ARM64 runner/runtime cells per batch; 64 threaded configurations per cell; 30 repetitions per configuration; six serial baselines.",
+        "independent_artifact_check": "Run95 downloaded all 12 workflow artifact ZIPs; all ZIP byte counts and SHA-256 values matched the frozen manifest and GitHub artifact metadata. Each ZIP contained exactly one sanitized JSON report whose byte count and SHA-256 also matched.",
+        "independent_aggregate_reproduction": "Parsed all 12 reports and independently recomputed 23,040 threaded measurements, 2,160 serial measurements, 5,760/5,760 Neumaier-state exact-reference matches, 0/5,760 naive scalar matches, 5,040/5,760 scalar Neumaier matches, and 5,040/5,760 worker-local math.fsum matches.",
+        "exact_head_checks": "PR #449 exact head 4a1f529aae93502c31aa56c95d3466b8ff8d28e2 passed Quality CI and all four ARM64 replication jobs before merge."
+      },
+      "limitations": [
+        "The workload is synthetic and cancellation-heavy; it does not represent all production numerical distributions.",
+        "GitHub-hosted ARM64 runners are not controlled bare-metal systems; CPU quota, contention, frequency and thermal state remain confounders.",
+        "Only 1 of 12 run/cell Neumaier-state median wall-time ratios exceeded 1.0; no general speedup claim is supported.",
+        "Process CPU/wall ratio above one indicates concurrent CPU use in this workload, not wall-time acceleration.",
+        "tracemalloc measures traced Python allocations, not RSS or all native memory.",
+        "No cache/DRAM hardware counters or external bare-metal replication were available.",
+        "The 12 raw artifact ZIPs expire on 2026-12-29; the repository preserves their digests and download links but not the complete raw per-repetition JSON."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-061",
+      "title": "Georgia MHEWS — station and community progress source reconciliation",
+      "date": "2026-11-29",
+      "category": "multi-hazard early warning / infrastructure readiness / evidence reconciliation",
+      "summary": "Reconciles UNDP's dated 2025 story (143/154 stations; 130 hydrometeorological + 13 agrometeorological) with undated project pages (150/154; 94 meteorological + 43 hydrometeorological + 13 agrometeorological) and a 2026-05-11 prospective target for 50 Western communities by end-May. The arithmetic is reproducible, but the differing taxonomy and undated page prevent a verified installation trend; the May target is not proof of completion. Commissioning, uptime, telemetry, forecast skill and protective outcomes remain unknown.",
+      "file": "research/preprints/NOEMA-2026-061-georgia-mhews-progress-reconciliation-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "No Longer Afraid of Rain",
+          "authors": [
+            "Ira Sulava",
+            "Mari Gvritishvili"
+          ],
+          "citation": "UNDP Georgia, 2025-11-04, lines 155–166.",
+          "url": "https://www.undp.org/georgia/stories/flood-protection",
+          "type": "dated_official_project_story",
+          "publication_date": "2025-11-04",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Reducing the risk of climate-driven disasters in Georgia",
+          "authors": [
+            "United Nations Development Programme, Georgia"
+          ],
+          "citation": "UNDP Georgia official project page, lines 54–70; page-level publication/update date not exposed.",
+          "url": "https://www.undp.org/georgia/projects/climate-change-disasters",
+          "type": "official_undated_project_progress_page",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+          "authors": [
+            "United Nations Development Programme, Georgia"
+          ],
+          "citation": "UNDP Georgia official MHEWS project page, lines 35–38 and 54–65; projected beneficiary statement and station status.",
+          "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+          "type": "official_undated_project_page",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Georgia Scales Up Climate Resilience in 100 Communities",
+          "authors": [
+            "United Nations Development Programme, Georgia"
+          ],
+          "citation": "UNDP Georgia press release, 2026-05-11, lines 38–50.",
+          "url": "https://www.undp.org/georgia/press-releases/climate-resilience",
+          "type": "dated_official_press_release",
+          "publication_date": "2026-05-11",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "extraction": "Source-specific station and community claims were transcribed from the four official UNDP pages, preserving publication_date='undated' where no date is displayed.",
+        "arithmetic": "scripts/reproduce_noema007_mhews_progress.py checks category sums and computes each source-specific placement share against the source-reported 154 planned stations.",
+        "comparability": "The 2025 and undated station category taxonomies are not assumed equivalent; no station-level join or trend estimate is made.",
+        "community_milestones": "The 2026-05-11 western-community figure is stored as a prospective target, not an observed completion."
+      },
+      "limitations": [
+        "All sources belong to the same UNDP programme/reporting family and are not independent external audits.",
+        "The 2025 and undated station taxonomies differ and no station identifiers or revision history are published.",
+        "The undated project page has no visible publication/update date.",
+        "No post-2026-05-31 proof of the 50-Western-community target was located; absence of a located document does not prove the target was missed.",
+        "No commissioning, uptime, telemetry, quality-control or forecast-skill records were obtained.",
+        "The 1.7 million / 40% beneficiary figure is projected reach, not realized impact.",
+        "No end-to-end warning delivery, human receipt, comprehension, protective-action or outcome denominators were obtained."
+      ]
     }
   ]
 }
