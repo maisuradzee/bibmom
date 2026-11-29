@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-069",
+  "snapshot_date": "2026-11-30",
+  "evidence_status": "preliminary",
+  "geography": "Georgia",
+  "reference_year": 2024,
+  "source": {
+    "source_id": "WHO_UNICEF_JMP_2025",
+    "title": "Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities",
+    "publisher": "WHO/UNICEF Joint Monitoring Programme",
+    "publication_date": "2025-08-26",
+    "url": "https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true",
+    "references": [
+      "Annex 3, PDF p.120: safely managed drinking-water coverage and components",
+      "Annex 3, PDF p.122: at-least-basic drinking-water service levels",
+      "Annex 4, PDF p.138: at-least-basic and safely managed sanitation service levels",
+      "Methods, PDF p.108: minimum-of-three-criteria method",
+      "Overview, PDF pp.4–5: global 2024 service gaps"
+    ],
+    "accessed_at": "2026-11-30"
+  },
+  "population_context": {
+    "population_thousands": 3808,
+    "urban_population_percent": 61,
+    "source_locator": "Annex 3 p.122 and Annex 4 p.138"
+  },
+  "drinking_water": {
+    "unit": "percent_of_population",
+    "at_least_basic": {
+      "source_locator": "Annex 3 p.122",
+      "rural": 94,
+      "urban": {
+        "operator": ">",
+        "value": 99
+      },
+      "total": 97
+    },
+    "safely_managed": {
+      "source_locator": "Annex 3 p.120",
+      "rural": 41,
+      "urban": 89,
+      "total": 71
+    },
+    "components": {
+      "source_locator": "Annex 3 p.120",
+      "rural": {
+        "accessible_on_premises": 86,
+        "available_when_needed": 70,
+        "free_from_contamination": 41
+      },
+      "urban": {
+        "accessible_on_premises": 99,
+        "available_when_needed": 96,
+        "free_from_contamination": 89
+      },
+      "total": {
+        "accessible_on_premises": 94,
+        "available_when_needed": 86,
+        "free_from_contamination": 71
+      }
+    },
+    "derived": {
+      "basic_not_safely_managed_gap_pp": {
+        "rural": {
+          "operator": "=",
+          "value": 53
+        },
+        "urban": {
+          "operator": ">",
+          "value": 10
+        },
+        "total": {
+          "operator": "=",
+          "value": 26
+        }
+      },
+      "safely_managed_rural_urban_gap_pp": 48,
+      "at_least_basic_rural_urban_gap_pp": {
+        "operator": ">",
+        "value": 5
+      },
+      "minimum_component_by_geography": {
+        "rural": "free_from_contamination",
+        "urban": "free_from_contamination",
+        "total": "free_from_contamination"
+      }
+    }
+  },
+  "sanitation": {
+    "unit": "percent_of_population",
+    "at_least_basic": {
+      "source_locator": "Annex 4 p.138",
+      "rural": 80,
+      "urban": 98,
+      "total": 91
+    },
+    "safely_managed": {
+      "source_locator": "Annex 4 p.138",
+      "rural": 50,
+      "urban": 71,
+      "total": 63
+    },
+    "derived": {
+      "basic_not_safely_managed_gap_pp": {
+        "rural": 30,
+        "urban": 27,
+        "total": 28
+      },
+      "safely_managed_rural_urban_gap_pp": 21,
+      "at_least_basic_rural_urban_gap_pp": 18
+    }
+  },
+  "global_context": {
+    "reference_year": 2024,
+    "people_without_safely_managed_drinking_water_billion": 2.1,
+    "people_without_safely_managed_sanitation_billion": 3.4,
+    "source_locator": "Overview, PDF pp.4–5"
+  },
+  "method": {
+    "safely_managed_drinking_water": "JMP estimates the proportions of improved-source users meeting accessibility-on-premises, availability-when-needed and free-from-contamination criteria, multiplies component estimates by the population using improved sources and uses the minimum of the three to estimate safely managed service.",
+    "at_least_basic": "Includes both safely managed and basic service levels; the difference from safely managed is the basic-only service share, not a count of contaminated households.",
+    "component_interpretation": "A minimum component is the binding criterion in the published estimate; it is not a laboratory diagnosis, contaminant-specific prevalence estimate or causal explanation.",
+    "rounding": "Percentages are retained as printed. The urban at-least-basic value is greater than 99, so its derived gap is a strict lower bound greater than 10 percentage points."
+  },
+  "limitations": [
+    "These are modelled national service-level estimates published by WHO/UNICEF JMP, not a new household survey or direct laboratory measurement by NOEMA.",
+    "Percentages are rounded as printed; do not manufacture decimal precision or population counts from the rounded percentages.",
+    "The at-least-basic minus safely-managed difference is a service-ladder gap; it does not mean every person in that difference consumed contaminated water.",
+    "The free-from-contamination component is the minimum in the published rural, urban and total estimates; this identifies the binding modelled component, not a contaminant-specific diagnosis or causal mechanism.",
+    "Rural and urban estimates are not recombined by simple averaging; the total is source-reported.",
+    "The report's 2.1 billion and 3.4 billion global gaps refer to different service indicators and must not be added or used as a Georgia population estimate.",
+    "No raw JMP country-year export, uncertainty interval, underlying household microdata or source revision hash was obtained in this run.",
+    "No linkage to NEA groundwater monitoring points, municipal service areas, water-quality samples or health outcomes is established."
+  ],
+  "data_needs": [
+    "Pinned WHO/UNICEF JMP Georgia 2024 country-year export with exact values, metadata, revision and uncertainty fields.",
+    "Rural/urban household or population denominators and estimation method behind each component.",
+    "Georgia drinking-water quality surveillance data with analyte, method, detection limit, sampling frame and reference period.",
+    "Subnational service-ladder estimates or utility-area data that can be joined without ecological or denominator mismatch.",
+    "Corrective-action records linking detected quality failures to responsible operators, closure time and independent verification."
+  ],
+  "privacy": {
+    "household_microdata_included": false,
+    "personal_data_included": false,
+    "exact_site_coordinates_included": false,
+    "health_records_included": false
+  }
+}
