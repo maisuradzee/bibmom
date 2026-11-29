@@ -48,7 +48,7 @@ class Run93StatusSyncTests(unittest.TestCase):
         audit = (ROOT / "docs/run-audits/2026-11-29-run-93.md").read_text(encoding="utf-8")
         self.assertIn("NOEMA Run93", readme)
         self.assertIn("NOEMA Run93", status)
-        self.assertIn("Post-merge Main push CI and GitHub Pages deployment are **not verified**", audit)
+        self.assertIn("Post-merge Main push CI and GitHub Pages deployment were not verified", audit)
         self.assertIn("No robust wall-time speedup is established", audit)
 
 
