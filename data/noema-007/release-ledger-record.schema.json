@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"NOEMA-007 aggregate release ledger metadata record",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["batch_id","protected_population_family_id","source_digest","query_digest","cohort_digest","output_digest","approval_reference_digest","batch_digest","committed_at_utc"],
+  "properties":{
+    "batch_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "protected_population_family_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "source_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "query_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "cohort_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "output_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "approval_reference_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "batch_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "committed_at_utc":{"type":"string","format":"date-time","pattern":"Z$"}
+  }
+}
