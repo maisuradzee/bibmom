@@ -18,7 +18,7 @@
 - Added a source-specific MHEWS station/community snapshot, closed JSON Schema, deterministic arithmetic reproducer and six tests.
 - Added **NOEMA-2026-061** as Preliminary; preserved the merged **NOEMA-2026-060** five-batch ARM64 record and added Run95's independent 20-artifact digest/aggregate verification.
 - Updated the five-stream portfolio and CI required-file/test contracts.
-- PR #450 exact-head Quality CI and WRP reproduction passed. Post-merge Main Quality CI, WRP reproduction and Pages deployment were in progress at the time of the Run95 audit; verify their final states independently.
+- PR #450 exact-head Quality CI and WRP reproduction passed. Post-merge Main Quality CI (#46280745314), WRP reproduction (#46280745286) and Pages deployment (#46280745260) all succeeded on Main SHA `86fabf40ce8d17161c476ed9183d23a770901bb5`.
 
 Research: [NOEMA-2026-060](https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md) · [NOEMA-2026-061](https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-061-georgia-mhews-progress-reconciliation-2026-11-29.md) · [Run95 audit](https://github.com/maisuradzee/bibmom/blob/main/docs/run-audits/2026-11-29-run-95.md).
 
