@@ -94,3 +94,28 @@ Request an official, versioned C11 data dictionary or written NEA clarification 
 ## Change history
 
 - 2026-11-29: recorded the internal C11 groundwater unit conflict and added a provenance-preserving conversion result.
+
+
+## Cross-source check — ENI SEIS II East / EEA C11 (2026-11-29)
+
+### FACT — the parallel official presentation states matrix-specific units
+
+The ENI SEIS II East / European Environment Agency page for **C11 — Nutrients in freshwater of Georgia** states in its indicator specification that nitrate is expressed as **mg NO3-N/L for rivers and lakes** and **mg NO3/L for groundwater**. The page says the underlying data were provided by Georgia's National Environmental Agency. It records publication on 20 January 2020 and last modification on 7 February 2020. The groundwater section covers 2016–2017, lists 45 monitoring sites, says data were available for 34 sites, and states a sampling frequency of twice per year.
+
+Source: https://eni-seis.eionet.europa.eu/east/indicators/c11-nutrients-in-freshwater-of-georgia/ (accessed 2026-11-29; indicator specification, methodology and dates sections).
+
+### Evidence boundary
+
+This is a **separate official presentation based on NEA-provided data**, not an independent measurement dataset. It corroborates the matrix-specific unit convention on that EEA/ENI page. It does not establish that the WiseGeorgia page and the EEA page are the same version or that the WiseGeorgia general-unit statement has been corrected. Therefore the WiseGeorgia page-level conflict remains **unresolved** until NEA supplies a versioned data dictionary or written clarification.
+
+### Additional scope ambiguity — not a proven contradiction
+
+The EEA/ENI groundwater narrative says all but one monitoring site had an average above 10 mg NO3/L, and also says western Georgia sites were below 1 mg NO3/L. The page text does not provide the regional site denominators alongside those two statements. Without the underlying chart/table values and regional counts, NOEMA does not infer a numerical contradiction, a regional prevalence estimate or a current exposure level. The 34/45 denominator and twice-yearly sampling statement remain historical metadata for 2016–2017.
+
+### Updated safe action
+
+- Preserve source-native units and page/version identifiers.
+- Do not normalize the WiseGeorgia groundwater table from the EEA page alone.
+- Request the NEA data dictionary, source-version lineage and regional denominators/raw public table.
+- Keep groundwater, surface-water ecological and drinking-water compliance thresholds separate.
+
