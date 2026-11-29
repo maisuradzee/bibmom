@@ -121,6 +121,7 @@ def run_benchmark(n: int, repetitions: int, output_dir: Path, extra_flags: list[
             'summary':{'expected_exact_result':expected,'cells':cells,'measured_exact_runs':sum(c['exact_runs'] for c in cells),'measured_runs':len(measured)},
             'raw_artifact':{'path':raw_path.name,'sha256':sha256_bytes(raw_bytes),'bytes':len(raw_bytes)},
             'source':{'path':'scripts/noema005/run82_openmp.c','sha256':sha256_bytes(source_bytes)},
+            'execution_runner_sha256':sha256_bytes(Path(__file__).read_bytes()),
             'runner':{'path':'scripts/noema005/run82.py','sha256':sha256_bytes(Path(__file__).read_bytes())},
             'limitations':['One managed KVM x86-64 container only; this is not a physical-host or independent-host replication.','The cgroup CPU quota is four CPU-equivalents; four workers do not establish scaling beyond the quota.','effective_scan_GBps is input bytes divided by wall time, not a hardware DRAM-bandwidth counter.','The synthetic cancellation pattern is not representative of every scientific workload.','Only five measured repetitions per cell; timings are descriptive, without confidence intervals.','No hardware DRAM/cache counters or controlled CPU-frequency measurements were available.']
         }
