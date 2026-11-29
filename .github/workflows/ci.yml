@@ -385,7 +385,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_noema005_arm64_run52_summary.py' -v
       - name: Test NOEMA-005 ARM64 Run58 frozen summary
         run: python -m unittest discover -s tests -p 'test_noema005_arm64_run58_summary.py' -v
-      - name: Reproduce NOEMA-005 ARM64 30-repeat artifacts and frozen aggregate
+      - name: Smoke-test NOEMA-005 ARM64 30-repeat artifact reproducer CLI
         run: python scripts/reproduce_noema005_arm64_30_repeat.py --help
       - name: Test NOEMA-005 ARM64 30-repeat frozen aggregate
         run: python -m unittest discover -s tests -p 'test_noema005_arm64_30_repeat.py' -v
