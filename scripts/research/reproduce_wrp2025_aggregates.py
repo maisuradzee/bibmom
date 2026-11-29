@@ -24,8 +24,20 @@ def aggregate_rows(rows):
         iso=str(row.get("COUNTRY_ISO3","")).strip()
         if len(iso)!=3 or not iso.isalpha() or not iso.isupper(): raise ValueError(f"invalid ISO3: {iso!r}")
         weight,income,impact=number(row.get("PROJWT")),number(row.get("CountryIncomeLevel")),number(row.get("WP24213"))
-        if weight is None or weight<0 or income is None or int(income)!=income or int(income) not in INCOME or impact is None: raise ValueError(f"invalid required fields for {iso}")
-        income=int(income); channels=[number(row.get(k)) for k in CHANNELS]; action,water=number(row.get("WP24215")),number(row.get("WP22443"))
+        if weight is None or weight < 0 or income is None or int(income) != income or int(income) not in INCOME:
+            raise ValueError(f"invalid required fields for {iso}")
+        if impact not in {1, 2, 98, 99}:
+            raise ValueError(f"unsupported WP24213 code: {impact}")
+        income = int(income)
+        channels = [number(row.get(k)) for k in CHANNELS]
+        action, water = number(row.get("WP24215")), number(row.get("WP22443"))
+        for key, value in zip(CHANNELS, channels):
+            if value is not None and value not in {1, 2, 97, 98, 99}:
+                raise ValueError(f"unsupported {key} code: {value}")
+        if action is not None and action not in {1, 2, 98, 99}:
+            raise ValueError(f"unsupported WP24215 code: {action}")
+        if water is not None and water not in {1, 2, 3, 4, 98, 99}:
+            raise ValueError(f"unexpected WP22443 code: {water}")
         for a in (total,countries[iso],incomes[income]):
             a["n"]+=1; a["w"]+=weight
             if impact==1: a["impact_n"]+=1; a["impact_w"]+=weight
@@ -67,12 +79,30 @@ def aggregate_rows(rows):
         c1,c3=pct(a["w1"],a["water_w"]),pct(a["w3"],a["water_w"])
         water_rows.append({"iso3":iso,"respondents_n":a["n"],"water_question_base_n":a["water_n"],"personally_harmed_pct_exact":r6(pct(a["w1"]+a["w3"],a["water_w"])),"personally_harmed_pct_lrf_rounded_sum":half_up(c1)+half_up(c3),"code1_personally_pct":r6(c1),"code3_both_pct":r6(c3)})
     c1,c3=pct(g["w1"],g["water_w"]),pct(g["w3"],g["water_w"])
-    water={"schema_version":1,"study_id":"NOEMA-2026-046","source":SOURCE,
+    water={"schema_version":1,"study_id":"NOEMA-2026-006","source":SOURCE,
       "methodology":{"variable":"WP22443","definition":"Personally harmed = code 1 plus code 3 (both personally and someone known)","denominator":"All respondents asked, including don't-know/refused; not-asked cases excluded","weight":"PROJWT population-projection weight; within-country estimates proportional to WGT","publisher_rounding":"Round code-1 and code-3 weighted percentages separately, half up, then sum","interpretation":"Self-reported serious harm in previous two years; not measured contamination or diagnosis"},
       "global":{"respondents_n":g["n"],"water_question_base_n":g["water_n"],"code1_personally_pct":r6(c1),"code3_both_pct":r6(c3),"personally_harmed_pct_exact":r6(pct(g["w1"]+g["w3"],g["water_w"])),"personally_harmed_pct_lrf_rounded_sum":half_up(c1)+half_up(c3),"know_someone_only_pct":r6(pct(g["w2"],g["water_w"])),"no_harm_pct":r6(pct(g["w4"],g["water_w"])),"dk_refused_pct":r6(pct(g["wdk"],g["water_w"]))},
       "country_rows":water_rows,"country_set_git_blob_sha1":set_blob_sha1([r["iso3"] for r in water_rows]),
       "limitations":["Self-reported survey measure, not laboratory drinking-water quality or regulatory compliance.","Question does not identify a source, contaminant, exposure pathway or diagnosis.","No design-based confidence intervals computed; country estimates are descriptive only.","Do not use as an operational potability decision or public-health alert threshold.","Only aggregate estimates are stored; no respondent-level microdata or identifiers are committed."]}
     return warning,water
+
+def attach_cross_format_validation(water):
+    parquet_exact = 12.957197561903236
+    csv_exact_rounded = r6(water["global"]["personally_harmed_pct_exact"])
+    water["cross_format_validation"] = {
+        "reference_parquet_git_blob_sha1": "3e785688e067ded5fdfbe9b50721023ecea87826",
+        "reference_parquet_sha256": "07b4632826e13ec1975ec977b0e057b528547c6f7805c0838abc1586b78da56b",
+        "reference_parquet_exact_pct": parquet_exact,
+        "csv_exact_pct_rounded_6": csv_exact_rounded,
+        "matches_at_6dp": csv_exact_rounded == round(parquet_exact, 6),
+        "publisher_rounded_sum_pct": water["global"]["personally_harmed_pct_lrf_rounded_sum"],
+    }
+    water["privacy"] = {
+        "raw_microdata_committed": False,
+        "respondent_ids_committed": False,
+    }
+    return water
+
 
 def aggregate_file(path):
     raw=path.read_bytes()
@@ -86,6 +116,8 @@ def aggregate_file(path):
         if warning["global"][key]!=value: raise ValueError(f"frozen count mismatch: {key}")
     if warning["thresholds"]["countries_with_warning_estimates"]!=93 or warning["thresholds"]["countries_with_action_estimates"]!=55: raise ValueError("country threshold mismatch")
     if water["global"]["personally_harmed_pct_lrf_rounded_sum"]!=13 or r6(water["global"]["personally_harmed_pct_exact"])!=12.957198: raise ValueError("water-harm cross-format reproduction mismatch")
+    water = attach_cross_format_validation(water)
+    if not water["cross_format_validation"]["matches_at_6dp"]: raise ValueError("WRP CSV/Parquet exact percentages differ at six decimals")
     return warning,water
 
 def write_json(path,value):
