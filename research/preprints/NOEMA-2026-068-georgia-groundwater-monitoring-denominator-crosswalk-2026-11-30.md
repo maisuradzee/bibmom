@@ -18,7 +18,7 @@ The source does not state that the 66 wells and 8 springs are disjoint, does not
 
 Source: [Georgia government summary submitted 2025-04-01](https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf), PDF pp. 41–42.
 
-**Reporting-status caution:** the PDF cover uses the label “Party: Georgia”, but the UN Treaty Collection status page displayed as at 2026-10-19 lists Georgia's signature on 1999-06-17 and no ratification/accession entry. Treat the PDF as a government submission, not formal Party compliance reporting. [UN Treaty Collection](https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3).
+**Reporting-status correction:** the reporting-portal metadata field says “Party: Georgia”, but the report's own executive summary explicitly states “Georgia is not a party to the Protocol”. UNECE's official MOP7 ratification-status note (status as of 2025-09-30) lists Georgia's signature on 1999-06-17 and no ratification/accession. Treat this as a government submission, not formal Party compliance reporting. [UNECE/WHO status note](https://unece.org/sites/default/files/2025-09/INF.3%20Status%20of%20Ratification%20MOP7_rev.pdf).
 
 ## FACT — 2025 Ministry Annual Report
 
@@ -91,7 +91,7 @@ The gate compares metadata only. It does not calculate trends, prevalence, potab
 2. Ministry of Environmental Protection and Agriculture of Georgia, *Annual Report 2025*, PDF p. 43, publication date not stated in extracted document. https://mepa.gov.ge/En/Files/ViewFile/55533
 3. National Environmental Agency, groundwater report/methodology notice, 2026-11-26. https://www.nea.gov.ge/Ge/News/3461
 4. Government of Georgia, Decree No.447/2026, 2026-09-15, Articles 3–4 and 6. https://www.matsne.gov.ge/ka/document/view/7000572
-5. United Nations Treaty Collection, Protocol on Water and Health status as displayed 2026-10-19. https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3
+5. UNECE/WHO Europe, MOP7/WH/2025/INF.3, status of ratification as of 2025-09-30, Georgia row. https://unece.org/sites/default/files/2025-09/INF.3%20Status%20of%20Ratification%20MOP7_rev.pdf
 
 ## Reproduction
 

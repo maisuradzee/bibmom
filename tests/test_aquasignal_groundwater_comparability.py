@@ -47,6 +47,11 @@ class AquaSignalGroundwaterDenominatorCrosswalkTests(unittest.TestCase):
         self.assertEqual({x["value"] for x in nitrate_metrics}, {42, 50})
         self.assertTrue(all(x["positive_detection_count"] is None for x in nitrate_metrics))
 
+    def test_government_submission_is_not_mislabeled_as_protocol_party_reporting(self):
+        source_ids = {source["source_id"] for source in self.snapshot["sources"]}
+        self.assertIn("UNECE_PROTOCOL_STATUS_2025", source_ids)
+        self.assertIn("not a party to the Protocol", " ".join(self.snapshot["limitations"]))
+
     def test_component_sum_is_arithmetic_only_not_unique_site_count(self):
         check = next(x for x in self.snapshot["arithmetic_checks"] if x["check_id"] == "2024_well_spring_component_sum")
         self.assertEqual(check["result"], 74)

@@ -5253,14 +5253,15 @@
           "accessed_at": "2026-11-30"
         },
         {
-          "title": "Protocol on Water and Health — status of ratification",
+          "title": "Status of ratification of the Protocol on Water and Health — note by the secretariat",
           "authors": [
-            "United Nations Treaty Collection"
+            "UNECE",
+            "WHO Regional Office for Europe"
           ],
-          "citation": "Depositary status as displayed 2026-10-19; Georgia signature 1999-06-17 and no ratification/accession entry.",
-          "url": "https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3",
-          "type": "primary_treaty_depositary_record",
-          "publication_date": "2026-10-19",
+          "citation": "MOP7/WH/2025/INF.3, Annex, Georgia row; status as of 2025-09-30: signature 1999-06-17 and no ratification/accession.",
+          "url": "https://unece.org/sites/default/files/2025-09/INF.3%20Status%20of%20Ratification%20MOP7_rev.pdf",
+          "type": "primary_treaty_status_note",
+          "publication_date": "2025-11-05",
           "accessed_at": "2026-11-30"
         }
       ],
