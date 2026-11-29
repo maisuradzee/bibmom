@@ -29,6 +29,10 @@ The 303-behind value in the original Run101 snapshot was accurate at that earlie
 
 Full audit: [docs/run-audits/2026-11-30-run-101.md](run-audits/2026-11-30-run-101.md).
 
+## Portfolio alignment audit — 2026-11-30
+
+A consistency review found that the NOEMA-2026-009 portfolio title describes global WASH inequality, while its prior next-step text focused almost entirely on the local Bakuriani–Didi Mitarbi EIA. This was corrected: NOEMA-2026-009 now prioritizes WHO/UNICEF JMP and GLAAS global WASH denominators and monitoring-to-action gaps; the local Bakuriani EIA remains the separate NOEMA-2026-065 case-study record. Their populations, denominators, geography and evidence grades must not be merged.
+
 # NOEMA Run100 — Current research and engineering status (2026-11-29)
 
 **Research Main before status sync:** `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
