@@ -1,6 +1,6 @@
 ## NOEMA Run90 — Georgia SDG 6 WASH evidence and AquaSignal archive-access audit (2026-11-29)
 
-- **Starting Main:** `6d924a70939d3ed804ff5d4e69623480389582df`. **Final Main:** `801d0c636768f66fad0fa06a4a2604091b5bad6d`.
+- **Starting Main:** `6d924a70939d3ed804ff5d4e69623480389582df`. **Research-content Main after PR #433:** `801d0c636768f66fad0fa06a4a2604091b5bad6d`. **Run90 status-sync PR #434 merged as:** `4f68ece0ccf556f901545d694a21a044978eef9d`.
 - **PR #432 merged:** AquaSignal's official NEA 2021–2025 groundwater RAR link and two failed retrieval attempts are recorded. No archive bytes, SHA-256, contents, data dictionary or reuse terms are claimed.
 - **PR #433 merged:** added NOEMA-2026-055 under existing NOEMA-2026-009. Georgia's SDG 6 page displays 71% safely managed drinking-water services (2024), 63% safely managed sanitation (2024), 50% safely treated domestic wastewater flow (2024), 92% monitored water bodies with good ambient quality (2023), and 0% transboundary basin area with an operational cooperation arrangement (2023). These five indicators have different units/denominators/periods and are not combined.
 - **Portfolio:** five active streams; 46 Preliminary / 0 Published. No sixth stream added.
