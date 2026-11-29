@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-054",
+  "record_id": "AQUASIGNAL-GEORGIA-WATER-REGULATORY-MILESTONES-2026-11-29",
+  "snapshot_date": "2026-11-29",
+  "as_of": "2026-11-29",
+  "jurisdiction": "Georgia",
+  "evidence_status": "FACT_WITH_IMPLEMENTATION_NOT_VERIFIED",
+  "human_benefit": "A transparent, risk-based and representative monitoring system can improve the timeliness and comparability of water-quality evidence, support early identification of nitrate and microbiological risks, and help residents and authorities act on credible results.",
+  "research_question": "What water-monitoring, groundwater-registration and drinking-water reporting obligations are already in force in Georgia, which implementation milestones are upcoming, and what data/privacy boundaries must AquaSignal preserve?",
+  "hypothesis": "If statutory monitoring plans, hydrogeological records, laboratory results and public-data interfaces are linked through stable provenance and explicit denominators, AquaSignal can identify gaps and emerging risks earlier without confusing legal obligations with verified water quality.",
+  "methodology": [
+    "Read the current consolidated Water Resources Management Law and the official implementing acts published in Matsne.",
+    "Transcribe responsible authority, legal basis, effective date, deadline, scope and required verification evidence into a closed public milestone snapshot.",
+    "Distinguish an enacted rule from evidence that the responsible agency has completed the required action.",
+    "Use deterministic date/status validation; do not infer non-compliance from missing public evidence.",
+    "Store no owner identifiers, contact details, precise well coordinates, raw water samples or private agency data in this public repository."
+  ],
+  "sources": [
+    {
+      "id": "MATSNE-WATER-LAW-2026",
+      "title": "Water Resources Management Law — consolidated version",
+      "publisher": "Legislative Herald of Georgia (Matsne)",
+      "publication_date": "2026-09-16 consolidated update",
+      "url": "https://new.matsne.gov.ge/ka/document/view/5846594",
+      "accessed_at": "2026-11-29",
+      "source_type": "primary_legislation",
+      "note": "Article 37 sets the 2027-09-01 regulatory and ministerial milestones; the consolidated page lists amendments through 2026-09-16."
+    },
+    {
+      "id": "MATSNE-DECREE-447-2026",
+      "title": "Approval of the Rule for Planning and Implementing Water Resources Monitoring",
+      "publisher": "Government of Georgia",
+      "publication_date": "2026-09-15",
+      "url": "https://www.matsne.gov.ge/ka/document/view/7000572",
+      "accessed_at": "2026-11-29",
+      "source_type": "primary_implementing_act",
+      "note": "Requires NEA to prepare an annual State Water Monitoring Plan and submit it to the Minister by 1 December; requires standardised data storage and public access subject to law."
+    },
+    {
+      "id": "MATSNE-ORDER-2-313-2026",
+      "title": "Approval of the Procedure for State Accounting of Water Use",
+      "publisher": "Ministry of Environmental Protection and Agriculture of Georgia",
+      "publication_date": "2026-07-28",
+      "url": "https://matsne.gov.ge/ka/document/view/6951340",
+      "accessed_at": "2026-11-29",
+      "source_type": "primary_implementing_act",
+      "note": "Ministerial Order No. 2-313; effective from 2026-09-01. The annex was not independently extracted in this run."
+    },
+    {
+      "id": "MATSNE-DECREE-424-2026",
+      "title": "Approval of the Rule for Registration of Boreholes for Extraction of Fresh Drinking Groundwater",
+      "publisher": "Government of Georgia",
+      "publication_date": "2026-08-31",
+      "url": "https://www.matsne.gov.ge/ka/document/view/6991245",
+      "accessed_at": "2026-11-29",
+      "source_type": "primary_implementing_act",
+      "note": "Applies from 2026-09-01 to new freshwater drinking-water boreholes deeper than 20 metres; excludes wells drilled before commencement and mineral, thermal and medicinal waters. The passport may indicate that no water sample was taken."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "GE-NEA-ANNUAL-WATER-MONITORING-PLAN",
+      "authority": "National Environmental Agency (NEA)",
+      "action": "Prepare the annual State Water Monitoring Plan and submit it to the Minister of Environmental Protection and Agriculture for approval.",
+      "legal_basis": "Government Decree No. 447 of 2026-09-15, Rule Article 3(1)(a)",
+      "effective_from": "2026-09-01",
+      "deadline": "2026-12-01",
+      "status": "due_soon",
+      "status_evidence": "The legal obligation and annual 1 December deadline are confirmed in the published decree. Submission and ministerial approval for the next annual cycle were not verified as of 2026-11-29.",
+      "verification_items": [
+        "submission_receipt_or_registry_reference",
+        "ministerial_approval_order",
+        "plan_version_and_coverage",
+        "public_data_access_or_publication_reference"
+      ],
+      "source_ids": [
+        "MATSNE-DECREE-447-2026"
+      ],
+      "scope_limitations": [
+        "The decree requires an annual plan; the public source does not itself identify the plan-year label in the submission clause.",
+        "Absence from the NEA announcements page is not evidence that the plan was not submitted."
+      ]
+    },
+    {
+      "id": "GE-WATER-MONITORING-RULE",
+      "authority": "Government of Georgia / NEA",
+      "action": "Operate a representative, risk-based and standardised monitoring system for surface and groundwater, including data-quality control, standardised data storage and public access subject to applicable law.",
+      "legal_basis": "Government Decree No. 447 of 2026-09-15",
+      "effective_from": "2026-09-01",
+      "status": "in_force",
+      "status_evidence": "The implementing decree is published and effective for relations from 2026-09-01. Actual plan coverage, station performance and data releases were not inspected.",
+      "verification_items": [
+        "approved_annual_plan",
+        "risk_based_representative_network",
+        "standardised_methods_and_indices",
+        "quality_assurance_and_quality_control",
+        "public_machine_readable_data"
+      ],
+      "source_ids": [
+        "MATSNE-DECREE-447-2026"
+      ],
+      "scope_limitations": [
+        "The rule establishes the monitoring framework; it does not by itself prove that every water body or household is monitored.",
+        "Operational monitoring of at-risk water bodies is described as monthly or quarterly; frequency is set by the plan and risk context."
+      ]
+    },
+    {
+      "id": "GE-STATE-WATER-USE-ACCOUNTING",
+      "authority": "Ministry of Environmental Protection and Agriculture of Georgia",
+      "action": "Implement the State water-use accounting procedure under the approved ministerial order.",
+      "legal_basis": "Ministerial Order No. 2-313 of 2026-07-28",
+      "effective_from": "2026-09-01",
+      "status": "in_force",
+      "status_evidence": "The ministerial order is published and effective from 2026-09-01. Completeness of the live register and actual submissions were not inspected.",
+      "verification_items": [
+        "published_order_and_annex",
+        "register_schema_and_data_dictionary",
+        "submission_completeness_and_quality_report"
+      ],
+      "source_ids": [
+        "MATSNE-ORDER-2-313-2026"
+      ],
+      "scope_limitations": [
+        "The order's annex and operational register were not downloaded or audited in this run."
+      ]
+    },
+    {
+      "id": "GE-NEW-DRINKING-WELL-REGISTRY",
+      "authority": "National Environmental Agency (NEA)",
+      "action": "Create and maintain a hydrogeological database from borehole passport data for new freshwater drinking-water boreholes deeper than 20 metres, including wells that fail to yield the expected quantity/quality or yield no groundwater.",
+      "legal_basis": "Government Decree No. 424 of 2026-08-31, Technical Regulation Articles 2, 4–7",
+      "effective_from": "2026-09-01",
+      "status": "in_force_scope_limited",
+      "status_evidence": "The regulation is published and effective from 2026-09-01. It requires the driller to submit the passport within 15 working days after completion, and NEA to maintain a hydrogeological database. Database completeness and sampling coverage were not inspected.",
+      "verification_items": [
+        "passport_submission_process",
+        "database_schema_and_dictionary",
+        "registry_completeness_report",
+        "sampling_and_lab_result_coverage"
+      ],
+      "source_ids": [
+        "MATSNE-DECREE-424-2026"
+      ],
+      "scope_limitations": [
+        "Applies to freshwater drinking-water boreholes deeper than 20 metres, including wells where expected quantity/quality is not obtained or no groundwater is obtained.",
+        "Does not apply to wells drilled before 2026-09-01.",
+        "Excludes mineral, thermal and medicinal/balneological waters."
+      ],
+      "data_quality_limits": [
+        "The passport permits a declaration that no water sample was taken; registration is not proof of laboratory testing or potability.",
+        "Laboratory analysis results are attached only where samples were taken and analysed.",
+        "NEA may conduct field sampling and laboratory monitoring when required by location and hydrogeological conditions; this is not automatic for every registered well."
+      ],
+      "privacy_boundary": "The statutory passport contains owner identity/contact fields, cadastral information and precise UTM coordinates. No personal values or coordinates are stored in this public snapshot; any future operational integration must keep identifiable records in an authorised private system."
+    },
+    {
+      "id": "GE-DRINKING-WATER-QUALITY-REGULATION",
+      "authority": "Government of Georgia",
+      "action": "Adopt the technical regulation on the quality of water intended for human consumption.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(b)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "government_decree_number_and_date",
+        "technical_regulation_text",
+        "effective_date_and_transition"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-HUMAN-CONSUMPTION-WATER-STATUS-REPORT",
+      "authority": "Minister of Environmental Protection and Agriculture of Georgia",
+      "action": "Issue the order defining the content of the report on the condition of water intended for human consumption.",
+      "legal_basis": "Water Resources Management Law, Article 37(2)(b)(a)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. No order was verified in this run.",
+      "verification_items": [
+        "ministerial_order_number_and_date",
+        "required_indicators_and_denominators",
+        "publication_and_data_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-WATER-METHODOLOGIES",
+      "authority": "Minister of Environmental Protection and Agriculture of Georgia",
+      "action": "Approve the relevant methodologies regulating water-resources management.",
+      "legal_basis": "Water Resources Management Law, Article 37(2)(b)(b)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The specific approved methodology documents were not verified in this run.",
+      "verification_items": [
+        "methodology_titles_and_versions",
+        "sampling_and_classification_methods",
+        "quality_control_and_uncertainty_rules"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-NITRATE-VULNERABLE-ZONES",
+      "authority": "Minister of Environmental Protection and Agriculture of Georgia",
+      "action": "Identify nitrate-polluted or at-risk surface and groundwater areas, designate nitrate-vulnerable zones, and define good agricultural practice rules and action plans for those zones.",
+      "legal_basis": "Water Resources Management Law, Article 37(2)(b)(c)–(e)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. No official zone designation or action plan was verified in this run.",
+      "verification_items": [
+        "surface_water_nitrate_zone_map",
+        "groundwater_nitrate_zone_map",
+        "designation_methodology",
+        "good_agricultural_practice_rules",
+        "action_plans"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-URBAN-WASTEWATER-SENSITIVE-AREAS",
+      "authority": "Minister of Environmental Protection and Agriculture of Georgia",
+      "action": "Identify sensitive areas and agglomerations at risk from urban wastewater impacts.",
+      "legal_basis": "Water Resources Management Law, Article 37(2)(b)(f)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. No official designation was verified in this run.",
+      "verification_items": [
+        "sensitive_area_designation",
+        "agglomeration_list",
+        "methodology_and_map"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-WASTEWATER-SYSTEM-INVENTORY",
+      "authority": "Ministry of Regional Development and Infrastructure of Georgia",
+      "action": "Inventory urban and rural wastewater systems and develop improvement measures to protect water resources from sewerage pollution.",
+      "legal_basis": "Water Resources Management Law, Article 37(3)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. No inventory or improvement plan was verified in this run.",
+      "verification_items": [
+        "urban_rural_inventory",
+        "condition_and_coverage_fields",
+        "improvement_programme",
+        "funding_and_timeline"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-2026-09-01-REMAINING-IMPLEMENTING-ACTS",
+      "authority": "Government of Georgia",
+      "action": "Verify the remaining Article 37(1)(a) acts due by 2026-09-01: river-basin/sub-basin boundaries; basin-plan development, consultation and approval procedure; flood-risk area assessment; urban/industrial wastewater discharge conditions; sewerage-system discharge/acceptance and pollutant limits; and basin advisory-coordination councils.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(a)(a), (b), (d), (e), (f) and (h)",
+      "deadline": "2026-09-01",
+      "status": "overdue_unverified",
+      "status_evidence": "The statutory deadline passed before the 2026-11-29 snapshot. Run89 verified the monitoring rule (Decree 447), new-well registration rule (Decree 424) and state water-use accounting order (Order 2-313), but did not individually verify the remaining listed acts. This is a source-verification gap, not a finding that the acts were not adopted or that the Government is non-compliant.",
+      "verification_items": [
+        "river_basin_boundary_act",
+        "basin_plan_procedure_act",
+        "flood_risk_assessment_act",
+        "urban_industrial_wastewater_discharge_act",
+        "sewerage_discharge_and_pollutant_limits_act",
+        "basin_advisory_council_act"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ],
+      "scope_limitations": [
+        "This grouped milestone records acts not individually verified in Run89; it does not assert non-adoption or legal non-compliance."
+      ]
+    },
+    {
+      "id": "GE-WATERBODY-IDENTIFICATION-BOUNDARIES",
+      "authority": "Government of Georgia",
+      "action": "Adopt the procedure for identification of water bodies and determination of their boundaries.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(a)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-WATER-PROTECTION-STRIPS",
+      "authority": "Government of Georgia",
+      "action": "Adopt the regulation on water-protection strips.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(c)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-DRINKING-WATER-SANITARY-PROTECTION-ZONES",
+      "authority": "Government of Georgia",
+      "action": "Approve the procedure for establishing sanitary protection zones around drinking-water supply facilities and regulating activities within them.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(d)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-SURFACE-WATER-QUALITY-STANDARDS",
+      "authority": "Government of Georgia",
+      "action": "Approve surface-water quality standards.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(e)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-SPECIAL-WATER-USE-PERMIT-RULE",
+      "authority": "Government of Georgia",
+      "action": "Approve the procedure and conditions for issuing special water-use permits for surface-water bodies.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(f)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    }
+  ],
+  "data_needs": [
+    "The annual NEA State Water Monitoring Plan due for ministerial approval by 2026-12-01, including the approved version, water-body/station coverage, risk rationale, matrices, parameters, sampling frequency and data-quality controls.",
+    "Standardised public monitoring data exports with stable water-body/station identifiers, reference period, matrix, parameter, method, result, unit, threshold, laboratory provenance, tested denominator and missingness status.",
+    "The live well-registry schema and aggregate completeness report, without owner identifiers or precise coordinates in the public dataset.",
+    "Water-only NFA sample execution and laboratory results with matrix/analyte-specific tested denominators.",
+    "The 2027-09-01 drinking-water quality regulation, report-content order, approved methodologies and nitrate-vulnerable-zone designations when issued."
+  ],
+  "risks": [
+    "A published legal obligation is not proof of operational implementation, monitoring coverage, sample completion or drinking-water compliance.",
+    "The well registry excludes wells drilled before 2026-09-01 and can record that no sample was taken; registry counts cannot be used as a potability denominator.",
+    "The well passport contains personal identifiers, contact information and precise coordinates; none may be copied to the public repository.",
+    "Missing public evidence must not be interpreted as agency non-compliance without an authoritative submission/approval check.",
+    "The 2026-09-01 Article 37 deadline for several other implementing acts has passed, but their status was not individually verified; an evidence gap must not be reported as non-compliance."
+  ],
+  "next_step": "By 2026-12-01, verify the NEA annual State Water Monitoring Plan submission receipt and ministerial approval as separate states. Obtain the approved plan and standardised public data interface. Then monitor the 2027-09-01 Article 37 deliverables, especially the drinking-water quality regulation, human-consumption water-status report order, approved methodologies and surface/groundwater nitrate-vulnerable zones.",
+  "success_metrics": [
+    "A verifiable official submission and ministerial approval reference for the annual monitoring plan.",
+    "A machine-readable monitoring export with source revision, stable identifiers, method, matrix, parameter, unit, result, tested denominator and missingness.",
+    "A documented coverage audit distinguishing legacy wells, newly registered wells, sampled wells and laboratory-tested wells.",
+    "Official 2027-09-01 regulations, methodologies and nitrate-vulnerable-zone designations linked to exact Matsne act numbers and dates.",
+    "Individually resolve every 2026-09-01 Article 37 implementing act by official Matsne act number, publication date and effective date; keep not-found and not-adopted states separate."
+  ],
+  "privacy_boundary": "Public repository contains only legal-act metadata and aggregate implementation status. No borehole owner names, personal IDs, phone numbers, emails, cadastral identifiers, precise coordinates, private utility records or raw water samples are stored."
+}
