@@ -15,7 +15,33 @@
     "archive_sha256": null,
     "archive_contents_inspected": false,
     "reuse_terms_status": "not_stated_in_announcement",
-    "accessed_at": "2026-11-28"
+    "accessed_at": "2026-11-29",
+    "retrieval_observations": [
+      {
+        "attempt_id": "announcement_html",
+        "date": "2026-11-29",
+        "target_url": "https://www.nea.gov.ge/Ge/News/3461",
+        "result": "retrieved",
+        "reader_content_type": "text/html",
+        "note": "The official NEA announcement HTML was opened; it states the 2021-2025 report scope and exposes the direct RAR link."
+      },
+      {
+        "attempt_id": "archive_reader",
+        "date": "2026-11-29",
+        "target_url": "https://ftp.mepa.gov.ge/Public/NEA/%E1%83%B0%E1%83%98%E1%83%93%E1%83%A0%E1%83%9D%E1%83%92%E1%83%94%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98%20-%202026%20-%20%E1%83%94%E1%83%9A-%E1%83%95%E1%83%94%E1%83%A0%E1%83%A1%E1%83%98%E1%83%94%E1%83%91%E1%83%98.rar",
+        "result": "reader_rejected_binary_content_type",
+        "reader_content_type": "application/octet-stream",
+        "note": "The web reader returned an unsupported-content-type response for the linked binary archive. This is a reader limitation, not proof that the NEA/MEPA server is unavailable."
+      },
+      {
+        "attempt_id": "archive_download",
+        "date": "2026-11-29",
+        "target_url": "https://ftp.mepa.gov.ge/Public/NEA/%E1%83%B0%E1%83%98%E1%83%93%E1%83%A0%E1%83%9D%E1%83%92%E1%83%94%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98%20-%202026%20-%20%E1%83%94%E1%83%9A-%E1%83%95%E1%83%94%E1%83%A0%E1%83%A1%E1%83%98%E1%83%94%E1%83%91%E1%83%98.rar",
+        "result": "download_failed_without_transport_metadata",
+        "reader_content_type": null,
+        "note": "The container download returned a generic failure without HTTP status, headers or body. No server-side outage or archive corruption is inferred."
+      }
+    ]
   },
   "report_scope": {
     "coverage_start_year": 2021,
@@ -62,7 +88,8 @@
     "The ENI SEIS/EEA historical baseline uses NEA data from 2016-2017: 34 of 45 groundwater monitoring sites had data, sampling was twice per year, all reported site averages were below 50 mg NO3/L, and the indicator says all except one were above 10 mg NO3/L (33/34 by subtraction).",
     "The historical 2016-2017 indicator is not current 2026 monitoring, not a household exposure survey, and does not provide raw site/sample values or stated uncertainty.",
     "The indicator's suggestion that lower western concentrations may relate to lower agricultural activity is a hypothesis, not a causal result.",
-    "The Georgian Decree №58/2014 general sum-of-ratios clause is not interpreted here as a specific nitrate/nitrite combined ratio without legal review."
+    "The Georgian Decree №58/2014 general sum-of-ratios clause is not interpreted here as a specific nitrate/nitrite combined ratio without legal review.",
+    "Run 77 access audit: the official announcement HTML and direct RAR link were re-opened on 2026-11-29, but the binary payload was not obtained. The reader rejected its application/octet-stream content type and the container download returned no transport metadata; archive bytes, hash, contents and reuse terms remain unverified."
   ],
   "privacy": {
     "personal_data_included": false,
