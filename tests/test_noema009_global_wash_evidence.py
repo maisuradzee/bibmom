@@ -41,10 +41,10 @@ class GlobalWashEvidenceTests(unittest.TestCase):
         gain = metrics["JMP-SMDWS-GAIN-2000-2024"]
         self.assertEqual((gain["reference_period"], gain["value"], gain["unit"]), ("2000-2024", 2.2, "billion_people"))
         self.assertEqual(gain["source_id"], "WHO-UNICEF-JMP-2025")
-        rural = metrics["WHO-RURAL-COVERAGE-2015-2024"]
-        urban = metrics["WHO-URBAN-COVERAGE-2015-2024"]
-        self.assertEqual((rural["source_id"], rural["value"], rural["value_end"]), ("WHO-DRINKING-WATER-2026", 50, 60))
-        self.assertEqual((urban["source_id"], urban["value"], urban["value_end"]), ("WHO-DRINKING-WATER-2026", 83, 83))
+        rural = metrics["UNSD-RURAL-COVERAGE-2015-2024"]
+        urban = metrics["UNSD-URBAN-COVERAGE-2015-2024"]
+        self.assertEqual((rural["source_id"], rural["value"], rural["value_end"]), ("UNSD-SDG6-GOAL06-2026", 50, 60))
+        self.assertEqual((urban["source_id"], urban["value"], urban["value_end"]), ("UNSD-SDG6-GOAL06-2026", 83, 83))
 
     def test_untreated_surface_water_is_a_subset_and_wash_mortality_is_not_additive(self):
         decisions = {
@@ -75,6 +75,25 @@ class GlobalWashEvidenceTests(unittest.TestCase):
         self.assertEqual(science["reference_period"], "2020")
         decision = next(item for item in self.record["comparability_decisions"] if item["left_indicator_id"] == "WHO-SMDWS-COVERAGE-2024")
         self.assertEqual(decision["status"], "NOT_COMPARABLE")
+
+
+    def test_unsd_2015_2024_progress_is_separate_from_jmp_2000_2024(self):
+        metrics = {item["id"]: item for item in self.record["indicators"]}
+        unsd = metrics["UNSD-SMDWS-GAIN-2015-2024"]
+        jmp = metrics["JMP-SMDWS-GAIN-2000-2024"]
+        self.assertEqual((unsd["reference_period"], unsd["value"], unsd["unit"]), ("2015-2024", 961, "million_people"))
+        self.assertEqual((jmp["reference_period"], jmp["value"], jmp["unit"]), ("2000-2024", 2.2, "billion_people"))
+        decision = next(item for item in self.record["comparability_decisions"] if item["left_indicator_id"] == jmp["id"])
+        self.assertEqual(decision["status"], "NOT_ADDITIVE")
+
+    def test_sdg6_monitoring_and_funding_metrics_are_not_population_coverage(self):
+        metrics = {item["id"]: item for item in self.record["indicators"]}
+        self.assertEqual(metrics["UNSD-MONITORED-WATERBODIES-GOOD-QUALITY-2023"]["value"], 50)
+        self.assertEqual(metrics["UNSD-COUNTRIES-INSUFFICIENT-WATER-PLAN-REVENUE-2023"]["value"], 85)
+        self.assertEqual(metrics["UNSD-COUNTRIES-LOCAL-BASIN-FUNDING-GAP-2023"]["value"], 70)
+        engagement = metrics["UNSD-COUNTRIES-HIGH-COMMUNITY-ENGAGEMENT-2023"]
+        self.assertEqual((engagement["value"], engagement["value_end"]), (20, 30))
+        self.assertIn("not proof", metrics["UNSD-WATER-QUALITY-REPORTING-2017-2023"]["note"])
 
     def test_global_metrics_do_not_create_georgia_or_causal_claims(self):
         self.assertTrue(self.record["no_georgia_specific_inference"])
