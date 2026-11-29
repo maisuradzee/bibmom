@@ -29,11 +29,10 @@ class ArtifactCleanupWorkflowSecurityTests(unittest.TestCase):
         self.assertIn("if [[ \"$CONFIRM\" != \"DELETE-LEGACY-ARTIFACTS\" ]]", self.text)
 
     def test_write_permission_is_job_scoped(self):
-        self.assertRegex(self.text, r"(?s)^permissions:\s*\n\s+contents:\s*read.*?jobs:")
-        self.assertRegex(
-            self.text,
-            r"(?s)delete-legacy-unsanitized-artifacts:.*?permissions:\s*\n\s+actions:\s*write",
-        )
+        global_block = self.text.split("jobs:", 1)[0]
+        job_block = self.text.split("delete-legacy-unsanitized-artifacts:", 1)[1]
+        self.assertIn("permissions:\\n  contents: read", global_block)
+        self.assertIn("    permissions:\\n      actions: write", job_block)
 
     def test_only_six_fixed_run_ids_are_targeted(self):
         run_ids = re.findall(r"^\s+(\d{11})[,]?$", self.text, re.MULTILINE)
