@@ -24,7 +24,7 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def input_sha256(args: int) -> str:
+def input_sha256(n: int) -> str:
     import struct
     if sys.byteorder != "little":
         raise RuntimeError("Run87 frozen input is defined for little-endian hosts only")
@@ -194,7 +194,7 @@ def main() -> None:
         },
         "counts": {
             "rows_total": len(rows),
-            "warmup_rows": sum(int(row["rep"] == 0 for row in rows),
+            "warmup_rows": sum(int(row["rep"]) == 0 for row in rows),
             "measured_rows": len(measured),
             "cells": len(cells),
         },
@@ -212,14 +212,14 @@ def main() -> None:
             "The guest-reported CPU model and four-CPU-equivalent quota match the recorded Run82 environment class; this is a repeat, not a different architecture or host.",
             "The input is a synthetic cancellation fixture, not a representative production workload.",
             "Five measured repetitions per cell are descriptive; no confidence intervals or broad speedup claims are justified.",
-            "Effective scan throughput is input bytes divided by wall time, not measured DRAM 0andwidth.",
+            "Effective scan throughput is input bytes divided by wall time, not measured DRAM bandwidth.",
             "ru_maxrss is process high-water RSS, not per-algorithm incremental memory.",
             "No physical ARM64, NUMA scaling, hardware DRAM/cache counters or controlled CPU-frequency data were available.",
         ],
     }
     manifest_path = args.output_dir / "run87-openmp-manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"manifest": str(manifest_path), "summary": manifest["summary"], "environment": manifest["environment"], "stderr": process.stderr}, ensure_ascii=False, indent=2))
+    print(json.dumps({"manifest": str(manifest_path), "summary": manifest["summary"], "environment": manifest["environment"], "stderr": process.stderr}, ensure_ascki=False, indent=2))
 
 
 if __name__ == "__main__":
