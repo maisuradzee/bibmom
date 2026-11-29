@@ -18,7 +18,7 @@
 - Added a source-specific MHEWS station/community snapshot, strict JSON Schema, deterministic arithmetic reproducer and six tests.
 - Added **NOEMA-2026-061** as Preliminary; added the already merged **NOEMA-2026-060** ARM64 replication note to the public catalogue.
 - Updated the five-stream portfolio and CI required-file/test contracts.
-- PR #449 exact-head Quality CI and all four ARM64 jobs passed; post-merge Main Quality CI and Pages deployment passed. Run95 PR #450 checks are pending.
+- PR #449 exact-head Quality CI and all four ARM64 jobs passed; post-merge Main Quality CI and Pages deployment passed. Run95 PR #451 checks are pending.
 
 Research: [NOEMA-2026-060](https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md) · [NOEMA-2026-061](https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-061-georgia-mhews-progress-reconciliation-2026-11-29.md) · [Run95 audit](https://github.com/maisuradzee/bibmom/blob/main/docs/run-audits/2026-11-29-run-95.md).
 
