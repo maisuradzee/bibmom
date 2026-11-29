@@ -155,8 +155,8 @@ def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
             if isinstance(value, bool) or not isinstance(value, int) or value < 0:
                 raise WarningAccessibilityValidationError(f"cell {index} {field} must be a non-negative integer")
             values[field] = value
-        if values["completed_n"] < minimum:
-            raise WarningAccessibilityValidationError(f"cell {index} is below the small-cell suppression threshold")
+        if any(0 < value < minimum for value in values.values()):
+            raise WarningAccessibilityValidationError(f"cell {index} contains a non-zero count below the small-cell suppression threshold")
         if values["invited_n"] > values["frame_n"]:
             raise WarningAccessibilityValidationError("invited_n cannot exceed frame_n")
         if values["completed_n"] > values["invited_n"]:
