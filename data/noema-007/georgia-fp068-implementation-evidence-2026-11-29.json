@@ -502,6 +502,16 @@
       "accessed_at": "2026-11-29",
       "url": "https://nea.gov.ge/En/News/3457",
       "source_type": "agency_announcement"
+    },
+    {
+      "source_id": "gcf_fp068_2025_apr_metadata",
+      "title": "2025 Annual Performance Report for FP068: Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publisher": "Green Climate Fund document catalogue (UNDP submitting entity)",
+      "publication_date": "2026-07-30",
+      "accessed_at": "2026-11-29",
+      "url": "https://www.greenclimate.fund/document/2025-annual-performance-report-fp068-scaling-multi-hazard-early-warning-system-and-use-climate-information-georgia",
+      "source_type": "implementer_annual_performance_report_metadata",
+      "note": "The GCF catalogue lists an 833 KB main PDF with cover date 30 July 2026. The report was submitted by UNDP and the catalogue states it is undergoing GCF Secretariat review and may change. The page returned HTTP 403 to the web reader; the PDF body was not retrieved or inspected. Metadata only; no report findings are extracted."
     }
   ],
   "guardrails": [
@@ -510,6 +520,7 @@
     "Do not treat developed plans as adopted, exercised or resourced plans.",
     "Do not treat app presentation or availability as alert receipt, comprehension or protective action.",
     "Do not treat baseline/RCT design metadata as impact results; coordinate with the evaluation team before any field study in treatment/control communities.",
-    "Keep every count tied to its source, date, scope and denominator; do not merge the 45-community project-page figure with the 50-community May 2026 target."
+    "Keep every count tied to its source, date, scope and denominator; do not merge the 45-community project-page figure with the 50-community May 2026 target.",
+    "The GCF 2025 Annual Performance Report catalogue entry is metadata-only while its PDF body remains uninspected and under Secretariat review; do not treat the listing as independently evaluated project results."
   ]
 }

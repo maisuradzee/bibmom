@@ -193,7 +193,8 @@
               "independent_evaluation_report",
               "independent_evaluation_registry",
               "agency_announcement",
-              "implementer_press_release"
+              "implementer_press_release",
+              "implementer_annual_performance_report_metadata"
             ]
           },
           "relevant_locations": {
@@ -201,6 +202,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "note": {
+            "type": "string",
+            "minLength": 20
           }
         }
       }
