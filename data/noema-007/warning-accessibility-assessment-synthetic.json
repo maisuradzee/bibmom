@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "record_type": "synthetic_fixture",
+  "record_id": "wa_synthetic_20261129_01",
+  "event": {
+    "hazard": "flood",
+    "authority": "National Environmental Agency",
+    "warning_reference": "NEA-WARN-2026-001",
+    "source_url": "https://nea.gov.ge/",
+    "issued_at_utc": "2026-11-25T08:00:00Z",
+    "action_deadline_utc": "2026-11-25T10:00:00Z"
+  },
+  "scope": {
+    "area_level": "municipality",
+    "area_code": "GE-TBILISI"
+  },
+  "assessment_window": {
+    "start_utc": "2026-11-25T08:00:00Z",
+    "end_utc": "2026-11-25T14:00:00Z"
+  },
+  "cells": [
+    {
+      "channel": "sms",
+      "language_code": "ka",
+      "format": "plain_text",
+      "frame_n": 200,
+      "invited_n": 150,
+      "completed_n": 100,
+      "receipt_assessed_n": 90,
+      "received_n": 80,
+      "comprehension_assessed_n": 70,
+      "comprehension_correct_n": 60,
+      "action_feasibility_assessed_n": 90,
+      "action_feasible_n": 70
+    },
+    {
+      "channel": "community_relay",
+      "language_code": "gss",
+      "format": "sign_language_video",
+      "frame_n": 50,
+      "invited_n": 40,
+      "completed_n": 30,
+      "receipt_assessed_n": 25,
+      "received_n": 20,
+      "comprehension_assessed_n": 18,
+      "comprehension_correct_n": 16,
+      "action_feasibility_assessed_n": 25,
+      "action_feasible_n": 19
+    }
+  ],
+  "privacy": {
+    "aggregation_only": true,
+    "person_level_records_included": false,
+    "direct_identifiers_included": false,
+    "disability_or_mobility_status_included": false,
+    "exact_coordinates_included": false,
+    "raw_message_content_included": false,
+    "small_cell_suppression_applied": true,
+    "minimum_cell_size": 10,
+    "data_controller_approved": false,
+    "privacy_reviewer_approved": false,
+    "approval_date_utc": null
+  },
+  "limitations": [
+    "Synthetic software fixture only; it is not an observed warning event or pilot dataset.",
+    "Receipt, comprehension and action-feasibility denominators are separate and must not be pooled across cells.",
+    "A channel-language-format test result does not establish population-wide warning effectiveness or a causal protective effect.",
+    "The minimum cell size is an engineering suppression floor, not a legal safe harbor or a guarantee against re-identification."
+  ]
+}
