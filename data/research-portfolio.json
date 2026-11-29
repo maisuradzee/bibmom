@@ -1,7 +1,7 @@
 {
   "project": "NOEMA",
   "schema_version": 1,
-  "updated_at": "2026-11-29T19:09:37+04:00",
+  "updated_at": "2026-11-29",
   "streams": [
     {
       "id": "NOEMA-2026-006",
@@ -119,7 +119,8 @@
         "Run90 (2026-11-29): re-open the official NEA 2026-11-26 announcement and follow its direct 2021–2025 groundwater RAR link. The web reader rejected the archive response as application/octet-stream and a separate container download failed; no bytes, checksum, file list, data dictionary, numerical result or reuse permission are claimed. Record source-link resolution and payload retrieval as separate evidence states.",
         "Run91 (2026-11-29): followed the direct RAR link from the 26 November NEA article and retried the exact FTP URL with a separate container download utility. Both attempts failed without retrieving bytes; no hash, contents, data dictionary or reuse terms are claimed.",
         "Run93 retried the direct official RAR download; no bytes returned, so no SHA-256, archive extraction or internal-data analysis was performed.",
-        "Run94 (2026-11-29): inspected the primary NEA 2025 Annual Report nitrate field-study passage and table (PDF lines 310–369). Corrected the snapshot's mistaken 'საყოფაცხოვრებო ჭა' / household well label to the source-native 'საკონტროლო ჭა' / control well; retained 50 = 30 springs + 19 boreholes + 1 control well. This is a terminology correction only, not a nitrate-positive result."
+        "Run94 (2026-11-29): inspected the primary NEA 2025 Annual Report nitrate field-study passage and table (PDF lines 310–369). Corrected the snapshot's mistaken 'საყოფაცხოვრებო ჭა' / household well label to the source-native 'საკონტროლო ჭა' / control well; retained 50 = 30 springs + 19 boreholes + 1 control well. This is a terminology correction only, not a nitrate-positive result.",
+        "Run95 (2026-11-29): rechecked the 2026-12-01 annual water-monitoring-plan submission deadline against the official Decree №447 record. At the 2026-11-29 snapshot the deadline had not yet passed; submission, approval and publication remain separate evidence states."
       ],
       "sources": [
         {
@@ -1143,7 +1144,8 @@
         "Run79: exact-head CI reproduced frozen Run75 artifacts; no new timing run was executed. Do not claim bare-metal x86-64, physical ARM64 or independent physical-host replication.",
         "Run80: native C/OpenMP cancellation benchmark with interleaved and grouped binary64 fixtures, 1/2/4/8 observed workers, one warmup and five measured repetitions; frozen gzip/raw SHA-256, input hashes, schema and compile smoke test are preserved.",
         "Run81 (2026-11-29): native C/OpenMP comparison of static/dynamic scheduling, chunk sizes 4096/65536 and serial/pairwise full-Neumaier-state merge on 1/2/4 actual worker threads; two 12,582,912-value synthetic cancellation layouts, one warm-up plus four measured repetitions per cell.",
-        "Run51/Run52/Run58: four hosted ARM64 runner/runtime cells per batch, 64 configurations per cell, three repetitions, exact rational binary64 reference; verify ZIP and sanitized-report digests; keep timing batches separate."
+        "Run51/Run52/Run58: four hosted ARM64 runner/runtime cells per batch, 64 configurations per cell, three repetitions, exact rational binary64 reference; verify ZIP and sanitized-report digests; keep timing batches separate.",
+        "Run95 (2026-11-29): independently downloaded all 12 artifacts from ARM64 experiment-002 batches 64/65/66; every ZIP and embedded sanitized JSON byte count and SHA-256 matched the frozen manifest. Recomputed 23,040 threaded and 2,160 serial measurements, including 5,760/5,760 exact-reference matches for Neumaier (sum, compensation) state. One of twelve run/cell medians exceeded 1.0; no general wall-time speedup claim."
       ],
       "sources": [
         {
@@ -1894,6 +1896,42 @@
           "type": "reproducible-computational-record",
           "accessed_at": "2026-11-29",
           "note": "Exact benchmark head 3b2098973e2818ead33f4559a2f9193dcaaddfc4; four hosted ARM64 cells; 256 configurations and 768 measured runs; frozen artifact digest manifest in data/noema-005."
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 workflow run 64",
+          "publisher": "GitHub Actions",
+          "publication_date": "2026-11-29",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46277191409",
+          "type": "reproducible-computational-record",
+          "accessed_at": "2026-11-29",
+          "note": "Four hosted ARM64 cells, 30 repetitions per threaded configuration; 12-batch artifact set across runs 64–66."
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 workflow run 65",
+          "publisher": "GitHub Actions",
+          "publication_date": "2026-11-29",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46277739861",
+          "type": "reproducible-computational-record",
+          "accessed_at": "2026-11-29",
+          "note": "Four hosted ARM64 cells; all four workflow jobs and Quality CI succeeded on the corrected batch head."
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 workflow run 66",
+          "publisher": "GitHub Actions",
+          "publication_date": "2026-11-29",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46278000524",
+          "type": "reproducible-computational-record",
+          "accessed_at": "2026-11-29",
+          "note": "Four hosted ARM64 cells; all four workflow jobs and Quality CI succeeded."
+        },
+        {
+          "title": "NOEMA-005 three 30-repeat ARM64 real-thread batches",
+          "publisher": "GitHub repository",
+          "publication_date": "2026-11-29",
+          "url": "https://github.com/maisuradzee/bibmom/pull/449",
+          "type": "merged-research-change",
+          "accessed_at": "2026-11-29",
+          "note": "Merged at exact head 4a1f529aae93502c31aa56c95d3466b8ff8d28e2; final Quality CI and ARM64 workflow succeeded."
         }
       ],
       "data_needs": [
@@ -1970,7 +2008,7 @@
       ],
       "status": "active",
       "status_detail": "Run81 (2026-11-29): two synthetic cancellation layouts, static/dynamic OpenMP schedules, chunk sizes 4096/65536, serial/pairwise full-state merge and 1/2/4 workers. All 192 measured rows were exact. Four-vs-one median speedup 3.412× in this guest; dynamic scheduling was faster in 3/8 four-worker comparisons and pairwise tree merge was effectively tied with serial merge. Timing is descriptive; physical x86-64/ARM64, bare-metal and independent-host replication remain unavailable. Run85 (2026-11-29): exact-head Quality CI re-ran the existing frozen NOEMA-005 summation, Run73 native OpenMP and Run75 independent KVM artifact checks successfully. No new physical CPU benchmark was performed; bare-metal x86-64 and physical ARM64 remain outstanding. Run86: no new physical CPU benchmark was performed. Exact-head CI for PRs #410 and #411 re-executed the existing NOEMA-005 frozen summation, Run73 native OpenMP and parallel-reduction simulation checks successfully; bare-metal x86-64, physical ARM64, NUMA and hardware-counter measurements remain outstanding. Run93: three hosted ARM64 experiment-002 batches reproduced the accuracy result and free-threaded CPU activity; hosted timing varied and did not establish a robust wall-time speedup. Controlled physical/bare-metal runs remain the next step.",
-      "next_step": "Use the three hosted ARM64 experiment-002 batches as accuracy/concurrency evidence, then run controlled bare-metal x86-64 and ARM64 trials with CPU affinity, frequency logging, at least 30 repetitions, RSS/native allocation, cache/DRAM counters, and native C/OpenMP plus binned/superaccumulator alternatives. Do not claim a general wall-time speedup from the hosted runs.",
+      "next_step": "Extend beyond the hosted synthetic cancellation workload: obtain controlled bare-metal x86-64 and ARM64 with CPU affinity/frequency logs, RSS and native allocation measurements, cache/DRAM counters, and native C/OpenMP plus pairwise/binned/superaccumulator alternatives. Preserve the 30-repeat hosted result as accuracy/concurrency evidence only; do not claim general wall-time speedup.",
       "success_metrics": [
         "exact-reference accuracy თითოეული მეთოდისა და runtime-ის მიხედვით",
         "median wall-time და uncertainty interval წინასწარ განსაზღვრული repetition protocol-ით",
@@ -2098,7 +2136,8 @@
         "Run a fail-closed cross-level evidence bridge before joining country-level MHEWS capability snapshots to respondent-level warning-action survey aggregates; require country rows, ISO3 keys, identical country-set fingerprint, aligned reference period and hazard scope, explicit denominators, provenance and uncertainty metadata. Passing status is descriptive-only, never causal or individual-level.",
         "Run84: aggregate WRP 2025 WP24181-WP24188 and WP24215 with PROJWT; retain DK/refused in asked denominators; publish country warning estimates only at n>=100 and suppress action estimates below n=100; verify source Git blob SHA-1 and exact UTF-8 byte count; no design-based confidence intervals.",
         "Run91 (2026-11-29): cross-publication review of NEA announcements dated 2025-10-06, 2026-04-02 and 2026-11-25. Record four earlier plans as source-reported prepared and seven further basins as consultation/discussion; do not treat either status as formal approval or operational early-warning performance.",
-        "Close nested system-readiness schema; reconcile station type counts (94+43+13=150) and compute 150/154 as INFERENCE only; retain commissioning, uptime, telemetry and forecast skill as unknown."
+        "Close nested system-readiness schema; reconcile station type counts (94+43+13=150) and compute 150/154 as INFERENCE only; retain commissioning, uptime, telemetry and forecast skill as unknown.",
+        "Run95 (2026-11-29): reconciled UNDP's dated 2025-11-04 story, two undated project pages and the 2026-05-11 community press release. The 143/154 and 150/154 station counts use different taxonomies; the 50-Western-community figure is a prospective target, not a verified completion. Deterministic arithmetic is frozen in NOEMA-2026-061."
       ],
       "sources": [
         {
@@ -2909,6 +2948,15 @@
           "type": "official-project-progress-page",
           "accessed_at": "2026-11-29",
           "note": "Undated project page; not a formal approval instrument."
+        },
+        {
+          "title": "No Longer Afraid of Rain",
+          "publisher": "UNDP Georgia",
+          "publication_date": "2025-11-04",
+          "url": "https://www.undp.org/georgia/stories/flood-protection",
+          "type": "dated-official-project-story",
+          "accessed_at": "2026-11-29",
+          "note": "Reports 143/154 stations (130 hydrometeorological + 13 agrometeorological) and 45 Western communities with planning completed; roll-out planned from autumn 2025."
         }
       ],
       "data_needs": [
@@ -2956,7 +3004,9 @@
         "Download the J-STAGE Data package for Kotani et al. (DOI 10.34474/data.jmsj.29019113) and the full LRF technical report/briefing; verify licence, hashes and study-level tables before reanalysis.",
         "UNDRR/WMO MHEWS 2026 Appendix C actual file bytes and country-level ISO3 rows; approved publication terms and revision metadata.",
         "Privacy-reviewed Georgian aggregate warning-event data and co-designed channel-language-format assessments with representative disability, language and mobile-population organizations.",
-        "Final approved and published versions of all 11 basin plans; basin-specific risk maps/uncertainty and safe-publication boundaries; official forecast triggers, lead times and responsible-agency matrix; response playbooks/drills; privacy-reviewed warning delivery, receipt, comprehension, action-feasibility and verified-action denominators."
+        "Final approved and published versions of all 11 basin plans; basin-specific risk maps/uncertainty and safe-publication boundaries; official forecast triggers, lead times and responsible-agency matrix; response playbooks/drills; privacy-reviewed warning delivery, receipt, comprehension, action-feasibility and verified-action denominators.",
+        "Station-level inventory with stable IDs, category definitions, commissioning state, active dates, uptime, telemetry freshness and QA/QC to reconcile 143/154 and 150/154 source snapshots.",
+        "A dated post-2026-05-31 verification of the 50-Western-community planning target, plus a source-native community milestone register that separates planned, completed, implemented and evaluated measures."
       ],
       "risks": [
         "ოფიციალურ უწყებებთან დუბლირება ან გაფრთხილების წყაროს ავტორიტეტის დაბნევა",
@@ -3012,7 +3062,11 @@
         "The 2025 peer-reviewed accessibility review is U.S.-focused; transferability to Georgia is untested. A minimum cell size of 10 is only an engineering floor and does not alone prevent re-identification.",
         "The accessibility validator checks caller-declared approval booleans but does not cryptographically authenticate reviewers or approval evidence; independent governance remains required.",
         "The 25 November 2026 consultation and earlier risk-validation meeting are planning signals only. They do not establish final plan approval, operational triggers, warning delivery, human receipt, protective action or reduced losses. Exact vulnerable-community locations and non-public risk scores must remain private.",
-        "The 150/154 (97.4%) station ratio is only a reported in-place count; it is not operational readiness. UNDP progress pages are undated and no station-level inventory or uptime is published in the current evidence set."
+        "The 150/154 (97.4%) station ratio is only a reported in-place count; it is not operational readiness. UNDP progress pages are undated and no station-level inventory or uptime is published in the current evidence set.",
+        "UNDP's 2025 and undated station counts use different category taxonomies; the 7-count difference is not a verified installation increase.",
+        "The undated project pages have no visible update date; access date cannot be treated as publication date.",
+        "The May 2026 Western-community target is prospective and no post-deadline completion record was located; absence of a located document is not evidence of failure.",
+        "Projected programme reach of 1.7 million people is not realized reach or measured impact."
       ],
       "blockers": [
         "საქართველოს მოქმედი მუნიციპალური emergency plan-ების და 2026 ICT სისტემის საჯარო data dictionary-ის სრული ვერსიები ჯერ არ არის მოპოვებული",
@@ -3051,8 +3105,8 @@
         "Missing station-level commissioning/uptime/telemetry evidence, approved basin plans, public data-sharing protocol and warning-to-action outcome denominators."
       ],
       "status": "active",
-      "status_detail": "Run84: WRP 2025 Wave 4 country-level warning coverage and ability-to-act aggregates reproduced from the exact public CSV blob. Global 80.0115% warning coverage and 63.7792% able-to-act reproduce the published rounded 80%/64%; 93 countries meet the warning n>=100 base and 55 meet the action n>=100 suppression rule. Georgia base is 99 and is excluded. The MHEWS cross-source join remains blocked pending Appendix C country rows. Run85 (2026-11-29): the same pinned WRP 2025 CSV now regenerates the existing warning/action aggregate and the AquaSignal water-harm aggregate in one exact-head workflow; both JSON outputs match their frozen snapshots. This is cross-format reproducibility of the same survey, not a new sample or a cross-level MHEWS association. MHEWS Appendix C country rows remain required before any country-level join. Run86 (2026-11-29): source review of UNDRR/WMO/IFRC/ITU 2026 mobile-population early-warning guidance, UNDRR's 2023 disability survey and the peer-reviewed 2025 review by Villarreal et al. produced a synthetic-only accessible warning assessment contract. It evaluates channel-language-format cells and keeps human receipt, comprehension and action-feasibility denominators separate; rejects person-level disability/mobility/migration fields, exact coordinates, raw message content, small cells and observed aggregates without controller/privacy approval. PR #411 merged as 0f0ee5fc2c94f28487e473f8386019913265b11a after exact-head Quality CI run 46247427922 (1,255 tests, 1 skipped; site build 0 Published / 39 Preliminary). No Georgian pilot or causal effect is claimed; the 10-record cell floor is not a legal safe harbor. The UNDRR 2023 disability survey records 6,342 responses from 132 countries: 11% awareness of national DRR plans, 14% subnational, 8% saying local plans addressed disability-specific needs and 86% no community-level DRR participation. These are global survey signals, not Georgian estimates or warning-effect measures. Run93: the UNDP source-count arithmetic is 150/154 (97.4%) reported in place, not operational readiness. Appendix C / source-level crosswalk remains separate from station commissioning, uptime, telemetry and warning-to-action evidence.",
-      "next_step": "Obtain the approved 11-basin plans and formal approval acts; obtain a station-level inventory plus commissioning, uptime, telemetry freshness and forecast-skill evidence; verify the public data-sharing protocol; then measure warning issuance through receipt, comprehension and verified protective action.",
+      "status_detail": "Active preliminary research. Run95 reconciled source-specific UNDP station/community progress snapshots and reproduced only their arithmetic; current commissioning, uptime, telemetry, forecast skill and post-May community completion remain unverified.",
+      "next_step": "Obtain a dated, station-level inventory and formal commissioning/uptime/telemetry evidence; obtain a post-2026-05-31 community milestone update and the approved 11-basin plans; then measure warning delivery, human receipt, comprehension, feasible protective action and outcomes with explicit denominators.",
       "success_metrics": [
         "გაფრთხილების მიღწევის, სწორად გაგებისა და feasible action-ის წილი",
         "alert-to-acknowledgement და alert-to-action დრო",
@@ -3101,7 +3155,10 @@
         "Cross-source join remains blocked unless both inputs provide country-level rows, verified ISO3 keys, identical country-set fingerprints, aligned reference periods and hazard scopes, explicit denominators, provenance and uncertainty methods.",
         "Run84 reproduced WRP global 80.0115% warning coverage and 63.7792% ability-to-act; 93 country warning bases and 55 action bases meet the n>=100 rule; Georgia is excluded at n=99.",
         "Accessibility results are reported per channel-language-format cell with separate human-receipt, comprehension and action-feasibility denominators; no pooling or causal claim is allowed.",
-        "Observed accessibility aggregates require data-controller and independent privacy-review approval; endpoint delivery is never labelled human receipt."
+        "Observed accessibility aggregates require data-controller and independent privacy-review approval; endpoint delivery is never labelled human receipt.",
+        "Station placement ratios are source-specific arithmetic only; taxonomy differences and undated pages are retained, not silently reconciled.",
+        "The 50-Western-community May 2026 target is not marked complete without dated post-deadline evidence.",
+        "Every readiness metric distinguishes installed, commissioned, transmitting, quality-controlled, forecast-validated, warning-delivered and action-evaluated states."
       ],
       "last_reviewed": "2026-11-29"
     },
@@ -3154,7 +3211,8 @@
         "Run 76 (2026-11-29): PR #358 remains Draft with no submitted reviews. Current Main comparison: 6 commits ahead / 49 behind (merge base 4c220f4208aa43a8075523476a9bc9d185cd2b51). Issue #362 remains open. Repository rulesets were last observed empty and the classic branch-protection detail API returned 403 to the integration; no protection change or owner-level permission is claimed. Do not merge PR #358 as-is.",
         "Run78 (2026-11-29): re-read repository rulesets and classic branch-protection endpoints. Rulesets collection returned an empty array; the classic branch-protection endpoint returned HTTP 403 to the connected integration. The 403 is an access limitation, not proof of the classic protection state.",
         "Run79 (2026-11-29): repository rulesets endpoint returned an empty collection; classic branch-protection detail remained HTTP 403 to the connected integration. PR #358 remains Draft/open on old base 4c220f4208aa43a8075523476a9bc9d185cd2b51 and was not rebased or merged. Issue #362 received a fresh owner-action comment.",
-        "Compare PR #429 exact base/head with current Main; inspect mergeability and submitted review list; record owner/security blockers without attempting restore."
+        "Compare PR #429 exact base/head with current Main; inspect mergeability and submitted review list; record owner/security blockers without attempting restore.",
+        "Run95 (2026-11-29): compared PR #429 with Main f881b7f2ef1f2c2e0cce5dd47e0f25a016713375; PR branch is 14 commits ahead and 118 behind, with merge base 50aac5e905fcf09b13c433acd82824d56c5d9231. Repository rulesets endpoint returned an empty collection; main branch API reports protected=false. No rebase or merge was attempted."
       ],
       "sources": [
         {
@@ -3602,8 +3660,8 @@
         "GitHub reports PR #429 mergeable=false, 14 ahead/81 behind, zero submitted reviews; detailed branch-protection endpoint remains inaccessible to this integration."
       ],
       "status": "active",
-      "status_detail": "Post-PR400 verification (2026-11-29): Main is at 02df8dc6a6f0bbcbcdf8f606b3dbed5254b10158; branch API still reports protected=false and rulesets API returns an empty list. After PR #400 merged, 39 PRs were open at the verification point. PR #358 remains Draft on base SHA 4c220f4208aa43a8075523476a9bc9d185cd2b51; Issue #362 remains open. The earlier Run81 snapshot and Issue #362 comment recorded 40 open PRs while PR #400 was open. No protection settings were changed. Independent security review remains pending. Run85 (2026-11-29): Main after PR #406 was 70be78de875a5330224eb82d1bfbc1630ea9f616; status-sync PR #407 merged as final Main 024ceaa6c85a9e88a8d4be70d3dbe2d51b19a99a. PR #358 remains Draft/open at head a06f0088190c903878cb890f2db835ad480d86eb on stale base 4c220f4208aa43a8075523476a9bc9d185cd2b51; reciprocal comparisons show Main has 135 commits not present in PR #358, while PR #358 has 6 commits not present in Main. There were 40 open PRs at the pre-PR #407 snapshot; there are 39 open PRs after PR #407 merged. This run did not re-read branch protection; the last direct observation recorded in Run83 was protected=false with zero repository rulesets. No protection settings changed; Issue #362 received Run85 audit comment 7253361760. Post-PR #408 refresh (2026-11-29): final Main is d5ab79246084692a1cfeaa32e112d521618ccb19; reciprocal comparison shows Main has 142 commits not present in PR #358, while PR #358 has 6 commits not present in Main. There are 39 open PRs. Issue #362 received current compare comment 7253455620. Branch protection was not re-read; the last direct observation remains Run83. Run86 (2026-11-29): a fresh repository-rulesets read returned an empty collection; the classic branch-protection detail endpoint returned HTTP 403 to the integration. This does not establish the current classic protection state. PR #358 remains Draft at head a06f0088190c903878cb890f2db835ad480d86eb on stale base 4c220f4208aa43a8075523476a9bc9d185cd2b51; reciprocal comparison against Main 132e697f3f39ef83427a1386766715ae2ca0064c showed 149 Main-only commits and 6 PR-only commits. The audit was posted to Issue #362 (comment 7253755405). PRs #410 and #411 later merged; 39 PRs remain open after those two closures. No protection setting was changed and no independent security review or clean-host restore was completed. PR #412 was closed unmerged and superseded by PR #413 after a stale-head Quality CI runner stalled without steps/logs; PR #413 carries the same tree on a distinct branch. Current open PR count after the retry is 40. Final Run86 read-back after PR #413: Main `35b52584a35eeb146b26f032446b8e017fcf8a5e` remains `protected=false`, rulesets count 0; PR #358 remains 152 Main-only / 6 PR-only commits from merge base; 39 open PRs remain. Final governance comment on Issue #362: 7253932081. Run88 final read-back (2026-11-29): current Main is ee21637c1f79563592ee905498610f017ebffc44; branch API reports protected=false and the repository rulesets API returns 0 rulesets. PR #358 remains Draft/open; reciprocal compare shows 6 commits ahead and 190 behind, with merge base 4c220f4208aa43a8075523476a9bc9d185cd2b51. There are 39 open PRs and all 39 are Draft. Issue #362 comments 7254366733 and 7254387092 record the owner action. No repository settings were changed; the classic protection detail endpoint remains HTTP 403 to the connected integration. Independent security review and clean-host restore review remain pending. Post-status-sync final read-back (after PR #418, 2026-11-29): Main snapshot b77e1bbc596b4b75c27e464733486d9f5033db6e still reports protected=false with 0 rulesets. PR #358 remains 6 commits ahead and 200 behind; 39 open PRs remain, all Draft. Issue #362 comment 7254427159 records the final read. Post-merge Main Quality CI, WRP reproduction and Pages deployment all succeeded on this Main snapshot. No settings changed; independent security review and clean-host restore remain pending. Run89 latest: PR #429 exact-head Quality CI at 0b2116c3c6109b398ac5ee450e8ae32dd79c5039 passed 1,313 tests (one MPFR skip), and WRP reproduction passed. A code audit found signed queue/audit metadata was not compared with the staged SQLite file; the PR now checks queue_job_count, audit_event_count and audit_last_hash plus supported database_schema_version before destination creation, with re-signed mismatch tests. The earlier status-history regression assertions were also fixed by preserving the full Run85/Run86/Run88 governance history. PR #429 remains open and has no independent external security review. Main protection was not re-read in Run89; the last direct observation is Run88. Run93: PR #429 is 14 ahead / 81 behind current Main a26fb7179cc4fc7a696701517cd1728ce65ff797, mergeable=false, zero submitted reviews. The last observed protected=false / zero-ruleset state was not re-read in this run; no protection change or restore was attempted.",
-      "next_step": "Refresh PR #429 against Main a26fb7179cc4fc7a696701517cd1728ce65ff797 (14 ahead / 81 behind), reconcile signed queue/audit counters and supported SQLite schema before destination creation, then require exact-head CI/WRP and independent security review. No merge until mergeable=true.",
+      "status_detail": "Owner/review blocked. Main currently reports protected=false and no repository rulesets; PR #429 remains open, 14 ahead/118 behind and not mergeable against current Main. Detailed classic protection read returned HTTP 403.",
+      "next_step": "Reconcile PR #429's 14 unique commits against Main f881b7f2ef1f2c2e0cce5dd47e0f25a016713375 (118 commits behind), preserve only reviewed restore changes, rerun exact-head Quality CI/WRP, and obtain an independent security review. Main protection still requires owner action; no merge until mergeable=true.",
       "success_metrics": [
         "backup includes committed WAL data",
         "restore rejects WAL-mode header and corrupted audit data before destination creation",
