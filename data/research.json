@@ -5579,6 +5579,19 @@
           "type": "official_global_monitoring_report",
           "publication_date": "2026-11-11",
           "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Barriers and best practices for inclusive emergency alerts and warnings",
+          "authors": [
+            "Melissa Villarreal",
+            "Carson MacPherson-Krutsky",
+            "Mary Angelica Painter"
+          ],
+          "citation": "Villarreal, M., MacPherson-Krutsky, C., & Painter, M.A. (2025). International Journal of Disaster Risk Reduction, 125, 105581. Formally refereed review; U.S.-focused.",
+          "url": "https://doi.org/10.1016/j.ijdrr.2025.105581",
+          "type": "peer_reviewed_review",
+          "publication_date": "2025-07-01",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -5586,7 +5599,8 @@
         "global_arithmetic": "64 of 136 reporting countries with all four MHEWS pillars; 64/136*100 rounded to four decimals.",
         "privacy_comparison": "Compare platform developer disclosures with the NEA privacy notice; flag scope differences for clarification without inferring unlawful processing or an incident.",
         "field_testing": false,
-        "dynamic_app_testing": false
+        "dynamic_app_testing": false,
+        "peer_reviewed_context": "Used a formally refereed U.S.-focused inclusive-alerts review to inform design questions only; no Georgian prevalence estimate or direct external-validity claim."
       },
       "limitations": [
         "No Android/iOS binary or dynamic app test was performed.",
