@@ -11,8 +11,10 @@ class Run98StatusSyncTests(unittest.TestCase):
     def test_readme_and_project_status_identify_run98(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("# NOEMA Run98"))
-        self.assertTrue(status.startswith("# NOEMA Run98"))
+        self.assertTrue(readme.startswith("# NOEMA Run99"))
+        self.assertTrue(status.startswith("# NOEMA Run99"))
+        self.assertIn("# NOEMA Run98", readme)
+        self.assertIn("# NOEMA Run98", status)
         self.assertIn("b2c0a1a725badd7abfc9729c060879b4a8e99ef2", readme)
         self.assertIn("17f593757df547de397f10c68bf9741dbe41393e", status)
         self.assertIn("e41257fb75869fe30273071e03c81d538b9e8cb1", readme)
@@ -40,7 +42,7 @@ class Run98StatusSyncTests(unittest.TestCase):
             "NOEMA-INFRA-001", "NOEMA-2026-009"
         })
         self.assertTrue(any("Run96" in x for x in by_id["NOEMA-2026-005"]["methodology"]))
-        self.assertIn("14 ahead / 223 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
+        self.assertIn("14 ahead / 237 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
         self.assertEqual(by_id["NOEMA-2026-007"]["status"], "active")
 
     def test_run98_audit_and_bakuriani_privacy_boundary(self):
