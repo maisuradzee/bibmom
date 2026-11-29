@@ -1,17 +1,14 @@
-## NOEMA Run 77 — NEA archive access audit and FP068 evaluation-phase crosswalk
+## NOEMA Run 78 — NFA sample denominator and Georgia landslide warning-to-action evidence
 
 **Date:** 2026-11-29  
-**Research snapshot before final audit sync:** 50bc41b439e31cb6af7886f28d08a3a1e70e7c7f  
-**Final Run77 Main after PR #384:** b6514b946e286a2ea95d268f8fbd5d37a1d3b910  
-**Portfolio:** 4 active streams; 30 Preliminary / 0 Published.
+**Latest verified research Main before this status-sync PR:** 5a6f987bb4723bf1de75ec94dda0b3d3895716fe  
+**Portfolio:** 4 active streams; 32 Preliminary / 0 Published.
 
-- **AquaSignal:** official NEA 2021–2025 groundwater-report HTML and its RAR link were verified. The reader rejected the binary application/octet-stream; container download returned no transport metadata. The archive remains un-retrieved, un-hashed and uninspected. PR [#382](https://github.com/maisuradzee/bibmom/pull/382) added a closed-schema retrieval audit and regression test.
-- **NOEMA-007:** the GCF IEU *LORTA Synthesis Report 2025* (Feb 2026) places FP068 in the Baseline evaluation phase in Table 3 (Nov 2025 database snapshot); Annex I separately records IE Milestone “Implementation”. These are different dimensions, not contradictory statuses or impact findings. PR [#383](https://github.com/maisuradzee/bibmom/pull/383) records the crosswalk.
-- **NOEMA-005:** frozen KVM/CPU-thread reproduction passed; no new physical-host experiment was run. Bare-metal x86-64 and physical ARM64 remain open.
-- **INFRA-001:** rulesets collection returned an empty array; classic branch-protection detail returned 403 to the integration, so classic protection remains unverified. PR #358 remains Draft, 6 ahead / 51 behind, with no reviews. Issue [#362](https://github.com/maisuradzee/bibmom/issues/362) has a fresh owner-action audit comment.
-- **Validation:** PR #382 final head [92426d3](https://github.com/maisuradzee/bibmom/commit/92426d3ce761c84f59b436c88b7039f470acb13b) and PR #383 head [4b44199](https://github.com/maisuradzee/bibmom/commit/4b44199c1da11ae294fb02c3b97907f4cff4c666) each passed 1,160 tests / 1 skipped, frozen-result reproduction and site/publication-boundary checks; both merged.
-- **Full audit:** [Run77](https://github.com/maisuradzee/bibmom/blob/main/docs/run-audits/2026-11-29-run-77.md). Final Main Quality CI and Pages deployment succeeded for SHA b6514b946e286a2ea95d268f8fbd5d37a1d3b910 ([CI](https://github.com/maisuradzee/bibmom/actions/runs/46215240868), [Pages](https://github.com/maisuradzee/bibmom/actions/runs/46215240891)). PR #384 exact-head CI [46215180437](https://github.com/maisuradzee/bibmom/actions/runs/46215180437) passed 1,161 tests / 1 skipped and the audit PR was merged.
-
+- **AquaSignal:** official NFA 2026 programme PDF confirms 550 base drinking-water samples plus approximately 200 additional packaged-water samples (750 planned). The new execution ledger keeps these plan counts separate from actual collection/testing and rejects planned totals as analyte-specific denominators. The 2027 water-monitoring-plan submission deadline is 1 December; as of 29 November no receipt was verified in the sources checked, without inferring non-submission.
+- **NOEMA-007:** new Georgia landslide crosswalk separates NEA's 28 monitored landslide bodies / 22 server-integrated systems from UNDP's 11 landslide-prone locations and 150 mixed observation stations. These counts are not directly comparable. Monitoring and ICT dissemination capability do not prove event-level warning delivery, human action or impact.
+- **NOEMA-005:** frozen Run75 KVM/OpenMP result reproduced in exact-head PR CI; no new physical CPU experiment. Bare-metal x86-64 and physical ARM64 remain outstanding.
+- **INFRA-001:** repository rulesets endpoint returned an empty array; classic branch-protection details returned 403 to the integration. PR #358 remains Draft on an old base; owner protection/read-back and independent security review remain blockers.
+- **PRs:** [#386](https://github.com/maisuradzee/bibmom/pull/386) and [#387](https://github.com/maisuradzee/bibmom/pull/387) merged after exact-head CI; [Run78 full audit](docs/run-audits/2026-11-29-run-78.md).
 ---
 
 ## NOEMA Run 76 — source provenance, FP068 output evidence and test-discovery correction
