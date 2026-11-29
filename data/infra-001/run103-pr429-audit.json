@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "audit_id": "NOEMA-INFRA-001-RUN103",
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "8909810806593c7c0234242ae8ce7f880a8c2194",
+  "pull_request": {
+    "number": 429,
+    "title": "INFRA-001: port signed backup restore to current Main",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "comparison_status": "diverged",
+    "ahead_by": 14,
+    "behind_by": 399,
+    "changed_files": 8,
+    "mergeable": false,
+    "submitted_review_count": 0
+  },
+  "branch_protection": {
+    "current_owner_readback_available": false,
+    "last_recorded_readback": {
+      "source_run": "Run102",
+      "main_sha": "6b572915b9058c9b48818b17d3f8c39f25d26289",
+      "protected": false,
+      "rulesets_count": 0,
+      "detailed_classic_endpoint_http_status": 403
+    },
+    "interpretation": "The last recorded read-back is stale relative to current Main. The current integration run cannot confirm live owner-side protection settings."
+  },
+  "restore_assurance": {
+    "independent_security_review_completed": false,
+    "conflict_safe_reconciliation_completed": false,
+    "clean_host_restore_drill_completed": false,
+    "external_trust_and_anti_rollback_verified": false,
+    "production_restore_performed": false
+  },
+  "decision": "keep_open_unmerged",
+  "limitations": [
+    "The commit comparison is exact for the supplied Main and PR head SHAs.",
+    "Zero submitted reviews is a PR review-list observation, not evidence that no off-platform review occurred.",
+    "Branch-protection settings were not freshly verified by a repository owner in this run.",
+    "A signed manifest and staged SQLite checks do not prove ciphertext decryption, provider retention, key revocation, rollback resistance or clean-host disaster recovery."
+  ]
+}
