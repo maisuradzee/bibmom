@@ -615,3 +615,8 @@ See [Run 54 audit](docs/run-audits/2026-11-28-run-54.md) and [PROJECT_STATUS.md]
 - NOEMA-007 received no new authorized Georgian warning-event/after-action dataset; INFRA-001 remains same-host only, with no external high-water authority or clean-host restore.
 - Final Main: `c0a6c5a6d46dcaf1ffa22687309f6317256e4fa6`. Main Quality CI passed **839 tests, 1 skipped**; Pages build and deployment succeeded. The catalogue contains 8 Preliminary and 0 Published studies.
 
+
+
+## Post-PR400 verification — 2026-11-29
+
+After the Run81 status synchronization PR #400 merged, the verified Main snapshot was `02df8dc6a6f0bbcbcdf8f606b3dbed5254b10158`. Main Quality CI [#46234628448](https://github.com/maisuradzee/bibmom/actions/runs/46234628448) and GitHub Pages build/deploy [#46234628476](https://github.com/maisuradzee/bibmom/actions/runs/46234628476) both succeeded. The current open-PR count at that verification point was 39 (the earlier Run81 audit snapshot recorded 40 while PR #400 was still open). Main remains unprotected according to the branch API, repository rulesets remain empty, PR #358 is still Draft on an old base, and Issue #362 remains open. This verification did not change protection settings or close/rebase stale PRs.
