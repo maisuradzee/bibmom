@@ -12,7 +12,7 @@
   "raw_sha256": "7af71dc7120ab5bd7f36cfed96e6a9def8789836316e25729d85f9d208b6edfb",
   "raw_uncompressed_sha256": "9cca82b33960b5c27f1c81e75585ff94c8bc28a6daab1bc3c68bd03493d53072",
   "summary_path": "run97-kahan-state-summary-2026-11-29.json",
-  "summary_sha256": "09bb112118132b0312f5255ac36e14f97c336700700f1b4168caa2b3568b8c19",
+  "summary_sha256": "760bc4c7fbeed4fffb91b059d32da343d6e6a62807ce23157910b9567d12e893",
   "exact_reference_fraction": "4194304/1",
   "exact_reference_method": "Python fractions.Fraction over the exact binary64 fixture values; closed-form N/2 cross-check",
   "compiler_flags": [
