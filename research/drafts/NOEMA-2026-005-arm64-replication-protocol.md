@@ -4,8 +4,8 @@
 - **Experiment ID:** `NOEMA-2026-005-REAL-THREADS-002`
 - **თარიღი:** 2026-11-29
 - **Protocol revision:** 2026-11-29
-- **სტატუსი:** `draft` — two historical three-method ARM64 runs are complete; the current four-method CPython 3.14.10 matrix is pending this PR's workflow.
-- **Status:** `draft` — two historical three-method ARM64 runs are complete; the current four-method CPython 3.14.10 matrix is pending this PR's workflow.
+- **სტატუსი:** `executed` — experiment 002 completed on all four hosted ARM64 runner/runtime cells; the frozen aggregate and artifact hashes are recorded in `data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json`.
+- **Status:** `executed` — experiment 002 completed on all four hosted ARM64 runner/runtime cells; the frozen aggregate and artifact hashes are recorded in `data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json`.
 - **Base commit:** `b61eb884d7c802ac6fbadb1fd5a4ab6488f35c0c`
 
 ## საკვლევი კითხვა
@@ -37,7 +37,7 @@ These are separate hosted-runner executions. Their CPU/wall ratios indicate aggr
 
 ### REPRODUCED RESULT — current experiment
 
-No current experiment-002 ARM64 result is claimed yet. The PR-triggered workflow will produce four sanitized JSON artifacts if all four runner/runtime cells pass.
+Workflow [46254089134](https://github.com/maisuradzee/bibmom/actions/runs/46254089134) completed all four runner/runtime cells successfully on the exact PR #423 head. It produced 256 configurations and 768 measured threaded runs. Neumaier-state was correctly rounded in 192/192 runs; scalar Neumaier and worker-local math.fsum partials each in 168/192; naive scalar partials in 0/192. For Neumaier-state, CPU-time/wall-time exceeded 1.05 in 70/96 free-threaded samples and 0/96 GIL-enabled samples. Every runner/runtime cell's median speedup remained below 1.0 for every method. This is hosted synthetic evidence of real-thread CPU activity, not general wall-time speedup or bare-metal replication. Four ZIP digests and four sanitized-report SHA-256 values are frozen in `data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json`.
 
 ### INFERENCE
 
@@ -112,13 +112,13 @@ For the Neumaier-state method, the acceptance total is 48/48 exact measured runs
 
 ## შემოწმების სტატუსი
 
-The existing `.github/workflows/noema005-arm64-replication.yml` is configured to run on a pull request that changes this protocol. This PR therefore triggers the current four-cell experiment-002 matrix. Results will be recorded only after the exact PR-head workflow completes and the artifacts are checked. Until then, experiment 002 remains pending.
+The existing `.github/workflows/noema005-arm64-replication.yml` ran on exact PR #423 head `ca623c9e90ce57dceaf08745724ccaf6a2f93052`. Quality CI #46254089097 and the four-cell benchmark #46254089134 both succeeded. All four sanitized artifacts were downloaded; each ZIP digest matched the GitHub artifact API digest, and each extracted JSON SHA-256 and byte count were recomputed. The 256-configuration / 768-run aggregate was reproduced locally and frozen. The artifacts expire on 2026-12-29; no raw native thread IDs or detailed host strings were committed.
 
 
 ## შემდეგი ნაბიჯები
 
-1. დაელოდე ოთხივე ARM64 runner/runtime cell-ის დასრულებას და გადაამოწმე exact-head workflow.
-2. ჩამოტვირთე ოთხივე sanitized JSON artifact, გადაამოწმე artifact digest და raw-report SHA-256.
-3. შეადარე თითოეული runner-ის 64 configuration და 3 repetition validator-ის შედეგებს; შეუსაბამობა ჩაითვალოს წარუმატებელ გამეორებად.
-4. მხოლოდ წარმატებული შედეგების შემდეგ შექმენი ცალკე გაყინული summary და განაახლე კვლევის ჩანაწერი.
-5. შეინარჩუნე ისტორიული experiment-001 მონაცემები ცალკე; არ გააერთიანო სხვადასხვა runtime matrix-ის ნედლი დროითი მაჩვენებლები.
+1. შეინარჩუნე experiment-001 და experiment-002 ცალკე; არ გააერთიანო განსხვავებული მეთოდების/ინტერპრეტატორების ნედლი დროითი მაჩვენებლები.
+2. გაიმეორე იგივე პროტოკოლი user-controlled bare-metal x86-64 და ARM64 მოწყობილობებზე.
+3. დაამატე native C/OpenMP და deterministic tree/binned/superaccumulator მეთოდები იმავე input hashes-ით.
+4. გაზომე CPU affinity, clocks, RSS/native allocations, cache misses და DRAM bandwidth.
+5. ჩაატარე დამოუკიდებელი host-ის გამეორება და მხოლოდ ამის შემდეგ შეაფასე wall-time performance.
