@@ -57,3 +57,47 @@ def test_cop31_showcase_is_not_delivery_evidence():
     assert m['cop31_presentation_date']=='2026-11-16'
     assert 'nea_cop31_2026' in c['source_refs']
     assert any('do not quantify alert delivery' in x for x in c['limitations'])
+
+
+def test_community_based_risk_management_preserves_distinct_stages():
+    data = load()
+    component = next(x for x in data["components"] if x["component_id"] == "community_based_risk_management")
+    measures = {x["name"]: x for x in component["measures"]}
+    assert measures["vulnerable_communities_identified"]["value"] == 100
+    assert measures["western_communities_with_planning_reported"]["value"] == 45
+    assert measures["western_communities_with_non_structural_measures_underway"]["value"] == 15
+    assert measures["western_communities_implementation_started_2025_fall"]["value"] == 30
+    assert measures["eastern_communities_targeted_from_2026"]["value"] == 50
+    assert "does not provide a dated completion" in measures["eastern_communities_targeted_from_2026"]["note"]
+
+
+def test_flood_protection_site_residual_is_explicitly_unreported():
+    data = load()
+    component = next(x for x in data["components"] if x["component_id"] == "flood_protection_infrastructure")
+    measures = {x["name"]: x for x in component["measures"]}
+    assert measures["planned_sites"]["value"] == 15
+    assert measures["completed_sites"]["value"] == 12
+    assert measures["largest_gcf_funded_site"]["value"] == "under_construction"
+    assert measures["residual_sites_without_individual_status"]["value"] == 2
+    assert "not evidence that they are inactive" in measures["residual_sites_without_individual_status"]["note"]
+    assert component["verification"] == "publisher_reported_not_independently_verified"
+
+
+def test_education_and_training_counts_are_outputs_not_impact():
+    data = load()
+    component = next(x for x in data["components"] if x["component_id"] == "community_education_capacity")
+    measures = {x["name"]: x["value"] for x in component["measures"]}
+    assert measures["municipalities_with_information_or_education_activities"] == 46
+    assert measures["people_trained"] == ">10000"
+    assert measures["young_people_in_green_camp"] == ">200"
+    assert measures["green_scholarship_recipients"] == 128
+    assert measures["universities_represented"] == 8
+    assert any("not independently measured changes" in x for x in component["limitations"])
+
+
+def test_undated_project_page_does_not_create_a_false_status_timestamp():
+    data = load()
+    source = next(x for x in data["sources"] if x["source_id"] == "undp_fp068_project_page")
+    assert source["publication_date"] is None
+    assert source["accessed_at"] == data["as_of"]
+    assert any("no visible publication or last-updated date" in x for c in data["components"] if c["component_id"] in {"flood_protection_infrastructure","community_education_capacity"} for x in c["limitations"])
