@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-072",
+  "prototype": "python-fixed-point-integer-accumulator",
+  "accumulator_scale_exponent": 1074,
+  "cancellation_fixture": {
+    "permutations": 24,
+    "distinct_results": [
+      2
+    ],
+    "order_independent": true
+  },
+  "deterministic_fraction_comparisons": {
+    "seed": 20261130,
+    "cases": 500,
+    "exact_matches": 500
+  },
+  "subnormal_result_hex": "0x0.0000000000001p-1022",
+  "overflow_rejected": true,
+  "nonfinite_rejected": true,
+  "nonfloat_rejected": true,
+  "empty_input_result_hex": "0x0.0p+0",
+  "negative_zero_policy": "canonical_positive_zero",
+  "performance_benchmarked": false,
+  "bare_metal_benchmarked": false
+}
