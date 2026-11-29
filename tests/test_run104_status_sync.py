@@ -48,11 +48,17 @@ class Run104StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(streams), 5)
         records = self.catalogue["research"]
         by_id = {x["id"]: x for x in records}
-        self.assertEqual(len(records), 62)
-        self.assertEqual(sum(x["status"] == "preliminary" for x in records), 62)
+        # The catalogue is append-only; future studies must not invalidate
+        # the historical Run104 status assertions by changing a frozen total.
+        self.assertEqual(len(records), len(by_id))
+        self.assertGreaterEqual(len(records), 62)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in records), len(records))
         self.assertEqual(sum(x["status"] == "published" for x in records), 0)
         self.assertEqual(by_id["NOEMA-2026-071"]["status"], "preliminary")
         self.assertEqual(by_id["NOEMA-2026-072"]["status"], "preliminary")
+        self.assertEqual(by_id["NOEMA-2026-074"]["status"], "preliminary")
+        if "NOEMA-2026-073" in by_id:
+            self.assertEqual(by_id["NOEMA-2026-073"]["status"], "preliminary")
         self.assertEqual({x["id"] for x in streams}, {
             "NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
             "NOEMA-INFRA-001", "NOEMA-2026-009"
