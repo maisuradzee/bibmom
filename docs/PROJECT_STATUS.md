@@ -1,7 +1,3 @@
-## Portfolio alignment audit — 2026-11-30
-
-A consistency review found that the NOEMA-2026-009 portfolio title describes global WASH inequality, while its prior next-step text focused almost entirely on the local Bakuriani–Didi Mitarbi EIA. This was corrected: NOEMA-2026-009 now prioritizes WHO/UNICEF JMP and GLAAS global WASH denominators and monitoring-to-action gaps; the local Bakuriani EIA remains the separate NOEMA-2026-065 case-study record. Their populations, denominators, geography and evidence grades must not be merged.
-
 ## Run101 — 2026-11-30
 
 **AquaSignal / NOEMA-2026-006**
@@ -32,6 +28,10 @@ After Run101 research PRs #472, #473 and #475 were merged, the live Main SHA is 
 The 303-behind value in the original Run101 snapshot was accurate at that earlier point; the current post-merge read-back is 336 behind. See [post-merge INFRA-001 audit](run-audits/2026-11-30-run-101-infra001-postmerge.md).
 
 Full audit: [docs/run-audits/2026-11-30-run-101.md](run-audits/2026-11-30-run-101.md).
+
+## Portfolio alignment audit — 2026-11-30
+
+A consistency review found that the NOEMA-2026-009 portfolio title describes global WASH inequality, while its prior next-step text focused almost entirely on the local Bakuriani–Didi Mitarbi EIA. This was corrected: NOEMA-2026-009 now prioritizes WHO/UNICEF JMP and GLAAS global WASH denominators and monitoring-to-action gaps; the local Bakuriani EIA remains the separate NOEMA-2026-065 case-study record. Their populations, denominators, geography and evidence grades must not be merged.
 
 # NOEMA Run100 — Current research and engineering status (2026-11-29)
 
