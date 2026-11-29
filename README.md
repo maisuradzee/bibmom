@@ -4,7 +4,7 @@
 - Groundwater counts remain fail-closed: 72 reported points versus 66 wells + 8 springs (74 if disjoint) remains unresolved; 42 nitrate-risk fieldwork points are not confirmed positive detections.
 - Decree 424 was cross-checked against NEA's household-well notice. The distinction between household wells (ჭები) and drilled boreholes (ჭაბურღილები) is retained; mechanically drilled domestic boreholes over 20 m need agency clarification.
 - The 2027 annual water-monitoring plan submission deadline is 2026-12-01. On 2026-11-30 no public submission receipt or plan was located in the reviewed NEA pages; this is not evidence of non-submission.
-- INFRA-001: live Main protection is disabled; PR #429 remains diverged and unmergeable. No protection change or restore certification is claimed.
+- INFRA-001: post-merge read-back on Main `b2bbd487deb4b2dc2c5547986733a12a5fb4314b` still shows protection disabled; PR #429 is 14 ahead / 336 behind, diverged and unmergeable. No protection change or restore certification is claimed.
 
 Full audit: [Run101](docs/run-audits/2026-11-30-run-101.md).
 
