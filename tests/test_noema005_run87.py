@@ -109,17 +109,18 @@ class Run87FrozenTests(unittest.TestCase):
 
     def test_runner_small_native_smoke(self):
         with tempfile.TemporaryDirectory() as temporary:
-            subprocess.run(
+            result = subprocess.run(
                 [
                     sys.executable, str(RUNNER_PATH),
                     "--n", "4096",
                     "--repetitions", "1",
                     "--output-dir", temporary,
                 ],
-                check=True,
+                check=False,
                 capture_output=True,
                 text=True,
             )
+            self.assertEqual(result.returncode, 0, result.stderr)
             output = Path(temporary)
             with (output / "run87-openmp-raw.csv").open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
