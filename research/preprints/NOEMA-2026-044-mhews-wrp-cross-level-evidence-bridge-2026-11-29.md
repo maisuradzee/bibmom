@@ -88,3 +88,10 @@ No correlation, country ranking, population estimate or causal effect is compute
 - Synthetic aligned-country metadata case accepted only as descriptive candidate: software validation only.
 - JSON Schema and frozen gate reproduction: pending CI.
 - Country-level empirical join and independent review: pending.
+
+
+## Run84 follow-up — WRP country rows now derived, MHEWS join still blocked
+
+Run83's frozen bridge assessment recorded that WRP country-level warning/action rows had not yet been derived. Run84 has now produced a separate aggregate-only WRP 2025 country dataset in NOEMA-2026-045: 93 countries meet the publisher's warning base n>=100, and 55 also meet NOEMA's action base n>=100 suppression rule. Georgia's warning base is 99 and is omitted.
+
+This does not unblock the MHEWS comparison. The UNDRR/WMO Appendix C country rows, exact bytes/hash, compatible reference period and hazard-scope crosswalk are still missing. The Run83 bridge JSON remains a historical frozen snapshot; no country-level join, association or causal claim is made in Run84.
