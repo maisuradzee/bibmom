@@ -2,7 +2,8 @@
 
 **Starting Main:** b2c0a1a725badd7abfc9729c060879b4a8e99ef2  
 **PR #459 merge:** 17f593757df547de397f10c68bf9741dbe41393e  
-**Run98 research PR:** [#460 — NOEMA-009 Bakuriani/Didi Mitarbi wastewater EIA](https://github.com/maisuradzee/bibmom/pull/460)  
+**PR #460 merged Main:** e41257fb75869fe30273071e03c81d538b9e8cb1  
+**Research PR:** [#460 — NOEMA-009 Bakuriani/Didi Mitarbi wastewater EIA](https://github.com/maisuradzee/bibmom/pull/460) — merged.
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
 ## Run98 results
@@ -11,7 +12,7 @@
 - **Provenance correction:** Run98 found the original Run97 timing medians did not reproduce from the SHA-256-pinned raw samples. The raw gzip and source/runner hashes were unchanged. The summary was rebuilt from all 420 raw samples, the manifest summary digest was updated, and the preprint table was corrected. This is a derived-metadata correction, not a new benchmark execution.
 - **Performance boundary:** one managed KVM x86-64 guest only; no bare-metal or independent physical-host replication. Corrected medians are descriptive, include OpenMP team creation/join, and are not DRAM-bandwidth or general speedup claims.
 - **NOEMA-009 / NOEMA-2026-065:** NEA and the Environmental Assessment Portal identify an active EIA process for the Bakuriani/Didi Mitarbi sewerage and wastewater-treatment project. Public hearing: 29 December 2026, 14:00, Bakuriani cinema building. Written comments accepted through 20 January 2027 inclusive. The portal also lists deficiency letter no. 2939 dated 30 September 2024, the same date as the terminated EIA procedure, but the letter body was not extracted and causality is unverified. The current EIA technical report was not extracted; no local pollution, approval or health-impact claim is made.
-- **INFRA-001:** PR #429 remains open and unmerged; 14 ahead / 198 behind, diverged, GitHub mergeable=false against Main after PR #459. Owner-side branch-protection read-back is still required; no settings were changed.
+- **INFRA-001:** PR #429 remains open and unmerged; 14 ahead / 223 behind, diverged, GitHub mergeable=false against Main after PR #460. Owner-side branch-protection read-back is still required; no settings were changed.
 - **AquaSignal / NOEMA-006:** NEA groundwater RAR bytes remain unreceived/ unhashed; the 1 December 2026 annual monitoring-plan submission deadline had not elapsed at the 29 November snapshot.
 - **NOEMA-007:** end-to-end warning receipt, comprehension, protective-action and outcome denominators remain unavailable.
 - **NOEMA-009:** Georgia's fourth-round SDG 6.5.2 report and basin-area denominator evidence remain outstanding.
@@ -19,7 +20,8 @@
 ## CI and deployment
 
 - PR #459 exact head `df46e2f54e6436826a0bff8d8fc9c2d8b89cb0df`: Quality CI run #4039 and WRP cross-format reproduction run #147 passed; merged as `17f593757df547de397f10c68bf9741dbe41393e`.
-- PR #460: schema, unit, frozen-result, site-build and publication-boundary checks are pending its exact head. No Run98 Pages deployment is claimed yet.
+- PR #460 exact head `d1f4778d9e266ead2e44667a26a40128267e9ab1`: Quality CI run #4053 passed 1,424 tests (one MPFR skip), including schema, frozen-result, site-build and publication-boundary checks; WRP cross-format reproduction run #161 passed. Merged as `e41257fb75869fe30273071e03c81d538b9e8cb1`.
+- Post-merge Main Quality CI and GitHub Pages deploy job are not independently verified in this run; the public site is not claimed updated.
 - MPFR development-library skip remains separately disclosed in the CI environment.
 
 Detailed report: [Run98 audit](docs/run-audits/2026-11-29-run-98.md).  

@@ -2,7 +2,7 @@
 
 **Starting Main:** b2c0a1a725badd7abfc9729c060879b4a8e99ef2  
 **PR #459 merged Main:** 17f593757df547de397f10c68bf9741dbe41393e  
-**Run98 NOEMA-009 PR:** #460 (open; exact-head checks pending)  
+**PR #460 merged Main:** e41257fb75869fe30273071e03c81d538b9e8cb1  
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
 ## Current portfolio
@@ -12,7 +12,7 @@
 | AquaSignal / NOEMA-2026-006 | Data blocked | Obtain the NEA 2021–2025 groundwater RAR bytes and SHA-256; recheck the 2027 monitoring plan after the 1 December submission date. |
 | NOEMA-2026-005 | Active | Run97 Kahan-state merge comparison and corrected frozen summary. Next: controlled bare-metal x86-64 and physical ARM64, binned/superaccumulator, representative workloads and independent numerical review. |
 | NOEMA-2026-007 | Data blocked | Obtain warning issue/receipt/comprehension/protective-action and outcome denominators for the 11-basin MHEWS programme. |
-| NOEMA-INFRA-001 | Owner blocked | PR #429 is 14 ahead / 198 behind, diverged and mergeable=false; owner must re-read and enable Main protection, then independent security review and clean-host restore. |
+| NOEMA-INFRA-001 | Owner blocked | PR #429 is 14 ahead / 223 behind, diverged and mergeable=false; owner must re-read and enable Main protection, then independent security review and clean-host restore. |
 | NOEMA-2026-009 | Active | Added NOEMA-2026-065 for the Bakuriani/Didi Mitarbi wastewater EIA process and public-review dates; fourth-round SDG 6.5.2 report and basin-area denominator remain outstanding. |
 
 ## Run98 evidence and engineering
@@ -25,19 +25,19 @@ Run98 discovered that the original frozen timing medians did not match the prese
 
 ### NOEMA-009 — NOEMA-2026-065
 
-The official portal records separate procedure events on 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19. The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive.
+The official portal records separate procedure events on 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19. Its related-documents table lists letter no. 21/5320 (2023-07-07), scoping conclusion no. 584/ს (2023-10-24) and deficiency letter no. 2939 (2024-09-30); the 2939 body was not extracted and its same-date relationship to the terminated EIA is not proof of causation. The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive.
 
 The active EIA report and the linked 2023/2024 document bodies were not extracted. Design flow, treatment technology, receiving water, discharge limits, sludge route, current pollution, approval and local health effects remain unverified. The same-date deficiency letter is a retrieval lead, not a causal finding. A nine-domain review matrix and metadata-only EIA-to-operations evidence ladder were added. The peer-reviewed Italian tourist-area WWTP study is context for asking about seasonal load assumptions only; it is not a local measurement.
 
 ### INFRA-001 governance read-back
 
-Current Main after PR #459: `17f593757df547de397f10c68bf9741dbe41393e`. PR #429 head `0b2116c3c6109b398ac5ee450e8ae32dd79c5039`, merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`, 14 ahead / 198 behind, diverged, mergeable=false. No rebase or merge was performed. The latest recorded branch-protection read-back predates this Main update and reported protected=false / zero rulesets; the owner must re-read live settings. Detailed protection endpoint access remains HTTP 403 for the integration.
+Current Main after PR #460: `e41257fb75869fe30273071e03c81d538b9e8cb1`. PR #429 head `0b2116c3c6109b398ac5ee450e8ae32dd79c5039`, merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`, 14 ahead / 223 behind, diverged, mergeable=false. No rebase or merge was performed. The latest recorded branch-protection read-back predates this Main update and reported protected=false / zero rulesets; the owner must re-read live settings. Detailed protection endpoint access remains HTTP 403 for the integration.
 
 ## CI / deployment
 
 - PR #459 exact-head Quality CI and WRP reproduction succeeded; merged only after confirming mergeable=true.
-- PR #460 is open. Required schema, unit, frozen-result, site-build and publication-boundary checks are pending; no merge is authorised until the exact head SHA passes.
-- No Run98 Pages deployment is claimed until a successful deployment job is observed.
+- PR #460 exact head `d1f4778d9e266ead2e44667a26a40128267e9ab1` passed Quality CI #4053 (1,424 tests, one MPFR skip) and WRP cross-format reproduction #161, then merged as `e41257fb75869fe30273071e03c81d538b9e8cb1`.
+- Post-merge Main Quality CI and GitHub Pages deployment are not independently verified; Pages is not claimed updated.
 
 Full audit: [docs/run-audits/2026-11-29-run-98.md](run-audits/2026-11-29-run-98.md).
 
