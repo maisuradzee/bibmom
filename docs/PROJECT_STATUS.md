@@ -1,5 +1,20 @@
 ## NOEMA Run79 — NFA workbook provenance and FP068 beneficiary-target crosswalk
 
+## Run80 — 2026-11-29
+
+Feature Main before this portfolio synchronization: `312a21de3453cf194ca43e2b2cc27159f1f16ca5`.
+
+- Two streams received substantive work: NOEMA-005 native OpenMP Run80 and NOEMA-007 transactional aggregate-release ledger.
+- Run80 Neumaier full-state result: 40/40 exact measured cases; Kahan partials 15/40; naive partials 10/40. Single managed KVM guest; no physical-host replication.
+- NOEMA-007 ledger: six synthetic tests passed, including eight concurrent submissions yielding one commit and seven blocks. Not DP, not production, independent privacy review pending.
+- AquaSignal: 1 December 2026 plan deadline had not passed; no submission/non-submission claim is made. NEA RAR and NFA XLSX payloads remain unverified.
+- INFRA-001: Main `protected=false`, rulesets count 0, Issue #362 open, PR #358 Draft and stale.
+- Catalogue after this synchronization: 34 Preliminary, 0 Published. Four portfolio streams remain active; INFRA-001 is blocked on owner/security actions.
+- Main after PR #395 passed Quality CI (1,197 passed, 1 MPFR skip) and Pages build/deploy. This status update is in PR #396 and requires its own exact-head checks.
+
+See [Run80 audit](run-audits/2026-11-29-run-80.md).
+
+
 **Date:** 2026-11-29  
 **Starting Main:** 2c0b5cdd21d898f845773bad072498e763ff8ef0  
 **Main after feature PRs #391–#392:** 085ade96aea08f99ae0371689e1c63d0a9019f3c  
