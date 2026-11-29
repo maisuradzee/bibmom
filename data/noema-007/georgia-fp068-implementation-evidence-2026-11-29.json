@@ -176,6 +176,19 @@
           "value": 15,
           "unit": "communities",
           "denominator": 45
+        },
+        {
+          "name": "western_communities_implementation_started_2025_fall",
+          "value": 30,
+          "unit": "communities",
+          "denominator": 45,
+          "note": "The undated UNDP page says implementation in the remaining 30 western communities began in autumn 2025; it does not say that the same non-structural measure set reported for the 15 communities applies to all 30."
+        },
+        {
+          "name": "eastern_communities_targeted_from_2026",
+          "value": 50,
+          "unit": "communities",
+          "note": "The page says 50 already identified vulnerable communities in eastern Georgia will be covered from 2026; it does not provide a dated completion or implementation status."
         }
       ],
       "source_refs": [
@@ -324,6 +337,92 @@
       ],
       "limitations": [
         "Agency presentations and app availability do not quantify alert delivery, receipt, comprehension, accessibility or protective action."
+      ]
+    },
+    {
+      "component_id": "flood_protection_infrastructure",
+      "label": "Flood-protection infrastructure sites",
+      "status": "reported_partial_completion_with_unreported_sites",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "planned_sites",
+          "value": 15,
+          "unit": "sites"
+        },
+        {
+          "name": "completed_sites",
+          "value": 12,
+          "unit": "sites",
+          "denominator": 15,
+          "note": "UNDP reports construction at 15 locations and completed work at 12 locations."
+        },
+        {
+          "name": "largest_gcf_funded_site",
+          "value": "under_construction",
+          "unit": "status",
+          "note": "The page says the final and largest GCF-funded facility was under construction."
+        },
+        {
+          "name": "residual_sites_without_individual_status",
+          "value": 2,
+          "unit": "sites",
+          "denominator": 15,
+          "note": "Arithmetic residual only: 15 total minus 12 reported completed minus one specifically described final site. The page does not state the individual status of these two residual sites; this is not evidence that they are inactive."
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page"
+      ],
+      "limitations": [
+        "The UNDP project page has no visible publication or last-updated date, so the site-status snapshot cannot be assigned a precise reporting date.",
+        "The page does not provide a complete site-by-site status register or explain the two residual locations.",
+        "Construction completion does not establish commissioning, design performance, maintenance, protection level or reduced flood losses."
+      ]
+    },
+    {
+      "component_id": "community_education_capacity",
+      "label": "Community education and institutional capacity outputs",
+      "status": "reported_outputs_no_outcome_evidence",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "municipalities_with_information_or_education_activities",
+          "value": 46,
+          "unit": "municipalities"
+        },
+        {
+          "name": "people_trained",
+          "value": ">10000",
+          "unit": "people",
+          "note": "The UNDP page says more than 10,000 people completed training; the value is retained as a lower-bound string, not an exact count."
+        },
+        {
+          "name": "young_people_in_green_camp",
+          "value": ">200",
+          "unit": "people",
+          "note": "The page says more than 200 young people participated; the value is retained as a lower-bound string."
+        },
+        {
+          "name": "green_scholarship_recipients",
+          "value": 128,
+          "unit": "students"
+        },
+        {
+          "name": "universities_represented",
+          "value": 8,
+          "unit": "universities"
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page"
+      ],
+      "limitations": [
+        "These are implementer-reported activity and output counts, not independently measured changes in warning comprehension, protective action, resilience or avoided losses.",
+        "The page provides no exact training denominator, attendance roster, completion definition or dated reporting snapshot.",
+        "Scholarship and training outputs do not establish that trained participants are deployed in operational warning roles."
       ]
     }
   ],
