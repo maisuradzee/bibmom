@@ -3568,7 +3568,8 @@
         "GLAAS 2024/2025 report extraction: preserve each question's numerator, denominator, respondent scope and printed page; validate only the published rounded percentage, without re-analysing the raw survey dataset.",
         "Transcribe the official UN-Water SDG 6.3.2 live portal table as a source-reported snapshot; retain overall/component cells, missing cells and hidden denominator as explicit metadata.",
         "Review the documented JMP and SDG 6 APIs for country/year filters, JSON/CSV/XML formats and pagination; record a retrieval blocker rather than claiming data acquisition when no payload is obtained.",
-        "Apply the official 6.3.2 classification rule: each water body is good at >=80% compliance with national target values; the country indicator is the share of assessed water bodies classified good, not the sample pass rate."
+        "Apply the official 6.3.2 classification rule: each water body is good at >=80% compliance with national target values; the country indicator is the share of assessed water bodies classified good, not the sample pass rate.",
+        "Run90 (2026-11-29): transcribe the official Georgia SDG6 country page's 6.1.1 (71%, 2024), 6.2.1a (63%, 2024), 6.3.1 domestic wastewater (50%, 2024), 6.3.2 ambient water bodies (92%, 2023) and 6.5.2 transboundary basin area with operational cooperation (0%, 2023). Store each unit, scope, period and denominator caveat separately; do not subtract, average, sum or create a composite."
       ],
       "sources": [
         {
@@ -3687,6 +3688,42 @@
           "type": "official_indicator_methodology",
           "accessed_at": "2026-11-29",
           "note": "Each water body is good when at least 80% of monitoring values meet national targets; overall indicator is share of assessed water bodies classified good."
+        },
+        {
+          "title": "Country (or area): Georgia — SDG 6 snapshot",
+          "publisher": "UN-Water SDG 6 Data Portal",
+          "publication_date": "undated",
+          "url": "https://www.sdg6data.org/en/country-or-area/Georgia",
+          "type": "official_country_indicator_portal",
+          "accessed_at": "2026-11-29",
+          "note": "Displays Georgia 6.1.1 71% (2024), 6.2.1a 63% (2024), 6.3.1 domestic wastewater 50% (2024), 6.3.2 ambient water bodies 92% (2023), and 6.5.2 transboundary basin area with operational arrangements 0% (2023). Raw bytes, denominators and revision ID were not obtained."
+        },
+        {
+          "title": "Sanitation — JMP service ladder",
+          "publisher": "WHO/UNICEF Joint Monitoring Programme",
+          "publication_date": "undated",
+          "url": "https://washdata.org/topics/sanitation",
+          "type": "official_indicator_definition",
+          "accessed_at": "2026-11-29",
+          "note": "Defines safely managed sanitation as improved facilities not shared with other households and excreta safely disposed in situ or removed and treated off-site."
+        },
+        {
+          "title": "Wastewater flows, safely treated domestic wastewater flows, proportion SDG 6.3.1",
+          "publisher": "World Health Organization",
+          "publication_date": "undated",
+          "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/5750",
+          "type": "official_indicator_methodology",
+          "accessed_at": "2026-11-29",
+          "note": "Explains the generated/safely-treated flow ratio and that domestic and industrial wastewater are separate components."
+        },
+        {
+          "title": "Indicator 6.5.2 — Proportion of transboundary basin area with an operational arrangement",
+          "publisher": "UN-Water",
+          "publication_date": "undated",
+          "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-652-proportion-transboundary-basin-area",
+          "type": "official_indicator_methodology",
+          "accessed_at": "2026-11-29",
+          "note": "Defines operational cooperation through a joint body, annual formal communication, joint/coordinated plans or objectives, and annual data exchange."
         }
       ],
       "data_needs": [
@@ -3698,7 +3735,11 @@
         "Official GLAAS 2024/2025 country dataset, full data dictionary, exact question text, source revision and authoritative reuse terms; inspect the 2024 comparability flags before country or cycle analysis.",
         "Official JMP 6.1.1 and SDG 6.3.2 API response bytes, exact request URLs/parameters, timestamps, schema/version, page counts, file size and SHA-256.",
         "Georgia 6.3.2 numerator, denominator, monitored-water-body/site frame, river/lake/groundwater component values, five core parameter groups, national thresholds and missingness.",
-        "UN-Water SDG6.3.2 country/year export with component-specific numerator/denominator and site counts; do not infer component coverage from the rendered summary table."
+        "UN-Water SDG6.3.2 country/year export with component-specific numerator/denominator and site counts; do not infer component coverage from the rendered summary table.",
+        "Versioned WHO/UNICEF JMP country-year exports for Georgia 6.1.1 and 6.2.1a with exact numerator, denominator, estimation method and uncertainty.",
+        "WHO/UN-Habitat/UNSD 6.3.1 domestic and industrial generated/collected/delivered/treated flow volumes and data-quality flags.",
+        "UN-Water 6.5.2 basin-level area rows and the four operational-cooperation criteria by shared basin.",
+        "Subnational and utility-area service coverage, wastewater treatment performance, water-body monitoring results and verified corrective-action logs."
       ],
       "risks": [
         "The WHO 2024 service-access estimate, 2022 faecal-contamination estimate and annual mortality estimate are not additive and do not share one denominator.",
@@ -3711,17 +3752,23 @@
         "A 92% ambient-water 6.3.2 value may be misread as drinking-water potability or household safety; the rendered portal row does not disclose its denominator or all water-body components.",
         "The live portal's 56% and 123 rolling-five-year figures may be confused with the UN report's approximate 'around half' and fixed 2017-2023 reporting count.",
         "World reporting-set coverage (80% population) may be confused with safely managed drinking-water population coverage (74%); these are different denominators and constructs.",
-        "The 6.3.2 92% value can be misreported as a sample pass rate; the official method classifies each water body at >=80% measurement compliance, then reports the share of water bodies classified good."
+        "The 6.3.2 92% value can be misreported as a sample pass rate; the official method classifies each water body at >=80% measurement compliance, then reports the share of water bodies classified good.",
+        "Run90: do not subtract or average 71% drinking-water service, 63% sanitation, 50% domestic wastewater treatment, 92% ambient-water bodies and 0% transboundary cooperation; they have different denominators, scopes and years.",
+        "The 6.5.2 zero is an area-based operational-arrangement measure and does not prove the absence of formal bilateral agreements.",
+        "The 6.3.1 50% headline is domestic wastewater only; treating it as total industrial-plus-domestic wastewater would overstate the evidence."
       ],
       "blockers": [
         "Machine-readable JMP and SDG 6.3.2 country-year exports, uncertainty metadata and documented reuse terms have not yet been pinned in the repository.",
         "No comparable global operational corrective-action dataset has been acquired.",
         "The raw GLAAS country dataset and codebook have not been downloaded, and reuse terms for the underlying WHO data have not been independently confirmed.",
-        "The official API endpoints are documented, but live JMP/SDG6 API payloads could not be retrieved in Run89 (web timeout and execution-environment DNS failure); no raw response hash or country-year reanalysis is available."
+        "The official API endpoints are documented, but live JMP/SDG6 API payloads could not be retrieved in Run89 (web timeout and execution-environment DNS failure); no raw response hash or country-year reanalysis is available.",
+        "Run90: the live SDG6 Georgia page displays headline values but no raw source bytes, revision identifier, exact numerators/denominators, uncertainty intervals or basin-area rows; no raw API payload was retrieved.",
+        "The 6.3.1 industrial wastewater component is not displayed for Georgia, so 50% applies only to the domestic component shown.",
+        "The 6.5.2 0% country headline has no basin-level breakdown in the retrieved page; formal agreements and the indicator's four operational criteria require separate review."
       ],
       "status": "active",
-      "status_detail": "Run89 (2026-11-29): added a denominator-aware extraction of the WHO/UNICEF GLAAS 2024/2025 report. The cycle includes 105 countries/territories, including Georgia, and reports 62% global-population coverage; not every participant answered every question. Selected reported indicators include 75% (76/101) with defined national WASH monitoring indicators, 61% (46/76) with a regular monitoring/review process, 84% (65/77) with subnational data consolidated nationally, 21% (21/102) reporting urban drinking-water surveillance at 95–100% of required frequency, 43% (40/94) with public urban drinking-water quality reports, and 61% (57/94) reporting full regulatory enforcement of non-compliance action. Question denominators differ; these are not a single funnel or population outcomes. Georgia participation is recorded, but no Georgian response values were extracted. A metadata-only snapshot/schema/validator was added; raw country data were not downloaded and underlying WHO data reuse terms remain unconfirmed. Run89 (2026-11-29): the live UN-Water SDG 6.3.2 portal table reports 56% global monitored water bodies with good ambient quality in 2023 and 123 countries/areas reporting in the rolling last-five-years window. Its Georgia row shows overall=92 and groundwater=92, with river/open-water cells blank and no visible numerator/denominator/site count. This is direct source-reported ambient-water evidence only; no drinking-water potability or household exposure inference is made. JMP and SDG6 API documentation and endpoint parameters were reviewed, but live API payloads timed out/DNS failed and no response hash is claimed. The 56%/123 portal snapshot is kept separate from the UN report's 'around half'/124 fixed 2017-2023 reporting values. Run89 source-page detail: the World 2023 6.3.2 row lists rivers=49.7, open water bodies=52.2 and groundwater=79.9; the reporting set covers 80% of world population, 88% of economy and 81% of land area. These are separate monitoring-component and reporting-coverage measures, not drinking-water service outcomes. The JMP OpenAPI document shows country/year/residence/service filters and JSON/CSV responses but declares no security scheme; actual authentication behavior remains unverified.",
-      "next_step": "Retrieve and hash-pin the official JMP household 6.1.1 and SDG 6.3.2 country-year API exports, including exact request parameters, source revision, numerator/denominator, component-level coverage, uncertainty and pagination. Reconcile the portal's 56% global value and 123 rolling-five-year reporting count with the UN SDG 6 2026 report's approximate 'around half' and fixed 2017-2023 count as separate snapshots. Obtain GLAAS raw country data, codebook and authoritative reuse terms before any Georgia response extraction. Compare the Georgia 2023 ambient-water row with NEA only after water-matrix, site, period, threshold and denominator alignment.",
+      "status_detail": "Run89 (2026-11-29): added a denominator-aware extraction of the WHO/UNICEF GLAAS 2024/2025 report. The cycle includes 105 countries/territories, including Georgia, and reports 62% global-population coverage; not every participant answered every question. Selected reported indicators include 75% (76/101) with defined national WASH monitoring indicators, 61% (46/76) with a regular monitoring/review process, 84% (65/77) with subnational data consolidated nationally, 21% (21/102) reporting urban drinking-water surveillance at 95–100% of required frequency, 43% (40/94) with public urban drinking-water quality reports, and 61% (57/94) reporting full regulatory enforcement of non-compliance action. Question denominators differ; these are not a single funnel or population outcomes. Georgia participation is recorded, but no Georgian response values were extracted. A metadata-only snapshot/schema/validator was added; raw country data were not downloaded and underlying WHO data reuse terms remain unconfirmed. Run89 (2026-11-29): the live UN-Water SDG 6.3.2 portal table reports 56% global monitored water bodies with good ambient quality in 2023 and 123 countries/areas reporting in the rolling last-five-years window. Its Georgia row shows overall=92 and groundwater=92, with river/open-water cells blank and no visible numerator/denominator/site count. This is direct source-reported ambient-water evidence only; no drinking-water potability or household exposure inference is made. JMP and SDG6 API documentation and endpoint parameters were reviewed, but live API payloads timed out/DNS failed and no response hash is claimed. The 56%/123 portal snapshot is kept separate from the UN report's 'around half'/124 fixed 2017-2023 reporting values. Run89 source-page detail: the World 2023 6.3.2 row lists rivers=49.7, open water bodies=52.2 and groundwater=79.9; the reporting set covers 80% of world population, 88% of economy and 81% of land area. These are separate monitoring-component and reporting-coverage measures, not drinking-water service outcomes. The JMP OpenAPI document shows country/year/residence/service filters and JSON/CSV responses but declares no security scheme; actual authentication behavior remains unverified. Run90 (2026-11-29): the Georgia SDG6 page displays 71% safely managed drinking-water services (2024), 63% safely managed sanitation (2024), 50% safely treated domestic wastewater flow (2024), 92% monitored water bodies with good ambient quality (2023), and 0% transboundary basin area covered by an operational cooperation arrangement (2023). These are five distinct indicators; no composite, subtraction, causal inference or subnational ranking is made. Exact denominators, raw source bytes and uncertainty intervals were not retrieved.",
+      "next_step": "Retrieve versioned JMP/SDG6 country-year exports and denominators for 6.1.1, 6.2.1a, 6.3.1, 6.3.2 and 6.5.2; obtain basin-level 6.5.2 criteria and wastewater-flow volumes; then link subnational service areas, treatment catchments and monitored water bodies only where geography, period, unit and denominator align.",
       "success_metrics": [
         "Every indicator has a source, release date, reference period, unit, population scope, denominator definition and estimation method.",
         "No comparison or aggregation is permitted across incompatible years, populations, units, indicator definitions or denominator bases.",
@@ -3730,7 +3777,9 @@
         "Any monitoring-to-action measure includes responsible actor, corrective action, closure time and independent verification.",
         "No causal effect, Georgia-specific prevalence or composite country safety score is published without preregistered methods and independent review.",
         "Every GLAAS indicator retains its published numerator, denominator, respondent scope and report page; automated validation rejects mismatched percentages or missing denominators.",
-        "No country-specific response, ranking, composite score or causal claim is made from participation status or mismatched survey denominators."
+        "No country-specific response, ranking, composite score or causal claim is made from participation status or mismatched survey denominators.",
+        "Georgia's five headline SDG6 indicators remain separate by definition, reference year, unit and denominator; no composite or arithmetic gap is published.",
+        "A future subnational join includes exact source revision, numerator/denominator, uncertainty, basin/catchment geography and an independently checked methodology."
       ],
       "last_reviewed": "2026-11-29"
     }

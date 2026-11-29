@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Georgia SDG 6 WASH indicator snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "as_of",
+    "geography",
+    "source_page",
+    "sources",
+    "indicators",
+    "comparability_decisions",
+    "interpretation_limits",
+    "raw_source_bytes_saved",
+    "raw_source_sha256",
+    "cross_indicator_aggregation_permitted",
+    "causal_inference_permitted",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-055-GEORGIA-SDG6-WASH-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-055"
+    },
+    "as_of": {
+      "const": "2026-11-29",
+      "format": "date"
+    },
+    "geography": {
+      "const": "Georgia"
+    },
+    "source_page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "title",
+        "url",
+        "accessed_at",
+        "version",
+        "raw_bytes_saved",
+        "raw_sha256"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 5
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessed_at": {
+          "const": "2026-11-29",
+          "format": "date"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 20
+        },
+        "raw_bytes_saved": {
+          "const": false
+        },
+        "raw_sha256": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "const": null
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "publication_date",
+          "url",
+          "source_type",
+          "accessed_at",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 3
+          },
+          "publication_date": {
+            "type": "string",
+            "minLength": 4
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_type": {
+            "type": "string",
+            "minLength": 5
+          },
+          "accessed_at": {
+            "const": "2026-11-29",
+            "format": "date"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source_id",
+          "indicator_code",
+          "label",
+          "reference_period",
+          "value",
+          "unit",
+          "population_scope",
+          "denominator_definition",
+          "definition",
+          "estimate_type",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "indicator_code": {
+            "enum": [
+              "6.1.1",
+              "6.2.1a",
+              "6.3.1",
+              "6.3.2",
+              "6.5.2"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 5
+          },
+          "reference_period": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 5
+          },
+          "population_scope": {
+            "type": "string",
+            "minLength": 5
+          },
+          "denominator_definition": {
+            "type": "string",
+            "minLength": 20
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 20
+          },
+          "estimate_type": {
+            "enum": [
+              "official_country_estimate",
+              "official_country_reported_indicator"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "comparability_decisions": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "left_indicator_id",
+          "right_indicator_id",
+          "status",
+          "reasons"
+        ],
+        "properties": {
+          "left_indicator_id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "right_indicator_id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "status": {
+            "const": "NOT_COMPARABLE"
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 15
+            }
+          }
+        }
+      }
+    },
+    "interpretation_limits": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "raw_source_bytes_saved": {
+      "const": false
+    },
+    "raw_source_sha256": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "const": null
+    },
+    "cross_indicator_aggregation_permitted": {
+      "const": false
+    },
+    "causal_inference_permitted": {
+      "const": false
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_microdata_included",
+        "personal_data_included",
+        "household_identifiers_included",
+        "exact_site_coordinates_included",
+        "private_operational_data_included"
+      ],
+      "properties": {
+        "raw_microdata_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "household_identifiers_included": {
+          "const": false
+        },
+        "exact_site_coordinates_included": {
+          "const": false
+        },
+        "private_operational_data_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}

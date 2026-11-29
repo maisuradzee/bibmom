@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-055-GEORGIA-SDG6-WASH-2026-11-29",
+  "study_id": "NOEMA-2026-055",
+  "as_of": "2026-11-29",
+  "geography": "Georgia",
+  "source_page": {
+    "publisher": "UN-Water SDG 6 Data Portal",
+    "title": "Country (or area): Georgia — SDG 6 snapshot",
+    "url": "https://www.sdg6data.org/en/country-or-area/Georgia",
+    "accessed_at": "2026-11-29",
+    "version": "Live HTML page; no page revision identifier was exposed in the retrieved content.",
+    "raw_bytes_saved": false,
+    "raw_sha256": null
+  },
+  "sources": [
+    {
+      "id": "SDG6-GEORGIA-PORTAL",
+      "title": "Country (or area): Georgia — SDG 6 snapshot",
+      "publisher": "UN-Water SDG 6 Data Portal",
+      "publication_date": "undated",
+      "url": "https://www.sdg6data.org/en/country-or-area/Georgia",
+      "source_type": "official_country_indicator_portal",
+      "accessed_at": "2026-11-29",
+      "note": "The page displays country-level SDG 6 headline values with distinct reference years; raw export, exact numerators/denominators and revision identifier were not retrieved."
+    },
+    {
+      "id": "UNICEF-SMDWS-DEFINITION",
+      "title": "SDG Goal 6: Clean Water and Sanitation — safely managed drinking water definition",
+      "publisher": "UNICEF Data / WHO-UNICEF JMP",
+      "publication_date": "undated",
+      "url": "https://data.unicef.org/sdgs/goal-6-clean-water-sanitation/",
+      "source_type": "official_indicator_definition",
+      "accessed_at": "2026-11-29",
+      "note": "Safely managed drinking water requires an improved source on premises, available when needed and free from faecal and priority chemical contamination."
+    },
+    {
+      "id": "JMP-SANITATION-DEFINITION",
+      "title": "Sanitation — JMP service ladder",
+      "publisher": "WHO/UNICEF Joint Monitoring Programme",
+      "publication_date": "undated",
+      "url": "https://washdata.org/topics/sanitation",
+      "source_type": "official_indicator_definition",
+      "accessed_at": "2026-11-29",
+      "note": "Safely managed sanitation requires an improved facility not shared with other households and excreta safely disposed in situ or removed and treated off-site."
+    },
+    {
+      "id": "WHO-GHO-631-METADATA",
+      "title": "Wastewater flows, safely treated domestic wastewater flows, proportion SDG 6.3.1",
+      "publisher": "World Health Organization",
+      "publication_date": "undated",
+      "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/5750",
+      "source_type": "official_indicator_methodology",
+      "accessed_at": "2026-11-29",
+      "note": "Defines the treated/generated wastewater-flow ratio and explains domestic and industrial components; the Georgia headline page reports the domestic component only."
+    },
+    {
+      "id": "UNWATER-631-METHOD",
+      "title": "Indicator 6.3.1 — Proportion of domestic and industrial wastewater flow safely treated",
+      "publisher": "UN-Water",
+      "publication_date": "undated",
+      "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-631-proportion-domestic-and-industrial",
+      "source_type": "official_indicator_methodology",
+      "accessed_at": "2026-11-29",
+      "note": "Describes safely treated wastewater flows from households, services and industry before discharge; treatment may be on-site or centralised."
+    },
+    {
+      "id": "UNWATER-652-METHOD",
+      "title": "Indicator 6.5.2 — Proportion of transboundary basin area with an operational arrangement",
+      "publisher": "UN-Water",
+      "publication_date": "undated",
+      "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-652-proportion-transboundary-basin-area",
+      "source_type": "official_indicator_methodology",
+      "accessed_at": "2026-11-29",
+      "note": "Operational arrangements require a joint body, at least annual formal communication, joint/coordinated management plans or objectives, and at least annual data exchange."
+    }
+  ],
+  "indicators": [
+    {
+      "id": "SDG6-GEO-611-2024",
+      "source_id": "SDG6-GEORGIA-PORTAL",
+      "indicator_code": "6.1.1",
+      "label": "Population using safely managed drinking-water services",
+      "reference_period": "2024",
+      "value": 71,
+      "unit": "percent_of_population",
+      "population_scope": "Georgia total population",
+      "denominator_definition": "Total population. The rendered country page does not expose the exact numeric numerator or denominator.",
+      "definition": "Improved drinking-water source located on premises, available when needed, and free from faecal and priority chemical contamination.",
+      "estimate_type": "official_country_estimate",
+      "note": "A service-level estimate; the complement is not automatically a measured unsafe-water or contamination rate."
+    },
+    {
+      "id": "SDG6-GEO-621A-2024",
+      "source_id": "SDG6-GEORGIA-PORTAL",
+      "indicator_code": "6.2.1a",
+      "label": "Population using safely managed sanitation services",
+      "reference_period": "2024",
+      "value": 63,
+      "unit": "percent_of_population",
+      "population_scope": "Georgia total population",
+      "denominator_definition": "Total population. The rendered country page does not expose the exact numeric numerator or denominator.",
+      "definition": "Improved sanitation facility not shared with other households, with excreta safely disposed in situ or removed and treated off-site.",
+      "estimate_type": "official_country_estimate",
+      "note": "A sanitation-service estimate, not the same denominator as wastewater-flow treatment."
+    },
+    {
+      "id": "SDG6-GEO-631-DOMESTIC-2024",
+      "source_id": "SDG6-GEORGIA-PORTAL",
+      "indicator_code": "6.3.1",
+      "label": "Domestic wastewater flow safely treated",
+      "reference_period": "2024",
+      "value": 50,
+      "unit": "percent_of_generated_domestic_wastewater_flow",
+      "population_scope": "Domestic wastewater generated in Georgia",
+      "denominator_definition": "Total domestic wastewater flow generated; the country summary page does not expose absolute generated or safely treated volumes.",
+      "definition": "Safely treated domestic wastewater flow divided by domestic wastewater flow generated; WHO methodology estimates generated, collected, delivered-to-treatment and safely treated flows.",
+      "estimate_type": "official_country_estimate",
+      "note": "The page displays 50% for domestic wastewater and no industrial wastewater estimate. Do not label this as total domestic-plus-industrial treatment."
+    },
+    {
+      "id": "SDG6-GEO-632-2023",
+      "source_id": "SDG6-GEORGIA-PORTAL",
+      "indicator_code": "6.3.2",
+      "label": "Monitored water bodies with good ambient water quality",
+      "reference_period": "2023",
+      "value": 92,
+      "unit": "percent_of_assessed_monitored_water_bodies",
+      "population_scope": "Assessed monitored water bodies reported for Georgia",
+      "denominator_definition": "Assessed monitored water bodies; the rendered country page does not expose the count, sampling frame or component-specific denominators.",
+      "definition": "Share of assessed water bodies classified as having good ambient water quality under the SDG 6.3.2 national-target methodology.",
+      "estimate_type": "official_country_reported_indicator",
+      "note": "This is not a household drinking-water potability rate or a percentage of samples passing. Each water body is classified using the 80% measurement-compliance rule before the share is computed."
+    },
+    {
+      "id": "SDG6-GEO-652-2023",
+      "source_id": "SDG6-GEORGIA-PORTAL",
+      "indicator_code": "6.5.2",
+      "label": "Transboundary basin area covered by an operational water-cooperation arrangement",
+      "reference_period": "2023",
+      "value": 0,
+      "unit": "percent_of_transboundary_basin_area",
+      "population_scope": "Transboundary river, lake and aquifer basin area within Georgia",
+      "denominator_definition": "Total area within Georgia of transboundary river/lake catchments and transboundary aquifers; basin-level areas and the numeric denominator are not shown on the country summary page.",
+      "definition": "Share of transboundary basin area covered by an operational arrangement meeting all four UN-Water criteria: joint body, annual formal communication, joint/coordinated management plans or objectives, and annual data exchange.",
+      "estimate_type": "official_country_reported_indicator",
+      "note": "A displayed 0% does not prove that no bilateral agreements or contacts exist; it means no transboundary basin area is reported as covered by an arrangement meeting all four operational criteria in this snapshot."
+    }
+  ],
+  "comparability_decisions": [
+    {
+      "left_indicator_id": "SDG6-GEO-611-2024",
+      "right_indicator_id": "SDG6-GEO-631-DOMESTIC-2024",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "6.1.1 is a population share using a drinking-water service; 6.3.1 is a wastewater-flow share.",
+        "The units, denominator, measurement process and policy construct differ."
+      ]
+    },
+    {
+      "left_indicator_id": "SDG6-GEO-611-2024",
+      "right_indicator_id": "SDG6-GEO-632-2023",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "Household service access and ambient quality of monitored water bodies are different constructs.",
+        "The reference periods differ and the 6.3.2 monitored-water-body denominator is not exposed."
+      ]
+    },
+    {
+      "left_indicator_id": "SDG6-GEO-621A-2024",
+      "right_indicator_id": "SDG6-GEO-631-DOMESTIC-2024",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "Sanitation-service coverage is population-based; wastewater treatment is flow-based.",
+        "Safely managed sanitation can include on-site containment/treatment pathways and is not identical to wastewater flow treated."
+      ]
+    },
+    {
+      "left_indicator_id": "SDG6-GEO-631-DOMESTIC-2024",
+      "right_indicator_id": "SDG6-GEO-632-2023",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "Domestic wastewater flow treatment and ambient water-body classification have different denominators and reference periods.",
+        "The portal does not provide a paired catchment-level link that would support attribution."
+      ]
+    },
+    {
+      "left_indicator_id": "SDG6-GEO-652-2023",
+      "right_indicator_id": "SDG6-GEO-632-2023",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "Transboundary governance area and monitored water-body quality are different constructs.",
+        "The 6.5.2 value is not evidence of water quality or absence of formal agreements."
+      ]
+    }
+  ],
+  "interpretation_limits": [
+    "The country page is live HTML; no downloadable raw snapshot, revision identifier, exact page bytes or SHA-256 was obtained in this run.",
+    "The page's 71%, 63%, 50%, 92% and 0% values have different units, denominators and reference years; they must not be subtracted, averaged, summed or converted into a composite water-safety score.",
+    "The 71% safely managed drinking-water value is a service-level estimate and does not imply that the remaining population was directly tested and found to have contaminated water.",
+    "The 63% safely managed sanitation value includes on-site and off-site excreta management pathways and is not equivalent to sewer connection or wastewater-treatment coverage.",
+    "The 50% 6.3.1 value shown is domestic wastewater only; the page provides no industrial wastewater percentage for Georgia.",
+    "The 92% 6.3.2 value concerns assessed monitored ambient-water bodies, not household taps, bottled water, utility compliance or human exposure.",
+    "The 0% 6.5.2 value is an area-based indicator using four operational-cooperation criteria; it does not establish that no bilateral water agreements or contacts exist.",
+    "No numerator, denominator, basin-area table, subnational breakdown, uncertainty interval or raw JMP/UN-Water data export was retrieved.",
+    "No causal, health-outcome, local contamination or utility-performance conclusion is made from this snapshot."
+  ],
+  "raw_source_bytes_saved": false,
+  "raw_source_sha256": null,
+  "cross_indicator_aggregation_permitted": false,
+  "causal_inference_permitted": false,
+  "privacy": {
+    "raw_microdata_included": false,
+    "personal_data_included": false,
+    "household_identifiers_included": false,
+    "exact_site_coordinates_included": false,
+    "private_operational_data_included": false
+  }
+}
