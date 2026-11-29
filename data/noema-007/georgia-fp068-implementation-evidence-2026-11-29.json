@@ -424,6 +424,49 @@
         "The page provides no exact training denominator, attendance roster, completion definition or dated reporting snapshot.",
         "Scholarship and training outputs do not establish that trained participants are deployed in operational warning roles."
       ]
+    },
+    {
+      "component_id": "project_timeline_status",
+      "label": "FP068 project timeline and status cross-source check",
+      "status": "cross_source_timeline_mismatch_unresolved",
+      "evidence_basis": "cross_source_official_page_metadata",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "gcf_project_status",
+          "value": "under_implementation",
+          "unit": "status",
+          "note": "GCF project page status at access time."
+        },
+        {
+          "name": "gcf_estimated_completion_date",
+          "value": "2027-04-12",
+          "unit": "date",
+          "note": "GCF project page lists 12 April 2027 as estimated completion."
+        },
+        {
+          "name": "undp_adaptation_project_dates",
+          "value": "2018-2025",
+          "unit": "period",
+          "note": "UNDP Climate Change Adaptation page lists project dates 2018–2025."
+        },
+        {
+          "name": "cross_source_relation",
+          "value": "unresolved_difference",
+          "unit": "status",
+          "note": "The pages have different timeline metadata; the reason is not established by the page metadata alone."
+        }
+      ],
+      "source_refs": [
+        "gcf_fp068_project_page",
+        "undp_adaptation_fp068_project_page"
+      ],
+      "limitations": [
+        "Neither retrieved page text exposes a clear last-updated timestamp for these project metadata fields.",
+        "The difference may reflect a stale UNDP page, a later GCF schedule revision, or different definitions of project dates; no signed amendment or current financing agreement was retrieved.",
+        "Do not infer that FP068 closed in 2025 or that an extension was formally approved solely from these page entries.",
+        "The 2025 Annual Performance Report is listed as under GCF Secretariat review and its PDF body remains uninspected."
+      ]
     }
   ],
   "sources": [
@@ -512,6 +555,26 @@
       "url": "https://www.greenclimate.fund/document/2025-annual-performance-report-fp068-scaling-multi-hazard-early-warning-system-and-use-climate-information-georgia",
       "source_type": "implementer_annual_performance_report_metadata",
       "note": "The GCF catalogue lists an 833 KB main PDF with cover date 30 July 2026. The report was submitted by UNDP and the catalogue states it is undergoing GCF Secretariat review and may change. The page returned HTTP 403 to the web reader; the PDF body was not retrieved or inspected. Metadata only; no report findings are extracted."
+    },
+    {
+      "source_id": "gcf_fp068_project_page",
+      "title": "FP068: Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publisher": "Green Climate Fund",
+      "publication_date": null,
+      "accessed_at": "2026-11-29",
+      "url": "https://www.greenclimate.fund/portfolio/projects/fp068",
+      "source_type": "gcf_project_page_metadata",
+      "note": "The GCF project page lists FP068 as Under implementation and gives an estimated completion date of 12 April 2027. No explicit page last-updated date is shown in the retrieved page text; direct page opening returned 403 to the web reader, so this is page/search-result metadata rather than a full page-body audit."
+    },
+    {
+      "source_id": "undp_adaptation_fp068_project_page",
+      "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publisher": "UNDP Climate Change Adaptation",
+      "publication_date": null,
+      "accessed_at": "2026-11-29",
+      "url": "https://www.adaptation-undp.org/projects/scaling-multi-hazard-early-warning-system-and-use-climate-information-georgia",
+      "source_type": "undp_adaptation_project_page_metadata",
+      "note": "The UNDP Climate Change Adaptation project page lists project dates as 2018–2025 and status as Under Implementation. No explicit page last-updated date is shown in the retrieved text; this may be stale page metadata and is not treated as proof that the project closed in 2025."
     }
   ],
   "guardrails": [
