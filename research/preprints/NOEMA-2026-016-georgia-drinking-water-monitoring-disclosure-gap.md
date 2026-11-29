@@ -116,6 +116,6 @@ These are retrieval-environment limitations, not evidence of an NFA server outag
 
 ## Run84 follow-up — WRP self-reported harm reproduced; not a water-quality result
 
-The 2025 Wave 4 WRP public CSV was independently aggregated for WP22443 under NOEMA-2026-046. The global personally-experienced share (code 1 + code 3) is 12.9572% exact and 13% using the publisher's separate-category rounding. Georgia's survey base is 1,000 and the corresponding self-reported estimate is 2.7715% exact / 3% rounded.
+The 2025 Wave 4 WRP public CSV was independently aggregated for WP22443 under NOEMA-2026-006. The global personally-experienced share (code 1 + code 3) is 12.9572% exact and 13% using the publisher's separate-category rounding. Georgia's survey base is 1,000 and the corresponding self-reported estimate is 2.7715% exact / 3% rounded.
 
 This does not establish drinking-water contamination, legal non-compliance, potability or a source. NEA/NFA laboratory and monitoring data remain separate and are still required for AquaSignal's operational research. Only country-level aggregates are stored; no WRP microdata is committed.
