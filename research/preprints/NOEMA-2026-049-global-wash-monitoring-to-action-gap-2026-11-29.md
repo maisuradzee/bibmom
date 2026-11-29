@@ -127,3 +127,6 @@ A metric can be joined only when geography, time period, population, indicator d
 **INFERENCE:** Georgia's 92% is a direct source-reported ambient-water indicator, not a NOEMA-derived estimate. It is not drinking-water potability, household service access, population exposure or utility compliance. The missing river/open-water cells and undisclosed denominator prevent extrapolation to all Georgian water bodies. The portal's 56%/123 rolling-window snapshot is kept separate from the UN SDG 6 report's approximate 'around half'/124 fixed 2017-2023 values.
 
 **Next:** obtain exact country-year API response bytes, parameters, pagination, source revision, numerator/denominator, component values and licence terms; compare with NEA only after water-matrix, station, period, threshold and denominator alignment. Study remains Preliminary.
+
+
+Run89 component extraction note: the portal's World 2023 row also lists rivers 49.7, open water bodies 52.2 and groundwater 79.9. The same page reports that its 123-country/area reporting set covers 80% of world population, 88% of world economy and 81% of world land area. These are reporting coverage measures, not drinking-water service outcomes. The Georgia groundwater 92 and World groundwater 79.9 values are retained as descriptive-only because their denominators and monitored-site frames are not exposed in the rendered table.
