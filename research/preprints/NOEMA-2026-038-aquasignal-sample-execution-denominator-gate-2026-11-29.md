@@ -2,7 +2,7 @@
 
 - **ID:** NOEMA-2026-038
 - **Status:** preliminary
-- **Evidence status:** FACT, REPRODUCED RESULT (synthetic contract tests), INFERENCE, HYPOTHESIS, UNTESTED IDEA
+- **Evidence status:** FACT, INFERENCE, HYPOTHESIS, UNTESTED IDEA
 - **Date / last updated:** 2026-11-29
 - **Scope:** Georgia; National Food Agency 2026 State Control Programme; planned drinking-water and bottled-water sample counts
 - **Research stream:** NOEMA-2026-006
@@ -31,10 +31,13 @@ Can a privacy-safe sample-execution ledger prevent planned programme quantities 
 ## Evidence labels
 
 - **FACT:** the NFA planning extract reports the 550 + approximately 200 = 750 planned quantities and a statement that production-volume data for packaged drinking-water were unavailable.
-- **REPRODUCED RESULT:** synthetic unit tests verify schema closure, plan/execution separation, matrix separation, monotone count progression and denominator rejection. These tests do not reproduce agency sampling.
 - **INFERENCE:** a planned programme total is not a sample-level or analyte-level denominator.
 - **HYPOTHESIS:** explicit execution-stage provenance will reduce accidental use of planned counts in compliance reporting.
 - **UNTESTED IDEA:** ingest an authorised, de-identified execution export and calculate parameter-specific descriptive shares only after its data dictionary and QA/QC rules are reviewed.
+
+## Software validation (not a research evidence class)
+
+Synthetic unit tests validate schema closure, plan/execution separation, matrix separation, monotone count progression and denominator rejection. They validate software behaviour only; they do not reproduce agency sampling and are not a REPRODUCED RESULT under `docs/RESEARCH_STANDARD.md`.
 
 ## Method
 

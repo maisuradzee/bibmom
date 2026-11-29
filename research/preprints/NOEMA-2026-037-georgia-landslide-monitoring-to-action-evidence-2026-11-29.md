@@ -2,7 +2,7 @@
 
 - **ID:** NOEMA-2026-037
 - **Status:** preliminary
-- **Evidence status:** FACT, REPRODUCED RESULT (synthetic contract tests), INFERENCE, HYPOTHESIS, UNTESTED IDEA
+- **Evidence status:** FACT, INFERENCE, HYPOTHESIS, UNTESTED IDEA
 - **Date / last updated:** 2026-11-29
 - **Scope:** Georgia; landslide monitoring, multi-hazard warning infrastructure and public risk-data access
 - **Research stream:** NOEMA-2026-007
@@ -60,6 +60,10 @@ A stage-based evidence crosswalk, with explicit units and reporting periods, can
 ### UNTESTED IDEA
 
 A public-safe, coarse-grained status dashboard could publish only aggregate commissioning, uptime, warning and action indicators after the responsible agencies approve the data-sharing protocol. It must not expose exact slope coordinates, sensor telemetry, vulnerable household locations or personal records.
+
+## Software validation (not a research evidence class)
+
+Synthetic unit tests validate the source crosswalk, unit/period comparability guard and evidence-stage claim gate. They validate implementation behaviour only; they do not reproduce a landslide event or measure warning effectiveness, and are not a REPRODUCED RESULT under `docs/RESEARCH_STANDARD.md`.
 
 ## Method
 
