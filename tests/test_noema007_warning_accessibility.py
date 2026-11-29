@@ -64,6 +64,12 @@ class WarningAccessibilityAssessmentTests(unittest.TestCase):
         with self.assertRaisesRegex(WarningAccessibilityValidationError, "small-cell suppression"):
             validate_warning_accessibility_record(record)
 
+    def test_small_nonzero_numerators_are_rejected_even_when_cell_size_is_large(self):
+        record = copy.deepcopy(self.record)
+        record["cells"][0]["comprehension_correct_n"] = 9
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "non-zero count below"):
+            validate_warning_accessibility_record(record)
+
     def test_count_hierarchy_is_enforced(self):
         mutations = [
             ("invited_n", 201, "invited_n cannot exceed frame_n"),
