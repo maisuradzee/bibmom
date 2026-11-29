@@ -1,3 +1,20 @@
+## NOEMA Run90 — Georgia SDG 6 WASH evidence and AquaSignal archive-access audit (2026-11-29)
+
+- **Starting Main:** `6d924a70939d3ed804ff5d4e69623480389582df`. **Final Main:** `801d0c636768f66fad0fa06a4a2604091b5bad6d`.
+- **PR #432 merged:** AquaSignal's official NEA 2021–2025 groundwater RAR link and two failed retrieval attempts are recorded. No archive bytes, SHA-256, contents, data dictionary or reuse terms are claimed.
+- **PR #433 merged:** added NOEMA-2026-055 under existing NOEMA-2026-009. Georgia's SDG 6 page displays 71% safely managed drinking-water services (2024), 63% safely managed sanitation (2024), 50% safely treated domestic wastewater flow (2024), 92% monitored water bodies with good ambient quality (2023), and 0% transboundary basin area with an operational cooperation arrangement (2023). These five indicators have different units/denominators/periods and are not combined.
+- **Portfolio:** five active streams; 46 Preliminary / 0 Published. No sixth stream added.
+- **AquaSignal:** the 2026-12-01 annual monitoring-plan submission deadline remains upcoming as of this 2026-11-29 snapshot; submission and approval are not verified. No non-submission inference is made.
+- **NOEMA-005:** no new physical CPU experiment; bare-metal x86-64, physical ARM64, NUMA and DRAM counters remain outstanding.
+- **NOEMA-007:** no new authorised Georgian event-level warning-to-action data; operational pilot remains data/partner blocked.
+- **INFRA-001:** Main is freshly confirmed `protected=false`, rulesets endpoint is empty; detailed protection endpoint returns 403. PR #429 remains diverged (14 ahead / 46 behind), not mergeable and without submitted independent review. Issue #362 updated; owner action remains required.
+- **Final Main Quality CI:** [#46262140173](https://github.com/maisuradzee/bibmom/actions/runs/46262140173) — 1,323 passed, 1 skipped. [Final WRP reproduction](https://github.com/maisuradzee/bibmom/actions/runs/46262140190) succeeded. [Final Pages build/deploy](https://github.com/maisuradzee/bibmom/actions/runs/46262140159) succeeded.
+- **Safety:** no private household/well records, coordinates, raw samples, credentials or backup bytes were added; no Supabase project or other project's database was created or used.
+
+[Run90 full audit](docs/run-audits/2026-11-29-run-90.md)
+
+---
+
 ## NOEMA Run89 — Global WASH evidence and Georgia water-law implementation (2026-11-29)
 
 - **Starting Main:** 50aac5e905fcf09b13c433acd82824d56c5d9231. **NOEMA-009 PR #430 merged:** 2f45cb1aeac5e083c308f69d613ca87779f66f78.
