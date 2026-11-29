@@ -27,8 +27,8 @@
     },
     "artifacts": {
       "type": "array",
-      "minItems": 12,
-      "maxItems": 12,
+      "minItems": 20,
+      "maxItems": 20,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -52,7 +52,9 @@
             "enum": [
               64,
               65,
-              66
+              66,
+              74,
+              76
             ]
           },
           "workflow_run_id": {

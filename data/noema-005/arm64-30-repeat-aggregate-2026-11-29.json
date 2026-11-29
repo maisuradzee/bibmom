@@ -248,60 +248,218 @@
           }
         }
       ]
+    },
+    "74": {
+      "workflow_run_id": 46278849844,
+      "head_sha": "e8e5296e556ec7877b3afe6c41ecedbb6587449d",
+      "quality_ci": "success",
+      "cells": [
+        {
+          "runner_os": "macos",
+          "runtime_mode": "free_threaded",
+          "python_version": "3.14.10",
+          "process_cpu_count": 3,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.698241,
+            "configuration_medians_above_1": 0,
+            "cpu_wall_ratio_gt_1_05_runs": 335,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 286757
+          }
+        },
+        {
+          "runner_os": "macos",
+          "runtime_mode": "gil_enabled",
+          "python_version": "3.14.10",
+          "process_cpu_count": 3,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.738795,
+            "configuration_medians_above_1": 0,
+            "cpu_wall_ratio_gt_1_05_runs": 2,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 25377
+          }
+        },
+        {
+          "runner_os": "ubuntu",
+          "runtime_mode": "free_threaded",
+          "python_version": "3.14.10",
+          "process_cpu_count": 4,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.634783,
+            "configuration_medians_above_1": 0,
+            "cpu_wall_ratio_gt_1_05_runs": 360,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 287349
+          }
+        },
+        {
+          "runner_os": "ubuntu",
+          "runtime_mode": "gil_enabled",
+          "python_version": "3.14.10",
+          "process_cpu_count": 4,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.740171,
+            "configuration_medians_above_1": 0,
+            "cpu_wall_ratio_gt_1_05_runs": 0,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 25385
+          }
+        }
+      ]
+    },
+    "76": {
+      "workflow_run_id": 46279284404,
+      "head_sha": "4a1f529aae93502c31aa56c95d3466b8ff8d28e2",
+      "quality_ci": "success",
+      "cells": [
+        {
+          "runner_os": "macos",
+          "runtime_mode": "free_threaded",
+          "python_version": "3.14.10",
+          "process_cpu_count": 3,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.825065,
+            "configuration_medians_above_1": 4,
+            "cpu_wall_ratio_gt_1_05_runs": 335,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 287981
+          }
+        },
+        {
+          "runner_os": "macos",
+          "runtime_mode": "gil_enabled",
+          "python_version": "3.14.10",
+          "process_cpu_count": 3,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.739058,
+            "configuration_medians_above_1": 0,
+            "cpu_wall_ratio_gt_1_05_runs": 0,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 25373
+          }
+        },
+        {
+          "runner_os": "ubuntu",
+          "runtime_mode": "free_threaded",
+          "python_version": "3.14.10",
+          "process_cpu_count": 4,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.689048,
+            "configuration_medians_above_1": 0,
+            "cpu_wall_ratio_gt_1_05_runs": 360,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 287913
+          }
+        },
+        {
+          "runner_os": "ubuntu",
+          "runtime_mode": "gil_enabled",
+          "python_version": "3.14.10",
+          "process_cpu_count": 4,
+          "threaded_configurations": 64,
+          "threaded_measurements": 1920,
+          "serial_baseline_measurements": 180,
+          "neumaier_state": {
+            "exact_runs": 480,
+            "total_runs": 480,
+            "median_speedup": 0.744516,
+            "configuration_medians_above_1": 0,
+            "cpu_wall_ratio_gt_1_05_runs": 0,
+            "cpu_wall_ratio_samples": 480,
+            "median_tracemalloc_peak_bytes": 25445
+          }
+        }
+      ]
     }
   },
   "aggregate": {
-    "threaded_measurements": 23040,
-    "serial_baseline_measurements": 2160,
-    "threaded_configurations": 768,
+    "threaded_measurements": 38400,
+    "serial_baseline_measurements": 3600,
+    "threaded_configurations": 1280,
     "accuracy_by_method": {
       "threaded_naive_scalar": {
         "correct": 0,
-        "total": 5760
+        "total": 9600
       },
       "threaded_neumaier_scalar": {
-        "correct": 5040,
-        "total": 5760
+        "correct": 8400,
+        "total": 9600
       },
       "threaded_neumaier_state": {
-        "correct": 5760,
-        "total": 5760
+        "correct": 9600,
+        "total": 9600
       },
       "threaded_fsum_partials": {
-        "correct": 5040,
-        "total": 5760
+        "correct": 8400,
+        "total": 9600
       }
     },
-    "neumaier_state_configuration_medians_above_1": 21,
-    "neumaier_state_configuration_medians_total": 192,
+    "neumaier_state_configuration_medians_above_1": 25,
+    "neumaier_state_configuration_medians_total": 320,
     "cpu_wall_ratio_gt_1_05": {
       "gil_enabled": {
-        "runs": 3,
-        "total": 2880
+        "runs": 5,
+        "total": 4800
       },
       "free_threaded": {
-        "runs": 2107,
-        "total": 2880
+        "runs": 3497,
+        "total": 4800
       }
     },
     "median_tracemalloc_peak_bytes": {
-      "gil_enabled": 25347,
-      "free_threaded": 287241,
-      "free_to_gil_ratio": 11.332
+      "gil_enabled": 25375,
+      "free_threaded": 287315,
+      "free_to_gil_ratio": 11.323
     }
   },
   "evidence": {
     "FACT": [
-      "Three successful four-cell GitHub-hosted ARM64 benchmark workflows; CPython 3.14.10.",
+      "Five successful four-cell GitHub-hosted ARM64 benchmark workflows (#64, #65, #66, #74, #76); CPython 3.14.10.",
       "Each cell: 64 threaded configurations, 30 repetitions, six serial baselines, native-thread identity validation; raw native thread IDs removed before upload."
     ],
     "REPRODUCED_RESULT": [
-      "Neumaier (sum, compensation) state: 5760/5760 exact-reference matches.",
-      "Naive scalar partials: 0/5760; scalar Neumaier: 5040/5760; worker-local math.fsum partials: 5040/5760."
+      "Neumaier (sum, compensation) state: 9600/9600 exact-reference matches across five batches.",
+      "Naive scalar partials: 0/9600; scalar Neumaier: 8400/9600; worker-local math.fsum partials: 8400/9600."
     ],
     "INFERENCE": [
-      "Free-threaded CPU/wall >1.05: 2107/2880; GIL-enabled: 3/2880. This indicates concurrent CPU use in this workload, not a wall-time speedup.",
-      "Only 21/192 configuration medians exceeded 1.0; 11/12 run/cell medians were below 1.0. No general speedup is supported."
+      "Free-threaded CPU/wall >1.05: 3497/4800; GIL-enabled: 5/4800. This indicates concurrent CPU use in this workload, not a wall-time speedup.",
+      "Only 25/320 configuration medians exceeded 1.0; 19/20 run/cell medians were below 1.0. No general speedup is supported."
     ],
     "HYPOTHESIS": [
       "Preserving the compensation term across worker-state merges is necessary for exactness on this cancellation-heavy input family."
@@ -317,6 +475,8 @@
     "tracemalloc is traced Python allocation, not RSS or total native memory.",
     "No cache/DRAM hardware counters or independent external host replication.",
     "Run64 Quality CI failed only on draft completeness metadata; the benchmark workflow passed. Draft was fixed and Quality CI passed on runs65 and66.",
-    "GitHub Actions artifact ZIPs expire 2026-12-29; manifest preserves ZIP/report hashes and links, but raw per-repetition JSON is not committed."
+    "GitHub Actions artifact ZIPs expire 2026-12-29; manifest preserves ZIP/report hashes and links, but raw per-repetition JSON is not committed.",
+    "Run74 was produced on the superseded PR #447 branch based on an earlier Main; the benchmark source/protocol/input were unchanged and its Quality CI and four-cell benchmark workflow passed. Its exact head is retained in the manifest.",
+    "Run75 failed report validation because the workflow passed --expected-repetitions 30 to an older validator interface; it is excluded. The validator was corrected and Run76 passed on the final PR head."
   ]
 }

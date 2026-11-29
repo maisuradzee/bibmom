@@ -1,4 +1,43 @@
-# NOEMA Run93 — three-batch ARM64 reproduction and Georgia warning-system evidence (2026-11-29)
+# NOEMA Run94 — five-batch ARM64 replication and AquaSignal evidence correction (2026-11-29)
+
+**Initial Main observed:** a26fb7179cc4fc7a696701517cd1728ce65ff797  
+**Research Main after PR #449:** f881b7f2ef1f2c2e0cce5dd47e0f25a016713375  
+**Merged:** PR #448 (AquaSignal control-well terminology correction) and PR #449 (NOEMA-005 30-repeat ARM64 protocol and frozen-result infrastructure). PR #447 was superseded by #449 and closed; its branch remains for artifact provenance.  
+**Portfolio:** five active streams; 51 Preliminary / 0 Published. No new stream was added.
+
+## Run94 results
+
+- **NOEMA-005:** five successful four-cell hosted ARM64 batches (#64, #65, #66, #74, #76), 30 repetitions per configuration. Total: 38,400 threaded and 3,600 serial-baseline measurements. Neumaier (sum, compensation) state matched the exact rational reference in 9,600/9,600 runs; naive scalar partials 0/9,600; scalar Neumaier and worker-local math.fsum each 8,400/9,600. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0. No general wall-time speedup is supported.
+- **NOEMA-005 concurrency:** free-threaded process-CPU/wall ratio above 1.05 occurred in 3,497/4,800 Neumaier-state repetitions; GIL-enabled in 5/4,800. This is evidence of concurrent CPU use for this workload, not wall-time benefit. Median tracemalloc peak was 25,375 bytes GIL-enabled and 287,315 bytes free-threaded; this is not RSS or total native memory.
+- **AquaSignal:** PR #448 corrected the NEA 2025 nitrate field table's source-native category from “household well” to “control well”. Aggregate remains 30 springs + 19 boreholes + 1 control well = 50 points. No nitrate detection or contamination prevalence is inferred. The 2021–2025 groundwater RAR remains linked but not retrieved or hashed; the 2026-12-01 annual-plan submission deadline was still upcoming in this 2026-11-29 snapshot.
+- **NOEMA-007 / NOEMA-009:** no new authorised event-level warning/after-action dataset or fourth SDG 6.5.2 country submission was obtained. Existing planning and transboundary evidence remains separately classified; no operational effectiveness or updated 6.5.2 percentage is claimed.
+- **INFRA-001:** Main metadata reports protected=false and the rulesets endpoint is empty. PR #429 remains 14 ahead / 118 behind Main, mergeable=false, with no independent security review. Issue #362 was updated; no protection setting was changed.
+
+## Verification
+
+- PR #448 exact-head Quality CI [46278048290](https://github.com/maisuradzee/bibmom/actions/runs/46278048290) and WRP reproduction [46278048260](https://github.com/maisuradzee/bibmom/actions/runs/46278048260) passed.
+- PR #449 exact-head Quality CI [46279284412](https://github.com/maisuradzee/bibmom/actions/runs/46279284412): 1,385 tests, one optional MPFR skip.
+- PR #449 ARM64 replication [46279284404](https://github.com/maisuradzee/bibmom/actions/runs/46279284404): all four cells succeeded.
+- Run75 failed on an expected-repetition CLI mismatch; validator and tests were corrected before Run76. Run75 is excluded.
+- Final Main Quality CI [46279666500](https://github.com/maisuradzee/bibmom/actions/runs/46279666500): 1,385 tests, one optional MPFR skip.
+- Final Main Pages deployment [46279666468](https://github.com/maisuradzee/bibmom/actions/runs/46279666468): success.
+
+## Records
+
+- [Run94 full audit](docs/run-audits/2026-11-29-run-94.md)
+- [NOEMA-2026-060 — five-batch ARM64 replication](research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md)
+- [Five-batch aggregate](data/noema-005/arm64-30-repeat-aggregate-2026-11-29.json)
+- [Artifact manifest and SHA-256 links](data/noema-005/arm64-30-repeat-artifact-manifest-2026-11-29.json)
+- [Research catalogue](data/research.json)
+- [Research portfolio](data/research-portfolio.json)
+- [PR #448](https://github.com/maisuradzee/bibmom/pull/448) · [PR #449](https://github.com/maisuradzee/bibmom/pull/449)
+- [NOEMA Research Portal](https://maisuradzee.github.io/bibmom/)
+
+---
+
+## Historical snapshots
+
+## NOEMA Run93 — archived snapshot (original report)
 
 **Starting Main:** `a26fb7179cc4fc7a696701517cd1728ce65ff797`  
 **Merged this run:** [PR #444](https://github.com/maisuradzee/bibmom/pull/444) — NOEMA-007 station-readiness contract; [PR #445](https://github.com/maisuradzee/bibmom/pull/445) — NOEMA-005 three-batch ARM64 experiment-002 evidence.  

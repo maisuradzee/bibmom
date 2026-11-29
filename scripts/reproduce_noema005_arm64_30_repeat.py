@@ -113,10 +113,11 @@ def summarize_report(report: dict[str, Any], runner_os: str) -> dict[str, Any]:
 def reproduce(artifact_dir: Path, manifest_path: Path, summary_path: Path) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    if len(manifest.get("artifacts", [])) != 12:
-        raise ValueError("expected 12 artifact records")
+    expected_artifact_count = len(summary.get("runs", {})) * 4
+    if len(manifest.get("artifacts", [])) != expected_artifact_count:
+        raise ValueError(f"expected {expected_artifact_count} artifact records")
 
-    per_run_cells: dict[str, list[dict[str, Any]]] = {"64": [], "65": [], "66": []}
+    per_run_cells: dict[str, list[dict[str, Any]]] = {key: [] for key in summary["runs"]}
     aggregate_accuracy = {method: [0, 0] for method in METHODS}
     aggregate_threaded = 0
     aggregate_serial = 0
@@ -191,7 +192,7 @@ def reproduce(artifact_dir: Path, manifest_path: Path, summary_path: Path) -> di
             for method, counts in aggregate_accuracy.items()
         },
         "neumaier_state_configuration_medians_above_1": aggregate_speedups_above_one,
-        "neumaier_state_configuration_medians_total": 192,
+        "neumaier_state_configuration_medians_total": len(summary["runs"]) * 4 * 16,
         "cpu_wall_ratio_gt_1_05": {
             mode: {"runs": counts[0], "total": counts[1]}
             for mode, counts in aggregate_cpu.items()

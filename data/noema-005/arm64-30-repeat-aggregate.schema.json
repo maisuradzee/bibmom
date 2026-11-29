@@ -67,7 +67,9 @@
       "required": [
         "64",
         "65",
-        "66"
+        "66",
+        "74",
+        "76"
       ],
       "properties": {
         "64": {
@@ -417,6 +419,238 @@
               }
             }
           }
+        },
+        "74": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "workflow_run_id",
+            "head_sha",
+            "quality_ci",
+            "cells"
+          ],
+          "properties": {
+            "workflow_run_id": {
+              "type": "integer"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "quality_ci": {
+              "enum": [
+                "success",
+                "failure_draft_metadata_only"
+              ]
+            },
+            "cells": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "runner_os",
+                  "runtime_mode",
+                  "python_version",
+                  "process_cpu_count",
+                  "threaded_configurations",
+                  "threaded_measurements",
+                  "serial_baseline_measurements",
+                  "neumaier_state"
+                ],
+                "properties": {
+                  "runner_os": {
+                    "enum": [
+                      "ubuntu",
+                      "macos"
+                    ]
+                  },
+                  "runtime_mode": {
+                    "enum": [
+                      "gil_enabled",
+                      "free_threaded"
+                    ]
+                  },
+                  "python_version": {
+                    "type": "string"
+                  },
+                  "process_cpu_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "threaded_configurations": {
+                    "const": 64
+                  },
+                  "threaded_measurements": {
+                    "const": 1920
+                  },
+                  "serial_baseline_measurements": {
+                    "const": 180
+                  },
+                  "neumaier_state": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "exact_runs",
+                      "total_runs",
+                      "median_speedup",
+                      "configuration_medians_above_1",
+                      "cpu_wall_ratio_gt_1_05_runs",
+                      "cpu_wall_ratio_samples",
+                      "median_tracemalloc_peak_bytes"
+                    ],
+                    "properties": {
+                      "exact_runs": {
+                        "const": 480
+                      },
+                      "total_runs": {
+                        "const": 480
+                      },
+                      "median_speedup": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "configuration_medians_above_1": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 16
+                      },
+                      "cpu_wall_ratio_gt_1_05_runs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 480
+                      },
+                      "cpu_wall_ratio_samples": {
+                        "const": 480
+                      },
+                      "median_tracemalloc_peak_bytes": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "76": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "workflow_run_id",
+            "head_sha",
+            "quality_ci",
+            "cells"
+          ],
+          "properties": {
+            "workflow_run_id": {
+              "type": "integer"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "quality_ci": {
+              "enum": [
+                "success",
+                "failure_draft_metadata_only"
+              ]
+            },
+            "cells": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "runner_os",
+                  "runtime_mode",
+                  "python_version",
+                  "process_cpu_count",
+                  "threaded_configurations",
+                  "threaded_measurements",
+                  "serial_baseline_measurements",
+                  "neumaier_state"
+                ],
+                "properties": {
+                  "runner_os": {
+                    "enum": [
+                      "ubuntu",
+                      "macos"
+                    ]
+                  },
+                  "runtime_mode": {
+                    "enum": [
+                      "gil_enabled",
+                      "free_threaded"
+                    ]
+                  },
+                  "python_version": {
+                    "type": "string"
+                  },
+                  "process_cpu_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "threaded_configurations": {
+                    "const": 64
+                  },
+                  "threaded_measurements": {
+                    "const": 1920
+                  },
+                  "serial_baseline_measurements": {
+                    "const": 180
+                  },
+                  "neumaier_state": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "exact_runs",
+                      "total_runs",
+                      "median_speedup",
+                      "configuration_medians_above_1",
+                      "cpu_wall_ratio_gt_1_05_runs",
+                      "cpu_wall_ratio_samples",
+                      "median_tracemalloc_peak_bytes"
+                    ],
+                    "properties": {
+                      "exact_runs": {
+                        "const": 480
+                      },
+                      "total_runs": {
+                        "const": 480
+                      },
+                      "median_speedup": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "configuration_medians_above_1": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 16
+                      },
+                      "cpu_wall_ratio_gt_1_05_runs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 480
+                      },
+                      "cpu_wall_ratio_samples": {
+                        "const": 480
+                      },
+                      "median_tracemalloc_peak_bytes": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -435,13 +669,13 @@
       ],
       "properties": {
         "threaded_measurements": {
-          "const": 23040
+          "const": 38400
         },
         "serial_baseline_measurements": {
-          "const": 2160
+          "const": 3600
         },
         "threaded_configurations": {
-          "const": 768
+          "const": 1280
         },
         "accuracy_by_method": {
           "type": "object",
@@ -464,7 +698,7 @@
                   "const": 0
                 },
                 "total": {
-                  "const": 5760
+                  "const": 9600
                 }
               },
               "additionalProperties": false
@@ -477,10 +711,10 @@
               ],
               "properties": {
                 "correct": {
-                  "const": 5040
+                  "const": 8400
                 },
                 "total": {
-                  "const": 5760
+                  "const": 9600
                 }
               },
               "additionalProperties": false
@@ -493,10 +727,10 @@
               ],
               "properties": {
                 "correct": {
-                  "const": 5760
+                  "const": 9600
                 },
                 "total": {
-                  "const": 5760
+                  "const": 9600
                 }
               },
               "additionalProperties": false
@@ -509,10 +743,10 @@
               ],
               "properties": {
                 "correct": {
-                  "const": 5040
+                  "const": 8400
                 },
                 "total": {
-                  "const": 5760
+                  "const": 9600
                 }
               },
               "additionalProperties": false
@@ -520,10 +754,10 @@
           }
         },
         "neumaier_state_configuration_medians_above_1": {
-          "const": 21
+          "const": 25
         },
         "neumaier_state_configuration_medians_total": {
-          "const": 192
+          "const": 320
         },
         "cpu_wall_ratio_gt_1_05": {
           "type": "object",
@@ -542,10 +776,10 @@
               ],
               "properties": {
                 "runs": {
-                  "const": 3
+                  "const": 5
                 },
                 "total": {
-                  "const": 2880
+                  "const": 4800
                 }
               }
             },
@@ -558,10 +792,10 @@
               ],
               "properties": {
                 "runs": {
-                  "const": 2107
+                  "const": 3497
                 },
                 "total": {
-                  "const": 2880
+                  "const": 4800
                 }
               }
             }
@@ -577,13 +811,13 @@
           ],
           "properties": {
             "gil_enabled": {
-              "const": 25347
+              "const": 25375
             },
             "free_threaded": {
-              "const": 287241
+              "const": 287315
             },
             "free_to_gil_ratio": {
-              "const": 11.332
+              "const": 11.323
             }
           }
         }
