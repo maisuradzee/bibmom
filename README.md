@@ -1,3 +1,19 @@
+## NOEMA Run89 — SDG 6.3.2 country-row discovery and signed-restore CI audit (2026-11-29)
+
+- **Starting Main:** 50aac5e905fcf09b13c433acd82824d56c5d9231.
+- **Portfolio:** five active streams; 44 Preliminary / 0 Published before this update. No sixth stream added.
+- **NOEMA-2026-009 / Global WASH:** the UN-Water SDG 6.3.2 portal page reports 56% of monitored water bodies with good ambient quality in 2023 and 123 countries/areas reporting in the last five years. Its Georgia row shows overall 92 and groundwater 92; river/open-water cells are blank and the page does not expose numerator, denominator or site count. These are ambient-water indicators, not drinking-water potability, household exposure or utility compliance. The portal snapshot is kept separate from the UN SDG 6 report's approximate “around half” and fixed 2017-2023 reporting count of 124.
+- **API access audit:** WHO/UNICEF JMP documents free JSON/CSV country-year WASH API access; UN-Water documents JSON/XML indicator API with pagination. The live JMP/SDG6 requests timed out or could not resolve in this runtime. No API payload, raw file, byte count or SHA-256 is claimed.
+- **AquaSignal:** no new NEA RAR or NFA water-only sample payload was retrieved. The 2027 monitoring plan's submission, approval and publication states remain separate follow-up checks after the recorded 2026-12-01 deadline.
+- **NOEMA-005:** no new physical CPU benchmark. Existing frozen native/OpenMP results remain single-host or hosted evidence; bare-metal x86-64, physical ARM64, NUMA and DRAM counters remain outstanding.
+- **NOEMA-007:** no new Georgian field data or MHEWS Appendix C country-row join. Privacy-reviewed warning-to-action pilot remains a data/partner blocker.
+- **INFRA-001:** Main moved to 50aac5e905fcf09b13c433acd82824d56c5d9231; PR #429 is a current-Main signed-restore port at head 9ebdc1dbbfd87cf2fcd681f721111f2a8c1584b8 before the Run89 status-regression fix. Its WRP reproduction workflow succeeded, but Quality CI failed two legacy status-sync assertions: expected “not re-read” and “39 open PR” evidence had been overwritten. The fix was pushed to the PR branch at 74934bfcd548485bf0eb32d59877a1254975ceca; rerun status is pending. PR #429 has no submitted reviews; it is not merged. The restore prototype is synthetic/local and does not decrypt ciphertext or prove provider retention, freshness/anti-rollback, key revocation or clean-host recovery.
+- **Governance:** Issue #362 remains open. The last direct Main protection observation was Run88 (protected=false, zero repository rulesets); the connected integration did not re-read protection in Run89. Do not carry Run88's 39-open-PR count forward as current.
+- **Current Main artifact-cleanup workflow:** manual-only dispatch, explicit confirmation, fixed six run IDs, job-scoped actions:write; the cleanup itself was not executed. Full-SHA pinning and independent security review remain outstanding.
+- **Publication boundary:** no raw household/respondent microdata, private utility records, private water samples, exact vulnerable-site coordinates, credentials or private backups added. No Supabase project or other project's database used.
+
+
+
 ## NOEMA Run88 — global WASH discovery and Run87 CPU-thread repeat (2026-11-29)
 
 - **Feature Main after PRs #415 and #417:** `ee21637c1f79563592ee905498610f017ebffc44`; **final Main after status-sync PR #418:** `b77e1bbc596b4b75c27e464733486d9f5033db6e`.
