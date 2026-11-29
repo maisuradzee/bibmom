@@ -2132,7 +2132,8 @@
         "Run a fail-closed cross-level evidence bridge before joining country-level MHEWS capability snapshots to respondent-level warning-action survey aggregates; require country rows, ISO3 keys, identical country-set fingerprint, aligned reference period and hazard scope, explicit denominators, provenance and uncertainty metadata. Passing status is descriptive-only, never causal or individual-level.",
         "Run84: aggregate WRP 2025 WP24181-WP24188 and WP24215 with PROJWT; retain DK/refused in asked denominators; publish country warning estimates only at n>=100 and suppress action estimates below n=100; verify source Git blob SHA-1 and exact UTF-8 byte count; no design-based confidence intervals.",
         "Run91 (2026-11-29): cross-publication review of NEA announcements dated 2025-10-06, 2026-04-02 and 2026-11-25. Record four earlier plans as source-reported prepared and seven further basins as consultation/discussion; do not treat either status as formal approval or operational early-warning performance.",
-        "Close nested system-readiness schema; reconcile station type counts (94+43+13=150) and compute 150/154 as INFERENCE only; retain commissioning, uptime, telemetry and forecast skill as unknown."
+        "Close nested system-readiness schema; reconcile station type counts (94+43+13=150) and compute 150/154 as INFERENCE only; retain commissioning, uptime, telemetry and forecast skill as unknown.",
+        "Run95 (2026-11-29): reconciled UNDP's dated 2025-11-04 story, two undated project pages and the 2026-05-11 community press release. The 143/154 and 150/154 station counts use different taxonomies; the 50-Western-community figure is a prospective target, not a verified completion. Deterministic arithmetic is frozen in NOEMA-2026-061."
       ],
       "sources": [
         {
@@ -2943,6 +2944,15 @@
           "type": "official-project-progress-page",
           "accessed_at": "2026-11-29",
           "note": "Undated project page; not a formal approval instrument."
+        },
+        {
+          "title": "No Longer Afraid of Rain",
+          "publisher": "UNDP Georgia",
+          "publication_date": "2025-11-04",
+          "url": "https://www.undp.org/georgia/stories/flood-protection",
+          "type": "dated-official-project-story",
+          "accessed_at": "2026-11-29",
+          "note": "Reports 143/154 stations (130 hydrometeorological + 13 agrometeorological) and 45 Western communities with planning completed; roll-out planned from autumn 2025."
         }
       ],
       "data_needs": [
@@ -2990,7 +3000,9 @@
         "Download the J-STAGE Data package for Kotani et al. (DOI 10.34474/data.jmsj.29019113) and the full LRF technical report/briefing; verify licence, hashes and study-level tables before reanalysis.",
         "UNDRR/WMO MHEWS 2026 Appendix C actual file bytes and country-level ISO3 rows; approved publication terms and revision metadata.",
         "Privacy-reviewed Georgian aggregate warning-event data and co-designed channel-language-format assessments with representative disability, language and mobile-population organizations.",
-        "Final approved and published versions of all 11 basin plans; basin-specific risk maps/uncertainty and safe-publication boundaries; official forecast triggers, lead times and responsible-agency matrix; response playbooks/drills; privacy-reviewed warning delivery, receipt, comprehension, action-feasibility and verified-action denominators."
+        "Final approved and published versions of all 11 basin plans; basin-specific risk maps/uncertainty and safe-publication boundaries; official forecast triggers, lead times and responsible-agency matrix; response playbooks/drills; privacy-reviewed warning delivery, receipt, comprehension, action-feasibility and verified-action denominators.",
+        "Station-level inventory with stable IDs, category definitions, commissioning state, active dates, uptime, telemetry freshness and QA/QC to reconcile 143/154 and 150/154 source snapshots.",
+        "A dated post-2026-05-31 verification of the 50-Western-community planning target, plus a source-native community milestone register that separates planned, completed, implemented and evaluated measures."
       ],
       "risks": [
         "ოფიციალურ უწყებებთან დუბლირება ან გაფრთხილების წყაროს ავტორიტეტის დაბნევა",
@@ -3046,7 +3058,11 @@
         "The 2025 peer-reviewed accessibility review is U.S.-focused; transferability to Georgia is untested. A minimum cell size of 10 is only an engineering floor and does not alone prevent re-identification.",
         "The accessibility validator checks caller-declared approval booleans but does not cryptographically authenticate reviewers or approval evidence; independent governance remains required.",
         "The 25 November 2026 consultation and earlier risk-validation meeting are planning signals only. They do not establish final plan approval, operational triggers, warning delivery, human receipt, protective action or reduced losses. Exact vulnerable-community locations and non-public risk scores must remain private.",
-        "The 150/154 (97.4%) station ratio is only a reported in-place count; it is not operational readiness. UNDP progress pages are undated and no station-level inventory or uptime is published in the current evidence set."
+        "The 150/154 (97.4%) station ratio is only a reported in-place count; it is not operational readiness. UNDP progress pages are undated and no station-level inventory or uptime is published in the current evidence set.",
+        "UNDP's 2025 and undated station counts use different category taxonomies; the 7-count difference is not a verified installation increase.",
+        "The undated project pages have no visible update date; access date cannot be treated as publication date.",
+        "The May 2026 Western-community target is prospective and no post-deadline completion record was located; absence of a located document is not evidence of failure.",
+        "Projected programme reach of 1.7 million people is not realized reach or measured impact."
       ],
       "blockers": [
         "საქართველოს მოქმედი მუნიციპალური emergency plan-ების და 2026 ICT სისტემის საჯარო data dictionary-ის სრული ვერსიები ჯერ არ არის მოპოვებული",
@@ -3085,8 +3101,8 @@
         "Missing station-level commissioning/uptime/telemetry evidence, approved basin plans, public data-sharing protocol and warning-to-action outcome denominators."
       ],
       "status": "active",
-      "status_detail": "Run84: WRP 2025 Wave 4 country-level warning coverage and ability-to-act aggregates reproduced from the exact public CSV blob. Global 80.0115% warning coverage and 63.7792% able-to-act reproduce the published rounded 80%/64%; 93 countries meet the warning n>=100 base and 55 meet the action n>=100 suppression rule. Georgia base is 99 and is excluded. The MHEWS cross-source join remains blocked pending Appendix C country rows. Run85 (2026-11-29): the same pinned WRP 2025 CSV now regenerates the existing warning/action aggregate and the AquaSignal water-harm aggregate in one exact-head workflow; both JSON outputs match their frozen snapshots. This is cross-format reproducibility of the same survey, not a new sample or a cross-level MHEWS association. MHEWS Appendix C country rows remain required before any country-level join. Run86 (2026-11-29): source review of UNDRR/WMO/IFRC/ITU 2026 mobile-population early-warning guidance, UNDRR's 2023 disability survey and the peer-reviewed 2025 review by Villarreal et al. produced a synthetic-only accessible warning assessment contract. It evaluates channel-language-format cells and keeps human receipt, comprehension and action-feasibility denominators separate; rejects person-level disability/mobility/migration fields, exact coordinates, raw message content, small cells and observed aggregates without controller/privacy approval. PR #411 merged as 0f0ee5fc2c94f28487e473f8386019913265b11a after exact-head Quality CI run 46247427922 (1,255 tests, 1 skipped; site build 0 Published / 39 Preliminary). No Georgian pilot or causal effect is claimed; the 10-record cell floor is not a legal safe harbor. The UNDRR 2023 disability survey records 6,342 responses from 132 countries: 11% awareness of national DRR plans, 14% subnational, 8% saying local plans addressed disability-specific needs and 86% no community-level DRR participation. These are global survey signals, not Georgian estimates or warning-effect measures. Run93: the UNDP source-count arithmetic is 150/154 (97.4%) reported in place, not operational readiness. Appendix C / source-level crosswalk remains separate from station commissioning, uptime, telemetry and warning-to-action evidence. Run94 (2026-11-29): no new authorised event-level warning/after-action dataset or signed final plan for the 11 basins was obtained. The four previously prepared plans and seven-basin consultation evidence remain planning/consultation evidence only; forecast skill, warning delivery/receipt/comprehension/action denominators and human outcomes remain unverified.",
-      "next_step": "Obtain final signed/approved basin plans and public version URLs, validated hazard/risk map metadata, official forecast triggers and authorised event-level warning/after-action records with privacy-approved denominators.",
+      "status_detail": "Run84: WRP 2025 Wave 4 country-level warning coverage and ability-to-act aggregates reproduced from the exact public CSV blob. Global 80.0115% warning coverage and 63.7792% able-to-act reproduce the published rounded 80%/64%; 93 countries meet the warning n>=100 base and 55 meet the action n>=100 suppression rule. Georgia base is 99 and is excluded. The MHEWS cross-source join remains blocked pending Appendix C country rows. Run85 (2026-11-29): the same pinned WRP 2025 CSV now regenerates the existing warning/action aggregate and the AquaSignal water-harm aggregate in one exact-head workflow; both JSON outputs match their frozen snapshots. This is cross-format reproducibility of the same survey, not a new sample or a cross-level MHEWS association. MHEWS Appendix C country rows remain required before any country-level join. Run86 (2026-11-29): source review of UNDRR/WMO/IFRC/ITU 2026 mobile-population early-warning guidance, UNDRR's 2023 disability survey and the peer-reviewed 2025 review by Villarreal et al. produced a synthetic-only accessible warning assessment contract. It evaluates channel-language-format cells and keeps human receipt, comprehension and action-feasibility denominators separate; rejects person-level disability/mobility/migration fields, exact coordinates, raw message content, small cells and observed aggregates without controller/privacy approval. PR #411 merged as 0f0ee5fc2c94f28487e473f8386019913265b11a after exact-head Quality CI run 46247427922 (1,255 tests, 1 skipped; site build 0 Published / 39 Preliminary). No Georgian pilot or causal effect is claimed; the 10-record cell floor is not a legal safe harbor. The UNDRR 2023 disability survey records 6,342 responses from 132 countries: 11% awareness of national DRR plans, 14% subnational, 8% saying local plans addressed disability-specific needs and 86% no community-level DRR participation. These are global survey signals, not Georgian estimates or warning-effect measures. Run93: the UNDP source-count arithmetic is 150/154 (97.4%) reported in place, not operational readiness. Appendix C / source-level crosswalk remains separate from station commissioning, uptime, telemetry and warning-to-action evidence. Run95: reconciled source-specific UNDP station/community progress snapshots and reproduced only their arithmetic; current commissioning, uptime, telemetry, forecast skill and post-May community completion remain unverified. The MHEWS Appendix C country-level data and dated post-deadline community completion evidence remain outstanding; this is a source crosswalk, not a new sample.",
+      "next_step": "Obtain a dated, station-level inventory and formal commissioning/uptime/telemetry evidence; obtain a post-2026-05-31 community milestone update and the approved 11-basin plans; then measure warning delivery, human receipt, comprehension, feasible protective action and outcomes with explicit denominators.",
       "success_metrics": [
         "გაფრთხილების მიღწევის, სწორად გაგებისა და feasible action-ის წილი",
         "alert-to-acknowledgement და alert-to-action დრო",
@@ -3135,7 +3151,10 @@
         "Cross-source join remains blocked unless both inputs provide country-level rows, verified ISO3 keys, identical country-set fingerprints, aligned reference periods and hazard scopes, explicit denominators, provenance and uncertainty methods.",
         "Run84 reproduced WRP global 80.0115% warning coverage and 63.7792% ability-to-act; 93 country warning bases and 55 action bases meet the n>=100 rule; Georgia is excluded at n=99.",
         "Accessibility results are reported per channel-language-format cell with separate human-receipt, comprehension and action-feasibility denominators; no pooling or causal claim is allowed.",
-        "Observed accessibility aggregates require data-controller and independent privacy-review approval; endpoint delivery is never labelled human receipt."
+        "Observed accessibility aggregates require data-controller and independent privacy-review approval; endpoint delivery is never labelled human receipt.",
+        "Station placement ratios are source-specific arithmetic only; taxonomy differences and undated pages are retained, not silently reconciled.",
+        "The 50-Western-community May 2026 target is not marked complete without dated post-deadline evidence.",
+        "Every readiness metric distinguishes installed, commissioned, transmitting, quality-controlled, forecast-validated, warning-delivered and action-evaluated states."
       ],
       "last_reviewed": "2026-11-29"
     },
