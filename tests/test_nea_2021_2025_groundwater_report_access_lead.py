@@ -135,7 +135,7 @@ class HistoricalBaselineAndGeorgianLegalCrosswalkTests(unittest.TestCase):
         self.assertIsNone(source["archive_sha256"])
         self.assertFalse(source["archive_contents_inspected"])
         self.assertTrue(
-            any("not proof" in item for item in self.record["interpretation_limits"])
+            any("not proof" in item["note"] for item in source["retrieval_observations"])
         )
 
 
