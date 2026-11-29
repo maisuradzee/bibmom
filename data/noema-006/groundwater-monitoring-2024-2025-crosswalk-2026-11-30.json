@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-068",
+  "snapshot_date": "2026-11-30",
+  "evidence_status": "preliminary",
+  "scope": "Public aggregate metadata for Georgia groundwater monitoring; no station-level or sample-level records.",
+  "sources": [
+    {
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "title": "Georgia government summary report submitted under the Protocol reporting portal",
+      "publisher": "Government of Georgia / UNECE-WHO reporting portal",
+      "publication_date": "2025-04-01",
+      "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
+      "reference": "PDF pages 41–42; groundwater source-water section",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "source_id": "MEPA_ANNUAL_REPORT_2025",
+      "title": "Annual Report 2025",
+      "publisher": "Ministry of Environmental Protection and Agriculture of Georgia",
+      "publication_date": "undated",
+      "url": "https://mepa.gov.ge/En/Files/ViewFile/55533",
+      "reference": "PDF page 43; National Environmental Agency groundwater monitoring summary",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "source_id": "NEA_GROUNDWATER_REPORT_NOTICE_2026",
+      "title": "2021–2025 groundwater monitoring report and nitrate field methodology prepared",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-11-26",
+      "url": "https://www.nea.gov.ge/Ge/News/3461",
+      "reference": "Official notice and linked RAR archive",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "source_id": "DECREE_447_2026",
+      "title": "Approval of the procedure for planning and implementing water-resources monitoring",
+      "publisher": "Government of Georgia",
+      "publication_date": "2026-09-15",
+      "url": "https://www.matsne.gov.ge/ka/document/view/7000572",
+      "reference": "Article 3(2)(a), Article 4 and Article 6",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "source_id": "UNECE_PROTOCOL_STATUS_2025",
+      "title": "Status of ratification of the Protocol on Water and Health — note by the secretariat",
+      "publisher": "UNECE / WHO Europe",
+      "publication_date": "2025-11-05",
+      "url": "https://unece.org/sites/default/files/2025-09/INF.3%20Status%20of%20Ratification%20MOP7_rev.pdf",
+      "reference": "MOP7/WH/2025/INF.3, Annex, Georgia row; status as of 2025-09-30",
+      "accessed_at": "2026-11-30"
+    }
+  ],
+  "metrics": [
+    {
+      "metric_id": "gw_assessed_points_2024",
+      "value": 72,
+      "unit": "water_points",
+      "period": "2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Points at which quantitative and qualitative groundwater characteristics were assessed.",
+      "denominator_scope": "reported assessment points",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "not_applicable",
+      "positive_detection_count": null,
+      "notes": [
+        "The same paragraph separately lists 66 wells and 8 springs; the source does not state that these components are disjoint or reconcile their sum to 72."
+      ]
+    },
+    {
+      "metric_id": "gw_wells_2024",
+      "value": 66,
+      "unit": "wells",
+      "period": "2022-2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Wells listed as a component of the groundwater assessment description.",
+      "denominator_scope": "reported well component",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "Do not add to the spring count as a unique-point total without a source crosswalk."
+      ]
+    },
+    {
+      "metric_id": "gw_springs_2024",
+      "value": 8,
+      "unit": "springs",
+      "period": "2022-2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Springs listed as a component of the groundwater assessment description.",
+      "denominator_scope": "reported spring component",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "Do not add to the well count as a unique-point total without a source crosswalk."
+      ]
+    },
+    {
+      "metric_id": "gw_lab_samples_2024",
+      "value": 394,
+      "unit": "laboratory_samples",
+      "period": "2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Samples reported as taken from 72 hydrogeological monitoring points for laboratory analysis.",
+      "denominator_scope": "reported groundwater monitoring samples",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "The source lists analytical category counts summing to 394 but does not define whether categories are mutually exclusive sample records or overlapping analysis groups."
+      ]
+    },
+    {
+      "metric_id": "gw_chemical_category_2024",
+      "value": 142,
+      "unit": "reported_category_count",
+      "period": "2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Reported chemical-analysis category count within the 394-sample statement.",
+      "denominator_scope": "analysis category",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "Not a separately verified unique-sample count."
+      ]
+    },
+    {
+      "metric_id": "gw_microbiological_category_2024",
+      "value": 137,
+      "unit": "reported_category_count",
+      "period": "2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Reported microbiological-analysis category count within the 394-sample statement.",
+      "denominator_scope": "analysis category",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "Not a separately verified unique-sample count."
+      ]
+    },
+    {
+      "metric_id": "gw_heavy_metals_category_2024",
+      "value": 100,
+      "unit": "reported_category_count",
+      "period": "2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Reported heavy-metals analysis category count within the 394-sample statement.",
+      "denominator_scope": "analysis category",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "Not a separately verified unique-sample count."
+      ]
+    },
+    {
+      "metric_id": "gw_petroleum_category_2024",
+      "value": 15,
+      "unit": "reported_category_count",
+      "period": "2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Reported petroleum-products analysis category count within the 394-sample statement.",
+      "denominator_scope": "analysis category",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "Not a separately verified unique-sample count."
+      ]
+    },
+    {
+      "metric_id": "gw_nitrate_fieldwork_points_2024",
+      "value": 42,
+      "unit": "nitrate_fieldwork_points",
+      "period": "2024",
+      "source_id": "GEORGIA_2025_PROTOCOL_SUMMARY",
+      "source_locator": "PDF p.42",
+      "definition": "Points at which first field studies were conducted to identify groundwater contaminated with nitrates or at risk of contamination.",
+      "denominator_scope": "nitrate-risk field-study points",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "not_applicable",
+      "positive_detection_count": null,
+      "notes": [
+        "The report does not state that all 42 points were positive detections."
+      ]
+    },
+    {
+      "metric_id": "gw_network_stations_2025",
+      "value": 72,
+      "unit": "stations",
+      "period": "2025",
+      "source_id": "MEPA_ANNUAL_REPORT_2025",
+      "source_locator": "PDF p.43",
+      "definition": "Existing groundwater monitoring network described as comprising 72 stations before extension.",
+      "denominator_scope": "reported groundwater monitoring network stations",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "not_applicable",
+      "positive_detection_count": null,
+      "notes": [
+        "The same sentence says the network was extended with two new automatic stations; no station-to-water-point identity crosswalk is supplied."
+      ]
+    },
+    {
+      "metric_id": "gw_new_automatic_stations_2025",
+      "value": 2,
+      "unit": "automatic_stations",
+      "period": "2025",
+      "source_id": "MEPA_ANNUAL_REPORT_2025",
+      "source_locator": "PDF p.43",
+      "definition": "New automatic stations added to the existing groundwater monitoring network.",
+      "denominator_scope": "network extension",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "not_applicable",
+      "positive_detection_count": null,
+      "notes": [
+        "The report does not state whether these two stations correspond one-to-one with any of the 74 laboratory water points."
+      ]
+    },
+    {
+      "metric_id": "gw_lab_samples_2025",
+      "value": 681,
+      "unit": "laboratory_samples",
+      "period": "2025",
+      "source_id": "MEPA_ANNUAL_REPORT_2025",
+      "source_locator": "PDF p.43",
+      "definition": "Groundwater samples collected for laboratory analysis.",
+      "denominator_scope": "reported groundwater laboratory samples",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "unknown",
+      "positive_detection_count": null,
+      "notes": [
+        "The annual report does not provide the 2024 category breakdown or a sample-event definition sufficient for cross-year rate calculation."
+      ]
+    },
+    {
+      "metric_id": "gw_lab_water_points_2025",
+      "value": 74,
+      "unit": "water_points",
+      "period": "2025",
+      "source_id": "MEPA_ANNUAL_REPORT_2025",
+      "source_locator": "PDF p.43",
+      "definition": "Water points from which 2025 groundwater samples were collected for laboratory analysis.",
+      "denominator_scope": "reported laboratory-sampling points",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "not_applicable",
+      "positive_detection_count": null,
+      "notes": [
+        "Numerically equals 72 + 2, but the report does not establish that network stations and laboratory water points are the same entities."
+      ]
+    },
+    {
+      "metric_id": "gw_nitrate_primary_data_points_2025",
+      "value": 50,
+      "unit": "nitrate_fieldwork_points",
+      "period": "2025",
+      "source_id": "MEPA_ANNUAL_REPORT_2025",
+      "source_locator": "PDF p.43",
+      "definition": "Water points at which primary nitrate-content data were collected in 2025.",
+      "denominator_scope": "nitrate primary-data points",
+      "sampling_frame_id": null,
+      "method_version": null,
+      "category_exclusivity": "not_applicable",
+      "positive_detection_count": null,
+      "notes": [
+        "No count of confirmed positive nitrate detections is supplied in this annual-report passage."
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "2024_assessed_points_vs_2025_lab_points",
+      "left_metric_id": "gw_assessed_points_2024",
+      "right_metric_id": "gw_lab_water_points_2025",
+      "status": "not_comparable",
+      "reasons": [
+        "The 2024 figure describes quantitative/qualitative assessment points; the 2025 figure describes points sampled for laboratory analysis. A shared metric definition and point identity crosswalk are not supplied."
+      ],
+      "allowed_statement": "Cite both source-reported counts separately; do not calculate a point-network growth rate or unique-site delta."
+    },
+    {
+      "comparison_id": "2025_network_stations_vs_lab_points",
+      "left_metric_id": "gw_network_stations_2025",
+      "right_metric_id": "gw_lab_water_points_2025",
+      "status": "not_assessable",
+      "reasons": [
+        "The 2025 report separately states 72 network stations plus two new automatic stations and 74 laboratory water points, but does not provide station-to-point identifiers or a one-to-one mapping."
+      ],
+      "allowed_statement": "The arithmetic 72 + 2 = 74 is not evidence that the 74 laboratory points are exactly the 74 stations."
+    },
+    {
+      "comparison_id": "2024_vs_2025_lab_sample_totals",
+      "left_metric_id": "gw_lab_samples_2024",
+      "right_metric_id": "gw_lab_samples_2025",
+      "status": "not_assessable",
+      "reasons": [
+        "The 2024 report includes analysis-category counts whose exclusivity and sample-event semantics are not defined; the 2025 report gives an aggregate sample count without a harmonized sampling frame, event definition or method/version."
+      ],
+      "allowed_statement": "Do not calculate a year-over-year sample growth percentage."
+    },
+    {
+      "comparison_id": "2024_vs_2025_nitrate_fieldwork_points",
+      "left_metric_id": "gw_nitrate_fieldwork_points_2024",
+      "right_metric_id": "gw_nitrate_primary_data_points_2025",
+      "status": "not_assessable",
+      "reasons": [
+        "The 2024 source describes first field studies to identify contamination or risk; the 2025 source describes primary nitrate data collection. Method version, site overlap and eligibility frame are not supplied."
+      ],
+      "allowed_statement": "Do not describe 42 to 50 as an increase in confirmed contaminated sites or as a comparable coverage trend."
+    }
+  ],
+  "arithmetic_checks": [
+    {
+      "check_id": "2024_well_spring_component_sum",
+      "expression": "66 + 8",
+      "result": 74,
+      "status": "arithmetic_only",
+      "limitation": "The source reports 72 assessed points and does not state that wells and springs are disjoint or that the component counts are additive."
+    },
+    {
+      "check_id": "2025_station_extension_sum",
+      "expression": "72 + 2",
+      "result": 74,
+      "status": "arithmetic_only",
+      "limitation": "The report separately states 74 laboratory water points; no one-to-one station-to-water-point mapping is provided."
+    },
+    {
+      "check_id": "2024_analysis_category_sum",
+      "expression": "142 + 137 + 100 + 15",
+      "result": 394,
+      "status": "arithmetic_only",
+      "limitation": "The listed categories sum to the reported 394, but the source does not define category exclusivity or sample identity."
+    }
+  ],
+  "milestones": [
+    {
+      "milestone_id": "2027_annual_monitoring_plan_submission",
+      "due_date": "2026-12-01",
+      "as_of": "2026-11-30",
+      "status": "upcoming",
+      "source_id": "DECREE_447_2026",
+      "notes": [
+        "Decree No.447 Article 3(2)(a) requires NEA to submit the annual plan to the Minister for approval by 1 December.",
+        "No public submission receipt or plan document was located in the reviewed pages before the deadline; this is not evidence of non-submission."
+      ]
+    }
+  ],
+  "limitations": [
+    "The online reporting portal metadata labels the submission field 'Party: Georgia', but the report's own executive summary explicitly states 'Georgia is not a party to the Protocol'; UNECE's official MOP7 ratification-status note as of 2025-09-30 records Georgia's 1999-06-17 signature and no ratification/accession. Treat this as a government submission, not formal Party compliance reporting.",
+    "The 2024 source does not reconcile 72 assessed points with 66 wells and 8 springs or state whether the component counts overlap.",
+    "The 2024 analysis-category counts may overlap; the source does not define mutually exclusive sample identities.",
+    "The 2025 annual report does not provide a station-to-water-point crosswalk, sample-event definition, full nitrate method/version or the 2024-equivalent analysis-category breakdown.",
+    "The 2025 NEA report and field-methodology RAR linked from the 2026-11-26 notice was not retrieved; no archive hash, contents, data dictionary or reuse terms are claimed.",
+    "No positive nitrate detection count, concentration distribution, prevalence, potability or legal-compliance result is reported by this snapshot.",
+    "Source PDFs were read through public web text extraction; raw source bytes were not downloaded by this run, so no source-file SHA-256 is claimed."
+  ],
+  "data_needs": [
+    "Versioned NEA data dictionary with stable pseudonymous station, water-point and sample-event identifiers.",
+    "Crosswalk between network stations, automatic stations, laboratory water points and nitrate field-study points.",
+    "Sampling-frame and denominator definitions for each year and programme.",
+    "Sample-event and analysis-category semantics, including whether categories are mutually exclusive or overlapping.",
+    "Field methodology version, analytical method, laboratory, QA/QC, detection and quantification limits.",
+    "Report delivery/acceptance evidence, report SHA-256 and explicit reuse terms before ingesting the linked 2021–2025 RAR."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "exact_site_coordinates_included": false,
+    "raw_sample_records_included": false,
+    "well_owner_identifiers_included": false
+  }
+}
