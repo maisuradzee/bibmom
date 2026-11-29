@@ -21,10 +21,13 @@ class Infra001Run103Pr429AuditTests(unittest.TestCase):
 
     def test_current_main_comparison_is_exact_and_diverged(self):
         pr = self.snapshot["pull_request"]
-        self.assertEqual(self.snapshot["main_sha"], "8909810806593c7c0234242ae8ce7f880a8c2194")
+        self.assertEqual(self.snapshot["main_sha"], "b7733454a6bf963263e530b233206d780749c877")
         self.assertEqual(pr["head_sha"], "0b2116c3c6109b398ac5ee450e8ae32dd79c5039")
         self.assertEqual(pr["merge_base_sha"], "50aac5e905fcf09b13c433acd82824d56c5d9231")
-        self.assertEqual((pr["ahead_by"], pr["behind_by"]), (14, 399))
+        self.assertEqual((pr["ahead_by"], pr["behind_by"]), (14, 406))
+        previous = self.snapshot["previous_comparisons"][0]
+        self.assertEqual(previous["main_sha"], "8909810806593c7c0234242ae8ce7f880a8c2194")
+        self.assertEqual((previous["ahead_by"], previous["behind_by"]), (14, 399))
         self.assertEqual(pr["comparison_status"], "diverged")
         self.assertFalse(pr["mergeable"])
         self.assertEqual(pr["submitted_review_count"], 0)
