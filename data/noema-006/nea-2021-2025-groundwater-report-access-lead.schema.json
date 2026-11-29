@@ -45,7 +45,8 @@
         "archive_sha256",
         "archive_contents_inspected",
         "reuse_terms_status",
-        "accessed_at"
+        "accessed_at",
+        "retrieval_observations"
       ],
       "properties": {
         "publisher": {
@@ -86,6 +87,56 @@
         },
         "accessed_at": {
           "const": "2026-11-28"
+        },
+        "retrieval_observations": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "attempt_id",
+              "date",
+              "target_url",
+              "result",
+              "reader_content_type",
+              "note"
+            ],
+            "properties": {
+              "attempt_id": {
+                "enum": [
+                  "announcement_html",
+                  "archive_reader",
+                  "archive_download"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "target_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "result": {
+                "enum": [
+                  "retrieved",
+                  "reader_rejected_binary_content_type",
+                  "download_failed_without_transport_metadata"
+                ]
+              },
+              "reader_content_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 40
+              }
+            }
+          }
         }
       }
     },
