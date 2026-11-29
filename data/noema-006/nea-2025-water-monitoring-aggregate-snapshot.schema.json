@@ -282,7 +282,7 @@
                     "type": "integer",
                     "minimum": 0
                   },
-                  "household_wells": {
+                  "control_wells": {
                     "type": "integer",
                     "minimum": 0
                   }
@@ -298,14 +298,14 @@
             "final_vulnerable_zone_designation_in_this_report": {
               "const": false
             },
-            "household_wells": {
+            "control_wells": {
               "type": "integer",
               "minimum": 0
             },
-            "source_term_household_well": {
+            "source_term_control_well": {
               "const": "საყოფაცხოვრებო ჭა"
             },
-            "household_well_translation": {
+            "control_well_translation": {
               "const": "household well"
             }
           }
