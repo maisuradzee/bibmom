@@ -93,9 +93,9 @@ def summarize(raw: dict) -> dict:
 def run(root: Path, source_commit: str) -> dict:
     src = root / "noema005_kahan_state_run97.c"
     binary = root / "noema005_kahan_state_run97"
-    raw_path = root / "noema005_kahan-state-raw.json.gz"
-    summary_path = root / "noema005_kahan-state-summary.json"
-    manifest_path = root / "noema005_kahan-state-manifest.json"
+    raw_path = root / "run97-kahan-state-raw-2026-11-29.json.gz"
+    summary_path = root / "run97-kahan-state-summary-2026-11-29.json"
+    manifest_path = root / "run97-kahan-state-manifest-2026-11-29.json"
     compile_cmd = ["gcc", *FLAGS, str(src), "-lm", "-o", str(binary)]
     subprocess.run(compile_cmd, check=True, capture_output=True, text=True)
     output = subprocess.run([str(binary)], check=True, capture_output=True, text=True).stdout
