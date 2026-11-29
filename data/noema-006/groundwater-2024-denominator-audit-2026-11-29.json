@@ -104,10 +104,12 @@
     "2025_submission": {
       "submitted_date": "2025-04-01",
       "report_label": "Georgia (6th cycle)",
-      "basis": "voluntary_non_party_summary_submission",
+      "basis": "non_party_summary_submission",
       "report_states_not_party": true,
       "report_states_protocol_targets_not_set": true,
-      "formal_party_compliance_inferred": false
+      "formal_party_compliance_inferred": false,
+      "protocol_party_reporting_obligation_applies": false,
+      "invitation_basis": "not_stated"
     },
     "source": {
       "publisher": "United Nations Treaty Collection",
@@ -116,6 +118,6 @@
       "accessed_at": "2026-11-30",
       "locator": "Participant table, Georgia row; signature shown, ratification/accession column blank"
     },
-    "interpretation": "The 2025 sixth-cycle-labelled document is a government-submitted summary from a non-Party, not evidence of formal Party compliance or Protocol target implementation. Domestic Georgian water-monitoring obligations remain separate and continue to arise from national legislation."
+    "interpretation": "The 2025 sixth-cycle-labelled document is a government-submitted summary from a non-Party, not evidence of formal Party compliance or Protocol target implementation. The reviewed sources do not state whether the non-Party submission was solicited, so it is not labelled voluntary. Domestic Georgian water-monitoring obligations remain separate and continue to arise from national legislation."
   }
 }
