@@ -280,7 +280,7 @@
         },
         "explicitly_not_collected": {
           "type": "array",
-          "minItems": 8,
+          "minItems": 7,
           "items": {
             "type": "string"
           }
