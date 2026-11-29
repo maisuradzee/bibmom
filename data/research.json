@@ -4612,7 +4612,7 @@
       "title": "NOEMA-005 — five 30-repeat ARM64 real-thread batches: exactness and speedup stability",
       "date": "2026-11-29",
       "category": "numerical analysis / parallel computing",
-      "summary": "Five successful four-cell hosted ARM64 batches (Runs 64, 65, 66, 74 and 76) produced 38,400 threaded and 3,600 serial-baseline measurements. Neumaier (sum, compensation) state matched the exact rational reference in 9,600/9,600 runs; naive scalar partials matched 0/9,600, while scalar Neumaier and worker-local math.fsum partials each matched 8,400/9,600. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0, so no general wall-time speedup is supported. Free-threaded CPU/wall ratios above 1.05 indicate concurrent CPU use in this workload, not a wall-time benefit.",
+      "summary": "Five successful four-cell hosted ARM64 batches (Runs 64, 65, 66, 74 and 76) produced 38,400 threaded and 3,600 serial-baseline measurements. Neumaier (sum, compensation) state matched the exact rational reference in 9,600/9,600 runs; naive scalar partials matched 0/9,600, while scalar Neumaier and worker-local math.fsum partials each matched 8,400/9,600. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0, so no general wall-time speedup is supported. Free-threaded CPU/wall ratios above 1.05 indicate concurrent CPU use in this workload, not a wall-time benefit. Run95 independently re-downloaded all 20 ZIPs and embedded reports, matched every byte count and SHA-256 to the manifest, and recomputed the aggregate from the 20 reports.",
       "file": "research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md",
       "status": "preliminary",
       "version": "1.1",
@@ -4723,7 +4723,8 @@
         "exact_reference": "Rational sum of the input binary64 values, rounded once to binary64.",
         "measurements": "perf_counter_ns wall time; process_time_ns process CPU; tracemalloc peak delta for traced Python allocations.",
         "reproduction": "Twenty public GitHub Actions artifact ZIPs and their sanitized JSON reports were downloaded and byte-count/SHA-256 verified. The repository includes an artifact-based reproducer and frozen aggregate tests.",
-        "evidence_boundary": "Hosted ARM64 measurements only. No bare-metal host, cache/DRAM hardware counters or independent external implementation was used."
+        "evidence_boundary": "Hosted ARM64 measurements only. No bare-metal host, cache/DRAM hardware counters or independent external implementation was used.",
+        "run95_independent_verification": "All 20 artifact ZIPs from runs 64,65,66,74,76 and all 20 embedded sanitized JSON reports were independently downloaded, byte-count checked and SHA-256 checked against the manifest. Aggregate recomputed from actual report contents: 38,400 threaded, 3,600 serial, 9,600/9,600 Neumaier-state exact, 0/9,600 naive, 8,400/9,600 scalar Neumaier, 8,400/9,600 worker-local math.fsum, 25/320 medians >1 and 19/20 run/cell medians <1."
       },
       "limitations": [
         "Synthetic deterministic cancellation workload; not representative of every production numerical distribution.",
@@ -4736,6 +4737,78 @@
         "Run75 failed because the workflow passed an expected-repetition CLI argument to an older validator interface; it is excluded. The validator was fixed and Run76 passed.",
         "Raw GitHub Actions artifacts expire 2026-12-29; hashes and links are preserved, but raw per-repetition JSON is not committed.",
         "No independent external review has been performed; the record remains Preliminary."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-061",
+      "title": "Georgia MHEWS — station and community progress source reconciliation",
+      "date": "2026-11-29",
+      "category": "multi-hazard early warning / infrastructure readiness / evidence reconciliation",
+      "summary": "Reconciles UNDP's dated 2025 story (143/154 stations; 130 hydrometeorological + 13 agrometeorological) with undated project pages (150/154; 94 meteorological + 43 hydrometeorological + 13 agrometeorological) and a 2026-05-11 prospective target for 50 Western communities by end-May. The arithmetic is reproducible, but the differing taxonomy and undated page prevent a verified installation trend; the May target is not proof of completion. Commissioning, uptime, telemetry, forecast skill and protective outcomes remain unknown.",
+      "file": "research/preprints/NOEMA-2026-061-georgia-mhews-progress-reconciliation-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "No Longer Afraid of Rain",
+          "authors": [
+            "Ira Sulava",
+            "Mari Gvritishvili"
+          ],
+          "citation": "UNDP Georgia, 2025-11-04, lines 155–166.",
+          "url": "https://www.undp.org/georgia/stories/flood-protection",
+          "type": "dated_official_project_story",
+          "publication_date": "2025-11-04",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Reducing the risk of climate-driven disasters in Georgia",
+          "authors": [
+            "United Nations Development Programme, Georgia"
+          ],
+          "citation": "UNDP Georgia official project page, lines 54–70; page-level publication/update date not exposed.",
+          "url": "https://www.undp.org/georgia/projects/climate-change-disasters",
+          "type": "official_undated_project_progress_page",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+          "authors": [
+            "United Nations Development Programme, Georgia"
+          ],
+          "citation": "UNDP Georgia official MHEWS project page, lines 35–38 and 54–65; projected beneficiary statement and station status.",
+          "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+          "type": "official_undated_project_page",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Georgia Scales Up Climate Resilience in 100 Communities",
+          "authors": [
+            "United Nations Development Programme, Georgia"
+          ],
+          "citation": "UNDP Georgia press release, 2026-05-11, lines 38–50.",
+          "url": "https://www.undp.org/georgia/press-releases/climate-resilience",
+          "type": "dated_official_press_release",
+          "publication_date": "2026-05-11",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "extraction": "Source-specific station and community claims were transcribed from the four official UNDP pages, preserving publication_date='undated' where no date is displayed.",
+        "arithmetic": "scripts/reproduce_noema007_mhews_progress.py checks category sums and computes each source-specific placement share against the source-reported 154 planned stations.",
+        "comparability": "The 2025 and undated station category taxonomies are not assumed equivalent; no station-level join or trend estimate is made.",
+        "community_milestones": "The 2026-05-11 western-community figure is stored as a prospective target, not an observed completion."
+      },
+      "limitations": [
+        "All sources belong to the same UNDP programme/reporting family and are not independent external audits.",
+        "The 2025 and undated station taxonomies differ and no station identifiers or revision history are published.",
+        "The undated project page has no visible publication/update date.",
+        "No post-2026-05-31 proof of the 50-Western-community target was located; absence of a located document does not prove the target was missed.",
+        "No commissioning, uptime, telemetry, quality-control or forecast-skill records were obtained.",
+        "The 1.7 million / 40% beneficiary figure is projected reach, not realized impact.",
+        "No end-to-end warning delivery, human receipt, comprehension, protective-action or outcome denominators were obtained."
       ]
     }
   ]

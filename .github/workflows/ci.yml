@@ -67,6 +67,12 @@ jobs:
           test -f data/noema-007/warning-accessibility-assessment-synthetic.json
           test -f noema_core/warning_accessibility.py
           test -f tests/test_noema007_warning_accessibility.py
+          test -f tests/test_run95_status_sync.py
+          test -f data/noema-007/georgia-mhews-progress-reconciliation-2026-11-29.json
+          test -f data/noema-007/georgia-mhews-progress-reconciliation.schema.json
+          test -f scripts/reproduce_noema007_mhews_progress.py
+          test -f tests/test_noema007_mhews_progress_reconciliation.py
+          test -f research/preprints/NOEMA-2026-061-georgia-mhews-progress-reconciliation-2026-11-29.md
           test -f research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md
           test -f tests/test_run85_status_sync.py
           test -f data/noema-005/threaded-artifact-provenance-audit-2026-11-26.json
@@ -397,6 +403,12 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_noema005_arm64_30_repeat.py' -v
       - name: Test NOEMA-007 Georgia station-readiness evidence contract
         run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_readiness_contract.py' -v
+      - name: Reproduce Georgia MHEWS source arithmetic
+        run: python scripts/reproduce_noema007_mhews_progress.py --check
+      - name: Test Georgia MHEWS progress reconciliation
+        run: python -m unittest discover -s tests -p 'test_noema007_mhews_progress_reconciliation.py' -v
+      - name: Test Run95 status synchronization
+        run: python -m unittest discover -s tests -p 'test_run95_status_sync.py' -v
       - name: Test Run93 status synchronization
         run: python -m unittest discover -s tests -p 'test_run93_status_sync.py' -v
       - name: Validate NOEMA-005 2026-11-26 threaded rerun summary
