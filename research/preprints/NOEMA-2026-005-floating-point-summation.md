@@ -528,3 +528,8 @@ The full audit and exact digest references are in [the Run 55 artifact reproduct
 **NEXT TEST:** controlled physical x86-64 and ARM64 systems, at least 20 measured repetitions per configuration, representative numerical workloads, RSS/native allocation, DRAM bandwidth and CPU-frequency/context-switch counters.
 
 **NOEMA status remains preliminary; no Published status is claimed.**
+
+
+## Run81 — OpenMP scheduling and full-state merge order (2026-11-29)
+
+See [NOEMA-2026-041](NOEMA-2026-041-run81-openmp-scheduling-tree-merge-2026-11-29.md). The native C/OpenMP Run81 protocol tested static/dynamic schedules, 4096/65536 chunks, serial/pairwise full-Neumaier-state merge and 1/2/4 workers on two deterministic cancellation layouts. All 192 measured rows were exact. Four-vs-one median speedup was 3.412× across 16 matched comparisons; dynamic scheduling was faster in 3/8 four-worker comparisons (median dynamic/static ratio 1.073); pairwise tree versus serial state merge was effectively tied (median ratio 1.002). The run used one managed KVM x86-64 guest with five visible CPUs and a four-CPU quota. Timing is descriptive; no bare-metal, independent-host, physical ARM64 or DRAM-counter evidence is claimed.
