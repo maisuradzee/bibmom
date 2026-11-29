@@ -42,10 +42,14 @@ class WarningAccessibilityAssessmentTests(unittest.TestCase):
         self.assertEqual(first["action_feasibility"]["denominator"], 90)
         self.assertEqual(first["action_feasibility"]["denominator_unit"], "respondents_assessed_for_action_feasibility")
 
-    def test_person_level_or_sensitive_attributes_are_rejected(self):
+    def test_person_level_or_sensitive_attributes_are_rejected_at_all_levels(self):
         record = copy.deepcopy(self.record)
         record["person_name"] = "not allowed"
-        with self.assertRaisesRegex(WarningAccessibilityValidationError, "unapproved top-level fields"):
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "unapproved"):
+            validate_warning_accessibility_record(record)
+        record = copy.deepcopy(self.record)
+        record["cells"][0]["person_name"] = "not allowed"
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "cell 0 fields"):
             validate_warning_accessibility_record(record)
         record = copy.deepcopy(self.record)
         record["privacy"]["disability_or_mobility_status_included"] = True
@@ -97,6 +101,12 @@ class WarningAccessibilityAssessmentTests(unittest.TestCase):
         record = copy.deepcopy(self.record)
         record["event"]["action_deadline_utc"] = "2026-11-25T07:00:00Z"
         with self.assertRaisesRegex(WarningAccessibilityValidationError, "cannot precede"):
+            validate_warning_accessibility_record(record)
+
+    def test_source_url_rejects_credentials(self):
+        record = copy.deepcopy(self.record)
+        record["event"]["source_url"] = "https://user:password@example.org/warning"
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "without user-info credentials"):
             validate_warning_accessibility_record(record)
 
     def test_endpoint_delivery_is_not_treated_as_human_receipt(self):
