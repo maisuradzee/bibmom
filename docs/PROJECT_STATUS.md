@@ -2,7 +2,7 @@
 
 **AquaSignal / NOEMA-2026-006**
 - UN Treaty Collection read-back: Georgia signed the Protocol on Water and Health on 1999-06-17; no ratification/accession is recorded as of 2026-10-19.
-- The 2025 “6th cycle” summary explicitly says Georgia was not a Party and had not set Protocol targets. It is treated as a voluntary non-Party self-report, not formal Party compliance.
+- The 2025 “6th cycle” summary explicitly says Georgia was not a Party and had not set Protocol targets. It is treated as a non-Party self-report, not formal Party compliance.
 - The 72 vs 66+8 groundwater count difference remains unresolved; 42 nitrate fieldwork points are not positive detections.
 - Decree 424 and NEA's household-well notice are cross-referenced; mechanically drilled domestic boreholes deeper than 20 m remain a clarification item.
 - The 2027 annual water-monitoring plan submission deadline is 2026-12-01. The 2026-11-30 public-page check did not locate a plan or receipt; no non-submission or breach finding is made.
