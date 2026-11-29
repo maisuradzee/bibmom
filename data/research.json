@@ -5500,6 +5500,54 @@
         "Fraction reference and prototype share Python's final Fraction-to-float conversion.",
         "Accepts finite built-in floats only on a binary64 runtime; exact zero is canonicalised to +0.0 and overflow raises OverflowError."
       ]
+    },
+    {
+      "id": "NOEMA-2026-074",
+      "title": "NOEMA-005-ის native 40-limb binary64 აკუმულატორის სტატიკური დიაპაზონის მტკიცება",
+      "date": "2026-11-30",
+      "category": "რიცხვითი სიზუსტე, პარალელური reduction და overflow-ის უსაფრთხოება",
+      "summary": "არსებული C/OpenMP 40-ლიმბიანი signed accumulator-ის წყაროს მიხედვით დადგინდა, რომ მიმდინარე benchmark-ის 10^12 repeat-count და 3 მნიშვნელობა თითო repeat-ზე შეზღუდვის პირობებში ნებისმიერი finite binary64 ჯამის აბსოლუტური მნიშვნელობა 2^2140-ზე ნაკლებია, მაშინ როცა signed ზღვარი 2^2559-ია — მინიმუმ 419 ბიტის headroom. ეს სტატიკური მტკიცებაა და არა CPU benchmark.",
+      "file": "research/preprints/NOEMA-2026-074-noema005-native-accumulator-range-proof-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "NOEMA native accumulator benchmark source",
+          "authors": [
+            "NOEMA research repository"
+          ],
+          "citation": "scripts/noema005_native_accumulator_benchmark.c; pinned blob SHA 6273bf5651a8ba7df0ca70eb1848c296fe2811c3.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/main/scripts/noema005_native_accumulator_benchmark.c",
+          "type": "repository_source_code",
+          "publication_date": "2026-11-30",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Python Floating-Point Objects — as_integer_ratio",
+          "authors": [
+            "Python Software Foundation"
+          ],
+          "citation": "Python documentation for exact binary floating-point ratio representation.",
+          "url": "https://docs.python.org/3/library/stdtypes.html#float.as_integer_ratio",
+          "type": "official_technical_documentation",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "source_inspection": "Inspected the pinned C source for EXACT_LIMBS, signed representation, finite-input rejection, overflow checks, rounding and repeat-count cap.",
+        "arithmetic": "Recomputed maximum finite binary64 integer magnitude on the 2^-1074 lattice and multiplied by the maximum benchmark element count using arbitrary-precision integer arithmetic.",
+        "physical_benchmark": false,
+        "c_compilation": false,
+        "independent_hardware_replication": false
+      },
+      "limitations": [
+        "Static arithmetic proof only; no C compilation or OpenMP execution was performed in this run.",
+        "Bound applies to the current benchmark's 10^12 repeat-count and exactly three values per repeat.",
+        "Future streaming APIs or larger counts must re-derive the bound; checked-overflow branches must remain.",
+        "Python and C implementations have not yet been differentially compared bit-for-bit.",
+        "No physical x86-64 or ARM64 runtime/RSS measurement was performed."
+      ]
     }
   ]
 }
