@@ -8,10 +8,10 @@
       "title": "მცურავი წერტილის ჯამის სიზუსტე: ალგორითმი და რიგითობა",
       "date": "2026-11-28",
       "category": "რიცხვითი ანალიზი",
-      "summary": "კონტროლირებული ტესტები აჩვენებს, რომ შეკრების რიგითობამ შეიძლება შედეგი შეცვალოს. 330-კონფიგურაციან sharded-reduction სიმულაციაში compensation state-მა 330/330 სწორი შედეგი შეინარჩუნა. რეალურ CPU threads-ზე x86-64 და ARM64 გარემოებში Neumaier compensation-state merge-მა ყველა შემოწმებულ კონფიგურაციაში სწორად დამრგვალებული შედეგი მიიღო. ARM64-ზე ოთხ დამოუკიდებელ Actions batch-ში Neumaier-state შედეგი 768/768 იყო; scalar Neumaier — 672/768, naive scalar — 0/768. CPU-time/wall-time >1.05 threshold-ის რაოდენობა batch-ებს შორის იცვლებოდა (free-threaded 208/288→211/288→214/288→207/288; GIL-enabled 2/288→1/288→0/288→0/288), ამიტომ ეს მხოლოდ აღწერითი მაჩვენებელია. Timing შედეგები არასტაბილურია: ერთ batch-ში ერთი macOS free-threaded cell-ის median speedup 1.003 იყო, ხოლო საბოლოო PR-head batch-ში ოთხივე cell 1.0-ზე დაბლა დარჩა. ზოგადი wall-time აჩქარება არ დადასტურებულა. წინასწარი, დამოუკიდებლად არარეცენზირებული შედეგია. 2026-11-26-ის მეორე x86-64 hosted rerun-ზე Neumaier-state კვლავ 48/48 სწორი იყო ორივე runtime-ში. GIL-enabled median speedup 0.7744×, free-threaded — 1.0181×; წინა free-threaded median 0.9519× იყო. ერთი run-ის 1.0181× შედეგი run-to-run variability-ს ფონზე არ ადასტურებს ზოგად აჩქარებას; raw reports და reproduction script დაემატა. 2026-11-27-ის სამ hosted x86-64 GIL/free-threaded workflow pair-ში (6 artifact, 864 timed repetition) Neumaier-state-მა თითოეულ artifact-ში 48/48 correctly-rounded შედეგი მიიღო; scalar Neumaier — 42/48, naive — 0/48. GIL-enabled median speedup-ები იყო 0.7577×, 0.7551× და 0.7603×; free-threaded AWS — 0.7024×, Azure repeat-ები — 1.2494× და 1.1491×. Runner flavor-ები confounded-ია და ერთი ფიზიკური host-ის controlled comparison არ არის; ზოგადი speedup არ დასტურდება. ექვსივე ორიგინალი artifact ZIP და source JSON hash-ით დაემთხვა manifest-ს; ეს კვლავ hosted synthetic evidence-ია და არა physical-device replication. 2026-11-27 Run 33-ის ოთხ hosted ARM64 runner/runtime cell-ში (Ubuntu/macOS × GIL/free-threaded) შესრულდა 192 configuration და 576 measured run: Neumaier-state 192/192 correctly rounded, scalar Neumaier 168/192, naive 0/192. Free-threaded CPU/wall >1.05 იყო 202/288 sample-ში, GIL-enabled — 4/288; თუმცა ოთხივე cell-ში სამივე მეთოდის median speedup 1.0-ზე ნაკლებია. Artifact ZIP SHA-256 ადგილობრივად ხელახლა გამოითვალა და GitHub digest-ს დაემთხვა. ეს hosted synthetic შედეგია; სამი repetition/configuration, RSS/native allocation/DRAM bandwidth და physical-device replication ჯერ არ ჩატარებულა. Run 34 added two further hosted x86-64 GIL/free-threaded workflow pairs (four artifacts, 576 threaded measurements). Across 192 configurations, Neumaier-state was correctly rounded in 192/192 runs; scalar Neumaier in 168/192; naive scalar in 0/192. No threaded configuration exceeded its matching serial baseline (0/192). Free-threaded process CPU/wall ratio exceeded 1.05 in 72/96 configurations, GIL-enabled in 0/96, showing actual multi-thread CPU use without wall-time speedup. Run 1 used the same AWS runner family for both modes; Run 2 used AWS for free-threaded and Azure for GIL-enabled, so the second cross-mode comparison is confounded. Hosted x86-64 only; preliminary. Run 36 adds two more PR-triggered hosted x86-64 GIL/free-threaded pairs (four verified artifact ZIPs, 192 configurations, 576 measured runs). Neumaier-state remained correctly rounded in 192/192 runs, scalar Neumaier in 168/192, naive scalar in 0/192. For Neumaier-state, free-threaded CPU/wall ratio exceeded 1.05 in 72/96 measured runs (24/32 configurations), but median speedup changed from 1.1459x in the first free-threaded report to 0.9474x in the second; GIL-enabled medians were 0.7652x and 0.7973x. These are hosted synthetic x86-64 results from PR validation, not physical-device replication or robust speedup evidence. Raw thread IDs are excluded. Run 38 experiment 002 adds six hosted runtime/runner cells (x86-64 Ubuntu, ARM64 Ubuntu and ARM64 macOS; GIL-enabled and free-threaded), 384 configurations and 1,152 measured runs. Full Neumaier state was correctly rounded in 288/288 runs; scalar Neumaier and worker-local math.fsum partials each in 252/288; naive scalar in 0/288. No threaded configuration beat its matching serial baseline. Six public artifacts were sanitized and hash-verified; six legacy unsanitized artifacts were deleted. These remain synthetic hosted preliminary results, not physical-device replication. Run 59 (2026-11-28) adds an independent x86-64 KVM guest execution of the exact Run 51 C/OpenMP source: two layouts, 48 cells and 960 timed runs (20 repetitions/cell). Full Neumaier state was 20/20 in both layouts across 1/2/4/5/8 workers; naive and pairwise were 0/20; long double failed the grouped layout. The correctness matrix matches Run 51 on a different guest-reported CPU model. This is virtualized synthetic replication, not bare-metal or ARM64 evidence; timing is descriptive, 5/8 workers are oversubscription diagnostics, RSS is process high-water only, and DRAM bandwidth was not measured. Run 70 adds a native C/OpenMP oversubscription run in one managed x86-64 container: 20 cases/400 measured runs under a four-core cgroup quota, with eight actual workers observed. Neumaier-state was exact in 160/160 OpenMP runs; naive partials in 0/160. Eight-worker medians were 1.218x–2.099x slower than four-worker medians in the four fixture/method comparisons. This is one virtualized-container result, not bare-metal or independent-host evidence. Run80 (2026-11-29) adds a native C/OpenMP KVM guest run: Neumaier full-state 40/40 exact, Kahan partials 15/40 and naive partials 10/40 across 120 measured rows; see NOEMA-2026-040. Four-worker timing improved in this synthetic fixture, but eight workers showed no consistent gain under a four-CPU quota. Run81 (2026-11-29) adds static/dynamic OpenMP scheduling, 4096/65536 chunks and serial/pairwise full-Neumaier-state merge on 1/2/4 workers: 192/192 exact results. Four-vs-one median speedup was 3.412× in 16 matched comparisons; dynamic schedule was faster in 3/8 four-worker comparisons (median dynamic/static ratio 1.073), and pairwise-tree versus serial merge was effectively tied (median ratio 1.002). One managed KVM guest only; timing descriptive, no bare-metal/ARM64/DRAM evidence.",
+      "summary": "კონტროლირებული ტესტები აჩვენებს, რომ შეკრების რიგითობამ შეიძლება შედეგი შეცვალოს. 330-კონფიგურაციან sharded-reduction სიმულაციაში compensation state-მა 330/330 სწორი შედეგი შეინარჩუნა. რეალურ CPU threads-ზე x86-64 და ARM64 გარემოებში Neumaier compensation-state merge-მა ყველა შემოწმებულ კონფიგურაციაში სწორად დამრგვალებული შედეგი მიიღო. ARM64-ზე ოთხ დამოუკიდებელ Actions batch-ში Neumaier-state შედეგი 768/768 იყო; scalar Neumaier — 672/768, naive scalar — 0/768. CPU-time/wall-time >1.05 threshold-ის რაოდენობა batch-ებს შორის იცვლებოდა (free-threaded 208/288→211/288→214/288→207/288; GIL-enabled 2/288→1/288→0/288→0/288), ამიტომ ეს მხოლოდ აღწერითი მაჩვენებელია. Timing შედეგები არასტაბილურია: ერთ batch-ში ერთი macOS free-threaded cell-ის median speedup 1.003 იყო, ხოლო საბოლოო PR-head batch-ში ოთხივე cell 1.0-ზე დაბლა დარჩა. ზოგადი wall-time აჩქარება არ დადასტურებულა. წინასწარი, დამოუკიდებლად არარეცენზირებული შედეგია. 2026-11-26-ის მეორე x86-64 hosted rerun-ზე Neumaier-state კვლავ 48/48 სწორი იყო ორივე runtime-ში. GIL-enabled median speedup 0.7744×, free-threaded — 1.0181×; წინა free-threaded median 0.9519× იყო. ერთი run-ის 1.0181× შედეგი run-to-run variability-ს ფონზე არ ადასტურებს ზოგად აჩქარებას; raw reports და reproduction script დაემატა. 2026-11-27-ის სამ hosted x86-64 GIL/free-threaded workflow pair-ში (6 artifact, 864 timed repetition) Neumaier-state-მა თითოეულ artifact-ში 48/48 correctly-rounded შედეგი მიიღო; scalar Neumaier — 42/48, naive — 0/48. GIL-enabled median speedup-ები იყო 0.7577×, 0.7551× და 0.7603×; free-threaded AWS — 0.7024×, Azure repeat-ები — 1.2494× და 1.1491×. Runner flavor-ები confounded-ია და ერთი ფიზიკური host-ის controlled comparison არ არის; ზოგადი speedup არ დასტურდება. ექვსივე ორიგინალი artifact ZIP და source JSON hash-ით დაემთხვა manifest-ს; ეს კვლავ hosted synthetic evidence-ია და არა physical-device replication. 2026-11-27 Run 33-ის ოთხ hosted ARM64 runner/runtime cell-ში (Ubuntu/macOS × GIL/free-threaded) შესრულდა 192 configuration და 576 measured run: Neumaier-state 192/192 correctly rounded, scalar Neumaier 168/192, naive 0/192. Free-threaded CPU/wall >1.05 იყო 202/288 sample-ში, GIL-enabled — 4/288; თუმცა ოთხივე cell-ში სამივე მეთოდის median speedup 1.0-ზე ნაკლებია. Artifact ZIP SHA-256 ადგილობრივად ხელახლა გამოითვალა და GitHub digest-ს დაემთხვა. ეს hosted synthetic შედეგია; სამი repetition/configuration, RSS/native allocation/DRAM bandwidth და physical-device replication ჯერ არ ჩატარებულა. Run 34 added two further hosted x86-64 GIL/free-threaded workflow pairs (four artifacts, 576 threaded measurements). Across 192 configurations, Neumaier-state was correctly rounded in 192/192 runs; scalar Neumaier in 168/192; naive scalar in 0/192. No threaded configuration exceeded its matching serial baseline (0/192). Free-threaded process CPU/wall ratio exceeded 1.05 in 72/96 configurations, GIL-enabled in 0/96, showing actual multi-thread CPU use without wall-time speedup. Run 1 used the same AWS runner family for both modes; Run 2 used AWS for free-threaded and Azure for GIL-enabled, so the second cross-mode comparison is confounded. Hosted x86-64 only; preliminary. Run 36 adds two more PR-triggered hosted x86-64 GIL/free-threaded pairs (four verified artifact ZIPs, 192 configurations, 576 measured runs). Neumaier-state remained correctly rounded in 192/192 runs, scalar Neumaier in 168/192, naive scalar in 0/192. For Neumaier-state, free-threaded CPU/wall ratio exceeded 1.05 in 72/96 measured runs (24/32 configurations), but median speedup changed from 1.1459x in the first free-threaded report to 0.9474x in the second; GIL-enabled medians were 0.7652x and 0.7973x. These are hosted synthetic x86-64 results from PR validation, not physical-device replication or robust speedup evidence. Raw thread IDs are excluded. Run 38 experiment 002 adds six hosted runtime/runner cells (x86-64 Ubuntu, ARM64 Ubuntu and ARM64 macOS; GIL-enabled and free-threaded), 384 configurations and 1,152 measured runs. Full Neumaier state was correctly rounded in 288/288 runs; scalar Neumaier and worker-local math.fsum partials each in 252/288; naive scalar in 0/288. No threaded configuration beat its matching serial baseline. Six public artifacts were sanitized and hash-verified; six legacy unsanitized artifacts were deleted. These remain synthetic hosted preliminary results, not physical-device replication. Run 59 (2026-11-28) adds an independent x86-64 KVM guest execution of the exact Run 51 C/OpenMP source: two layouts, 48 cells and 960 timed runs (20 repetitions/cell). Full Neumaier state was 20/20 in both layouts across 1/2/4/5/8 workers; naive and pairwise were 0/20; long double failed the grouped layout. The correctness matrix matches Run 51 on a different guest-reported CPU model. This is virtualized synthetic replication, not bare-metal or ARM64 evidence; timing is descriptive, 5/8 workers are oversubscription diagnostics, RSS is process high-water only, and DRAM bandwidth was not measured. Run 70 adds a native C/OpenMP oversubscription run in one managed x86-64 container: 20 cases/400 measured runs under a four-core cgroup quota, with eight actual workers observed. Neumaier-state was exact in 160/160 OpenMP runs; naive partials in 0/160. Eight-worker medians were 1.218x–2.099x slower than four-worker medians in the four fixture/method comparisons. This is one virtualized-container result, not bare-metal or independent-host evidence. Run80 (2026-11-29) adds a native C/OpenMP KVM guest run: Neumaier full-state 40/40 exact, Kahan partials 15/40 and naive partials 10/40 across 120 measured rows; see NOEMA-2026-040. Four-worker timing improved in this synthetic fixture, but eight workers showed no consistent gain under a four-CPU quota. Run81 (2026-11-29) adds static/dynamic OpenMP scheduling, 4096/65536 chunks and serial/pairwise full-Neumaier-state merge on 1/2/4 workers: 192/192 exact results. Four-vs-one median speedup was 3.412× in 16 matched comparisons; dynamic schedule was faster in 3/8 four-worker comparisons (median dynamic/static ratio 1.073), and pairwise-tree versus serial merge was effectively tied (median ratio 1.002). One managed KVM guest only; timing descriptive, no bare-metal/ARM64/DRAM evidence. Three additional experiment-002 hosted ARM64 batches (Run51, Run52 and Run58; 4 cells × 64 configurations × 3 repetitions each) reproduced the accuracy totals in every batch: Neumaier compensation-state 192/192, scalar Neumaier 168/192, worker-local math.fsum 168/192, naive scalar 0/192. Across batches the totals are 576/576, 504/576, 504/576 and 0/576 respectively. For Neumaier-state, CPU-time/wall-time >1.05 occurred in 0/288 GIL-enabled samples and 211/288 free-threaded samples. Timing was variable: Run52 had two macOS cell medians >1.0, but these did not repeat in Run58; all overall method medians remained below 1.0. No robust wall-time speedup is claimed.",
       "file": "research/preprints/NOEMA-2026-005-floating-point-summation.md",
       "status": "preliminary",
-      "version": "2.6",
+      "version": "2.7",
       "sources": [
         {
           "title": "The Accuracy of Floating Point Summation",
@@ -378,6 +378,45 @@
           "publication_date": "2026-11-28",
           "publication_note": "Second virtualized x86-64 guest with a different guest-reported CPU model; 48 cases and 960 measured runs. Correctness matrix matches Run 51; timing is not pooled and no bare-metal/ARM64 replication is claimed.",
           "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 Run51",
+          "authors": [
+            "NOEMA Research workflow"
+          ],
+          "citation": "NOEMA Research workflow. (2026-11-29). Run51; exact GitHub Actions run 46254089134 on PR head ca623c9e90ce57dceaf08745724ccaf6a2f93052.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46254089134",
+          "type": "reproducible-computational-record",
+          "publication_date": "2026-11-29",
+          "publication_note": "Four GitHub-hosted ARM64 cells; 256 configurations and 768 measured threaded runs. ZIP digests and sanitized-report SHA-256 values are frozen in data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json.",
+          "accessed_at": "2026-11-29",
+          "version": "NOEMA-2026-005-REAL-THREADS-002"
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 Run52",
+          "authors": [
+            "NOEMA Research workflow"
+          ],
+          "citation": "NOEMA Research workflow. (2026-11-29). Run52; exact GitHub Actions run 46274612374 on PR head 76e1beef01ebdef0e59db443f81d7f59991585d6.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46274612374",
+          "type": "reproducible-computational-record",
+          "publication_date": "2026-11-29",
+          "publication_note": "Four GitHub-hosted ARM64 cells; 256 configurations and 768 measured threaded runs. ZIP digests and sanitized-report SHA-256 values are frozen in data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run52.json.",
+          "accessed_at": "2026-11-29",
+          "version": "NOEMA-2026-005-REAL-THREADS-002"
+        },
+        {
+          "title": "NOEMA-005 ARM64 experiment-002 Run58",
+          "authors": [
+            "NOEMA Research workflow"
+          ],
+          "citation": "NOEMA Research workflow. (2026-11-29). Run58; exact GitHub Actions run 46275153969 on PR head 3b2098973e2818ead33f4559a2f9193dcaaddfc4.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46275153969",
+          "type": "reproducible-computational-record",
+          "publication_date": "2026-11-29",
+          "publication_note": "Four GitHub-hosted ARM64 cells; 256 configurations and 768 measured threaded runs. ZIP digests and sanitized-report SHA-256 values are frozen in data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run58.json.",
+          "accessed_at": "2026-11-29",
+          "version": "NOEMA-2026-005-REAL-THREADS-002"
         }
       ],
       "methodology": {
@@ -748,6 +787,65 @@
             "legacy_unsanitized_artifacts_deleted": true
           },
           "status": "preliminary"
+        },
+        "real_thread_experiment_002_arm64_repeat_batches_2026_11_29": {
+          "batches": [
+            {
+              "name": "Run51",
+              "workflow_run": 46254089134,
+              "pull_request": 423,
+              "head_sha": "ca623c9e90ce57dceaf08745724ccaf6a2f93052",
+              "summary": "data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json"
+            },
+            {
+              "name": "Run52",
+              "workflow_run": 46274612374,
+              "pull_request": 443,
+              "head_sha": "76e1beef01ebdef0e59db443f81d7f59991585d6",
+              "summary": "data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run52.json"
+            },
+            {
+              "name": "Run58",
+              "workflow_run": 46275153969,
+              "pull_request": 445,
+              "head_sha": "3b2098973e2818ead33f4559a2f9193dcaaddfc4",
+              "summary": "data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run58.json"
+            }
+          ],
+          "cells_per_batch": 4,
+          "configurations_per_cell": 64,
+          "repetitions_per_configuration": 3,
+          "measured_runs_per_batch": 768,
+          "total_measured_runs": 2304,
+          "accuracy_across_batches": {
+            "neumaier_state": {
+              "correct": 576,
+              "total": 576
+            },
+            "neumaier_scalar": {
+              "correct": 504,
+              "total": 576
+            },
+            "fsum_partials": {
+              "correct": 504,
+              "total": 576
+            },
+            "naive_scalar": {
+              "correct": 0,
+              "total": 576
+            }
+          },
+          "neumaier_state_cpu_wall_ratio_above_1_05": {
+            "gil_enabled": {
+              "count": 0,
+              "total": 288
+            },
+            "free_threaded": {
+              "count": 211,
+              "total": 288
+            }
+          },
+          "timing_interpretation": "Run52's two macOS cell medians above 1.0 were not reproduced in Run58; overall method medians were below 1.0 in each batch. No general wall-time speedup is established."
         }
       },
       "limitations": [
@@ -769,9 +867,13 @@
         "No threaded configuration beat its matching serial baseline; CPU/wall concurrency is not wall-time speedup.",
         "tracemalloc peak is not total RSS, native allocator usage or DRAM bandwidth.",
         "The worker-local math.fsum method returns one rounded scalar per partition and is not equivalent to a single global math.fsum call.",
-        "Run80 is a single managed KVM guest and does not establish bare-metal, ARM64 or independent-host replication."
+        "Run80 is a single managed KVM guest and does not establish bare-metal, ARM64 or independent-host replication.",
+        "The three new experiment-002 batches ran on GitHub-hosted ARM64 runners, not a user-controlled bare-metal host or an independent external lab.",
+        "Each configuration has three measured repetitions; hosted timing varies materially between batches and does not support confidence intervals or a robust speedup claim.",
+        "The memory measure is tracemalloc peak delta, not process RSS or native allocation; DRAM bandwidth and cache counters were not collected.",
+        "Run51/Run52/Run58 artifacts expire on 2026-12-29; each summary pins the GitHub ZIP digest and sanitized-report SHA-256."
       ],
-      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-040-run80-openmp-cancellation-2026-11-29.md"
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-005-floating-point-summation.md"
     },
     {
       "id": "NOEMA-2026-006",
@@ -4359,10 +4461,10 @@
       "title": "Georgia — multi-hazard river-basin programme status reconciliation",
       "date": "2026-11-29",
       "category": "multi-hazard early warning / river-basin risk management",
-      "summary": "New project-partner evidence says seven additional basin plans were developed by the project period ending 2026-10; NEA then reported consultation on those seven plans on 2026-11-25. Undated UNDP pages also report 150/154 stations in place, MHDRIS deployed with data for all 11 basins uploaded, Delft-FEWS across 11 selected basins, and 6/11 municipal emergency plans adopted, while public data-sharing protocol and formal basin-plan approval remain unverified. Source-specific statuses are preserved; no end-to-end warning effectiveness is claimed.",
+      "summary": "New project-partner evidence says seven additional basin plans were developed by the project period ending 2026-10; NEA then reported consultation on those seven plans on 2026-11-25. Undated UNDP pages also report 150/154 stations in place, MHDRIS deployed with data for all 11 basins uploaded, Delft-FEWS across 11 selected basins, and 6/11 municipal emergency plans adopted, while public data-sharing protocol and formal basin-plan approval remain unverified. Source-specific statuses are preserved; no end-to-end warning effectiveness is claimed. Derived source-count arithmetic: 94 + 43 + 13 = 150 reported stations in place; 150/154 = 97.4026% of the planned station count, with 4 not reported in place. This is INFERENCE about placement only, not commissioning, uptime, telemetry completeness, data quality or forecast skill; those operational metrics remain unknown.",
       "file": "research/preprints/NOEMA-2026-058-georgia-mhrm-status-reconciliation-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "A working meeting was held on the development of multiple hazard risk management plans for Georgia’s river basins",
@@ -4443,14 +4545,22 @@
           "operational"
         ],
         "reproduction": "No new statistical or spatial reproduction; source counts were transcribed and denominator boundaries retained.",
-        "privacy": "No vulnerable-community coordinates, household records or non-public risk scores."
+        "privacy": "No vulnerable-community coordinates, household records or non-public risk scores.",
+        "derived_station_placement": {
+          "formula": "150 / 154",
+          "reported_in_place_share": 0.974025974025974,
+          "not_reported_in_place": 4,
+          "evidence_label": "INFERENCE",
+          "operational_metrics": "unknown; not provided by the undated project page"
+        }
       },
       "limitations": [
         "UNDP project pages do not display page-level last-updated dates; their counts are undated project-page observations.",
         "GEO Outlook is a project delivery/partner source, not a government approval authority.",
         "Adjaristskali and Chorokhi-Acharistskali labels are preserved as published and not silently equated.",
         "No final approved plans, approval acts, public data-sharing protocol, forecast-skill scores or warning-to-action outcome denominators were retrieved.",
-        "Technical deployment does not establish end-to-end warning effectiveness or reduced losses."
+        "Technical deployment does not establish end-to-end warning effectiveness or reduced losses.",
+        "The 97.4% station figure is source-count arithmetic only; it must not be interpreted as operational coverage or readiness."
       ]
     }
   ]
