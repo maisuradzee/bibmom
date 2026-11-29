@@ -38,6 +38,13 @@ class GlobalWashEvidenceTests(unittest.TestCase):
         self.assertEqual(metrics["WHO-FECAL-SOURCE-2022"]["value"], 1.7)
         self.assertEqual(metrics["WHO-WATER-DIARRHOEAL-DEATHS-ANNUAL"]["reference_period"], "annual_estimate")
         self.assertEqual(metrics["WHO-WATER-DIARRHOEAL-DEATHS-ANNUAL"]["value"], 505000)
+        gain = metrics["JMP-SMDWS-GAIN-2000-2024"]
+        self.assertEqual((gain["reference_period"], gain["value"], gain["unit"]), ("2000-2024", 2.2, "billion_people"))
+        self.assertEqual(gain["source_id"], "WHO-UNICEF-JMP-2025")
+        rural = metrics["WHO-RURAL-COVERAGE-2015-2024"]
+        urban = metrics["WHO-URBAN-COVERAGE-2015-2024"]
+        self.assertEqual((rural["source_id"], rural["value"], rural["value_end"]), ("WHO-DRINKING-WATER-2026", 50, 60))
+        self.assertEqual((urban["source_id"], urban["value"], urban["value_end"]), ("WHO-DRINKING-WATER-2026", 83, 83))
 
     def test_untreated_surface_water_is_a_subset_and_wash_mortality_is_not_additive(self):
         decisions = {
