@@ -2,7 +2,7 @@
 
 **Research Main before status sync:** `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
 **PR #467:** AquaSignal C11 cross-source reconciliation, merged.  
-**PR #469:** INFRA-001 live governance read-back, merged.  
+**PR #469 exact head:** `9bfe9c8c5d974e685f16fc60f6397c808e1c8cea` — merged as `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
 **PR #468:** superseded and closed without merge.  
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
