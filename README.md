@@ -964,3 +964,11 @@ See [Run 54 audit](docs/run-audits/2026-11-28-run-54.md) and [PROJECT_STATUS.md]
 ## Post-PR400 verification — 2026-11-29
 
 After the Run81 status synchronization PR #400 merged, the verified Main snapshot was `02df8dc6a6f0bbcbcdf8f606b3dbed5254b10158`. Main Quality CI [#46234628448](https://github.com/maisuradzee/bibmom/actions/runs/46234628448) and GitHub Pages build/deploy [#46234628476](https://github.com/maisuradzee/bibmom/actions/runs/46234628476) both succeeded. The current open-PR count at that verification point was 39 (the earlier Run81 audit snapshot recorded 40 while PR #400 was still open). Main remains unprotected according to the branch API, repository rulesets remain empty, PR #358 is still Draft on an old base, and Issue #362 remains open. This verification did not change protection settings or close/rebase stale PRs.
+
+
+### NOEMA-005 Run101 addendum — hosted ARM64 cross-run reproducibility
+
+Three frozen Run52/Run58/Run89 summaries aggregate to 2,304 measured runs. Neumaier state merging matched the exact reference in 576/576; all overall run-level median speedups remained below 1.0. Free-threaded CPU-time accumulation was observed, but no robust wall-time gain is established. This is a frozen-summary analysis, not a new benchmark run.
+
+[NOEMA-2026-067](research/preprints/NOEMA-2026-067-noema005-arm64-cross-run-reproducibility-2026-11-30.md) · [reproducer](scripts/reproduce_noema005_arm64_cross_run.py)
+
