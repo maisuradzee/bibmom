@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-061-GEORGIA-MHEWS-PROGRESS-2026-11-29",
+  "study_id": "NOEMA-2026-061",
+  "parent_stream": "NOEMA-2026-007",
+  "as_of": "2026-11-29",
+  "geography": "Georgia",
+  "programme": {
+    "target_basins": 11,
+    "planned_monitoring_stations": 154,
+    "target_communities": 100,
+    "projected_direct_beneficiaries": {
+      "people_up_to": 1700000,
+      "population_share": 0.4,
+      "evidence_status": "PROJECTED_NOT_REALIZED",
+      "source_id": "UNDP-MHEWS-PROJECT-UNDATED"
+    }
+  },
+  "station_observations": [
+    {
+      "source_id": "UNDP-STORY-2025-11-04",
+      "publication_date": "2025-11-04",
+      "source_wording": "143 of 154 planned monitoring stations are installed",
+      "reported_count": 143,
+      "planned_count": 154,
+      "wording": "installed",
+      "category_counts": [
+        {
+          "category": "hydrometeorological",
+          "count": 130
+        },
+        {
+          "category": "agrometeorological",
+          "count": 13
+        }
+      ],
+      "taxonomy_note": "The dated story reports one broad hydrometeorological category and one agrometeorological category; it does not separately enumerate meteorological and hydrometeorological subgroups."
+    },
+    {
+      "source_id": "UNDP-CLIMATE-DISASTERS-UNDATED",
+      "publication_date": "undated",
+      "source_wording": "150 of 154 planned stations are already in place",
+      "reported_count": 150,
+      "planned_count": 154,
+      "wording": "in place",
+      "category_counts": [
+        {
+          "category": "meteorological",
+          "count": 94
+        },
+        {
+          "category": "hydrometeorological",
+          "count": 43
+        },
+        {
+          "category": "agrometeorological",
+          "count": 13
+        }
+      ],
+      "taxonomy_note": "The undated project page splits meteorological and hydrometeorological categories; it does not expose a page-level publication/update date or station identifiers."
+    }
+  ],
+  "community_observations": [
+    {
+      "source_id": "UNDP-STORY-2025-11-04",
+      "claim_type": "reported_completed_and_future_rollout",
+      "western_planning_completed": 45,
+      "western_rollout_timing": "planned_from_autumn_2025",
+      "note": "The dated story says community-based climate-risk-management planning was completed in 45 Western Georgia communities and further roll-out was planned from autumn 2025."
+    },
+    {
+      "source_id": "UNDP-CLIMATE-DISASTERS-UNDATED",
+      "claim_type": "undated_project_progress_statement",
+      "target_communities_identified": 100,
+      "western_planning_completed": 45,
+      "western_non_structural_measures_ongoing": 15,
+      "eastern_target": 50,
+      "eastern_timing": "from_next_year_relative_to_undated_page",
+      "note": "The undated project page reports 45 Western communities with planning carried out, non-structural measures ongoing in 15 of those 45, and 50 Eastern communities to be covered from the following year. The relative year cannot be resolved because the page has no publication/update date."
+    },
+    {
+      "source_id": "UNDP-PRESS-2026-05-11",
+      "claim_type": "prospective_target_not_completion_evidence",
+      "target_communities_identified": 100,
+      "western_target_by_2026_05_31": 50,
+      "eastern_target": 50,
+      "eastern_works_deadline": "2027-12-31",
+      "note": "The 11 May 2026 press release says 50 Western communities would have completed plans and begun implementing measures by the end of May 2026, with similar work in 50 Eastern communities scheduled for completion by the end of 2027. The release is prospective and does not itself verify the end-May result."
+    }
+  ],
+  "reconciliation": {
+    "station_count_difference": 7,
+    "station_count_difference_interpretation": "UNRESOLVED_SOURCE_SNAPSHOT_AND_TAXONOMY",
+    "station_taxonomies_comparable": false,
+    "station_installation_increase_verified": false,
+    "current_station_inventory_verified": false,
+    "commissioned_station_count": null,
+    "station_uptime_fraction": null,
+    "telemetry_freshness_hours": null,
+    "forecast_skill_score": null,
+    "western_50_community_target_completion_verified": false,
+    "current_community_plan_completion_count": null,
+    "community_protective_outcomes_measured": false,
+    "end_to_end_warning_effectiveness_measured": false
+  },
+  "reproduced_arithmetic": {
+    "station_observations": [
+      {
+        "source_id": "UNDP-STORY-2025-11-04",
+        "category_sum": 143,
+        "placement_share_percent": 92.857143
+      },
+      {
+        "source_id": "UNDP-CLIMATE-DISASTERS-UNDATED",
+        "category_sum": 150,
+        "placement_share_percent": 97.402597
+      }
+    ],
+    "count_difference": 7,
+    "interpretation": "Ratios reproduce the publishers' reported placement counts only. They are not commissioning, uptime, telemetry, forecast-skill or warning-effectiveness rates; the two taxonomies and publication dates are not sufficiently aligned for a verified trend."
+  },
+  "evidence_status": {
+    "facts": [
+      "UNDP's 2025-11-04 story reports 143 of 154 planned stations installed, comprising 130 hydrometeorological and 13 agrometeorological stations.",
+      "UNDP's undated climate-disaster project page, accessed 2026-11-29, reports 150 of 154 stations in place: 94 meteorological, 43 hydrometeorological and 13 agrometeorological.",
+      "UNDP's undated project page reports 100 vulnerable communities identified, planning carried out in 45 Western communities, and non-structural measures ongoing in 15 of those communities.",
+      "UNDP's 2026-05-11 press release states a prospective target of 50 Western communities with completed plans and initiated measures by 2026-05-31, and 50 Eastern communities with works scheduled by 2027-12-31.",
+      "UNDP's MHEWS project page describes up to 1.7 million people (40% of the population) as intended direct beneficiaries; this is a projected reach statement, not a verified outcome count."
+    ],
+    "reproduced_result": [
+      "The two published station-category sums reproduce exactly: 130+13=143 and 94+43+13=150.",
+      "The corresponding source-reported placement ratios reproduce as 92.857143% and 97.402597% of 154 planned stations."
+    ],
+    "inference": [
+      "The 7-station difference between the two source snapshots cannot be interpreted as a verified installation increase because the category taxonomy differs and the 150/154 project page is undated.",
+      "The 2026-05-11 target of 50 Western communities is not evidence that the target was achieved by 2026-05-31; no dated post-deadline completion record was located in this review.",
+      "A station being installed or in place does not establish commissioning, uptime, telemetry freshness, data quality or forecast skill."
+    ],
+    "hypothesis": [
+      "A versioned station registry and evidence-linked community milestone ledger would make national MHEWS progress more independently auditable and prevent infrastructure placement from being mistaken for operational readiness."
+    ],
+    "untested_idea": [
+      "Build a privacy-preserving public readiness dashboard with separate states for installed, commissioned, transmitting, quality-controlled, forecast-validated, warning-delivered and action-evaluated."
+    ]
+  },
+  "sources": [
+    {
+      "id": "UNDP-STORY-2025-11-04",
+      "title": "No Longer Afraid of Rain",
+      "publisher": "United Nations Development Programme, Georgia",
+      "publication_date": "2025-11-04",
+      "accessed_at": "2026-11-29",
+      "url": "https://www.undp.org/georgia/stories/flood-protection",
+      "type": "dated_official_project_story",
+      "note": "Lines 155-166 report 143/154 stations, the older 130+13 category split, 45 Western communities with planning completed and roll-out planned from autumn 2025."
+    },
+    {
+      "id": "UNDP-CLIMATE-DISASTERS-UNDATED",
+      "title": "Reducing the risk of climate-driven disasters in Georgia",
+      "publisher": "United Nations Development Programme, Georgia",
+      "publication_date": "undated",
+      "accessed_at": "2026-11-29",
+      "url": "https://www.undp.org/georgia/projects/climate-change-disasters",
+      "type": "official_project_progress_page",
+      "note": "Lines 54-70 report 150/154 stations, 94+43+13 categories, 45 Western communities with planning carried out and 15 with ongoing measures. No page-level publication/update date is exposed."
+    },
+    {
+      "id": "UNDP-MHEWS-PROJECT-UNDATED",
+      "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publisher": "United Nations Development Programme, Georgia",
+      "publication_date": "undated",
+      "accessed_at": "2026-11-29",
+      "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+      "type": "official_project_page",
+      "note": "Reports projected reach up to 1.7 million people (40% of population), the 150/154 station count, 11 river basins and the internal MHDRIS deployment. This is the same publisher/programme family, not independent external corroboration."
+    },
+    {
+      "id": "UNDP-PRESS-2026-05-11",
+      "title": "Georgia Scales Up Climate Resilience in 100 Communities",
+      "publisher": "United Nations Development Programme, Georgia",
+      "publication_date": "2026-05-11",
+      "accessed_at": "2026-11-29",
+      "url": "https://www.undp.org/georgia/press-releases/climate-resilience",
+      "type": "dated_official_press_release",
+      "note": "Lines 38-50 describe 100 target communities across 11 basins, a prospective 50-Western-community milestone by end-May 2026 and 50 Eastern communities with works scheduled by end-2027."
+    }
+  ],
+  "limitations": [
+    "The 2025 story and undated project page use different station category taxonomies; station-level identifiers, category definitions and revision history are unavailable.",
+    "The undated project page does not expose its last-updated date, so access date cannot be used as a publication date.",
+    "The 2026-05-11 Western-community count is a prospective target, not a completion record. No post-2026-05-31 dated verification was found in this review.",
+    "No station-by-station commissioning, uptime, telemetry freshness, quality-control or forecast-skill data were obtained.",
+    "No basin-plan approval instruments, complete municipal plan register, warning-delivery denominators or verified protective-action outcomes were obtained.",
+    "The 1.7 million / 40% figure is a projected programme-beneficiary statement and must not be described as people already reached or protected.",
+    "All four sources are from UNDP or its project reporting; they are not independent external audits."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "household_data_included": false,
+    "exact_vulnerable_community_coordinates_included": false,
+    "nonpublic_station_coordinates_included": false,
+    "private_operational_data_included": false
+  }
+}
