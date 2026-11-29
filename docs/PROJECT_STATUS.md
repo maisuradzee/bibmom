@@ -27,7 +27,7 @@ Run98 discovered that the original frozen timing medians did not match the prese
 
 The official portal records separate procedure events on 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19. The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive.
 
-The active EIA report's technical contents were not extracted. Design flow, treatment technology, receiving water, discharge limits, sludge route, current pollution, approval and local health effects remain unverified. A nine-domain review matrix and metadata-only EIA-to-operations evidence ladder were added. The peer-reviewed Italian tourist-area WWTP study is context for asking about seasonal load assumptions only; it is not a local measurement.
+The active EIA report and the linked 2023/2024 document bodies were not extracted. Design flow, treatment technology, receiving water, discharge limits, sludge route, current pollution, approval and local health effects remain unverified. The same-date deficiency letter is a retrieval lead, not a causal finding. A nine-domain review matrix and metadata-only EIA-to-operations evidence ladder were added. The peer-reviewed Italian tourist-area WWTP study is context for asking about seasonal load assumptions only; it is not a local measurement.
 
 ### INFRA-001 governance read-back
 
