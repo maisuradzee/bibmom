@@ -56,6 +56,9 @@ jobs:
           test -f docs/run-audits/2026-11-29-run-85.md
           test -f docs/run-audits/2026-11-29-run-86.md
           test -f tests/test_run86_status_sync.py
+          test -f tests/test_run93_status_sync.py
+          test -f docs/run-audits/2026-11-29-run-93.md
+          test -f data/research-portfolio.json
           test -f data/noema-006/nea-2024-annual-report-crosscheck-2026-11-29.json
           test -f data/noema-006/nea-2024-annual-report-crosscheck.schema.json
           test -f tests/test_noema006_nea_2024_annual_report_crosscheck.py
@@ -90,6 +93,16 @@ jobs:
           test -f data/noema-005/experiment-002-summary.schema.json
           test -f scripts/reproduce_noema005_experiment_002.py
           test -f tests/test_noema005_experiment_002.py
+          test -f data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json
+          test -f data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.schema.json
+          test -f data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run52.json
+          test -f data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run52.schema.json
+          test -f data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run58.json
+          test -f data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run58.schema.json
+          test -f scripts/reproduce_noema005_arm64_run89.py
+          test -f tests/test_noema005_arm64_run89_summary.py
+          test -f tests/test_noema005_arm64_run52_summary.py
+          test -f tests/test_noema005_arm64_run58_summary.py
           test -f data/noema-007/mhews-2026-source-snapshot.json
           test -f data/noema-007/mhews-2026-derived-results.json
           test -f data/noema-007/mhews-2026-source-snapshot.schema.json
@@ -123,6 +136,7 @@ jobs:
           test -f data/noema-007/georgia-mhrm-status-reconciliation-2026-11-29.json
           test -f data/noema-007/georgia-mhrm-status-reconciliation-2026-11-29.schema.json
           test -f tests/test_noema007_georgia_mhrm_status_reconciliation.py
+          test -f tests/test_noema007_georgia_mhrm_readiness_contract.py
           test -f research/preprints/NOEMA-2026-058-georgia-mhrm-status-reconciliation-2026-11-29.md
           test -f data/noema-007/georgia-seven-basin-chronology-2026-11-28.schema.json
           test -f tests/test_noema007_georgia_basin_chronology.py
@@ -355,6 +369,18 @@ jobs:
         run: python scripts/reproduce_noema005_experiment_002.py --check
       - name: Test NOEMA-005 experiment 002 frozen aggregate
         run: python -m unittest discover -s tests -p 'test_noema005_experiment_002.py' -v
+      - name: Compile NOEMA-005 ARM64 aggregate reproducer
+        run: python -m py_compile scripts/reproduce_noema005_arm64_run89.py
+      - name: Test NOEMA-005 ARM64 Run51 frozen summary
+        run: python -m unittest discover -s tests -p 'test_noema005_arm64_run89_summary.py' -v
+      - name: Test NOEMA-005 ARM64 Run52 frozen summary
+        run: python -m unittest discover -s tests -p 'test_noema005_arm64_run52_summary.py' -v
+      - name: Test NOEMA-005 ARM64 Run58 frozen summary
+        run: python -m unittest discover -s tests -p 'test_noema005_arm64_run58_summary.py' -v
+      - name: Test NOEMA-007 Georgia station-readiness evidence contract
+        run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_readiness_contract.py' -v
+      - name: Test Run93 status synchronization
+        run: python -m unittest discover -s tests -p 'test_run93_status_sync.py' -v
       - name: Validate NOEMA-005 2026-11-26 threaded rerun summary
         run: python scripts/validate_noema005_threaded_rerun.py
       - name: Reproduce NOEMA-005 two-run threaded raw reports
