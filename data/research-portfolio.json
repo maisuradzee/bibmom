@@ -3990,7 +3990,7 @@
           "url": "https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53",
           "type": "official_primary_procedure_record",
           "accessed_at": "2026-11-29",
-          "note": "Four procedure rows with status dates 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19; no reason for the 2024 termination shown in the inspected text view."
+          "note": "Four procedure status rows plus five related-document metadata rows; deficiency letter no. 2939 is registered on the same date as the terminated 2024 EIA procedure, but the letter body was not extracted and causality is unverified."
         },
         {
           "title": "A comparative LCA of three WWTPs in a tourist area: Effects of seasonal loading rate variations",
