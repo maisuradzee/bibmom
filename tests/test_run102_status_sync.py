@@ -29,11 +29,11 @@ class Run102StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(streams), 5)
         self.assertEqual({x["id"] for x in streams}, {"NOEMA-2026-006","NOEMA-2026-005","NOEMA-2026-007","NOEMA-INFRA-001","NOEMA-2026-009"})
 
-    def test_catalogue_has_60_preliminary_records_and_no_published_records(self):
+    def test_catalogue_preserves_run102_records_without_freezing_future_count(self):
         records = self.catalogue["research"]
         by_id = {x["id"]:x for x in records}
-        self.assertEqual(len(records), 60)
-        self.assertEqual(sum(x["status"] == "preliminary" for x in records), 60)
+        self.assertGreaterEqual(len(records), 60)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in records), len(records))
         self.assertEqual(sum(x["status"] == "published" for x in records), 0)
         self.assertEqual(by_id["NOEMA-2026-067"]["version"], "1.1")
         self.assertEqual(by_id["NOEMA-2026-068"]["status"], "preliminary")

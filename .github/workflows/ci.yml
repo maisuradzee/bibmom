@@ -40,6 +40,11 @@ jobs:
           test -f data/noema-006/groundwater-monitoring-2024-2025-crosswalk.schema.json
           test -f noema_core/aquasignal_groundwater_comparability.py
           test -f tests/test_aquasignal_groundwater_comparability.py
+          test -f data/noema-006/decree447-2027-plan-evidence.json
+          test -f data/noema-006/decree447-2027-plan-evidence.schema.json
+          test -f noema_core/aquasignal_plan_evidence.py
+          test -f tests/test_aquasignal_decree447_plan_evidence.py
+          test -f research/preprints/NOEMA-2026-071-decree447-2027-monitoring-plan-evidence.md
           test -f research/preprints/NOEMA-2026-068-georgia-groundwater-monitoring-denominator-crosswalk-2026-11-30.md
           test -f scripts/reproduce_noema005_arm64_cross_run.py
           test -f data/noema-005/arm64-cross-run-reproducibility-2026-11-30.json
@@ -412,6 +417,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_aquasignal_who_2026_guidance_scope.py' -v
       - name: Validate NEA 2025 nitrate field-table control-well terminology
         run: python -m unittest discover -s tests -p 'test_aquasignal_nea2025_control_well_term.py' -v
+      - name: Validate AquaSignal Decree 447 annual monitoring-plan evidence milestones
+        run: python -m unittest discover -s tests -p 'test_aquasignal_decree447_plan_evidence.py' -v
       - name: Validate AquaSignal groundwater quantitative-readiness gate and Annex evidence boundary
         run: python -m unittest discover -s tests -p 'test_aquasignal_groundwater_readiness.py' -v
       - name: Validate AquaSignal WRP 2025 water-harm protocol and frozen result

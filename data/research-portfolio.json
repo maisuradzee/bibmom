@@ -125,7 +125,10 @@
         "Crosswalk Government Decree No.424's drilled-borehole scope with NEA's 2026-09-01 household-well notice; keep the classification of mechanically drilled domestic boreholes deeper than 20 m unresolved pending agency clarification.",
         "Snapshot the 2027 annual State Water Resources Monitoring Plan lifecycle on 2026-11-30; keep submission, ministerial approval, public release, implementation and data access as distinct milestones.",
         "Run102 (2026-11-30): crosswalk official 2024 government-summary groundwater counts with MEPA Annual Report 2025 page 43. Keep assessed points, wells, springs, network stations, automatic stations, laboratory water points, sample totals, analysis categories and nitrate fieldwork points as distinct metric types; no year-over-year growth or unique-site delta is calculated.",
-        "Run102: add a fail-closed metadata comparability gate requiring matching metric definition, water matrix, unit, denominator definition, sampling frame, method version and category exclusivity before comparing annual groundwater metrics."
+        "Run102: add a fail-closed metadata comparability gate requiring matching metric definition, water matrix, unit, denominator definition, sampling frame, method version and category exclusivity before comparing annual groundwater metrics.",
+        "Run104: parse Government Decree No.447/2026 Articles 3(2), 4, 5 and 6; create a metadata-only evidence ledger that separates annual plan submission, ministerial approval, public release, implementation and data access.",
+        "Run104: validate the 2026-12-01 submission deadline with an explicit as_of date; an elapsed deadline without an official receipt or plan remains unverified and is never converted to a non-submission finding.",
+        "Run104: synthetic tests cover upcoming/due/elapsed deadline states, candidate versus verified evidence, official-host URL hygiene and independent milestone transitions."
       ],
       "sources": [
         {
@@ -844,6 +847,24 @@
           "type": "nea_groundwater_report_notice_2026",
           "accessed_at": "2026-11-30",
           "note": "Official notice and linked RAR archive"
+        },
+        {
+          "title": "წყლის რესურსების მონიტორინგის დაგეგმვისა და განხორციელების წესის დამტკიცების შესახებ — Government Decree No.447",
+          "publisher": "Legislative Herald of Georgia (Matsne)",
+          "publication_date": "2026-09-15",
+          "url": "https://matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary_legal_source",
+          "accessed_at": "2026-11-30",
+          "note": "Articles 3(2)(a)-(c), 4, 5 and 6. Annex DOCX was not retrievable; annex-specific frequencies are not asserted."
+        },
+        {
+          "title": "2021–2025 groundwater monitoring report and nitrate-risk field methodology prepared",
+          "publisher": "National Environmental Agency of Georgia",
+          "publication_date": "2026-11-26",
+          "url": "https://nea.gov.ge/ajs/News/3461",
+          "type": "primary_official_announcement",
+          "accessed_at": "2026-11-30",
+          "note": "Preparation announcement only; does not establish the 2027 annual plan submission or report acceptance/reuse."
         }
       ],
       "data_needs": [
@@ -1000,7 +1021,8 @@
         "A public-reader content-type rejection and a failed container download are client-specific access failures; they do not prove general FTP unavailability or agency non-disclosure.",
         "The official NEA RAR link was retried in Run93 through a direct download path; no archive bytes were received, so no SHA-256 or internal data inspection is available.",
         "Misclassifying a voluntary non-Party Protocol summary as treaty compliance could create a false legal/performance claim; domestic Georgian statutory obligations must be tracked separately.",
-        "Numerical equality between 72 stations + 2 automatic stations and 74 laboratory water points does not establish a one-to-one site mapping; cross-year growth claims could misdirect monitoring resources."
+        "Numerical equality between 72 stations + 2 automatic stations and 74 laboratory water points does not establish a one-to-one site mapping; cross-year growth claims could misdirect monitoring resources.",
+        "An elapsed 1 December deadline with no public copy can be misreported as non-submission; the evidence contract intentionally leaves that state unverified."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",
@@ -1057,11 +1079,12 @@
         "The 2026-12-01 annual plan submission/ministerial approval has not yet been verified as of 2026-11-29; the next check is after the deadline, without inferring non-submission.",
         "Run90 re-attempted the NEA-linked RAR through the official announcement: the reader rejected application/octet-stream and the alternate download failed. No archive bytes or SHA-256 are available; request an alternate public download or authorised transfer before content review.",
         "The official contract and NEA notice are accessible, but the final report PDF, CD contents, acceptance act, any amendment and reuse terms remain unverified; no late-delivery or breach finding is made.",
-        "The 2021–2025 NEA RAR archive and versioned station/sample data dictionary remain unavailable to this run; no archive SHA-256, sample-level analysis or reuse-rights conclusion is claimed."
+        "The 2021–2025 NEA RAR archive and versioned station/sample data dictionary remain unavailable to this run; no archive SHA-256, sample-level analysis or reuse-rights conclusion is claimed.",
+        "The 2027 plan submission receipt or official plan, ministerial approval, public release, implementation record and data-access endpoint have not been independently verified."
       ],
       "status": "active",
-      "status_detail": "The 2026-11-29 review inspected the nine-page official procurement contract T-100801. It requires 50 printed report copies, an interactive electronic PDF, 50 CDs and 70 methodology booklets. The 20-calendar-day delivery window computes to 2026-10-29; NEA's 2026-11-26 notice says the report and methodology were prepared. This 28-day chronology requires documentary reconciliation but is not proof of late delivery or breach. The final PDF, CD inventory, acceptance act, amendment and reuse terms remain unverified; the linked RAR archive is still not retrieved. Preserve earlier source frames: the NFA 2026 planned allocation of 750 is a target, not observed completion; 694 combined food/water samples are not 694 water samples; 129 facility inspections are regulatory-control events, not laboratory results; WRP 2025 harm is self-reported and is not a measured contamination prevalence. Run102 (2026-11-30): reconciled the 2024 government-submission aggregates with the 2025 MEPA Annual Report. 2024: 72 assessed points, 66 wells, 8 springs, 394 laboratory samples and 42 nitrate-risk field-study points. 2025: 72 network stations plus 2 new automatic stations, 681 laboratory samples from 74 water points and primary nitrate data from 50 points. Definitions and station/point/sample identity crosswalks remain incomplete; no growth percentage, unique-site delta or positive-detection count is inferred. The 2021–2025 NEA RAR is still linked but not retrieved. The 2027 plan submission deadline is 2026-12-01 and remains upcoming as of this snapshot. Run103 (2026-11-30): re-opened the official NEA notice for the 2021–2025 groundwater RAR and retried the linked archive through the web reader and container downloader. The web reader rejected the archive content type and the container could not resolve the FTP host; no archive bytes, SHA-256, internal contents or reuse licence were obtained. Decree No.447/2026's 2027-plan submission deadline remains 2026-12-01 and has not yet elapsed at this snapshot.",
-      "next_step": "On/after 2026-12-01, verify the 2027 annual State Water Resources Monitoring Plan submission using an official receipt or plan document; separately verify ministerial approval, public release, implementation and data access. Request NEA's versioned station/water-point/sample-event crosswalk and an authorized alternative route for the 2021–2025 RAR; do not hash or analyse until bytes and reuse terms are verified.",
+      "status_detail": "The 2026-11-29 review inspected the nine-page official procurement contract T-100801. It requires 50 printed report copies, an interactive electronic PDF, 50 CDs and 70 methodology booklets. The 20-calendar-day delivery window computes to 2026-10-29; NEA's 2026-11-26 notice says the report and methodology were prepared. This 28-day chronology requires documentary reconciliation but is not proof of late delivery or breach. The final PDF, CD inventory, acceptance act, amendment and reuse terms remain unverified; the linked RAR archive is still not retrieved. Preserve earlier source frames: the NFA 2026 planned allocation of 750 is a target, not observed completion; 694 combined food/water samples are not 694 water samples; 129 facility inspections are regulatory-control events, not laboratory results; WRP 2025 harm is self-reported and is not a measured contamination prevalence. Run102 (2026-11-30): reconciled the 2024 government-submission aggregates with the 2025 MEPA Annual Report. 2024: 72 assessed points, 66 wells, 8 springs, 394 laboratory samples and 42 nitrate-risk field-study points. 2025: 72 network stations plus 2 new automatic stations, 681 laboratory samples from 74 water points and primary nitrate data from 50 points. Definitions and station/point/sample identity crosswalks remain incomplete; no growth percentage, unique-site delta or positive-detection count is inferred. The 2021–2025 NEA RAR is still linked but not retrieved. The 2027 plan submission deadline is 2026-12-01 and remains upcoming as of this snapshot. Run103 (2026-11-30): re-opened the official NEA notice for the 2021–2025 groundwater RAR and retried the linked archive through the web reader and container downloader. The web reader rejected the archive content type and the container could not resolve the FTP host; no archive bytes, SHA-256, internal contents or reuse licence were obtained. Decree No.447/2026's 2027-plan submission deadline remains 2026-12-01 and has not yet elapsed at this snapshot. Run104 (2026-11-30): reviewed the primary text of Decree No.447/2026. Article 3(2)(a) sets the annual submission deadline at 1 December; Article 3(2)(b)-(c) covers standardised data storage and access under applicable law; Article 4 requires representative, risk-based planning and temporal comparability. Built a metadata-only evidence-state validator with separate submission/approval/publication/implementation/data-access milestones. Snapshot remains unverified before the deadline; no non-submission or compliance finding is made. The Annex DOCX could not be retrieved, so no annex-specific sampling frequencies are encoded.",
+      "next_step": "On/after 2026-12-01, inspect an official submission receipt or plan copy and record its document date and SHA-256; separately verify ministerial approval, public release, implementation and data access. Obtain Decree 447 Annexes 1/2 in a retrievable format before encoding parameter lists or sampling frequencies.",
       "success_metrics": [
         "საველე ტესტში წინასწარ განსაზღვრულ reference labels-თან შედარებული sensitivity და positive predictive value",
         "false-alert rate და detection delay წინასწარ განსაზღვრულ baseline-თან შედარებით",
