@@ -32,6 +32,8 @@ class WarningAccessibilityAssessmentTests(unittest.TestCase):
     def test_metrics_keep_receipt_comprehension_and_feasibility_denominators_separate(self):
         result = compute_warning_accessibility_metrics(self.record)
         self.assertEqual(result["evidence_status"], "synthetic_fixture")
+        self.assertTrue(self.record["event"]["warning_reference"].startswith("SYNTH-"))
+        self.assertEqual(self.record["scope"]["area_code"], "GE-TEST-AREA")
         self.assertFalse(result["pooled_across_cells"])
         self.assertFalse(result["causal_effect_estimated"])
         first = result["cell_metrics"][0]
