@@ -51,7 +51,7 @@ class GeorgiaSdg6WashSnapshotTests(unittest.TestCase):
         item = self.indicators["6.5.2"]
         self.assertEqual(item["value"], 0)
         self.assertIn("does not prove", item["note"])
-        self.assertIn("four", item["note"])
+        self.assertIn("all four operational criteria", item["note"])
 
     def test_ambient_water_value_is_not_drinking_water_potability(self):
         item = self.indicators["6.3.2"]
