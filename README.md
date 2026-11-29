@@ -8,7 +8,7 @@
 - **NOEMA-007:** new Georgia landslide crosswalk separates NEA's 28 monitored landslide bodies / 22 server-integrated systems from UNDP's 11 landslide-prone locations and 150 mixed observation stations. These counts are not directly comparable. Monitoring and ICT dissemination capability do not prove event-level warning delivery, human action or impact.
 - **NOEMA-005:** frozen Run75 KVM/OpenMP result reproduced in exact-head PR CI; no new physical CPU experiment. Bare-metal x86-64 and physical ARM64 remain outstanding.
 - **INFRA-001:** repository rulesets endpoint returned an empty array; classic branch-protection details returned 403 to the integration. PR #358 remains Draft on an old base; owner protection/read-back and independent security review remain blockers.
-- **PRs:** [#386](https://github.com/maisuradzee/bibmom/pull/386) and [#387](https://github.com/maisuradzee/bibmom/pull/387) merged after exact-head CI; [Run78 full audit](docs/run-audits/2026-11-29-run-78.md).
+- **PRs:** [#386](https://github.com/maisuradzee/bibmom/pull/386) and [#387](https://github.com/maisuradzee/bibmom/pull/387) merged after exact-head CI. Main Quality CI and GitHub Pages also succeeded after PR #387 for SHA `5a6f987bb4723bf1de75ec94dda0b3d3895716fe` (CI [46220769900](https://github.com/maisuradzee/bibmom/actions/runs/46220769900); Pages [46220769915](https://github.com/maisuradzee/bibmom/actions/runs/46220769915)). [Run78 full audit](docs/run-audits/2026-11-29-run-78.md).
 ---
 
 ## NOEMA Run 76 — source provenance, FP068 output evidence and test-discovery correction
