@@ -40,6 +40,7 @@ class Run95StatusSyncTests(unittest.TestCase):
         self.assertTrue(any("Run95" in x for x in by_id["NOEMA-2026-007"]["methodology"]))
         self.assertIn("independent security review", by_id["NOEMA-INFRA-001"]["status_detail"].casefold())
         self.assertIn("appendix c", by_id["NOEMA-2026-007"]["status_detail"].casefold())
+        self.assertIn("not a new sample", by_id["NOEMA-2026-007"]["status_detail"].casefold())
 
     def test_run95_audit_and_privacy_boundary(self):
         audit = (ROOT / "docs/run-audits/2026-11-29-run-95.md").read_text(encoding="utf-8")
