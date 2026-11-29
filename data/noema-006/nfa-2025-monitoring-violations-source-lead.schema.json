@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal NFA 2025 monitoring workbook source-lead metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "source", "linked_workbook", "analysis_constraints"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "record_id": {"const": "nfa-2025-monitoring-violations-source-lead"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["publisher", "page_title", "page_url", "publication_date", "accessed_date", "evidence_type", "claims", "scope_note"],
+      "properties": {
+        "publisher": {"const": "National Food Agency of Georgia"},
+        "page_title": {"type": "string"},
+        "page_url": {"const": "https://nfa.gov.ge/Ge/IdentifiedViolations/1713"},
+        "publication_date": {"const": "2026-01-08"},
+        "accessed_date": {"const": "2026-11-29"},
+        "evidence_type": {"const": "official_primary_page"},
+        "claims": {
+          "type": "object", "additionalProperties": false,
+          "required": ["inspections_total", "planned_inspections", "unplanned_inspections", "recognition_checks", "business_operators_checked", "critical_nonconformity_business_operators"],
+          "properties": {
+            "inspections_total": {"const": 21874},
+            "planned_inspections": {"const": 9241},
+            "unplanned_inspections": {"const": 1833},
+            "recognition_checks": {"const": 279},
+            "business_operators_checked": {"const": 10521},
+            "critical_nonconformity_business_operators": {"const": 554}
+          }
+        },
+        "scope_note": {"type": "string", "minLength": 40}
+      }
+    },
+    "linked_workbook": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "url", "media_type", "payload_status", "retrieval_observation", "sha256", "reuse_license", "privacy_review"],
+      "properties": {
+        "title": {"type": "string"},
+        "url": {"const": "https://nfa.gov.ge/Ge/Files/Download/8918"},
+        "media_type": {"const": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
+        "payload_status": {"const": "not_retrieved"},
+        "retrieval_observation": {"type": "string", "minLength": 80},
+        "sha256": {"type": "null"},
+        "reuse_license": {"const": "not_stated_on_source_page"},
+        "privacy_review": {"const": "pending"}
+      }
+    },
+    "analysis_constraints": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 30}}
+  }
+}
