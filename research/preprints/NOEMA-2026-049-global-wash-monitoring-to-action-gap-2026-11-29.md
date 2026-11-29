@@ -27,7 +27,7 @@ These are different constructs and reference periods. They must not be summed or
 
 ### FACT — WHO/UNICEF JMP 2000–2024 report
 
-The 2025 report says global safely managed drinking-water coverage rose from 68% to 74% between 2015 and 2024, with 961 million additional people gaining access. Rural coverage rose from 50% to 60%, while urban coverage remained at 83%. Despite global progress, the number of people without safely managed drinking-water services increased in urban areas and low-income countries. The report notes that subnational and demographic inequalities remain important.
+The WHO/UNICEF JMP overview reports that 2.2 billion people gained access to safely managed drinking water between 2000 and 2024. It also reports that, since 2015, the number of people without safely managed drinking-water services increased in urban areas and low-income countries. Separately, the WHO 2026 fact sheet reports rural coverage rose from 50% to 60% between 2015 and 2024 while urban coverage remained at 83%. These periods and source statements are kept separate.
 
 ### FACT — UN SDG 6 reporting
 

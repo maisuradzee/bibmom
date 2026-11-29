@@ -3547,7 +3547,7 @@
           "url": "https://www.who.int/publications/i/item/9789240115149",
           "type": "official_global_report",
           "accessed_at": "2026-11-29",
-          "note": "Global coverage rose from 68% to 74% between 2015 and 2024, while the number of people without safely managed services increased in urban areas and low-income countries."
+          "note": "The WHO/UNICEF JMP overview reports 2.2 billion people gained access to safely managed drinking water between 2000 and 2024; since 2015 the number without such services increased in urban areas and low-income countries."
         },
         {
           "title": "SDG 6 — Clean water and sanitation",
@@ -3606,7 +3606,7 @@
         "No comparable global operational corrective-action dataset has been acquired."
       ],
       "status": "active",
-      "status_detail": "Run88 (2026-11-29): discovered a high-human-benefit global WASH monitoring-to-action gap. WHO reports 2.1 billion people without safely managed drinking-water services in 2024; 1.7 billion used faecally contaminated sources in 2022; WHO estimates 505,000 annual diarrhoeal deaths from microbiologically contaminated drinking water. WHO/UNICEF JMP reports persistent urban and low-income inequalities, while UN SDG 6 reports increased country reporting of water-quality indicator 6.3.2 (72 in 2017 to 124 in 2023). These are separate indicators; no cross-indicator sum, country ranking or Georgia inference is made. Public source metadata and a fail-closed comparability snapshot were added; underlying country-year data reproduction remains pending.",
+      "status_detail": "Run88 (2026-11-29): discovered a high-human-benefit global WASH monitoring-to-action gap. WHO reports 2.1 billion people without safely managed drinking-water services in 2024; 1.7 billion used faecally contaminated sources in 2022; WHO estimates 505,000 annual diarrhoeal deaths from microbiologically contaminated drinking water. WHO/UNICEF JMP reports 2.2 billion people gained access between 2000 and 2024 but persistent urban and low-income inequalities, while UN SDG 6 reports increased country reporting of water-quality indicator 6.3.2 (72 in 2017 to 124 in 2023). These are separate indicators; no cross-indicator sum, country ranking or Georgia inference is made. Public source metadata and a fail-closed comparability snapshot were added; underlying country-year data reproduction remains pending.",
       "next_step": "Acquire and pin the official JMP 6.1.1 and SDG 6.3.2 country-year exports with uncertainty, source revision and reuse metadata; build a coverage/missingness matrix before any cross-country comparison, then identify whether operational corrective-action data are available.",
       "success_metrics": [
         "Every indicator has a source, release date, reference period, unit, population scope, denominator definition and estimation method.",
