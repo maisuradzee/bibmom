@@ -67,7 +67,7 @@ class Nea2024AnnualReportCrosscheckTests(unittest.TestCase):
         self.assertFalse(check["resolves_72_vs_66_plus_8"])
 
     def test_public_boundary_contains_no_raw_or_personal_records(self):
-        self.assertIn("Public aggregate counts only", self.record["privacy_boundary"])
+        self.assertIn("Public aggregate counts and source metadata only", self.record["privacy_boundary"])
 
 
 if __name__ == "__main__":
