@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 75 provenance manifest",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "research_id", "run_id", "created_at_utc", "source_path", "runner_path", "raw_path", "derived_path", "artifact_encoding", "source_sha256", "runner_sha256", "binary_sha256", "raw_gzip_sha256", "raw_base64_sha256", "raw_uncompressed_sha256", "derived_gzip_sha256", "derived_base64_sha256", "derived_uncompressed_sha256", "compiler", "compiler_flags", "limitations"],
+  "properties": {
+    "schema_version": {"const": 1}, "research_id": {"const": "NOEMA-2026-005"}, "run_id": {"const": "run75-independent-kvm-openmp-2026-11-29"},
+    "created_at_utc": {"type": "string", "format": "date-time"}, "source_path": {"const": "scripts/noema005_run73.c"}, "runner_path": {"const": "scripts/run_noema005_run75.py"},
+    "raw_path": {"const": "data/noema-005/raw/run75-independent-kvm-openmp-raw-2026-11-29.json.gz.base64"}, "derived_path": {"const": "data/noema-005/run75-independent-kvm-openmp-derived-2026-11-29.json.gz.base64"},
+    "artifact_encoding": {"const": "base64(gzip(canonical UTF-8 JSON))"},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "runner_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "raw_gzip_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "raw_base64_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "raw_uncompressed_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "derived_gzip_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "derived_base64_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "derived_uncompressed_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "compiler": {"type": "string"}, "compiler_flags": {"type": "array", "items": {"type": "string"}}, "limitations": {"type": "array", "minItems": 5, "items": {"type": "string", "minLength": 10}}
+  }
+}

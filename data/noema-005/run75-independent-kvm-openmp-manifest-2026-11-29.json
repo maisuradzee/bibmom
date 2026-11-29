@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-005",
+  "run_id": "run75-independent-kvm-openmp-2026-11-29",
+  "created_at_utc": "2026-11-29T01:20:05Z",
+  "source_path": "scripts/noema005_run73.c",
+  "runner_path": "scripts/run_noema005_run75.py",
+  "raw_path": "data/noema-005/raw/run75-independent-kvm-openmp-raw-2026-11-29.json.gz.base64",
+  "derived_path": "data/noema-005/run75-independent-kvm-openmp-derived-2026-11-29.json.gz.base64",
+  "artifact_encoding": "base64(gzip(canonical UTF-8 JSON))",
+  "source_sha256": "276582451f916bf5aa0aa04d7ec880c6e695611280508aca9224e8ed039fb941",
+  "runner_sha256": "df903374c24c2ba6f5135bb41a4cb382491288c9794a15b247ed6978d3701a66",
+  "binary_sha256": "9e7777ab1f6d0d9793e75e0dc4f00d124e8097b7a06ddd089f9dee920ab07dea",
+  "raw_gzip_sha256": "28d7b0f515dd55c774c7bf67a979c9ff258406b1862b8c29d44b78fc1d410675",
+  "raw_base64_sha256": "e7faf7dfaa47cb9366a310af6901fd388a085b9d7ea41fe798e7b04d793091cc",
+  "raw_uncompressed_sha256": "f2731d4f9cd3f0515aed310b65ef15da9fb3c03e5e04abe36eeca2aa1581b133",
+  "derived_gzip_sha256": "e8ab5e0dc9a021cc691d56ca37242877164a8b0c75e7c7dfb6f49b1fe6838bf9",
+  "derived_base64_sha256": "a92316946680d0a5955d5e43d73a8c3de075303e1a296d138ea196422ee68e06",
+  "derived_uncompressed_sha256": "6e2ab4a7d56c9eff461655fd5445f1ed7f61344dc292a58326c21ec408178489",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": [
+    "-O3",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fopenmp",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "limitations": [
+    "One managed KVM virtualized container; not bare-metal and not a physical ARM64 result.",
+    "Five logical CPUs are visible while the cgroup quota is four CPU-equivalents; eight workers are oversubscribed relative to quota.",
+    "Synthetic cancellation fixtures only; no production dataset or scientific workload.",
+    "No CPU pinning, frequency locking, NUMA variation or hardware DRAM counters.",
+    "Timing includes OpenMP team creation/join; no steady-state persistent-team benchmark.",
+    "This is a second guest-reported CPU model, not proof of an independent physical host."
+  ]
+}

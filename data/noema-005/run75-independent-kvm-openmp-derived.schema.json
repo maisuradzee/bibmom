@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 75 derived independent KVM OpenMP comparison",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "research_id", "run_id", "source_run", "configuration_count", "timed_reductions", "summary", "eight_over_four_ratios"],
+  "properties": {
+    "schema_version": {"const": 1}, "research_id": {"const": "NOEMA-2026-005"},
+    "run_id": {"const": "run75-independent-kvm-openmp-2026-11-29"},
+    "source_run": {"type": "string"}, "configuration_count": {"const": 40}, "timed_reductions": {"const": 800},
+    "summary": {"type": "array", "minItems": 40, "maxItems": 40, "items": {"type": "object", "additionalProperties": false, "required": ["layout", "method", "threads", "median_wall_ns", "exact_repetitions", "repetitions", "max_absolute_error", "max_rss_kib"], "properties": {"layout": {"enum": ["interleaved", "grouped"]}, "method": {"enum": ["naive", "kahan", "neumaier", "long_double", "pairwise"]}, "threads": {"enum": [1, 2, 4, 8]}, "median_wall_ns": {"type": "integer", "minimum": 1}, "exact_repetitions": {"type": "integer", "minimum": 0, "maximum": 20}, "repetitions": {"const": 20}, "max_absolute_error": {"type": "number", "minimum": 0}, "max_rss_kib": {"type": "integer", "minimum": 1}}}},
+    "eight_over_four_ratios": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"type": "object", "additionalProperties": false, "required": ["layout", "method", "median_8_over_4"], "properties": {"layout": {"enum": ["interleaved", "grouped"]}, "method": {"enum": ["naive", "kahan", "neumaier", "long_double", "pairwise"]}, "median_8_over_4": {"type": "number", "exclusiveMinimum": 0}}}}
+  }
+}
