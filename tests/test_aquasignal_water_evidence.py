@@ -76,6 +76,10 @@ class AquaSignalWaterEvidenceTests(unittest.TestCase):
             "detection_limit_status": "reported", "sample_count": 1,
         }
         self.assertTrue(validate_water_evidence_claim("laboratory_measurement", "measured_analyte_concentration", context)["validated"])
+        for sample_count in (True, 0, -1, 1.5):
+            invalid = {**context, "sample_count": sample_count}
+            with self.subTest(sample_count=sample_count), self.assertRaisesRegex(ValueError, "sample_count"):
+                validate_water_evidence_claim("laboratory_measurement", "measured_analyte_concentration", invalid)
         with self.assertRaisesRegex(ValueError, "authorised assessment"):
             validate_water_evidence_claim("laboratory_measurement", "potability_verdict", context)
 
@@ -91,7 +95,8 @@ class AquaSignalWaterEvidenceTests(unittest.TestCase):
         self.assertTrue(validate_water_evidence_claim("regulatory_compliance", "parameter_specific_compliance_assessment", context)["validated"])
         for invalid_fields in (
             {"numerator": True}, {"numerator": 21}, {"denominator": False},
-            {"limit_value": True}, {"comparison_operator": "approximately"},
+            {"limit_value": True}, {"limit_value": -1}, {"limit_value": float("inf")},
+            {"comparison_operator": "approximately"}, {"comparison_operator": []},
         ):
             invalid = {**context, **invalid_fields}
             with self.subTest(invalid_fields=invalid_fields), self.assertRaises(ValueError):
