@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 73 raw native OpenMP algorithm measurements",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "research_id", "input_spec", "runs"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "research_id": {"const": "NOEMA-2026-033"},
+    "input_spec": {"type": "object"},
+    "runs": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["method", "layout", "requested_threads", "actual_threads", "n", "exact_reference", "samples_wall_ns", "sample_results", "absolute_error", "max_rss_kib"],
+        "properties": {
+          "method": {"enum": ["naive", "kahan", "neumaier", "long_double", "pairwise"]},
+          "layout": {"enum": ["interleaved", "grouped"]},
+          "requested_threads": {"enum": [1, 2, 4, 8]},
+          "actual_threads": {"enum": [1, 2, 4, 8]},
+          "n": {"const": 4194304},
+          "exact_reference": {"const": 2097152},
+          "samples_wall_ns": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "integer", "minimum": 1}},
+          "sample_results": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "number"}},
+          "absolute_error": {"type": "number", "minimum": 0},
+          "max_rss_kib": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}

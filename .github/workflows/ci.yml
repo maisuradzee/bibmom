@@ -260,6 +260,16 @@ jobs:
           test -f data/noema-005/arm64-run33-artifact-verification-2026-11-28.json
           test -f data/noema-005/arm64-run33-artifact-verification-2026-11-28.schema.json
           test -f research/drafts/NOEMA-2026-005-arm64-run33-independent-artifact-verification-2026-11-28.md
+          test -f scripts/noema005_run73.c
+          test -f scripts/run_noema005_run73.py
+          test -f data/noema-005/raw/run73-native-openmp-algorithms-raw-2026-11-29.json.gz
+          test -f data/noema-005/run73-native-openmp-algorithms-manifest-2026-11-29.json
+          test -f data/noema-005/run73-native-openmp-algorithms-derived-2026-11-29.json.gz
+          test -f data/noema-005/run73-native-openmp-algorithms-raw.schema.json
+          test -f data/noema-005/run73-native-openmp-algorithms-manifest.schema.json
+          test -f data/noema-005/run73-native-openmp-algorithms-derived.schema.json
+          test -f tests/test_noema005_run73.py
+          test -f research/preprints/NOEMA-2026-033-noema005-openmp-algorithm-comparison-2026-11-29.md
       - name: Validate draft completeness
         run: python scripts/validate_drafts.py
       - name: Validate research index
@@ -451,6 +461,8 @@ jobs:
           PY
       - name: Verify NOEMA-005 Run 51 raw OpenMP artifact
         run: python scripts/verify_noema005_run51_local_openmp.py
+      - name: Reproduce NOEMA-005 Run73 frozen native OpenMP algorithm artifact
+        run: python scripts/run_noema005_run73.py --check
       - name: Reproduce NOEMA-005 sharded reduction simulation and compare frozen results
         run: |
           python --version
