@@ -1,6 +1,6 @@
 ## NOEMA Run88 — 2026-11-29
 
-**Final Main after PR #415 and PR #417:** `ee21637c1f79563592ee905498610f017ebffc44`  
+**Feature Main after research PRs #415 and #417 (before this status-sync PR):** `ee21637c1f79563592ee905498610f017ebffc44`  
 **Portfolio:** 5 active streams; 43 Preliminary / 0 Published.
 
 - **NOEMA-005 / PR #415:** Run87 native C/OpenMP experiment on a 256 MiB synthetic cancellation sequence, 4 algorithms, 1/2/4 workers and 5 measured repetitions/cell. Neumaier serial/tree state returned the exact sum in 30/30 runs; naive and Kahan partial sums in 0/30. KVM quota was 4 CPU-equivalents; this is not physical-host replication, DRAM bandwidth measurement or a general speedup result.
