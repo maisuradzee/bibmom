@@ -12,9 +12,9 @@ class Run99StatusSyncTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run102 — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run103 — 2026-11-30"))
         for text in (readme, status):
-            self.assertIn("Run102", text)
+            self.assertIn("Run103", text)
             self.assertIn("NOEMA-2026-068", text)
             self.assertIn("NOEMA-2026-069", text)
         audit = (ROOT / "docs/run-audits/2026-11-29-run-99.md").read_text(encoding="utf-8")
