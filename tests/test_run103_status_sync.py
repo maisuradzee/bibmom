@@ -17,11 +17,11 @@ class Run103StatusSyncTests(unittest.TestCase):
         cls.trend = json.loads((ROOT / "data/noema-009/georgia-jmp-sanitation-trend-2015-2024-2026-11-30.json").read_text(encoding="utf-8"))
         cls.infra = json.loads((ROOT / "data/infra-001/run103-pr429-audit.json").read_text(encoding="utf-8"))
 
-    def test_readme_and_project_status_identify_run103(self):
+    def test_readme_and_project_status_identify_run104(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run103 — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run104 — 2026-11-30"))
         self.assertIn("[#483]", readme)
         self.assertIn("[#484]", readme)
         self.assertIn("Run103", status)
