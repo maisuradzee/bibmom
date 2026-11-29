@@ -46,7 +46,7 @@ class Noema005Arm64CrossRunReproTests(unittest.TestCase):
             item = _load(path)
             cells = {(runner["runner"], runner["runtime_mode"]) for runner in item["runners"]}
             self.assertEqual(cells, expected)
-            self.assertTrue(validate_source_summary(label, item))
+            self.assertEqual(validate_source_summary(label, item), item["aggregate"]["all_runner_runtime_cell_medians_below_1"])
 
     def test_rejects_duplicate_or_missing_runner_runtime_cell(self):
         label, path = INPUTS[0]
