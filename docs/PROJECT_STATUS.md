@@ -1,3 +1,48 @@
+# NOEMA Run98 — Current research and engineering status (2026-11-29)
+
+**Starting Main:** b2c0a1a725badd7abfc9729c060879b4a8e99ef2  
+**PR #459 merged Main:** 17f593757df547de397f10c68bf9741dbe41393e  
+**Run98 NOEMA-009 PR:** #460 (open; exact-head checks pending)  
+**Portfolio:** five active streams; 56 Preliminary / 0 Published.
+
+## Current portfolio
+
+| Stream | Status | Run98 update / next evidence |
+|---|---|---|
+| AquaSignal / NOEMA-2026-006 | Data blocked | Obtain the NEA 2021–2025 groundwater RAR bytes and SHA-256; recheck the 2027 monitoring plan after the 1 December submission date. |
+| NOEMA-2026-005 | Active | Run97 Kahan-state merge comparison and corrected frozen summary. Next: controlled bare-metal x86-64 and physical ARM64, binned/superaccumulator, representative workloads and independent numerical review. |
+| NOEMA-2026-007 | Data blocked | Obtain warning issue/receipt/comprehension/protective-action and outcome denominators for the 11-basin MHEWS programme. |
+| NOEMA-INFRA-001 | Owner blocked | PR #429 is 14 ahead / 198 behind, diverged and mergeable=false; owner must re-read and enable Main protection, then independent security review and clean-host restore. |
+| NOEMA-2026-009 | Active | Added NOEMA-2026-065 for the Bakuriani/Didi Mitarbi wastewater EIA process and public-review dates; fourth-round SDG 6.5.2 report and basin-area denominator remain outstanding. |
+
+## Run98 evidence and engineering
+
+### NOEMA-005 — Run97 provenance correction
+
+PR #459's exact head `df46e2f54e6436826a0bff8d8fc9c2d8b89cb0df` passed Quality CI run #4039 and WRP cross-format reproduction run #147, then merged at `17f593757df547de397f10c68bf9741dbe41393e`.
+
+Run98 discovered that the original frozen timing medians did not match the preserved raw samples. The raw gzip SHA-256 `7af71dc7120ab5bd7f36cfed96e6a9def8789836316e25729d85f9d208b6edfb` and uncompressed SHA-256 `9cca82b33960b5c27f1c81e75585ff94c8bc28a6daab1bc3c68bd03493d53072` were unchanged. All 420 raw measurements were re-aggregated; the rebuilt summary SHA-256 is `760bc4c7fbeed4fffb91b059d32da343d6e6a62807ce23157910b9567d12e893`. The summary, manifest and preprint were corrected. This was an integrity correction, not a new experiment.
+
+### NOEMA-009 — NOEMA-2026-065
+
+The official portal records separate procedure events on 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19. The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive.
+
+The active EIA report's technical contents were not extracted. Design flow, treatment technology, receiving water, discharge limits, sludge route, current pollution, approval and local health effects remain unverified. A nine-domain review matrix and metadata-only EIA-to-operations evidence ladder were added. The peer-reviewed Italian tourist-area WWTP study is context for asking about seasonal load assumptions only; it is not a local measurement.
+
+### INFRA-001 governance read-back
+
+Current Main after PR #459: `17f593757df547de397f10c68bf9741dbe41393e`. PR #429 head `0b2116c3c6109b398ac5ee450e8ae32dd79c5039`, merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`, 14 ahead / 198 behind, diverged, mergeable=false. No rebase or merge was performed. The latest recorded branch-protection read-back predates this Main update and reported protected=false / zero rulesets; the owner must re-read live settings. Detailed protection endpoint access remains HTTP 403 for the integration.
+
+## CI / deployment
+
+- PR #459 exact-head Quality CI and WRP reproduction succeeded; merged only after confirming mergeable=true.
+- PR #460 is open. Required schema, unit, frozen-result, site-build and publication-boundary checks are pending; no merge is authorised until the exact head SHA passes.
+- No Run98 Pages deployment is claimed until a successful deployment job is observed.
+
+Full audit: [docs/run-audits/2026-11-29-run-98.md](run-audits/2026-11-29-run-98.md).
+
+---
+
 # NOEMA Run96 — Native OpenMP reproduction and governance read-back (2026-11-29)
 
 **Starting Main:** 8a428fd4b80f57f8946b8bcebe276fa1d9ae5a2a  
