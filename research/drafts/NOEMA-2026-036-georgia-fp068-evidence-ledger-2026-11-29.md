@@ -1,0 +1,101 @@
+# NOEMA-2026-036 — Georgia FP068: separating MHEWS infrastructure, warning delivery and impact evidence
+
+- **Status:** Draft / Preliminary evidence map
+- **Portfolio stream:** NOEMA-2026-007
+- **Date accessed:** 2026-11-29
+- **Research question:** What can public primary and independent evaluation sources actually establish about Georgia's FP068 multi-hazard early-warning chain, and which stages remain unverified?
+
+## Main finding
+
+Georgia's FP068 evidence is stronger on observation infrastructure, hazard/risk information and forecasting-platform development than on end-to-end warning delivery and household protective action. The strongest independent documentary source is the GCF Independent Evaluation Unit's February 2026 CIEWS evaluation. Its FP068 scorecard rates disaster-risk knowledge and detection/observation/forecasting **High**, while warning communication, preparedness/response and cross-pillar foundations are **Moderate**. The source table identifies sampled project documentation; the FP068 site-visit cell is blank. These are qualitative documentary scores, not operational uptime or causal impact estimates.
+
+The same IEU report says FP068's Delft-FEWS platform established forecasting platforms for Western Georgia basins with flood maps updated every 12 hours. It also identifies FP068's participatory last-mile communication solutions as a positive practice. Separately, UNDP's project page reports 150 of 154 planned stations in place, MHDRIS deployed at EMS with hazard/risk information uploaded for all 11 river basins, but says the public data-sharing protocol is still to be agreed. It reports four basin risk-management plans prepared and seven initiated, plus 11 municipal emergency plans developed of which six were officially adopted.
+
+The GCF IEU LORTA registry shows a randomized controlled trial for FP068's Community-Based Early Warning Systems (CBEWS) and Community-Based Climate Risk Management (CBCRM) components. Baseline collection in December 2023 covered 2,103 households (1,065 treatment; 1,038 control); the endline report is expected in July 2027. These are evaluation-design facts, not impact findings, and the evaluation does not cover every element of the national MHEWS.
+
+## Evidence classes
+
+- **FACT — implementer-reported:** UNDP project page reports 150/154 stations in place; 94 meteorological, 43 hydrometeorological and 13 agrometeorological. It says the Poti upper-air sounding system was installed but would become operational shortly. Installed is not operationally verified.
+- **FACT — implementer-reported:** MHDRIS was deployed at the Emergency Management Service and hazard/risk information for all 11 basins was uploaded; public access was still dependent on a data-sharing protocol.
+- **FACT — implementer-reported:** four basin plans were prepared and seven initiated; 11 municipal emergency plans were developed, six formally adopted.
+- **FACT — independent documentary evaluation:** GCF IEU CIEWS report, Table 7-2, rates FP068 P1 High, P2 High, P3 Moderate, P4 Moderate and cross-pillar Moderate. Table note says scores are from sampled project documentation; the site-visit cell for FP068 is blank.
+- **FACT — independent documentary evaluation:** the IEU report describes Delft-FEWS forecasting platforms for Western Georgia basins with flood maps updated every 12 hours.
+- **FACT — evaluation design:** GCF IEU LORTA page lists an RCT for CBEWS and CBCRM, baseline n=2,103 (1,065 treatment, 1,038 control), baseline Dec 2023 and expected endline Jul 2027.
+- **INFERENCE:** the most decision-relevant gap is no longer just station count; it is whether warnings are issued, successfully delivered, received, understood, accessible and followed by feasible protective action. Public sources reviewed here do not supply end-to-end denominators or time-stamped delivery/receipt/action records.
+- **INFERENCE / ethics guardrail:** because an RCT is ongoing, NOEMA should not initiate surveys or interventions in treatment/control communities without coordination with the IEU/implementing partners, ethics approval and explicit permission. Avoid contamination and duplicated respondent burden.
+- **UNTESTED IDEA:** a public-safe warning-chain evidence ledger could align station telemetry, forecast issuance, warning dissemination, receipt, comprehension, action and outcome without collecting household identifiers.
+
+## Important scope and timing caveats
+
+1. UNDP's FP068 project page is not dated. Its community section reports 45 western communities with planning and 15 with non-structural measures underway. A separate UNDP press release dated 11 May 2026 describes a target of 50 western communities by end-May and 50 eastern communities by end-2027. These may reflect different dates or definitions; they must not be added or treated as a verified contradiction.
+2. NEA announcements dated 10 July and 11 August 2026 report the ICT system and a mobile application being introduced to agencies/municipalities. This proves presentations and agency-reported implementation, not successful alert receipt, comprehension or protective action.
+3. The IEU's FP068 scorecard is a qualitative assessment of sampled project documents. It is not a national four-pillar score or a direct measurement of system performance.
+4. The LORTA baseline is not an outcome estimate. The endline is expected in July 2027; no endline result was used here.
+
+## Innovation: evidence-stage ledger
+
+The accompanying JSON snapshot and closed schema preserve each component's stage, source type, verification status, denominator and limitation separately. The schema intentionally has no overall readiness-score field. It prevents installed, deployed, adopted, tested, publicly accessible and impact-evaluated from being collapsed into one maturity label. Only public aggregate values are included; no household-level or sensitive location data are stored.
+
+## Next steps
+
+1. Request dated station commissioning/uptime, calibration, data completeness and maintenance summaries.
+2. Obtain the current MHDRIS data-sharing protocol and public-access status.
+3. Obtain dated adoption and exercise records for the five municipal plans still reported as awaiting adoption.
+4. Request warning logs with aggregate denominators: alerts issued, delivery attempts, device delivery, human acknowledgement, accessible-format coverage, local comprehension checks and protective actions.
+5. Coordinate with the GCF IEU/UNDP FP068 evaluation team before any field research; use the July 2027 endline when available.
+6. Reconcile the UNDP project-page 45-community figure with the May 2026 press-release target of 50 western communities using dated definitions, not arithmetic.
+
+## Sources
+
+1. Green Climate Fund Independent Evaluation Unit (2026-02), *Independent Evaluation of the GCF's Approach to and Portfolio of Climate Information and Early Warning System Interventions*, especially Table 7-2 (PDF pp. 87–88), paragraphs 223–224 and 276–277 (PDF pp. 81, 99–100). https://ieu.greenclimate.fund/sites/default/files/document/ciews-2025-final-report.pdf
+2. GCF Independent Evaluation Unit, FP068 LORTA project page. https://ieu.greenclimate.fund/project/fp068
+3. UNDP Georgia, *Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia*. https://www.undp.org/georgia/projects/early-warning-climate-information
+4. National Environmental Agency, 10 July 2026 ICT-system meeting. https://nea.gov.ge/En/News/2416
+5. National Environmental Agency, 11 August 2026 ICT/mobile-app presentation in Racha-Lechkhumi-Kvemo Svaneti. https://nea.gov.ge/En/News/2427
+6. UNDP Georgia, 11 May 2026, *Georgia Scales Up Climate Resilience in 100 Communities*. https://www.undp.org/georgia/press-releases/climate-resilience
+
+**Limitations:** This is a public-source evidence map, not an operational audit. UNDP implementation figures are implementer-reported; the IEU scorecard is documentary and qualitative; the LORTA endline is pending; no raw warning logs, station telemetry, household data or independent field measurements were accessed. Status remains Preliminary.
+
+
+- **ID:** NOEMA-2026-036
+- **სტატუსი:** preliminary
+- **მტკიცებულების სტატუსი:** FACT / INFERENCE / UNTESTED IDEA
+- **თარიღი:** 2026-11-29
+- **თარიღი / ბოლო განახლება:** 2026-11-29
+- **სფერო / გეოგრაფიული ფარგლები:** საქართველოს GCF-FP068 პროექტის საჯარო, აგრეგირებული განხორციელების მტკიცებულება
+- **ავტორი / მომზადების სისტემა:** NOEMA research workflow
+
+## საკვლევი კითხვა
+
+რას ადასტურებს საჯარო პირველადი და დამოუკიდებელი შეფასების წყაროები საქართველოს FP068 მრავალსაფრთხიანი ადრეული გაფრთხილების ჯაჭვის შესახებ და რომელი ეტაპები რჩება დაუდასტურებელი?
+
+## მეთოდი ან ექსპერიმენტის გეგმა
+
+დოკუმენტური evidence map: GCF IEU-ის 2026 წლის CIEWS შეფასების Table 7-2 და FP068 აბზაცების შედარება UNDP-ის პროექტის გვერდთან, GCF IEU LORTA რეესტრთან და NEA-ს თარიღიან განცხადებებთან. თითოეული კომპონენტი ინახავს სტატუსს, წყაროს ტიპს, verification დონეს, მნიშვნელს და შეზღუდვას. არ ხდება საერთო readiness score-ის გამოთვლა. RCT-ის treatment/control თემებში საველე კვლევა არ დაიწყება IEU/UNDP-თან კოორდინაციისა და ეთიკური ნებართვის გარეშე.
+
+## წყაროები
+
+- GCF Independent Evaluation Unit, CIEWS evaluation, 2026-02, Table 7-2 და აბზაცები 223–224, 276–277: https://ieu.greenclimate.fund/sites/default/files/document/ciews-2025-final-report.pdf
+- GCF IEU FP068 LORTA registry: https://ieu.greenclimate.fund/project/fp068
+- UNDP Georgia FP068 project page: https://www.undp.org/georgia/projects/early-warning-climate-information
+- NEA ICT system announcement, 2026-07-10: https://nea.gov.ge/En/News/2416
+- NEA regional ICT/mobile-app presentation, 2026-08-11: https://nea.gov.ge/En/News/2427
+- UNDP 100 communities press release, 2026-05-11: https://www.undp.org/georgia/press-releases/climate-resilience
+
+## შემდეგი ნაბიჯები
+
+1. მოითხოვოს 150/154 სადგურის commissioning, uptime, calibration და data-completeness აგრეგირებული ჩანაწერები.
+2. დადასტურდეს MHDRIS-ის data-sharing protocol და საჯარო წვდომის თარიღი.
+3. მოიპოვოს ხუთი ჯერ კიდევ დაუმტკიცებელი მუნიციპალური გეგმის adoption/exercise ჩანაწერები.
+4. მოითხოვოს გაფრთხილების გაცემის, მიწოდების, ადამიანის მიერ მიღების, გაგებისა და რეაგირების აგრეგირებული მნიშვნელიანი მონაცემები.
+5. კოორდინაცია მოხდეს LORTA შეფასების გუნდთან; endline-ის მოსალოდნელი თარიღია 2027-07.
+
+## შემოწმების სტატუსი
+
+- Evidence ledger: 10 კომპონენტი, 6 წყარო, დახურული JSON Schema.
+- სტატუსები და წყაროები ერთმანეთისგან გამიჯნულია; საერთო readiness score არ არსებობს.
+- ხუთი ლოკალური ტესტი წარმატებულია.
+- GCF IEU scorecard არის დოკუმენტური და ხარისხობრივი; FP068-ის site-visit უჯრა ცხრილში ცარიელია.
+- LORTA baseline არ არის impact result; endline ჯერ მოსალოდნელია.
+- პირადი/ოჯახური მონაცემები ან მგრძნობიარე ლოკაციები არ დამატებულა.
+- დამოუკიდებელი გარე რეცენზია არ ჩატარებულა; სტატუსი რჩება Preliminary.
