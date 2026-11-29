@@ -1,0 +1,476 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Georgia MHEWS station and community progress source reconciliation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "parent_stream",
+    "as_of",
+    "geography",
+    "programme",
+    "station_observations",
+    "community_observations",
+    "reconciliation",
+    "reproduced_arithmetic",
+    "evidence_status",
+    "sources",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-061-GEORGIA-MHEWS-PROGRESS-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-061"
+    },
+    "parent_stream": {
+      "const": "NOEMA-2026-007"
+    },
+    "as_of": {
+      "const": "2026-11-29",
+      "format": "date"
+    },
+    "geography": {
+      "const": "Georgia"
+    },
+    "programme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_basins",
+        "planned_monitoring_stations",
+        "target_communities",
+        "projected_direct_beneficiaries"
+      ],
+      "properties": {
+        "target_basins": {
+          "const": 11
+        },
+        "planned_monitoring_stations": {
+          "const": 154
+        },
+        "target_communities": {
+          "const": 100
+        },
+        "projected_direct_beneficiaries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "people_up_to",
+            "population_share",
+            "evidence_status",
+            "source_id"
+          ],
+          "properties": {
+            "people_up_to": {
+              "const": 1700000
+            },
+            "population_share": {
+              "const": 0.4
+            },
+            "evidence_status": {
+              "const": "PROJECTED_NOT_REALIZED"
+            },
+            "source_id": {
+              "const": "UNDP-MHEWS-PROJECT-UNDATED"
+            }
+          }
+        }
+      }
+    },
+    "station_observations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "publication_date",
+          "source_wording",
+          "reported_count",
+          "planned_count",
+          "wording",
+          "category_counts",
+          "taxonomy_note"
+        ],
+        "properties": {
+          "source_id": {
+            "enum": [
+              "UNDP-STORY-2025-11-04",
+              "UNDP-CLIMATE-DISASTERS-UNDATED"
+            ]
+          },
+          "publication_date": {
+            "type": "string",
+            "pattern": "^(undated|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+          },
+          "source_wording": {
+            "type": "string",
+            "minLength": 20
+          },
+          "reported_count": {
+            "enum": [
+              143,
+              150
+            ]
+          },
+          "planned_count": {
+            "const": 154
+          },
+          "wording": {
+            "enum": [
+              "installed",
+              "in place"
+            ]
+          },
+          "category_counts": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "category",
+                "count"
+              ],
+              "properties": {
+                "category": {
+                  "enum": [
+                    "meteorological",
+                    "hydrometeorological",
+                    "agrometeorological"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "taxonomy_note": {
+            "type": "string",
+            "minLength": 40
+          }
+        }
+      }
+    },
+    "community_observations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "claim_type",
+          "note"
+        ],
+        "properties": {
+          "source_id": {
+            "enum": [
+              "UNDP-STORY-2025-11-04",
+              "UNDP-CLIMATE-DISASTERS-UNDATED",
+              "UNDP-PRESS-2026-05-11"
+            ]
+          },
+          "claim_type": {
+            "enum": [
+              "reported_completed_and_future_rollout",
+              "undated_project_progress_statement",
+              "prospective_target_not_completion_evidence"
+            ]
+          },
+          "western_planning_completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "western_rollout_timing": {
+            "type": "string"
+          },
+          "target_communities_identified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "western_non_structural_measures_ongoing": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eastern_target": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eastern_timing": {
+            "type": "string"
+          },
+          "western_target_by_2026_05_31": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eastern_works_deadline": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 40
+          }
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "station_count_difference",
+        "station_count_difference_interpretation",
+        "station_taxonomies_comparable",
+        "station_installation_increase_verified",
+        "current_station_inventory_verified",
+        "commissioned_station_count",
+        "station_uptime_fraction",
+        "telemetry_freshness_hours",
+        "forecast_skill_score",
+        "western_50_community_target_completion_verified",
+        "current_community_plan_completion_count",
+        "community_protective_outcomes_measured",
+        "end_to_end_warning_effectiveness_measured"
+      ],
+      "properties": {
+        "station_count_difference": {
+          "const": 7
+        },
+        "station_count_difference_interpretation": {
+          "const": "UNRESOLVED_SOURCE_SNAPSHOT_AND_TAXONOMY"
+        },
+        "station_taxonomies_comparable": {
+          "const": false
+        },
+        "station_installation_increase_verified": {
+          "const": false
+        },
+        "current_station_inventory_verified": {
+          "const": false
+        },
+        "commissioned_station_count": {
+          "type": "null"
+        },
+        "station_uptime_fraction": {
+          "type": "null"
+        },
+        "telemetry_freshness_hours": {
+          "type": "null"
+        },
+        "forecast_skill_score": {
+          "type": "null"
+        },
+        "western_50_community_target_completion_verified": {
+          "const": false
+        },
+        "current_community_plan_completion_count": {
+          "type": "null"
+        },
+        "community_protective_outcomes_measured": {
+          "const": false
+        },
+        "end_to_end_warning_effectiveness_measured": {
+          "const": false
+        }
+      }
+    },
+    "reproduced_arithmetic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "station_observations",
+        "count_difference",
+        "interpretation"
+      ],
+      "properties": {
+        "station_observations": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "category_sum",
+              "placement_share_percent"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string"
+              },
+              "category_sum": {
+                "type": "integer"
+              },
+              "placement_share_percent": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "count_difference": {
+          "const": 7
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 100
+        }
+      }
+    },
+    "evidence_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "facts",
+        "reproduced_result",
+        "inference",
+        "hypothesis",
+        "untested_idea"
+      ],
+      "properties": {
+        "facts": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "reproduced_result": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "inference": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "hypothesis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "untested_idea": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "publication_date",
+          "accessed_at",
+          "url",
+          "type",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publisher": {
+            "const": "United Nations Development Programme, Georgia"
+          },
+          "publication_date": {
+            "type": "string",
+            "pattern": "^(undated|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+          },
+          "accessed_at": {
+            "const": "2026-11-29",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 5
+          },
+          "note": {
+            "type": "string",
+            "minLength": 40
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "household_data_included",
+        "exact_vulnerable_community_coordinates_included",
+        "nonpublic_station_coordinates_included",
+        "private_operational_data_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "household_data_included": {
+          "const": false
+        },
+        "exact_vulnerable_community_coordinates_included": {
+          "const": false
+        },
+        "nonpublic_station_coordinates_included": {
+          "const": false
+        },
+        "private_operational_data_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}
