@@ -46,7 +46,7 @@ class Run100StatusSyncTests(unittest.TestCase):
             "NOEMA-INFRA-001", "NOEMA-2026-009"
         })
         self.assertTrue(any("Run96" in x for x in by_id["NOEMA-2026-005"]["methodology"]))
-        self.assertIn("14 ahead / 237 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
+        self.assertIn("14 ahead / 275 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
         self.assertEqual(by_id["NOEMA-2026-007"]["status"], "active")
 
     def test_run98_audit_and_bakuriani_privacy_boundary(self):
