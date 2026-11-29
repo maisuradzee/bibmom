@@ -2,11 +2,13 @@
 
 - **ID:** NOEMA-2026-005 (continuation; no new study ID)
 - **Experiment ID:** `NOEMA-2026-005-REAL-THREADS-002`
+- **თარიღი:** 2026-11-29
 - **Protocol revision:** 2026-11-29
+- **სტატუსი:** `draft` — two historical three-method ARM64 runs are complete; the current four-method CPython 3.14.10 matrix is pending this PR's workflow.
 - **Status:** `draft` — two historical three-method ARM64 runs are complete; the current four-method CPython 3.14.10 matrix is pending this PR's workflow.
 - **Base commit:** `b61eb884d7c802ac6fbadb1fd5a4ab6488f35c0c`
 
-## Research question
+## საკვლევი კითხვა
 
 Do the numerical-accuracy findings and CPU-concurrency observations from the existing x86-64 CPython real-thread benchmark reproduce on independently hosted ARM64 machines, and how do GIL-enabled and free-threaded CPython modes differ on those machines?
 
@@ -49,7 +51,7 @@ The Neumaier `(sum, compensation)` state should preserve the tested binary64 ref
 
 A later experiment could compare native C/OpenMP, deterministic tree reductions and binned/superaccumulator methods on the same physical ARM64 host. That work is outside this Python-thread protocol.
 
-## Sources
+## წყაროები
 
 1. GitHub. *GitHub-hosted runners reference*. Official documentation; publication date not stated. https://docs.github.com/en/actions/reference/runners/github-hosted-runners. Accessed 2026-11-29. Supports the runner labels and published hardware descriptions.
 2. GitHub. *Linux arm64 hosted runners now available for free in public repositories (Public Preview)*. GitHub Changelog, 2025-01-16. https://github.blog/changelog/2025-01-16-linux-arm64-hosted-runners-now-available-for-free-in-public-repositories-public-preview/. Accessed 2026-11-29.
@@ -68,7 +70,9 @@ A later experiment could compare native C/OpenMP, deterministic tree reductions 
 
 The workflow verifies `platform.machine()`, `sys._is_gil_enabled()` and `sysconfig.get_config_var("Py_GIL_DISABLED")`. A job that lands on the wrong architecture or GIL mode fails.
 
-## Benchmark parameters
+## მეთოდი ან ექსპერიმენტის გეგმა
+
+### Benchmark parameters
 
 - Script: `scripts/benchmark_noema005_threaded_reduction.py`.
 - Synthetic binary64 inputs only; no external or personal data.
@@ -106,6 +110,15 @@ For the Neumaier-state method, the acceptance total is 48/48 exact measured runs
 - Three repetitions per configuration are descriptive; no confidence intervals or general performance claims are made.
 - Historical experiment-001 summaries remain unchanged and must not be mixed with experiment-002 artifacts.
 
-## Execution status
+## შემოწმების სტატუსი
 
 The existing `.github/workflows/noema005-arm64-replication.yml` is configured to run on a pull request that changes this protocol. This PR therefore triggers the current four-cell experiment-002 matrix. Results will be recorded only after the exact PR-head workflow completes and the artifacts are checked. Until then, experiment 002 remains pending.
+
+
+## შემდეგი ნაბიჯები
+
+1. დაელოდე ოთხივე ARM64 runner/runtime cell-ის დასრულებას და გადაამოწმე exact-head workflow.
+2. ჩამოტვირთე ოთხივე sanitized JSON artifact, გადაამოწმე artifact digest და raw-report SHA-256.
+3. შეადარე თითოეული runner-ის 64 configuration და 3 repetition validator-ის შედეგებს; შეუსაბამობა ჩაითვალოს წარუმატებელ გამეორებად.
+4. მხოლოდ წარმატებული შედეგების შემდეგ შექმენი ცალკე გაყინული summary და განაახლე კვლევის ჩანაწერი.
+5. შეინარჩუნე ისტორიული experiment-001 მონაცემები ცალკე; არ გააერთიანო სხვადასხვა runtime matrix-ის ნედლი დროითი მაჩვენებლები.
