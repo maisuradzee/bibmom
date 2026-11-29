@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-070",
+  "snapshot_date": "2026-11-30",
+  "evidence_status": "preliminary",
+  "geography": "Georgia",
+  "source": {
+    "source_id": "WHO_UNICEF_JMP_2025",
+    "title": "Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities",
+    "publisher": "WHO/UNICEF Joint Monitoring Programme",
+    "publication_date": "2025-08-26",
+    "url": "https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true",
+    "report_pages": [
+      "Annex 3, PDF p.120: safely managed drinking-water values",
+      "Annex 4, PDF p.138: safely managed sanitation values",
+      "Figure 59, PDF p.50: 2015–2024 change in safely managed sanitation"
+    ],
+    "license": "CC BY-NC-SA 3.0 IGO; aggregate facts and original arithmetic only; no report images or expressive text reproduced",
+    "accessed_at": "2026-11-30"
+  },
+  "series": [
+    {
+      "indicator_code": "6.2.1a",
+      "label": "Safely managed sanitation services",
+      "unit": "percent_of_population",
+      "years": [
+        {
+          "year": 2015,
+          "rural": 40,
+          "urban": 6,
+          "total": 21
+        },
+        {
+          "year": 2024,
+          "rural": 50,
+          "urban": 71,
+          "total": 63
+        }
+      ],
+      "reported_total_change_pp": 42
+    },
+    {
+      "indicator_code": "6.1.1",
+      "label": "Safely managed drinking-water services",
+      "unit": "percent_of_population",
+      "years": [
+        {
+          "year": 2015,
+          "rural": 40,
+          "urban": 83,
+          "total": 65
+        },
+        {
+          "year": 2024,
+          "rural": 41,
+          "urban": 89,
+          "total": 71
+        }
+      ]
+    }
+  ],
+  "methodology": {
+    "transcription": "Values are transcribed from one WHO/UNICEF JMP 2025 report vintage. They are source-rounded integer percentages, not fresh observations collected by NOEMA.",
+    "calculation": "For each indicator and residence type, calculate later-year minus earlier-year percentage points. Calculate the urban-minus-rural difference in each year and its change. Never average rural/urban values to recreate the source-reported total.",
+    "estimation_context": "WHO indicator metadata describes household survey/census inputs for facility use and sharing, administrative inputs for wastewater/faecal-sludge treatment, separate regression estimates and adjusted/predicted statistics. Extrapolation and holding rules are part of the published methodology.",
+    "interpretation_guard": "A change in a modelled national estimate is not a causal estimate of infrastructure, policy or health impact. Attribute only after the underlying survey, administrative treatment series, model vintage and revisions are reconciled."
+  },
+  "limitations": [
+    "The percentages are rounded as printed; percentage-point arithmetic is exact only at the displayed precision.",
+    "No raw JMP API response, source revision identifier, country-specific uncertainty interval or underlying survey/admin input series was retrieved.",
+    "The 2015–2024 estimate change may reflect real service changes, new administrative inputs, revised source data or model estimation; this snapshot cannot separate them.",
+    "No treatment-plant commissioning, sewer connection, fecal-sludge emptying, safe on-site disposal or utility performance data are linked.",
+    "No causal policy effect, household count, disease burden, contaminant prevalence or local operator score is inferred.",
+    "National rural/urban estimates cannot be joined to local infrastructure projects without compatible geography, reference period and denominator."
+  ],
+  "privacy": "Aggregate country-level public estimates only; no household microdata, personal data, health records, exact coordinates or private monitoring records."
+}
