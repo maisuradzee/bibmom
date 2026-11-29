@@ -4886,6 +4886,66 @@
         "No MPFR development library was available; the exact reference used Python Fraction and the fixture's closed-form integer sum.",
         "No confidence interval or general performance recommendation is made from this single managed-container run."
       ]
+    },
+    {
+      "id": "NOEMA-2026-063",
+      "title": "AquaSignal — NEA groundwater report procurement and public-access timeline reconciliation",
+      "date": "2026-11-29",
+      "category": "groundwater monitoring / public-data provenance / procurement evidence",
+      "summary": "The official NEA announcement (26 Nov 2026) and the nine-page official procurement contract T-100801 were reconciled. The contract requires 50 printed copies, 50 CDs, an interactive electronic report PDF and 70 methodology booklets; its 20-calendar-day delivery window computes to 29 Oct 2026. The NEA notice was published 28 days after that computed date and says the report/methodology were prepared. This is a chronology discrepancy, not proof of delay or breach: no amendment, acceptance act, final PDF, CD inventory or reuse terms were inspected.",
+      "file": "research/preprints/NOEMA-2026-063-aquasignal-nea-groundwater-contract-timeline-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "NEA announcement: 2021–2025 groundwater report and nitrate field methodology prepared",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA announcement, 26 November 2026; describes report scope and links a RAR archive.",
+          "url": "https://nea.gov.ge/ajs/News/3461",
+          "type": "official_primary_announcement",
+          "publication_date": "2026-11-26",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "State procurement contract T-100801 for NEA groundwater report printing and electronic deliverables",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "Official procurement contract, signed 9 October 2026, 9-page PDF; clauses 2, 4, 7 and Annexes 1–2.",
+          "url": "https://tenders.procurement.gov.ge/public/library/files.php?file=677451&mode=contract",
+          "type": "official_primary_procurement_contract",
+          "publication_date": "2026-10-09",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Official tender record NAT260019441",
+          "authors": [
+            "State Procurement Agency of Georgia"
+          ],
+          "citation": "Official electronic procurement record, go=704959.",
+          "url": "https://tenders.procurement.gov.ge/public/?go=704959&lang=ge",
+          "type": "official_primary_procurement_record",
+          "publication_date": "2026-09-16",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "source_inspection": "Read the official NEA announcement and inspected all nine pages of the official procurement-contract PDF through the public procurement portal's document reader. The raw PDF bytes were not downloaded, so no byte-level digest is claimed.",
+        "date_calculation": "The contract states delivery within 20 calendar days after signing on 2026-10-09; adding 20 calendar days yields 2026-10-29. The NEA notice is dated 2026-11-26, 28 days later.",
+        "reconciliation": "Keep contract signature, computed contractual delivery date, NEA's prepared announcement, actual completion, any amendment, delivery record, acceptance act and public-access status as separate events.",
+        "privacy": "Record only public contract metadata and deliverable counts. Do not reproduce supplier personal contact data, bank details, signatures or non-public report contents.",
+        "evidence_status": "FACT for contract clauses and NEA notice; INFERENCE only for date arithmetic and chronology; no breach finding."
+      },
+      "limitations": [
+        "No amendment or extension was inspected; the computed date is not a legal adjudication of contractual compliance.",
+        "The NEA announcement says the report and methodology were prepared but does not state the actual completion date or prove acceptance.",
+        "The final interactive PDF and CD contents were not obtained or inspected.",
+        "The linked RAR archive remains not retrieved; no archive bytes, internal files, SHA-256 or reuse licence were verified.",
+        "The public procurement contract contains personal and banking fields; these were deliberately excluded from the repository record.",
+        "No sample-level or station-level water-quality results are contained in the announcement or the inspected contract text."
+      ]
     }
   ]
 }

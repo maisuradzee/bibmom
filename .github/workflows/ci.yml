@@ -68,6 +68,10 @@ jobs:
           test -f noema_core/warning_accessibility.py
           test -f tests/test_noema007_warning_accessibility.py
           test -f docs/run-audits/2026-11-29-run-96.md
+          test -f data/noema-006/nea-2021-2025-contract-timeline-2026-11-29.json
+          test -f data/noema-006/nea-2021-2025-contract-timeline-2026-11-29.schema.json
+          test -f tests/test_noema006_contract_timeline_reconciliation.py
+          test -f research/preprints/NOEMA-2026-063-aquasignal-nea-groundwater-contract-timeline-2026-11-29.md
           test -f scripts/noema005_run96_openmp.c
           test -f scripts/run_noema005_run96.py
           test -f scripts/reproduce_noema005_run96.py
