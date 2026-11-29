@@ -3,6 +3,7 @@
 **Starting Main:** `8ccc8b66203861f1af8497e9191a76499abd9056`  
 **PR #464 exact head:** `e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5` — merged Main `5a2c1c156eb82e604ba8d98dc85ba867064dcec5`.  
 **PR #463 exact head:** `d9a7603968c59cb4c98274527bc5ea9ab93de47d` — merged Main `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`.  
+**PR #465 exact head:** `64ad2bdcfeb9dc07ca92a2822a8023f6bdb3b949` — final Main `2578c01a7faf308b163583ad41fb297616cfb491`.  
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
 ## Current portfolio
@@ -12,7 +13,7 @@
 | AquaSignal / NOEMA-2026-006 | Data blocked | NEA 2021–2025 groundwater RAR bytes, SHA-256, data dictionary and reuse terms remain outstanding. The 1 December 2026 annual-plan date is upcoming in this snapshot. |
 | NOEMA-2026-005 | Active | PR #464 hardened the Run97 exact Fraction oracle input domain; frozen reproduction passed. Physical x86-64/ARM64, binned/superaccumulator and representative workload experiments remain outstanding. |
 | NOEMA-2026-007 | Data blocked | Approved 11-basin plans and privacy-approved warning issue/receipt/comprehension/protective-action/outcome aggregates remain outstanding. |
-| NOEMA-INFRA-001 | Owner blocked | Main remains unprotected; PR #429 is 14 ahead / 237 behind and unmergeable, with zero submitted reviews. Owner/admin action and independent restore review required. |
+| NOEMA-INFRA-001 | Owner blocked | Main remains unprotected; PR #429 was 14 ahead / 237 behind on the research Main before status sync; after PR #465 it is 14 ahead / 266 behind and unmergeable, with zero submitted reviews. Owner/admin action and independent restore review required. |
 | NOEMA-2026-009 | Active | PR #463 adds historic design/construction/EIA scope reconciliation and seasonal-load context. Next: obtain versioned EIA/scoping/deficiency documents, chainages, permits and local influent time series. |
 
 ## Run99 work
@@ -34,7 +35,7 @@
 
 ### INFRA-001 — governance read-back
 
-Main branch metadata reports `protected=false`; repository rulesets are empty. PR #429 is open, 14 commits ahead / 237 behind Main, diverged and `mergeable=false`, with zero submitted independent reviews. The detailed branch-protection endpoint remains HTTP 403 to the integration. No protection settings were changed. Issue #362 has the Run99 owner-action snapshot.
+Main branch metadata reports `protected=false`; repository rulesets are empty. PR #429 is open, 14 commits ahead / 266 behind final Main, diverged and `mergeable=false`, with zero submitted independent reviews. The detailed branch-protection endpoint remains HTTP 403 to the integration. No protection settings were changed. Issue #362 has the Run99 owner-action snapshot.
 
 ## CI / deployment
 

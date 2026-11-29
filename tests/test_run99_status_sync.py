@@ -17,6 +17,9 @@ class Run99StatusSyncTests(unittest.TestCase):
             self.assertIn("e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5", text)
             self.assertIn("d9a7603968c59cb4c98274527bc5ea9ab93de47d", text)
             self.assertIn("0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7", text)
+            self.assertIn("64ad2bdcfeb9dc07ca92a2822a8023f6bdb3b949", text)
+            self.assertIn("2578c01a7faf308b163583ad41fb297616cfb491", text)
+            self.assertIn("14 ahead / 266 behind", text)
 
     def test_five_stream_portfolio_and_catalogue_are_preserved(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
@@ -24,6 +27,7 @@ class Run99StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(portfolio["streams"]), 5)
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
         self.assertIn("14 ahead / 237 behind", infra["status_detail"])
+        self.assertIn("14 commits ahead / 266 commits behind", infra["status_detail"])
         self.assertEqual({x["id"] for x in portfolio["streams"]}, {
             "NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
             "NOEMA-INFRA-001", "NOEMA-2026-009"
