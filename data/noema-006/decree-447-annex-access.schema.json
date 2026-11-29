@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal Decree 447 Annex source-access evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "source_id",
+    "source_availability_status",
+    "official_document_url",
+    "attachment",
+    "accessed_at",
+    "retrieval_attempts",
+    "content",
+    "secondary_transcription",
+    "operational_use_status",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "source_id": {
+      "const": "georgia_decree_447_annex_2026"
+    },
+    "source_availability_status": {
+      "const": "linked_on_official_matsne_page"
+    },
+    "official_document_url": {
+      "type": "string",
+      "format": "uri",
+      "const": "https://matsne.gov.ge/ka/document/view/7000572"
+    },
+    "attachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "listing_label",
+        "reported_size_bytes",
+        "download_url"
+      ],
+      "properties": {
+        "name": {
+          "const": "447-დან.docx"
+        },
+        "listing_label": {
+          "type": "string",
+          "minLength": 10
+        },
+        "reported_size_bytes": {
+          "const": 46049
+        },
+        "download_url": {
+          "type": "string",
+          "format": "uri",
+          "const": "https://matsne.gov.ge/ka/document/download/7000572/0/1"
+        }
+      }
+    },
+    "accessed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "retrieval_attempts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "method",
+          "outcome",
+          "detail"
+        ],
+        "properties": {
+          "method": {
+            "enum": [
+              "web_reader",
+              "container_download"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "unsupported_content_type",
+              "failed_without_transport_metadata"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes_obtained",
+        "sha256",
+        "extracted_text_obtained",
+        "licence_or_reuse_terms_verified"
+      ],
+      "properties": {
+        "bytes_obtained": {
+          "const": false
+        },
+        "sha256": {
+          "type": "null"
+        },
+        "extracted_text_obtained": {
+          "const": false
+        },
+        "licence_or_reuse_terms_verified": {
+          "const": false
+        }
+      }
+    },
+    "secondary_transcription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "evidence_status",
+        "production_schedule_use_allowed"
+      ],
+      "properties": {
+        "source": {
+          "const": "Legali.ge"
+        },
+        "evidence_status": {
+          "const": "secondary_transcription_only"
+        },
+        "production_schedule_use_allowed": {
+          "const": false
+        }
+      }
+    },
+    "operational_use_status": {
+      "const": "blocked_pending_primary_payload_review"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    }
+  }
+}
