@@ -1,5 +1,7 @@
 # NOEMA-2026-067 — Cross-run reproducibility audit of hosted ARM64 threaded reduction
 
+**Revision:** 1.1 — 2026-11-30
+
 - **Date:** 2026-11-30
 - **Status:** preliminary
 - **Stream:** NOEMA-2026-005
@@ -34,6 +36,18 @@ For Neumaier-state, the recorded process-CPU/wall ratio exceeded 1.05 in:
 
 This supports the limited statement that CPU time accumulated across native threads in many free-threaded samples. It does **not** show a useful wall-time speedup: the overall median threaded-to-serial speedup remained below 1.0.
 
+## Provenance hardening — revision 1.1
+
+The three source-summary JSON files are now pinned by Git blob SHA-1, computed from the exact committed file bytes using the Git blob object header. The frozen result records:
+
+| Batch | Git blob SHA-1 |
+|---|---|
+| Run52 | `0212eaaed8cd98bb5fb06073730a3304efb4b5fd` |
+| Run58 | `34e7ed5ed8bf5e0f3aaa310a7ed81ba69bb224a7` |
+| Run89 | `df53cc94bea423196453b04ae0c3f783599209eb` |
+
+The reproducer now validates the exact four runner/runtime cells, GIL-mode metadata, per-cell accuracy denominators, CPU/wall sample totals, aggregate-to-cell reconciliation, artifact digests and the runner-cell median flag. Mutation tests reject duplicate/missing cells and aggregate count drift. This is stronger input provenance and validation, not a new benchmark execution.
+
 ## INFERENCE
 
 Across these three frozen hosted batches, Neumaier state merging shows repeatable exactness on the constructed fixtures. The observed CPU concurrency in free-threaded cells did not translate into a robust wall-time gain. This suggests that the current Python-level task granularity, synchronization or per-element overhead dominates these workloads; that explanation remains a hypothesis until profiled.
@@ -52,6 +66,8 @@ Larger independent chunks, lower synchronization frequency or a native reduction
 - Only three batches are included; external numerical review remains pending.
 
 ## Reproduction
+
+Revision 1.1 also verifies each source summary's Git blob SHA-1 and re-computes the per-cell accounting before aggregating the frozen summaries.
 
 ```bash
 python scripts/reproduce_noema005_arm64_cross_run.py --check
