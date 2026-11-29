@@ -410,6 +410,8 @@
             "submitted_date",
             "report_label",
             "basis",
+            "protocol_party_reporting_obligation_applies",
+            "invitation_basis",
             "report_states_not_party",
             "report_states_protocol_targets_not_set",
             "formal_party_compliance_inferred"
@@ -422,7 +424,7 @@
               "const": "Georgia (6th cycle)"
             },
             "basis": {
-              "const": "voluntary_non_party_summary_submission"
+              "const": "non_party_summary_submission"
             },
             "report_states_not_party": {
               "const": true
@@ -432,6 +434,12 @@
             },
             "formal_party_compliance_inferred": {
               "const": false
+            },
+            "protocol_party_reporting_obligation_applies": {
+              "const": false
+            },
+            "invitation_basis": {
+              "const": "not_stated"
             }
           }
         },
