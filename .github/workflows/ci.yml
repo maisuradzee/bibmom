@@ -75,6 +75,10 @@ jobs:
           test -f data/infra-001/run104-pr429-audit.schema.json
           test -f docs/run-audits/2026-11-30-run-104-infra001-pr429-readback.md
           test -f tests/test_infra001_run104_pr429_audit.py
+          test -f data/infra-001/run105-governance-readback-2026-11-30.json
+          test -f data/infra-001/run105-governance-readback-2026-11-30.schema.json
+          test -f tests/test_infra001_run105_governance_readback.py
+          test -f docs/run-audits/2026-11-30-run-105-infra001-governance-readback.md
           test -f docs/run-audits/2026-11-30-run-103.md
           test -f tests/test_run103_status_sync.py
           test -f docs/run-audits/2026-11-30-run-104.md
@@ -412,6 +416,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_noema009_georgia_sanitation_trend.py' -v
       - name: Validate Georgia JMP printed source-page locators
         run: python -m unittest discover -s tests -p 'test_noema009_georgia_jmp_2024.py' -v
+      - name: Validate INFRA-001 Run105 live governance and Pages read-back
+        run: python -m unittest discover -s tests -p 'test_infra001_run105_governance_readback.py' -v
       - name: Validate INFRA-001 Run104 PR429 current-Main audit
         run: python -m unittest discover -s tests -p 'test_infra001_run104_pr429_audit.py' -v
       - name: Validate INFRA-001 Run103 PR429 governance audit
