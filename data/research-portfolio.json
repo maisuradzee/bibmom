@@ -3720,7 +3720,7 @@
         "Post-Run98: PR #429 is 14 ahead / 223 behind and diverged from Main e41257fb75869fe30273071e03c81d538b9e8cb1; GitHub mergeable=false. Branch-protection read-back remains stale and owner-side re-read is required."
       ],
       "status": "active",
-      "status_detail": "Last live read-back against Main e6588407afdd0158e07325d85677628a648ca46c: protected=false, embedded protection disabled, required checks off, and repository rulesets empty. PR #429 was diverged, 14 ahead / 275 behind, mergeable=false, with zero submitted reviews. The detailed classic branch-protection endpoint returned HTTP 403 to the integration. No settings were changed; owner/admin action and independent restore review remain required.",
+      "status_detail": "Last live read-back against Main e6588407afdd0158e07325d85677628a648ca46c: protected=false, embedded protection disabled, required checks off, and repository rulesets empty. PR #429 was diverged, 14 ahead / 275 behind, mergeable=false, with zero submitted reviews. Detailed branch-protection settings were not re-read by the integration because the endpoint returned HTTP 403. No settings were changed; owner/admin action, independent security review and a clean-host restore drill remain required.",
       "next_step": "Owner/admin must configure and read back a PR-only Main ruleset with required Quality CI, no force-push/deletion and documented emergency bypass. Independently review PR #429, reconcile only selected restore changes against current Main, rerun exact-head checks, and complete a clean-host restore drill with external key trust, provider retention/version evidence and anti-rollback authority.",
       "success_metrics": [
         "backup includes committed WAL data",
