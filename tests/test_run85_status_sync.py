@@ -59,6 +59,9 @@ class Run85StatusSyncTests(unittest.TestCase):
         self.assertIn("protected=false", detail)
         self.assertIn("not re-read", detail)
         self.assertIn("pr #358", detail)
+        self.assertIn("main has 135 commits not present in pr #358", detail)
+        self.assertIn("pr #358 has 6 commits not present in main", detail)
+        self.assertIn("39 open prs after pr #407 merged", detail)
         self.assertIn("post-merge limitation", self.audit.casefold())
         self.assertIn("pages is not marked updated", self.audit.casefold())
 

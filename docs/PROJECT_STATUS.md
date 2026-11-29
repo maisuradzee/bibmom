@@ -1,7 +1,7 @@
 ## NOEMA Run85 — WRP 2025 cross-format reproduction and codebook hardening (2026-11-29)
 
 **Starting Main:** `d7362076f2b53e1caf19c30b64ee9157fc1f5f84`  
-**Main after PR #406:** `70be78de875a5330224eb82d1bfbc1630ea9f616`  
+**Main after PR #406:** `70be78de875a5330224eb82d1bfbc1630ea9f616`; status-sync PR #407 then merged as final Main `024ceaa6c85a9e88a8d4be70d3dbe2d51b19a99a`  
 **Portfolio:** four active streams; 39 Preliminary / 0 Published.
 
 - **AquaSignal:** PR #406 merged. The pinned WRP 2025 CSV and existing Parquet results match at six decimals (12.957198%) and both reproduce the publisher's 13% separately-rounded WP22443 code-1 + code-3 result. Georgia is n=1,000, 2.771469% exact / 3% rounded. This is self-reported harm, not laboratory contamination, compliance or potability. The CSV carries CC BY-SA 4.0 attribution; only aggregate country rows are committed.
@@ -9,7 +9,7 @@
 - **Research integrity:** the WRP script now validates response codes against the pinned 2025 data dictionary, keeps DK/refused in the action denominator as unknown, and assigns the water output to existing study NOEMA-2026-006. New tests cover invalid codes, denominator treatment and study-ID consistency.
 - **Historical evidence preserved:** a failed first quality run exposed that the shortened portfolio detail had dropped earlier NFA evidence. The full historical detail was restored, retaining 750 planned, 694 combined food/drinking-water, 129 food-only and the explicit “not laboratory” distinction. The 694 and 129 values are not water-only denominators.
 - **NOEMA-005:** exact-head Quality CI reproduced existing frozen summation/OpenMP artifacts; no new physical CPU experiment. Bare-metal x86-64 and physical ARM64 remain outstanding.
-- **INFRA-001:** PR #358 remains Draft; compare to current Main is diverged (103 ahead / 6 behind; merge base 4c220f42). There are 40 open PRs. Branch protection was not re-read in Run85; the last direct Run83 observation was protected=false and rulesets 0. No protection settings changed. Issue #362 received audit comment 7253361760.
+- **INFRA-001:** PR #358 remains Draft; reciprocal GitHub comparisons show Main has 135 commits not present in PR #358, while PR #358 has 6 commits not present in Main (merge base `4c220f42`). There are 39 open PRs after status-sync PR #407 merged. Branch protection was not re-read in Run85; the last direct Run83 observation was protected=false and rulesets 0. No protection settings changed. Issue #362 received audit comment 7253361760.
 - **Exact-head validation:** PR #406 head `a0a1f2e0bcd5586f8d6958158719cd59741f78a2` passed Quality CI (1,230 tests run; 1,229 passed, 1 MPFR skip), pinned CSV cross-format reproduction, independent Parquet reproduction, schema/publication-boundary checks and site build. PR #406 merged as `70be78de875a5330224eb82d1bfbc1630ea9f616`.
 - **Post-merge status:** a post-merge Main Quality CI run and Pages deploy job were not independently surfaced in this run. Pages is not marked updated.
 
