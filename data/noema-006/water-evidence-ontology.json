@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "ontology_id": "AQUASIGNAL-WATER-EVIDENCE-ONTOLOGY-001",
+  "updated_at": "2026-11-29",
+  "classes": [
+    {
+      "id": "perceived_risk",
+      "definition": "A respondent's belief or worry that drinking water may cause harm; a perception measure, not a contaminant measurement.",
+      "allowed_claims": [
+        "perceived_safety_concern"
+      ],
+      "prohibited_claims": [
+        "contamination_detected",
+        "regulatory_noncompliance",
+        "potability_verdict"
+      ],
+      "minimum_metadata": [
+        "source_id",
+        "survey_question_id",
+        "survey_wave",
+        "population",
+        "weighting",
+        "denominator",
+        "reference_period"
+      ]
+    },
+    {
+      "id": "experienced_harm",
+      "definition": "Self-reported past harm attributed by respondents to drinking water; attribution is not independently established by the survey response.",
+      "allowed_claims": [
+        "self_reported_experienced_harm"
+      ],
+      "prohibited_claims": [
+        "contamination_detected",
+        "regulatory_noncompliance",
+        "causal_attribution",
+        "potability_verdict"
+      ],
+      "minimum_metadata": [
+        "source_id",
+        "survey_question_id",
+        "survey_wave",
+        "population",
+        "weighting",
+        "denominator",
+        "reference_period",
+        "response_code_definition"
+      ]
+    },
+    {
+      "id": "experiential_water_insecurity",
+      "definition": "A validated or study-defined measure of household experiences such as insufficient, inaccessible, unreliable or unacceptable water; complements resource and quality measures.",
+      "allowed_claims": [
+        "household_water_insecurity"
+      ],
+      "prohibited_claims": [
+        "contamination_detected",
+        "regulatory_noncompliance",
+        "potability_verdict"
+      ],
+      "minimum_metadata": [
+        "source_id",
+        "instrument_id",
+        "instrument_version",
+        "population",
+        "sample_size",
+        "study_site",
+        "reference_period",
+        "scoring_rule"
+      ]
+    },
+    {
+      "id": "laboratory_measurement",
+      "definition": "An analytical result for a specified analyte in a specified water matrix, sample frame and period.",
+      "allowed_claims": [
+        "measured_analyte_concentration"
+      ],
+      "prohibited_claims": [
+        "overall_potability_verdict"
+      ],
+      "minimum_metadata": [
+        "source_id",
+        "analyte",
+        "water_matrix",
+        "unit",
+        "analytical_method_id",
+        "sampling_frame_id",
+        "period_start",
+        "period_end",
+        "detection_limit_status"
+      ]
+    },
+    {
+      "id": "regulatory_compliance",
+      "definition": "A parameter-specific assessment against an identified legal or technical standard, version, matrix, sampling frame and denominator.",
+      "allowed_claims": [
+        "parameter_specific_compliance_assessment"
+      ],
+      "prohibited_claims": [
+        "overall_potability_verdict"
+      ],
+      "minimum_metadata": [
+        "source_id",
+        "standard_id",
+        "standard_version",
+        "water_matrix",
+        "analytical_method_id",
+        "sampling_frame_id",
+        "period_start",
+        "period_end",
+        "numerator",
+        "denominator"
+      ]
+    },
+    {
+      "id": "service_access",
+      "definition": "Availability, continuity, accessibility or affordability of a water service; not a direct measure of water quality.",
+      "allowed_claims": [
+        "service_access_reliability"
+      ],
+      "prohibited_claims": [
+        "contamination_detected",
+        "regulatory_noncompliance",
+        "potability_verdict"
+      ],
+      "minimum_metadata": [
+        "source_id",
+        "supply_type_scope",
+        "geography_level",
+        "period_start",
+        "period_end",
+        "denominator"
+      ]
+    }
+  ],
+  "cross_construct_rules": [
+    "The 2019 WRP anticipated-harm question and the 2025 WRP experienced-harm question measure different constructs and must not be treated as a time series.",
+    "Survey perception or self-reported harm alone cannot establish contaminant presence, regulatory non-compliance or potability.",
+    "Experiential water-insecurity measures complement observable service and laboratory indicators; they do not replace them.",
+    "A laboratory concentration is not a parameter-specific compliance result until the applicable standard, version, matrix, method, period and denominator are identified.",
+    "A parameter-specific compliance result is not by itself an overall potability verdict; an authorised assessment must consider the applicable suite of parameters and operational context."
+  ],
+  "source_notes": [
+    {
+      "id": "WRP-2019-ANTICIPATED-HARM",
+      "source": "Miller et al. (2024), Nature Communications",
+      "url": "https://doi.org/10.1038/s41467-024-51528-x",
+      "construct": "perceived_risk",
+      "note": "2019 World Risk Poll; 148,585 respondents across 141 countries; 52.3% anticipated serious harm from drinking water in the next two years."
+    },
+    {
+      "id": "WRP-2025-EXPERIENCED-HARM",
+      "source": "Lloyd's Register Foundation, World Risk Poll 2025; publisher reproduction code",
+      "url": "https://github.com/lrfoundation/world_risk_poll_data/tree/main/WRP_2025",
+      "construct": "experienced_harm",
+      "note": "WP22443 asks about serious harm in the past two years; publisher's personal-harm figure sums separately rounded PROJWT-weighted codes 1 and 3. It is not a laboratory result."
+    },
+    {
+      "id": "HWISE-WASH-INTERVENTION",
+      "source": "Miller et al. (2025), PLOS Water",
+      "url": "https://doi.org/10.1371/journal.pwat.0000395",
+      "construct": "experiential_water_insecurity",
+      "note": "Nepal and Sierra Leone WASH case studies show experiential measures can complement resource-based service indicators. Sierra Leone participant-level data are not publicly shared."
+    }
+  ],
+  "status": "draft"
+}
