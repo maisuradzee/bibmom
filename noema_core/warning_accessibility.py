@@ -30,6 +30,7 @@ _PRIVACY_FIELDS = {
 }
 _COUNT_FIELDS = (
     "frame_n", "invited_n", "completed_n", "receipt_assessed_n", "received_n",
+    "message_presented_for_assessment_n",
     "comprehension_assessed_n", "comprehension_correct_n",
     "action_feasibility_assessed_n", "action_feasible_n",
 )
@@ -74,7 +75,7 @@ def _utc(value: str, field: str) -> datetime:
 def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
     """Validate the aggregate-only record and its denominator hierarchy."""
     record = _exact_fields(record, _TOP_LEVEL, "record")
-    if record.get("schema_version") != 1:
+    if record.get("schema_version") != 2:
         raise WarningAccessibilityValidationError("unsupported schema_version")
     record_type = record.get("record_type")
     if record_type not in {"synthetic_fixture", "observed_aggregate"}:
@@ -165,12 +166,16 @@ def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
             raise WarningAccessibilityValidationError("receipt_assessed_n cannot exceed completed_n")
         if values["received_n"] > values["receipt_assessed_n"]:
             raise WarningAccessibilityValidationError("received_n cannot exceed receipt_assessed_n")
-        if values["comprehension_assessed_n"] > values["received_n"]:
-            raise WarningAccessibilityValidationError("comprehension_assessed_n cannot exceed received_n")
+        # Survey presentation is a separate assessment step, not evidence of real-world receipt.
+        if values["message_presented_for_assessment_n"] > values["completed_n"]:
+            raise WarningAccessibilityValidationError("message_presented_for_assessment_n cannot exceed completed_n")
+        if values["comprehension_assessed_n"] > values["message_presented_for_assessment_n"]:
+            raise WarningAccessibilityValidationError("comprehension_assessed_n cannot exceed message_presented_for_assessment_n")
+
         if values["comprehension_correct_n"] > values["comprehension_assessed_n"]:
             raise WarningAccessibilityValidationError("comprehension_correct_n cannot exceed comprehension_assessed_n")
-        if values["action_feasibility_assessed_n"] > values["completed_n"]:
-            raise WarningAccessibilityValidationError("action_feasibility_assessed_n cannot exceed completed_n")
+        if values["action_feasibility_assessed_n"] > values["message_presented_for_assessment_n"]:
+            raise WarningAccessibilityValidationError("action_feasibility_assessed_n cannot exceed message_presented_for_assessment_n")
         if values["action_feasible_n"] > values["action_feasibility_assessed_n"]:
             raise WarningAccessibilityValidationError("action_feasible_n cannot exceed action_feasibility_assessed_n")
 
@@ -197,17 +202,21 @@ def compute_warning_accessibility_metrics(record: dict[str, Any]) -> dict[str, A
             "channel": cell["channel"],
             "language_code": cell["language_code"],
             "format": cell["format"],
+            "message_presentation": _rate(
+                cell["message_presented_for_assessment_n"], cell["completed_n"],
+                "completed_respondents_shown_warning_during_assessment"
+            ),
             "human_receipt": _rate(
                 cell["received_n"], cell["receipt_assessed_n"],
                 "respondents_assessed_for_warning_receipt"
             ),
             "message_comprehension": _rate(
                 cell["comprehension_correct_n"], cell["comprehension_assessed_n"],
-                "respondents_assessed_for_comprehension"
+                "respondents_shown_message_and_assessed_for_comprehension"
             ),
             "action_feasibility": _rate(
                 cell["action_feasible_n"], cell["action_feasibility_assessed_n"],
-                "respondents_assessed_for_action_feasibility"
+                "respondents_shown_message_and_assessed_for_action_feasibility"
             ),
         })
     return {
@@ -216,4 +225,5 @@ def compute_warning_accessibility_metrics(record: dict[str, Any]) -> dict[str, A
         "pooled_across_cells": False,
         "causal_effect_estimated": False,
         "endpoint_delivery_is_human_receipt": False,
+        "survey_message_presentation_is_event_receipt": False,
     }
