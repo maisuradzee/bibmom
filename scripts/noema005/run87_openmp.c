@@ -72,7 +72,7 @@ static void run_one(const double *x, size_t n, int threads, const char *alg, int
     double elapsed=now_sec()-t0;
     struct rusage ru; getrusage(RUSAGE_SELF,&ru);
     printf("%s,%d,%d,%d,%.9f,%.6f,%.17g,%ld\n",alg,threads,team,rep,elapsed,(double)(n*sizeof(double))/elapsed/1e9,result,ru.ru_maxrss);
-    flfush(stdout);
+    fflush(stdout);
 }
 int main(int argc,char **argv){
     if(argc!=3){fprintf(stderr,"usage: %s N repetitions\n",argv[0]);return 2;}
