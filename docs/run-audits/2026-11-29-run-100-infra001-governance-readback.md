@@ -65,3 +65,11 @@ A successful CI/deployment does not compensate for missing branch protection.
 ## Outcome
 
 **Owner blocked.** No settings were changed. PR #429 remains open and unmerged. The live read-back is also recorded in Issue #362; this file preserves the dated evidence in the repository.
+
+## Final post-status-sync recheck — 2026-11-29 19:22 UTC
+
+After status-sync PR #470, Main is `589618f5af0427cc6c866fe8034dc6655b1d9a1f`. Branch API still reports `protected=false`, embedded protection disabled and required-check enforcement off.
+
+PR #429 head `0b2116c3c6109b398ac5ee450e8ae32dd79c5039` compared against this final Main is diverged, 14 ahead / 297 behind, merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`, mergeable=false, 8 changed files, zero submitted reviews. Issue #362 final comment: [#7261232581](https://github.com/maisuradzee/bibmom/issues/362#issuecomment-7261232581). No PR #429 rebase/merge or repository-setting change was made.
+
+Final Main Quality CI #46300451553, WRP reproduction #46300451588 and Pages deployment #46300451592 all succeeded. The quality workflow ran 1,439 tests with one optional MPFR skip.

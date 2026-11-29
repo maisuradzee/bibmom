@@ -1,6 +1,7 @@
 # NOEMA Run100 — Current research and engineering status (2026-11-29)
 
 **Research Main before status sync:** `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
+**PR #470 exact head:** `691034ea956123da4d1f538bc7e066b537f92c01` — merged as `589618f5af0427cc6c866fe8034dc6655b1d9a1f`.  
 **PR #467:** AquaSignal C11 cross-source reconciliation, merged.  
 **PR #469 exact head:** `9bfe9c8c5d974e685f16fc60f6397c808e1c8cea` — merged as `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
 **PR #468:** superseded and closed without merge.  
@@ -13,7 +14,7 @@
 | AquaSignal / NOEMA-2026-006 | Data blocked | Separate ENI/EEA C11 presentation confirms matrix-specific units for its own NEA-provided dataset, but WiseGeorgia page-version lineage remains unresolved. Obtain NEA data dictionary, regional denominators and source-version confirmation; continue groundwater-report access path. |
 | NOEMA-2026-005 | Active | No new physical benchmark in Run100. CI re-executed frozen artifacts; bare-metal x86-64/physical ARM64, binned/superaccumulator and controlled hardware-counter experiments remain outstanding. |
 | NOEMA-2026-007 | Data blocked | Approved 11-basin plans and privacy-approved warning issue/receipt/comprehension/protective-action/outcome aggregates remain outstanding. |
-| NOEMA-INFRA-001 | Owner blocked | Main remains unprotected at last read-back; PR #429 remains diverged and unreviewed. Owner/admin ruleset configuration, independent review and clean-host restore drill required. |
+| NOEMA-INFRA-001 | Owner blocked | Final Run100 read-back against Main `589618f5af0427cc6c866fe8034dc6655b1d9a1f`: protected=false; PR #429 remains diverged, 14 ahead / 297 behind, mergeable=false, with zero submitted reviews. Issue #362 comment 7261232581 records this exact comparison. Owner/admin ruleset configuration, independent review and clean-host restore drill required. |
 | NOEMA-2026-009 | Active | Bakuriani/Didi Mitarbi EIA report, 2023 scoping report, 2024 deficiency letter, chainages, permits and local seasonal flow/COD/NH4-N/temperature series remain outstanding. |
 
 ## Run100 work

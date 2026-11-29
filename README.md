@@ -2,7 +2,8 @@
 
 **Starting Main:** `e6588407afdd0158e07325d85677628a648ca46c`  
 **PR #467 exact head:** `76d7fdfbb6a10ecf4ae871375814e71296155d55` — merged as `94cae440c67d90054a01ee49b0c5f038e8a477fc`.  
-**PR #469 exact head:** `9bfe9c8c5d974e685f16fc60f6397c808e1c8cea` — merged as final Run100 research Main `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
+**PR #469 exact head:** `9bfe9c8c5d974e685f16fc60f6397c808e1c8cea` — merged as `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
+**PR #470 exact head:** `691034ea956123da4d1f538bc7e066b537f92c01` — merged as final Run100 Main `589618f5af0427cc6c866fe8034dc6655b1d9a1f`.  
 **PR #468:** closed as superseded; no merge.  
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
