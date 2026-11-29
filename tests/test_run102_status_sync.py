@@ -13,13 +13,15 @@ class Run102StatusSyncTests(unittest.TestCase):
         cls.wash = json.loads((ROOT / "data/noema-009/georgia-jmp-2024-service-ladder-2026-11-30.json").read_text(encoding="utf-8"))
         cls.arm = json.loads((ROOT / "data/noema-005/arm64-cross-run-reproducibility-2026-11-30.json").read_text(encoding="utf-8"))
 
-    def test_latest_readme_and_status_point_to_run102(self):
+    def test_latest_readme_and_status_point_to_run103(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run102 — 2026-11-30"))
-        self.assertIn("Run102", readme)
-        self.assertIn("Run102", status)
+        self.assertTrue(status.startswith("## Run103 — 2026-11-30"))
+        self.assertIn("Run103", readme)
+        self.assertIn("Run103", status)
+        self.assertIn("Run102 archive", readme)
+        self.assertIn("Run102 archive", status)
         self.assertIn("2026-11-30-run-102.md", readme)
 
     def test_portfolio_remains_five_independent_streams(self):
