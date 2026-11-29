@@ -1,3 +1,16 @@
+## NOEMA Run79 — NFA workbook provenance and FP068 beneficiary-target crosswalk
+
+**Date:** 2026-11-29  
+**Main after feature PRs #391–#392:** 085ade96aea08f99ae0371689e1c63d0a9019f3c  
+**Portfolio:** 4 active streams; 32 catalogue entries; 32 Preliminary / 0 Published.
+
+- **AquaSignal:** NFA's 2025 violations page and XLSX link resolve, but the workbook was not retrieved. The reader returned HTTP 400 for the spreadsheet content type and the container failed local DNS before connecting. No bytes, SHA-256, worksheet inventory or drinking-water denominator were obtained; these are tool/runtime limits, not an NFA outage.
+- **NOEMA-007:** UNDP's up-to-1.7M direct-benefit aim and GCF's 3.7M anticipated-resilience figure are separate, non-comparable target metrics. GCF's page body returned 403; its 3.7M and 2027-04-12 completion date are metadata-only. LORTA baseline (2,103 households; 1,065 treatment / 1,038 control) and July 2027 endline are evaluation design/timeline facts, not impact results.
+- **NOEMA-005:** Run75 frozen artifacts reproduced in exact-head CI. The current runtime is a KVM x86-64 guest with 5 visible CPUs and a 4-CPU quota; no new benchmark or physical-host replication was performed.
+- **INFRA-001:** rulesets API returned an empty collection; classic branch-protection details remain unreadable to the integration (403). PR #358 remains Draft on an old base; owner action and independent security/restore review are still required.
+- **PRs:** [#391](https://github.com/maisuradzee/bibmom/pull/391) and [#392](https://github.com/maisuradzee/bibmom/pull/392) merged after exact-head CI (1,189 and 1,190 tests passed respectively; one skip each). [Run79 full audit](docs/run-audits/2026-11-29-run-79.md).
+
+---
 ## NOEMA Run 78 — NFA sample denominator and Georgia landslide warning-to-action evidence
 
 **Date:** 2026-11-29  

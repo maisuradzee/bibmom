@@ -1,3 +1,20 @@
+## NOEMA Run79 — NFA workbook provenance and FP068 beneficiary-target crosswalk
+
+**Date:** 2026-11-29  
+**Starting Main:** 2c0b5cdd21d898f845773bad072498e763ff8ef0  
+**Main after feature PRs #391–#392:** 085ade96aea08f99ae0371689e1c63d0a9019f3c  
+**Portfolio:** 4 active streams; 32 catalogue entries; 32 Preliminary / 0 Published.
+
+- **AquaSignal:** NFA 2025 violations page and XLSX link resolved, but no workbook bytes were obtained. Browser reader returned HTTP 400 for the XLSX content type; the container failed local DNS before connection. No SHA, worksheet inventory or drinking-water denominator; do not infer NFA server outage. PR #392 merged after exact-head CI.
+- **NOEMA-007:** UNDP's up-to-1.7M direct-benefit aim and GCF's 3.7M anticipated-resilience metric are different, non-comparable targets. GCF page body returned 403; metadata only. LORTA baseline n=2,103 (1,065 treatment / 1,038 control) and July 2027 endline remain evaluation design/timeline facts, not impact results. PR #391 merged after exact-head CI.
+- **NOEMA-005:** frozen Run75 artifact reproduced. Runtime audit: KVM x86-64, five visible CPUs, four CPU-equivalent quota, 4 GiB memory, one NUMA node, GCC 14.2.0. No new timing run, bare-metal or ARM64 replication.
+- **INFRA-001:** rulesets API returned empty array; classic branch-protection detail returned 403 to the integration. PR #358 remains Draft on old base; Issue #362 updated for owner action. No independent security review or clean-host restore proof.
+- **Exact-head CI:** PR #391 [46224108650](https://github.com/maisuradzee/bibmom/actions/runs/46224108650) passed 1,189 tests / 1 skipped; PR #392 [46224225888](https://github.com/maisuradzee/bibmom/actions/runs/46224225888) passed 1,190 / 1 skipped. Both reproduced frozen Run75 and passed their applicable schema/publication-boundary/site-build checks.
+- **Main after PR #391:** Quality CI [46224197416](https://github.com/maisuradzee/bibmom/actions/runs/46224197416) and Pages [46224197441](https://github.com/maisuradzee/bibmom/actions/runs/46224197441) succeeded for SHA 9bbd3d793743c7b6e3a86ae0c1e8f80307cac3db.
+- **Main after PR #392:** Quality CI [46224289504](https://github.com/maisuradzee/bibmom/actions/runs/46224289504) and Pages [46224289534](https://github.com/maisuradzee/bibmom/actions/runs/46224289534) succeeded for SHA 085ade96aea08f99ae0371689e1c63d0a9019f3c.
+
+Full record: [Run79 audit](run-audits/2026-11-29-run-79.md).
+---
 ## NOEMA Run 78 — current portfolio and evidence gates
 
 **Date:** 2026-11-29  
