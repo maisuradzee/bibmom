@@ -35,3 +35,5 @@ The borehole passport includes owner identity/contact fields and precise UTM coo
 ## Additional Article 37(1)(a) verification gap
 
 The law also set 2026-09-01 deadlines for river-basin boundaries, basin-plan procedure, flood-risk area assessment, urban/industrial wastewater discharge conditions, sewerage-system discharge/acceptance and pollutant limits, and basin advisory-coordination councils. Run89 verified Decree 447, Decree 424 and Order 2-313, but did not individually verify the remaining acts. They are recorded as overdue_unverified to trigger source retrieval, not as a non-compliance finding.
+
+The tracker also records the other 2027-09-01 Government deliverables: water-body identification/boundaries, water-protection strips, sanitary protection zones around drinking-water supply facilities, surface-water quality standards and special surface-water use permit rules. These are future deadlines, not overdue findings.
