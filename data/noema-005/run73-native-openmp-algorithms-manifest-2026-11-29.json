@@ -1,0 +1,66 @@
+{
+  "binary_sha256": "9e7777ab1f6d0d9793e75e0dc4f00d124e8097b7a06ddd089f9dee920ab07dea",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": [
+    "-O3",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fopenmp",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "created_at_utc": "2026-11-29T00:30:56Z",
+  "derived_path": "data/noema-005/run73-native-openmp-algorithms-derived-2026-11-29.json.gz",
+  "derived_sha256": "a2f7b75305e562ec34e3b8cdbeb0143fc1465ede01897a42c36e9ec05e6dc516",
+  "derived_uncompressed_sha256": "dacc82f59eda071cf9b706c85421ce1c3cbfacae7cd99e29322f8df8dfb1eb8d",
+  "input_spec_sha256": "4847772fca52960bb817105216189e42a5ce9fb3ab9953db3c5d6b747623ea06",
+  "limitations": [
+    "One managed KVM virtual machine; not bare-metal evidence or independent-host replication.",
+    "The cgroup CPU quota is four CPU-equivalents while five logical CPUs are visible; eight OpenMP workers are oversubscribed relative to quota.",
+    "Synthetic deterministic cancellation fixtures only; no production dataset or scientific workload.",
+    "The exact reference is an analytic integer sum for the generated binary64 values, not a separately executed arbitrary-precision library calculation.",
+    "Long double precision is ABI/platform dependent and is not a portable exact accumulator.",
+    "Pairwise summation uses recursive bisection with sequential leaves of at most 256 values; it is not a binned or exact superaccumulator.",
+    "The benchmark includes OpenMP team creation/join in each timed call; it does not isolate steady-state worker-pool compute time.",
+    "No CPU pinning, frequency locking, NUMA variation, hardware DRAM counters or independent reproduction was available."
+  ],
+  "openmp_macro": "201511 (OpenMP 4.5 macro level)",
+  "platform": {
+    "cgroup": {
+      "cpu_max": "400000 100000",
+      "cpu_quota_equivalents": 4.0,
+      "cpuset_cpus_effective": "0-4",
+      "memory_max_bytes": 4294967296
+    },
+    "lscpu": {
+      "CPU(s)": "5",
+      "Core(s) per socket": "5",
+      "Hypervisor vendor": "KVM",
+      "Model name": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "NUMA node(s)": "1",
+      "On-line CPU(s) list": "0-4",
+      "Socket(s)": "1",
+      "Thread(s) per core": "1",
+      "Vendor ID": "GenuineIntel",
+      "Virtualization type": "full"
+    },
+    "machine": "x86_64",
+    "processor": "",
+    "python": "3.13.5",
+    "release": "6.18.57",
+    "system": "Linux",
+    "visible_cpu_count": 5
+  },
+  "raw_path": "data/noema-005/raw/run73-native-openmp-algorithms-raw-2026-11-29.json.gz",
+  "raw_sha256": "26418b0ba349503b0944439d8aaea5cafa92010bd43ebabdfdc08b3bc596068c",
+  "raw_uncompressed_sha256": "b6cee0eae3f90e71843757a310514bae56bc7e488a602582910d2af47b24f448",
+  "research_id": "NOEMA-2026-033",
+  "run_id": "run73-native-openmp-algorithms-2026-11-29",
+  "runner_path": "scripts/run_noema005_run73.py",
+  "runner_sha256": "c40d6dfe706363107de886185977e319e8322df2fc54df12efa6b667890209c4",
+  "schema_version": 1,
+  "source_path": "scripts/noema005_run73.c",
+  "source_sha256": "276582451f916bf5aa0aa04d7ec880c6e695611280508aca9224e8ed039fb941"
+}

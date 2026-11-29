@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 73 derived algorithm comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "raw_sha256",
+    "raw_uncompressed_sha256",
+    "source_sha256",
+    "runner_sha256",
+    "input_spec_sha256",
+    "configuration_count",
+    "measured_call_count",
+    "summary",
+    "eight_vs_four_thread_scaling",
+    "method_accuracy",
+    "findings",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-033"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_spec_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "configuration_count": {
+      "const": 40
+    },
+    "measured_call_count": {
+      "const": 800
+    },
+    "summary": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40,
+      "items": {
+        "type": "object"
+      }
+    },
+    "eight_vs_four_thread_scaling": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object"
+      }
+    },
+    "method_accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naive",
+        "kahan",
+        "neumaier",
+        "long_double",
+        "pairwise"
+      ],
+      "properties": {
+        "naive": {
+          "type": "object"
+        },
+        "kahan": {
+          "type": "object"
+        },
+        "neumaier": {
+          "type": "object"
+        },
+        "long_double": {
+          "type": "object"
+        },
+        "pairwise": {
+          "type": "object"
+        }
+      }
+    },
+    "findings": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string"
+      }
+    },
+    "raw_uncompressed_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
