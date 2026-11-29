@@ -3525,6 +3525,63 @@
         "China used an opt-in web panel in 2025 and requires the source methodology caveat.",
         "Only aggregate data are stored; CC BY-SA 4.0 attribution/share-alike terms apply."
       ]
+    },
+    {
+      "id": "NOEMA-2026-046",
+      "title": "WRP 2025: სასმელი წყლით გამოწვეული თვითშეფასებული სერიოზული ზიანი ქვეყნების დონეზე",
+      "date": "2026-11-29",
+      "category": "drinking water / self-reported harm",
+      "summary": "WRP 2025 Wave 4-ის 143,459 რესპონდენტის WP22443 პასუხები ხელახლა დამუშავდა PROJWT წონებით. პირადად განცდილი ზიანის ზუსტი გაერთიანებული წილი (კოდი 1+3) 12.9572%-ია; LRF-ის ოფიციალური ცალ-ცალკე დამრგვალების მეთოდით 13%. საქართველოს 1,000 რესპონდენტზე თვითშეფასებული მაჩვენებელია 2.7715% (წყაროს დამრგვალებით 3%). ეს არ არის ლაბორატორიული წყლის ხარისხის ან შესაბამისობის მაჩვენებელი.",
+      "file": "research/preprints/NOEMA-2026-046-wrp2025-water-harm-country-aggregates-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The Quiet Hazards: A review of serious harm experienced by adults from environmental hazards",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. (2026). The Quiet Hazards. DOI: 10.60743/9djc-t718.",
+          "url": "https://doi.org/10.60743/9djc-t718",
+          "type": "primary-survey-report",
+          "publication_date": "2026-06-23",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "World Risk Poll Data — 2025 Wave 4",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. World Risk Poll 2025 Wave 4 public data; CC BY-SA 4.0; file blob 9b28c00bb0677da58551d90453b67f447f77e39d.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data",
+          "type": "primary-data-repository",
+          "publication_date": "2026-08-31",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "World Risk Poll Reports 2026: Methodology",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. World Risk Poll Reports 2026: Methodology. DOI: 10.60743/p021-zg62.",
+          "url": "https://doi.org/10.60743/p021-zg62",
+          "type": "primary-methodology-report",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "approach": "Deterministic aggregate-only reanalysis of WRP 2025 WP22443 using PROJWT; personal harm = code 1 + code 3; include DK/refused in the asked denominator; reproduce LRF's separate-category half-up rounding.",
+        "reproduction": "Same standard-library script used by NOEMA-2026-045; source file pinned by Git blob SHA-1 and exact UTF-8 byte length; country aggregate rows only.",
+        "evidence_boundary": "Self-reported serious harm in the previous two years; not laboratory contamination, compliance, clinical diagnosis or source attribution."
+      },
+      "limitations": [
+        "No design-based confidence intervals or sampling-variance estimates were computed.",
+        "Country-level survey values are descriptive and must not be used as potability or public-alert thresholds.",
+        "The question does not identify a source, contaminant, exposure pathway or diagnosis.",
+        "WRP cannot substitute for NEA/NFA laboratory monitoring; actual Georgian sample-level data remain unavailable.",
+        "Only aggregate rows are stored; CC BY-SA 4.0 attribution/share-alike terms apply."
+      ]
     }
   ]
 }
