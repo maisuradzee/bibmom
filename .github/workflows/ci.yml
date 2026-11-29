@@ -45,6 +45,12 @@ jobs:
           test -f noema_core/aquasignal_plan_evidence.py
           test -f tests/test_aquasignal_decree447_plan_evidence.py
           test -f research/preprints/NOEMA-2026-071-decree447-2027-monitoring-plan-evidence.md
+          test -f data/noema-005/fixed-point-superaccumulator-prototype-2026-11-30.json
+          test -f data/noema-005/fixed-point-superaccumulator-prototype-2026-11-30.schema.json
+          test -f noema_core/exact_binary64_sum.py
+          test -f scripts/reproduce_noema005_superaccumulator.py
+          test -f tests/test_noema005_fixed_point_superaccumulator.py
+          test -f research/preprints/NOEMA-2026-072-noema005-fixed-point-integer-accumulator-2026-11-30.md
           test -f research/preprints/NOEMA-2026-068-georgia-groundwater-monitoring-denominator-crosswalk-2026-11-30.md
           test -f scripts/reproduce_noema005_arm64_cross_run.py
           test -f data/noema-005/arm64-cross-run-reproducibility-2026-11-30.json
@@ -564,6 +570,10 @@ jobs:
               raise SystemExit("HadCRUT5 generated ensemble results differ from pinned results")
           print("HadCRUT5 5.2.0.0 source hashes and 200-member results match")
           PY
+      - name: Reproduce NOEMA-005 fixed-point integer accumulator prototype
+        run: python scripts/reproduce_noema005_superaccumulator.py --check
+      - name: Validate NOEMA-005 fixed-point integer accumulator prototype
+        run: python -m unittest discover -s tests -p 'test_noema005_fixed_point_superaccumulator.py' -v
       - name: Reproduce NOEMA-005 summation experiment and compare frozen results
         run: |
           python scripts/simulate_noema005_summation.py --output "$RUNNER_TEMP/noema005-results.json"
