@@ -102,6 +102,28 @@
       "accessed_at": "2026-11-29",
       "license_status": "link_and_paraphrase_only",
       "note": "Documents JSON/XML indicator endpoints with country/date filters and pagination. The live 6.3.2 API query timed out in this run; the documentation does not expose a successful response or source revision, and no raw response or data hash was obtained."
+    },
+    {
+      "id": "UNEP-SDG632-METHODOLOGY-2026",
+      "title": "SDG indicator 6.3.2 — Proportion of bodies of water with good ambient water quality",
+      "publisher": "United Nations Environment Programme",
+      "publication_date": "undated",
+      "url": "https://www.unep.org/en/goal-6-clean-water-and-sanitation/indicator-632",
+      "source_type": "official_indicator_methodology",
+      "accessed_at": "2026-11-29",
+      "license_status": "link_and_paraphrase_only",
+      "note": "UNEP describes 6.3.2 as the percentage of water bodies in a country with good ambient water quality and lists five Level 1 core parameter groups: oxygen, salinity, nitrogen, phosphorus and acidification."
+    },
+    {
+      "id": "UNWATER-SDG632-METHOD-2026",
+      "title": "Indicator 6.3.2 methodology and classification rule",
+      "publisher": "UN-Water / United Nations Environment Programme",
+      "publication_date": "undated",
+      "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-632-proportion-bodies-water-good-ambient",
+      "source_type": "official_indicator_methodology",
+      "accessed_at": "2026-11-29",
+      "license_status": "link_and_paraphrase_only",
+      "note": "For Level 1, a water body is classified good when at least 80% of its monitoring values meet the applicable national target values. The indicator is the proportion of assessed water bodies classified good, not the percentage of samples that pass."
     }
   ],
   "indicators": [
@@ -340,7 +362,7 @@
       "population_scope": "monitored_water_bodies_in_reporting_countries",
       "denominator_definition": "Water bodies included in the SDG 6.3.2 portal's 2023 reporting snapshot; exact global count is not exposed on the rendered page.",
       "estimate_type": "official_global_estimate",
-      "note": "The live UN-Water portal reports 56% for 2023. Keep this source-specific snapshot separate from the UN SDG 6 2026 report's narrative 'around half' value until the underlying country-year export, denominator and revision metadata are aligned."
+      "note": "The live UN-Water portal reports 56% for 2023. Keep this source-specific snapshot separate from the UN SDG 6 2026 report's narrative 'around half' value until the underlying country-year export, denominator and revision metadata are aligned. This is the share of assessed water bodies classified good, not the share of water-quality samples passing."
     },
     {
       "id": "UNWATER-PORTAL-REPORTING-COUNTRIES-ROLLING-5Y",
@@ -364,7 +386,7 @@
       "population_scope": "Georgia_reported_ambient_water_bodies",
       "denominator_definition": "The rendered portal table does not expose the number of monitored water bodies, numerator, sampling frame or exact denominator underlying Georgia's 2023 percentage.",
       "estimate_type": "official_country_reported_indicator",
-      "note": "The table row shows Georgia 2023 overall=92 and groundwater=92; river and open-water-body cells are blank. This is ambient-water quality under the indicator's national/subnational standards and five core parameter groups, not drinking-water potability, household service access, population exposure or utility compliance."
+      "note": "The table row shows Georgia 2023 overall=92 and groundwater=92; river and open-water-body cells are blank. This is ambient-water quality under the indicator's national/subnational standards and five core parameter groups, not drinking-water potability, household service access, population exposure or utility compliance. Under Level 1 methodology, an individual water body is classified good when at least 80% of its monitoring values meet the applicable national target values; the 92% indicator is the share of assessed water bodies classified good, not a 92% sample pass rate."
     },
     {
       "id": "UNWATER-WORLD-632-RIVERS-2023",
@@ -376,7 +398,7 @@
       "population_scope": "monitored_rivers_world",
       "denominator_definition": "River water bodies included in the SDG 6.3.2 world row for 2023; exact count is not exposed on the rendered page.",
       "estimate_type": "official_global_estimate",
-      "note": "The portal's World 2023 row lists rivers=49.7. This is a share of monitored river water bodies, not the share of people with safe drinking water."
+      "note": "The portal's World 2023 row lists rivers=49.7. This is a share of monitored river water bodies, not the share of people with safe drinking water. This is the share of assessed water bodies in that component classified good, not a sample-level pass rate."
     },
     {
       "id": "UNWATER-WORLD-632-OPEN-WATER-2023",
@@ -388,7 +410,7 @@
       "population_scope": "monitored_open_water_bodies_world",
       "denominator_definition": "Open water bodies included in the SDG 6.3.2 world row for 2023; exact count is not exposed on the rendered page.",
       "estimate_type": "official_global_estimate",
-      "note": "The portal's World 2023 row lists open water bodies=52.2. This is not household drinking-water service coverage."
+      "note": "The portal's World 2023 row lists open water bodies=52.2. This is not household drinking-water service coverage. This is the share of assessed water bodies in that component classified good, not a sample-level pass rate."
     },
     {
       "id": "UNWATER-WORLD-632-GROUNDWATER-2023",
@@ -400,7 +422,7 @@
       "population_scope": "monitored_groundwater_bodies_world",
       "denominator_definition": "Groundwater bodies included in the SDG 6.3.2 world row for 2023; exact count is not exposed on the rendered page.",
       "estimate_type": "official_global_estimate",
-      "note": "The portal's World 2023 row lists groundwater=79.9. The component denominator is not displayed."
+      "note": "The portal's World 2023 row lists groundwater=79.9. The component denominator is not displayed. This is the share of assessed water bodies in that component classified good, not a sample-level pass rate."
     },
     {
       "id": "UNWATER-PORTAL-POPULATION-COVERAGE-ROLLING-5Y",
@@ -554,7 +576,9 @@
     "The UN-Water portal's Georgia 2023 SDG 6.3.2 row is a direct source-reported ambient-water statistic (overall 92; groundwater 92; river/open-water fields blank), not a NOEMA-derived inference. The page does not expose its numerator, denominator or monitored-site count.",
     "The Georgia 6.3.2 value must not be interpreted as 92% of all Georgian rivers, all water bodies, households, drinking-water samples or people having safe drinking water.",
     "The portal's 56% global 2023 monitored-water-body value and 123 rolling-five-year reporting-country count are separate live-portal snapshots; do not silently substitute them for the UN report's approximate 'around half' and fixed 2017-2023 reporting count.",
-    "The JMP and SDG 6 API documentation describes programmatic access, but no live JMP/SDG6 country-year payload was retrieved or hashed in this run; API availability is not data acquisition."
+    "The JMP and SDG 6 API documentation describes programmatic access, but no live JMP/SDG6 country-year payload was retrieved or hashed in this run; API availability is not data acquisition.",
+    "Under SDG 6.3.2 Level 1 methodology, each water body is classified good if at least 80% of its monitoring values meet the applicable national target values; the reported indicator is the proportion of assessed water bodies classified good, not the percentage of samples passing.",
+    "The five Level 1 core parameter groups are oxygen, salinity, nitrogen, phosphorus and acidification. Level 2 may include additional national parameters and alternative monitoring approaches; do not assume all country submissions have identical parameter coverage."
   ],
   "privacy": {
     "raw_microdata_included": false,
