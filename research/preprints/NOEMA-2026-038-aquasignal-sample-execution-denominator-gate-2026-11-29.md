@@ -47,7 +47,7 @@ Can a privacy-safe sample-execution ledger prevent planned programme quantities 
 
 ## Innovation
 
-The prototype is `noema_core/aquasignal_sampling_execution.py`.
+The prototype is `noema_core/aquasignal_sampling_execution.py`. The descriptive-rate helper requires an opaque evidence reference and a 64-character source SHA-256 for the caller-supplied denominator snapshot; it validates their format but does not fetch or authenticate the source file or laboratory QA/QC.
 
 It exposes:
 - `validate_sampling_execution_record()` — closed metadata and provenance validation;
@@ -77,6 +77,7 @@ The current snapshot is `data/noema-006/nfa-2026-sampling-execution-snapshot-202
 - No sample-level data, locations, business identifiers or private records are stored.
 - The function computes a descriptive share only; it does not determine regulatory compliance or potability.
 - Laboratory method, standard version, detection/reporting limits and QA/QC must be checked before any real-data comparison.
+- The denominator helper validates caller-supplied provenance identifiers and digest format only; it does not independently authenticate the source file or verify laboratory QA/QC.
 - Independent laboratory/statistical review and authorised execution data remain required.
 
 ## Conclusion

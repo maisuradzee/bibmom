@@ -937,7 +937,7 @@
         "No authorised NFA 2026 execution export or analyte/matrix-specific tested denominators have been retrieved; no prevalence or compliance percentage can be calculated."
       ],
       "status": "active",
-      "status_detail": "Preliminary. Run78 adds a typed sample-execution ledger and denominator gate; actual 2026 NFA execution data remain unavailable in the retrieved source extract.",
+      "status_detail": "Preliminary. Run78 adds a typed sample-execution ledger for 750 planned (not actual) samples: 550 fixed base drinking-water plus approximately 200 bottled-water estimate. Actual execution counts remain not retrieved.",
       "next_step": "Obtain an authorised NFA 2026 execution export with separate water matrices and collected/received/valid/tested/reported counts; verify method, units, QA/QC and analyte-specific denominators. Continue the approved retrieval route for the NEA 2021-2025 groundwater RAR. Recheck the 2027 plan submission milestone after 2026-12-01; do not infer non-submission from a missing public copy.",
       "success_metrics": [
         "საველე ტესტში წინასწარ განსაზღვრულ reference labels-თან შედარებული sensitivity და positive predictive value",

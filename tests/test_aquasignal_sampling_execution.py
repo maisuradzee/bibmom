@@ -32,7 +32,7 @@ class AquaSignalSamplingExecutionTests(unittest.TestCase):
         validate_sampling_execution_record(value)
         assessment = assess_sampling_execution(value)
         self.assertEqual(assessment["status"], "plan_only_no_execution_evidence")
-        self.assertFalse(assessment["actual_execution_counts_verified"])
+        self.assertFalse(assessment["execution_counts_present"])
         self.assertFalse(assessment["prevalence_denominator_available"])
 
     def test_750_is_a_plan_total_not_an_actual_denominator(self):
@@ -54,9 +54,23 @@ class AquaSignalSamplingExecutionTests(unittest.TestCase):
             denominator_basis="valid_tested_samples_for_same_analyte_and_matrix",
             matrix="bottled_water",
             analyte="nitrate",
+            evidence_ref="opaque-synthetic-result-001",
+            source_sha256="a" * 64,
         )
         self.assertEqual(result["percentage"], 20.0)
         self.assertIn("not_a_legal_compliance", result["interpretation"])
+
+    def test_calculation_requires_traceable_evidence_reference_and_digest(self):
+        with self.assertRaisesRegex(SamplingExecutionError, "evidence_ref"):
+            calculate_noncompliance_percentage(
+                numerator=1,
+                denominator=10,
+                denominator_basis="valid_tested_samples_for_same_analyte_and_matrix",
+                matrix="drinking_water",
+                analyte="E. coli",
+                evidence_ref="bad",
+                source_sha256="a" * 64,
+            )
 
     def test_fixed_and_estimated_plan_groups_remain_separate(self):
         groups = record()["planned_groups"]

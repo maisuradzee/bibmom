@@ -204,7 +204,7 @@ def assess_sampling_execution(record: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "status": status,
         "reported_total_planned_count": record["reported_total_planned_count"],
-        "actual_execution_counts_verified": not all(value is None for value in counts),
+        "execution_counts_present": not all(value is None for value in counts),
         "prevalence_denominator_available": False,
         "legal_compliance_determined": False,
     }
@@ -217,6 +217,8 @@ def calculate_noncompliance_percentage(
     denominator_basis: str,
     matrix: str,
     analyte: str,
+    evidence_ref: str,
+    source_sha256: str,
 ) -> dict[str, Any]:
     """Calculate a descriptive sample share only from same-analyte/matrix valid tests."""
     if denominator_basis != "valid_tested_samples_for_same_analyte_and_matrix":
@@ -225,6 +227,10 @@ def calculate_noncompliance_percentage(
         raise SamplingExecutionError("unsupported water matrix")
     if not isinstance(analyte, str) or not analyte.strip() or len(analyte) > 120:
         raise SamplingExecutionError("analyte must be bounded non-empty text")
+    if not isinstance(evidence_ref, str) or not _OPAQUE.fullmatch(evidence_ref):
+        raise SamplingExecutionError("an opaque denominator evidence_ref is required")
+    if not isinstance(source_sha256, str) or not _SHA256.fullmatch(source_sha256):
+        raise SamplingExecutionError("a 64-character source_sha256 is required")
     if type(numerator) is not int or type(denominator) is not int:
         raise SamplingExecutionError("numerator and denominator must be integers")
     if denominator <= 0 or numerator < 0 or numerator > denominator:
@@ -235,5 +241,7 @@ def calculate_noncompliance_percentage(
         "noncompliant_samples": numerator,
         "valid_tested_samples": denominator,
         "percentage": round(100.0 * numerator / denominator, 4),
+        "evidence_ref": evidence_ref,
+        "source_sha256": source_sha256,
         "interpretation": "descriptive_sample_share_only_not_a_legal_compliance_determination",
     }
