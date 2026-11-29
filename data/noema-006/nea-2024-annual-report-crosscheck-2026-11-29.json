@@ -40,8 +40,9 @@
         "chemical": 11,
         "microbiological": 11,
         "heavy_metals": 11,
-        "petroleum_products": 0,
-        "reported_total": 33
+        "petroleum_products": null,
+        "reported_total": 33,
+        "petroleum_products_reported_as_dash": true
       },
       {
         "region": "Guria",
@@ -49,7 +50,8 @@
         "microbiological": 7,
         "heavy_metals": 7,
         "petroleum_products": 2,
-        "reported_total": 23
+        "reported_total": 23,
+        "petroleum_products_reported_as_dash": false
       },
       {
         "region": "Imereti",
@@ -57,7 +59,8 @@
         "microbiological": 6,
         "heavy_metals": 6,
         "petroleum_products": 4,
-        "reported_total": 22
+        "reported_total": 22,
+        "petroleum_products_reported_as_dash": false
       },
       {
         "region": "Samegrelo-Zemo Svaneti",
@@ -65,39 +68,44 @@
         "microbiological": 9,
         "heavy_metals": 9,
         "petroleum_products": 9,
-        "reported_total": 36
+        "reported_total": 36,
+        "petroleum_products_reported_as_dash": false
       },
       {
         "region": "Shida Kartli",
         "chemical": 4,
         "microbiological": 4,
         "heavy_metals": 4,
-        "petroleum_products": 0,
-        "reported_total": 12
+        "petroleum_products": null,
+        "reported_total": 12,
+        "petroleum_products_reported_as_dash": true
       },
       {
         "region": "Kvemo Kartli",
         "chemical": 6,
         "microbiological": 6,
         "heavy_metals": 6,
-        "petroleum_products": 0,
-        "reported_total": 18
+        "petroleum_products": null,
+        "reported_total": 18,
+        "petroleum_products_reported_as_dash": true
       },
       {
         "region": "Mtskheta-Mtianeti",
         "chemical": 20,
         "microbiological": 20,
         "heavy_metals": 16,
-        "petroleum_products": 0,
-        "reported_total": 56
+        "petroleum_products": null,
+        "reported_total": 56,
+        "petroleum_products_reported_as_dash": true
       },
       {
         "region": "Kakheti",
         "chemical": 79,
         "microbiological": 74,
         "heavy_metals": 41,
-        "petroleum_products": 0,
-        "reported_total": 194
+        "petroleum_products": null,
+        "reported_total": 194,
+        "petroleum_products_reported_as_dash": true
       }
     ]
   },
@@ -144,7 +152,8 @@
     "Surface water, groundwater and Black Sea coastal water are distinct matrices and their points, stations and sample denominators must not be pooled.",
     "The 2024 annual report is historical context and does not establish current 2026 conditions or completion of the 2021-2025 report's archive inspection.",
     "The NEA annual report's 2024 surface-water count (237 points / 2,168 samples) differs from the UNECE/WHO submission's 331 points on 137 water bodies; point versus water-body definitions and reporting frames are not reconciled, so no trend or direct comparison is inferred.",
-    "The annual-report table contains eight regional rows. Their reported category/row totals sum to 394, but the report does not define unique physical-sample overlap; regions absent from the table are not assumed to have zero monitoring."
+    "The annual-report table contains eight regional rows. Their reported category/row totals sum to 394, but the report does not define unique physical-sample overlap; regions absent from the table are not assumed to have zero monitoring.",
+    "Regional table dash entries for petroleum-product counts are preserved as not reported, not imputed zero; the printed row totals remain source-reported."
   ],
   "privacy_boundary": "Public aggregate counts and source metadata only; no sample rows, station identifiers, exact coordinates, household data, personal information or restricted archive bytes are included."
 }
