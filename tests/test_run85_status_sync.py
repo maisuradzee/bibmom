@@ -29,8 +29,9 @@ class Run85StatusSyncTests(unittest.TestCase):
 
     def test_catalogue_remains_preliminary_until_independent_review(self):
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 39)
+        self.assertEqual(len(records), 41)
         self.assertTrue(all(record["status"] == "preliminary" for record in records))
+        self.assertEqual({record["id"] for record in records[-2:]}, {"NOEMA-2026-046", "NOEMA-2026-047"})
 
     def test_run85_sha_and_exact_head_checks_are_recorded(self):
         for document in (self.audit, self.readme, self.project_status):
