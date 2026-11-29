@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-057-GEORGIA-RIVER-BASIN-MHRM-2026-11-29",
+  "study_id": "NOEMA-2026-057",
+  "parent_stream": "NOEMA-2026-007",
+  "as_of": "2026-11-29",
+  "geography": "Georgia",
+  "programme": {
+    "title": "Scaling up Multi-Hazard Early Warning System and Use of Climate Information in Georgia",
+    "implementers": [
+      "Government of Georgia",
+      "National Environmental Agency",
+      "United Nations Development Programme"
+    ],
+    "funder": "Green Climate Fund, with contributions from Georgia, Sweden and Switzerland",
+    "total_target_basins": 11,
+    "hazard_scope": [
+      "floods",
+      "mudflows",
+      "avalanches",
+      "landslides",
+      "droughts",
+      "hail",
+      "strong winds"
+    ]
+  },
+  "previously_reported_plans": {
+    "source_id": "NEA-2025-10-06",
+    "status": "reported_prepared",
+    "count": 4,
+    "basins": [
+      "Supsa",
+      "Natanebi",
+      "Kintrishi",
+      "Khobistskali"
+    ],
+    "note": "The 2025 NEA English announcement says plans for these four basins had been prepared the previous year. It does not establish formal adoption or operational implementation."
+  },
+  "2026_consultation_group": {
+    "source_id": "NEA-2026-11-25",
+    "status": "consultation_and_discussion_recorded",
+    "count": 7,
+    "basins": [
+      {
+        "name": "Alazani",
+        "region": "Eastern Georgia"
+      },
+      {
+        "name": "Iori",
+        "region": "Eastern Georgia"
+      },
+      {
+        "name": "Mtkvari",
+        "region": "Eastern Georgia"
+      },
+      {
+        "name": "Khrami-Ktsia",
+        "region": "Eastern Georgia"
+      },
+      {
+        "name": "Chorokhi-Acharistskali",
+        "region": "Western Georgia"
+      },
+      {
+        "name": "Enguri",
+        "region": "Western Georgia"
+      },
+      {
+        "name": "Rioni",
+        "region": "Western Georgia"
+      }
+    ],
+    "meeting_duration_days": 2,
+    "publication_date": "2026-11-25",
+    "activities": [
+      "discussion of multi-hazard risk management plans",
+      "review of the disaster-risk-reduction and disaster-risk-management system",
+      "discussion of agency mandates, responsibilities and coordination mechanisms"
+    ],
+    "note": "The announcement records consultation/discussion, not plan approval, publication, implementation or an operational warning-service result."
+  },
+  "earlier_risk_validation": {
+    "source_id": "NEA-2026-04-02",
+    "status": "validation_meeting_reported",
+    "count": 7,
+    "focus": [
+      "validation of multi-hazard risk assessment results",
+      "prioritisation of high-risk communities",
+      "validation of vulnerable communities",
+      "collection of additional local information"
+    ],
+    "note": "The announcement does not publish the high-risk community list, basin-specific risk scores or the underlying maps."
+  },
+  "implementation_status": {
+    "basin_plans_approved": null,
+    "basin_plans_published": null,
+    "basin_plans_operational": null,
+    "end_to_end_warning_performance_measured": false,
+    "community_level_risk_scores_published": false,
+    "reason": "The reviewed public announcements describe preparation, validation and consultation, but do not provide approval instruments, final plan texts, operational triggers, delivery/receipt denominators or after-action results."
+  },
+  "proposed_basin_to_action_contract": [
+    "basin and hazard scope with source/version",
+    "risk assessment and uncertainty",
+    "forecast or monitoring trigger and threshold authority",
+    "responsible agency and escalation path",
+    "expected lead time and issue timestamp",
+    "channel/language/accessibility requirements",
+    "delivery denominator and successful receipt",
+    "comprehension and action-feasibility measures",
+    "verified protective action and after-action outcome"
+  ],
+  "evidence_status": {
+    "facts": [
+      "Official NEA announcements report four previously prepared basin plans, a seven-basin consultation group and a national programme target of eleven basins.",
+      "The 25 November 2026 announcement names the seven basins and reports a two-day consultation."
+    ],
+    "reproduced_result": [],
+    "inference": [
+      "The source sequence indicates a planning and validation process across the eleven-basin programme, but it does not establish the completion or operational readiness of all eleven plans."
+    ],
+    "hypothesis": [
+      "A basin-to-action evidence contract can expose gaps between risk planning and operational warning-to-action capability."
+    ],
+    "untested_idea": [
+      "A public-safe basin readiness dashboard that displays only approved aggregate status and does not publish vulnerable-community locations or sensitive thresholds."
+    ]
+  },
+  "sources": [
+    {
+      "id": "NEA-2026-11-25",
+      "publisher": "National Environmental Agency of Georgia",
+      "title": "Consultations on multi-hazard risk management plans for seven river basins",
+      "publication_date": "2026-11-25",
+      "url": "https://nea.gov.ge/c/News/3459",
+      "accessed_at": "2026-11-29",
+      "type": "official_agency_announcement",
+      "note": "Names four eastern and three western basins and describes a two-day consultation on plans, DRR/DRM mandates and coordination."
+    },
+    {
+      "id": "NEA-2026-04-02",
+      "publisher": "National Environmental Agency of Georgia",
+      "title": "Consultation on multi-hazard risk management plans for seven river basins",
+      "publication_date": "2026-04-02",
+      "url": "https://www.nea.gov.ge/Ge/News/2381",
+      "accessed_at": "2026-11-29",
+      "type": "official_agency_announcement",
+      "note": "Reports validation of risk-assessment results for seven basins and prioritisation/validation of high-risk and vulnerable communities; no maps or scores are published in the announcement."
+    },
+    {
+      "id": "NEA-2025-10-06",
+      "publisher": "National Environmental Agency of Georgia",
+      "title": "Working meeting on multiple-hazard risk management plans for Georgia's river basins",
+      "publication_date": "2025-10-06",
+      "url": "https://nea.gov.ge/En/News/2339",
+      "accessed_at": "2026-11-29",
+      "type": "official_agency_announcement",
+      "note": "Reports four plans prepared the previous year for Supsa, Natanebi, Kintrishi and Khobistskali, and the remaining seven planned for 2026."
+    }
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "household_data_included": false,
+    "exact_vulnerable_community_coordinates_included": false,
+    "nonpublic_risk_scores_included": false,
+    "private_operational_data_included": false
+  }
+}
