@@ -20,11 +20,11 @@ The JMP report's Annex 3 reports the following rounded population coverage:
 | Urban | >99% | 89% | 99% | 96% | 89% |
 | Total | 97% | 71% | 94% | 86% | 71% |
 
-Sources: Annex 3, PDF p.120 (safely managed and components) and p.122 (at-least-basic values and population context). The report lists Georgia's 2024 population as 3,808 thousand and 61% urban.
+Sources: Annex 3, PDF p.120 (at-least-basic values and population context) and p.121 (safely managed values and components). The report lists Georgia's 2024 population as 3,808 thousand and 61% urban.
 
 ## FACT — Georgia sanitation, 2024
 
-Annex 4 reports at-least-basic sanitation of rural 80%, urban 98%, total 91%; safely managed sanitation is rural 50%, urban 71%, total 63%. Source: PDF p.138.
+Annex 4 p.138 reports at-least-basic sanitation of rural 80%, urban 98%, total 91%; Annex 4 p.139 reports safely managed sanitation of rural 50%, urban 71%, total 63%.
 
 ## REPRODUCED RESULT — percentage-point arithmetic
 
