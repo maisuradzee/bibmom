@@ -85,7 +85,7 @@ def aggregate_file(path):
     for key,value in expected.items():
         if warning["global"][key]!=value: raise ValueError(f"frozen count mismatch: {key}")
     if warning["thresholds"]["countries_with_warning_estimates"]!=93 or warning["thresholds"]["countries_with_action_estimates"]!=55: raise ValueError("country threshold mismatch")
-    if water["global"]["personally_harmed_pct_lrf_rounded_sum"]!=13: raise ValueError("water-harm reproduction mismatch")
+    if water["global"]["personally_harmed_pct_lrf_rounded_sum"]!=13 or r6(water["global"]["personally_harmed_pct_exact"])!=12.957198: raise ValueError("water-harm cross-format reproduction mismatch")
     return warning,water
 
 def write_json(path,value):
