@@ -3,7 +3,7 @@
 - **ID:** NOEMA-2026-024
 - **Status:** preliminary
 - **Evidence status:** FACT, REPRODUCED RESULT (synthetic contract tests), INFERENCE, HYPOTHESIS, UNTESTED IDEA
-- **Date / last updated:** 2026-11-28
+- **Date / last updated:** 2026-11-29
 - **Scope:** Georgia, national state water-resources monitoring plan; environmental-water monitoring, not potable-network compliance
 - **Research stream:** NOEMA-2026-006
 
@@ -82,6 +82,17 @@ The evaluator reports a submission as upcoming, due today, deadline-passed-but-u
 
 The primary legal text supports a submission-to-Minister deadline, not an inferred public-release deadline. The lifecycle prototype preserves five distinct evidence states and fails closed when evidence is absent or incomplete. This is a preliminary governance/control design, not a finding that the 2027 plan was or was not submitted.
 
+## Run 78 refresh — 2026-11-29
+
+**FACT.** Rechecked the official Matsne page for Government Decree №447/2026 and the current NEA public news/search pages. Article 3(2)(a) still sets the annual plan submission-to-Minister deadline at 1 December. No official 2027 plan document or submission receipt was verified in the public sources checked during this run.
+
+**INFERENCE.** The 2026-11-29 deadline snapshot remains `upcoming`. A missing public plan or receipt does not establish that the NEA failed to submit it; submission and public release are separate milestones.
+
+**REPRODUCED RESULT.** The deterministic deadline classifier returns `upcoming` for 2026-11-29 against 2026-12-01. The new dated snapshot is `data/noema-006/annual-plan-deadline-status-2026-11-29.json`; it retains `submission_evidence_status=not_verified` and `legal_compliance_conclusion=not_assessed`.
+
+The official Annex DOCX remains listed but was not downloaded or inspected. No SHA-256, Annex-specific frequency or operational schedule is claimed.
+
 ## Change history
 
 - 2026-11-28: initial preliminary lifecycle contract and synthetic validation.
+- 2026-11-29: rechecked the official legal page and public NEA pages; added a dated pre-deadline status snapshot. No submission, approval, publication or implementation event is inferred.
