@@ -1,6 +1,6 @@
 ## NOEMA Run88 — 2026-11-29
 
-**Feature Main after PR #415 and PR #417:** `ee21637c1f79563592ee905498610f017ebffc44`  
+**Final Main after PR #415 and PR #417:** `ee21637c1f79563592ee905498610f017ebffc44`  
 **Portfolio:** 5 active streams; 43 Preliminary / 0 Published.
 
 - **NOEMA-005 / PR #415:** Run87 native C/OpenMP experiment on a 256 MiB synthetic cancellation sequence, 4 algorithms, 1/2/4 workers and 5 measured repetitions/cell. Neumaier serial/tree state returned the exact sum in 30/30 runs; naive and Kahan partial sums in 0/30. KVM quota was 4 CPU-equivalents; this is not physical-host replication, DRAM bandwidth measurement or a general speedup result.
@@ -9,6 +9,7 @@
 - **NOEMA-007:** remains active; no new Georgian field data or MHEWS Appendix C country-row join in Run88.
 - **INFRA-001:** fresh read shows Main `protected=false`, 0 repository rulesets. PR #358 is Draft/open and 6 commits ahead / 178 behind Main. Issue #362 comment 7254366733 records the owner action. No settings changed.
 - **Exact-head validation:** PR #415 Quality CI [46251242429](https://github.com/maisuradzee/bibmom/actions/runs/46251242429) passed 1,273 tests (1 MPFR skip). PR #417 Quality CI [46251786356](https://github.com/maisuradzee/bibmom/actions/runs/46251786356) passed 1,281 tests (1 MPFR skip); WRP cross-format reproduction [46251786359](https://github.com/maisuradzee/bibmom/actions/runs/46251786359) succeeded.
+- **Post-merge verification:** Main Quality CI [46251863448](https://github.com/maisuradzee/bibmom/actions/runs/46251863448) passed 1,281 tests (1 MPFR skip); WRP reproduction [46251863447](https://github.com/maisuradzee/bibmom/actions/runs/46251863447) succeeded; GitHub Pages build and deploy [46251863423](https://github.com/maisuradzee/bibmom/actions/runs/46251863423) succeeded.
 - **Publication boundary:** both Run88 research records remain Preliminary. No raw microdata, personal data, exact vulnerable-site coordinates, private utility records, secrets or private backups were added. No new Supabase project or other project's database was used.
 
 Full audit: [Run88](run-audits/2026-11-29-run-88.md).
