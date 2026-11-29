@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from noema_core.noema007_evidence_bridge import evaluate_bridge
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from noema_core.noema007_evidence_bridge import evaluate_bridge
 DEFAULT_INPUT = ROOT / "data/noema-007/mhews-wrp-cross-level-bridge.json"
 
 
