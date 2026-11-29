@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 fixed-point binary64 accumulator prototype result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "prototype",
+    "accumulator_scale_exponent",
+    "cancellation_fixture",
+    "deterministic_fraction_comparisons",
+    "subnormal_result_hex",
+    "overflow_rejected",
+    "nonfinite_rejected",
+    "nonfloat_rejected",
+    "empty_input_result_hex",
+    "negative_zero_policy",
+    "performance_benchmarked",
+    "bare_metal_benchmarked"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-072"
+    },
+    "prototype": {
+      "const": "python-fixed-point-integer-accumulator"
+    },
+    "accumulator_scale_exponent": {
+      "const": 1074
+    },
+    "cancellation_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permutations",
+        "distinct_results",
+        "order_independent"
+      ],
+      "properties": {
+        "permutations": {
+          "const": 24
+        },
+        "distinct_results": {
+          "const": [
+            2
+          ]
+        },
+        "order_independent": {
+          "const": true
+        }
+      }
+    },
+    "deterministic_fraction_comparisons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "cases",
+        "exact_matches"
+      ],
+      "properties": {
+        "seed": {
+          "const": 20261130
+        },
+        "cases": {
+          "const": 500
+        },
+        "exact_matches": {
+          "const": 500
+        }
+      }
+    },
+    "subnormal_result_hex": {
+      "const": "0x0.0000000000001p-1022"
+    },
+    "overflow_rejected": {
+      "const": true
+    },
+    "nonfinite_rejected": {
+      "const": true
+    },
+    "nonfloat_rejected": {
+      "const": true
+    },
+    "empty_input_result_hex": {
+      "const": "0x0.0p+0"
+    },
+    "negative_zero_policy": {
+      "const": "canonical_positive_zero"
+    },
+    "performance_benchmarked": {
+      "const": false
+    },
+    "bare_metal_benchmarked": {
+      "const": false
+    }
+  }
+}
