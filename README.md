@@ -1,3 +1,13 @@
+## Latest research run — 2026-11-30
+
+- AquaSignal: the UN Treaty Collection confirms Georgia signed the Protocol on Water and Health on 1999-06-17, with no ratification/accession recorded as of 2026-10-19. The 2025 “6th cycle” report is a non-Party government summary, not formal Party compliance.
+- Groundwater counts remain fail-closed: 72 reported points versus 66 wells + 8 springs (74 if disjoint) remains unresolved; 42 nitrate-risk fieldwork points are not confirmed positive detections.
+- Decree 424 was cross-checked against NEA's household-well notice. The distinction between household wells (ჭები) and drilled boreholes (ჭაბურღილები) is retained; mechanically drilled domestic boreholes over 20 m need agency clarification.
+- The 2027 annual water-monitoring plan submission deadline is 2026-12-01. On 2026-11-30 no public submission receipt or plan was located in the reviewed NEA pages; this is not evidence of non-submission.
+- INFRA-001: live Main protection is disabled; PR #429 remains diverged and unmergeable. No protection change or restore certification is claimed.
+
+Full audit: [Run101](docs/run-audits/2026-11-30-run-101.md).
+
 # NOEMA Run100 — AquaSignal C11 cross-source reconciliation and INFRA governance audit (2026-11-29)
 
 **Starting Main:** `e6588407afdd0158e07325d85677628a648ca46c`  
