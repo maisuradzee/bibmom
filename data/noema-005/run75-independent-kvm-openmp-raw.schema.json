@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run 75 raw independent KVM OpenMP measurements",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "research_id", "run_id", "input_spec", "runs", "environment"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "research_id": {"const": "NOEMA-2026-005"},
+    "run_id": {"const": "run75-independent-kvm-openmp-2026-11-29"},
+    "input_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n_binary64_values", "array_bytes", "methods", "layouts", "requested_openmp_threads", "warmup_repetitions_per_configuration", "measured_repetitions_per_configuration", "configuration_order_seed", "interleaved_generator", "grouped_generator", "analytic_exact_sum", "pairwise_leaf_size", "timed_region", "clock"],
+      "properties": {
+        "n_binary64_values": {"const": 4194304},
+        "array_bytes": {"const": 33554432},
+        "methods": {"const": ["naive", "kahan", "neumaier", "long_double", "pairwise"]},
+        "layouts": {"const": ["interleaved", "grouped"]},
+        "requested_openmp_threads": {"const": [1, 2, 4, 8]},
+        "warmup_repetitions_per_configuration": {"const": 2},
+        "measured_repetitions_per_configuration": {"const": 20},
+        "configuration_order_seed": {"const": 20261129},
+        "interleaved_generator": {"type": "string"},
+        "grouped_generator": {"type": "string"},
+        "analytic_exact_sum": {"const": 2097152},
+        "pairwise_leaf_size": {"const": 256},
+        "timed_region": {"type": "string", "minLength": 30},
+        "clock": {"const": "CLOCK_MONOTONIC_RAW"}
+      }
+    },
+    "runs": {
+      "type": "array", "minItems": 40, "maxItems": 40,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["method", "layout", "requested_threads", "actual_threads", "n", "exact_reference", "samples_wall_ns", "sample_results", "absolute_error", "max_rss_kib"],
+        "properties": {
+          "method": {"enum": ["naive", "kahan", "neumaier", "long_double", "pairwise"]},
+          "layout": {"enum": ["interleaved", "grouped"]},
+          "requested_threads": {"enum": [1, 2, 4, 8]},
+          "actual_threads": {"enum": [1, 2, 4, 8]},
+          "n": {"const": 4194304},
+          "exact_reference": {"const": 2097152},
+          "samples_wall_ns": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "integer", "minimum": 1}},
+          "sample_results": {"type": "array", "minItems": 20, "maxItems": 20, "items": {"type": "number"}},
+          "absolute_error": {"type": "number", "minimum": 0},
+          "max_rss_kib": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["system", "release", "machine", "processor", "python", "compiler", "compiler_flags", "openmp_macro", "lscpu", "visible_cpu_count", "cpu_affinity", "cgroup"],
+      "properties": {
+        "system": {"type": "string"}, "release": {"type": "string"}, "machine": {"const": "x86_64"},
+        "processor": {"type": "string"}, "python": {"type": "string"}, "compiler": {"type": "string"},
+        "compiler_flags": {"type": "array", "items": {"type": "string"}}, "openmp_macro": {"type": "string"},
+        "lscpu": {"type": "object"}, "visible_cpu_count": {"const": 5},
+        "cpu_affinity": {"type": "array", "items": {"type": "integer"}},
+        "cgroup": {"type": "object", "required": ["cpu_max", "cpu_quota_equivalents", "cpuset_cpus_effective", "memory_max_bytes"], "properties": {"cpu_max": {"type": "string"}, "cpu_quota_equivalents": {"const": 4.0}, "cpuset_cpus_effective": {"type": "string"}, "memory_max_bytes": {"type": "integer"}}}
+      }
+    }
+  }
+}
