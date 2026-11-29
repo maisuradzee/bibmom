@@ -41,7 +41,7 @@ No provider, decryption service, key-management system, high-water authority or 
 
 ### INFERENCE
 
-The wrapper provides a useful local integrity boundary: the SQLite consumer receives the same plaintext bytes whose digest and length were checked against signed metadata, rather than reopening a mutable source path. A signed manifest and matching hashes still do not establish that the backup is newest, retained by a provider, decryptable, or recoverable on a clean host.
+The wrapper provides a useful local integrity boundary: the SQLite consumer receives the same plaintext bytes whose digest and length were checked against signed metadata, rather than reopening a mutable source path. Run89 review found that signed queue/audit metadata was not yet cross-checked against the staged SQLite contents; the follow-up commit now compares queue_job_count, audit_event_count and audit_last_hash before destination creation and rejects unsupported database_schema_version values. A signed manifest and matching hashes still do not establish that the backup is newest, retained by a provider, decryptable, or recoverable on a clean host.
 
 ### HYPOTHESIS
 
@@ -75,6 +75,7 @@ The new `SignedBackupRestoreResult` returns the local snapshot and verified iden
 - No clean-host/offsite restore drill or approved RPO/RTO exists.
 - The conservative 3x temporary-space budget is a resource bound, not secure erasure.
 - The code and its tests do not constitute independent security certification.
+- The signed manifest's queue_job_count, audit_event_count and audit_last_hash are now checked against the staged SQLite integrity report, but the trust anchor, freshness, provider retention and decryption boundaries remain outside this prototype.
 
 ## Next steps
 
@@ -99,3 +100,8 @@ python -m unittest tests.test_signed_backup_restore -v
 ```
 
 The tests are synthetic/local and do not demonstrate production disaster-recovery readiness.
+
+
+## Run89 review correction — signed database metadata
+
+The first code audit found that the signed manifest's database summary fields were authenticated as part of the manifest but not compared with the SQLite file being restored. The restore path now validates the staged, digest-verified SQLite file before destination creation and compares queue_job_count, audit_event_count and audit_last_hash with the signed manifest. It also rejects database_schema_version values not supported by the current restore implementation (version 1). A synthetic regression test mutates each field, re-signs the manifest with the ephemeral test key, and verifies that restoration fails before the destination exists. This closes the metadata-consistency gap but does not replace independent security review.
