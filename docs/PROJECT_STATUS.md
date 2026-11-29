@@ -12,7 +12,7 @@
 | AquaSignal / NOEMA-2026-006 | Data blocked | NEA 2021–2025 groundwater RAR bytes, SHA-256, data dictionary and reuse terms remain outstanding. The 1 December 2026 annual-plan date is upcoming in this snapshot. |
 | NOEMA-2026-005 | Active | PR #464 hardened the Run97 exact Fraction oracle input domain; frozen reproduction passed. Physical x86-64/ARM64, binned/superaccumulator and representative workload experiments remain outstanding. |
 | NOEMA-2026-007 | Data blocked | Approved 11-basin plans and privacy-approved warning issue/receipt/comprehension/protective-action/outcome aggregates remain outstanding. |
-| NOEMA-INFRA-001 | Owner blocked | Main remains unprotected; PR #429 is 14 ahead / 237 behind and unmergeable, with zero submitted reviews. Owner/admin action and independent restore review required. |
+| NOEMA-INFRA-001 | Owner blocked | Main remains unprotected; PR #429 was 14 ahead / 237 behind on the research Main before status sync; after PR #465 it is 14 ahead / 266 behind and unmergeable, with zero submitted reviews. Owner/admin action and independent restore review required. |
 | NOEMA-2026-009 | Active | PR #463 adds historic design/construction/EIA scope reconciliation and seasonal-load context. Next: obtain versioned EIA/scoping/deficiency documents, chainages, permits and local influent time series. |
 
 ## Run99 work
@@ -34,7 +34,7 @@
 
 ### INFRA-001 — governance read-back
 
-Main branch metadata reports `protected=false`; repository rulesets are empty. PR #429 is open, 14 commits ahead / 237 behind Main, diverged and `mergeable=false`, with zero submitted independent reviews. The detailed branch-protection endpoint remains HTTP 403 to the integration. No protection settings were changed. Issue #362 has the Run99 owner-action snapshot.
+Main branch metadata reports `protected=false`; repository rulesets are empty. PR #429 is open, 14 commits ahead / 266 behind final Main, diverged and `mergeable=false`, with zero submitted independent reviews. The detailed branch-protection endpoint remains HTTP 403 to the integration. No protection settings were changed. Issue #362 has the Run99 owner-action snapshot.
 
 ## CI / deployment
 
