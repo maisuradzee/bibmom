@@ -7,7 +7,15 @@
   "geography": "Georgia",
   "programme": {
     "target_basins": 11,
-    "hazards": ["floods", "mudflows", "avalanches", "landslides", "droughts", "hail", "strong winds"]
+    "hazards": [
+      "floods",
+      "mudflows",
+      "avalanches",
+      "landslides",
+      "droughts",
+      "hail",
+      "strong winds"
+    ]
   },
   "basin_plan_status_observations": [
     {
@@ -15,7 +23,12 @@
       "publisher": "National Environmental Agency of Georgia",
       "status": "reported_prepared",
       "count": 4,
-      "basins": ["Supsa", "Natanebi", "Kintrishi", "Khobistskali"],
+      "basins": [
+        "Supsa",
+        "Natanebi",
+        "Kintrishi",
+        "Khobistskali"
+      ],
       "note": "The NEA says these four basin plans had been prepared the previous year. The notice does not establish formal approval, public release or operational use."
     },
     {
@@ -23,7 +36,9 @@
       "publisher": "United Nations Development Programme",
       "status": "reported_initiated",
       "count": 7,
-      "basins": ["remaining seven basins; names listed by NEA in 2026"],
+      "basins": [
+        "remaining seven basins; names listed by NEA in 2026"
+      ],
       "note": "The undated project page still describes development of the remaining seven plans as initiated and due for completion in 2026. Its page-level update date is not exposed, so this is retained as an older or undated status observation rather than treated as the latest state."
     },
     {
@@ -31,7 +46,15 @@
       "publisher": "GEO Outlook LLC",
       "status": "reported_developed_by_project_partner",
       "count": 7,
-      "basins": ["Rioni", "Enguri", "Adjaristskali", "Alazani", "Iori", "Khrami-Ktsia", "Mtkvari"],
+      "basins": [
+        "Rioni",
+        "Enguri",
+        "Adjaristskali",
+        "Alazani",
+        "Iori",
+        "Khrami-Ktsia",
+        "Mtkvari"
+      ],
       "project_period": "2024-09 to 2026-10",
       "note": "The project delivery/partner page lists the seven plans as developed and names Particip GmbH and GeoGraphic as partners. It is a project-result statement, not a government approval instrument or proof that plans are publicly available or operational. The Adjaristskali name is preserved as published and is not silently equated with NEA's Chorokhi-Acharistskali label."
     },
@@ -40,7 +63,15 @@
       "publisher": "National Environmental Agency of Georgia",
       "status": "consultation_and_discussion_recorded",
       "count": 7,
-      "basins": ["Alazani", "Iori", "Mtkvari", "Khrami-Ktsia", "Chorokhi-Acharistskali", "Enguri", "Rioni"],
+      "basins": [
+        "Alazani",
+        "Iori",
+        "Mtkvari",
+        "Khrami-Ktsia",
+        "Chorokhi-Acharistskali",
+        "Enguri",
+        "Rioni"
+      ],
       "note": "The NEA reports a two-day consultation where stakeholders discussed the seven basin plans and institutional responsibilities. Consultation does not prove approval or operational implementation."
     }
   ],
@@ -53,7 +84,19 @@
       "agrometeorological": 13,
       "operational_status": "not_fully_verified",
       "source_id": "UNDP-MHEWS-PROJECT-UNDATED",
-      "note": "The UNDP page says 150 of 154 planned stations are in place. It does not provide a station-by-station commissioning or uptime list."
+      "note": "The UNDP page says 150 of 154 planned stations are in place. It does not provide a station-by-station commissioning or uptime list.",
+      "derived_placement": {
+        "not_reported_in_place": 4,
+        "in_place_share": 0.974025974025974,
+        "evidence_label": "INFERENCE",
+        "interpretation": "150/154 = 97.4% of the planned station count is reported as in place. This is a placement ratio only; it is not verified commissioning, operational uptime, telemetry completeness, data quality or forecast skill."
+      },
+      "operational_metrics": {
+        "commissioned_count": null,
+        "uptime_fraction": null,
+        "telemetry_freshness_hours": null,
+        "forecast_skill_score": null
+      }
     },
     "multi_hazard_risk_information_system": {
       "status": "reported_developed_and_deployed_at_EMS",
@@ -118,7 +161,8 @@
     "reproduced_result": [],
     "inference": [
       "The programme has progressed beyond a planning-only description: source-reported monitoring, hazard maps, a deployed internal information system and forecasting infrastructure exist alongside basin-plan development.",
-      "Public access, formal approval, operational triggers and warning-to-action effectiveness remain separate and unverified; therefore technical deployment should not be reported as end-to-end protection."
+      "Public access, formal approval, operational triggers and warning-to-action effectiveness remain separate and unverified; therefore technical deployment should not be reported as end-to-end protection.",
+      "The UNDP-reported station placement ratio is 150/154 (97.4%) by arithmetic, but the source does not provide a station inventory or commissioning/uptime/telemetry evidence; the ratio is not an operational-readiness rate."
     ],
     "hypothesis": [
       "A published approval register and a machine-readable EMS/NEA data-sharing protocol would materially improve independent monitoring of basin-plan implementation and warning readiness."
