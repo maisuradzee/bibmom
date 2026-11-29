@@ -3974,6 +3974,82 @@
         "No population-level exposure, health outcome, causal effect, country ranking or composite WASH score is estimated."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-050-glaas-2025-monitoring-to-action-readiness-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-052",
+      "title": "Signed backup restore — exact-manifest verification and staged SQLite recovery",
+      "date": "2026-11-29",
+      "category": "platform reliability / backup integrity / verified restore",
+      "summary": "შეიქმნა signed local restore entrypoint: caller-ის დამოუკიდებლად მიწოდებული Ed25519 public key-ით მოწმდება manifest-ის ზუსტი bytes, შემდეგ მოწმდება plaintext/ciphertext SHA-256 და byte length, ხოლო SQLite აღდგენა იყენებს უკვე დადასტურებულ staged plaintext bytes-ს. სინთეზურმა ტესტებმა უნდა შეამოწმოს tamper, wrong-key, path-swap, storage budget და no-overwrite. ეს არ შიფრავს/decrypt-ავს ciphertext-ს, არ ამოწმებს provider retention/object version-ს, freshness/anti-rollback-ს ან clean-host recovery-ს; production backup/restore არ არის ჩართული.",
+      "file": "research/preprints/NOEMA-2026-052-signed-backup-restore-gate-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "authors": [
+            "IETF"
+          ],
+          "citation": "Josefsson, S. & Liusvaara, I. (2017). RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA).",
+          "url": "https://www.rfc-editor.org/rfc/rfc8032.html",
+          "type": "cryptographic_standard",
+          "publication_date": "2017-01",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "SQLite Backup API",
+          "authors": [
+            "SQLite"
+          ],
+          "citation": "SQLite. Online Backup API documentation.",
+          "url": "https://www.sqlite.org/backup.html",
+          "type": "official_technical_documentation",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "The Update Framework Specification v1.0.37",
+          "authors": [
+            "The Update Framework"
+          ],
+          "citation": "The Update Framework. (2026-10-08). Specification v1.0.37.",
+          "url": "https://theupdateframework.github.io/specification/v1.0.37/",
+          "type": "security_protocol_specification",
+          "publication_date": "2026-10-08",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA current-Main signed backup restore change",
+          "authors": [
+            "NOEMA"
+          ],
+          "citation": "NOEMA. (2026-11-29). Signed backup restore prototype, PR #429.",
+          "url": "https://github.com/maisuradzee/bibmom/pull/429",
+          "type": "engineering_change_record",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "code review plus synthetic cryptographic and SQLite restore tests",
+        "implementation": [
+          "noema_core/backup_manifest.py",
+          "noema_core/verified_restore.py"
+        ],
+        "test": "tests/test_signed_backup_restore.py",
+        "documentation": "docs/RESTORE_ATTESTATION_GATE.md",
+        "method": "Verify exact manifest bytes with a caller-supplied trusted Ed25519 public-key map; verify plaintext and ciphertext SHA-256/length against the signed manifest; restore only the verified plaintext through the existing staged-byte SQLite path. Use synthetic ephemeral keys and temporary SQLite databases. Do not connect to a real provider or claim encryption/decryption, retention, freshness, anti-rollback or clean-host recovery."
+      },
+      "limitations": [
+        "All key material, backup contents and SQLite databases in tests are synthetic and local.",
+        "The wrapper verifies ciphertext integrity but does not decrypt ciphertext; plaintext must already be available to the caller.",
+        "Public keys are caller-supplied; key custody, rotation, revocation and threshold policy are not implemented.",
+        "Provider object-version authenticity and immutable retention are not checked.",
+        "No independent monotonic high-water authority or anti-rollback/freeze protection is integrated.",
+        "No off-host or clean-host restore drill has been executed and no RPO/RTO has been approved.",
+        "A valid signature proves authenticity of the signed manifest under the supplied key, not that the backup is newest or operationally recoverable."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-052-signed-backup-restore-gate-2026-11-29.md"
     }
   ]
 }

@@ -252,6 +252,8 @@ jobs:
           test -f data/noema-backup-manifest.schema.json
           test -f noema_core/backup_manifest.py
           test -f noema_core/verified_restore.py
+          test -f tests/test_signed_backup_restore.py
+          test -f docs/RESTORE_ATTESTATION_GATE.md
           test -f tests/test_verified_restore_integration.py
           test -f docs/architecture/infra001-verified-restore-consumer.md
           test -f tests/test_backup_verified_stream.py
