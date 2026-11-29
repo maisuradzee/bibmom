@@ -1,10 +1,43 @@
+# NOEMA Run93 — three-batch ARM64 reproduction and Georgia warning-system evidence (2026-11-29)
+
+**Starting Main:** `a26fb7179cc4fc7a696701517cd1728ce65ff797`  
+**Merged this run:** [PR #444](https://github.com/maisuradzee/bibmom/pull/444) — NOEMA-007 station-readiness contract; [PR #445](https://github.com/maisuradzee/bibmom/pull/445) — NOEMA-005 three-batch ARM64 experiment-002 evidence.  
+**Portfolio:** five active streams; catalogue contains 49 preliminary records and zero independently reviewed published records. No new stream was added.
+
+## Run93 results
+
+- **NOEMA-005:** three separate four-cell hosted ARM64 batches (Run51, Run52, Run58), each 256 configurations / 768 measured threaded runs. Neumaier compensation-state matched the correctly rounded reference in 576/576 runs across the three batches; scalar Neumaier and worker-local math.fsum each in 504/576; naive scalar in 0/576. For Neumaier-state, CPU-time/wall-time >1.05 occurred in 0/288 GIL-enabled and 211/288 free-threaded samples. Run52's two macOS cell medians above 1.0 did not repeat in Run58; no robust wall-time speedup is established.
+- **NOEMA-007:** UNDP's undated project page reports 150/154 planned stations “in place” (94 meteorological + 43 hydrometeorological + 13 agrometeorological). The derived 97.4% is placement arithmetic only, not commissioning, uptime, telemetry, data quality or forecast skill. These operational metrics remain unknown.
+- **AquaSignal:** a further direct download attempt for the NEA 2021–2025 groundwater RAR did not retrieve bytes; no archive hash or internal data inspection is claimed. The 2027 monitoring-plan submission deadline of 2026-12-01 remains upcoming.
+- **INFRA-001:** PR #429 remains open and unmergeable; against current Main it is 14 commits ahead / 81 behind with zero submitted reviews. No rebase, merge or restore was attempted. Main protection was not re-read in this run.
+
+## Verification
+
+- PR #444 Quality CI [#46274718573](https://github.com/maisuradzee/bibmom/actions/runs/46274718573): passed, 1,348 tests; one optional MPFR test skipped.
+- PR #445 exact-head Quality CI [#46275439596](https://github.com/maisuradzee/bibmom/actions/runs/46275439596): passed, 1,364 tests; one optional MPFR test skipped.
+- ARM64 experiment-002 batches: [Run51](https://github.com/maisuradzee/bibmom/actions/runs/46254089134), [Run52](https://github.com/maisuradzee/bibmom/actions/runs/46274612374), [Run58](https://github.com/maisuradzee/bibmom/actions/runs/46275153969) — all four cells succeeded in each batch.
+- A duplicate ARM64 workflow started after the final PR reopen was cancelled; it is not included in the research record.
+- Post-merge Main push CI and GitHub Pages deployment are **not verified** in this run; the available workflow lookup did not return push-triggered runs. Do not treat the public site as confirmed updated.
+
+## Records
+
+- [Run93 full audit](docs/run-audits/2026-11-29-run-93.md)
+- [Research catalogue](data/research.json)
+- [Research portfolio](data/research-portfolio.json)
+- [NOEMA-005 Run51 summary](data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json)
+- [NOEMA-005 Run52 summary](data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run52.json)
+- [NOEMA-005 Run58 summary](data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run58.json)
+- [NOEMA-007 readiness record](data/noema-007/georgia-mhrm-status-reconciliation-2026-11-29.json)
+
+---
+
 ## NOEMA Run91 — transboundary cooperation and Georgia multi-hazard basin planning (2026-11-29)
 
 - **Starting Main:** `228e3b321eed7480f10b51edd42ec53638ea3e63`. **Final research Main:** `7ac2633da44beb51da30def5a1417809b313de83`.
 - **PR #438 merged:** NOEMA-2026-056 adds a temporal reconciliation of the 2023 Georgia SDG 6.5.2 baseline with the 2025 Khrami-Debed(a) MoU and 2026 UNECE implementation evidence. The 2023 zero is historical, not a current post-MoU value. All four operational criteria remain individually unverified; no new percentage is calculated.
 - **PR #439 merged:** NOEMA-2026-057 records the four previously prepared basins and the seven additional basins discussed in the 25 November 2026 consultation. Consultation is not plan approval or operational warning capability.
 - **Portfolio:** five active streams; 48 Preliminary / 0 Published. No sixth stream added.
-- **AquaSignal:** NEA's 2026-11-26 article confirms that the 2021–2025 groundwater monitoring report and nitrate-risk field methodology were prepared and links the RAR archive. Run91 followed the direct article link and retried the exact FTP URL with a separate container download utility; both failed without retrieving bytes. No SHA-256, archive contents, data dictionary or reuse terms are claimed. The 2026-12-01 annual-plan submission deadline remains upcoming; submission and ministerial approval are not verified.nnual-plan submission deadline remains upcoming as of 2026-11-29. Submission and approval are not verified. The 2021–2025 RAR archive remains linked but not retrieved or hashed.
+- **AquaSignal:** NEA's 2026-11-26 article confirms that the 2021–2025 groundwater monitoring report and nitrate-risk field methodology were prepared and links the RAR archive. Run91 followed the direct article link and retried the exact FTP URL with a separate container download utility; both failed without retrieving bytes. No SHA-256, archive contents, data dictionary or reuse terms are claimed. The 2026-12-01 annual-plan submission deadline remains upcoming; submission and ministerial approval are not verified. Annual-plan submission deadline remains upcoming as of 2026-11-29. Submission and approval are not verified. The 2021–2025 RAR archive remains linked but not retrieved or hashed.
 - **NOEMA-005:** no new physical CPU run; existing frozen OpenMP evidence reproduced in CI. Bare-metal x86-64/ARM64 and hardware memory counters remain outstanding.
 - **INFRA-001:** Main branch API reports `protected=false`; rulesets endpoint is empty; detailed classic protection endpoint returns 403. PR #429 is 14 ahead / 52 behind, mergeable=false, with zero independent reviews. Its stale description was corrected and Issue #362 updated; no protection setting was changed.
 - **Exact-head PR CI:** #438 [#46266551492](https://github.com/maisuradzee/bibmom/actions/runs/46266551492) passed; #439 updated head [#46266690679](https://github.com/maisuradzee/bibmom/actions/runs/46266690679) passed. Post-merge Main CI/Pages deployment for the final status-sync commit is pending verification.
