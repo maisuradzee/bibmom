@@ -2,7 +2,7 @@
 
 - **ID:** NOEMA-2026-024
 - **Status:** preliminary
-- **Evidence status:** FACT, REPRODUCED RESULT (synthetic contract tests), INFERENCE, HYPOTHESIS, UNTESTED IDEA
+- **Evidence status:** FACT, INFERENCE, HYPOTHESIS, UNTESTED IDEA
 - **Date / last updated:** 2026-11-29
 - **Scope:** Georgia, national state water-resources monitoring plan; environmental-water monitoring, not potable-network compliance
 - **Research stream:** NOEMA-2026-006
@@ -33,10 +33,13 @@ Can a metadata-only evidence contract keep statutory plan submission, ministeria
 ## Evidence labels
 
 - **FACT:** Decree №447/2026, Articles 3(2), 4, 5, 6 and 7, as published by Matsne.
-- **REPRODUCED RESULT:** deterministic synthetic tests verify lifecycle state handling, evidence requirements, date boundaries and fail-closed privacy fields. These tests do not reproduce any agency action.
 - **INFERENCE:** the absence of a public copy does not prove non-submission or non-compliance.
 - **HYPOTHESIS:** explicit milestone separation will reduce false claims about submission, approval, publication or implementation.
 - **UNTESTED IDEA:** ingest an officially published plan and compare its monitoring programmes, water-body coverage, analytes, methods and frequencies with subsequent aggregate execution evidence.
+
+## Software validation (not a research evidence class)
+
+The synthetic unit tests exercise contract logic, date boundaries, evidence requirements and privacy fail-closed behaviour. They are software tests only; they do not reproduce an agency submission or legal outcome and do not qualify as a REPRODUCED RESULT under `docs/RESEARCH_STANDARD.md`.
 
 ## Method
 
@@ -88,7 +91,7 @@ The primary legal text supports a submission-to-Minister deadline, not an inferr
 
 **INFERENCE.** The 2026-11-29 deadline snapshot remains `upcoming`. A missing public plan or receipt does not establish that the NEA failed to submit it; submission and public release are separate milestones.
 
-**REPRODUCED RESULT.** The deterministic deadline classifier returns `upcoming` for 2026-11-29 against 2026-12-01. The new dated snapshot is `data/noema-006/annual-plan-deadline-status-2026-11-29.json`; it retains `submission_evidence_status=not_verified` and `legal_compliance_conclusion=not_assessed`.
+**Software validation (not a research result).** The deterministic deadline classifier returns `upcoming` for 2026-11-29 against 2026-12-01. The new dated snapshot is `data/noema-006/annual-plan-deadline-status-2026-11-29.json`; it retains `submission_evidence_status=not_verified` and `legal_compliance_conclusion=not_assessed`.
 
 The official Annex DOCX remains listed but was not downloaded or inspected. No SHA-256, Annex-specific frequency or operational schedule is claimed.
 
