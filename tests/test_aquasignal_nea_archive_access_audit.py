@@ -35,7 +35,11 @@ class AquaSignalNEAArchiveAccessAuditTests(unittest.TestCase):
         self.assertFalse(self.record["data_dictionary_retrieved"])
         self.assertFalse(self.record["reuse_terms_verified"])
         self.assertFalse(self.record["numerical_findings_verified"])
-        self.assertEqual(len(self.record["access_attempts"]), 2)
+        self.assertEqual(len(self.record["access_attempts"]), 4)
+        channels = {attempt["channel"] for attempt in self.record["access_attempts"]}
+        self.assertIn("public_web_reader_article_link", channels)
+        self.assertIn("container_download_retry", channels)
+        self.assertTrue(all(not attempt["raw_bytes_retrieved"] for attempt in self.record["access_attempts"]))
         self.assertTrue(all(not attempt["raw_bytes_retrieved"] for attempt in self.record["access_attempts"]))
 
     def test_public_snapshot_contains_no_private_or_sensitive_payload(self):
