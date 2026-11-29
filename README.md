@@ -1,3 +1,40 @@
+## NOEMA Run 74 — AquaSignal evidence ontology, MHEWS review and restore trust-boundary audit
+
+**Date:** 2026-11-29  
+**Starting Main:** `4b49703bc4a719861fd2fc9f2306e7b2becdaf1d`  
+**Feature Main after PR #365, #367 and #366:** `211f6dfaa336fb950985b70dc384ac0df3394700`  
+**Portfolio:** 4 active streams; catalogue 29 Preliminary / 0 Published. Draft NOEMA-2026-034 remains outside the public catalogue.
+
+- **AquaSignal:** added six typed water-evidence classes and a claim-scope validator. Perceived risk, self-reported harm, HWISE experiential insecurity, laboratory measurement, parameter-specific compliance and service access are kept separate. Draft [NOEMA-2026-034](research/drafts/NOEMA-2026-034-aquasignal-water-evidence-ontology-2026-11-29.md) explains why the 2019 WRP anticipated-harm 52.3% and 2025 WRP experienced-harm 13% are not a time series. No new survey or lab experiment was performed. [PR #366](https://github.com/maisuradzee/bibmom/pull/366) merged as `211f6dfaa336fb950985b70dc384ac0df3394700`.
+- **NOEMA-005:** Run73's native OpenMP study tested 40 configurations and 800 timed reductions on one managed x86-64 KVM host. Neumaier matched the analytic reference in 160/160 repetitions on the two synthetic fixtures; no general hardware ranking is claimed. Run74 CI reproduced the frozen Run73 artifact and source hashes; no new physical CPU experiment was run. [PR #364](https://github.com/maisuradzee/bibmom/pull/364), merged as `4b49703bc4a719861fd2fc9f2306e7b2becdaf1d`.
+- **NOEMA-007:** UNDRR/WMO 2026 snapshot: 136 countries report MHEWS; 64 report all four pillars (47.0588%). The complement means not reported with all four, not no capability. No Georgia-specific operational status or warning-to-action effectiveness is inferred. [PR #365](https://github.com/maisuradzee/bibmom/pull/365) merged as `6147a6bc4da75eb520cb9612214d03312cb04162`.
+- **INFRA-001:** PR #358 remains unmerged and diverged (6 ahead / 7 behind at audit snapshot); wrapper verifies signed manifest and artifact hashes but restores plaintext and does not decrypt ciphertext or provide anti-rollback/clean-host guarantees. [PR #367](https://github.com/maisuradzee/bibmom/pull/367) records the audit and owner actions; merged as `ef858c2484e951255b906439b1fc3a1f6a344c6a`. Main remains unprotected; issue [#362](https://github.com/maisuradzee/bibmom/issues/362) is open.
+
+Exact-head CI:
+- PR #364 [46207409626](https://github.com/maisuradzee/bibmom/actions/runs/46207409626) — success.
+- PR #365 [46208246799](https://github.com/maisuradzee/bibmom/actions/runs/46208246799) — 1,127 passed / 1 skipped.
+- PR #367 [46208522241](https://github.com/maisuradzee/bibmom/actions/runs/46208522241) — success.
+- PR #366 [46208718435](https://github.com/maisuradzee/bibmom/actions/runs/46208718435) — 1,136 passed / 1 skipped; site build 0 Published, 29 Preliminary, 29 generated pages.
+
+Post-merge Main Quality CI for `211f6dfaa336fb950985b70dc384ac0df3394700` succeeded ([46208840340](https://github.com/maisuradzee/bibmom/actions/runs/46208840340)); Pages deployment also succeeded ([46208840264](https://github.com/maisuradzee/bibmom/actions/runs/46208840264)).
+
+Full audit: [docs/run-audits/2026-11-29-run-74.md](docs/run-audits/2026-11-29-run-74.md).
+
+---
+
+## NOEMA Run 73 — native OpenMP algorithm comparison
+
+**Date:** 2026-11-29  
+**Main after PR #364:** `4b49703bc4a719861fd2fc9f2306e7b2becdaf1d`
+
+- 40 configurations, 800 timed reductions, five algorithms, two deterministic cancellation layouts and requested/observed OpenMP teams of 1/2/4/8.
+- Neumaier worker-local sum plus compensation matched the analytic reference in 160/160 repetitions. Naive: 0/160; Kahan: 40/160; `long double`: 120/160; recursive pairwise: 0/160 on these fixtures.
+- The host was an x86-64 KVM guest with a four-CPU-equivalent cgroup quota. Results are synthetic and virtualized, not bare-metal or independent-host replication.
+- Frozen raw/derived artifacts, source, runner, manifest and schemas were added; exact-head CI [46207409626](https://github.com/maisuradzee/bibmom/actions/runs/46207409626) succeeded.
+- Research record: [NOEMA-2026-033](research/preprints/NOEMA-2026-033-noema005-openmp-algorithm-comparison-2026-11-29.md).
+
+---
+
 ## NOEMA Run 72 — drinking-water reporting completeness and resident-array scaling re-analysis
 
 **Date:** 2026-11-29  
