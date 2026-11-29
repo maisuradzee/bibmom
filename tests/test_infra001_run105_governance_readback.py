@@ -32,7 +32,7 @@ class Infra001Run105GovernanceReadbackTests(unittest.TestCase):
 
     def test_pr429_exact_comparison_remains_unsafe_to_merge(self):
         pr = self.snapshot["pull_request"]
-        self.assertEqual((pr["ahead_by"], pr["behind_by"]), (14, 471))
+        self.assertEqual((pr["ahead_by"], pr["behind_by"]), (14, 478))
         self.assertEqual(pr["comparison_status"], "diverged")
         self.assertFalse(pr["mergeable"])
         self.assertEqual(pr["state"], "open")
