@@ -1992,7 +1992,8 @@
         "Run80: local SQLite metadata-only release ledger using BEGIN IMMEDIATE, unique batch/family constraints, exact-retry idempotency and concurrent synthetic submissions; closed JSON Schema and six unit tests.",
         "Run81 (2026-11-29): add the LRF Global Safety Evidence Centre's 111-study/54-country systematic-review summary, peer-reviewed flood-warning evidence and a 127-municipality Japan observational study; keep review-level, survey, country-capability and event-outcome evidence separate.",
         "Run81 source audit (2026-11-29): inspected the published J-STAGE full text and corrected the Kotani evidence boundary. FAR/MER values are prefecture-level and assigned to municipalities under three assumptions; the study acknowledges omitted-variable bias and does not directly measure trust/action mediation. The GSEC repository lists the full LRF report and briefing, but report bytes/study-level tables were not retrieved.",
-        "Run a fail-closed cross-level evidence bridge before joining country-level MHEWS capability snapshots to respondent-level warning-action survey aggregates; require country rows, ISO3 keys, identical country-set fingerprint, aligned reference period and hazard scope, explicit denominators, provenance and uncertainty metadata. Passing status is descriptive-only, never causal or individual-level."
+        "Run a fail-closed cross-level evidence bridge before joining country-level MHEWS capability snapshots to respondent-level warning-action survey aggregates; require country rows, ISO3 keys, identical country-set fingerprint, aligned reference period and hazard scope, explicit denominators, provenance and uncertainty metadata. Passing status is descriptive-only, never causal or individual-level.",
+        "Run84: aggregate WRP 2025 WP24181-WP24188 and WP24215 with PROJWT; retain DK/refused in asked denominators; publish country warning estimates only at n>=100 and suppress action estimates below n=100; verify source Git blob SHA-1 and exact UTF-8 byte count; no design-based confidence intervals."
       ],
       "sources": [
         {
@@ -2709,6 +2710,30 @@
           "type": "author_shared_data_and_code",
           "accessed_at": "2026-11-29",
           "note": "Listed in the published article's Data Availability Statement; not downloaded or reanalysed in this run."
+        },
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "publisher": "Lloyd's Register Foundation",
+          "publication_date": "2026-10-13",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "primary_survey_report",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "World Risk Poll 2025 Wave 4 public data",
+          "publisher": "Lloyd's Register Foundation",
+          "publication_date": "2026-08-31",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data",
+          "type": "primary_dataset_CC_BY_SA_4_0",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "World Risk Poll Reports 2026: Methodology",
+          "publisher": "Lloyd's Register Foundation",
+          "publication_date": "2026",
+          "url": "https://doi.org/10.60743/p021-zg62",
+          "type": "primary_methodology_report",
+          "accessed_at": "2026-11-29"
         }
       ],
       "data_needs": [
@@ -2753,7 +2778,8 @@
         "Trusted stable population-family mapping across overlapping cohorts/windows, authenticated approval evidence, reviewed overlap graph, release history and a differential-privacy accounting policy before repeated public aggregates.",
         "Full LRF systematic-review technical report, inclusion criteria, study-level outcome tables and risk-of-bias assessments.",
         "For Georgia, authorised aggregate event records linking hazard/exposure, forecast, warning, delivery, human receipt, comprehension, feasibility, action and outcomes with explicit denominators.",
-        "Download the J-STAGE Data package for Kotani et al. (DOI 10.34474/data.jmsj.29019113) and the full LRF technical report/briefing; verify licence, hashes and study-level tables before reanalysis."
+        "Download the J-STAGE Data package for Kotani et al. (DOI 10.34474/data.jmsj.29019113) and the full LRF technical report/briefing; verify licence, hashes and study-level tables before reanalysis.",
+        "UNDRR/WMO MHEWS 2026 Appendix C actual file bytes and country-level ISO3 rows; approved publication terms and revision metadata."
       ],
       "risks": [
         "ოფიციალურ უწყებებთან დუბლირება ან გაფრთხილების წყაროს ავტორიტეტის დაბნევა",
@@ -2802,7 +2828,10 @@
         "The local ledger cannot detect overlap when a caller assigns different family IDs to overlapping cohorts; approval digests are references, not authenticated signatures. It is not differential privacy, distributed consensus or rollback-resistant storage.",
         "The LRF public release is not a pooled effect-size dataset; do not convert its qualitative summary into a universal warning-time threshold or quantitative lives-saved estimate.",
         "The 2018 Japan false-alarm association is observational and event-specific; do not infer causality or transfer its magnitude to Georgia.",
-        "Do not treat the 127 municipalities in Kotani et al. as 127 independent municipality-specific FAR/MER measurements; the warning-performance values were assigned at prefecture level under three assumptions."
+        "Do not treat the 127 municipalities in Kotani et al. as 127 independent municipality-specific FAR/MER measurements; the warning-performance values were assigned at prefecture level under three assumptions.",
+        "WRP ability-to-act estimates are conditional self-reports and cannot be interpreted as causal protective-action effects or operational warning-system performance.",
+        "Country-level comparisons without design-based uncertainty may be unstable; n>=100 is a suppression threshold, not a guarantee of precision.",
+        "Country-level WRP data are now available, but MHEWS Appendix C country rows and compatible period/hazard definitions remain unavailable."
       ],
       "blockers": [
         "საქართველოს მოქმედი მუნიციპალური emergency plan-ების და 2026 ICT სისტემის საჯარო data dictionary-ის სრული ვერსიები ჯერ არ არის მოპოვებული",
@@ -2836,11 +2865,12 @@
         "No independent operational uptime/forecast-skill dataset was obtained for the 150/154 reported observation stations.",
         "The FP068 LORTA endline is expected in July 2027; field research in treatment/control communities requires prior coordination and ethics authorization.",
         "No public per-site commissioning/uptime, event warning, delivery receipt, human action or impact dataset was retrieved; UNDP states that the MHDRIS public data-sharing protocol still needs agreement.",
-        "Independent privacy/security review and a trusted population-family planner are required before any production publication integration."
+        "Independent privacy/security review and a trusted population-family planner are required before any production publication integration.",
+        "MHEWS 2026 Appendix C country mapping has not been retrieved and hash-verified; no cross-source join is allowed."
       ],
       "status": "active",
-      "status_detail": "Run81/82 evidence now includes the official MHEWS 2026 capability snapshot and an arithmetic reproduction of LRF WRP 2026 action-enabler aggregates. Run83 adds a fail-closed bridge that blocks their direct join: the frozen MHEWS input is country-level global counts, while the WRP result is respondent-level global/income-group aggregates; periods, hazard scopes and country-row availability also differ. No cross-source correlation or causal claim is made.",
-      "next_step": "Retrieve the official MHEWS Appendix C country mapping or versioned SFM country export; derive country-level WRP action estimates with PROJWT and design-based uncertainty; harmonize ISO3 country sets, reference periods and hazard scopes before any descriptive country-level association.",
+      "status_detail": "Run84: WRP 2025 Wave 4 country-level warning coverage and ability-to-act aggregates reproduced from the exact public CSV blob. Global 80.0115% warning coverage and 63.7792% able-to-act reproduce the published rounded 80%/64%; 93 countries meet the warning n>=100 base and 55 meet the action n>=100 suppression rule. Georgia base is 99 and is excluded. The MHEWS cross-source join remains blocked pending Appendix C country rows.",
+      "next_step": "Retrieve and hash-verify MHEWS 2026 Appendix C country rows; harmonize ISO3, reference period and hazard scope before a descriptive association. Seek design-based uncertainty support for WRP country estimates.",
       "success_metrics": [
         "გაფრთხილების მიღწევის, სწორად გაგებისა და feasible action-ის წილი",
         "alert-to-acknowledgement და alert-to-action დრო",
@@ -2886,7 +2916,8 @@
         "Synthetic concurrency invariant: eight distinct concurrent batches for one family produce exactly one committed ledger row and seven blocked attempts.",
         "Every effectiveness claim has a hazard-specific event/population denominator and distinguishes system capability, delivery, human receipt, comprehension, feasible action, completed action and outcome.",
         "False-alarm and missed-event measures are evaluated alongside usable lead time and protective action; no universal threshold is assumed.",
-        "Cross-source join remains blocked unless both inputs provide country-level rows, verified ISO3 keys, identical country-set fingerprints, aligned reference periods and hazard scopes, explicit denominators, provenance and uncertainty methods."
+        "Cross-source join remains blocked unless both inputs provide country-level rows, verified ISO3 keys, identical country-set fingerprints, aligned reference periods and hazard scopes, explicit denominators, provenance and uncertainty methods.",
+        "Run84 reproduced WRP global 80.0115% warning coverage and 63.7792% ability-to-act; 93 country warning bases and 55 action bases meet the n>=100 rule; Georgia is excluded at n=99."
       ],
       "last_reviewed": "2026-11-29"
     },
