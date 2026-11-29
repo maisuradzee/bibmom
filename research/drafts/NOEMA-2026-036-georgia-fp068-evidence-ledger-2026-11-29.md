@@ -55,3 +55,46 @@ The accompanying JSON snapshot and closed schema preserve each component's stage
 6. UNDP Georgia, 11 May 2026, *Georgia Scales Up Climate Resilience in 100 Communities*. https://www.undp.org/georgia/press-releases/climate-resilience
 
 **Limitations:** This is a public-source evidence map, not an operational audit. UNDP implementation figures are implementer-reported; the IEU scorecard is documentary and qualitative; the LORTA endline is pending; no raw warning logs, station telemetry, household data or independent field measurements were accessed. Status remains Preliminary.
+
+
+- **ID:** NOEMA-2026-036
+- **სტატუსი:** preliminary
+- **მტკიცებულების სტატუსი:** FACT / INFERENCE / UNTESTED IDEA
+- **თარიღი / ბოლო განახლება:** 2026-11-29
+- **სფერო / გეოგრაფიული ფარგლები:** საქართველოს GCF-FP068 პროექტის საჯარო, აგრეგირებული განხორციელების მტკიცებულება
+- **ავტორი / მომზადების სისტემა:** NOEMA research workflow
+
+## საკვლევი კითხვა
+
+რას ადასტურებს საჯარო პირველადი და დამოუკიდებელი შეფასების წყაროები საქართველოს FP068 მრავალსაფრთხიანი ადრეული გაფრთხილების ჯაჭვის შესახებ და რომელი ეტაპები რჩება დაუდასტურებელი?
+
+## მეთოდი ან ექსპერიმენტის გეგმა
+
+დოკუმენტური evidence map: GCF IEU-ის 2026 წლის CIEWS შეფასების Table 7-2 და FP068 აბზაცების შედარება UNDP-ის პროექტის გვერდთან, GCF IEU LORTA რეესტრთან და NEA-ს თარიღიან განცხადებებთან. თითოეული კომპონენტი ინახავს სტატუსს, წყაროს ტიპს, verification დონეს, მნიშვნელს და შეზღუდვას. არ ხდება საერთო readiness score-ის გამოთვლა. RCT-ის treatment/control თემებში საველე კვლევა არ დაიწყება IEU/UNDP-თან კოორდინაციისა და ეთიკური ნებართვის გარეშე.
+
+## წყაროები
+
+- GCF Independent Evaluation Unit, CIEWS evaluation, 2026-02, Table 7-2 და აბზაცები 223–224, 276–277: https://ieu.greenclimate.fund/sites/default/files/document/ciews-2025-final-report.pdf
+- GCF IEU FP068 LORTA registry: https://ieu.greenclimate.fund/project/fp068
+- UNDP Georgia FP068 project page: https://www.undp.org/georgia/projects/early-warning-climate-information
+- NEA ICT system announcement, 2026-07-10: https://nea.gov.ge/En/News/2416
+- NEA regional ICT/mobile-app presentation, 2026-08-11: https://nea.gov.ge/En/News/2427
+- UNDP 100 communities press release, 2026-05-11: https://www.undp.org/georgia/press-releases/climate-resilience
+
+## შემდეგი ნაბიჯები
+
+1. მოითხოვოს 150/154 სადგურის commissioning, uptime, calibration და data-completeness აგრეგირებული ჩანაწერები.
+2. დადასტურდეს MHDRIS-ის data-sharing protocol და საჯარო წვდომის თარიღი.
+3. მოიპოვოს ხუთი ჯერ კიდევ დაუმტკიცებელი მუნიციპალური გეგმის adoption/exercise ჩანაწერები.
+4. მოითხოვოს გაფრთხილების გაცემის, მიწოდების, ადამიანის მიერ მიღების, გაგებისა და რეაგირების აგრეგირებული მნიშვნელიანი მონაცემები.
+5. კოორდინაცია მოხდეს LORTA შეფასების გუნდთან; endline-ის მოსალოდნელი თარიღია 2027-07.
+
+## შემოწმების სტატუსი
+
+- Evidence ledger: 10 კომპონენტი, 6 წყარო, დახურული JSON Schema.
+- სტატუსები და წყაროები ერთმანეთისგან გამიჯნულია; საერთო readiness score არ არსებობს.
+- ხუთი ლოკალური ტესტი წარმატებულია.
+- GCF IEU scorecard არის დოკუმენტური და ხარისხობრივი; FP068-ის site-visit უჯრა ცხრილში ცარიელია.
+- LORTA baseline არ არის impact result; endline ჯერ მოსალოდნელია.
+- პირადი/ოჯახური მონაცემები ან მგრძნობიარე ლოკაციები არ დამატებულა.
+- დამოუკიდებელი გარე რეცენზია არ ჩატარებულა; სტატუსი რჩება Preliminary.
