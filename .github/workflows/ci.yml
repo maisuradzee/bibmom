@@ -95,6 +95,8 @@ jobs:
           test -f tests/test_run103_status_sync.py
           test -f docs/run-audits/2026-11-30-run-104.md
           test -f tests/test_run104_status_sync.py
+          test -f tests/test_run105_status_sync.py
+          test -f docs/run-audits/2026-11-30-run-105.md
           test -f data/infra-001/run104-postmerge-pr429-audit.json
           test -f data/infra-001/run104-postmerge-pr429-audit.schema.json
           test -f docs/run-audits/2026-11-30-run-104-infra001-postmerge.md
@@ -546,6 +548,8 @@ jobs:
         run: python scripts/reproduce_noema007_meteo_app_evidence.py --check
       - name: Run focused NEA meteo.gov.ge evidence tests
         run: python -m unittest discover -s tests -p 'test_noema007_nea_meteo_app_evidence.py' -v
+      - name: Validate Run105 portfolio and final audit synchronization
+        run: python -m unittest discover -s tests -p 'test_run105_status_sync.py' -v
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
       - name: Reproduce NOEMA-003 trend analysis and compare frozen results
