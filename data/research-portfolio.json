@@ -3118,6 +3118,46 @@
           "type": "dated-official-project-story",
           "accessed_at": "2026-11-29",
           "note": "Reports 143/154 stations (130 hydrometeorological + 13 agrometeorological) and 45 Western communities with planning completed; roll-out planned from autumn 2025."
+        },
+        {
+          "title": "The National Environmental Agency presented climate adaptation and early-warning results at COP31",
+          "publisher": "National Environmental Agency of Georgia",
+          "publication_date": "2026-11-16",
+          "url": "https://nea.gov.ge/En/News/3457",
+          "type": "official_primary_source",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Weather Application Privacy Notice",
+          "publisher": "National Environmental Agency of Georgia",
+          "publication_date": "undated",
+          "url": "https://nea.gov.ge/En/weather-app-privacy-notice",
+          "type": "official_privacy_notice",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "meteo.gov.ge — Google Play listing",
+          "publisher": "Google Play / National Environmental Agency",
+          "publication_date": "2026-09-17",
+          "url": "https://play.google.com/store/apps/details?id=ge.gov.nea.mobileweather",
+          "type": "developer_provided_store_listing",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "meteo.gov.ge — Apple App Store listing",
+          "publisher": "Apple App Store / National Environmental Agency",
+          "publication_date": "2026-09-21",
+          "url": "https://apps.apple.com/ge/app/meteo-gov-ge/id6760638680",
+          "type": "developer_provided_store_listing",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "publisher": "UNDRR and World Meteorological Organization",
+          "publication_date": "2026-11-11",
+          "url": "https://www.undrr.org/reports/global-status-mhews-2026",
+          "type": "official_global_monitoring_report",
+          "accessed_at": "2026-11-30"
         }
       ],
       "data_needs": [
@@ -3167,7 +3207,11 @@
         "Privacy-reviewed Georgian aggregate warning-event data and co-designed channel-language-format assessments with representative disability, language and mobile-population organizations.",
         "Final approved and published versions of all 11 basin plans; basin-specific risk maps/uncertainty and safe-publication boundaries; official forecast triggers, lead times and responsible-agency matrix; response playbooks/drills; privacy-reviewed warning delivery, receipt, comprehension, action-feasibility and verified-action denominators.",
         "Station-level inventory with stable IDs, category definitions, commissioning state, active dates, uptime, telemetry freshness and QA/QC to reconcile 143/154 and 150/154 source snapshots.",
-        "A dated post-2026-05-31 verification of the 50-Western-community planning target, plus a source-native community milestone register that separates planned, completed, implemented and evaluated measures."
+        "A dated post-2026-05-31 verification of the 50-Western-community planning target, plus a source-native community milestone register that separates planned, completed, implemented and evaluated measures.",
+        "Agency clarification mapping meteo.gov.ge to the UNDP page's SartMet/SmartAlert names and identifying current platform/version scope.",
+        "Versioned platform-specific privacy/data-flow documentation covering location, IP/device identifiers, third-party processors, encryption in transit/at rest and retention.",
+        "Authorised synthetic alert test results separating server submission, platform delivery acknowledgement, human receipt, comprehension and action feasibility.",
+        "Independent Georgian/English accessibility assessment using assistive technologies and representative users."
       ],
       "risks": [
         "ოფიციალურ უწყებებთან დუბლირება ან გაფრთხილების წყაროს ავტორიტეტის დაბნევა",
@@ -3263,11 +3307,13 @@
         "No public per-site commissioning/uptime, event warning, delivery receipt, human action or impact dataset was retrieved; UNDP states that the MHDRIS public data-sharing protocol still needs agreement.",
         "Independent privacy/security review and a trusted population-family planner are required before any production publication integration.",
         "MHEWS 2026 Appendix C country mapping has not been retrieved and hash-verified; no cross-source join is allowed.",
-        "Missing station-level commissioning/uptime/telemetry evidence, approved basin plans, public data-sharing protocol and warning-to-action outcome denominators."
+        "Missing station-level commissioning/uptime/telemetry evidence, approved basin plans, public data-sharing protocol and warning-to-action outcome denominators.",
+        "Google Play and Apple developer privacy declarations differ in scope from each other and from the Agency notice; no technical audit or Agency clarification is available.",
+        "No public app source code, SDK inventory, dynamic network trace, accessibility conformance report or event-level notification delivery/receipt data was obtained."
       ],
       "status": "active",
-      "status_detail": "Run84: WRP 2025 Wave 4 country-level warning coverage and ability-to-act aggregates reproduced from the exact public CSV blob. Global 80.0115% warning coverage and 63.7792% able-to-act reproduce the published rounded 80%/64%; 93 countries meet the warning n>=100 base and 55 meet the action n>=100 suppression rule. Georgia base is 99 and is excluded. The MHEWS cross-source join remains blocked pending Appendix C country rows. Run85 (2026-11-29): the same pinned WRP 2025 CSV now regenerates the existing warning/action aggregate and the AquaSignal water-harm aggregate in one exact-head workflow; both JSON outputs match their frozen snapshots. This is cross-format reproducibility of the same survey, not a new sample or a cross-level MHEWS association. MHEWS Appendix C country rows remain required before any country-level join. Run86 (2026-11-29): source review of UNDRR/WMO/IFRC/ITU 2026 mobile-population early-warning guidance, UNDRR's 2023 disability survey and the peer-reviewed 2025 review by Villarreal et al. produced a synthetic-only accessible warning assessment contract. It evaluates channel-language-format cells and keeps human receipt, comprehension and action-feasibility denominators separate; rejects person-level disability/mobility/migration fields, exact coordinates, raw message content, small cells and observed aggregates without controller/privacy approval. PR #411 merged as 0f0ee5fc2c94f28487e473f8386019913265b11a after exact-head Quality CI run 46247427922 (1,255 tests, 1 skipped; site build 0 Published / 39 Preliminary). No Georgian pilot or causal effect is claimed; the 10-record cell floor is not a legal safe harbor. The UNDRR 2023 disability survey records 6,342 responses from 132 countries: 11% awareness of national DRR plans, 14% subnational, 8% saying local plans addressed disability-specific needs and 86% no community-level DRR participation. These are global survey signals, not Georgian estimates or warning-effect measures. Run93: the UNDP source-count arithmetic is 150/154 (97.4%) reported in place, not operational readiness. Appendix C / source-level crosswalk remains separate from station commissioning, uptime, telemetry and warning-to-action evidence. Run95: reconciled source-specific UNDP station/community progress snapshots and reproduced only their arithmetic; current commissioning, uptime, telemetry, forecast skill and post-May community completion remain unverified. The MHEWS Appendix C country-level data and dated post-deadline community completion evidence remain outstanding; this is a source crosswalk, not a new sample. Run103: no new approved 11-basin plans, station commissioning/uptime/telemetry records, warning receipt/comprehension data or protective-action outcomes were obtained; no operational-readiness promotion is made.",
-      "next_step": "Obtain a dated, station-level inventory and formal commissioning/uptime/telemetry evidence; obtain a post-2026-05-31 community milestone update and the approved 11-basin plans; then measure warning delivery, human receipt, comprehension, feasible protective action and outcomes with explicit denominators.",
+      "status_detail": "Run84: WRP 2025 Wave 4 country-level warning coverage and ability-to-act aggregates reproduced from the exact public CSV blob. Global 80.0115% warning coverage and 63.7792% able-to-act reproduce the published rounded 80%/64%; 93 countries meet the warning n>=100 base and 55 meet the action n>=100 suppression rule. Georgia base is 99 and is excluded. The MHEWS cross-source join remains blocked pending Appendix C country rows. Run85 (2026-11-29): the same pinned WRP 2025 CSV now regenerates the existing warning/action aggregate and the AquaSignal water-harm aggregate in one exact-head workflow; both JSON outputs match their frozen snapshots. This is cross-format reproducibility of the same survey, not a new sample or a cross-level MHEWS association. MHEWS Appendix C country rows remain required before any country-level join. Run86 (2026-11-29): source review of UNDRR/WMO/IFRC/ITU 2026 mobile-population early-warning guidance, UNDRR's 2023 disability survey and the peer-reviewed 2025 review by Villarreal et al. produced a synthetic-only accessible warning assessment contract. It evaluates channel-language-format cells and keeps human receipt, comprehension and action-feasibility denominators separate; rejects person-level disability/mobility/migration fields, exact coordinates, raw message content, small cells and observed aggregates without controller/privacy approval. PR #411 merged as 0f0ee5fc2c94f28487e473f8386019913265b11a after exact-head Quality CI run 46247427922 (1,255 tests, 1 skipped; site build 0 Published / 39 Preliminary). No Georgian pilot or causal effect is claimed; the 10-record cell floor is not a legal safe harbor. The UNDRR 2023 disability survey records 6,342 responses from 132 countries: 11% awareness of national DRR plans, 14% subnational, 8% saying local plans addressed disability-specific needs and 86% no community-level DRR participation. These are global survey signals, not Georgian estimates or warning-effect measures. Run93: the UNDP source-count arithmetic is 150/154 (97.4%) reported in place, not operational readiness. Appendix C / source-level crosswalk remains separate from station commissioning, uptime, telemetry and warning-to-action evidence. Run95: reconciled source-specific UNDP station/community progress snapshots and reproduced only their arithmetic; current commissioning, uptime, telemetry, forecast skill and post-May community completion remain unverified. The MHEWS Appendix C country-level data and dated post-deadline community completion evidence remain outstanding; this is a source crosswalk, not a new sample. Run103: no new approved 11-basin plans, station commissioning/uptime/telemetry records, warning receipt/comprehension data or protective-action outcomes were obtained; no operational-readiness promotion is made. Run105 (2026-11-30): reviewed NEA's 2026-11-16 COP31 announcement and the public Google Play, Apple App Store and Agency privacy-notice records for meteo.gov.ge. Android lists 1K+ downloads and developer-declared location/device identifiers with data not encrypted; Apple lists 4 ratings and developer-declared data not collected, with accessibility features not indicated. The NEA notice says current location is used only with permission and may use IP, request time and technical logs; it does not specify encryption or device-ID handling. These scope differences require agency clarification, not a finding of unlawful processing or an incident. UNDP's undated SartMet/SmartAlert naming remains unresolved against meteo.gov.ge. No dynamic app, accessibility, notification-delivery or warning-to-action test was performed. WMO/UNDRR 2026 reports 64/136 countries with all four MHEWS pillars (47.0588% by arithmetic); this is country-level capability reporting, not population coverage.",
+      "next_step": "Obtain a dated station and basin-plan status update, clarify the meteo.gov.ge versus SartMet/SmartAlert product identity and platform-specific privacy declarations, then conduct an authorised synthetic notification-delivery test and independent Georgian/English accessibility review before any field pilot.",
       "success_metrics": [
         "გაფრთხილების მიღწევის, სწორად გაგებისა და feasible action-ის წილი",
         "alert-to-acknowledgement და alert-to-action დრო",
@@ -3319,7 +3365,9 @@
         "Observed accessibility aggregates require data-controller and independent privacy-review approval; endpoint delivery is never labelled human receipt.",
         "Station placement ratios are source-specific arithmetic only; taxonomy differences and undated pages are retained, not silently reconciled.",
         "The 50-Western-community May 2026 target is not marked complete without dated post-deadline evidence.",
-        "Every readiness metric distinguishes installed, commissioned, transmitting, quality-controlled, forecast-validated, warning-delivered and action-evaluated states."
+        "Every readiness metric distinguishes installed, commissioned, transmitting, quality-controlled, forecast-validated, warning-delivered and action-evaluated states.",
+        "Every app release is linked to a versioned official warning source and a platform-specific privacy notice; unresolved product names and disclosure differences remain explicit.",
+        "Independent tests separately measure notification submission, platform acknowledgement, human receipt, comprehension, action feasibility and verified protective action; no download/rating count is substituted for reach."
       ],
       "last_reviewed": "2026-11-30"
     },
