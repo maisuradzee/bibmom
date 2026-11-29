@@ -305,6 +305,7 @@ jobs:
           test -f data/noema-005/arm64-run33-artifact-verification-2026-11-28.json
           test -f data/noema-005/arm64-run33-artifact-verification-2026-11-28.schema.json
           test -f research/drafts/NOEMA-2026-005-arm64-run33-independent-artifact-verification-2026-11-28.md
+          test -f research/drafts/NOEMA-2026-005-arm64-30-repeat-protocol.md
           test -f scripts/noema005_run73.c
           test -f scripts/run_noema005_run73.py
           test -f data/noema-005/raw/run73-native-openmp-algorithms-raw-2026-11-29.json.gz
