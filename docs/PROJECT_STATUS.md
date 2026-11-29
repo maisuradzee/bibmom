@@ -1,3 +1,29 @@
+# NOEMA Run95 — five-batch artifact audit and Georgia MHEWS progress reconciliation (2026-11-29)
+
+**Starting Main:** `86fabf40ce8d17161c476ed9183d23a770901bb5`  
+**Merged prerequisite:** [PR #450](https://github.com/maisuradzee/bibmom/pull/450) — five-batch ARM64 30-repeat experiment.  
+**Run95 PR:** #452 — NOEMA-007 source reconciliation; exact-head CI pending.  
+**Portfolio:** five active streams; 52 Preliminary / 0 Published. No new stream was added.
+
+## Run95 results
+
+- **NOEMA-005:** independently downloaded all 20 ARM64 artifact ZIPs from runs 64, 65, 66, 74 and 76. All ZIP and embedded sanitized JSON byte counts and SHA-256 digests matched the frozen manifest. Recomputed 38,400 threaded and 3,600 serial measurements: Neumaier (sum, compensation) state 9,600/9,600 exact-reference matches; naive scalar 0/9,600; scalar Neumaier and worker-local `math.fsum` each 8,400/9,600. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0. No general wall-time speedup is supported.
+- **NOEMA-007:** UNDP's dated 2025 story reports 143/154 stations (130 hydrometeorological + 13 agrometeorological); an undated project page reports 150/154 (94 meteorological + 43 hydrometeorological + 13 agrometeorological). The seven-count difference is not a verified installation gain because taxonomy and page date are not aligned. The 2026-05-11 figure of 50 Western communities is a prospective target, not completion evidence.
+- **AquaSignal:** the 2027 State Water Monitoring Plan submission deadline (2026-12-01) had not yet passed at the 2026-11-29 snapshot. Submission, approval and publication remain separate evidence states.
+- **INFRA-001:** current Main API reports `protected=false` and repository rulesets are empty. PR #429 is 14 commits ahead / 143 behind Main; no rebase or merge was attempted.
+- **NOEMA-2026-009:** no authenticated fourth-round Georgia SDG 6.5.2 report and basin-area denominator were obtained; no updated percentage was calculated.
+
+## Run95 engineering
+
+- Added a source-specific MHEWS station/community snapshot, closed JSON Schema, deterministic arithmetic reproducer and six tests.
+- Added **NOEMA-2026-061** as Preliminary; preserved the merged **NOEMA-2026-060** five-batch ARM64 record and added Run95's independent 20-artifact digest/aggregate verification.
+- Updated the five-stream portfolio and CI required-file/test contracts.
+- PR #450 exact-head Quality CI and WRP reproduction passed. Post-merge Main Quality CI, WRP reproduction and Pages deployment were in progress at the time of the Run95 audit; verify their final states independently.
+
+Research: [NOEMA-2026-060](https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md) · [NOEMA-2026-061](https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-061-georgia-mhews-progress-reconciliation-2026-11-29.md) · [Run95 audit](https://github.com/maisuradzee/bibmom/blob/main/docs/run-audits/2026-11-29-run-95.md).
+
+---
+
 # NOEMA Run94 — five-batch ARM64 replication and AquaSignal evidence correction (2026-11-29)
 
 **Initial Main observed:** a26fb7179cc4fc7a696701517cd1728ce65ff797  
