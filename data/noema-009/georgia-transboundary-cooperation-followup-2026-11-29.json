@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-056-GEORGIA-TRANSBOUNDARY-COOPERATION-2026-11-29",
+  "study_id": "NOEMA-2026-056",
+  "parent_stream": "NOEMA-2026-009",
+  "as_of": "2026-11-29",
+  "geography": "Georgia",
+  "baseline_indicator": {
+    "indicator_code": "6.5.2",
+    "value": 0,
+    "unit": "percent_of_transboundary_basin_area",
+    "reference_period": "2023",
+    "source_id": "UNWATER-GEORGIA-SDG6",
+    "interpretation": "Historical 2023 reporting baseline only. It is not a current post-2025 estimate and must not be carried forward as the present-day value."
+  },
+  "post_baseline_developments": [
+    {
+      "id": "KHRAMI-DEBEDA-MOU-2025",
+      "event": "Memorandum of Understanding on transboundary monitoring and data exchange in the Khrami-Debed(a) basin",
+      "date_reported_by_unece": "2025-12-03",
+      "date_reported_by_nea": "2025-12-04",
+      "date_discrepancy": "The two official source pages report adjacent signing dates; the record preserves both rather than choosing one.",
+      "scope": [
+        "harmonized monitoring sites",
+        "aligned sampling parameters and laboratory methods",
+        "reporting practices",
+        "regular data exchange",
+        "joint assessments"
+      ],
+      "evidence_status": "FACT",
+      "operational_criteria_fulfilled": "not_determined"
+    },
+    {
+      "id": "UNECE-WG2-2026-05",
+      "event": "UNECE Working Group on Monitoring and Assessment, twenty-first meeting",
+      "meeting_date": "2026-05-07",
+      "report_date": "2026-09-25",
+      "report_reference": "ECE/MP.WAT/WG.2/2026/2, paragraphs 11 and 33",
+      "source_id": "UNECE-WG2-REPORT-2026",
+      "reported_progress": [
+        "Armenia and Georgia representatives described implementation activities supporting the 2025 MoU",
+        "joint monitoring activities",
+        "harmonization of monitoring methods and data-management practices",
+        "development of guidance and quality-assurance procedures"
+      ],
+      "evidence_status": "FACT",
+      "operational_criteria_fulfilled": "not_determined"
+    },
+    {
+      "id": "SDG652-FOURTH-REPORTING-ROUND-2026",
+      "event": "Fourth reporting exercise for SDG indicator 6.5.2",
+      "submission_deadline": "2026-06-30",
+      "status_as_of": "2026-11-29",
+      "national_georgia_report_publication": "not_verified",
+      "note": "The deadline has passed, but no conclusion about submission or non-submission is made without the country's authenticated report or an official status record.",
+      "evidence_status": "FACT"
+    }
+  ],
+  "operational_criteria": [
+    {
+      "id": "joint_body",
+      "criterion": "Existence of a joint body",
+      "status": "not_verified",
+      "reason": "A bilateral working group and an MoU are reported, but the reviewed sources do not establish that a formally designated joint body satisfying the SDG 6.5.2 reporting criterion is in force."
+    },
+    {
+      "id": "annual_formal_communication",
+      "criterion": "Regular formal communication between riparian countries at least once a year",
+      "status": "not_verified",
+      "reason": "Meetings and consultations are documented, but an annual formal communication schedule and completed annual meeting record were not verified."
+    },
+    {
+      "id": "joint_coordinated_plans",
+      "criterion": "Joint or coordinated management plans or objectives",
+      "status": "not_verified",
+      "reason": "A Joint Monitoring Guide and coordinated monitoring activities are mentioned; the available sources do not verify an adopted joint or coordinated basin-management plan/objective for the indicator."
+    },
+    {
+      "id": "annual_data_exchange",
+      "criterion": "Regular exchange of data and information at least once a year",
+      "status": "not_verified",
+      "reason": "Regular data exchange is described in the MoU, but the reviewed sources do not specify or evidence an at-least-annual completed exchange cycle."
+    }
+  ],
+  "indicator_update": {
+    "new_value": null,
+    "new_reference_period": null,
+    "basin_area_numerator": null,
+    "basin_area_denominator": null,
+    "recalculation_permitted": false,
+    "reason": "No authenticated fourth-round national report, basin-area table or evidence for all four operational criteria was retrieved."
+  },
+  "interpretation_limits": [
+    "The 2023 value of 0% predates the December 2025 Khrami-Debed(a) MoU and the 2026 implementation activities.",
+    "A later MoU and monitoring activity do not automatically establish that all four SDG 6.5.2 operational criteria are fulfilled.",
+    "The date difference between the NEA and UNECE signing announcements is preserved as a source discrepancy.",
+    "No updated national percentage can be calculated without basin-area denominators and the official fourth-round assessment.",
+    "The reviewed sources establish monitoring cooperation activity, not a measured improvement in water quality or public-health outcomes."
+  ],
+  "sources": [
+    {
+      "id": "UNWATER-GEORGIA-SDG6",
+      "publisher": "UN-Water SDG 6 Data Portal",
+      "title": "Georgia country profile — SDG indicator 6.5.2",
+      "publication_date": "undated",
+      "url": "https://www.sdg6data.org/en/country-or-area/Georgia",
+      "accessed_at": "2026-11-29",
+      "type": "official_indicator_portal",
+      "note": "The page reports 0% for reference year 2023; this is retained as a historical baseline."
+    },
+    {
+      "id": "NEA-KHRAMI-MOU",
+      "publisher": "National Environmental Agency of Georgia",
+      "title": "Memorandum on transboundary monitoring and information exchange in the Khrami-Debed(a) basin",
+      "publication_date": "2025-12-04",
+      "url": "https://nea.gov.ge/Ge/News/2357",
+      "accessed_at": "2026-11-29",
+      "type": "official_agency_announcement",
+      "note": "Reports the signing date as 4 December 2025 and describes joint surface/groundwater monitoring, information exchange and reporting."
+    },
+    {
+      "id": "UNECE-KHRAMI-MOU",
+      "publisher": "United Nations Economic Commission for Europe",
+      "title": "Armenia and Georgia sign agreement on transboundary water monitoring in the Khrami-Debed(a) basin",
+      "publication_date": "2025-12-03",
+      "url": "https://unece.org/media/Sustainable-Development/SDGs/press/410107",
+      "accessed_at": "2026-11-29",
+      "type": "official_intergovernmental_announcement",
+      "note": "Reports the signing date as 3 December 2025 and describes harmonized sites, parameters, methods, reporting and regular data exchange."
+    },
+    {
+      "id": "UNECE-WG2-REPORT-2026",
+      "publisher": "UNECE",
+      "title": "Report of the Working Group on Monitoring and Assessment on its twenty-first meeting",
+      "publication_date": "2026-09-25",
+      "url": "https://unece.org/sites/default/files/2026-11/ECE_MP.WAT_WG.2_2026_2_Report_ENG.pdf",
+      "accessed_at": "2026-11-29",
+      "type": "official_intergovernmental_meeting_report",
+      "note": "Paragraphs 11 and 33 report 2025 MoU implementation activities, joint monitoring, harmonized methods/data management, guidance and QA procedures."
+    },
+    {
+      "id": "UNWATER-652-METHOD",
+      "publisher": "UN-Water",
+      "title": "Indicator 6.5.2 operational-arrangement methodology",
+      "publication_date": "undated",
+      "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-652-proportion-transboundary-basin-area",
+      "accessed_at": "2026-11-29",
+      "type": "official_indicator_methodology",
+      "note": "Defines four operational criteria: joint body, annual formal communication, joint/coordinated plans or objectives, and annual data exchange."
+    },
+    {
+      "id": "UNECE-FOURTH-REPORT",
+      "publisher": "UNECE and UNESCO",
+      "title": "Fourth reporting exercise (2026/27) on SDG indicator 6.5.2",
+      "publication_date": "2026",
+      "url": "https://unece.org/environmental-policy/water/transboundary_water_cooperation_reporting",
+      "accessed_at": "2026-11-29",
+      "type": "official_reporting_guidance",
+      "note": "The fourth reporting exercise is in 2026 with a 30 June 2026 national-report deadline and a new online reporting system."
+    }
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "private_operational_data_included": false,
+    "exact_site_coordinates_included": false,
+    "raw_measurements_included": false
+  }
+}
