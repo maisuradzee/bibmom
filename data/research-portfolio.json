@@ -121,7 +121,7 @@
         "Run93 retried the direct official RAR download; no bytes returned, so no SHA-256, archive extraction or internal-data analysis was performed.",
         "Run94 (2026-11-29): inspected the primary NEA 2025 Annual Report nitrate field-study passage and table (PDF lines 310–369). Corrected the snapshot's mistaken 'საყოფაცხოვრებო ჭა' / household well label to the source-native 'საკონტროლო ჭა' / control well; retained 50 = 30 springs + 19 boreholes + 1 control well. This is a terminology correction only, not a nitrate-positive result.",
         "Run 97: inspect all nine pages of official procurement contract T-100801 and reconcile its 20-calendar-day delivery window (computed 2026-10-29) with NEA's 2026-11-26 prepared notice; treat the 28-day chronology as an unresolved evidence item, not proof of breach.",
-        "Verify treaty participation against the UN Treaty Collection depositary status page; classify Georgia's 2025 sixth-cycle-labelled summary as a voluntary non-Party government submission, not formal Party compliance.",
+        "Verify treaty participation against the UN Treaty Collection depositary status page; classify Georgia's 2025 sixth-cycle-labelled summary as a non-Party government submission, not formal Party compliance.",
         "Crosswalk Government Decree No.424's drilled-borehole scope with NEA's 2026-09-01 household-well notice; keep the classification of mechanically drilled domestic boreholes deeper than 20 m unresolved pending agency clarification.",
         "Snapshot the 2027 annual State Water Resources Monitoring Plan lifecycle on 2026-11-30; keep submission, ministerial approval, public release, implementation and data access as distinct milestones."
       ],
@@ -823,7 +823,7 @@
           "url": "https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3",
           "type": "primary_treaty_depositary_record",
           "accessed_at": "2026-11-30",
-          "note": "Georgia is listed as signatory (1999-06-17) with no ratification/accession recorded as of 2026-10-19; the 2025 summary is a voluntary non-Party submission."
+          "note": "Georgia is listed as signatory (1999-06-17) with no ratification/accession recorded as of 2026-10-19; the 2025 summary is a non-Party submission, not formal Party compliance. The invitation basis is not stated."
         }
       ],
       "data_needs": [
