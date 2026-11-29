@@ -61,7 +61,7 @@ class Noema005Arm64Run89SummaryTests(unittest.TestCase):
     def test_input_hashes_are_identical_and_memory_metric_is_not_rss(self):
         self.assertEqual(set(self.summary["input_sha256"]), {"triplet_order", "grouped_cancellation"})
         self.assertIn("not RSS", self.summary["protocol"]["memory_metric"])
-        self.assertIn("not a wall-time speedup", self.summary["aggregate"]["interpretation"])
+        self.assertIn("not a general wall-time speedup", self.summary["aggregate"]["interpretation"])
 
     def test_publication_boundary_and_preliminary_status(self):
         self.assertFalse(self.summary["privacy"]["raw_native_thread_ids_committed"])
