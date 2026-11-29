@@ -5375,6 +5375,67 @@
         "No household count, local utility score, health effect or contamination prevalence is inferred."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-070-georgia-jmp-sanitation-trend-2015-2024-2026-11-30.md"
+    },
+    {
+      "id": "NOEMA-2026-071",
+      "title": "საქართველოს 2027 წლის წყლის რესურსების სახელმწიფო მონიტორინგის გეგმის მტკიცებულებათა მდგომარეობა",
+      "date": "2026-11-30",
+      "category": "წყლის რესურსების მმართველობა და მტკიცებულებათა მიკვლევადობა",
+      "summary": "საქართველოს მთავრობის №447/2026 დადგენილების მუხლი 3(2)(ა) ადგენს, რომ NEA-მ წლიური წყლის რესურსების მონიტორინგის გეგმა მინისტრს დასამტკიცებლად არაუგვიანეს 1 დეკემბრისა უნდა წარუდგინოს. Run104-ის 2026-11-30 snapshot-ზე 2027 წლის გეგმის წარდგენა, დამტკიცება, გამოქვეყნება, განხორციელება და მონაცემებზე წვდომა ცალ-ცალკე unverified-ია. სინთეზურად შემოწმებული ვალიდატორი ვადის გასვლას წარდგენის არარსებობად არ განმარტავს და მტკიცებულების მდგომარეობებს ერთმანეთისგან აცალკევებს.",
+      "file": "research/preprints/NOEMA-2026-071-decree447-2027-monitoring-plan-evidence.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "წყლის რესურსების მონიტორინგის დაგეგმვისა და განხორციელების წესის დამტკიცების შესახებ — საქართველოს მთავრობის დადგენილება №447",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government of Georgia. Decree No.447 of 15 September 2026, Matsne document 7000572, Articles 3(2), 4, 5 and 6.",
+          "url": "https://matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary-legal-source",
+          "publication_date": "2026-09-15",
+          "publication_note": "Official legal text. Annex DOCX was not retrievable in this run; no annex-specific sampling frequencies are asserted.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "2021–2025 groundwater monitoring report and nitrate-risk field methodology prepared",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "National Environmental Agency of Georgia. Official announcement, 26 November 2026.",
+          "url": "https://nea.gov.ge/ajs/News/3461",
+          "type": "primary-official-announcement",
+          "publication_date": "2026-11-26",
+          "publication_note": "Announcement says the report and field methodology were prepared; it does not establish the 2027 plan submission, approval, public release, implementation or reuse rights.",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "snapshot_date": "2026-11-30",
+        "legal_deadline": "2026-12-01",
+        "evidence_states": [
+          "unverified",
+          "candidate",
+          "verified"
+        ],
+        "independent_milestones": [
+          "submission",
+          "ministerial_approval",
+          "public_release",
+          "implementation",
+          "data_access"
+        ],
+        "validation": "Deterministic Python unit tests with synthetic milestone evidence and explicit as_of dates.",
+        "evidence_rule": "Absence of a public copy is not evidence of non-submission; deadline expiry leaves the milestone unverified unless an official document is inspected."
+      },
+      "limitations": [
+        "No 2027 plan submission receipt or plan copy was retrieved; this is not evidence of non-submission.",
+        "Ministerial approval, public release, implementation and data access were not verified.",
+        "The Decree 447 Annex DOCX was rejected as application/msword by the available reader and direct download failed; annex-specific parameters and sampling frequencies are not encoded.",
+        "The validator checks metadata and state transitions only; it does not fetch/authenticate official content or make a legal-compliance determination.",
+        "The NEA 2021–2025 groundwater RAR archive remains uninspected; its bytes, hash and reuse terms are unknown."
+      ]
     }
   ]
 }
