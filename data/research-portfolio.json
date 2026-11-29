@@ -123,7 +123,9 @@
         "Run 97: inspect all nine pages of official procurement contract T-100801 and reconcile its 20-calendar-day delivery window (computed 2026-10-29) with NEA's 2026-11-26 prepared notice; treat the 28-day chronology as an unresolved evidence item, not proof of breach.",
         "Verify treaty participation against the UN Treaty Collection depositary status page; classify Georgia's 2025 sixth-cycle-labelled summary as a non-Party government submission, not formal Party compliance.",
         "Crosswalk Government Decree No.424's drilled-borehole scope with NEA's 2026-09-01 household-well notice; keep the classification of mechanically drilled domestic boreholes deeper than 20 m unresolved pending agency clarification.",
-        "Snapshot the 2027 annual State Water Resources Monitoring Plan lifecycle on 2026-11-30; keep submission, ministerial approval, public release, implementation and data access as distinct milestones."
+        "Snapshot the 2027 annual State Water Resources Monitoring Plan lifecycle on 2026-11-30; keep submission, ministerial approval, public release, implementation and data access as distinct milestones.",
+        "Run102 (2026-11-30): crosswalk official 2024 government-summary groundwater counts with MEPA Annual Report 2025 page 43. Keep assessed points, wells, springs, network stations, automatic stations, laboratory water points, sample totals, analysis categories and nitrate fieldwork points as distinct metric types; no year-over-year growth or unique-site delta is calculated.",
+        "Run102: add a fail-closed metadata comparability gate requiring matching metric definition, water matrix, unit, denominator definition, sampling frame, method version and category exclusivity before comparing annual groundwater metrics."
       ],
       "sources": [
         {
@@ -824,6 +826,24 @@
           "type": "primary_treaty_depositary_record",
           "accessed_at": "2026-11-30",
           "note": "Georgia is listed as signatory (1999-06-17) with no ratification/accession recorded as of 2026-10-19; the 2025 summary is a non-Party submission, not formal Party compliance. The invitation basis is not stated."
+        },
+        {
+          "title": "Annual Report 2025",
+          "publisher": "Ministry of Environmental Protection and Agriculture of Georgia",
+          "publication_date": "undated",
+          "url": "https://mepa.gov.ge/En/Files/ViewFile/55533",
+          "type": "mepa_annual_report_2025",
+          "accessed_at": "2026-11-30",
+          "note": "PDF page 43; National Environmental Agency groundwater monitoring summary"
+        },
+        {
+          "title": "2021–2025 groundwater monitoring report and nitrate field methodology prepared",
+          "publisher": "National Environmental Agency of Georgia",
+          "publication_date": "2026-11-26",
+          "url": "https://www.nea.gov.ge/Ge/News/3461",
+          "type": "nea_groundwater_report_notice_2026",
+          "accessed_at": "2026-11-30",
+          "note": "Official notice and linked RAR archive"
         }
       ],
       "data_needs": [
@@ -896,7 +916,9 @@
         "NEA annual State Water Monitoring Plan due 2026-12-01, submission receipt, ministerial approval, risk rationale, station/network version, matrices, parameters, sampling frequencies and QA/QC.",
         "Aggregate completeness and schema for the new-well hydrogeological database; no owner identifiers, contact details, cadastral codes or precise coordinates in public outputs.",
         "Official Matsne act numbers and publication/effective dates for the remaining Article 37(1)(a) 2026-09-01 acts: basin boundaries, basin-plan procedure, flood-risk assessment, wastewater discharge conditions/limits and basin advisory councils.",
-        "Any contract amendment/extension, signed acceptance/delivery act, final interactive PDF or public inspection route, exact CD inventory, report SHA-256, station/sample data dictionary and explicit reuse terms for contract T-100801."
+        "Any contract amendment/extension, signed acceptance/delivery act, final interactive PDF or public inspection route, exact CD inventory, report SHA-256, station/sample data dictionary and explicit reuse terms for contract T-100801.",
+        "A 2024–2025 crosswalk between assessment points, network stations, automatic stations, laboratory water points and nitrate field-study points, using stable pseudonymous IDs and explicit sample-event definitions.",
+        "Method/version, sampling-frame, category-exclusivity and QA/QC metadata for 2024 and 2025 groundwater sample totals."
       ],
       "risks": [
         "ცრუ განგაში ან სენსორის drift-ის წყლის რეალურ ცვლილებად მიჩნევა",
@@ -977,7 +999,8 @@
         "Legal deadlines and published implementing acts are not proof of operational implementation; absence of a public announcement is not proof that an administrative submission did not occur.",
         "A public-reader content-type rejection and a failed container download are client-specific access failures; they do not prove general FTP unavailability or agency non-disclosure.",
         "The official NEA RAR link was retried in Run93 through a direct download path; no archive bytes were received, so no SHA-256 or internal data inspection is available.",
-        "Misclassifying a voluntary non-Party Protocol summary as treaty compliance could create a false legal/performance claim; domestic Georgian statutory obligations must be tracked separately."
+        "Misclassifying a voluntary non-Party Protocol summary as treaty compliance could create a false legal/performance claim; domestic Georgian statutory obligations must be tracked separately.",
+        "Numerical equality between 72 stations + 2 automatic stations and 74 laboratory water points does not establish a one-to-one site mapping; cross-year growth claims could misdirect monitoring resources."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",
@@ -1033,11 +1056,12 @@
         "NEA RAR and NFA workbook payload bytes, hashes, reuse terms and data dictionaries remain unavailable to this run; WRP does not substitute for them.",
         "The 2026-12-01 annual plan submission/ministerial approval has not yet been verified as of 2026-11-29; the next check is after the deadline, without inferring non-submission.",
         "Run90 re-attempted the NEA-linked RAR through the official announcement: the reader rejected application/octet-stream and the alternate download failed. No archive bytes or SHA-256 are available; request an alternate public download or authorised transfer before content review.",
-        "The official contract and NEA notice are accessible, but the final report PDF, CD contents, acceptance act, any amendment and reuse terms remain unverified; no late-delivery or breach finding is made."
+        "The official contract and NEA notice are accessible, but the final report PDF, CD contents, acceptance act, any amendment and reuse terms remain unverified; no late-delivery or breach finding is made.",
+        "The 2021–2025 NEA RAR archive and versioned station/sample data dictionary remain unavailable to this run; no archive SHA-256, sample-level analysis or reuse-rights conclusion is claimed."
       ],
       "status": "active",
-      "status_detail": "The 2026-11-29 review inspected the nine-page official procurement contract T-100801. It requires 50 printed report copies, an interactive electronic PDF, 50 CDs and 70 methodology booklets. The 20-calendar-day delivery window computes to 2026-10-29; NEA's 2026-11-26 notice says the report and methodology were prepared. This 28-day chronology requires documentary reconciliation but is not proof of late delivery or breach. The final PDF, CD inventory, acceptance act, amendment and reuse terms remain unverified; the linked RAR archive is still not retrieved. Preserve earlier source frames: the NFA 2026 planned allocation of 750 is a target, not observed completion; 694 combined food/water samples are not 694 water samples; 129 facility inspections are regulatory-control events, not laboratory results; WRP 2025 harm is self-reported and is not a measured contamination prevalence.",
-      "next_step": "2026-12-01: verify the 2027 annual State Water Resources Monitoring Plan submission to the Minister using an official receipt or plan document; separately verify approval, publication, implementation and data access. Obtain NEA clarification on mechanically drilled >20 m household boreholes; obtain the 2021–2025 groundwater report, data dictionary and reuse terms through an official route.",
+      "status_detail": "Run102 (2026-11-30): reconciled the 2024 government-submission aggregates with the 2025 MEPA Annual Report. 2024: 72 assessed points, 66 wells, 8 springs, 394 laboratory samples and 42 nitrate-risk field-study points. 2025: 72 network stations plus 2 new automatic stations, 681 laboratory samples from 74 water points and primary nitrate data from 50 points. Definitions and station/point/sample identity crosswalks remain incomplete; no growth percentage, unique-site delta or positive-detection count is inferred. The 2021–2025 NEA RAR is still linked but not retrieved. The 2027 plan submission deadline is 2026-12-01 and remains upcoming as of this snapshot.",
+      "next_step": "On/after 2026-12-01, verify the 2027 annual State Water Resources Monitoring Plan submission using an official receipt or plan document; separately verify ministerial approval, public release, implementation and data access. Request NEA's versioned 2024–2025 station/water-point/sample-event crosswalk, data dictionary, method/QA/QC definitions and reuse terms; obtain the linked 2021–2025 report through an authorized route and hash only after bytes are received.",
       "success_metrics": [
         "საველე ტესტში წინასწარ განსაზღვრულ reference labels-თან შედარებული sensitivity და positive predictive value",
         "false-alert rate და detection delay წინასწარ განსაზღვრულ baseline-თან შედარებით",
@@ -1100,7 +1124,8 @@
         "Run84 reproduced global WP22443 personal-harm share 12.9572% exact / 13% LRF-rounded across 143,459 respondents; Georgia 2.7715% exact / 3% rounded on n=1,000; no contamination inference.",
         "Run84 CSV country extension matches the frozen Parquet personal-harm result at 6 decimal places (12.957198%) and publisher-rounded 13%; 140 country aggregates are recorded; Georgia n=1,000, 2.771469% exact / 3% rounded, with no contamination inference.",
         "Groundwater, surface-water and coastal-water point/sample denominators remain matrix-specific; reported sample totals are not treated as unique physical samples without identifiers and category-exclusivity definitions.",
-        "Official report PDF or public inspection copy, delivery/acceptance record, any amendment, SHA-256, data dictionary and reuse terms are independently verified before any numerical extraction."
+        "Official report PDF or public inspection copy, delivery/acceptance record, any amendment, SHA-256, data dictionary and reuse terms are independently verified before any numerical extraction.",
+        "Every groundwater annual count is typed as assessed point, well, spring, network station, automatic station, laboratory water point, sample event, analysis category or nitrate fieldwork point; no cross-year rate is emitted without matching metric definition, matrix, unit, denominator, sampling frame, method version and category-exclusivity metadata."
       ],
       "last_reviewed": "2026-11-29"
     },
