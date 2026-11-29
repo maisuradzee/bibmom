@@ -3385,6 +3385,87 @@
         "No hardware DRAM/cache counters, physical ARM64 host or independent numerical-method review was available."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-043-run82-openmp-memory-scan-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-044",
+      "title": "MHEWS 2026 და WRP 2026: ქვეყნის შესაძლებლობებსა და გაფრთხილებიდან მოქმედებამდე მტკიცებულებების შედარებადობა",
+      "date": "2026-11-29",
+      "category": "disaster risk reduction / evidence comparability",
+      "summary": "მეტამონაცემების fail-closed აუდიტმა დაბლოკა UNDRR/WMO-ს ქვეყნის დონის MHEWS 2026 გლობალური რაოდენობებისა და LRF World Risk Poll 2026-ის რესპონდენტულ გლობალურ/შემოსავლის ჯგუფების აგრეგატების პირდაპირი გაერთიანება. განსხვავდება ანალიზის ერთეული, აგრეგაციის დონე, საცნობარო პერიოდი, საფრთხის ფარგლები და ქვეყნების გასაღების ხელმისაწვდომობა. ახალი gate მხოლოდ მომავალში ჰარმონიზებულ country-level რიგებზე აღწერითი ასოციაციის კანდიდატს დაუშვებს; მიზეზობრივ ან ინდივიდუალურ დასკვნას არასდროს ავტორიზებს.",
+      "file": "research/preprints/NOEMA-2026-044-mhews-wrp-cross-level-evidence-bridge-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction",
+            "World Meteorological Organization"
+          ],
+          "citation": "UNDRR & WMO. (2026-11-11). Global Status of Multi-Hazard Early Warning Systems 2026.",
+          "url": "https://www.undrr.org/reports/global-status-mhews-2026",
+          "type": "official-primary-report-page",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "authors": [
+            "World Meteorological Organization"
+          ],
+          "citation": "WMO. (2026-11-11). Global Status of Multi-Hazard Early Warning Systems 2026.",
+          "url": "https://wmo.int/resources/publication-series/global-status-of-multi-hazard-early-warning-systems/gsmhews-2026",
+          "type": "official-publication-page",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Bridging the early warning to action gap requires building resilience at home",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "UNDRR. (2026-10-13). Bridging the early warning to action gap requires building resilience at home.",
+          "url": "https://www.undrr.org/implementing-sendai-framework/bridging-the-early-warning-to-action-gap-requires-building-resilience-at-home",
+          "type": "official-analysis",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. (2026-10-13). From alert to agency: What turns warnings into action? DOI: 10.60743/yx1k-t541.",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "primary-survey-report",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "World Risk Poll Data",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. World Risk Poll Data repository; public dataset licensed CC BY-SA 4.0.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data",
+          "type": "primary-data-repository",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "approach": "Fail-closed metadata comparability gate; no source-level statistical join is performed.",
+        "current_pair": "UNDRR/WMO country-level global capability counts versus LRF respondent-level global and income-group warning-action aggregates.",
+        "evidence_boundary": "A passing future gate permits only a descriptive country-level association candidate; causal claims and individual-level ecological inference remain disallowed."
+      },
+      "limitations": [
+        "The MHEWS 2026 country mapping appendix was linked but its file bytes and country rows were not retrieved in this run.",
+        "The WRP public microdata contains country codes, but country-level warning-action estimates were not generated in this run.",
+        "The MHEWS snapshot is as of August 2026; WRP fieldwork was in 2025.",
+        "The sources differ in hazard scope, population frame, unit of analysis and denominators.",
+        "The WRP Georgia warning-question base is 99, below the publisher's n>=100 country-ranking threshold; no Georgia national estimate is inferred.",
+        "This is a metadata/software validation result, not a new empirical estimate or independent survey."
+      ]
     }
   ]
 }
