@@ -18,7 +18,8 @@
     "raw_source_sha256",
     "cross_indicator_aggregation_permitted",
     "causal_inference_permitted",
-    "privacy"
+    "privacy",
+    "domestic_wastewater_flow_mix"
   ],
   "properties": {
     "schema_version": {
@@ -299,6 +300,77 @@
         },
         "private_operational_data_included": {
           "const": false
+        }
+      }
+    },
+    "domestic_wastewater_flow_mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "reference_period",
+        "denominator_definition",
+        "unit",
+        "components",
+        "displayed_sum",
+        "sum_tolerance_note",
+        "treatment_performance_by_source_extracted",
+        "note"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "SDG6-GEORGIA-PORTAL"
+        },
+        "reference_period": {
+          "const": "2024"
+        },
+        "denominator_definition": {
+          "type": "string",
+          "minLength": 20
+        },
+        "unit": {
+          "const": "percent_of_generated_domestic_wastewater_flow"
+        },
+        "components": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_type",
+              "value"
+            ],
+            "properties": {
+              "source_type": {
+                "enum": [
+                  "sewers",
+                  "septic_tanks",
+                  "other_sanitation_facilities"
+                ]
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        "displayed_sum": {
+          "const": 100.1
+        },
+        "sum_tolerance_note": {
+          "type": "string",
+          "minLength": 20
+        },
+        "treatment_performance_by_source_extracted": {
+          "const": false
+        },
+        "note": {
+          "type": "string",
+          "minLength": 40
         }
       }
     }

@@ -26,7 +26,13 @@ The UN-Water SDG 6 Data Portal's Georgia page displays:
 | 6.3.2 Monitored water bodies with good ambient quality | 92% | 2023 | Assessed monitored water bodies |
 | 6.5.2 Transboundary basin area with an operational cooperation arrangement | 0% | 2023 | Transboundary basin area within Georgia |
 
-The page does not expose the exact numerators, denominators, basin-area rows, uncertainty intervals or a versioned raw data export. The industrial-wastewater component is shown as unavailable on the Georgia summary page.
+The page does not expose the exact numerators, denominators, basin-area rows, uncertainty intervals or a versioned raw data export. The industrial-wastewater component is shown as unavailable on the Georgia summary page. It also reports a 68% / 4.1% / 28% generated domestic-wastewater flow mix for sewers / septic tanks / other facilities; the source-specific treatment chart values were not extracted.
+
+## FACT — domestic wastewater generation mix (2024)
+
+The same Georgia country page states that generated domestic wastewater flow is sourced 68% from sewers, 4.1% from septic tanks and 28% from other sanitation facilities. These are shares of **generated domestic wastewater flow**, not shares of households or population. The displayed components sum to 100.1%, consistent with rounded source values; the snapshot preserves them and does not renormalise. The page separately presents a chart for delivery-to-treatment and safely-treated flow by facility source, but those chart values were not extracted in this run.
+
+This mix identifies where a future flow-based treatment analysis should request facility-specific generated, delivered and safely-treated volumes. It does not establish that 68% of sewer-generated flow is treated, nor that the 28% “other” category is untreated.
 
 ## FACT — definitions are different
 
