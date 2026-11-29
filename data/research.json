@@ -4562,6 +4562,50 @@
         "Technical deployment does not establish end-to-end warning effectiveness or reduced losses.",
         "The 97.4% station figure is source-count arithmetic only; it must not be interpreted as operational coverage or readiness."
       ]
+    },
+    {
+      "id": "NOEMA-2026-059",
+      "title": "AquaSignal — NEA 2025 nitrate field table: control-well terminology correction",
+      "date": "2026-11-29",
+      "category": "წყლის მონიტორინგი / მონაცემთა წარმოშობა",
+      "summary": "NEA-ის 2025 წლის ანგარიშის პირველადი PDF-ის ტექსტი (ხაზები 312 და 326) საველე-ინსტრუმენტული ცხრილის ერთ ობიექტს ასახელებს „საკონტროლო ჭად“ (control well). არსებული მონაცემთა snapshot შეცდომით იყენებდა „საყოფაცხოვრებო ჭას“ (household well). საჯარო ჩანაწერი და Schema გასწორდა: 50 წერტილი = 30 წყარო + 19 ჭაბურღილი + 1 საკონტროლო ჭა. ეს ტერმინოლოგიური/კლასიფიკაციის კორექციაა; არ მიუთითებს ნიტრატის დადებით შედეგზე, დაბინძურების გავრცელებაზე ან საყოფაცხოვრებო ჭების ინვენტარზე.",
+      "file": "research/preprints/NOEMA-2026-059-aquasignal-nea-2025-control-well-terminology-correction-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "LEPL National Environmental Agency 2025 Annual Report",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "National Environmental Agency of Georgia. 2025 Annual Report. Groundwater monitoring and nitrate field-instrumental study, PDF lines 310–369; official report PDF.",
+          "url": "https://www.nea.gov.ge/Ge/Download/File/1444",
+          "type": "official-primary-source",
+          "publication_date": "undated",
+          "publication_note": "The report is titled 2025 Annual Report; the source page does not display a separate publication date. Relevant source-native term appears in the narrative at line 312 and the table header at line 326.",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "source_review": "Opened the official NEA 2025 Annual Report PDF and inspected the nitrate field-study narrative and table (PDF page 11; extracted lines 310–369).",
+        "source_native_term": "საკონტროლო ჭა",
+        "translation": "control well",
+        "corrected_fields": [
+          "nitrate_field_study_points.control_wells",
+          "nitrate_field_study_points.source_term_control_well",
+          "nitrate_field_study_points.control_well_translation",
+          "nitrate_field_study_points.regional_counts[].control_wells"
+        ],
+        "arithmetic_check": "30 springs + 19 boreholes + 1 control well = 50 reported field-instrumental points; regional rows sum to the same total.",
+        "no_raw_data": "Only public aggregate counts and terminology were used; no station IDs, coordinates, sample results or personal data were retrieved."
+      },
+      "limitations": [
+        "The report publishes field-instrumental point counts, not nitrate concentrations or laboratory confirmation.",
+        "The 50 points are not 50 positive detections and do not establish prevalence or a final nitrate-vulnerable-zone designation.",
+        "No unique site IDs are published in the aggregate table, so overlap with the 74 laboratory-sampling points or 124 combined reported monitoring points cannot be determined.",
+        "The correction changes a source-native category label only; it does not change the total of 50 or the reported 30/19/1 counts.",
+        "The official PDF was inspected through the public browser reader; raw PDF bytes were not available in this runtime, so no SHA-256 is claimed."
+      ]
     }
   ]
 }
