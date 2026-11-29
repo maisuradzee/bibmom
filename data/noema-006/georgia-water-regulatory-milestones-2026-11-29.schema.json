@@ -124,7 +124,7 @@
     },
     "milestones": {
       "type": "array",
-      "minItems": 11,
+      "minItems": 16,
       "items": {
         "type": "object",
         "additionalProperties": false,
