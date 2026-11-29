@@ -778,10 +778,10 @@
       "title": "AquaSignal — WRP 2025 სასმელ წყალთან დაკავშირებული თვითრეპორტირებული ზიანის დამოუკიდებელი გამეორება",
       "date": "2026-11-27",
       "category": "წყლის უსაფრთხოება / გამოკითხვის სტატისტიკური გამეორება",
-      "summary": "NOEMA-მ WRP 2025-ის WP22443 ცვლადზე დამოუკიდებლად გაიმეორა გლობალური self-reported drinking-water harm მაჩვენებელი. 143,459 რესპონდენტისა და 140 ქვეყნის მონაცემში არ-null ბაზა 143,459 იყო. PROJWT-შეწონილი code 1 (პირადად) იყო 7.106988% და code 3 (ორივე) 5.850209%; გამომცემლის half-up rounding წესით 7% + 6% = 13%. ეს არის ბოლო ორი წლის განმავლობაში თვითრეპორტირებული სერიოზული ზიანი და არა ლაბორატორიულად დადასტურებული დაბინძურება ან საქართველოს შეფასება.",
+      "summary": "NOEMA-მ WRP 2025 WP22443-ის გლობალური 13%-იანი მაჩვენებელი დამოუკიდებლად გაიმეორა pinned Parquet წყაროდან და Run84-ში იგივე გლობალური შედეგი CSV ფორმატიდანაც გადაამოწმა. CSV cross-format aggregation მოიცავს 140 ქვეყნის აგრეგატებს; საქართველოს n=1,000-ზე თვითრეპორტირებული პირადი ზიანის შეფასებაა 2.771469% (LRF-ის კატეგორიების დამრგვალებით 3%). ეს თვითშეფასებული სერიოზული ზიანია და არა ლაბორატორიული დაბინძურება, შესაბამისობა ან potability.",
       "file": "research/preprints/NOEMA-2026-006-aquasignal-wrp2025-water-harm-reproduction.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "World Risk Poll Report 2026 — The quiet hazards",
@@ -838,6 +838,17 @@
           "type": "reproduction-code",
           "publication_date": "2026-10-13",
           "accessed_at": "2026-11-27"
+        },
+        {
+          "title": "WRP 2025 Wave 4 CSV file — cross-format country aggregate source",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. WRP 2025 Wave 4 CSV, pinned repository commit f2b810c3c4333de6347ad2c9eade3c48ae17be4c; Git blob SHA-1 9b28c00bb0677da58551d90453b67f447f77e39d; 65,728,226 UTF-8 bytes; CC BY-SA 4.0.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data/blob/f2b810c3c4333de6347ad2c9eade3c48ae17be4c/WRP_2025/WRP_2025.csv",
+          "type": "primary-dataset-file",
+          "publication_date": "2026-09-01",
+          "accessed_at": "2026-11-29"
         }
       ],
       "methodology": {
@@ -853,12 +864,31 @@
         "aggregate_json_sha256": "be009bee5bec7a2d2600c7f14a73f16dd1fba27eaba7855b7321d3c35a4bf53f",
         "variable": "WP22443",
         "weight": "PROJWT",
-        "personal_harm": "round_half_up(code_1_weighted_pct) + round_half_up(code_3_weighted_pct)"
+        "personal_harm": "round_half_up(code_1_weighted_pct) + round_half_up(code_3_weighted_pct)",
+        "csv_cross_format": {
+          "repository_commit": "f2b810c3c4333de6347ad2c9eade3c48ae17be4c",
+          "file": "WRP_2025/WRP_2025.csv",
+          "git_blob_sha1": "9b28c00bb0677da58551d90453b67f447f77e39d",
+          "byte_length": 65728226,
+          "country_rows": 140,
+          "country_set_git_blob_sha1": "02cb19e4f3edf7eb8993687eee7f175fd64f31c2",
+          "georgia": {
+            "respondents_n": 1000,
+            "unrounded_personal_harm_pct": 2.771469,
+            "publisher_rounded_sum_pct": 3
+          },
+          "cross_format_match": {
+            "parquet_exact_pct": 12.957197561903236,
+            "csv_exact_pct_rounded_6": 12.957198,
+            "matches_at_6dp": true
+          }
+        }
       },
       "limitations": [
         "WP22443 is self-reported serious harm in the past two years, not a laboratory measure of contamination or drinking-water compliance.",
         "The global weighted estimate is not a Georgian prevalence estimate and cannot replace NEA or NFA sample-level water-quality data.",
-        "The publisher's 13 percent is the sum of separately rounded weighted categories 1 and 3; it is not a direct contaminant prevalence."
+        "The publisher's 13 percent is the sum of separately rounded weighted categories 1 and 3; it is not a direct contaminant prevalence.",
+        "Country-level CSV estimates are descriptive only; design-based confidence intervals were not computed. Georgia's 2.771469% is a self-reported survey estimate, not a measured water-quality rate."
       ]
     },
     {
@@ -3524,63 +3554,6 @@
         "Country-level WRP estimates do not yet permit a valid join to MHEWS 2026 capability data because Appendix C country rows and harmonized periods/scopes are missing.",
         "China used an opt-in web panel in 2025 and requires the source methodology caveat.",
         "Only aggregate data are stored; CC BY-SA 4.0 attribution/share-alike terms apply."
-      ]
-    },
-    {
-      "id": "NOEMA-2026-046",
-      "title": "WRP 2025: სასმელი წყლით გამოწვეული თვითშეფასებული სერიოზული ზიანი ქვეყნების დონეზე",
-      "date": "2026-11-29",
-      "category": "drinking water / self-reported harm",
-      "summary": "WRP 2025 Wave 4-ის 143,459 რესპონდენტის WP22443 პასუხები ხელახლა დამუშავდა PROJWT წონებით. პირადად განცდილი ზიანის ზუსტი გაერთიანებული წილი (კოდი 1+3) 12.9572%-ია; LRF-ის ოფიციალური ცალ-ცალკე დამრგვალების მეთოდით 13%. საქართველოს 1,000 რესპონდენტზე თვითშეფასებული მაჩვენებელია 2.7715% (წყაროს დამრგვალებით 3%). ეს არ არის ლაბორატორიული წყლის ხარისხის ან შესაბამისობის მაჩვენებელი.",
-      "file": "research/preprints/NOEMA-2026-046-wrp2025-water-harm-country-aggregates-2026-11-29.md",
-      "status": "preliminary",
-      "version": "1.0",
-      "sources": [
-        {
-          "title": "The quiet hazards: How everyday risk shapes daily life",
-          "authors": [
-            "Lloyd's Register Foundation"
-          ],
-          "citation": "Lloyd's Register Foundation. (2026-06). World Risk Poll 2026 report, The quiet hazards: How everyday risk shapes daily life. DOI: 10.60743/9djc-t718.",
-          "url": "https://doi.org/10.60743/9djc-t718",
-          "type": "primary-survey-report",
-          "publication_date": "2026-06",
-          "accessed_at": "2026-11-29"
-        },
-        {
-          "title": "World Risk Poll Data — 2025 Wave 4",
-          "authors": [
-            "Lloyd's Register Foundation"
-          ],
-          "citation": "Lloyd's Register Foundation. World Risk Poll 2025 Wave 4 public data; CC BY-SA 4.0; file blob 9b28c00bb0677da58551d90453b67f447f77e39d.",
-          "url": "https://github.com/lrfoundation/world_risk_poll_data",
-          "type": "primary-data-repository",
-          "publication_date": "2026-08-31",
-          "accessed_at": "2026-11-29"
-        },
-        {
-          "title": "World Risk Poll Reports 2026: Methodology",
-          "authors": [
-            "Lloyd's Register Foundation"
-          ],
-          "citation": "Lloyd's Register Foundation. World Risk Poll Reports 2026: Methodology. DOI: 10.60743/p021-zg62.",
-          "url": "https://doi.org/10.60743/p021-zg62",
-          "type": "primary-methodology-report",
-          "publication_date": "2026",
-          "accessed_at": "2026-11-29"
-        }
-      ],
-      "methodology": {
-        "approach": "Deterministic aggregate-only reanalysis of WRP 2025 WP22443 using PROJWT; personal harm = code 1 + code 3; include DK/refused in the asked denominator; reproduce LRF's separate-category half-up rounding.",
-        "reproduction": "Same standard-library script used by NOEMA-2026-045; source file pinned by Git blob SHA-1 and exact UTF-8 byte length; country aggregate rows only.",
-        "evidence_boundary": "Self-reported serious harm in the previous two years; not laboratory contamination, compliance, clinical diagnosis or source attribution."
-      },
-      "limitations": [
-        "No design-based confidence intervals or sampling-variance estimates were computed.",
-        "Country-level survey values are descriptive and must not be used as potability or public-alert thresholds.",
-        "The question does not identify a source, contaminant, exposure pathway or diagnosis.",
-        "WRP cannot substitute for NEA/NFA laboratory monitoring; actual Georgian sample-level data remain unavailable.",
-        "Only aggregate rows are stored; CC BY-SA 4.0 attribution/share-alike terms apply."
       ]
     }
   ]
