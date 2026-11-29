@@ -57,7 +57,7 @@ def _exact_fields(value: Any, expected: set[str], label: str) -> dict[str, Any]:
     missing = expected - set(value)
     if unknown or missing:
         raise WarningAccessibilityValidationError(
-            f"{label} fields do not match the closed contract; unknown={sorted(unknown)}, missing={sorted(missing)}"
+            f"{label} fields do not match the closed contract; unapproved={sorted(unknown)}, missing={sorted(missing)}"
         )
     return value
 
