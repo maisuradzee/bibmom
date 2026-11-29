@@ -2608,7 +2608,7 @@
       "title": "AquaSignal — 2024 groundwater monitoring denominator and nitrate-risk fieldwork audit",
       "date": "2026-11-30",
       "category": "groundwater monitoring data quality / denominator semantics",
-      "summary": "საქართველოს 2024 წლის მთავრობის UNECE/WHO თვითანგარიშში მითითებულია 72 შეფასების წერტილი, 66 ჭა და 8 წყარო; 66+8=74, თუ კატეგორიები განცალკევებულია, ხოლო წყარო სხვაობას არ ხსნის. 394 ლაბორატორიული კატეგორია ჯამდება, მაგრამ ურთიერთგამომრიცხაობა დადასტურებული არ არის; 42 ნიტრატის საველე კვლევის წერტილი არ უდრის დადებით აღმოჩენას; 56→88 მიზანი 72 წერტილთან შედარებადი არ არის. UN Treaty Collection ადასტურებს, რომ საქართველო 1999 წელს ხელმომწერია, მაგრამ 2026-10-19 მდგომარეობით არ იყო რატიფიცირებული/მიერთებული; 2025 წლის „მეექვსე ციკლის“ დოკუმენტი არის არაწევრი ქვეყნის ნებაყოფლობითი თვითანგარიში და არა ფორმალური treaty-party compliance.",
+      "summary": "საქართველოს 2024 წლის მთავრობის UNECE/WHO თვითანგარიშში მითითებულია 72 შეფასების წერტილი, 66 ჭა და 8 წყარო; 66+8=74, თუ კატეგორიები განცალკევებულია, ხოლო წყარო სხვაობას არ ხსნის. 394 ლაბორატორიული კატეგორია ჯამდება, მაგრამ ურთიერთგამომრიცხაობა დადასტურებული არ არის; 42 ნიტრატის საველე კვლევის წერტილი არ უდრის დადებით აღმოჩენას; 56→88 მიზანი 72 წერტილთან შედარებადი არ არის. UN Treaty Collection ადასტურებს, რომ საქართველო 1999 წელს ხელმომწერია, მაგრამ 2026-10-19 მდგომარეობით არ იყო რატიფიცირებული/მიერთებული; 2025 წლის „მეექვსე ციკლის“ დოკუმენტი არის არაწევრი ქვეყნის არაწევრი ქვეყნის მთავრობის თვითანგარიში და არა ფორმალური treaty-party compliance.",
       "file": "research/preprints/NOEMA-2026-030-aquasignal-groundwater-2024-denominator-and-nitrate-fieldwork-audit-2026-11-29.md",
       "status": "preliminary",
       "version": "1.1",
@@ -2646,7 +2646,7 @@
           "type": "primary_treaty_depositary_record",
           "publication_date": "2026-10-19",
           "accessed_at": "2026-11-30",
-          "publication_note": "Depositary status source; corroborates the 2025 report's statement that Georgia was not a Party. The sixth-cycle-labelled submission is treated as voluntary non-Party reporting."
+          "publication_note": "Depositary status source; corroborates the 2025 report's statement that Georgia was not a Party. The sixth-cycle-labelled submission is treated as a non-Party government summary, not formal Party compliance; the reviewed sources do not state whether it was solicited."
         }
       ],
       "methodology": {
