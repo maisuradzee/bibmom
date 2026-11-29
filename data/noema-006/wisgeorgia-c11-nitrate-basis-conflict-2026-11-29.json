@@ -37,7 +37,7 @@
   "resolution": {
     "status": "unresolved_conflict",
     "water_matrix": "groundwater",
-    "safe_action": "Do not convert, pool, trend-compare or threshold-classify groundwater values until NEA supplies an authoritative data dictionary or written clarification."
+    "safe_action": "Keep the WiseGeorgia page conflict unresolved. The separate ENI SEIS II East/EEA C11 presentation specifies mg NO3/L for groundwater and mg NO3-N/L for rivers/lakes, but identical source-version lineage is not established. Do not convert, pool, trend-compare or threshold-classify WiseGeorgia groundwater values until NEA supplies a versioned data dictionary or written clarification."
   },
   "scope": {
     "groundwater_period": "2016-2017",
@@ -51,11 +51,43 @@
     "The source page contains contradictory groundwater nitrate reporting-basis statements; the snapshot records the conflict and does not select one as authoritative.",
     "The 2016-2017 groundwater values are historical aggregates and are not a current exposure estimate.",
     "This record does not establish drinking-water potability, Georgian legal compliance or a health outcome.",
-    "The separate EEA C11 reporting-basis metadata must not be silently treated as proof that every WIS page section or source version is consistent."
+    "The separate EEA C11 reporting-basis metadata must not be silently treated as proof that every WIS page section or source version is consistent.",
+    "The separate ENI SEIS II East/EEA C11 presentation is based on NEA-provided data and states groundwater in mg NO3/L, but identical page/version lineage with WiseGeorgia has not been verified; it does not resolve the WiseGeorgia page conflict.",
+    "The EEA narrative combines an 'all but one above 10 mg NO3/L' statement with a western-site '<1 mg NO3/L' statement without regional denominators in the text; this is an unresolved scope ambiguity, not a proven numerical contradiction."
   ],
   "privacy": {
     "raw_sample_records_included": false,
     "exact_site_coordinates_included": false,
     "personal_data_included": false
+  },
+  "cross_source_check": {
+    "publisher": "ENI SEIS II East / European Environment Agency",
+    "title": "C11 — Nutrients in freshwater of Georgia",
+    "url": "https://eni-seis.eionet.europa.eu/east/indicators/c11-nutrients-in-freshwater-of-georgia/",
+    "publication_date": "2020-01-20",
+    "last_modified": "2020-02-07",
+    "accessed_at": "2026-11-29",
+    "data_provider": "National Environmental Agency of Georgia",
+    "unit_statement": {
+      "rivers_and_lakes": "mg NO3-N/L",
+      "groundwater": "mg NO3/L"
+    },
+    "groundwater_scope": {
+      "period": "2016-2017",
+      "listed_monitoring_points": 45,
+      "points_with_data": 34,
+      "sampling_frequency_per_year": 2,
+      "aggregated_values": true
+    },
+    "narrative_scope": {
+      "claims": [
+        "The narrative says all but one monitoring site had average groundwater nitrate above 10 mg NO3/L.",
+        "The same narrative says western Georgia monitoring sites were below 1 mg NO3/L."
+      ],
+      "regional_site_denominators_in_text": false,
+      "status": "ambiguous_without_regional_denominators"
+    },
+    "source_lineage_status": "same_underlying_source_version_not_verified",
+    "conclusion": "This separate official ENI SEIS II East/EEA presentation explicitly uses mg NO3/L for groundwater and mg NO3-N/L for rivers and lakes. It is based on NEA-provided data and corroborates the unit convention on that presentation, but it does not prove that the separate WiseGeorgia page is the same version or that its conflicting general unit statement is corrected. Keep the WiseGeorgia conflict unresolved pending a versioned NEA data dictionary or written clarification."
   }
 }

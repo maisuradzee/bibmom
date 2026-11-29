@@ -2518,10 +2518,10 @@
       "title": "AquaSignal — WiseGeorgia C11 nitrate reporting-basis conflict and provenance-preserving conversion",
       "date": "2026-11-29",
       "category": "water-quality data provenance / nitrate reporting basis / conversion integrity",
-      "summary": "WiseGeorgia C11-ის ერთსა და იმავე ოფიციალურ გვერდზე მიწისქვეშა წყლების დიაგრამა და ზღვარი ნიტრატს ასახელებს mg NO3/L-ით, ხოლო ზოგადი ერთეულების სექცია — mg NO3-N/L-ით. კონფლიქტი აღირიცხა როგორც unresolved; არც ერთი საფუძველი არ აირჩა ავტომატურად. AquaSignal-ს დაემატა provenance-preserving Decimal conversion result, რომელიც ინარჩუნებს წყაროსა და გარდაქმნილ მნიშვნელობებს, საფუძვლებს, ფაქტორს, ოპერაციას და ფაქტორის წყაროს ID-ს. WHO-ის 0.226 ფაქტორი დამრგვალებულია; რეალური სინჯები, მიმდინარე ექსპოზიცია, potability ან სამართლებრივი შესაბამისობა არ შეფასებულა.",
+      "summary": "WiseGeorgia C11-ის groundwater chart/table და threshold mg NO3/L-ს იყენებს, ხოლო იმავე გვერდის ზოგადი unit statement განსხვავებულ საფუძველს უთითებს; ეს WiseGeorgia გვერდის კონფლიქტი კვლავ unresolved რჩება. ცალკე ENI SEIS II East/EEA C11 გვერდი, რომლის მონაცემებიც NEA-მ მიაწოდა, მკაფიოდ უთითებს mg NO3/L groundwater-ისთვის და mg NO3-N/L rivers/lakes-ისთვის, თუმცა WiseGeorgia-სთან ზუსტად იდენტური ვერსიის წარმომავლობა დადასტურებული არ არის. EEA გვერდი 2016–2017 groundwater-ისთვის 45 ჩამოთვლილიდან 34 მონაცემიან წერტილს და წელიწადში ორჯერ სინჯს აღწერს; ტექსტში რეგიონული მნიშვნელები არ არის მოცემული, ამიტომ narrative-ის ორი კონცენტრაციის მტკიცება არ გადაგვიქცევია prevalence/contradiction დასკვნად. WHO-ის 0.226 ფაქტორი დამრგვალებულია; რეალური მიმდინარე ექსპოზიცია, potability ან სამართლებრივი შესაბამისობა არ შეფასებულა.",
       "file": "research/preprints/NOEMA-2026-029-aquasignal-c11-nitrate-basis-conflict-and-provenance-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "C11 — Nutrients in freshwater of Georgia",
@@ -2556,6 +2556,18 @@
           "type": "primary_legal_act",
           "publication_date": "2014-01-15",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "C11 — Nutrients in freshwater of Georgia",
+          "authors": [
+            "National Environmental Agency of Georgia",
+            "ENI SEIS II East / European Environment Agency"
+          ],
+          "citation": "Official ENI SEIS II East / EEA C11 indicator; published 2020-01-20, last modified 2020-02-07. Indicator specification states nitrate units as mg NO3-N/L for rivers and lakes and mg NO3/L for groundwater; methodology states 45 groundwater monitoring sites, data for 34, twice-yearly sampling in 2016-2017. Data supplied by NEA; accessed 2026-11-29.",
+          "url": "https://eni-seis.eionet.europa.eu/east/indicators/c11-nutrients-in-freshwater-of-georgia/",
+          "type": "official_indicator_parallel_presentation",
+          "publication_date": "2020-01-20",
+          "accessed_at": "2026-11-29"
         }
       ],
       "methodology": {
@@ -2565,7 +2577,8 @@
         "code": "noema_core/water_chemistry.py",
         "test": "tests/test_aquasignal_nitrate_unit_crosswalk.py",
         "result": "groundwater basis conflict recorded as unresolved; synthetic regression tests verify that a 45 mg/L as NO3 input converts to 10.170 mg/L as NO3-N with factor 0.226 while retaining source and converted measurements, operation and factor-source ID; no frozen-result digest or independent replication is claimed",
-        "boundary": "does not resolve the source conflict, ingest real samples, estimate current exposure, classify potability or make Georgian legal-compliance decisions"
+        "boundary": "does not resolve the source conflict, ingest real samples, estimate current exposure, classify potability or make Georgian legal-compliance decisions",
+        "cross_source_review": "Added a separate official ENI SEIS II East/EEA C11 page check. It explicitly distinguishes groundwater mg NO3/L from rivers/lakes mg NO3-N/L and identifies NEA as data provider. This does not prove identical source-version lineage with WiseGeorgia, so the WiseGeorgia page-level conflict remains unresolved. The EEA narrative's regional denominator ambiguity is recorded without inferring a contradiction."
       },
       "limitations": [
         "The official C11 page contains contradictory groundwater reporting-basis statements; NEA data-dictionary clarification is still required.",
@@ -2573,7 +2586,9 @@
         "The groundwater indicator period is 2016-2017 and is historical aggregate evidence, not a 2026 exposure estimate.",
         "No raw sample values, exact station coordinates, private well-register data or personal data were used.",
         "The conversion helper preserves a caller-declared source basis but does not authenticate or resolve that basis.",
-        "WHO guidance, Georgian drinking-water regulation and surface-water ecological thresholds remain separate regimes."
+        "WHO guidance, Georgian drinking-water regulation and surface-water ecological thresholds remain separate regimes.",
+        "The ENI SEIS II East/EEA C11 page is a separate presentation based on NEA-provided data; identical version lineage with WiseGeorgia is not verified and it does not resolve the WiseGeorgia page conflict.",
+        "The EEA narrative's 'all but one above 10 mg NO3/L' and western sites below 1 mg NO3/L statements lack regional denominators in the page text; no contradiction or regional prevalence is inferred."
       ]
     },
     {

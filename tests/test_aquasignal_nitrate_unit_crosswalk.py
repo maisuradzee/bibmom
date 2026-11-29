@@ -165,5 +165,30 @@ class NitrateBasisCrosswalkTests(unittest.TestCase):
             )
 
 
+
+
+    def test_eea_c11_parallel_presentation_preserves_matrix_specific_units(self) -> None:
+        cross = self.conflict_record["cross_source_check"]
+        units = cross["unit_statement"]
+        self.assertEqual(units["groundwater"], "mg NO3/L")
+        self.assertEqual(units["rivers_and_lakes"], "mg NO3-N/L")
+        self.assertEqual(cross["data_provider"], "National Environmental Agency of Georgia")
+        self.assertEqual(cross["groundwater_scope"]["listed_monitoring_points"], 45)
+        self.assertEqual(cross["groundwater_scope"]["points_with_data"], 34)
+        self.assertEqual(cross["groundwater_scope"]["sampling_frequency_per_year"], 2)
+
+    def test_parallel_eea_page_does_not_silently_resolve_wisegeorgia_conflict(self) -> None:
+        self.assertEqual(self.conflict_record["resolution"]["status"], "unresolved_conflict")
+        cross = self.conflict_record["cross_source_check"]
+        self.assertEqual(cross["source_lineage_status"], "same_underlying_source_version_not_verified")
+        self.assertIn("does not prove", cross["conclusion"].lower())
+
+    def test_eea_groundwater_narrative_scope_is_not_overinterpreted(self) -> None:
+        narrative = self.conflict_record["cross_source_check"]["narrative_scope"]
+        self.assertFalse(narrative["regional_site_denominators_in_text"])
+        self.assertEqual(narrative["status"], "ambiguous_without_regional_denominators")
+        self.assertTrue(any("not a proven numerical contradiction" in item for item in self.conflict_record["limitations"]))
+
+
 if __name__ == "__main__":
     unittest.main()
