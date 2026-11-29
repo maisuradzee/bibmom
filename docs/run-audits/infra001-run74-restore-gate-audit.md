@@ -75,3 +75,10 @@ The branch's integration tests cover useful local invariants, including existing
 ## Limitations
 
 This is a static review of a public branch and repository metadata. No production backup was accessed, no private key was used, no restore was performed in a clean external environment, and no production disaster-recovery claim is made.
+
+
+## Post-audit recheck after Run 74 feature merges
+
+At the later portfolio check, Main had advanced to `211f6dfaa336fb950985b70dc384ac0df3394700`. A fresh comparison still reports PR #358 as diverged: 6 commits ahead and 26 behind, with merge base `4c220f4208aa43a8075523476a9bc9d185cd2b51`. The Main branch API still reports `protected=false`; the rulesets list remains empty. The detailed protection endpoint still returns HTTP 403 to the integration.
+
+The earlier 6-ahead/7-behind figure above is retained as the initial audit snapshot, not the current comparison. PR #358 remains unmerged and must be refreshed before review or merge.
