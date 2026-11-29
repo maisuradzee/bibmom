@@ -4,7 +4,7 @@
 - **Status:** preliminary
 - **Date:** 2026-11-29
 - **Research stream:** NOEMA-2026-009 / Global WASH
-- **Evidence labels:** FACT / REPRODUCED RESULT (metadata validation only) / INFERENCE / HYPOTHESIS / UNTESTED IDEA
+- **Evidence labels:** FACT / INFERENCE / HYPOTHESIS / UNTESTED IDEA; engineering validation is reported separately
 
 ## Research question
 
@@ -44,7 +44,7 @@ The WHO WASH strategy 2026–2035 states at least 1.4 million preventable deaths
 ## Evidence status
 
 - **FACT:** source-reported values and study scopes above; exact references are stored in `data/noema-009/global-wash-evidence.json`.
-- **REPRODUCED RESULT:** JSON Schema validation and cross-indicator non-comparability assertions are deterministic software checks only; no underlying WHO/JMP microdata were re-analysed in this run.
+- **ENGINEERING VALIDATION (not a research result):** JSON Schema validation and cross-indicator non-comparability assertions are deterministic software checks only; no underlying WHO/JMP microdata were re-analysed in this run.
 - **INFERENCE:** global monitoring expansion does not, by itself, establish improved service safety or timely remediation. The gap between reporting and action is a valid research question, not a measured global effect size.
 - **HYPOTHESIS:** harmonising country-year service, water-quality and response indicators with explicit denominators and uncertainty can identify actionable monitoring-to-service gaps.
 - **UNTESTED IDEA:** a public, provenance-preserving WASH evidence dashboard that highlights missing country-year links and corrective-action reporting without producing a composite safety score.
