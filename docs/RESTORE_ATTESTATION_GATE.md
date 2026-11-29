@@ -67,3 +67,8 @@ generation, rollback resistance, key revocation, clean-host recovery or
 production disaster-recovery readiness. Those remain separate trust-domain
 requirements. The 3x temporary-space budget applies to the plaintext restore
 path; no private backup or key material is committed to this repository.
+
+
+## Signed-manifest/database consistency gate (Run89)
+
+Before creating a restore destination, the exact plaintext bytes must be staged and digest-verified, then the staged SQLite file must pass the existing integrity/audit check. The signed manifest's database_schema_version must be supported, and queue_job_count, audit_event_count and audit_last_hash must equal the staged database report. Any mismatch must fail closed while the destination path remains absent. This check is local and synthetic; it does not provide decryption, provider retention, freshness/anti-rollback or independent recovery attestation.
