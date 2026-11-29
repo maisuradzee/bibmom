@@ -38,6 +38,10 @@ The UNDP page also reports 100 vulnerable communities identified across western 
 4. The LORTA baseline is not an outcome estimate. The endline is expected in July 2027; no endline result was used here.
 5. The UNDP FP068 project page has no visible publication/last-updated date. Its additional community, infrastructure and education figures are recorded as page statements accessed on 2026-11-29, not as a precisely dated operational snapshot. The two residual flood-protection locations are status-unreported, not assumed inactive.
 
+## New source lead — GCF 2025 Annual Performance Report
+
+The GCF document catalogue lists the **2025 Annual Performance Report for FP068** with a cover date of **30 July 2026**, an 833 KB main PDF, and UNDP as the submitting entity. The catalogue explicitly says the report is undergoing review by the GCF Secretariat and may change. The catalogue page returned HTTP 403 to the available web reader, and the PDF body was not retrieved or inspected. This is metadata-only evidence: no logframe values, implementation findings or impact claims are extracted from the report, and it is not treated as an independent evaluation.
+
 ## Innovation: evidence-stage ledger
 
 The accompanying JSON snapshot and closed schema preserve each component's stage, source type, verification status, denominator and limitation separately. The schema intentionally has no overall readiness-score field. It prevents installed, deployed, adopted, tested, publicly accessible and impact-evaluated from being collapsed into one maturity label. Only public aggregate values are included; no household-level or sensitive location data are stored.
@@ -54,12 +58,17 @@ The accompanying JSON snapshot and closed schema preserve each component's stage
 
 ## Sources
 
+7. GCF document catalogue, *2025 Annual Performance Report for FP068*, cover date 2026-07-30, UNDP submission; catalogue states the report is under Secretariat review. PDF body not retrieved or inspected. https://www.greenclimate.fund/document/2025-annual-performance-report-fp068-scaling-multi-hazard-early-warning-system-and-use-climate-information-georgia
+
+
 1. Green Climate Fund Independent Evaluation Unit (2026-02), *Independent Evaluation of the GCF's Approach to and Portfolio of Climate Information and Early Warning System Interventions*, especially Table 7-2 (PDF pp. 87–88), paragraphs 223–224 and 276–277 (PDF pp. 81, 99–100). https://ieu.greenclimate.fund/sites/default/files/document/ciews-2025-final-report.pdf
 2. GCF Independent Evaluation Unit, FP068 LORTA project page. https://ieu.greenclimate.fund/project/fp068
 3. UNDP Georgia, *Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia*. https://www.undp.org/georgia/projects/early-warning-climate-information
 4. National Environmental Agency, 10 July 2026 ICT-system meeting. https://nea.gov.ge/En/News/2416
 5. National Environmental Agency, 11 August 2026 ICT/mobile-app presentation in Racha-Lechkhumi-Kvemo Svaneti. https://nea.gov.ge/En/News/2427
 6. UNDP Georgia, 11 May 2026, *Georgia Scales Up Climate Resilience in 100 Communities*. https://www.undp.org/georgia/press-releases/climate-resilience
+
+**Additional source-access limitation:** The GCF 2025 Annual Performance Report is listed but its body remains uninspected and under Secretariat review; no contents are inferred from its metadata.
 
 **Limitations:** This is a public-source evidence map, not an operational audit. UNDP implementation figures are implementer-reported; the IEU scorecard is documentary and qualitative; the LORTA endline is pending; no raw warning logs, station telemetry, household data or independent field measurements were accessed. Status remains Preliminary.
 
