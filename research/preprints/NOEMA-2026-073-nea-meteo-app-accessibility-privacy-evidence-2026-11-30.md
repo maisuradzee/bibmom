@@ -33,6 +33,10 @@ The Apple App Privacy label says the developer indicates **data not collected**.
 
 These platform declarations and the NEA privacy notice differ in scope and wording. The difference warrants a clarification from the Agency; it is not proof of unlawful processing, a vulnerability or an observed incident.
 
+## Peer-reviewed evidence and external-validity boundary
+
+Villarreal, MacPherson-Krutsky and Painter's formally refereed 2025 review synthesizes barriers to inclusive emergency alerts, including agency capacity, delayed or missing multilingual information, inaccessible channels, inaccurate translation and trust. Its recommendations include multiple channels, plain language, meaning-preserving translation and community partnership. The review is U.S.-focused; it informs the design of a Georgian accessibility assessment but does not estimate the prevalence of any barrier in Georgia.
+
 ## FACT — global early-warning context
 
 The UNDRR/WMO *Global Status of Multi-Hazard Early Warning Systems 2026* (11 November 2026) reports 136 countries with some MHEWS capability and 64 reporting capabilities across all four pillars. The four pillars are disaster-risk knowledge; detection/monitoring/forecasting; warning dissemination/communication; and preparedness to respond.
@@ -105,6 +109,7 @@ The review used only public official agency pages and public app-store metadata.
 4. Apple App Store. (version 1.1.1 dated 2026-09-21; accessed 2026-11-30). *meteo.gov.ge*. https://apps.apple.com/ge/app/meteo-gov-ge/id6760638680
 5. United Nations Development Programme, Georgia. (undated; accessed 2026-11-30). *Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia*. https://www.undp.org/georgia/projects/early-warning-climate-information
 6. UNDRR and WMO. (2026-11-11). *Global Status of Multi-Hazard Early Warning Systems 2026*. https://www.undrr.org/reports/global-status-mhews-2026
+7. Villarreal, M., MacPherson-Krutsky, C., & Painter, M. A. (2025-07). *Barriers and best practices for inclusive emergency alerts and warnings*. International Journal of Disaster Risk Reduction, 125, 105581. https://doi.org/10.1016/j.ijdrr.2025.105581
 
 ## Publication decision
 
