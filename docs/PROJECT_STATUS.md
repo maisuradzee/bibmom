@@ -1,7 +1,8 @@
 ## NOEMA Run85 — WRP 2025 cross-format reproduction and codebook hardening (2026-11-29)
 
 **Starting Main:** `d7362076f2b53e1caf19c30b64ee9157fc1f5f84`  
-**Main after PR #406:** `70be78de875a5330224eb82d1bfbc1630ea9f616`; status-sync PR #407 then merged as final Main `024ceaa6c85a9e88a8d4be70d3dbe2d51b19a99a`  
+**Main after PR #406:** `70be78de875a5330224eb82d1bfbc1630ea9f616`; status-sync PR #407 then merged as final Main `024ceaa6c85a9e88a8d4be70d3dbe2d51b19a99a`
+**Post-PR #408 Main:** `d5ab79246084692a1cfeaa32e112d521618ccb19`. Latest compare: Main 142 commits ahead of PR #358; PR #358 6 commits ahead of Main. Open PRs: 39. Issue #362 comment: 7253455620. Branch protection was not re-read.  
 **Portfolio:** four active streams; 39 Preliminary / 0 Published.
 
 - **AquaSignal:** PR #406 merged. The pinned WRP 2025 CSV and existing Parquet results match at six decimals (12.957198%) and both reproduce the publisher's 13% separately-rounded WP22443 code-1 + code-3 result. Georgia is n=1,000, 2.771469% exact / 3% rounded. This is self-reported harm, not laboratory contamination, compliance or potability. The CSV carries CC BY-SA 4.0 attribution; only aggregate country rows are committed.

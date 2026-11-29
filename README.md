@@ -1,6 +1,7 @@
 ## NOEMA Run85 — WRP 2025 cross-format reproduction and governance audit (2026-11-29)
 
 - **Main after PR #406:** `70be78de875a5330224eb82d1bfbc1630ea9f616`; status-sync PR #407 then merged as final Main `024ceaa6c85a9e88a8d4be70d3dbe2d51b19a99a`.
+- **Post-PR #408 governance refresh:** final Main `d5ab79246084692a1cfeaa32e112d521618ccb19`; latest reciprocal compare shows Main has 142 commits not present in PR #358, while PR #358 has 6 commits not present in Main. There are 39 open PRs; Issue #362 received comment 7253455620. Branch protection was not re-read.
 - **AquaSignal:** PR [#406](https://github.com/maisuradzee/bibmom/pull/406) merged. The pinned WRP 2025 CSV and existing Parquet reproduce WP22443 code 1 + code 3 at 12.957198% exact / 13% publisher-rounded. Georgia is n=1,000, 2.771469% exact / 3% rounded. This is self-reported serious harm, not laboratory contamination or potability.
 - **NOEMA-007:** the same pinned CSV now regenerates the warning/action and water-harm aggregates; both frozen JSON snapshots match exactly. No MHEWS cross-level join or causal claim is made.
 - **Portfolio:** four streams retained; 39 Preliminary / 0 Published. NOEMA-005 had frozen-result CI reproduction but no new physical benchmark.
