@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-006",
+  "record_id": "AQUASIGNAL-NEA-2024-ANNUAL-CROSSCHECK",
+  "snapshot_date": "2026-11-29",
+  "evidence_status": "FACT_WITH_CROSS_PUBLICATION_CONSISTENCY",
+  "primary_source": {
+    "publisher": "LEPL National Environmental Agency of Georgia",
+    "title": "2024 Annual Report",
+    "publication_date": "undated",
+    "url": "https://www.nea.gov.ge/Ge/Download/File/1354",
+    "accessed_at": "2026-11-29",
+    "reviewed_pdf_pages": [
+      7,
+      8,
+      11
+    ],
+    "note": "The official NEA PDF was opened and its 2024 groundwater and surface-water monitoring sections were reviewed. The report gives aggregate counts only in the cited passages."
+  },
+  "groundwater_2024": {
+    "monitoring_points": 72,
+    "reported_lab_samples": 394,
+    "analysis_or_sample_counts": {
+      "chemical": 142,
+      "microbiological": 137,
+      "heavy_metals": 100,
+      "petroleum_products": 15
+    },
+    "category_sum": 394,
+    "category_sum_matches_reported_total": true,
+    "categories_mutually_exclusive": "not_stated",
+    "unique_sample_semantics": "not_verifiable_from_report_text",
+    "nitrate_field_study_points": 42,
+    "confirmed_nitrate_positive_points": null,
+    "automatic_stations_added_during_2024": 2,
+    "total_automatic_station_count": null
+  },
+  "separate_water_matrices": [
+    {
+      "matrix": "surface_water",
+      "period": "2024",
+      "monitoring_points": 237,
+      "reported_samples": 2168,
+      "frequency": "not_stated_in_cited_passage"
+    },
+    {
+      "matrix": "black_sea_coastal_water",
+      "period": "2024",
+      "monitoring_points": null,
+      "stations": 12,
+      "frequency": "monthly",
+      "reported_samples": null
+    }
+  ],
+  "cross_publication_check": {
+    "comparison_source": "Government of Georgia, Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle), submitted 2025-04-01",
+    "comparison_url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
+    "fields_compared": [
+      "groundwater monitoring points",
+      "reported 2024 laboratory sample total",
+      "chemical analysis/sample count",
+      "microbiological analysis/sample count",
+      "heavy-metal analysis/sample count",
+      "petroleum-product analysis/sample count"
+    ],
+    "agreement": "reported_values_match",
+    "independent_measurement_audit": false,
+    "resolves_72_vs_66_plus_8": false,
+    "note": "The two publications are within the same government/agency reporting chain. Agreement is a cross-publication consistency check, not independent field or laboratory verification."
+  },
+  "guardrails": [
+    "The 72 monitoring points are retained as the report's stated groundwater point count; the separate 66-well and 8-spring figures in the UNECE-hosted self-report remain unreconciled because disjointness and shared scope are not stated.",
+    "The 394 reported laboratory samples and the four category counts are transcribed as reported; category exclusivity and unique physical-sample semantics are not established.",
+    "The category sum of 394 is an arithmetic check only; it does not authorize category percentages or a claim that the categories are mutually exclusive.",
+    "The 42 nitrate field-study points are not 42 confirmed positive detections; no positive-point numerator or nitrate prevalence is available.",
+    "Two automatic stations added during 2024 are not the total number of automatic stations.",
+    "Surface water, groundwater and Black Sea coastal water are distinct matrices and their points, stations and sample denominators must not be pooled.",
+    "The 2024 annual report is historical context and does not establish current 2026 conditions or completion of the 2021-2025 report's archive inspection."
+  ],
+  "privacy_boundary": "Public aggregate counts and source metadata only; no sample rows, station identifiers, exact coordinates, household data, personal information or restricted archive bytes are included."
+}
