@@ -36,6 +36,7 @@ jobs:
           test -f requirements-site.txt
           test -f requirements-test.txt
           test -f data/research.json
+          test -f tests/test_infra_artifact_cleanup_workflow.py
           test -f data/noema-009/glaas-2025-system-readiness.json
           test -f data/noema-009/glaas-2025-system-readiness.schema.json
           test -f noema_core/glaas_readiness.py
