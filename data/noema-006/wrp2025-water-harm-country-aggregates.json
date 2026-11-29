@@ -1,0 +1,1315 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-006",
+  "source": {
+    "dataset": "World Risk Poll 2025 (Wave 4)",
+    "repository": "https://github.com/lrfoundation/world_risk_poll_data",
+    "file": "WRP_2025/WRP_2025.csv",
+    "git_blob_sha1": "9b28c00bb0677da58551d90453b67f447f77e39d",
+    "bytes": 65728226,
+    "dataset_release_date": "2026-08-31",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Lloyd's Register Foundation, World Risk Poll Data (2025 wave), CC BY-SA 4.0"
+  },
+  "methodology": {
+    "variable": "WP22443",
+    "definition": "Personally harmed = code 1 plus code 3 (both personally and someone known)",
+    "denominator": "All respondents asked, including don't-know/refused; not-asked cases excluded",
+    "weight": "PROJWT population-projection weight; within-country estimates proportional to WGT",
+    "publisher_rounding": "Round code-1 and code-3 weighted percentages separately, half up, then sum",
+    "interpretation": "Self-reported serious harm in previous two years; not measured contamination or diagnosis"
+  },
+  "global": {
+    "respondents_n": 143459,
+    "water_question_base_n": 143459,
+    "code1_personally_pct": 7.106988,
+    "code3_both_pct": 5.850209,
+    "personally_harmed_pct_exact": 12.957198,
+    "personally_harmed_pct_lrf_rounded_sum": 13,
+    "know_someone_only_pct": 9.722437,
+    "no_harm_pct": 75.817029,
+    "dk_refused_pct": 1.503337
+  },
+  "country_rows": [
+    {
+      "iso3": "ALB",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 5.623687,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 4.870968,
+      "code3_both_pct": 0.752719
+    },
+    {
+      "iso3": "ARE",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 3.624477,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 2.378764,
+      "code3_both_pct": 1.245713
+    },
+    {
+      "iso3": "ARG",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.596894,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.919548,
+      "code3_both_pct": 1.677345
+    },
+    {
+      "iso3": "ARM",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 3.210768,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.334175,
+      "code3_both_pct": 1.876593
+    },
+    {
+      "iso3": "AUS",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.348306,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.399804,
+      "code3_both_pct": 0.948501
+    },
+    {
+      "iso3": "AUT",
+      "respondents_n": 1010,
+      "water_question_base_n": 1010,
+      "personally_harmed_pct_exact": 2.355164,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.537411,
+      "code3_both_pct": 0.817752
+    },
+    {
+      "iso3": "AZE",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.30757,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.24499,
+      "code3_both_pct": 2.06258
+    },
+    {
+      "iso3": "BEL",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 1.841895,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.709998,
+      "code3_both_pct": 1.131897
+    },
+    {
+      "iso3": "BEN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 10.446732,
+      "personally_harmed_pct_lrf_rounded_sum": 11,
+      "code1_personally_pct": 8.62086,
+      "code3_both_pct": 1.825872
+    },
+    {
+      "iso3": "BFA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 3.858269,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.310412,
+      "code3_both_pct": 1.547857
+    },
+    {
+      "iso3": "BGD",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 7.323693,
+      "personally_harmed_pct_lrf_rounded_sum": 7,
+      "code1_personally_pct": 4.387705,
+      "code3_both_pct": 2.935988
+    },
+    {
+      "iso3": "BGR",
+      "respondents_n": 1015,
+      "water_question_base_n": 1015,
+      "personally_harmed_pct_exact": 2.674941,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.600712,
+      "code3_both_pct": 1.074229
+    },
+    {
+      "iso3": "BHR",
+      "respondents_n": 1011,
+      "water_question_base_n": 1011,
+      "personally_harmed_pct_exact": 1.59306,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.9979,
+      "code3_both_pct": 0.59516
+    },
+    {
+      "iso3": "BIH",
+      "respondents_n": 1004,
+      "water_question_base_n": 1004,
+      "personally_harmed_pct_exact": 6.479069,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 1.241763,
+      "code3_both_pct": 5.237307
+    },
+    {
+      "iso3": "BOL",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 6.190191,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 4.412442,
+      "code3_both_pct": 1.77775
+    },
+    {
+      "iso3": "BRA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.531885,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.772145,
+      "code3_both_pct": 1.75974
+    },
+    {
+      "iso3": "BWA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.903626,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 3.61138,
+      "code3_both_pct": 1.292245
+    },
+    {
+      "iso3": "CAN",
+      "respondents_n": 1017,
+      "water_question_base_n": 1017,
+      "personally_harmed_pct_exact": 1.46139,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.820727,
+      "code3_both_pct": 0.640663
+    },
+    {
+      "iso3": "CHE",
+      "respondents_n": 1011,
+      "water_question_base_n": 1011,
+      "personally_harmed_pct_exact": 2.690373,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 2.413919,
+      "code3_both_pct": 0.276454
+    },
+    {
+      "iso3": "CHL",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 3.560904,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.578997,
+      "code3_both_pct": 0.981907
+    },
+    {
+      "iso3": "CHN",
+      "respondents_n": 3010,
+      "water_question_base_n": 3010,
+      "personally_harmed_pct_exact": 25.904272,
+      "personally_harmed_pct_lrf_rounded_sum": 25,
+      "code1_personally_pct": 8.443652,
+      "code3_both_pct": 17.46062
+    },
+    {
+      "iso3": "CIV",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 10.459794,
+      "personally_harmed_pct_lrf_rounded_sum": 11,
+      "code1_personally_pct": 5.628113,
+      "code3_both_pct": 4.831681
+    },
+    {
+      "iso3": "CMR",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 18.798153,
+      "personally_harmed_pct_lrf_rounded_sum": 18,
+      "code1_personally_pct": 11.464624,
+      "code3_both_pct": 7.333529
+    },
+    {
+      "iso3": "COD",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 18.485085,
+      "personally_harmed_pct_lrf_rounded_sum": 18,
+      "code1_personally_pct": 13.306916,
+      "code3_both_pct": 5.178169
+    },
+    {
+      "iso3": "COG",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 23.51168,
+      "personally_harmed_pct_lrf_rounded_sum": 23,
+      "code1_personally_pct": 17.356752,
+      "code3_both_pct": 6.154928
+    },
+    {
+      "iso3": "COL",
+      "respondents_n": 1003,
+      "water_question_base_n": 1003,
+      "personally_harmed_pct_exact": 5.581399,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 4.48436,
+      "code3_both_pct": 1.097038
+    },
+    {
+      "iso3": "COM",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 22.503835,
+      "personally_harmed_pct_lrf_rounded_sum": 23,
+      "code1_personally_pct": 15.614599,
+      "code3_both_pct": 6.889236
+    },
+    {
+      "iso3": "CRI",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.449628,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 1.331991,
+      "code3_both_pct": 0.117637
+    },
+    {
+      "iso3": "CYP",
+      "respondents_n": 1003,
+      "water_question_base_n": 1003,
+      "personally_harmed_pct_exact": 1.848638,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 1.170457,
+      "code3_both_pct": 0.67818
+    },
+    {
+      "iso3": "CZE",
+      "respondents_n": 1005,
+      "water_question_base_n": 1005,
+      "personally_harmed_pct_exact": 1.227194,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.912156,
+      "code3_both_pct": 0.315038
+    },
+    {
+      "iso3": "DEU",
+      "respondents_n": 1007,
+      "water_question_base_n": 1007,
+      "personally_harmed_pct_exact": 2.331301,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.590948,
+      "code3_both_pct": 0.740352
+    },
+    {
+      "iso3": "DNK",
+      "respondents_n": 1004,
+      "water_question_base_n": 1004,
+      "personally_harmed_pct_exact": 0.585182,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.585182,
+      "code3_both_pct": 0
+    },
+    {
+      "iso3": "DOM",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 8.390083,
+      "personally_harmed_pct_lrf_rounded_sum": 8,
+      "code1_personally_pct": 5.063579,
+      "code3_both_pct": 3.326504
+    },
+    {
+      "iso3": "DZA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 6.514882,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 4.349875,
+      "code3_both_pct": 2.165007
+    },
+    {
+      "iso3": "ECU",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.110449,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.631207,
+      "code3_both_pct": 1.479242
+    },
+    {
+      "iso3": "EGY",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 3.953867,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.047415,
+      "code3_both_pct": 1.906452
+    },
+    {
+      "iso3": "ESP",
+      "respondents_n": 1012,
+      "water_question_base_n": 1012,
+      "personally_harmed_pct_exact": 4.271444,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 3.489442,
+      "code3_both_pct": 0.782002
+    },
+    {
+      "iso3": "EST",
+      "respondents_n": 1011,
+      "water_question_base_n": 1011,
+      "personally_harmed_pct_exact": 3.245212,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.977062,
+      "code3_both_pct": 1.268151
+    },
+    {
+      "iso3": "ETH",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 9.699803,
+      "personally_harmed_pct_lrf_rounded_sum": 10,
+      "code1_personally_pct": 2.541325,
+      "code3_both_pct": 7.158478
+    },
+    {
+      "iso3": "FIN",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 0.631411,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.129283,
+      "code3_both_pct": 0.502128
+    },
+    {
+      "iso3": "FRA",
+      "respondents_n": 1007,
+      "water_question_base_n": 1007,
+      "personally_harmed_pct_exact": 6.3916,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 3.355079,
+      "code3_both_pct": 3.036521
+    },
+    {
+      "iso3": "GAB",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 22.334841,
+      "personally_harmed_pct_lrf_rounded_sum": 22,
+      "code1_personally_pct": 17.495645,
+      "code3_both_pct": 4.839196
+    },
+    {
+      "iso3": "GBR",
+      "respondents_n": 1006,
+      "water_question_base_n": 1006,
+      "personally_harmed_pct_exact": 4.50054,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.579777,
+      "code3_both_pct": 1.920764
+    },
+    {
+      "iso3": "GEO",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.771469,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.903466,
+      "code3_both_pct": 0.868003
+    },
+    {
+      "iso3": "GHA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 13.643604,
+      "personally_harmed_pct_lrf_rounded_sum": 14,
+      "code1_personally_pct": 8.651802,
+      "code3_both_pct": 4.991802
+    },
+    {
+      "iso3": "GIN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 10.339888,
+      "personally_harmed_pct_lrf_rounded_sum": 11,
+      "code1_personally_pct": 7.536838,
+      "code3_both_pct": 2.80305
+    },
+    {
+      "iso3": "GMB",
+      "respondents_n": 1008,
+      "water_question_base_n": 1008,
+      "personally_harmed_pct_exact": 8.806454,
+      "personally_harmed_pct_lrf_rounded_sum": 9,
+      "code1_personally_pct": 6.581332,
+      "code3_both_pct": 2.225122
+    },
+    {
+      "iso3": "GRC",
+      "respondents_n": 1006,
+      "water_question_base_n": 1006,
+      "personally_harmed_pct_exact": 3.888816,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.394288,
+      "code3_both_pct": 2.494528
+    },
+    {
+      "iso3": "GTM",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 8.781037,
+      "personally_harmed_pct_lrf_rounded_sum": 9,
+      "code1_personally_pct": 6.174692,
+      "code3_both_pct": 2.606345
+    },
+    {
+      "iso3": "HKG",
+      "respondents_n": 1004,
+      "water_question_base_n": 1004,
+      "personally_harmed_pct_exact": 1.43571,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.648472,
+      "code3_both_pct": 0.787238
+    },
+    {
+      "iso3": "HND",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 6.332036,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 5.237665,
+      "code3_both_pct": 1.094371
+    },
+    {
+      "iso3": "HRV",
+      "respondents_n": 1007,
+      "water_question_base_n": 1007,
+      "personally_harmed_pct_exact": 4.021366,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 0.905561,
+      "code3_both_pct": 3.115805
+    },
+    {
+      "iso3": "HUN",
+      "respondents_n": 1006,
+      "water_question_base_n": 1006,
+      "personally_harmed_pct_exact": 2.290705,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.524578,
+      "code3_both_pct": 0.766127
+    },
+    {
+      "iso3": "IDN",
+      "respondents_n": 1053,
+      "water_question_base_n": 1053,
+      "personally_harmed_pct_exact": 4.526854,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.757241,
+      "code3_both_pct": 1.769613
+    },
+    {
+      "iso3": "IND",
+      "respondents_n": 3058,
+      "water_question_base_n": 3058,
+      "personally_harmed_pct_exact": 19.968602,
+      "personally_harmed_pct_lrf_rounded_sum": 20,
+      "code1_personally_pct": 16.300247,
+      "code3_both_pct": 3.668355
+    },
+    {
+      "iso3": "IRL",
+      "respondents_n": 1009,
+      "water_question_base_n": 1009,
+      "personally_harmed_pct_exact": 4.099084,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 3.611943,
+      "code3_both_pct": 0.487141
+    },
+    {
+      "iso3": "IRQ",
+      "respondents_n": 1033,
+      "water_question_base_n": 1033,
+      "personally_harmed_pct_exact": 9.674526,
+      "personally_harmed_pct_lrf_rounded_sum": 10,
+      "code1_personally_pct": 6.149362,
+      "code3_both_pct": 3.525165
+    },
+    {
+      "iso3": "ISL",
+      "respondents_n": 500,
+      "water_question_base_n": 500,
+      "personally_harmed_pct_exact": 0.126909,
+      "personally_harmed_pct_lrf_rounded_sum": 0,
+      "code1_personally_pct": 0,
+      "code3_both_pct": 0.126909
+    },
+    {
+      "iso3": "ISR",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 2.638757,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 1.228676,
+      "code3_both_pct": 1.410081
+    },
+    {
+      "iso3": "ITA",
+      "respondents_n": 1008,
+      "water_question_base_n": 1008,
+      "personally_harmed_pct_exact": 4.034505,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 3.471237,
+      "code3_both_pct": 0.563268
+    },
+    {
+      "iso3": "JAM",
+      "respondents_n": 500,
+      "water_question_base_n": 500,
+      "personally_harmed_pct_exact": 7.39564,
+      "personally_harmed_pct_lrf_rounded_sum": 7,
+      "code1_personally_pct": 5.448019,
+      "code3_both_pct": 1.947621
+    },
+    {
+      "iso3": "JOR",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 5.011151,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 3.625077,
+      "code3_both_pct": 1.386073
+    },
+    {
+      "iso3": "JPN",
+      "respondents_n": 1006,
+      "water_question_base_n": 1006,
+      "personally_harmed_pct_exact": 0.89119,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.797565,
+      "code3_both_pct": 0.093624
+    },
+    {
+      "iso3": "KAZ",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.68901,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.196343,
+      "code3_both_pct": 2.492667
+    },
+    {
+      "iso3": "KEN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 12.65737,
+      "personally_harmed_pct_lrf_rounded_sum": 13,
+      "code1_personally_pct": 8.525969,
+      "code3_both_pct": 4.1314
+    },
+    {
+      "iso3": "KGZ",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.966976,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.710757,
+      "code3_both_pct": 1.256219
+    },
+    {
+      "iso3": "KHM",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.535555,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 1.178106,
+      "code3_both_pct": 0.357449
+    },
+    {
+      "iso3": "KOR",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 1.283714,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.748705,
+      "code3_both_pct": 0.535009
+    },
+    {
+      "iso3": "KWT",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.530707,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.876706,
+      "code3_both_pct": 0.654001
+    },
+    {
+      "iso3": "LAO",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.86705,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 3.159563,
+      "code3_both_pct": 1.707487
+    },
+    {
+      "iso3": "LBN",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 4.202731,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.259497,
+      "code3_both_pct": 1.943234
+    },
+    {
+      "iso3": "LBR",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 18.608961,
+      "personally_harmed_pct_lrf_rounded_sum": 19,
+      "code1_personally_pct": 9.63662,
+      "code3_both_pct": 8.972341
+    },
+    {
+      "iso3": "LBY",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 6.122553,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 3.06793,
+      "code3_both_pct": 3.054623
+    },
+    {
+      "iso3": "LKA",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 5.628232,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 3.051069,
+      "code3_both_pct": 2.577163
+    },
+    {
+      "iso3": "LSO",
+      "respondents_n": 1005,
+      "water_question_base_n": 1005,
+      "personally_harmed_pct_exact": 11.206848,
+      "personally_harmed_pct_lrf_rounded_sum": 12,
+      "code1_personally_pct": 8.617086,
+      "code3_both_pct": 2.589762
+    },
+    {
+      "iso3": "LTU",
+      "respondents_n": 1022,
+      "water_question_base_n": 1022,
+      "personally_harmed_pct_exact": 1.260026,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 1.081581,
+      "code3_both_pct": 0.178446
+    },
+    {
+      "iso3": "LUX",
+      "respondents_n": 1008,
+      "water_question_base_n": 1008,
+      "personally_harmed_pct_exact": 4.57476,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.630495,
+      "code3_both_pct": 1.944265
+    },
+    {
+      "iso3": "LVA",
+      "respondents_n": 1012,
+      "water_question_base_n": 1012,
+      "personally_harmed_pct_exact": 1.049807,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.668207,
+      "code3_both_pct": 0.3816
+    },
+    {
+      "iso3": "MAR",
+      "respondents_n": 1007,
+      "water_question_base_n": 1007,
+      "personally_harmed_pct_exact": 5.889241,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 4.401048,
+      "code3_both_pct": 1.488193
+    },
+    {
+      "iso3": "MDA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.117248,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 3.435009,
+      "code3_both_pct": 0.682239
+    },
+    {
+      "iso3": "MDG",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 17.311236,
+      "personally_harmed_pct_lrf_rounded_sum": 18,
+      "code1_personally_pct": 12.563685,
+      "code3_both_pct": 4.747551
+    },
+    {
+      "iso3": "MEX",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 3.964803,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.74616,
+      "code3_both_pct": 1.218642
+    },
+    {
+      "iso3": "MKD",
+      "respondents_n": 1006,
+      "water_question_base_n": 1006,
+      "personally_harmed_pct_exact": 4.571194,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 1.976917,
+      "code3_both_pct": 2.594277
+    },
+    {
+      "iso3": "MLI",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 7.359176,
+      "personally_harmed_pct_lrf_rounded_sum": 7,
+      "code1_personally_pct": 5.004741,
+      "code3_both_pct": 2.354435
+    },
+    {
+      "iso3": "MLT",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.850941,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.733916,
+      "code3_both_pct": 1.117026
+    },
+    {
+      "iso3": "MMR",
+      "respondents_n": 1003,
+      "water_question_base_n": 1003,
+      "personally_harmed_pct_exact": 4.762054,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 1.806529,
+      "code3_both_pct": 2.955525
+    },
+    {
+      "iso3": "MNE",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.562853,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.751127,
+      "code3_both_pct": 1.811725
+    },
+    {
+      "iso3": "MNG",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.293651,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.827367,
+      "code3_both_pct": 1.466284
+    },
+    {
+      "iso3": "MOZ",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 20.09879,
+      "personally_harmed_pct_lrf_rounded_sum": 21,
+      "code1_personally_pct": 14.527478,
+      "code3_both_pct": 5.571312
+    },
+    {
+      "iso3": "MRT",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 21.709085,
+      "personally_harmed_pct_lrf_rounded_sum": 22,
+      "code1_personally_pct": 10.890134,
+      "code3_both_pct": 10.818951
+    },
+    {
+      "iso3": "MUS",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 6.773494,
+      "personally_harmed_pct_lrf_rounded_sum": 7,
+      "code1_personally_pct": 3.882575,
+      "code3_both_pct": 2.890918
+    },
+    {
+      "iso3": "MWI",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 15.421453,
+      "personally_harmed_pct_lrf_rounded_sum": 15,
+      "code1_personally_pct": 9.2887,
+      "code3_both_pct": 6.132752
+    },
+    {
+      "iso3": "MYS",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.880735,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.646833,
+      "code3_both_pct": 1.233903
+    },
+    {
+      "iso3": "NAM",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 6.04354,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 2.971277,
+      "code3_both_pct": 3.072263
+    },
+    {
+      "iso3": "NER",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 13.099526,
+      "personally_harmed_pct_lrf_rounded_sum": 13,
+      "code1_personally_pct": 7.9737,
+      "code3_both_pct": 5.125826
+    },
+    {
+      "iso3": "NGA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 16.931352,
+      "personally_harmed_pct_lrf_rounded_sum": 17,
+      "code1_personally_pct": 7.775148,
+      "code3_both_pct": 9.156204
+    },
+    {
+      "iso3": "NLD",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 1.733524,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.396602,
+      "code3_both_pct": 1.336922
+    },
+    {
+      "iso3": "NOR",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 1.739025,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.714429,
+      "code3_both_pct": 1.024596
+    },
+    {
+      "iso3": "NPL",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 3.330874,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.881435,
+      "code3_both_pct": 1.449439
+    },
+    {
+      "iso3": "NZL",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.486308,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 1.419177,
+      "code3_both_pct": 1.067131
+    },
+    {
+      "iso3": "OMN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 5.878064,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 2.685469,
+      "code3_both_pct": 3.192595
+    },
+    {
+      "iso3": "PAK",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 8.049502,
+      "personally_harmed_pct_lrf_rounded_sum": 8,
+      "code1_personally_pct": 4.66051,
+      "code3_both_pct": 3.388992
+    },
+    {
+      "iso3": "PAN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 8.185943,
+      "personally_harmed_pct_lrf_rounded_sum": 9,
+      "code1_personally_pct": 5.666413,
+      "code3_both_pct": 2.519531
+    },
+    {
+      "iso3": "PER",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 6.588693,
+      "personally_harmed_pct_lrf_rounded_sum": 7,
+      "code1_personally_pct": 5.518754,
+      "code3_both_pct": 1.069939
+    },
+    {
+      "iso3": "PHL",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 28.514415,
+      "personally_harmed_pct_lrf_rounded_sum": 28,
+      "code1_personally_pct": 17.041812,
+      "code3_both_pct": 11.472604
+    },
+    {
+      "iso3": "POL",
+      "respondents_n": 1005,
+      "water_question_base_n": 1005,
+      "personally_harmed_pct_exact": 2.472813,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 0.733569,
+      "code3_both_pct": 1.739243
+    },
+    {
+      "iso3": "PRT",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 1.330601,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.894401,
+      "code3_both_pct": 0.436199
+    },
+    {
+      "iso3": "PRY",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.980536,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.226508,
+      "code3_both_pct": 2.754029
+    },
+    {
+      "iso3": "PSE",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 5.946338,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 3.109356,
+      "code3_both_pct": 2.836982
+    },
+    {
+      "iso3": "ROU",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.733139,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 1.119698,
+      "code3_both_pct": 0.613441
+    },
+    {
+      "iso3": "RUS",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.34009,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.09097,
+      "code3_both_pct": 2.24912
+    },
+    {
+      "iso3": "SAU",
+      "respondents_n": 1018,
+      "water_question_base_n": 1018,
+      "personally_harmed_pct_exact": 0.660441,
+      "personally_harmed_pct_lrf_rounded_sum": 0,
+      "code1_personally_pct": 0.22181,
+      "code3_both_pct": 0.438631
+    },
+    {
+      "iso3": "SEN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 8.422254,
+      "personally_harmed_pct_lrf_rounded_sum": 8,
+      "code1_personally_pct": 5.20119,
+      "code3_both_pct": 3.221064
+    },
+    {
+      "iso3": "SGP",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 4.482866,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 2.329127,
+      "code3_both_pct": 2.153739
+    },
+    {
+      "iso3": "SLE",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 19.333198,
+      "personally_harmed_pct_lrf_rounded_sum": 19,
+      "code1_personally_pct": 15.417064,
+      "code3_both_pct": 3.916134
+    },
+    {
+      "iso3": "SLV",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 5.628531,
+      "personally_harmed_pct_lrf_rounded_sum": 6,
+      "code1_personally_pct": 4.590822,
+      "code3_both_pct": 1.03771
+    },
+    {
+      "iso3": "SOM",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 32.660284,
+      "personally_harmed_pct_lrf_rounded_sum": 32,
+      "code1_personally_pct": 21.391234,
+      "code3_both_pct": 11.269049
+    },
+    {
+      "iso3": "SRB",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.208157,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.724029,
+      "code3_both_pct": 0.484128
+    },
+    {
+      "iso3": "SVK",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 5.679255,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 1.228158,
+      "code3_both_pct": 4.451098
+    },
+    {
+      "iso3": "SVN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.632734,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.438761,
+      "code3_both_pct": 1.193973
+    },
+    {
+      "iso3": "SWE",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 0.937838,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.425445,
+      "code3_both_pct": 0.512393
+    },
+    {
+      "iso3": "TCD",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 36.703709,
+      "personally_harmed_pct_lrf_rounded_sum": 37,
+      "code1_personally_pct": 18.655459,
+      "code3_both_pct": 18.04825
+    },
+    {
+      "iso3": "TGO",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 8.123942,
+      "personally_harmed_pct_lrf_rounded_sum": 8,
+      "code1_personally_pct": 1.967604,
+      "code3_both_pct": 6.156338
+    },
+    {
+      "iso3": "THA",
+      "respondents_n": 1002,
+      "water_question_base_n": 1002,
+      "personally_harmed_pct_exact": 2.148197,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 1.445044,
+      "code3_both_pct": 0.703153
+    },
+    {
+      "iso3": "TJK",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.258584,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 0.523381,
+      "code3_both_pct": 0.735203
+    },
+    {
+      "iso3": "TUN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 5.108557,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 3.652637,
+      "code3_both_pct": 1.45592
+    },
+    {
+      "iso3": "TUR",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 2.289942,
+      "personally_harmed_pct_lrf_rounded_sum": 2,
+      "code1_personally_pct": 1.249538,
+      "code3_both_pct": 1.040404
+    },
+    {
+      "iso3": "TWN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 0.782187,
+      "personally_harmed_pct_lrf_rounded_sum": 0,
+      "code1_personally_pct": 0.384191,
+      "code3_both_pct": 0.397996
+    },
+    {
+      "iso3": "TZA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.44635,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 3.025639,
+      "code3_both_pct": 1.42071
+    },
+    {
+      "iso3": "UGA",
+      "respondents_n": 1004,
+      "water_question_base_n": 1004,
+      "personally_harmed_pct_exact": 14.992533,
+      "personally_harmed_pct_lrf_rounded_sum": 15,
+      "code1_personally_pct": 9.859597,
+      "code3_both_pct": 5.132937
+    },
+    {
+      "iso3": "UKR",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 5.073958,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 1.817792,
+      "code3_both_pct": 3.256166
+    },
+    {
+      "iso3": "URY",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 3.11967,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 1.705909,
+      "code3_both_pct": 1.413761
+    },
+    {
+      "iso3": "USA",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.163811,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.723648,
+      "code3_both_pct": 0.440163
+    },
+    {
+      "iso3": "UZB",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 1.003524,
+      "personally_harmed_pct_lrf_rounded_sum": 1,
+      "code1_personally_pct": 0.87607,
+      "code3_both_pct": 0.127454
+    },
+    {
+      "iso3": "VEN",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.636882,
+      "personally_harmed_pct_lrf_rounded_sum": 5,
+      "code1_personally_pct": 2.778911,
+      "code3_both_pct": 1.857971
+    },
+    {
+      "iso3": "VNM",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 4.192944,
+      "personally_harmed_pct_lrf_rounded_sum": 4,
+      "code1_personally_pct": 0.96174,
+      "code3_both_pct": 3.231204
+    },
+    {
+      "iso3": "XKX",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 3.235533,
+      "personally_harmed_pct_lrf_rounded_sum": 3,
+      "code1_personally_pct": 2.251447,
+      "code3_both_pct": 0.984086
+    },
+    {
+      "iso3": "ZAF",
+      "respondents_n": 1003,
+      "water_question_base_n": 1003,
+      "personally_harmed_pct_exact": 10.413655,
+      "personally_harmed_pct_lrf_rounded_sum": 11,
+      "code1_personally_pct": 7.512168,
+      "code3_both_pct": 2.901487
+    },
+    {
+      "iso3": "ZMB",
+      "respondents_n": 1001,
+      "water_question_base_n": 1001,
+      "personally_harmed_pct_exact": 20.683311,
+      "personally_harmed_pct_lrf_rounded_sum": 21,
+      "code1_personally_pct": 13.734114,
+      "code3_both_pct": 6.949197
+    },
+    {
+      "iso3": "ZWE",
+      "respondents_n": 1000,
+      "water_question_base_n": 1000,
+      "personally_harmed_pct_exact": 13.71445,
+      "personally_harmed_pct_lrf_rounded_sum": 13,
+      "code1_personally_pct": 5.401616,
+      "code3_both_pct": 8.312834
+    }
+  ],
+  "country_set_git_blob_sha1": "02cb19e4f3edf7eb8993687eee7f175fd64f31c2",
+  "limitations": [
+    "Self-reported survey measure, not laboratory drinking-water quality or regulatory compliance.",
+    "Question does not identify a source, contaminant, exposure pathway or diagnosis.",
+    "No design-based confidence intervals computed; country estimates are descriptive only.",
+    "Do not use as an operational potability decision or public-health alert threshold.",
+    "Only aggregate estimates are stored; no respondent-level microdata or identifiers are committed."
+  ],
+  "cross_format_validation": {
+    "reference_parquet_git_blob_sha1": "3e785688e067ded5fdfbe9b50721023ecea87826",
+    "reference_parquet_sha256": "07b4632826e13ec1975ec977b0e057b528547c6f7805c0838abc1586b78da56b",
+    "reference_parquet_exact_pct": 12.957197561903236,
+    "csv_exact_pct_rounded_6": 12.957198,
+    "matches_at_6dp": true,
+    "publisher_rounded_sum_pct": 13
+  },
+  "privacy": {
+    "raw_microdata_committed": false,
+    "respondent_ids_committed": false
+  }
+}

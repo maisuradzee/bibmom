@@ -80,3 +80,22 @@ NOEMA-მ LRF-ის საჯარო WRP 2025 Parquet მონაცემ�
 - Aggregate artifact ID 15221271518; ZIP SHA-256 1bbfe95a666eb31930763f487fd1959ab320e43061980b4c8cbae82549be60be; JSON SHA-256 be009bee5bec7a2d2600c7f14a73f16dd1fba27eaba7855b7321d3c35a4bf53f.
 - Main Quality CI-ის პირველი მცდელობა მხოლოდ draft-ის პირველი სათაურის ფორმატზე შეჩერდა; corrected record იწყება NOEMA-2026-006 სათაურით და ახალი PR-ში ხელახლა მოწმდება.
 - სტატუსი: preliminary; დამოუკიდებელი გარე რეცენზია დასრულებული არ არის.
+
+
+## Run84 cross-format extension — country-level CSV aggregates
+
+The same WRP 2025 Wave 4 release was also processed from its CSV representation, pinned to repository commit f2b810c3c4333de6347ad2c9eade3c48ae17be4c. The CSV Git blob is 9b28c00bb0677da58551d90453b67f447f77e39d (65,728,226 UTF-8 bytes). This is a second file-format path for the existing NOEMA-2026-006 study, not a new research item.
+
+### REPRODUCED RESULT
+
+- CSV global personally-harmed share (code 1 + code 3): 12.957198% at six decimals.
+- Existing pinned Parquet result: 12.957197561903236%, which also rounds to 12.957198% at six decimals.
+- Both formats reproduce the publisher's separately rounded code-1 + code-3 sum: 13%.
+- 140 country-level aggregate rows were generated from the CSV using PROJWT.
+- Georgia: n=1,000; exact weighted personal-harm share 2.771469%; publisher category-rounded sum 3%.
+
+This is a cross-format consistency check of the same survey, not an independent sample or a new national water-quality survey. The country estimates are descriptive and no design-based confidence intervals were calculated.
+
+### Evidence boundary
+
+WP22443 remains self-reported serious harm in the prior two years. The country rows do not identify a contaminant, water source, exposure pathway, clinical diagnosis, regulatory breach or potability status. They cannot replace NEA/NFA laboratory data and must not be used as an operational alert threshold. Only aggregate country rows are committed; respondent-level microdata and identifiers remain excluded. The CSV source is CC BY-SA 4.0 and its attribution/share-alike conditions are recorded in the aggregate artifact.

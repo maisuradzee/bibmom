@@ -86,5 +86,25 @@ class AquaSignalWrp2025WaterHarmTests(unittest.TestCase):
                 derive_aggregates(columns)
 
 
+    def test_csv_country_extension_matches_pinned_parquet_result(self):
+        country_path = ROOT / "data/noema-006/wrp2025-water-harm-country-aggregates.json"
+        schema_path = ROOT / "data/noema-006/wrp2025-water-harm-country-aggregates.schema.json"
+        country = json.loads(country_path.read_text(encoding="utf-8"))
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(country))
+        self.assertEqual(errors, [])
+        self.assertEqual(country["study_id"], "NOEMA-2026-006")
+        self.assertEqual(country["source"]["git_blob_sha1"], "9b28c00bb0677da58551d90453b67f447f77e39d")
+        self.assertEqual(country["source"]["bytes"], 65728226)
+        self.assertEqual(len(country["country_rows"]), 140)
+        self.assertTrue(country["cross_format_validation"]["matches_at_6dp"])
+        self.assertEqual(country["cross_format_validation"]["publisher_rounded_sum_pct"], 13)
+        self.assertFalse(country["privacy"]["raw_microdata_committed"])
+        geo = next(row for row in country["country_rows"] if row["iso3"] == "GEO")
+        self.assertEqual(geo["respondents_n"], 1000)
+        self.assertAlmostEqual(geo["personally_harmed_pct_exact"], 2.771469)
+        self.assertEqual(geo["personally_harmed_pct_lrf_rounded_sum"], 3)
+
 if __name__ == "__main__":
     unittest.main()

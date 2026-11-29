@@ -1,0 +1,69 @@
+name: AquaSignal WRP 2025 CSV cross-format reproduction
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/research/reproduce_wrp2025_aggregates.py"
+      - "tests/test_wrp2025_aggregate_reproduction.py"
+      - "data/noema-006/wrp2025-water-harm-country-aggregates.json"
+      - "data/noema-007/wrp2025-warning-action-aggregates.json"
+      - "research/preprints/NOEMA-2026-006-aquasignal-wrp2025-water-harm-reproduction.md"
+      - "data/research-portfolio.json"
+      - ".github/workflows/aquasignal-wrp2025-csv-reproduction.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/research/reproduce_wrp2025_aggregates.py"
+      - "tests/test_wrp2025_aggregate_reproduction.py"
+      - "data/noema-006/wrp2025-water-harm-country-aggregates.json"
+      - "data/noema-007/wrp2025-warning-action-aggregates.json"
+      - "research/preprints/NOEMA-2026-006-aquasignal-wrp2025-water-harm-reproduction.md"
+      - "data/research-portfolio.json"
+      - ".github/workflows/aquasignal-wrp2025-csv-reproduction.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aquasignal-wrp2025-csv-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Download pinned public WRP 2025 CSV
+        run: |
+          curl --fail --location --silent --show-error \
+            --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 240 \
+            "https://raw.githubusercontent.com/lrfoundation/world_risk_poll_data/f2b810c3c4333de6347ad2c9eade3c48ae17be4c/WRP_2025/WRP_2025.csv" \
+            --output "$RUNNER_TEMP/WRP_2025.csv"
+      - name: Reproduce warning/action and drinking-water harm aggregates
+        run: |
+          python scripts/research/reproduce_wrp2025_aggregates.py \
+            --input "$RUNNER_TEMP/WRP_2025.csv" \
+            --warning-output "$RUNNER_TEMP/warning-action.json" \
+            --water-output "$RUNNER_TEMP/water-harm.json"
+          python - "$RUNNER_TEMP/warning-action.json" "$RUNNER_TEMP/water-harm.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          expected_warning = json.loads(Path("data/noema-007/wrp2025-warning-action-aggregates.json").read_text(encoding="utf-8"))
+          expected_water = json.loads(Path("data/noema-006/wrp2025-water-harm-country-aggregates.json").read_text(encoding="utf-8"))
+          actual_warning = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          actual_water = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          if actual_warning != expected_warning:
+              raise SystemExit("WRP 2025 warning/action CSV aggregates differ from the frozen NOEMA-007 snapshot")
+          if actual_water != expected_water:
+              raise SystemExit("WRP 2025 water-harm CSV aggregates differ from the frozen AquaSignal snapshot")
+          if actual_water["study_id"] != "NOEMA-2026-006":
+              raise SystemExit("WRP 2025 water-harm output is assigned to the wrong study ID")
+          print("WRP 2025 pinned CSV reproduces both frozen aggregate snapshots exactly")
+          PY
+      - name: Run WRP aggregate contract tests
+        run: python -m unittest discover -s tests -p 'test_wrp2025_aggregate_reproduction.py' -v
