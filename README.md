@@ -1,5 +1,31 @@
 ## Latest research run — 2026-11-30
 
+**Run105** advanced NOEMA through three independent research/engineering cycles and a final live governance/deployment read-back.
+
+- **NOEMA-007 / NOEMA-2026-073 — Georgia public warning app:** reviewed NEA's 2026-11-16 meteo.gov.ge announcement, Google Play and Apple listings, the Agency privacy notice, UNDP's undated SartMet/SmartAlert project wording and the 2026 UNDRR/WMO MHEWS report. Android and iOS developer privacy disclosures differ in scope from each other and the Agency notice; this is a clarification requirement, not proof of unlawful processing or an incident. App downloads/ratings do not measure alert delivery, human receipt, accessibility or protective action. No app binary, user data, network capture or field outcome was collected.
+- **NOEMA-005 / NOEMA-2026-074:** audited the existing native C/OpenMP 40×64-bit signed exact accumulator. For the current driver (repeat-count ≤10^12; three values per repeat), N<2^42 and any finite-binary64 absolute sum on the 2^-1074 lattice is <2^2140, versus signed positive limit 2^2559: at least 419 bits of headroom. The current ±2^53/1 fixture is <2^95. This is a static integer proof, not a C compilation, CPU benchmark or bare-metal result. The Run104 Python arbitrary-precision prototype is a separate implementation.
+- **INFRA-001:** current Main is `fe14700adc022dcec0cedbc31ab5585c1ab1a978`. Direct branch metadata reports `protected=false`, required checks enforcement `off`, and 0 repository rulesets. PR #429 remains diverged, 14 ahead / 478 behind, 8 changed files, `mergeable=false`, 0 submitted review objects. Keep it open and unmerged.
+- **AquaSignal / NOEMA-2026-006:** the 2027 water-monitoring-plan submission deadline is **2026-12-01**. At the 2026-11-30 snapshot, submission, ministerial approval, public release, implementation and data access remain separately unverified. The 2021–2025 groundwater RAR bytes, SHA-256 and reuse terms were not obtained.
+- **NOEMA-009:** no new JMP input export, revision history, uncertainty series or compatible Georgian wastewater/fecal-sludge series was obtained; the Run103 estimate comparison is not promoted to a causal result.
+
+**Merged PRs:** [#491 — INFRA-001 final governance read-back](https://github.com/maisuradzee/bibmom/pull/491) (`bea0eb46e3cc2a650bec27aad40e896cd4a076de`); [#492 — revert accidental direct-main file addition](https://github.com/maisuradzee/bibmom/pull/492) (`7a2787dc28606a2b42ef290a7aa80d1734bbcc41`); [#494 — NOEMA-007 meteo.gov.ge evidence](https://github.com/maisuradzee/bibmom/pull/494) (`74ac6e7cb5a12f00271c66a225adc542e1d3ef45`); [#495 — NOEMA-005 native accumulator range proof](https://github.com/maisuradzee/bibmom/pull/495) (`fe14700adc022dcec0cedbc31ab5585c1ab1a978`). PRs #490 and #493 were closed as superseded; their branches/commits remain available.
+
+**Portfolio:** five active streams; **64 Preliminary / 0 Published**.
+
+**Exact Main before status-sync PR #496:** `fe14700adc022dcec0cedbc31ab5585c1ab1a978`.
+
+**Exact-Main verification:** Quality CI [46323628781](https://github.com/maisuradzee/bibmom/actions/runs/46323628781) passed **1,553 tests with 1 optional MPFR skip**; WRP cross-format reproduction [46323629006](https://github.com/maisuradzee/bibmom/actions/runs/46323629006) passed; GitHub Pages build+deploy [46323628751](https://github.com/maisuradzee/bibmom/actions/runs/46323628751) succeeded on the exact SHA above.
+
+**Governance correction:** one NOEMA-073 preprint file was accidentally added directly to Main in commit `7fd822dfd968ca61784f116e5389b74187ee074d` after a branch argument was omitted. It was immediately reverted through PR #492 and reintroduced through PR #494. The accidental commit remains in Git history but its tree change was reverted; no secrets, personal data or private datasets were involved.
+
+Full audit: [Run105](docs/run-audits/2026-11-30-run-105.md).  
+NOEMA-007: [NOEMA-2026-073](research/preprints/NOEMA-2026-073-nea-meteo-app-accessibility-privacy-evidence-2026-11-30.md).  
+NOEMA-005: [NOEMA-2026-074](research/preprints/NOEMA-2026-074-noema005-native-accumulator-range-proof-2026-11-30.md).  
+Governance: [INFRA-001 Run105](docs/run-audits/2026-11-30-run-105-infra001-governance-readback.md).  
+Live portal: [NOEMA Research Portal](https://maisuradzee.github.io/bibmom/).
+
+## Run104 archive — 2026-11-30
+
 **Run104** advanced AquaSignal, NOEMA-005 and INFRA-001 in three separate research branches and PRs.
 
 - **AquaSignal / NOEMA-2026-071:** Government Decree №447/2026 Article 3(2)(a) requires the annual State Water Resources Monitoring Plan to be submitted to the Minister by 1 December. The 2027 plan deadline is **2026-12-01**. At the 2026-11-30 snapshot, submission, ministerial approval, public release, implementation and data access are each **unverified**. Missing public evidence is not treated as non-submission. The decree Annex DOCX was not retrievable; annex-specific parameters and frequencies are not encoded.
