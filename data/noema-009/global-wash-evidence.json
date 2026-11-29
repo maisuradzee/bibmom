@@ -35,7 +35,7 @@
       "source_type": "official_indicator_report",
       "accessed_at": "2026-11-29",
       "license_status": "link_and_paraphrase_only",
-      "note": "Reports water-quality indicator country reporting increased from 72 countries in 2017 to 124 in 2023 while data gaps persist in poorer regions; country counts are not population coverage."
+      "note": "Reports 961 million people gaining safely managed drinking-water access between 2015 and 2024 (68% to 74% global coverage; rural 50% to 60%; urban 83% unchanged), 72 to 124 countries reporting water-quality indicator 6.3.2, around half of monitored water bodies with good ambient quality, and funding/community-engagement constraints. Country counts and monitored-water-body shares are not population coverage or proof of remediation."
     },
     {
       "id": "WHO-WASH-STRATEGY-2026-2035",
@@ -157,8 +157,8 @@
       "note": "The WHO/UNICEF JMP overview reports 2.2 billion people gained access to safely managed drinking water between 2000 and 2024."
     },
     {
-      "id": "WHO-RURAL-COVERAGE-2015-2024",
-      "source_id": "WHO-DRINKING-WATER-2026",
+      "id": "UNSD-RURAL-COVERAGE-2015-2024",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
       "indicator": "rural_safely_managed_drinking_water_coverage",
       "reference_period": "2015-2024",
       "value": 50,
@@ -167,11 +167,11 @@
       "population_scope": "rural_population",
       "denominator_definition": "rural population in each reference year",
       "estimate_type": "official_global_estimate",
-      "note": "The WHO fact sheet reports rural safely managed drinking-water coverage increased from 50% to 60% between 2015 and 2024."
+      "note": "The UN SDG 6 2026 report reports rural safely managed drinking-water coverage increased from 50% to 60% between 2015 and 2024."
     },
     {
-      "id": "WHO-URBAN-COVERAGE-2015-2024",
-      "source_id": "WHO-DRINKING-WATER-2026",
+      "id": "UNSD-URBAN-COVERAGE-2015-2024",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
       "indicator": "urban_safely_managed_drinking_water_coverage",
       "reference_period": "2015-2024",
       "value": 83,
@@ -180,7 +180,7 @@
       "population_scope": "urban_population",
       "denominator_definition": "urban population in each reference year",
       "estimate_type": "official_global_estimate",
-      "note": "The WHO fact sheet reports urban safely managed drinking-water coverage remained at 83% between 2015 and 2024."
+      "note": "The UN SDG 6 2026 report reports urban safely managed drinking-water coverage remained at 83% between 2015 and 2024."
     },
     {
       "id": "UNSD-WATER-QUALITY-REPORTING-2017-2023",
@@ -222,6 +222,80 @@
       "denominator_definition": "modelled population in 135 LMICs",
       "estimate_type": "geospatial_model",
       "note": "Paper reports approximately one in three; this is not comparable with WHO's 74% global 2024 estimate because population, year and method differ."
+    },
+    {
+      "id": "UNSD-SMDWS-GAIN-2015-2024",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
+      "indicator": "people_gaining_safely_managed_drinking_water",
+      "reference_period": "2015-2024",
+      "value": 961,
+      "unit": "million_people",
+      "population_scope": "global_population",
+      "denominator_definition": "global population gaining access between 2015 and 2024",
+      "estimate_type": "official_global_estimate",
+      "note": "The UN SDG 6 2026 report reports 961 million people gained access to safely managed drinking water between 2015 and 2024; this period is nested within the JMP 2000-2024 period."
+    },
+    {
+      "id": "UNSD-SMDWS-COVERAGE-2015-2024",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
+      "indicator": "global_safely_managed_drinking_water_coverage",
+      "reference_period": "2015-2024",
+      "value": 68,
+      "value_end": 74,
+      "unit": "percent_of_global_population",
+      "population_scope": "global_population",
+      "denominator_definition": "global population in each reference year",
+      "estimate_type": "official_global_estimate",
+      "note": "The UN SDG 6 2026 report reports global coverage increased from 68% to 74%."
+    },
+    {
+      "id": "UNSD-MONITORED-WATERBODIES-GOOD-QUALITY-2023",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
+      "indicator": "monitored_ambient_water_bodies_with_good_quality",
+      "reference_period": "2023",
+      "value": 50,
+      "unit": "approx_percent_of_monitored_water_bodies",
+      "population_scope": "monitored_water_bodies_in_reporting_countries",
+      "denominator_definition": "water bodies included in country-reported ambient water-quality monitoring",
+      "estimate_type": "official_global_estimate",
+      "note": "UN SDG 6 reports around half of monitored water bodies showed good ambient quality; this does not describe all global water bodies or drinking-water compliance."
+    },
+    {
+      "id": "UNSD-COUNTRIES-INSUFFICIENT-WATER-PLAN-REVENUE-2023",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
+      "indicator": "countries_reporting_insufficient_revenue_for_water_management_plans",
+      "reference_period": "2023",
+      "value": 85,
+      "unit": "percent_of_countries_reporting",
+      "population_scope": "countries_reporting_water_management_financing",
+      "denominator_definition": "countries surveyed on revenue adequacy for water-management plans",
+      "estimate_type": "administrative_reporting_count",
+      "note": "The report says 85% of countries report insufficient revenue to implement water-management plans."
+    },
+    {
+      "id": "UNSD-COUNTRIES-LOCAL-BASIN-FUNDING-GAP-2023",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
+      "indicator": "countries_lacking_adequate_local_and_basin_water_funding",
+      "reference_period": "2023",
+      "value": 70,
+      "unit": "percent_of_countries_reporting",
+      "population_scope": "countries_reporting_local_and_basin_water_financing",
+      "denominator_definition": "countries surveyed on local and basin funding adequacy",
+      "estimate_type": "administrative_reporting_count",
+      "note": "The report says around 70% of countries lack adequate funding at local and basin levels."
+    },
+    {
+      "id": "UNSD-COUNTRIES-HIGH-COMMUNITY-ENGAGEMENT-2023",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
+      "indicator": "countries_reporting_high_community_engagement",
+      "reference_period": "2023",
+      "value": 20,
+      "value_end": 30,
+      "unit": "percent_of_countries_reporting",
+      "population_scope": "countries_reporting_community_engagement",
+      "denominator_definition": "countries surveyed on community participation in water management",
+      "estimate_type": "administrative_reporting_count",
+      "note": "The report says only 20-30% of countries report high levels of community engagement."
     }
   ],
   "comparability_decisions": [
@@ -262,6 +336,24 @@
       "reasons": [
         "One measure counts countries reporting an indicator; the other is a population coverage estimate.",
         "Reporting availability does not establish monitoring quality, timeliness or corrective action."
+      ]
+    },
+    {
+      "left_indicator_id": "JMP-SMDWS-GAIN-2000-2024",
+      "right_indicator_id": "UNSD-SMDWS-GAIN-2015-2024",
+      "status": "NOT_ADDITIVE",
+      "reasons": [
+        "The 2015-2024 period is nested within the 2000-2024 period.",
+        "The two estimates describe overlapping people gaining access and must not be summed."
+      ]
+    },
+    {
+      "left_indicator_id": "UNSD-WATER-QUALITY-REPORTING-2017-2023",
+      "right_indicator_id": "UNSD-MONITORED-WATERBODIES-GOOD-QUALITY-2023",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "One is a country reporting count; the other is a share of monitored water bodies in reporting countries.",
+        "Neither metric establishes population exposure, drinking-water compliance or corrective action."
       ]
     }
   ],
