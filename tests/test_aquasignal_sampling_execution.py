@@ -45,6 +45,8 @@ class AquaSignalSamplingExecutionTests(unittest.TestCase):
                 denominator_basis="planned_samples",
                 matrix="drinking_water",
                 analyte="E. coli",
+                evidence_ref="opaque-synthetic-plan-only-001",
+                source_sha256="b" * 64,
             )
 
     def test_valid_analyte_and_matrix_specific_denominator_is_descriptive_only(self):
