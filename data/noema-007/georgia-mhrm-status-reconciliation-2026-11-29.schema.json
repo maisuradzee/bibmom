@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Georgia multi-hazard river-basin programme status reconciliation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "study_id", "parent_stream", "as_of", "geography", "programme", "basin_plan_status_observations", "system_readiness_observations", "status_crosswalk", "evidence_status", "sources", "limitations", "privacy"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "record_id": {"const": "NOEMA-2026-058-GEORGIA-MHRM-STATUS-2026-11-29"},
+    "study_id": {"const": "NOEMA-2026-058"},
+    "parent_stream": {"const": "NOEMA-2026-007"},
+    "as_of": {"const": "2026-11-29", "format": "date"},
+    "geography": {"const": "Georgia"},
+    "programme": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_basins", "hazards"],
+      "properties": {
+        "target_basins": {"const": 11},
+        "hazards": {"type": "array", "minItems": 7, "maxItems": 7, "uniqueItems": true, "items": {"enum": ["floods", "mudflows", "avalanches", "landslides", "droughts", "hail", "strong winds"]}}
+      }
+    },
+    "basin_plan_status_observations": {
+      "type": "array", "minItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_id", "publisher", "status", "count", "basins", "note"],
+        "properties": {
+          "source_id": {"type": "string"}, "publisher": {"type": "string"}, "status": {"type": "string"},
+          "count": {"type": "integer", "minimum": 0}, "basins": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "note": {"type": "string", "minLength": 40}, "project_period": {"type": "string"}
+        }
+      }
+    },
+    "system_readiness_observations": {"type": "object", "additionalProperties": true},
+    "status_crosswalk": {
+      "type": "object", "additionalProperties": false,
+      "required": ["basin_plans_approved", "basin_plans_publicly_published", "basin_plans_operational", "mhris_public_access_enabled", "forecast_skill_published", "end_to_end_warning_effectiveness_measured", "reason"],
+      "properties": {
+        "basin_plans_approved": {"type": ["boolean", "null"]},
+        "basin_plans_publicly_published": {"type": ["boolean", "null"]},
+        "basin_plans_operational": {"type": ["boolean", "null"]},
+        "mhris_public_access_enabled": {"type": ["boolean", "null"]},
+        "forecast_skill_published": {"type": ["boolean", "null"]},
+        "end_to_end_warning_effectiveness_measured": {"const": false},
+        "reason": {"type": "string", "minLength": 80}
+      }
+    },
+    "evidence_status": {
+      "type": "object", "additionalProperties": false,
+      "required": ["facts", "reproduced_result", "inference", "hypothesis", "untested_idea"],
+      "properties": {
+        "facts": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 30}},
+        "reproduced_result": {"type": "array", "maxItems": 0},
+        "inference": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 30}},
+        "hypothesis": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 30}},
+        "untested_idea": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 30}}
+      }
+    },
+    "sources": {
+      "type": "array", "minItems": 5, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "publisher", "title", "publication_date", "url", "accessed_at", "type", "note"],
+        "properties": {
+          "id": {"type": "string"}, "publisher": {"type": "string"}, "title": {"type": "string"},
+          "publication_date": {"type": "string"}, "url": {"type": "string", "format": "uri"},
+          "accessed_at": {"const": "2026-11-29", "format": "date"}, "type": {"type": "string"},
+          "note": {"type": "string", "minLength": 30}
+        }
+      }
+    },
+    "limitations": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 30}},
+    "privacy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["personal_data_included", "household_data_included", "exact_vulnerable_community_coordinates_included", "nonpublic_risk_scores_included", "private_operational_data_included"],
+      "properties": {
+        "personal_data_included": {"const": false}, "household_data_included": {"const": false},
+        "exact_vulnerable_community_coordinates_included": {"const": false}, "nonpublic_risk_scores_included": {"const": false},
+        "private_operational_data_included": {"const": false}
+      }
+    }
+  }
+}

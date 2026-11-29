@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-058-GEORGIA-MHRM-STATUS-2026-11-29",
+  "study_id": "NOEMA-2026-058",
+  "parent_stream": "NOEMA-2026-007",
+  "as_of": "2026-11-29",
+  "geography": "Georgia",
+  "programme": {
+    "target_basins": 11,
+    "hazards": ["floods", "mudflows", "avalanches", "landslides", "droughts", "hail", "strong winds"]
+  },
+  "basin_plan_status_observations": [
+    {
+      "source_id": "NEA-2025-10-06",
+      "publisher": "National Environmental Agency of Georgia",
+      "status": "reported_prepared",
+      "count": 4,
+      "basins": ["Supsa", "Natanebi", "Kintrishi", "Khobistskali"],
+      "note": "The NEA says these four basin plans had been prepared the previous year. The notice does not establish formal approval, public release or operational use."
+    },
+    {
+      "source_id": "UNDP-MHEWS-PROJECT-UNDATED",
+      "publisher": "United Nations Development Programme",
+      "status": "reported_initiated",
+      "count": 7,
+      "basins": ["remaining seven basins; names listed by NEA in 2026"],
+      "note": "The undated project page still describes development of the remaining seven plans as initiated and due for completion in 2026. Its page-level update date is not exposed, so this is retained as an older or undated status observation rather than treated as the latest state."
+    },
+    {
+      "source_id": "GEO-OUTLOOK-MHRM-2026-10",
+      "publisher": "GEO Outlook LLC",
+      "status": "reported_developed_by_project_partner",
+      "count": 7,
+      "basins": ["Rioni", "Enguri", "Adjaristskali", "Alazani", "Iori", "Khrami-Ktsia", "Mtkvari"],
+      "project_period": "2024-09 to 2026-10",
+      "note": "The project delivery/partner page lists the seven plans as developed and names Particip GmbH and GeoGraphic as partners. It is a project-result statement, not a government approval instrument or proof that plans are publicly available or operational. The Adjaristskali name is preserved as published and is not silently equated with NEA's Chorokhi-Acharistskali label."
+    },
+    {
+      "source_id": "NEA-2026-11-25",
+      "publisher": "National Environmental Agency of Georgia",
+      "status": "consultation_and_discussion_recorded",
+      "count": 7,
+      "basins": ["Alazani", "Iori", "Mtkvari", "Khrami-Ktsia", "Chorokhi-Acharistskali", "Enguri", "Rioni"],
+      "note": "The NEA reports a two-day consultation where stakeholders discussed the seven basin plans and institutional responsibilities. Consultation does not prove approval or operational implementation."
+    }
+  ],
+  "system_readiness_observations": {
+    "monitoring_stations": {
+      "planned": 154,
+      "in_place": 150,
+      "meteorological": 94,
+      "hydrometeorological": 43,
+      "agrometeorological": 13,
+      "operational_status": "not_fully_verified",
+      "source_id": "UNDP-MHEWS-PROJECT-UNDATED",
+      "note": "The UNDP page says 150 of 154 planned stations are in place. It does not provide a station-by-station commissioning or uptime list."
+    },
+    "multi_hazard_risk_information_system": {
+      "status": "reported_developed_and_deployed_at_EMS",
+      "basins_with_information_uploaded": 11,
+      "public_data_sharing_protocol": "still_to_be_agreed_per_undp_page",
+      "source_id": "UNDP-CLIMATE-DISASTER-PROJECT-UNDATED",
+      "note": "Internal deployment and uploaded basin information are reported; the same page says work with EMS to agree a data-sharing protocol is still planned before public access."
+    },
+    "forecasting": {
+      "platform": "Delft-FEWS",
+      "status": "reported_established",
+      "selected_basins": 11,
+      "coverage_note": "The UNDP page says the platform is established across 11 selected river basins; it does not publish forecast-skill scores, warning thresholds or end-user delivery rates.",
+      "source_id": "UNDP-CLIMATE-DISASTER-PROJECT-UNDATED"
+    },
+    "hazard_and_multi_hazard_mapping": {
+      "individual_hazard_maps": 7,
+      "multi_hazard_basins": 11,
+      "socioeconomic_vulnerability_assessment_basins": 11,
+      "source_id": "UNDP-CLIMATE-DISASTER-PROJECT-UNDATED",
+      "status": "reported_completed"
+    },
+    "municipal_emergency_plans": {
+      "developed": 11,
+      "officially_adopted": 6,
+      "not_yet_adopted_per_page": 5,
+      "source_id": "UNDP-MHEWS-PROJECT-UNDATED"
+    },
+    "community_based_climate_risk_management": {
+      "most_vulnerable_communities_identified": 100,
+      "planning_completed": 45,
+      "non_structural_measures_ongoing": 15,
+      "geographic_note": "The 45 planning communities and 15 implementation communities are described for Western Georgia; no exact community identifiers or coordinates are stored.",
+      "source_id": "UNDP-MHEWS-PROJECT-UNDATED"
+    },
+    "flood_protection_works": {
+      "locations": 15,
+      "works_finalized": 12,
+      "largest_gcf_site": "under_construction",
+      "other_unreported_statuses": 2,
+      "source_id": "UNDP-MHEWS-PROJECT-UNDATED",
+      "note": "The page reports 12 finalized locations and construction of the last and largest GCF-funded site; it does not describe the status of the other two locations."
+    }
+  },
+  "status_crosswalk": {
+    "basin_plans_approved": null,
+    "basin_plans_publicly_published": null,
+    "basin_plans_operational": null,
+    "mhris_public_access_enabled": null,
+    "forecast_skill_published": null,
+    "end_to_end_warning_effectiveness_measured": false,
+    "reason": "The reviewed sources establish project and consultation progress but do not provide approval instruments, public plan files, the final EMS data-sharing protocol, validated forecast skill, warning-delivery denominators or verified protective-action outcomes."
+  },
+  "evidence_status": {
+    "facts": [
+      "NEA reported four basin plans prepared in its 2025-10-06 notice.",
+      "GEO Outlook's project page lists seven additional basin plans as developed for a project period ending 2026-10; this is a project-partner result statement, not an approval act.",
+      "NEA reported a two-day consultation on the seven named basin plans on 2026-11-25.",
+      "UNDP's undated project page reports 150 of 154 planned observation stations in place, MHDRIS deployed at EMS with information for all 11 basins uploaded, and a data-sharing protocol for public access still to be agreed.",
+      "UNDP reports a Delft-FEWS platform established across 11 selected basins, 11 municipal emergency plans developed with six adopted, and community planning in 45 communities with non-structural measures ongoing in 15."
+    ],
+    "reproduced_result": [],
+    "inference": [
+      "The programme has progressed beyond a planning-only description: source-reported monitoring, hazard maps, a deployed internal information system and forecasting infrastructure exist alongside basin-plan development.",
+      "Public access, formal approval, operational triggers and warning-to-action effectiveness remain separate and unverified; therefore technical deployment should not be reported as end-to-end protection."
+    ],
+    "hypothesis": [
+      "A published approval register and a machine-readable EMS/NEA data-sharing protocol would materially improve independent monitoring of basin-plan implementation and warning readiness."
+    ],
+    "untested_idea": [
+      "Build a public, evidence-linked basin readiness dashboard with separate states for plan developed, approved, published, funded, operational, tested and evaluated."
+    ]
+  },
+  "sources": [
+    {
+      "id": "NEA-2025-10-06",
+      "publisher": "National Environmental Agency of Georgia",
+      "title": "A working meeting was held on the development of multiple hazard risk management plans for Georgia’s river basins",
+      "publication_date": "2025-10-06",
+      "url": "https://nea.gov.ge/En/News/2339",
+      "accessed_at": "2026-11-29",
+      "type": "official_primary_source",
+      "note": "Supports the four previously prepared plans and the programme target of 11 basins."
+    },
+    {
+      "id": "NEA-2026-11-25",
+      "publisher": "National Environmental Agency of Georgia",
+      "title": "Consultative meetings regarding multi-hazard risk management plans for seven river basins",
+      "publication_date": "2026-11-25",
+      "url": "https://www.nea.gov.ge/En/News/3459",
+      "accessed_at": "2026-11-29",
+      "type": "official_primary_source",
+      "note": "Supports the seven-basin consultation and institutional responsibility discussion; does not state that the plans were approved."
+    },
+    {
+      "id": "GEO-OUTLOOK-MHRM-2026-10",
+      "publisher": "GEO Outlook LLC",
+      "title": "Development of Multi-Hazard Risk Management Plans for seven river basins in East and West Georgia",
+      "publication_date": "undated; project period ends 2026-10",
+      "url": "https://geo.org.ge/climate-change-and-drr/",
+      "accessed_at": "2026-11-29",
+      "type": "project_delivery_partner_result",
+      "note": "Lists seven plans as developed and names project partners; it is not a formal government approval instrument."
+    },
+    {
+      "id": "UNDP-MHEWS-PROJECT-UNDATED",
+      "publisher": "United Nations Development Programme",
+      "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publication_date": "undated; page-level update date not displayed",
+      "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+      "accessed_at": "2026-11-29",
+      "type": "official_project_progress_page",
+      "note": "Supports station counts, MHDRIS deployment, public data-sharing protocol status, municipal plans, community planning and flood-protection progress; its seven-plan status text may be older than the contractor and NEA November 2026 updates."
+    },
+    {
+      "id": "UNDP-CLIMATE-DISASTER-PROJECT-UNDATED",
+      "publisher": "United Nations Development Programme",
+      "title": "Reducing the risk of climate-driven disasters in Georgia",
+      "publication_date": "undated; page-level update date not displayed",
+      "url": "https://www.undp.org/georgia/projects/climate-change-disasters",
+      "accessed_at": "2026-11-29",
+      "type": "official_project_progress_page",
+      "note": "Supports hazard mapping across 11 basins, MHDRIS deployment, Delft-FEWS, basin plans and municipal/community progress."
+    }
+  ],
+  "limitations": [
+    "UNDP project pages do not display a page-level last-updated date in the reviewed text; their status wording is preserved as an undated observation.",
+    "GEO Outlook is a project delivery/partner source, not a government approval authority; its seven-developed statement does not prove approval, publication or operational use.",
+    "The term Adjaristskali on the contractor page differs from NEA's Chorokhi-Acharistskali naming; the records are preserved verbatim and not silently merged.",
+    "No final approved plan PDFs, approval acts, public plan registry, risk maps, hazard thresholds, forecast verification scores or warning-delivery logs were retrieved.",
+    "No exact vulnerable-community locations, household records or non-public risk scores are included."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "household_data_included": false,
+    "exact_vulnerable_community_coordinates_included": false,
+    "nonpublic_risk_scores_included": false,
+    "private_operational_data_included": false
+  }
+}

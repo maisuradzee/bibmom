@@ -120,6 +120,10 @@ jobs:
           test -f data/noema-007/georgia-natural-hazard-mapping-zoning-meeting-2026-10-26.schema.json
           test -f tests/test_noema007_hazard_mapping_zoning_signal.py
           test -f data/noema-007/georgia-seven-basin-chronology-2026-11-28.json
+          test -f data/noema-007/georgia-mhrm-status-reconciliation-2026-11-29.json
+          test -f data/noema-007/georgia-mhrm-status-reconciliation-2026-11-29.schema.json
+          test -f tests/test_noema007_georgia_mhrm_status_reconciliation.py
+          test -f research/preprints/NOEMA-2026-058-georgia-mhrm-status-reconciliation-2026-11-29.md
           test -f data/noema-007/georgia-seven-basin-chronology-2026-11-28.schema.json
           test -f tests/test_noema007_georgia_basin_chronology.py
           test -f data/noema-007/wrp2025-reproduction-protocol.json
@@ -510,6 +514,8 @@ jobs:
           PY
       - name: Run finite-sample simulation smoke test
         run: python scripts/short_sequence_bias_simulation.py --trials 2000
+      - name: Validate Georgia 11-basin MHRM status reconciliation
+        run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_status_reconciliation.py' -v
       - name: Build public site and verify publication boundary
         run: |
           python scripts/build_site.py --output "$RUNNER_TEMP/noema-site"
