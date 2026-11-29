@@ -1,3 +1,22 @@
+# NOEMA Run96 — Native OpenMP reproduction and governance read-back (2026-11-29)
+
+**Starting Main:** 8a428fd4b80f57f8946b8bcebe276fa1d9ae5a2a  
+**PR #455 merge:** 616b9c472e5b2122933a33459c41aa3c08494410  
+**PR #456 merge:** ca0fe7e07a46729079491d9b4164d4bc6027a368  
+**Portfolio:** five active streams; 53 Preliminary / 0 Published.
+
+## Run96 results
+
+- **NOEMA-005 / NOEMA-2026-062:** 256 MiB native OpenMP reduction, two cancellation layouts, five methods, 1/2/4 actual threads, 30 configurations and 600 measurements. Neumaier compensation state matched the exact Fraction reference in 120/120 runs; naive 0/120, Kahan 20/120, long double 80/120, pairwise 0/120.
+- **Performance:** one managed KVM container only. Neumaier 4-thread/1-thread median ratios 2.879x and 3.3408x. Timed region includes OpenMP team creation/join; no DRAM-bandwidth or general performance claim.
+- **INFRA-001:** Main protected=false; 0 rulesets. PR #429 14 ahead / 176 behind, diverged, zero submitted reviews. Owner action and independent security review required.
+- **AquaSignal:** RAR not retrieved/hashed; annual-plan deadline is 1 December and had not elapsed at this snapshot.
+- **NOEMA-007 and NOEMA-009:** reviewed; no new field/API data or new result claimed.
+
+Full audit: [docs/run-audits/2026-11-29-run-96.md](run-audits/2026-11-29-run-96.md).
+
+---
+
 # NOEMA Run95 — Georgia MHEWS progress reconciliation and ARM64 artifact re-verification (2026-11-29)
 
 **Starting Main:** f881b7f2ef1f2c2e0cce5dd47e0f25a016713375  
