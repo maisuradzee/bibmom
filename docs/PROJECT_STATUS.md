@@ -15,6 +15,18 @@
 **NOEMA-005**
 - No new physical CPU benchmark was run in this cycle. A separate frozen-summary cross-run analysis (Run52/58/89; 2,304 measurements) reproduced Neumaier-state exactness at 576/576, while all overall run-level median speedups remained below 1.0. No robust wall-time gain is claimed. See NOEMA-2026-067.
 
+## INFRA-001 post-merge live read-back — 2026-11-30
+
+After Run101 research PRs #472, #473 and #475 were merged, the live Main SHA is `b2bbd487deb4b2dc2c5547986733a12a5fb4314b`.
+
+- Main `protected=false`; required status checks remain `off` with empty contexts/checks.
+- Repository rulesets endpoint remains empty.
+- PR #429 remains open, `mergeable=false`, diverged, 14 commits ahead / 336 behind, merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`.
+- PR #429 still has 0 submitted reviews.
+- No protection change, rebase, merge, restore drill or clean-host recovery certification was performed.
+
+The 303-behind value in the original Run101 snapshot was accurate at that earlier point; the current post-merge read-back is 336 behind. See [post-merge INFRA-001 audit](run-audits/2026-11-30-run-101-infra001-postmerge.md).
+
 Full audit: [docs/run-audits/2026-11-30-run-101.md](run-audits/2026-11-30-run-101.md).
 
 # NOEMA Run100 — Current research and engineering status (2026-11-29)
