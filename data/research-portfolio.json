@@ -2371,31 +2371,20 @@
         {
           "title": "Multi-Hazard Early Warning Systems in the Sendai Framework for Disaster Risk Reduction: Achievements, Gaps, and Future Directions",
           "publisher": "International Journal of Disaster Risk Science (peer-reviewed)",
-          "authors": [
-            "Maryam Rokhideh",
-            "Carina Fearnley",
-            "Mirianna Budimir"
-          ],
-          "citation": "Rokhideh, M., Fearnley, C., & Budimir, M. (2025). Multi-Hazard Early Warning Systems in the Sendai Framework for Disaster Risk Reduction: Achievements, Gaps, and Future Directions. International Journal of Disaster Risk Science, 16, 103–116.",
           "url": "https://doi.org/10.1007/s13753-025-00622-9",
           "type": "peer_reviewed_scoping_review",
           "publication_date": "2025-02-04",
-          "accessed_at": "2026-11-29"
+          "accessed_at": "2026-11-29",
+          "note": "Authors: Maryam Rokhideh; Carina Fearnley; Mirianna Budimir Citation: Rokhideh, M., Fearnley, C., & Budimir, M. (2025). Multi-Hazard Early Warning Systems in the Sendai Framework for Disaster Risk Reduction: Achievements, Gaps, and Future Directions. International Journal of Disaster Risk Science, 16, 103–116."
         },
         {
           "title": "The effect of community resilience and disaster risk management cycle stages on morbi-mortality following floods: an empirical assessment",
           "publisher": "Natural Hazards and Earth System Sciences (peer-reviewed)",
-          "authors": [
-            "Raquel Guimaraes",
-            "Reinhard Mechler",
-            "Stefan Velev",
-            "Dipesh Chapagain"
-          ],
-          "citation": "Guimaraes, R., Mechler, R., Velev, S., & Chapagain, D. (2025). The effect of community resilience and disaster risk management cycle stages on morbi-mortality following floods: an empirical assessment. Natural Hazards and Earth System Sciences, 25, 3803–3826.",
           "url": "https://doi.org/10.5194/nhess-25-3803-2025",
           "type": "peer_reviewed_empirical_flood_health_study",
           "publication_date": "2025-10-07",
-          "accessed_at": "2026-11-29"
+          "accessed_at": "2026-11-29",
+          "note": "Authors: Raquel Guimaraes; Reinhard Mechler; Stefan Velev; Dipesh Chapagain Citation: Guimaraes, R., Mechler, R., Velev, S., & Chapagain, D. (2025). The effect of community resilience and disaster risk management cycle stages on morbi-mortality following floods: an empirical assessment. Natural Hazards and Earth System Sciences, 25, 3803–3826."
         }
       ],
       "data_needs": [
