@@ -32,7 +32,8 @@ class Run99StatusSyncTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
-        self.assertIn("14 ahead / 371 behind", infra["status_detail"])\n        self.assertIn("protected=false", infra["status_detail"])
+        self.assertIn("14 ahead / 371 behind", infra["status_detail"])
+        self.assertIn("protected=false", infra["status_detail"])
         self.assertIn("mergeable=false", infra["status_detail"])
         self.assertEqual({x["id"] for x in portfolio["streams"]}, {
             "NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
