@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal NFA 2026 sample execution and denominator evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "as_of",
+    "evidence_status",
+    "source",
+    "planned_groups",
+    "reported_total_planned_count",
+    "denominator_policy",
+    "interpretation_limits",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "AQUASIGNAL-NFA-2026-EXECUTION-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "const": "2026-11-29"
+    },
+    "evidence_status": {
+      "const": "FACT"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "title",
+        "url",
+        "publication_date_status",
+        "accessed_at"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "National Food Agency of Georgia"
+        },
+        "title": {
+          "const": "2026 State Control Programme for Food Safety"
+        },
+        "url": {
+          "const": "https://www.nfa.gov.ge/Ge/Files/ViewFile/8866"
+        },
+        "publication_date_status": {
+          "const": "not_stated_in_retrieved_document"
+        },
+        "accessed_at": {
+          "const": "2026-11-27"
+        }
+      }
+    },
+    "planned_groups": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "reported_total_planned_count": {
+      "const": 750
+    },
+    "denominator_policy": {
+      "const": "valid_tested_samples_for_same_analyte_and_matrix_only"
+    },
+    "interpretation_limits": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "respondent_data_included",
+        "personal_data_included",
+        "business_identifiers_included",
+        "raw_sample_records_included"
+      ],
+      "properties": {
+        "respondent_data_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "business_identifiers_included": {
+          "const": false
+        },
+        "raw_sample_records_included": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group_id",
+        "matrix",
+        "planned_count",
+        "planned_count_kind",
+        "execution"
+      ],
+      "properties": {
+        "group_id": {
+          "enum": [
+            "base_drinking_water",
+            "additional_bottled_water"
+          ]
+        },
+        "matrix": {
+          "enum": [
+            "drinking_water",
+            "bottled_water"
+          ]
+        },
+        "planned_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "planned_count_kind": {
+          "enum": [
+            "fixed",
+            "estimate"
+          ]
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "collected_count",
+        "received_count",
+        "valid_count",
+        "tested_count",
+        "reported_count",
+        "evidence_ref",
+        "source_sha256"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_retrieved",
+            "reported",
+            "document_reviewed"
+          ]
+        },
+        "collected_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "received_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "valid_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tested_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reported_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+        },
+        "source_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

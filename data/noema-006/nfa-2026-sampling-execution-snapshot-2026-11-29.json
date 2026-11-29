@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_id": "AQUASIGNAL-NFA-2026-EXECUTION-2026-11-29",
+  "study_id": "NOEMA-2026-006",
+  "as_of": "2026-11-29",
+  "evidence_status": "FACT",
+  "source": {
+    "publisher": "National Food Agency of Georgia",
+    "title": "2026 State Control Programme for Food Safety",
+    "url": "https://www.nfa.gov.ge/Ge/Files/ViewFile/8866",
+    "publication_date_status": "not_stated_in_retrieved_document",
+    "accessed_at": "2026-11-27"
+  },
+  "planned_groups": [
+    {
+      "group_id": "base_drinking_water",
+      "matrix": "drinking_water",
+      "planned_count": 550,
+      "planned_count_kind": "fixed",
+      "execution": {
+        "status": "not_retrieved",
+        "collected_count": null,
+        "received_count": null,
+        "valid_count": null,
+        "tested_count": null,
+        "reported_count": null,
+        "evidence_ref": null,
+        "source_sha256": null
+      }
+    },
+    {
+      "group_id": "additional_bottled_water",
+      "matrix": "bottled_water",
+      "planned_count": 200,
+      "planned_count_kind": "estimate",
+      "execution": {
+        "status": "not_retrieved",
+        "collected_count": null,
+        "received_count": null,
+        "valid_count": null,
+        "tested_count": null,
+        "reported_count": null,
+        "evidence_ref": null,
+        "source_sha256": null
+      }
+    }
+  ],
+  "reported_total_planned_count": 750,
+  "denominator_policy": "valid_tested_samples_for_same_analyte_and_matrix_only",
+  "interpretation_limits": [
+    "The source reports 550 base drinking-water samples and approximately 200 additional bottled-water samples; the latter is an estimate, not an exact observed count.",
+    "The reported total of 750 is a planned programme quantity, not a collected, received, valid, tested or published sample count.",
+    "The retrieved planning extract contains no actual execution counts; null means not retrieved or verified, not zero and not proof that sampling did not occur.",
+    "Any non-compliance proportion requires a valid tested-sample denominator for the same analyte, water matrix, method/version and reporting period.",
+    "Bottled-water and other drinking-water matrices must remain separate unless an authorised source defines a valid common denominator.",
+    "The source document does not state a publication date in the retrieved extract; no byte-level SHA-256 is claimed in this metadata record."
+  ],
+  "privacy": {
+    "respondent_data_included": false,
+    "personal_data_included": false,
+    "business_identifiers_included": false,
+    "raw_sample_records_included": false
+  }
+}
