@@ -60,6 +60,9 @@ class Nea2024AnnualReportCrosscheckTests(unittest.TestCase):
         self.assertEqual(matrices["black_sea_coastal_water"]["frequency"], "monthly")
         self.assertIsNone(matrices["black_sea_coastal_water"]["reported_samples"])
 
+    def test_surface_water_reporting_frames_are_not_treated_as_a_trend(self):
+        self.assertTrue(any("331 points on 137 water bodies" in item for item in self.record["guardrails"]))
+
     def test_cross_publication_match_is_not_independent_audit(self):
         check = self.record["cross_publication_check"]
         self.assertEqual(check["agreement"], "reported_values_match")
