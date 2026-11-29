@@ -11,6 +11,7 @@ import random
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SNAPSHOT = ROOT / "data" / "noema-005" / "fixed-point-superaccumulator-prototype-2026-11-30.json"
 
 from noema_core.exact_binary64_sum import exact_binary64_sum
