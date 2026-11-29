@@ -3780,7 +3780,7 @@
       "title": "Global WASH — safely managed drinking-water inequality and monitoring-to-action gap",
       "date": "2026-11-29",
       "category": "global WASH / drinking-water access / monitoring-to-action",
-      "summary": "WHO-ის 2026 წლის ფაქტშიტი მიუთითებს, რომ 2024 წელს გლობალური მოსახლეობის 74% იყენებდა უსაფრთხოდ მართულ სასმელი წყლის სერვისს, ხოლო 2.1 მილიარდ ადამიანს ასეთი სერვისი არ ჰქონდა; 2022 წელს მინიმუმ 1.7 მილიარდი იყენებდა ფეკალიებით დაბინძურებულ წყლის წყაროს. WHO-ის წლიური 505,000 დიარეით სიკვდილის შეფასება სასმელი წყლის მიკრობულ დაბინძურებას ეხება, ხოლო 1.4 მილიონი — მთლიანად WASH-ს და მათი შეკრება დაუშვებელია. WHO/UNICEF JMP აღწერს ურბანულ და დაბალშემოსავლიან ჯგუფებში უთანასწორობის შენარჩუნებას; UN SDG 6 მიუთითებს წყლის ხარისხის 6.3.2 მაჩვენებლის ანგარიშგების ზრდაზე 72 ქვეყნიდან (2017) 124-მდე (2023), რაც არც მოსახლეობის დაფარვაა და არც რეაგირების მტკიცებულება. ორი რეცენზირებული კვლევა განსხვავებულ პოპულაციასა და მეთოდს იყენებს. საქართველოსთვის შედეგი არ განზოგადებულა; კვლევა preliminary-ა და ქვეყნის დონის მონაცემთა გამეორება ჯერ არ ჩატარებულა. Run89 adds the live UN-Water SDG 6.3.2 portal snapshot: 56% of monitored water bodies globally in 2023, 123 countries/areas reporting in the rolling last-five-years window, and a Georgia 2023 row of overall 92 / groundwater 92 with river/open-water cells blank and no visible denominator. These are ambient-water reporting metrics, not drinking-water potability or household exposure. The portal snapshots remain distinct from the UN report's approximate 'around half' and fixed 2017-2023 reporting count. JMP/SDG6 API documentation was reviewed, but live payloads were not retrieved or hashed. The same portal's World 2023 row lists rivers 49.7%, open water bodies 52.2% and groundwater 79.9%; its reporting set covers 80% of world population, 88% of economy and 81% of land area. These are monitoring-component and reporting-coverage measures, not household service outcomes. The JMP OpenAPI document exposes country/year/residence/service filters and JSON/CSV responses but does not declare an auth scheme; authentication behavior is not asserted.",
+      "summary": "WHO-ის 2026 წლის ფაქტშიტი მიუთითებს, რომ 2024 წელს გლობალური მოსახლეობის 74% იყენებდა უსაფრთხოდ მართულ სასმელი წყლის სერვისს, ხოლო 2.1 მილიარდ ადამიანს ასეთი სერვისი არ ჰქონდა; 2022 წელს მინიმუმ 1.7 მილიარდი იყენებდა ფეკალიებით დაბინძურებულ წყლის წყაროს. WHO-ის წლიური 505,000 დიარეით სიკვდილის შეფასება სასმელი წყლის მიკრობულ დაბინძურებას ეხება, ხოლო 1.4 მილიონი — მთლიანად WASH-ს და მათი შეკრება დაუშვებელია. WHO/UNICEF JMP აღწერს ურბანულ და დაბალშემოსავლიან ჯგუფებში უთანასწორობის შენარჩუნებას; UN SDG 6 მიუთითებს წყლის ხარისხის 6.3.2 მაჩვენებლის ანგარიშგების ზრდაზე 72 ქვეყნიდან (2017) 124-მდე (2023), რაც არც მოსახლეობის დაფარვაა და არც რეაგირების მტკიცებულება. ორი რეცენზირებული კვლევა განსხვავებულ პოპულაციასა და მეთოდს იყენებს. საქართველოსთვის შედეგი არ განზოგადებულა; კვლევა preliminary-ა და ქვეყნის დონის მონაცემთა გამეორება ჯერ არ ჩატარებულა. Run89 adds the live UN-Water SDG 6.3.2 portal snapshot: 56% of monitored water bodies globally in 2023, 123 countries/areas reporting in the rolling last-five-years window, and a Georgia 2023 row of overall 92 / groundwater 92 with river/open-water cells blank and no visible denominator. These are ambient-water reporting metrics, not drinking-water potability or household exposure. The portal snapshots remain distinct from the UN report's approximate 'around half' and fixed 2017-2023 reporting count. JMP/SDG6 API documentation was reviewed, but live payloads were not retrieved or hashed. The same portal's World 2023 row lists rivers 49.7%, open water bodies 52.2% and groundwater 79.9%; its reporting set covers 80% of world population, 88% of economy and 81% of land area. These are monitoring-component and reporting-coverage measures, not household service outcomes. The JMP OpenAPI document exposes country/year/residence/service filters and JSON/CSV responses but does not declare an auth scheme; authentication behavior is not asserted. The official method classifies each water body as good when at least 80% of its monitoring values meet applicable national targets; the reported 6.3.2 percentage is the share of assessed water bodies classified good, not the share of samples passing. Level 1 uses oxygen, salinity, nitrogen, phosphorus and acidification parameter groups.",
       "file": "research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md",
       "status": "preliminary",
       "version": "1.0",
@@ -3899,6 +3899,29 @@
           "type": "official_api_documentation",
           "publication_date": "undated",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "SDG indicator 6.3.2 — Proportion of bodies of water with good ambient water quality",
+          "authors": [
+            "United Nations Environment Programme"
+          ],
+          "citation": "UNEP. (undated). Indicator 6.3.2, accessed 2026-11-29.",
+          "url": "https://www.unep.org/en/goal-6-clean-water-and-sanitation/indicator-632",
+          "type": "official_indicator_methodology",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Indicator 6.3.2 methodology and classification rule",
+          "authors": [
+            "UN-Water",
+            "UNEP"
+          ],
+          "citation": "UN-Water/UNEP. (undated). Indicator 6.3.2 methodology, accessed 2026-11-29.",
+          "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-632-proportion-bodies-water-good-ambient",
+          "type": "official_indicator_methodology",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
         }
       ],
       "methodology": {
@@ -3922,7 +3945,8 @@
         "No live JMP or SDG6 API response was retrieved, hashed or independently reanalysed in Run89.",
         "The World 2023 component percentages (rivers 49.7, open water 52.2, groundwater 79.9) do not expose component-specific denominators in the rendered table.",
         "The portal's 80% population, 88% economy and 81% land figures describe reporting-set coverage, not safely managed drinking-water access or water-quality exposure.",
-        "The JMP OpenAPI document does not declare a security scheme; actual API authentication behavior was not independently verified."
+        "The JMP OpenAPI document does not declare a security scheme; actual API authentication behavior was not independently verified.",
+        "The 6.3.2 92% Georgia value is a share of assessed water bodies classified good under the indicator method; it is not a 92% sample pass rate. Each water body is classified good at >=80% measurement compliance with national targets."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md"
     },
