@@ -4,14 +4,23 @@ from __future__ import annotations
 from datetime import datetime
 import re
 from typing import Any
+from urllib.parse import urlsplit
+
 
 class WarningAccessibilityValidationError(ValueError):
     """Raised when an accessibility assessment violates the public-safe contract."""
+
 
 _TOP_LEVEL = {
     "schema_version", "record_type", "record_id", "event", "scope",
     "assessment_window", "cells", "privacy", "limitations",
 }
+_EVENT_FIELDS = {
+    "hazard", "authority", "warning_reference", "source_url",
+    "issued_at_utc", "action_deadline_utc",
+}
+_SCOPE_FIELDS = {"area_level", "area_code"}
+_WINDOW_FIELDS = {"start_utc", "end_utc"}
 _PRIVACY_FIELDS = {
     "aggregation_only", "person_level_records_included", "direct_identifiers_included",
     "disability_or_mobility_status_included", "exact_coordinates_included",
@@ -24,7 +33,33 @@ _COUNT_FIELDS = (
     "comprehension_assessed_n", "comprehension_correct_n",
     "action_feasibility_assessed_n", "action_feasible_n",
 )
+_CELL_FIELDS = {"channel", "language_code", "format", *_COUNT_FIELDS}
+_CHANNELS = {
+    "cell_broadcast", "sms", "radio", "siren", "official_app",
+    "community_relay", "broadcast_tv", "other",
+}
+_FORMATS = {
+    "plain_text", "screen_reader_compatible_text", "large_print", "audio",
+    "captioned_video", "sign_language_video", "easy_read", "pictogram", "vibration",
+}
+_HAZARDS = {"flood", "landslide", "debris_flow", "avalanche", "drought", "heat", "hail", "wind", "other"}
 _UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$")
+_LANGUAGE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?$")
+_RECORD_ID = re.compile(r"^wa_[A-Za-z0-9_-]{8,48}$")
+_AREA_CODE = re.compile(r"^[A-Z0-9][A-Z0-9_-]{1,31}$")
+_WARNING_REF = re.compile(r"^[A-Za-z0-9_-]{4,64}$")
+
+
+def _exact_fields(value: Any, expected: set[str], label: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise WarningAccessibilityValidationError(f"{label} must be an object")
+    unknown = set(value) - expected
+    missing = expected - set(value)
+    if unknown or missing:
+        raise WarningAccessibilityValidationError(
+            f"{label} fields do not match the closed contract; unknown={sorted(unknown)}, missing={sorted(missing)}"
+        )
+    return value
 
 
 def _utc(value: str, field: str) -> datetime:
@@ -38,45 +73,50 @@ def _utc(value: str, field: str) -> datetime:
 
 def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
     """Validate the aggregate-only record and its denominator hierarchy."""
-    if not isinstance(record, dict):
-        raise WarningAccessibilityValidationError("record must be an object")
-    unknown = set(record) - _TOP_LEVEL
-    if unknown:
-        raise WarningAccessibilityValidationError(f"unapproved top-level fields: {sorted(unknown)}")
+    record = _exact_fields(record, _TOP_LEVEL, "record")
     if record.get("schema_version") != 1:
         raise WarningAccessibilityValidationError("unsupported schema_version")
     record_type = record.get("record_type")
     if record_type not in {"synthetic_fixture", "observed_aggregate"}:
         raise WarningAccessibilityValidationError("record_type must be synthetic_fixture or observed_aggregate")
+    if not isinstance(record.get("record_id"), str) or not _RECORD_ID.fullmatch(record["record_id"]):
+        raise WarningAccessibilityValidationError("record_id has an invalid public-safe shape")
 
-    event = record.get("event")
-    if not isinstance(event, dict):
-        raise WarningAccessibilityValidationError("event must be an object")
+    event = _exact_fields(record.get("event"), _EVENT_FIELDS, "event")
+    if event.get("hazard") not in _HAZARDS:
+        raise WarningAccessibilityValidationError("event hazard is not supported")
+    if not isinstance(event.get("authority"), str) or not event["authority"].strip():
+        raise WarningAccessibilityValidationError("event authority is required")
+    if not isinstance(event.get("warning_reference"), str) or not _WARNING_REF.fullmatch(event["warning_reference"]):
+        raise WarningAccessibilityValidationError("warning_reference has an invalid shape")
+    parsed_url = urlsplit(event.get("source_url", ""))
+    if parsed_url.scheme != "https" or not parsed_url.netloc or parsed_url.username or parsed_url.password:
+        raise WarningAccessibilityValidationError("source_url must be HTTPS without user-info credentials")
     issued = _utc(event.get("issued_at_utc"), "issued_at_utc")
     deadline = _utc(event.get("action_deadline_utc"), "action_deadline_utc")
     if deadline < issued:
         raise WarningAccessibilityValidationError("action_deadline_utc cannot precede issued_at_utc")
 
-    window = record.get("assessment_window")
-    if not isinstance(window, dict):
-        raise WarningAccessibilityValidationError("assessment_window must be an object")
+    scope = _exact_fields(record.get("scope"), _SCOPE_FIELDS, "scope")
+    if scope.get("area_level") not in {"river_basin", "municipality", "region"}:
+        raise WarningAccessibilityValidationError("scope area_level is not supported")
+    if not isinstance(scope.get("area_code"), str) or not _AREA_CODE.fullmatch(scope["area_code"]):
+        raise WarningAccessibilityValidationError("scope area_code has an invalid coarse-area shape")
+
+    window = _exact_fields(record.get("assessment_window"), _WINDOW_FIELDS, "assessment_window")
     start = _utc(window.get("start_utc"), "assessment_window.start_utc")
     end = _utc(window.get("end_utc"), "assessment_window.end_utc")
     if end < start:
         raise WarningAccessibilityValidationError("assessment window end cannot precede start")
 
-    privacy = record.get("privacy")
-    if not isinstance(privacy, dict) or set(privacy) != _PRIVACY_FIELDS:
-        raise WarningAccessibilityValidationError("privacy fields do not match the closed contract")
-    for field in (
-        "aggregation_only", "small_cell_suppression_applied"
-    ):
+    privacy = _exact_fields(record.get("privacy"), _PRIVACY_FIELDS, "privacy")
+    for field in ("aggregation_only", "small_cell_suppression_applied"):
         if privacy.get(field) is not True:
             raise WarningAccessibilityValidationError(f"{field} must be true")
     for field in (
         "person_level_records_included", "direct_identifiers_included",
         "disability_or_mobility_status_included", "exact_coordinates_included",
-        "raw_message_content_included"
+        "raw_message_content_included",
     ):
         if privacy.get(field) is not False:
             raise WarningAccessibilityValidationError(f"{field} must be false")
@@ -98,13 +138,13 @@ def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
     if not isinstance(cells, list) or not cells:
         raise WarningAccessibilityValidationError("cells must be a non-empty array")
     seen: set[tuple[str, str, str]] = set()
-    for index, cell in enumerate(cells):
-        if not isinstance(cell, dict):
-            raise WarningAccessibilityValidationError(f"cell {index} must be an object")
-        key_fields = ("channel", "language_code", "format")
-        key = tuple(cell.get(name) for name in key_fields)
-        if any(not isinstance(part, str) or not part for part in key):
-            raise WarningAccessibilityValidationError(f"cell {index} requires channel, language_code and format")
+    for index, raw_cell in enumerate(cells):
+        cell = _exact_fields(raw_cell, _CELL_FIELDS, f"cell {index}")
+        key = (cell["channel"], cell["language_code"], cell["format"])
+        if cell["channel"] not in _CHANNELS or cell["format"] not in _FORMATS:
+            raise WarningAccessibilityValidationError(f"cell {index} channel or format is not supported")
+        if not isinstance(cell["language_code"], str) or not _LANGUAGE.fullmatch(cell["language_code"]):
+            raise WarningAccessibilityValidationError(f"cell {index} language_code has an invalid shape")
         if key in seen:
             raise WarningAccessibilityValidationError("duplicate channel-language-format cell")
         seen.add(key)
@@ -133,6 +173,10 @@ def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
             raise WarningAccessibilityValidationError("action_feasibility_assessed_n cannot exceed completed_n")
         if values["action_feasible_n"] > values["action_feasibility_assessed_n"]:
             raise WarningAccessibilityValidationError("action_feasible_n cannot exceed action_feasibility_assessed_n")
+
+    limitations = record.get("limitations")
+    if not isinstance(limitations, list) or len(limitations) < 3 or any(not isinstance(item, str) or len(item) < 20 for item in limitations):
+        raise WarningAccessibilityValidationError("at least three explicit limitations are required")
 
 
 def _rate(numerator: int, denominator: int, denominator_unit: str) -> dict[str, Any]:
