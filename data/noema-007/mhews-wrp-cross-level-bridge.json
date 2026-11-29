@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-007",
+  "bridge_id": "NOEMA-007-MHEWS-WRP-2026-CROSSLEVEL-001",
+  "sources": {
+    "mhews": {
+      "source_id": "UNDRR-WMO-MHEWS-2026",
+      "noema_record_blob_sha1": "59063b85b9f10bb9fcf0624072a4d814e048a22c",
+      "source_url": "https://www.undrr.org/reports/global-status-mhews-2026",
+      "publication_date": "2026-11-11",
+      "accessed_at": "2026-11-29",
+      "unit_of_analysis": "country",
+      "aggregation_level": "global_country_count_summary",
+      "country_level_derived_rows_available": false,
+      "country_key": null,
+      "country_set_sha256": null,
+      "reference_period_label": "as_of_2026-08",
+      "hazard_scope": "multi_hazard_country_system_capability",
+      "population_frame": "countries_reporting_MHEWS",
+      "denominator_definition": "136 countries reporting MHEWS; published marginal pillar counts and all-four-pillar count",
+      "aggregation_method": "UNDRR/WMO published country counts based on the Sendai Framework Monitor; this frozen snapshot contains no country-level rows",
+      "uncertainty_method": "No uncertainty interval is reported in the frozen country-count snapshot",
+      "source_license": "Report reuse terms were not assessed in this audit",
+      "availability_note": "The official report page links Appendix C country mapping, but its file bytes and country rows were not retrieved in this run."
+    },
+    "wrp": {
+      "source_id": "LRF-WRP-2026-FROM-ALERT-TO-AGENCY",
+      "noema_record_blob_sha1": "8b6d0f1b520aa81a004be3bd1cd6b8d918512a4e",
+      "source_url": "https://doi.org/10.60743/yx1k-t541",
+      "publication_date": "2026-10-13",
+      "accessed_at": "2026-11-29",
+      "unit_of_analysis": "respondent",
+      "aggregation_level": "global_and_income_group_aggregates",
+      "country_level_derived_rows_available": false,
+      "country_key": null,
+      "country_set_sha256": null,
+      "reference_period_label": "2025_fieldwork",
+      "hazard_scope": "self_reported_any_disaster_experience_previous_5_years",
+      "population_frame": "adult_respondents_in_140_countries_and_territories",
+      "denominator_definition": "Warning question base n=24,249; warned action base n=16,996",
+      "aggregation_method": "PROJWT-weighted publisher-style global and country-income-group aggregates; country-income group is not respondent personal income",
+      "uncertainty_method": "No design-based confidence intervals in the frozen NOEMA arithmetic reproduction",
+      "source_license": "The public WRP dataset repository is CC BY-SA 4.0; report attribution is required",
+      "availability_note": "The publisher dataset contains respondent-level microdata with country codes, but this frozen NOEMA result contains only global and income-group aggregates; country-level action estimates were not generated in this run."
+    }
+  },
+  "assessment": {
+    "status": "blocked_noncomparable",
+    "join_allowed": false,
+    "causal_claim_allowed": false,
+    "ecological_inference_allowed": false,
+    "claim_ceiling": "NO_CROSS_SOURCE_ASSOCIATION",
+    "population_frames_differ": true,
+    "reason_codes": [
+      "AGGREGATION_LEVEL_NOT_COUNTRY_ROWS",
+      "COUNTRY_LEVEL_ROWS_UNAVAILABLE",
+      "COUNTRY_KEY_UNVERIFIED",
+      "COUNTRY_SET_FINGERPRINT_UNVERIFIED",
+      "NON_COUNTRY_ANALYSIS_UNIT",
+      "UNIT_OF_ANALYSIS_MISMATCH",
+      "AGGREGATION_LEVEL_MISMATCH",
+      "REFERENCE_PERIOD_MISMATCH",
+      "HAZARD_SCOPE_MISMATCH"
+    ]
+  },
+  "required_next_evidence": [
+    "Retrieve and hash the official MHEWS 2026 Appendix C country mapping or a versioned Sendai Framework Monitor country-level export.",
+    "Derive country-level WRP action estimates from the publisher's public microdata using PROJWT, preserving survey design metadata, unweighted base n and design-based uncertainty.",
+    "Harmonize the country ISO3 set, reference period and hazard definition before any country-level descriptive association.",
+    "Keep small country bases, including Georgia's published warning-question base of 99, below the publisher's n>=100 country-ranking threshold; do not infer a national estimate."
+  ],
+  "limitations": [
+    "This is a metadata comparability audit and software gate, not a new empirical estimate or independent survey.",
+    "The MHEWS source is a country-level global count snapshot; the frozen WRP result is respondent-level global and income-group aggregates.",
+    "The underlying WRP public microdata has country codes, but country-level WRP action estimates were not generated in this run.",
+    "The MHEWS Appendix C country mapping is linked by the publisher but its bytes and country-level rows were not retrieved in this run.",
+    "The two sources use different reference periods, hazard definitions, populations and denominators.",
+    "A passing gate would authorize only a descriptive country-level association candidate; it would not establish causality or permit individual-level ecological inference."
+  ]
+}
