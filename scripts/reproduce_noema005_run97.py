@@ -10,6 +10,10 @@ LAYOUTS=("interleaved","grouped")
 THREADS=(1,2,4)
 def sha(b:bytes)->str:return hashlib.sha256(b).hexdigest()
 def exact_reference(n:int)->int:
+    # The fixture is a repetition of a four-value cancellation block.
+    # Reject malformed lengths instead of silently flooring n/4.
+    if not isinstance(n,int) or isinstance(n,bool) or n<=0 or n%4:
+        raise ValueError("fixture length must be a positive integer divisible by four")
     q=n//4
     v=q*sum((Fraction.from_float(x) for x in (1e16,1.0,-1e16,1.0)),Fraction(0))
     if v.denominator!=1 or int(v)!=n//2:raise ValueError("Fraction oracle mismatch")

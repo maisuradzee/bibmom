@@ -16,6 +16,20 @@ class Run97KahanStateTests(unittest.TestCase):
         result=repro.reproduce(ROOT)
         self.assertEqual(result,self.summary)
         self.assertEqual((result["configurations"],result["measurements"]),(42,420))
+    def test_fraction_oracle_accepts_only_complete_four_value_fixtures(self):
+        self.assertEqual(repro.exact_reference(4), 2)
+        self.assertEqual(repro.exact_reference(8), 4)
+        for invalid in (0, -4, 1, 2, 5, True, 4.0):
+            with self.subTest(n=invalid):
+                with self.assertRaises(ValueError):
+                    repro.exact_reference(invalid)
+
+    def test_summary_rejects_a_malformed_fixture_length(self):
+        malformed = dict(self.raw)
+        malformed["n"] = 5
+        with self.assertRaisesRegex(ValueError, "positive integer divisible by four"):
+            repro.summarize(malformed)
+
     def test_neumaier_state_matches_fraction_reference(self):
         row=self.summary["aggregate_by_method"]["neumaier_state"]
         self.assertEqual((row["exact_matches"],row["total"]),(60,60))
