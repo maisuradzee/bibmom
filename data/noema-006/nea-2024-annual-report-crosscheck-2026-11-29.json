@@ -41,7 +41,8 @@
       "period": "2024",
       "monitoring_points": 237,
       "reported_samples": 2168,
-      "frequency": "not_stated_in_cited_passage"
+      "frequency": "not_stated_in_cited_passage",
+      "stations": null
     },
     {
       "matrix": "black_sea_coastal_water",
