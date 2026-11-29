@@ -3531,7 +3531,8 @@
         "Evaluate monitoring-to-action only where an authorised or public response log identifies responsible actor, corrective action, closure time and verification.",
         "GLAAS 2024/2025 report extraction: preserve each question's numerator, denominator, respondent scope and printed page; validate only the published rounded percentage, without re-analysing the raw survey dataset.",
         "Transcribe the official UN-Water SDG 6.3.2 live portal table as a source-reported snapshot; retain overall/component cells, missing cells and hidden denominator as explicit metadata.",
-        "Review the documented JMP and SDG 6 APIs for country/year filters, JSON/CSV/XML formats and pagination; record a retrieval blocker rather than claiming data acquisition when no payload is obtained."
+        "Review the documented JMP and SDG 6 APIs for country/year filters, JSON/CSV/XML formats and pagination; record a retrieval blocker rather than claiming data acquisition when no payload is obtained.",
+        "Apply the official 6.3.2 classification rule: each water body is good at >=80% compliance with national target values; the country indicator is the share of assessed water bodies classified good, not the sample pass rate."
       ],
       "sources": [
         {
@@ -3632,6 +3633,24 @@
           "type": "official_api_documentation",
           "accessed_at": "2026-11-29",
           "note": "Documents JSON/XML indicator API and pagination; live payload timed out in Run89."
+        },
+        {
+          "title": "SDG indicator 6.3.2 — Proportion of bodies of water with good ambient water quality",
+          "publisher": "United Nations Environment Programme",
+          "publication_date": "undated",
+          "url": "https://www.unep.org/en/goal-6-clean-water-and-sanitation/indicator-632",
+          "type": "official_indicator_methodology",
+          "accessed_at": "2026-11-29",
+          "note": "Five Level 1 parameter groups: oxygen, salinity, nitrogen, phosphorus and acidification."
+        },
+        {
+          "title": "Indicator 6.3.2 methodology and classification rule",
+          "publisher": "UN-Water / UNEP",
+          "publication_date": "undated",
+          "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-632-proportion-bodies-water-good-ambient",
+          "type": "official_indicator_methodology",
+          "accessed_at": "2026-11-29",
+          "note": "Each water body is good when at least 80% of monitoring values meet national targets; overall indicator is share of assessed water bodies classified good."
         }
       ],
       "data_needs": [
@@ -3655,7 +3674,8 @@
         "GLAAS question denominators vary; country-survey shares are not population coverage, utility-level audits or water-quality prevalence. The live portal can differ from the pinned report.",
         "A 92% ambient-water 6.3.2 value may be misread as drinking-water potability or household safety; the rendered portal row does not disclose its denominator or all water-body components.",
         "The live portal's 56% and 123 rolling-five-year figures may be confused with the UN report's approximate 'around half' and fixed 2017-2023 reporting count.",
-        "World reporting-set coverage (80% population) may be confused with safely managed drinking-water population coverage (74%); these are different denominators and constructs."
+        "World reporting-set coverage (80% population) may be confused with safely managed drinking-water population coverage (74%); these are different denominators and constructs.",
+        "The 6.3.2 92% value can be misreported as a sample pass rate; the official method classifies each water body at >=80% measurement compliance, then reports the share of water bodies classified good."
       ],
       "blockers": [
         "Machine-readable JMP and SDG 6.3.2 country-year exports, uncertainty metadata and documented reuse terms have not yet been pinned in the repository.",
