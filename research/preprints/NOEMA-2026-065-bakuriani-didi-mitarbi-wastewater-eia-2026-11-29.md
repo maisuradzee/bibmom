@@ -135,6 +135,7 @@ No EIA report, permit, as-built certificate, discharge measurement, receiving-wa
 
 - United Water Supply Company of Georgia. *Technical assignment: Bakuriani and Didi Mitarbi water and wastewater feasibility studies and designs* (issue date not visible in inspected text). https://water.gov.ge/public/images/news/pdf/9884.pdf
 - United Water Supply Company of Georgia. *Bakuriani first-zone water-supply and sewerage construction progress*, 22 July 2026. https://www.water.gov.ge/news/full/9994
+- Ministry of Infrastructure of Georgia. *Bakuriani first-zone water-supply and sewerage construction: network lengths and progress*, 22 July 2026. https://www.moi.gov.ge/ka/press-center/siakhleebi-ghonisdziebebi/revaz-sokhadze-bakurianshi-tsqalmomaragebisa-da-tsqalarinebis-pirveli-zonis-mimdinare-samsheneblo-samushaoebsats-gaetsno
 - Environmental Information and Education Centre. *Bakuriani/Didi Mitarbi scoping public-hearing archive*, 4 September 2023. https://eiec.gov.ge/En/PublicHearings/2325
 - National Environmental Agency. *Bakuriani/Didi Mitarbi EIA public-hearing notice*, 19 November 2026. https://nea.gov.ge/ge/GZSH/7188
 - Pilz, F., Svardal, K., Kreuzinger, N. & Krampe, J. (2024). “Model-based dynamic simulation study to boost the WWTP performance in winter tourism regions.” *Journal of Water Process Engineering*, 61, 105266. https://doi.org/10.1016/j.jwpe.2024.105266 (open access, CC BY).
