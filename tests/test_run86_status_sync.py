@@ -22,8 +22,8 @@ class Run86StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(records), 41)
         self.assertTrue(all(item["status"] == "preliminary" for item in records))
         self.assertEqual({item["id"] for item in records[-2:]}, {"NOEMA-2026-046", "NOEMA-2026-047"})
-        self.assertIn("35b52584a35eeb146b26f032446b8e017fcf8a5e", cls.readme)
-        self.assertIn("46248547619", cls.readme)
+        self.assertIn("35b52584a35eeb146b26f032446b8e017fcf8a5e", self.readme)
+        self.assertIn("46248547619", self.readme)
 
     def test_run86_status_is_present_in_both_project_documents(self):
         for document in (self.readme, self.status, self.audit):
