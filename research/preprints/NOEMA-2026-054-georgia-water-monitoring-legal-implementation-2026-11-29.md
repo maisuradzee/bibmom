@@ -30,7 +30,7 @@ The Minister of Environmental Protection and Agriculture approved the Procedure 
 
 The technical regulation for registration of boreholes for extraction of fresh drinking groundwater applies from 1 September 2026. Its scope is limited to boreholes deeper than 20 metres drilled for freshwater drinking-water extraction. It expressly excludes wells drilled before commencement and mineral, thermal and medicinal waters.
 
-The NEA is to maintain a hydrogeological database from borehole passport information. The driller must submit the passport within 15 working days after completion. The passport includes location, coordinates, owner and contact fields, technical and hydrogeological details. Its sampling section allows the declaration that no sample was taken; laboratory results are attached only when sampling and analysis occurred.
+The NEA is to maintain a hydrogeological database from borehole passport information. The driller must submit the passport within 15 working days after completion. The rule applies to boreholes deeper than 20 metres even where the expected quantity/quality is not obtained or no groundwater is found; it excludes wells drilled before 1 September 2026 and mineral, thermal and medicinal/balneological waters. The passport includes location, coordinates, owner and contact fields, technical and hydrogeological details. Its sampling section allows the declaration that no sample was taken; laboratory results are attached only when sampling and analysis occurred.
 
 **Interpretation boundary:** the new registry is not a census of all existing wells and is not a drinking-water potability certificate. Its public implementation must not expose owner identifiers, contact information, cadastral identifiers or precise coordinates.
 
@@ -92,3 +92,8 @@ The new JSON tracker and deterministic validator map each obligation to authorit
 - **INFERENCE:** implementation evidence and denominators remain necessary before operational water-safety conclusions.
 - **HYPOTHESIS:** linking plans, samples, denominators and corrective actions may improve early-warning usefulness.
 - **UNTESTED IDEA:** a public regulatory-to-evidence dashboard.
+
+
+## Run89 verification gap — remaining 2026-09-01 implementing acts
+
+Article 37(1)(a) also required Government acts by 1 September 2026 for river-basin/sub-basin boundaries, basin-plan procedure, flood-risk area assessment, urban/industrial wastewater discharge conditions, sewerage-system discharge/acceptance and pollutant limits, and basin advisory-coordination councils. Run89 verified the water-monitoring rule (Decree 447) and borehole registration rule (Decree 424), and verified the Minister's state water-use accounting order (2-313), but did not individually verify the remaining acts. The tracker labels this group **overdue_unverified** solely to signal that the statutory date has passed and source verification is incomplete. It is not a finding that the acts were not adopted or that the Government is non-compliant.
