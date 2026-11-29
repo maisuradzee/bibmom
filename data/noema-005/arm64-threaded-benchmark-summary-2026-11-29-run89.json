@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-REAL-THREADS-002",
+  "date": "2026-11-29",
+  "base_commit": "b61eb884d7c802ac6fbadb1fd5a4ab6488f35c0c",
+  "pull_request": 423,
+  "benchmark_run_head_sha": "ca623c9e90ce57dceaf08745724ccaf6a2f93052",
+  "workflow_run": {
+    "id": 46254089134,
+    "url": "https://github.com/maisuradzee/bibmom/actions/runs/46254089134",
+    "conclusion": "success"
+  },
+  "quality_run": {
+    "id": 46254089097,
+    "url": "https://github.com/maisuradzee/bibmom/actions/runs/46254089097",
+    "conclusion": "success"
+  },
+  "protocol": {
+    "repeat_count": 65536,
+    "value_count_per_layout": 196608,
+    "workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "layouts": [
+      "triplet_order",
+      "grouped_cancellation"
+    ],
+    "partitions": [
+      "contiguous",
+      "round_robin"
+    ],
+    "methods": [
+      "threaded_naive_scalar",
+      "threaded_neumaier_scalar",
+      "threaded_neumaier_state",
+      "threaded_fsum_partials"
+    ],
+    "warmups": 1,
+    "repetitions": 3,
+    "runner_runtime_cells": 4,
+    "configurations_per_cell": 64,
+    "measured_runs_per_cell": 192,
+    "random_seed": null,
+    "randomness": "none; deterministic constructed inputs",
+    "reference": "exact rational sum of the input binary64 values, rounded once to binary64",
+    "cpu_metric": "time.process_time_ns / time.perf_counter_ns",
+    "memory_metric": "tracemalloc peak delta; Python allocations only, not RSS or all native allocations",
+    "thread_identity": "threading.get_native_id; distinct native thread IDs per worker before sanitization"
+  },
+  "input_sha256": {
+    "triplet_order": "e6cc4a627d55c476cb55e6f9789ceb39282e1f787d4b0a5fc040b30428085291",
+    "grouped_cancellation": "16ae80fed695b4d02f4a42a2e7c3f5b8a5eff96e97296273c3ddcacfb19090ee"
+  },
+  "aggregate": {
+    "arm64_runner_runtime_cells": 4,
+    "threaded_configurations": 256,
+    "measured_runs": 768,
+    "accuracy": {
+      "naive_scalar": {
+        "correct": 0,
+        "total": 192
+      },
+      "neumaier_scalar": {
+        "correct": 168,
+        "total": 192
+      },
+      "neumaier_state": {
+        "correct": 192,
+        "total": 192
+      },
+      "fsum_partials": {
+        "correct": 168,
+        "total": 192
+      }
+    },
+    "cpu_wall_samples_above_1_05_all_methods": {
+      "gil_enabled": {
+        "count": 0,
+        "total": 384
+      },
+      "free_threaded": {
+        "count": 284,
+        "total": 384
+      }
+    },
+    "neumaier_state_cpu_wall_samples_above_1_05": {
+      "gil_enabled": {
+        "count": 0,
+        "total": 96
+      },
+      "free_threaded": {
+        "count": 70,
+        "total": 96
+      }
+    },
+    "median_speedup_by_method": {
+      "naive_scalar": 0.4476623748145253,
+      "neumaier_scalar": 0.7377315232826089,
+      "neumaier_state": 0.7302495788898157,
+      "fsum_partials": 0.10741689992756483
+    },
+    "median_speedup_by_mode": {
+      "gil_enabled": {
+        "naive_scalar": 0.48734904618181485,
+        "neumaier_scalar": 0.7378266711417493,
+        "neumaier_state": 0.7302495788898157,
+        "fsum_partials": 0.14344014941217287
+      },
+      "free_threaded": {
+        "naive_scalar": 0.21232002372746656,
+        "neumaier_scalar": 0.7365470705589676,
+        "neumaier_state": 0.7322150301028292,
+        "fsum_partials": 0.08644523702119399
+      }
+    },
+    "all_runner_runtime_cell_medians_below_1": true,
+    "interpretation": "Neumaier compensation-state merge matched the correctly rounded binary64 reference in 192/192 measured runs; scalar Neumaier and worker-local math.fsum partials each did so in 168/192, while naive scalar partials did so in 0/192. For the Neumaier-state method, process CPU/wall exceeded 1.05 in 70/96 free-threaded samples and 0/96 GIL-enabled samples. Nevertheless, every runner/runtime cell's median threaded-to-serial speedup was below 1.0 for every method. The run demonstrates hosted ARM64 real-thread CPU activity in free-threaded CPython, not a general wall-time speedup."
+  },
+  "runners": [
+    {
+      "runner": "ubuntu-24.04-arm",
+      "runtime_mode": "gil-enabled",
+      "environment": {
+        "python_implementation": "CPython",
+        "python_version": "3.14.10",
+        "machine": "arm64",
+        "runner_family": "github-hosted",
+        "cpu_count_process": 4,
+        "gil_enabled": true,
+        "free_threaded_build": false,
+        "py_gil_disabled_config": 0,
+        "native_thread_identity_validated": true
+      },
+      "accuracy": {
+        "naive_scalar": {
+          "correct": 0,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "correct": 42,
+          "total": 48
+        },
+        "neumaier_state": {
+          "correct": 48,
+          "total": 48
+        },
+        "fsum_partials": {
+          "correct": 42,
+          "total": 48
+        }
+      },
+      "cpu_wall_samples_above_1_05_by_method": {
+        "naive_scalar": {
+          "count": 0,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "count": 0,
+          "total": 48
+        },
+        "neumaier_state": {
+          "count": 0,
+          "total": 48
+        },
+        "fsum_partials": {
+          "count": 0,
+          "total": 48
+        }
+      },
+      "median_speedup_by_method": {
+        "naive_scalar": 0.4961667863889959,
+        "neumaier_scalar": 0.7416477201457888,
+        "neumaier_state": 0.7446004553738681,
+        "fsum_partials": 0.10804814538194185
+      },
+      "artifact": {
+        "id": 15307048131,
+        "name": "noema005-arm64-ubuntu-24.04-arm-gil-enabled",
+        "zip_digest": "sha256:928fe3196408587c415fd15c8de77f6d412d3941fae6388b7174fed13491d272",
+        "raw_report_sha256": "0d0234de492181a80fb661148697c3c307c870fdd59ec89bea9a70f09371a821",
+        "raw_report_bytes": 58921,
+        "report_filename": "noema005-arm64-ubuntu-24.04-arm-gil-enabled-public.json",
+        "downloaded_zip_filename": "github-actions-artifact-15307048131.zip",
+        "expires_at": "2026-12-29T10:48:46Z"
+      }
+    },
+    {
+      "runner": "ubuntu-24.04-arm",
+      "runtime_mode": "free-threaded",
+      "environment": {
+        "python_implementation": "CPython",
+        "python_version": "3.14.10",
+        "machine": "arm64",
+        "runner_family": "github-hosted",
+        "cpu_count_process": 4,
+        "gil_enabled": false,
+        "free_threaded_build": true,
+        "py_gil_disabled_config": 1,
+        "native_thread_identity_validated": true
+      },
+      "accuracy": {
+        "naive_scalar": {
+          "correct": 0,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "correct": 42,
+          "total": 48
+        },
+        "neumaier_state": {
+          "correct": 48,
+          "total": 48
+        },
+        "fsum_partials": {
+          "correct": 42,
+          "total": 48
+        }
+      },
+      "cpu_wall_samples_above_1_05_by_method": {
+        "naive_scalar": {
+          "count": 36,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "count": 36,
+          "total": 48
+        },
+        "neumaier_state": {
+          "count": 36,
+          "total": 48
+        },
+        "fsum_partials": {
+          "count": 36,
+          "total": 48
+        }
+      },
+      "median_speedup_by_method": {
+        "naive_scalar": 0.17721730410455352,
+        "neumaier_scalar": 0.7287735329392361,
+        "neumaier_state": 0.7191761352363628,
+        "fsum_partials": 0.04776507591355084
+      },
+      "artifact": {
+        "id": 15307430806,
+        "name": "noema005-arm64-ubuntu-24.04-arm-free-threaded",
+        "zip_digest": "sha256:2ef6a78abcfb1f631673dc8266eba542fa63363f8e7722f812504d339605d09a",
+        "raw_report_sha256": "981071609ae7df13f78b8c7720490b7cf6234d4e7a01f98ae85f627d26ffdb3",
+        "raw_report_bytes": 59176,
+        "report_filename": "noema005-arm64-ubuntu-24.04-arm-free-threaded-public.json",
+        "downloaded_zip_filename": "github-actions-artifact-15307430806.zip",
+        "expires_at": "2026-12-29T10:48:58Z"
+      }
+    },
+    {
+      "runner": "macos-15-arm64",
+      "runtime_mode": "gil-enabled",
+      "environment": {
+        "python_implementation": "CPython",
+        "python_version": "3.14.10",
+        "machine": "arm64",
+        "runner_family": "github-hosted",
+        "cpu_count_process": 3,
+        "gil_enabled": true,
+        "free_threaded_build": false,
+        "py_gil_disabled_config": 0,
+        "native_thread_identity_validated": true
+      },
+      "accuracy": {
+        "naive_scalar": {
+          "correct": 0,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "correct": 42,
+          "total": 48
+        },
+        "neumaier_state": {
+          "correct": 48,
+          "total": 48
+        },
+        "fsum_partials": {
+          "correct": 42,
+          "total": 48
+        }
+      },
+      "cpu_wall_samples_above_1_05_by_method": {
+        "naive_scalar": {
+          "count": 0,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "count": 0,
+          "total": 48
+        },
+        "neumaier_state": {
+          "count": 0,
+          "total": 48
+        },
+        "fsum_partials": {
+          "count": 0,
+          "total": 48
+        }
+      },
+      "median_speedup_by_method": {
+        "naive_scalar": 0.484308024999063,
+        "neumaier_scalar": 0.7260698438862712,
+        "neumaier_state": 0.723851391811771,
+        "fsum_partials": 0.20293860791825727
+      },
+      "artifact": {
+        "id": 15307400946,
+        "name": "noema005-arm64-macos-15-arm64-gil-enabled",
+        "zip_digest": "sha256:d4392fbafca8802dc767c0befbee2908beaff2c9d4425957ee74655546ca8c11",
+        "raw_report_sha256": "a71d98bda71ac2b509051131ac5a7afc5978840cf7a73c9f01e2bc963d36f863",
+        "raw_report_bytes": 58909,
+        "report_filename": "noema005-arm64-macos-15-arm64-gil-enabled-public.json",
+        "downloaded_zip_filename": "github-actions-artifact-15307400946.zip",
+        "expires_at": "2026-12-29T10:48:39Z"
+      }
+    },
+    {
+      "runner": "macos-15-arm64",
+      "runtime_mode": "free-threaded",
+      "environment": {
+        "python_implementation": "CPython",
+        "python_version": "3.14.10",
+        "machine": "arm64",
+        "runner_family": "github-hosted",
+        "cpu_count_process": 3,
+        "gil_enabled": false,
+        "free_threaded_build": true,
+        "py_gil_disabled_config": 1,
+        "native_thread_identity_validated": true
+      },
+      "accuracy": {
+        "naive_scalar": {
+          "correct": 0,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "correct": 42,
+          "total": 48
+        },
+        "neumaier_state": {
+          "correct": 48,
+          "total": 48
+        },
+        "fsum_partials": {
+          "correct": 42,
+          "total": 48
+        }
+      },
+      "cpu_wall_samples_above_1_05_by_method": {
+        "naive_scalar": {
+          "count": 36,
+          "total": 48
+        },
+        "neumaier_scalar": {
+          "count": 34,
+          "total": 48
+        },
+        "neumaier_state": {
+          "count": 34,
+          "total": 48
+        },
+        "fsum_partials": {
+          "count": 36,
+          "total": 48
+        }
+      },
+      "median_speedup_by_method": {
+        "naive_scalar": 0.2514256391543812,
+        "neumaier_scalar": 0.8950483800043186,
+        "neumaier_state": 0.8811114533165658,
+        "fsum_partials": 0.10641165486071624
+      },
+      "artifact": {
+        "id": 15307107901,
+        "name": "noema005-arm64-macos-15-arm64-free-threaded",
+        "zip_digest": "sha256:987e488939ed5e3c24362394dc0efcd4588b7e3e11aba507c74b96e38d065ec0",
+        "raw_report_sha256": "c2155dad1bfa8f33ff10b06c19c148ac8c7ba1ebc851da8736b04c47b743e336",
+        "raw_report_bytes": 59020,
+        "report_filename": "noema005-arm64-macos-15-arm64-free-threaded-public.json",
+        "downloaded_zip_filename": "github-actions-artifact-15307107901.zip",
+        "expires_at": "2026-12-29T10:49:24Z"
+      }
+    }
+  ],
+  "limitations": [
+    "All four cells are GitHub-hosted ARM64 jobs, not a user-controlled bare-metal host or an independent external replication.",
+    "The workload is deterministic synthetic cancellation data, not a representative scientific production workload.",
+    "Three measured repetitions per configuration are descriptive and do not support confidence intervals or general performance claims.",
+    "Process CPU time divided by wall time above 1.05 indicates aggregate CPU use; it is not a wall-time speedup measure.",
+    "tracemalloc reports Python allocation peaks only; process RSS, native allocations, cache misses and DRAM bandwidth were not measured.",
+    "The four cells use two OS runner families and two GIL modes; runner hardware and quota may differ, so cross-cell timing comparisons are confounded.",
+    "GitHub artifact retention expires on 2026-12-29; long-term reproduction requires rerunning the pinned protocol or preserving the downloaded archives elsewhere."
+  ],
+  "evidence_status": {
+    "facts": [
+      "The exact PR-head ARM64 workflow completed all four runner/runtime jobs successfully and uploaded one sanitized JSON artifact per cell.",
+      "Each sanitized report contains 64 threaded configurations, six serial baselines, two deterministic input hashes and three measured repetitions per configuration.",
+      "All four reports identify ARM64 CPython 3.14.10; free-threaded mode is distinguished by free_threaded_build=true and Py_GIL_DISABLED=1.",
+      "The four input SHA-256 values are identical across all runner/runtime cells."
+    ],
+    "reproduced_result": [
+      "Local reproduction from all four downloaded sanitized reports verified the GitHub ZIP digests, recomputed raw-report SHA-256 values and reproduced 256 configuration aggregates across 768 measured runs.",
+      "Neumaier compensation-state merge matched the correctly rounded reference in 192/192 runs; scalar Neumaier and worker-local math.fsum partials each matched in 168/192; naive scalar partials matched in 0/192.",
+      "For Neumaier-state, CPU-time/wall-time exceeded 1.05 in 70/96 free-threaded samples and 0/96 GIL-enabled samples; all four runner/runtime-cell median speedups remained below 1.0."
+    ],
+    "inference": [
+      "The compensation-state merge is the most reliable of the four tested methods on this synthetic ARM64 fixture, but its accuracy result does not imply a performance advantage.",
+      "Free-threaded CPython produced measurable aggregate CPU concurrency, yet thread scheduling and Python-level reduction overhead prevented a median wall-time speedup on this workload."
+    ],
+    "hypothesis": [
+      "Larger compute-heavy kernels or native vectorized reduction may amortize thread startup and merge overhead while preserving compensation state."
+    ],
+    "untested_idea": [
+      "Compare deterministic tree merge, binned/superaccumulator methods and native C/OpenMP on the same physical ARM64 host with affinity, hardware counters and independent repetitions."
+    ]
+  },
+  "privacy": {
+    "raw_native_thread_ids_committed": false,
+    "detailed_host_build_strings_committed": false,
+    "personal_data_included": false,
+    "private_data_included": false,
+    "sanitized_reports_only": true
+  },
+  "validation_scope": "Exact PR #423 head ca623c9e90ce57dceaf08745724ccaf6a2f93052; Quality CI 46254089097 and ARM64 workflow 46254089134 both succeeded. Four GitHub-hosted artifacts were downloaded. Each local ZIP SHA-256 matched the GitHub artifact API digest; each extracted sanitized JSON SHA-256 and byte count were recorded. Aggregates were recomputed locally from all four reports."
+}
