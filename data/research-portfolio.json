@@ -3791,7 +3791,10 @@
         "Run93 no-update review: preserve 2023 reporting period and four 6.5.2 criteria; do not recalculate a current percentage from the MoU alone.",
         "Run98 (2026-11-29): add the Bakuriani/Didi Mitarbi wastewater EIA procedure chronology and public-review window. Preserve the 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19 events as separate portal rows; do not infer the reason for termination or treat an active EIA as an approval.",
         "Run98: create a metadata-only EIA-to-operations evidence ladder and review matrix for design flow/load, collection coverage, treatment process, receiving water, monitoring, sludge, climate resilience, alternatives and public participation. The current EIA report was not extracted; no local discharge or pollution result is claimed.",
-        "Run98 source refinement: the official portal's related-documents table lists a 2023-07-07 termination letter no. 21/5320, a 2023-09-04 scoping notice, a 2023-10-24 scoping conclusion no. 584/ს, a 2024-09-30 deficiency letter no. 2939, and a 2026-11-19 EIA notice. The 2024 deficiency letter shares the status date of the terminated EIA procedure; its body was not extracted, so causality is unverified."
+        "Run98 source refinement: the official portal's related-documents table lists a 2023-07-07 termination letter no. 21/5320, a 2023-09-04 scoping notice, a 2023-10-24 scoping conclusion no. 584/ს, a 2024-09-30 deficiency letter no. 2939, and a 2026-11-19 EIA notice. The 2024 deficiency letter shares the status date of the terminated EIA procedure; its body was not extracted, so causality is unverified.",
+        "Run99 (2026-11-29): reconcile the undated UWSCG/ADB technical assignment's historical Bakuriani/Didi Mitarbi design scope with the 2023 scoping hearing, the 2026-07-22 first-zone construction progress statement and the 2026 active EIA. Preserve 43%, 19.3 km water-supply and 17.3 km sewerage as company-reported progress only; do not equate them with as-built acceptance, commissioning or EIA scope.",
+        "Run99: use Pilz et al. (2024) winter-tourism WWTP evidence (Montafon, Austria: reported 4–5x short-term COD/N load peaks below 12°C) only to formulate local EIA questions; require Bakuriani hourly/daily flow, COD, NH4-N and temperature series before any local load or nitrification conclusion.",
+        "Run99: add a scope-to-permit-to-as-built-to-commissioning evidence contract and public-hearing questions for 2026-12-29; preserve unknown scope equivalence and the issue-date limitation of the historical technical assignment."
       ],
       "sources": [
         {
@@ -4000,6 +4003,42 @@
           "type": "peer_reviewed_journal_article",
           "accessed_at": "2026-11-29",
           "note": "External context only: seasonal loading and environmental impacts in three Italian tourist-area plants; no direct transfer to Georgia."
+        },
+        {
+          "title": "Technical assignment: Bakuriani and Didi Mitarbi water and wastewater feasibility studies and designs",
+          "publisher": "United Water Supply Company of Georgia",
+          "publication_date": "not_visible_in_inspected_text",
+          "url": "https://water.gov.ge/public/images/news/pdf/9884.pdf",
+          "type": "primary_official_document",
+          "accessed_at": "2026-11-29",
+          "note": "ADB MFF Tranche 6 consultancy scope; historical 21 km Bakuriani sewer network, nonfunctional 1970s plant and no centralized Didi Mitarbi sewerage are source-reported historical baseline only."
+        },
+        {
+          "title": "Bakuriani first-zone water-supply and sewerage construction progress",
+          "publisher": "United Water Supply Company of Georgia",
+          "publication_date": "2026-07-22",
+          "url": "https://www.water.gov.ge/news/full/9994",
+          "type": "primary_official_progress_notice",
+          "accessed_at": "2026-11-29",
+          "note": "Reports 43% progress, 19.3 km water-supply and 17.3 km sewerage network arranged; exact equivalence to active 2026 EIA scope and as-built acceptance are unverified."
+        },
+        {
+          "title": "Bakuriani/Didi Mitarbi scoping public-hearing archive",
+          "publisher": "Environmental Information and Education Centre",
+          "publication_date": "2023-09-04",
+          "url": "https://eiec.gov.ge/En/PublicHearings/2325",
+          "type": "primary_official_public_participation_notice",
+          "accessed_at": "2026-11-29",
+          "note": "Records 2023-09-22 hearing and 2023-09-25 written-comment deadline; scoping report body not extracted and continuity with 2026 EIA not established."
+        },
+        {
+          "title": "Model-based dynamic simulation study to boost the WWTP performance in winter tourism regions",
+          "publisher": "Journal of Water Process Engineering",
+          "publication_date": "2024-04-15",
+          "url": "https://doi.org/10.1016/j.jwpe.2024.105266",
+          "type": "peer_reviewed_open_access_article",
+          "accessed_at": "2026-11-29",
+          "note": "Montafon, Austria: 4–5x short-term COD/N peaks and wastewater temperature below 12°C; context only, not a Bakuriani result."
         }
       ],
       "data_needs": [
@@ -4075,7 +4114,14 @@
         "A future subnational join includes exact source revision, numerator/denominator, uncertainty, basin/catchment geography and an independently checked methodology.",
         "Every critical EIA commitment is linked to a dated source section, accountable actor, due date, measurable operating indicator and post-commissioning evidence before it is marked implemented or operationally verified."
       ],
-      "last_reviewed": "2026-11-29"
+      "last_reviewed": "2026-11-29",
+      "next_steps": [
+        "Retrieve the current EIA report, non-technical summary, maps, technical annexes, the 2023 scoping report and the 2024 deficiency letter; record versions and SHA-256 before extraction.",
+        "Reconcile first-zone 17.3 km sewerage progress with the active 2026 EIA boundary using chainages, contract lots, EIA decisions and as-built certificates; do not infer unlawful work or permit coverage from press releases.",
+        "Review the 2026-12-29 public hearing record and preserve all written comments through 2027-01-20 inclusive; obtain the reasoned response-to-comments and final decision.",
+        "Obtain local hourly/daily influent flow, COD, NH4-N, wastewater temperature and seasonal occupancy series; use them to test peak-load and low-temperature nitrification assumptions rather than transferring Austrian values.",
+        "After commissioning, seek authorized aggregate flow, effluent, bypass, sludge and receiving-water monitoring data with QA/QC and denominators."
+      ]
     }
   ]
 }
