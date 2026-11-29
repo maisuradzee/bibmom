@@ -39,7 +39,8 @@ def evaluate_bridge(mhews: Mapping[str, Any], wrp: Mapping[str, Any]) -> dict[st
         if not isinstance(source, Mapping):
             reasons.append("SOURCE_METADATA_INVALID")
             continue
-        if any(key not in source or source[key] is None or source[key] == "" for key in _REQUIRED):
+        nullable_until_country_rows = {"country_key", "country_set_sha256"}
+        if any(key not in source or (key not in nullable_until_country_rows and (source[key] is None or source[key] == "")) for key in _REQUIRED):
             reasons.append("SOURCE_METADATA_INCOMPLETE")
         if not _SHA1.fullmatch(str(source.get("noema_record_blob_sha1", ""))):
             reasons.append("SOURCE_RECORD_PROVENANCE_INVALID")
