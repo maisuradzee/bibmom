@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-005/arm64-30-repeat-artifact-manifest.schema.json",
+  "title": "NOEMA-005 ARM64 30-repeat artifact manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "snapshot_date",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-REAL-THREADS-002"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_number",
+          "workflow_run_id",
+          "workflow_head_sha",
+          "quality_ci_on_that_head",
+          "artifact_id",
+          "artifact_name",
+          "artifact_zip_bytes",
+          "artifact_zip_sha256",
+          "report_filename",
+          "report_bytes",
+          "report_sha256",
+          "expires_at",
+          "download_url"
+        ],
+        "properties": {
+          "run_number": {
+            "enum": [
+              64,
+              65,
+              66
+            ]
+          },
+          "workflow_run_id": {
+            "type": "integer"
+          },
+          "workflow_head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "quality_ci_on_that_head": {
+            "enum": [
+              "success",
+              "failure_draft_metadata_only"
+            ]
+          },
+          "artifact_id": {
+            "type": "integer"
+          },
+          "artifact_name": {
+            "type": "string"
+          },
+          "artifact_zip_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "artifact_zip_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "report_filename": {
+            "type": "string"
+          },
+          "report_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "download_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}
