@@ -96,7 +96,7 @@ class AquaSignalWrp2025WaterHarmTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(country["study_id"], "NOEMA-2026-006")
         self.assertEqual(country["source"]["git_blob_sha1"], "9b28c00bb0677da58551d90453b67f447f77e39d")
-        self.assertEqual(country["source"]["byte_length"], 65728226)
+        self.assertEqual(country["source"]["bytes"], 65728226)
         self.assertEqual(len(country["country_rows"]), 140)
         self.assertTrue(country["cross_format_validation"]["matches_at_6dp"])
         self.assertEqual(country["cross_format_validation"]["publisher_rounded_sum_pct"], 13)
