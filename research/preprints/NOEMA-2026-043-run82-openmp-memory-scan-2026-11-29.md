@@ -56,7 +56,7 @@ Effective scan throughput is calculated as input bytes divided by measured wall 
 - The recorded environment reported x86-64, AMD EPYC 9V74, KVM, five visible CPUs, one NUMA node, a four-CPU-equivalent cgroup quota and a 4 GiB memory limit.
 - GCC reported version 14.2.0. The run used OpenMP through -fopenmp and recorded the actual worker team in every raw row.
 - The final run's cgroup delta recorded zero additional throttled periods and zero additional throttled microseconds during the measured process.
-- The frozen raw CSV, full JSON manifest, C source and Python runner are SHA-256 pinned in the manifest.
+- The frozen raw CSV and C source are SHA-256 pinned in the manifest. For provenance, the manifest distinguishes the local execution-copy hash (595d3c40b0e2ec48cf634790e73a61f1057754feacfb41c4553c5883a647e1f2) from the committed reproduction-runner hash (4ea1ba603dbdcd67a93d07d870c19847efa8690cb0c485b993173eeb905102bb); the CI test verifies the committed runner and frozen raw artifact.
 
 ### REPRODUCED_RESULT
 
