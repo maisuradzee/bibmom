@@ -41,7 +41,7 @@ class Run95StatusSyncTests(unittest.TestCase):
         audit = (ROOT / "docs/run-audits/2026-11-29-run-95.md").read_text(encoding="utf-8")
         self.assertIn("NOEMA-2026-061", audit)
         self.assertIn("NOEMA-2026-060", audit)
-        self.assertIn("143 commits behind", audit)
+        self.assertIn("167 commits behind", audit)
         self.assertIn("no direct main write", audit.lower())
         record = json.loads((ROOT / "data/noema-007/georgia-mhews-progress-reconciliation-2026-11-29.json").read_text(encoding="utf-8"))
         self.assertTrue(all(value is False for value in record["privacy"].values()))
