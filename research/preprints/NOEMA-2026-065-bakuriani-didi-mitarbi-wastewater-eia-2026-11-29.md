@@ -24,7 +24,7 @@ The official Environmental Assessment Portal's project record lists four procedu
 | Scoping | Terminated | 2023-07-11 |
 | Environmental impact assessment | Active | 2026-11-19 |
 
-The portal table does not state why the 2024 EIA procedure was terminated. No reason is inferred. The active 2026 procedure is a separate recorded event; it is not evidence that a permit has already been granted.
+The portal's related-documents table additionally lists a **deficiency letter no. 2939**, registered on 30 September 2024, the same date as the terminated EIA procedure. Its contents were not extracted, so a causal link between the letter and termination is **unverified**. The portal also lists a 7 July 2023 letter no. 21/5320 on termination of administrative proceedings, a 4 September 2023 scoping public-hearing notice, a 24 October 2023 scoping conclusion no. 584/ს, and the 19 November 2026 EIA public-hearing notice. These are document metadata, not inspected document contents. The active 2026 procedure is not evidence that a permit has already been granted.
 
 The National Environmental Agency (NEA) notice identifies:
 - **Applicant:** United Water Supply Company of Georgia LLC.
@@ -37,10 +37,10 @@ The National Environmental Agency (NEA) notice identifies:
 ## Evidence classification
 
 - **FACT:** the applicant, project description, locations, procedure statuses/dates, hearing date/time/venue and written-comment deadline appear in the official NEA notice and portal record.
-- **FACT:** the portal records a prior EIA procedure as terminated on 30 September 2024. The displayed record does not provide a reason.
+- **FACT:** the portal records a prior EIA procedure as terminated on 30 September 2024 and lists a same-day deficiency letter no. 2939. The letter body was not extracted; the relationship between the letter and termination is not established.
 - **REPRODUCED RESULT:** the four-event chronology and deadline ordering are encoded in a closed JSON record and checked by deterministic tests. This is reproduction of published metadata, not a reproduction of environmental measurements.
-- **INFERENCE:** the live public-review period makes document accessibility and a traceable response-to-comments register important for procedural accountability.
-- **HYPOTHESIS:** if influent flow or pollutant loads vary substantially between low- and high-occupancy periods, a design assessed only against average flow may understate peak operating requirements. This must be tested from local population-equivalent, flow and load series.
+- **INFERENCE:** the same-date deficiency-letter metadata makes retrieval of document no. 2939 a priority, but does not establish that it caused the EIA procedure to terminate. The live public-review period makes document accessibility and a traceable response-to-comments register important for procedural accountability.
+- **HYPOTHESIS:** document no. 2939 may explain or relate to the 30 September 2024 EIA status change; this remains untested until the letter is read. Separately, if influent flow or pollutant loads vary substantially between low- and high-occupancy periods, a design assessed only against average flow may understate peak operating requirements. This must be tested from local population-equivalent, flow and load series.
 - **UNTESTED IDEA:** an EIA-to-operations evidence ledger could map each approved commitment to a responsible operator, monitoring variable, sampling frequency, limit source, public evidence and post-commissioning verification.
 
 ## Peer-reviewed context — not a local finding
@@ -75,11 +75,11 @@ An item cannot advance merely because it appears in a proposal. Each transition 
 
 ## Limitations and blockers
 
-- The NEA notice and the portal's procedure table were inspected; the active EIA report, non-technical summary, maps and technical annexes were not extracted.
-- The portal text view exposes the procedure metadata but not the underlying 2026 report payload in a form this run could inspect. This is a retrieval limitation, not proof that the documents are unavailable.
+- The NEA notice and the portal's procedure and related-document metadata tables were inspected; the active EIA report, non-technical summary, maps, technical annexes and the bodies of linked letters/notices were not extracted.
+- The portal text view exposes document numbers, categories and registration dates but not the linked document payloads in a form this run could inspect. This is a retrieval limitation, not proof that the documents are unavailable.
 - No design capacity, influent/effluent measurements, receiving-water baseline, discharge point, sludge route, construction schedule or environmental decision was verified.
 - No local population, seasonal occupancy, tourism or wastewater-flow dataset was obtained.
-- The reason for the 2024 procedure termination is unknown.
+- The content of deficiency letter no. 2939 and its causal relationship, if any, to the 2024 EIA termination are unknown.
 - The peer-reviewed tourist-area studies are external context only; their values must not be transferred to Georgia.
 
 ## Next steps
