@@ -47,6 +47,15 @@ jobs:
           test -f docs/run-audits/2026-11-28-run-51-noema005.md
           test -f docs/run-audits/2026-11-28-run-54.md
           test -f docs/run-audits/2026-11-29-run-85.md
+          test -f data/noema-006/nea-2024-annual-report-crosscheck-2026-11-29.json
+          test -f data/noema-006/nea-2024-annual-report-crosscheck.schema.json
+          test -f tests/test_noema006_nea_2024_annual_report_crosscheck.py
+          test -f research/preprints/NOEMA-2026-046-aquasignal-nea-2024-annual-report-cross-publication-check-2026-11-29.md
+          test -f data/noema-007/warning-accessibility-assessment.schema.json
+          test -f data/noema-007/warning-accessibility-assessment-synthetic.json
+          test -f noema_core/warning_accessibility.py
+          test -f tests/test_noema007_warning_accessibility.py
+          test -f research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md
           test -f tests/test_run85_status_sync.py
           test -f data/noema-005/threaded-artifact-provenance-audit-2026-11-26.json
           test -f research/drafts/NOEMA-2026-005-thread-artifact-provenance-audit-2026-11-26.md
