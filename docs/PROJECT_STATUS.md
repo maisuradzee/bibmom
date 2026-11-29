@@ -1,4 +1,72 @@
-## Run104 — 2026-11-30
+## Run105 — 2026-11-30
+
+**Main before status-sync PR #496:** `fe14700adc022dcec0cedbc31ab5585c1ab1a978`.  
+**Merged PRs:** #491 (INFRA-001), #492 (revert of one accidental direct-main file addition), #494 (NOEMA-007 meteo.gov.ge evidence), #495 (NOEMA-005 native accumulator range proof). PRs #490 and #493 were superseded and closed.  
+**Portfolio:** five active streams; 64 Preliminary / 0 Published.  
+**Exact-Main Quality CI:** [46323628781](https://github.com/maisuradzee/bibmom/actions/runs/46323628781) — 1,553 tests passed, 1 optional MPFR skip.  
+**Frozen reproduction:** WRP cross-format run [46323629006](https://github.com/maisuradzee/bibmom/actions/runs/46323629006) succeeded.  
+**Pages:** exact-Main build and deploy [46323628751](https://github.com/maisuradzee/bibmom/actions/runs/46323628751) both succeeded. Portal deployment is verified for this SHA.
+
+### NOEMA-007 — Georgia meteo.gov.ge app evidence (NOEMA-2026-073)
+
+- NEA's 2026-11-16 COP31 announcement identifies the Agency-developed meteo.gov.ge app and its forecast/hydrological/early-warning purpose.
+- Google Play lists 1K+ downloads and developer-declared location/device-or-other-ID categories with data not encrypted. Apple lists version 1.1.1, English/Georgian, four ratings and developer-declared data not collected; accessibility features are not indicated.
+- NEA's privacy notice says current location is used only with permission and describes IP, request time and technical logs; it does not specify encryption details, explicit device-ID handling or a numeric retention period. The platform disclosures differ in scope and require Agency clarification; they do not establish a violation or incident.
+- UNDP's undated SartMet/SmartAlert wording is not equated with meteo.gov.ge; product identity remains unresolved.
+- WMO/UNDRR 2026 reports 64/136 countries with all four MHEWS pillars (47.0588% by arithmetic). This is country-level reporting, not population coverage or Georgia-specific app effectiveness.
+- No app binary, user data, network trace, accessibility audit, notification delivery/receipt, comprehension or protective-action data were collected. Study remains Preliminary.
+
+### NOEMA-005 — native accumulator range proof (NOEMA-2026-074)
+
+- Source inspection confirms an existing C/OpenMP exact accumulator with 40 limbs × 64 bits, signed two's-complement state, finite-input rejection, checked merge/overflow and ties-to-even conversion.
+- Current driver cap: repeat-count ≤10^12 and exactly three values per repeat, hence N<2^42. Largest finite binary64 on the 2^-1074 lattice is <2^2098, so even an all-same-sign maximum input sum is <2^2140. The signed positive limit is 2^2559: at least 419 bits of headroom. Current ±2^53/1 fixture is <2^95, leaving 2,464 bits.
+- This is a deterministic static integer proof. No C compilation, physical CPU benchmark, runtime/RSS measurement or independent x86-64/ARM64 replication was performed.
+- The Run104 Python arbitrary-precision accumulator is a separate implementation; bitwise Python/C differential testing remains the next step.
+
+### INFRA-001 — current Main and PR #429
+
+- Direct `GET /branches/main` metadata: `protected=false`, `protection.enabled=false`, required status-check enforcement `off`; repository rulesets collection is empty.
+- Detailed classic protection endpoint returned HTTP 403 to this integration; the direct branch metadata and empty rulesets read-backs are preserved separately. No settings were changed.
+- Against exact Main `fe14700adc022dcec0cedbc31ab5585c1ab1a978`, PR #429 is 14 ahead / 478 behind, diverged, 8 changed files, `mergeable=false`, zero submitted review objects. Keep open and unmerged.
+- No rebase, merge, production restore, private backup access or clean-host restore certification occurred.
+
+### AquaSignal — NOEMA-2026-006
+
+- Decree №447/2026 requires the annual State Water Resources Monitoring Plan to be submitted by 1 December. At the 2026-11-30 snapshot, the 2027 plan deadline is upcoming.
+- Submission, ministerial approval, public release, implementation and data access remain separate unverified milestones. Missing public evidence is not treated as proof of non-submission.
+- The NEA 2026-11-26 announcement says the 2021–2025 groundwater report and nitrate-risk field methodology were prepared, but RAR bytes, SHA-256 and reuse terms were not obtained. Decree annexes were not retrievable in a usable format.
+
+### NOEMA-009 — Global WASH / Georgia sanitation
+
+- No new JMP country-year input export, model-vintage/revision metadata, uncertainty fields or compatible Georgian wastewater/fecal-sludge series was obtained. Run103's sanitation estimate comparison remains a modelled estimate comparison, not a causal infrastructure or health-effect result.
+
+### Run104 corrections and governance incident
+
+- Run104's statement that no post-merge Pages deployment was verified was incomplete. Run105 verified deployment run [46318440857](https://github.com/maisuradzee/bibmom/actions/runs/46318440857) on exact Run104 Main `d7a2481360b80396d78974fc8728a41d9b05225c`, and later verified Run105 Main `fe147...` on run #46323628751.
+- Run104's “no C/OpenMP kernel” wording was imprecise: the repository already had a separate native C/OpenMP exact accumulator. The Python prototype had not been ported/differentially compared.
+- One NOEMA-073 preprint was accidentally added directly to Main in commit `7fd822dfd968ca61784f116e5389b74187ee074d` because an update call omitted its branch argument. The file was immediately reverted through PR #492 and reintroduced through PR #494. The history remains auditable; no secrets, personal data or private datasets were involved.
+
+### Evidence classes
+
+- **FACT:** NEA official announcement and privacy notice; platform developer disclosures; WMO/UNDRR global MHEWS report; exact GitHub branch/PR/workflow metadata; pinned C source constants.
+- **REPRODUCED RESULT:** 64/136 arithmetic; NOEMA-005 integer range inequalities; exact PR-head CI, WRP and Pages workflow results.
+- **INFERENCE:** app availability is not warning-to-action effectiveness; privacy metadata requires clarification; the current C benchmark's accepted input count has large accumulator headroom.
+- **HYPOTHESIS:** privacy-preserving event/channel delivery diagnostics and Python/C differential testing can improve warning evaluation and numerical assurance.
+- **UNTESTED IDEA:** an opt-in, aggregate warning receipt/comprehension/action-feasibility pilot; a bitwise Python/C differential harness on serial/OpenMP merge trees.
+
+### Next priorities
+
+1. On/after 2026-12-01, obtain official evidence of the 2027 plan submission; separately verify ministerial approval, publication, implementation and data access.
+2. Obtain NEA groundwater RAR bytes, Annexes 1/2 and reuse terms; compute SHA-256 before parsing.
+3. Request Agency clarification of meteo.gov.ge versus SartMet/SmartAlert, Android/iOS privacy declarations, encryption, processors and retention; conduct an independent Georgian/English accessibility audit and authorised synthetic notification test.
+4. Add deterministic Python/C differential tests for binary64 bit patterns, subnormals, cancellation, ties-to-even and overflow; then benchmark on physical x86-64 and ARM64.
+5. Obtain approved 11-basin plans and privacy-approved warning-to-action outcome aggregates.
+6. Repository owner: enable PR-only Main protection and required Quality CI; independently review PR #429 and complete clean-host restore/anti-rollback verification.
+7. Obtain pinned JMP model inputs, revisions and uncertainty fields plus compatible Georgian wastewater/fecal-sludge denominators.
+
+Full audit: `docs/run-audits/2026-11-30-run-105.md`.
+
+## Run104 archive — 2026-11-30
 
 **Main before status-sync PR #489:** `c4506de40cb33c8096549c49902b06bc9b1e2338`.  
 **Merged PRs:** #486 (AquaSignal / NOEMA-2026-071), #487 (NOEMA-005 / NOEMA-2026-072), #488 (INFRA-001 Run104 PR429 audit).  
