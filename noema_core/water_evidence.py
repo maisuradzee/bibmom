@@ -75,7 +75,7 @@ def validate_water_evidence_claim(
     if claim_type not in _ALLOWED_CLAIMS[evidence_class]:
         raise ValueError(f"{evidence_class} cannot support claim {claim_type}")
 
-    values = context or {}
+    values = {} if context is None else context
     if not isinstance(values, Mapping):
         raise ValueError("context must be a mapping")
     missing = sorted(
