@@ -4810,6 +4810,82 @@
         "The 1.7 million / 40% beneficiary figure is projected reach, not realized impact.",
         "No end-to-end warning delivery, human receipt, comprehension, protective-action or outcome denominators were obtained."
       ]
+    },
+    {
+      "id": "NOEMA-2026-062",
+      "title": "NOEMA-005 — Run96 256 MiB native OpenMP reduction on managed x86-64 container",
+      "date": "2026-11-29",
+      "category": "numerical analysis / parallel computing",
+      "summary": "A native GCC 14.2/OpenMP experiment measured five reduction methods on two 256 MiB cancellation layouts at 1/2/4 actual threads (30 configurations, 600 timed reductions). Full Neumaier (sum, compensation) state matched the Fraction-derived exact reference in 120/120 runs; naive and pairwise matched 0/120, Kahan 20/120 and ABI-dependent long double 80/120. The managed KVM container showed descriptive 4-thread/1-thread Neumaier median ratios of 2.879x and 3.341x, but no general performance claim is supported.",
+      "file": "research/preprints/NOEMA-2026-062-run96-local-openmp-x86_64-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). SIAM Journal on Scientific Computing, 14(4), 783–799. DOI: 10.1137/0914050.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Accurate Sum and Dot Product",
+          "authors": [
+            "Takeshi Ogita",
+            "Siegfried M. Rump",
+            "Shin'ichi Oishi"
+          ],
+          "citation": "Ogita, T., Rump, S. M., & Oishi, S. (2005). SIAM Journal on Scientific Computing, 26(6), 1955–1988. DOI: 10.1137/030601818.",
+          "url": "https://doi.org/10.1137/030601818",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "2005",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "OpenMP API Specification 5.2 — parallel Construct",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP API Specification 5.2, §10.1, parallel construct semantics and team creation.",
+          "url": "https://www.openmp.org/spec-html/5.2/openmpse57.html",
+          "type": "official_technical_standard",
+          "publication_date": "2021",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Run96 native OpenMP source and frozen raw report",
+          "authors": [
+            "NOEMA Research"
+          ],
+          "citation": "NOEMA-2026-005-OPENMP-LOCAL-003: C11/OpenMP source, 30 configurations, 600 timed reductions, SHA-256 manifest and independently reproducible summary.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-005/run96-openmp-manifest-2026-11-29.json",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "experiment_id": "NOEMA-2026-005-OPENMP-LOCAL-003",
+        "design": "C11/OpenMP, 33,554,432 binary64 values (256 MiB), two deterministic cancellation layouts, five methods, 1/2/4 requested and observed OpenMP threads, two warm-ups and 20 measured repetitions per configuration.",
+        "exact_reference": "Python fractions.Fraction over exact binary64 fixture values; closed-form exact sum N/2 = 16,777,216.",
+        "timing": "CLOCK_MONOTONIC_RAW wall time and CLOCK_PROCESS_CPUTIME_ID process CPU time; timed region includes OpenMP team creation/join, full array scan and partial merge; process peak RSS recorded separately.",
+        "reproduction": "Gzip raw sample SHA-256, uncompressed raw SHA-256, source SHA-256, runner SHA-256, binary SHA-256 and derived-summary SHA-256 are pinned in the Run96 manifest; scripts/reproduce_noema005_run96.py recomputes all 30 summaries from 600 raw samples.",
+        "evidence_boundary": "Single managed KVM container with five visible CPUs and four-CPU-equivalent cgroup quota; not verified bare metal or independent physical-host replication. Effective input throughput is not DRAM bandwidth."
+      },
+      "limitations": [
+        "One managed KVM container only; no independent physical-host or external-team replication.",
+        "Synthetic cancellation patterns only; no representative production workload.",
+        "Timing includes OpenMP team creation/join and is affected by VM scheduling and a four-CPU-equivalent quota.",
+        "No CPU pinning, frequency locking, NUMA controls, cache/DRAM hardware counters or per-method native-memory attribution.",
+        "Effective input throughput is not hardware DRAM bandwidth.",
+        "long double representation is ABI-dependent and not a portable exact accumulator.",
+        "No MPFR development library was available; the exact reference used Python Fraction and the fixture's closed-form integer sum.",
+        "No confidence interval or general performance recommendation is made from this single managed-container run."
+      ]
     }
   ]
 }

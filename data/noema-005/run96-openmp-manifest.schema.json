@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run96 OpenMP provenance manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "research_id",
+    "run_id",
+    "source_commit",
+    "source_path",
+    "runner_path",
+    "source_sha256",
+    "runner_sha256",
+    "binary_sha256",
+    "raw_path",
+    "raw_sha256",
+    "raw_uncompressed_sha256",
+    "summary_path",
+    "summary_sha256",
+    "exact_reference_fraction",
+    "exact_reference_method",
+    "environment",
+    "compiler_flags",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-062"
+    },
+    "run_id": {
+      "const": "run96-local-openmp-x86_64-2026-11-29"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_path": {
+      "const": "scripts/noema005_run96_openmp.c"
+    },
+    "runner_path": {
+      "const": "scripts/run_noema005_run96.py"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "binary_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_path": {
+      "const": "data/noema-005/run96-openmp-raw-2026-11-29.json.gz"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_uncompressed_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "summary_path": {
+      "const": "data/noema-005/run96-openmp-summary-2026-11-29.json"
+    },
+    "summary_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "exact_reference_fraction": {
+      "const": "16777216/1"
+    },
+    "exact_reference_method": {
+      "type": "string",
+      "minLength": 20
+    },
+    "environment": {
+      "type": "object"
+    },
+    "compiler_flags": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
