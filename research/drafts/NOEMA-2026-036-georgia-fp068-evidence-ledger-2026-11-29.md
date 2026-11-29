@@ -135,3 +135,17 @@ New sources:
 - NEA, 16 November 2026, COP31 presentation: https://nea.gov.ge/En/News/3457
 
 The evidence ledger now records both events without upgrading any component to independently verified operational status.
+
+
+## Additional primary-source cross-check — LORTA Synthesis Report 2025 (accessed 2026-11-29)
+
+The GCF Independent Evaluation Unit's *LORTA Synthesis Report 2025* (February 2026) adds an important distinction to the FP068 evaluation record.
+
+- **FACT — Table 3, page 6:** the LORTA portfolio table, sourced to the IEU database as of November 2025, places FP068 Georgia in the **Baseline** column.
+- **FACT — Annex I, page 15:** the project row separately lists the IE Milestone as **Implementation** and the onboarding year as 2018.
+- **INTERPRETATION:** these are different fields. “Baseline” is the LORTA impact-evaluation phase at the November 2025 snapshot; “Implementation” is the Annex's IE milestone. They are not a contradiction and neither is an impact result.
+- **LIMITATION:** this is a historical November 2025 portfolio snapshot, not a verified current 2026 evaluation phase. It does not replace the previously recorded December 2023 baseline sample metadata or supply an endline result. The LORTA evaluation covers the specified CBEWS/CBCRM components, not every part of Georgia's national MHEWS.
+
+**Primary source:** Green Climate Fund Independent Evaluation Unit, *LORTA Synthesis Report 2025*, February 2026, Table 3 (p. 6) and Annex I (p. 15): https://ieu.greenclimate.fund/sites/default/files/document/lorta-synthesis-report-2025_0.pdf
+
+The report is an official independent-evaluation-unit synthesis, not a peer-reviewed journal article. No household-level data were accessed or added.

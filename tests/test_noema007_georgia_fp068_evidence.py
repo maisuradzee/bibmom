@@ -226,3 +226,25 @@ class GeorgiaFP068EvidenceTests(unittest.TestCase):
         self.assertTrue(
             any("Do not infer" in item for item in component["limitations"])
         )
+
+
+    def test_lorta_2025_synthesis_distinguishes_evaluation_phase_from_ie_milestone(self):
+        source = next(
+            item for item in self.data["sources"]
+            if item["source_id"] == "gcf_ieu_lorta_synthesis_2025"
+        )
+        self.assertEqual(source["publication_date"], "2026-02")
+        self.assertEqual(source["source_type"], "independent_evaluation_report")
+        self.assertIn("Table 3", source["note"])
+        self.assertIn("Annex I", source["note"])
+        component = next(
+            item for item in self.data["components"]
+            if item["component_id"] == "lorta_impact_evaluation"
+        )
+        measures = {item["name"]: item["value"] for item in component["measures"]}
+        self.assertEqual(measures["lorta_portfolio_phase_as_of_2025_11"], "baseline")
+        self.assertEqual(measures["annex_i_ie_milestone"], "implementation")
+        self.assertIn("gcf_ieu_lorta_synthesis_2025", component["source_refs"])
+        self.assertTrue(
+            any("not contradictory" in item for item in component["limitations"])
+        )
