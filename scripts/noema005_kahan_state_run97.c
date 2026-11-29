@@ -34,4 +34,11 @@ static double reduce_once(const char*method,int threads,int*actual){memset(ps,0,
  else if(!strcmp(method,"long_double")){long double s=0;for(int i=0;i<*actual;i++)s+=pls[i];out=(double)s;}
  else if(!strcmp(method,"pairwise"))out=pairwise(ps,(size_t)*actual);
  return out;}
-int main(void){const char*m
+int main(void){const char*methods[]={"naive","kahan_partial","kahan_state","kahan_state_neumaier_merge","neumaier_state","long_double","pairwise"};const char*layouts[]={"interleaved","grouped"};const int threads[]={1,2,4};const int reps=20,warmups=2;n=4194304;if(posix_memalign((void**)&v,64,n*sizeof(double))!=0){perror("alloc");return 2;}
+ printf("{\"schema_version\":1,\"n\":%zu,\"array_bytes\":%zu,\"warmups\":%d,\"repetitions\":%d,\"layouts\":[",n,n*sizeof(double),warmups,reps);
+ for(int li=0;li<2;li++){fill(layouts[li]);if(li)printf(",");printf("{\"name\":\"%s\",\"exact_reference\":%.0f,\"cases\":[",layouts[li],(double)(n/2));int first=1;
+  for(int mi=0;mi<7;mi++)for(int ti=0;ti<3;ti++){int actual=0;for(int w=0;w<warmups;w++){(void)reduce_once(methods[mi],threads[ti],&actual);if(actual!=threads[ti])return 3;}uint64_t wall[reps],cpu[reps];double result[reps];for(int r=0;r<reps;r++){uint64_t w0=ns(CLOCK_MONOTONIC_RAW),c0=ns(CLOCK_PROCESS_CPUTIME_ID);result[r]=reduce_once(methods[mi],threads[ti],&actual);cpu[r]=ns(CLOCK_PROCESS_CPUTIME_ID)-c0;wall[r]=ns(CLOCK_MONOTONIC_RAW)-w0;if(actual!=threads[ti]||!isfinite(result[r])||wall[r]==0)return 4;}
+   if(!first){printf(",");}
+   first=0;printf("{\"method\":\"%s\",\"requested_threads\":%d,\"actual_threads\":%d,\"wall_ns\":[",methods[mi],threads[ti],actual);for(int r=0;r<reps;r++)printf("%s%llu",r?",":"",(unsigned long long)wall[r]);printf("],\"process_cpu_ns\":[");for(int r=0;r<reps;r++)printf("%s%llu",r?",":"",(unsigned long long)cpu[r]);printf("],\"results\":[");for(int r=0;r<reps;r++)printf("%s%.17g",r?",":"",result[r]);printf("]}");}
+  printf("]}");}
+ printf("]}\n");free(v);return 0;}
