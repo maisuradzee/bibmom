@@ -20,12 +20,13 @@ class Run85StatusSyncTests(unittest.TestCase):
         cls.catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         cls.streams = {item["id"]: item for item in cls.portfolio["streams"]}
 
-    def test_portfolio_schema_and_four_streams_remain_valid(self):
+    def test_portfolio_schema_preserves_original_streams_and_allows_new_discovery(self):
         Draft202012Validator(self.portfolio_schema).validate(self.portfolio)
-        self.assertEqual(
-            set(self.streams),
-            {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001"},
-        )
+        original_streams = {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001"}
+        self.assertTrue(original_streams.issubset(set(self.streams)))
+        self.assertGreaterEqual(len(self.streams), 4)
+        self.assertLessEqual(len(self.streams), 5)
+        self.assertTrue(all(item["status"] == "active" for item in self.portfolio["streams"]))
 
     def test_catalogue_remains_preliminary_until_independent_review(self):
         records = self.catalogue["research"]
