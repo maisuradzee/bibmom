@@ -165,8 +165,6 @@ class NitrateBasisCrosswalkTests(unittest.TestCase):
             )
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
     def test_eea_c11_parallel_presentation_preserves_matrix_specific_units(self) -> None:
@@ -191,3 +189,6 @@ if __name__ == "__main__":
         self.assertEqual(narrative["status"], "ambiguous_without_regional_denominators")
         self.assertTrue(any("not a proven numerical contradiction" in item for item in self.conflict_record["limitations"]))
 
+
+if __name__ == "__main__":
+    unittest.main()
