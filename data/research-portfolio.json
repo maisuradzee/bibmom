@@ -105,7 +105,8 @@
         "Run72: review the Government of Georgia sixth-cycle UNECE/WHO report's drinking-water section (PDF pp.54-58). Preserve E. coli percentages with missing denominators, the blank table-specific sample-origin response, blank chemical-compliance percentages and the report's own sampling-frame-change explanation; keep this separate from NEA raw-groundwater evidence.",
         "Run74: reviewed the peer-reviewed 2019 WRP anticipated-harm study (Miller et al., Nature Communications 2024) and the HWISE WASH intervention evaluation (Miller et al., PLOS Water 2025). Added a six-class evidence ontology and claim-scope validator; survey perception, self-reported harm, experiential insecurity, laboratory measurement, parameter-specific compliance and service access remain separate. No new survey or laboratory experiment was performed; the 2019 anticipated-harm and 2025 experienced-harm percentages are not a time series.",
         "Run74 follow-up source check: PLOS Water full text confirms that the Nepal/Sierra Leone study did not collect the water-quality data required for a safely-managed classification; the highest reported service class was at-least basic. The 83 Nepal baseline, 75 endline and 71 paired HWISE counts are kept distinct from the Sierra Leone final matched n=981.",
-        "Run75 (2026-11-29): re-read NEA's 2026-11-26 announcement for the 2021-2025 hydrogeological report and nitrate-risk field methodology. The announcement says the report covers quantitative/qualitative groundwater conditions, automatic monitoring-system function, historical hydrogeological information processing/digitization and future network development; the field method is described as based on Georgian water law and international practice adapted to Georgia. Attempted the linked RAR via browser and direct container download; browser returned HTTP 400 Unsupported content-type application/octet-stream and the container download failed. No report bytes, SHA-256 or numerical results are claimed."
+        "Run75 (2026-11-29): re-read NEA's 2026-11-26 announcement for the 2021-2025 hydrogeological report and nitrate-risk field methodology. The announcement says the report covers quantitative/qualitative groundwater conditions, automatic monitoring-system function, historical hydrogeological information processing/digitization and future network development; the field method is described as based on Georgian water law and international practice adapted to Georgia. Attempted the linked RAR via browser and direct container download; browser returned HTTP 400 Unsupported content-type application/octet-stream and the container download failed. No report bytes, SHA-256 or numerical results are claimed.",
+        "Run 76 (2026-11-29): reopened the official Matsne HTML for Government Decree №447/2026 and verified its corrected Annex attachment listing (447-დან.docx, 46,049 bytes) and direct download endpoint. The web reader rejected the application/msword content type; the container download failed without status/headers. Record the exact link and failed retrieval state only; no bytes, SHA-256, Annex text, reuse terms or Annex-derived production schedule are claimed."
       ],
       "sources": [
         {
@@ -733,6 +734,15 @@
           "type": "peer_reviewed_article",
           "accessed_at": "2026-11-29",
           "note": "Miller et al.; HWISE experiential measures complemented resource-based service indicators in two WASH case studies. The study did not collect water-quality data required for a safely-managed classification; its highest service class was at-least basic. Nepal HWISE: 83 baseline, 75 endline, 71 paired; Sierra Leone final matched sample 981. Sierra Leone participant-level data are not public because of re-identification risk."
+        },
+        {
+          "title": "Government Decree №447/2026 — official Annex attachment (447-დან.docx)",
+          "publisher": "Legislative Herald of Georgia",
+          "publication_date": "2026-09-15",
+          "url": "https://matsne.gov.ge/ka/document/download/7000572/0/1",
+          "type": "primary_legal_attachment",
+          "accessed_at": "2026-11-29",
+          "note": "The official Matsne HTML page lists the corrected 46,049-byte attachment. The web reader returned an unsupported-content-type error for application/msword and the container download attempt failed without exposing transport metadata. No attachment bytes, SHA-256, extracted text or reuse terms were obtained. The secondary Legali.ge transcription remains secondary_transcription_only; no Annex-derived sampling schedule is operationalized."
         }
       ],
       "data_needs": [
@@ -796,7 +806,8 @@
         "NFA/competent-authority table-level E. coli sample denominators, sample-origin distribution, urban/rural or supply-type split, and the data dictionary for the 2005/2019/2024 percentages.",
         "Official chemical-quality sample counts and results for arsenic, fluoride, lead and nitrate, including tested denominator, sample matrix, method, applicable standard and reporting limits; blank fields in the sixth-cycle report are not zero.",
         "Authorised Georgian household water-insecurity/experience aggregates or an ethics-approved local survey; no Sierra Leone participant-level data or private household records are requested or stored.",
-        "Obtain a direct PDF/uncompressed report and field-methodology file or an agency-provided alternative download; request archive SHA-256 and file manifest, verify reuse/licensing terms, and keep owner/contact/exact-well-coordinate fields out of the public repository."
+        "Obtain a direct PDF/uncompressed report and field-methodology file or an agency-provided alternative download; request archive SHA-256 and file manifest, verify reuse/licensing terms, and keep owner/contact/exact-well-coordinate fields out of the public repository.",
+        "Retrieve the official 46,049-byte Matsne Annex DOCX from the linked endpoint, record the byte-level SHA-256, extract and review the full text, compare every Annex-specific frequency/method row with the secondary transcription, and verify reuse terms before any schedule is encoded."
       ],
       "risks": [
         "ცრუ განგაში ან სენსორის drift-ის წყლის რეალურ ცვლილებად მიჩნევა",
@@ -865,7 +876,8 @@
         "The Government of Georgia sixth-cycle report lists E. coli percentages without exact denominators and leaves the table-specific sample-origin response blank; a source-reported 2024 sampling-frame expansion means the 2005/2019/2024 sequence is not an unqualified trend.",
         "The same report leaves arsenic, fluoride, lead and nitrate compliance percentages blank; missing values must not be coerced to zero or treated as compliance.",
         "Conflating perceived risk or self-reported experienced harm with measured contamination, parameter-specific compliance or an overall potability verdict.",
-        "Treating an at-least-basic service-ladder classification as safely managed when water-quality data are absent."
+        "Treating an at-least-basic service-ladder classification as safely managed when water-quality data are absent.",
+        "A document attachment listed on an official page is not evidence that its contents were retrieved or reviewed; never promote a secondary transcription to primary evidence because the primary attachment is linked."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",
