@@ -28,6 +28,7 @@ def restore_from_verified_artifact(
     expected_byte_length: int,
     max_total_temporary_bytes: int,
     busy_timeout_ms: int = 30_000,
+    expected_database_metadata: Mapping[str, int | str] | None = None,
 ) -> DatabaseSnapshot:
     """Restore only the byte sequence that passed open_verified_artifact.
 
@@ -98,6 +99,23 @@ def restore_from_verified_artifact(
                 os.fsync(target.fileno())
             if byte_length != expected_byte_length or digest.hexdigest() != expected_sha256:
                 raise InvalidJob("private restore staging copy failed digest/length verification")
+            if expected_database_metadata is not None:
+                report = JobQueue._verify_database_file(
+                    staged_path,
+                    busy_timeout_ms=busy_timeout_ms,
+                )
+                if not report["valid"]:
+                    raise InvalidJob("staged SQLite database failed integrity validation")
+                manifest_to_report = {
+                    "queue_job_count": "job_count",
+                    "audit_event_count": "audit_event_count",
+                    "audit_last_hash": "audit_last_hash",
+                }
+                for manifest_key, report_key in manifest_to_report.items():
+                    if expected_database_metadata.get(manifest_key) != report[report_key]:
+                        raise InvalidJob(
+                            f"signed manifest {manifest_key} does not match staged SQLite metadata"
+                        )
             return JobQueue.restore_from_backup(
                 staged_path,
                 destination,
@@ -164,6 +182,8 @@ def restore_from_signed_backup(
         schema_path=effective_schema,
     )
     manifest = verified["manifest"]
+    if manifest["database_schema_version"] != 1:
+        raise InvalidJob("signed backup database_schema_version is not supported by this restore implementation")
     plaintext = manifest["plaintext"]
     expected_sha256 = plaintext["sha256"]
     expected_byte_length = plaintext["byte_length"]
@@ -185,6 +205,11 @@ def restore_from_signed_backup(
         expected_byte_length=expected_byte_length,
         max_total_temporary_bytes=max_total_temporary_bytes,
         busy_timeout_ms=busy_timeout_ms,
+        expected_database_metadata={
+            "queue_job_count": manifest["queue_job_count"],
+            "audit_event_count": manifest["audit_event_count"],
+            "audit_last_hash": manifest["audit_last_hash"],
+        },
     )
     return SignedBackupRestoreResult(
         snapshot=snapshot,
