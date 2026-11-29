@@ -15,7 +15,7 @@
 - **Seasonal context:** a peer-reviewed Montafon (Austria) winter-tourism WWTP study reports 4–5x short-term COD/N peaks below 12°C. It is context only, not a Bakuriani measurement.
 - **Public hearing:** 29 December 2026, 14:00; written comments through 20 January 2027 inclusive.
 - **NOEMA-005:** Run97 Fraction oracle now rejects malformed fixture lengths; frozen reproduction passed. No new benchmark is claimed.
-- **INFRA-001:** Main `protected=false`, zero rulesets; PR #429 remains 14 ahead / 237 behind, unmergeable and without independent reviews.
+- **INFRA-001:** Main `protected=false`, zero rulesets; PR #429 was 14 ahead / 237 behind on the research Main before status sync and is now 14 ahead / 266 behind final Main, unmergeable and without independent reviews.
 - **Portfolio:** five active streams; 56 Preliminary / 0 Published. No new stream or Published result.
 
 Full audit: [Run99 audit](docs/run-audits/2026-11-29-run-99.md).  
