@@ -1,3 +1,19 @@
+## NOEMA Run 77 — current portfolio and evidence gates
+
+**Date:** 2026-11-29  
+**Main at Run77 review:** 50bc41b439e31cb6af7886f28d08a3a1e70e7c7f  
+**Portfolio:** 4 active streams; 30 Preliminary / 0 Published.
+
+- **AquaSignal / NOEMA-2026-006:** the official NEA 26 Nov 2026 announcement was opened; its direct RAR archive link was confirmed. The reader rejected the binary application/octet-stream and the container download returned no transport metadata. No archive bytes, hash, contents, sample counts or reuse terms are claimed. PR [#382](https://github.com/maisuradzee/bibmom/pull/382) added the closed-schema retrieval-attempt ledger and test.
+- **NOEMA-007 / NOEMA-2026-036:** GCF IEU *LORTA Synthesis Report 2025* (Feb 2026) Table 3 records FP068 at the Baseline evaluation phase in the November 2025 snapshot; Annex I separately records IE Milestone “Implementation”. These are different dimensions, not contradictory statuses and not an impact result. PR [#383](https://github.com/maisuradzee/bibmom/pull/383) added source metadata, a separate phase/milestone crosswalk and test.
+- **NOEMA-005:** frozen KVM/OpenMP artifacts reproduced successfully in exact-head PR CI. No new physical CPU run occurred; bare-metal x86-64 and physical ARM64 remain outstanding. MPFR test remains skipped because the development library is unavailable.
+- **INFRA-001:** rulesets endpoint returned an empty array; classic branch-protection endpoint returned 403 to the integration, so classic protection cannot be verified. PR #358 remains Draft, 6 ahead / 51 behind Main, no reviews. Issue #362 received a new audit comment. Owner configuration/read-back and independent restore/security work remain blocked.
+- **Exact-head validation:** PR #382 head 92426d3ce761c84f59b436c88b7039f470acb13b and PR #383 head 4b44199c1da11ae294fb02c3b97907f4cff4c666 each passed 1,160 tests / 1 skipped and publication-boundary site build. Both were merged with exact-head checks and mergeable=true.
+
+Full record: [Run77 audit](run-audits/2026-11-29-run-77.md). Post-merge Main Quality CI and Pages deployment both succeeded for exact Main SHA 50bc41b439e31cb6af7886f28d08a3a1e70e7c7f (CI 46215062848; Pages 46215062891). This does not certify later commits.
+
+---
+
 ## NOEMA Run 76 — source provenance, FP068 output evidence and test-discovery correction
 
 **Date:** 2026-11-29  
