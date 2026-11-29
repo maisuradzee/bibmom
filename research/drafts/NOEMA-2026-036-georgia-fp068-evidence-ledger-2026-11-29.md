@@ -13,11 +13,16 @@ The same IEU report says FP068's Delft-FEWS platform established forecasting pla
 
 The GCF IEU LORTA registry shows a randomized controlled trial for FP068's Community-Based Early Warning Systems (CBEWS) and Community-Based Climate Risk Management (CBCRM) components. Baseline collection in December 2023 covered 2,103 households (1,065 treatment; 1,038 control); the endline report is expected in July 2027. These are evaluation-design facts, not impact findings, and the evaluation does not cover every element of the national MHEWS.
 
+The UNDP page also reports 100 vulnerable communities identified across western and eastern Georgia; planning in 45 western communities; non-structural measures underway in 15 of those 45; implementation beginning in the remaining 30 in autumn 2025; and 50 identified eastern communities to be covered from 2026. It separately reports flood-protection works at 15 locations, 12 completed, with the final and largest GCF-funded facility under construction. The page does not give individual status for the two locations not otherwise described. It reports information/education activities in 46 municipalities, more than 10,000 people trained, more than 200 young people in the Green Camp, and 128 Green Scholarship recipients across eight universities. These are undated implementer-reported outputs, not measured warning comprehension, protective action, resilience or avoided losses.
+
 ## Evidence classes
 
 - **FACT — implementer-reported:** UNDP project page reports 150/154 stations in place; 94 meteorological, 43 hydrometeorological and 13 agrometeorological. It says the Poti upper-air sounding system was installed but would become operational shortly. Installed is not operationally verified.
 - **FACT — implementer-reported:** MHDRIS was deployed at the Emergency Management Service and hazard/risk information for all 11 basins was uploaded; public access was still dependent on a data-sharing protocol.
 - **FACT — implementer-reported:** four basin plans were prepared and seven initiated; 11 municipal emergency plans were developed, six formally adopted.
+- **FACT — implementer-reported, undated project page:** 100 vulnerable communities identified; planning in 45 western communities; non-structural measures underway in 15/45; implementation in the remaining 30 was said to begin in autumn 2025; 50 eastern communities were to be covered from 2026. The 45 western planning figure is not added to the eastern target.
+- **FACT — implementer-reported, undated project page:** flood-protection works were reported at 15 locations, 12 completed, with the final/largest GCF-funded facility under construction. Two locations have no individual status stated in the page; their residual count is a completeness gap, not a claim of inactivity.
+- **FACT — implementer-reported outputs:** information/education activity in 46 municipalities, more than 10,000 people trained, more than 200 young people in a Green Camp and 128 scholarship recipients across eight universities. These outputs are not outcome measures.
 - **FACT — independent documentary evaluation:** GCF IEU CIEWS report, Table 7-2, rates FP068 P1 High, P2 High, P3 Moderate, P4 Moderate and cross-pillar Moderate. Table note says scores are from sampled project documentation; the site-visit cell for FP068 is blank.
 - **FACT — independent documentary evaluation:** the IEU report describes Delft-FEWS forecasting platforms for Western Georgia basins with flood maps updated every 12 hours.
 - **FACT — evaluation design:** GCF IEU LORTA page lists an RCT for CBEWS and CBCRM, baseline n=2,103 (1,065 treatment, 1,038 control), baseline Dec 2023 and expected endline Jul 2027.
@@ -31,6 +36,7 @@ The GCF IEU LORTA registry shows a randomized controlled trial for FP068's Commu
 2. NEA announcements dated 10 July and 11 August 2026 report the ICT system and a mobile application being introduced to agencies/municipalities. This proves presentations and agency-reported implementation, not successful alert receipt, comprehension or protective action.
 3. The IEU's FP068 scorecard is a qualitative assessment of sampled project documents. It is not a national four-pillar score or a direct measurement of system performance.
 4. The LORTA baseline is not an outcome estimate. The endline is expected in July 2027; no endline result was used here.
+5. The UNDP FP068 project page has no visible publication/last-updated date. Its additional community, infrastructure and education figures are recorded as page statements accessed on 2026-11-29, not as a precisely dated operational snapshot. The two residual flood-protection locations are status-unreported, not assumed inactive.
 
 ## Innovation: evidence-stage ledger
 
@@ -40,10 +46,11 @@ The accompanying JSON snapshot and closed schema preserve each component's stage
 
 1. Request dated station commissioning/uptime, calibration, data completeness and maintenance summaries.
 2. Obtain the current MHDRIS data-sharing protocol and public-access status.
-3. Obtain dated adoption and exercise records for the five municipal plans still reported as awaiting adoption.
-4. Request warning logs with aggregate denominators: alerts issued, delivery attempts, device delivery, human acknowledgement, accessible-format coverage, local comprehension checks and protective actions.
-5. Coordinate with the GCF IEU/UNDP FP068 evaluation team before any field research; use the July 2027 endline when available.
-6. Reconcile the UNDP project-page 45-community figure with the May 2026 press-release target of 50 western communities using dated definitions, not arithmetic.
+3. Obtain dated final approval/adoption and exercise records for the seven basin plans and the five municipal plans still listed as pending.
+4. Obtain a dated site-by-site completion/commissioning/acceptance register for all 15 flood-protection locations; do not infer the two residual site states.
+5. Request warning logs with aggregate denominators: alerts issued, delivery attempts, device delivery, human acknowledgement, accessible-format coverage, local comprehension checks and protective actions.
+6. Obtain dated definitions and progress records for western/eastern community coverage, training and scholarship outputs; do not use these as impact proxies.
+7. Coordinate with the GCF IEU/UNDP FP068 evaluation team before any field research; use the July 2027 endline when available.
 
 ## Sources
 
