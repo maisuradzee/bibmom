@@ -35,7 +35,7 @@ The new schema and validator represent an assessment cell by:
 - message format;
 - separate survey denominators for human receipt, comprehension and action feasibility.
 
-The prototype deliberately excludes direct identifiers, person-level disability/mobility/migration status, exact coordinates, raw message content and movement histories. Observed aggregate records require both data-controller and privacy-review approval. Cells below the configured minimum size are rejected. The minimum size of 10 is only an engineering suppression floor; it is not a legal safe harbor or a guarantee against re-identification.
+The prototype deliberately excludes direct identifiers, person-level disability/mobility/migration status, exact coordinates, raw message content and movement histories. Observed aggregate records require both data-controller and privacy-review approval. These approval booleans are caller-attested metadata; the prototype does not authenticate reviewers or approval evidence. Every non-zero count below the configured minimum is rejected, not only the completed-response total. The minimum size of 10 is only an engineering suppression floor; it is not a legal safe harbor or a guarantee against re-identification.
 
 ## REPRODUCED RESULT — software validation only
 
@@ -67,6 +67,7 @@ The prototype is a measurement layer, not an alert issuer. It must not delay off
 - The UNDRR 2023 survey measures disability inclusion broadly and does not by itself establish warning receipt or action outcomes.
 - Self-reported comprehension and feasibility are not independently verified protective behaviour.
 - Small-cell suppression alone does not eliminate re-identification risk; geography, repeated releases and auxiliary data must also be reviewed.
+- Approval booleans are caller-attested and are not cryptographically authenticated by this prototype.
 - The prototype does not establish causal effects or a national ranking.
 
 ## Next steps
