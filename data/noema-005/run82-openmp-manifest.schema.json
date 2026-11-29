@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run82 frozen OpenMP memory-scan manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "run_id",
+    "date",
+    "evidence_status",
+    "input",
+    "protocol",
+    "environment",
+    "cgroup_before",
+    "cgroup_after",
+    "cgroup_delta",
+    "counts",
+    "summary",
+    "raw_artifact",
+    "source",
+    "runner",
+    "limitations",
+    "execution_runner_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "run_id": {
+      "const": "NOEMA-005-RUN82-MEMORY-SCAN"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator",
+        "n_values",
+        "bytes",
+        "pattern_values",
+        "groups",
+        "exact_sum",
+        "sha256",
+        "endianness"
+      ],
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "n_values": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "pattern_values": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "groups": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exact_sum": {
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "endianness": {
+          "const": "little"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warmups_per_cell",
+        "measured_repetitions_per_cell",
+        "requested_threads",
+        "algorithms",
+        "scheduling",
+        "compiler_command",
+        "command",
+        "environment_variables"
+      ],
+      "properties": {
+        "warmups_per_cell": {
+          "const": 1
+        },
+        "measured_repetitions_per_cell": {
+          "const": 5
+        },
+        "requested_threads": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "algorithms": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "scheduling": {
+          "type": "string"
+        },
+        "compiler_command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "environment_variables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "machine",
+        "byteorder",
+        "cpu_model",
+        "numa_nodes",
+        "visible_cpus",
+        "virtualization",
+        "cgroup",
+        "cpu_quota_equivalents",
+        "memory_limit_bytes",
+        "compiler",
+        "openmp",
+        "omp_environment",
+        "hardware_dram_counters",
+        "physical_host_replication"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "machine": {
+          "type": "string"
+        },
+        "byteorder": {
+          "const": "little"
+        },
+        "cpu_model": {
+          "type": "string"
+        },
+        "numa_nodes": {
+          "type": "integer"
+        },
+        "visible_cpus": {
+          "type": "integer"
+        },
+        "virtualization": {
+          "type": "string"
+        },
+        "cgroup": {
+          "type": "object"
+        },
+        "cpu_quota_equivalents": {
+          "type": "number"
+        },
+        "memory_limit_bytes": {
+          "type": "integer"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "openmp": {
+          "type": "string"
+        },
+        "omp_environment": {
+          "type": "object"
+        },
+        "hardware_dram_counters": {
+          "type": "string"
+        },
+        "physical_host_replication": {
+          "const": false
+        }
+      }
+    },
+    "cgroup_before": {
+      "type": "object"
+    },
+    "cgroup_after": {
+      "type": "object"
+    },
+    "cgroup_delta": {
+      "type": "object",
+      "required": [
+        "nr_throttled",
+        "throttled_usec"
+      ],
+      "properties": {
+        "nr_throttled": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "throttled_usec": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "rows_total",
+        "warmup_rows",
+        "measured_rows",
+        "cells"
+      ],
+      "properties": {
+        "rows_total": {
+          "const": 72
+        },
+        "warmup_rows": {
+          "const": 12
+        },
+        "measured_rows": {
+          "const": 60
+        },
+        "cells": {
+          "const": 12
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "expected_exact_result",
+        "cells",
+        "measured_exact_runs",
+        "measured_runs"
+      ],
+      "properties": {
+        "expected_exact_result": {
+          "const": 16777216
+        },
+        "measured_exact_runs": {
+          "const": 30
+        },
+        "measured_runs": {
+          "const": 60
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "algorithm",
+              "requested_threads",
+              "actual_team_counts",
+              "repetitions",
+              "median_seconds",
+              "min_seconds",
+              "max_seconds",
+              "median_effective_scan_GBps",
+              "results",
+              "exact_runs",
+              "maxrss_kib"
+            ],
+            "properties": {
+              "algorithm": {
+                "type": "string"
+              },
+              "requested_threads": {
+                "type": "integer"
+              },
+              "actual_team_counts": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "repetitions": {
+                "const": 5
+              },
+              "median_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "min_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "median_effective_scan_GBps": {
+                "type": "number",
+                "minimum": 0
+              },
+              "results": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "exact_runs": {
+                "type": "integer"
+              },
+              "maxrss_kib": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "raw_artifact": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 15
+      }
+    },
+    "execution_runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
