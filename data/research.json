@@ -5011,7 +5011,8 @@
         "merge_comparison": "Kahan scalar partial; Kahan (sum, correction) state merged by Kahan; Kahan state merged by Neumaier; full Neumaier state; naive; long double; pairwise.",
         "timing": "CLOCK_MONOTONIC_RAW wall time and CLOCK_PROCESS_CPUTIME_ID process CPU time; timed region includes OpenMP team creation/join, full array scan and partial merge; peak process RSS recorded separately.",
         "reproduction": "scripts/reproduce_noema005_run97.py verifies compressed and uncompressed raw SHA-256, source and runner SHA-256, summary SHA-256, Fraction oracle and all 42 derived summaries.",
-        "evidence_boundary": "One managed KVM guest with five visible CPUs and four-CPU-equivalent cgroup quota; bare metal and independent physical-host replication are not verified. No CPU pinning, NUMA controls, hardware counters or DRAM-bandwidth measurement."
+        "evidence_boundary": "One managed KVM guest with five visible CPUs and four-CPU-equivalent cgroup quota; bare metal and independent physical-host replication are not verified. No CPU pinning, NUMA controls, hardware counters or DRAM-bandwidth measurement.",
+        "summary_reconciliation": "Run98 found that the originally stored timing medians did not reproduce from the SHA-256-pinned raw sample file. The raw gzip, C source and runner hashes were unchanged. The summary was rebuilt deterministically from the 420 preserved raw samples, the manifest summary_sha256 was updated, and the preprint timing table was corrected. This is a derived-metadata correction, not a new benchmark execution."
       },
       "limitations": [
         "Synthetic cancellation fixtures only; not representative of every production numerical distribution.",
