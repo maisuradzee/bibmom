@@ -162,7 +162,8 @@
               "microbiological",
               "heavy_metals",
               "petroleum_products",
-              "reported_total"
+              "reported_total",
+              "petroleum_products_reported_as_dash"
             ],
             "properties": {
               "region": {
@@ -190,12 +191,18 @@
                 "minimum": 0
               },
               "petroleum_products": {
-                "type": "integer",
+                "type": [
+                  "integer",
+                  "null"
+                ],
                 "minimum": 0
               },
               "reported_total": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "petroleum_products_reported_as_dash": {
+                "type": "boolean"
               }
             }
           }
