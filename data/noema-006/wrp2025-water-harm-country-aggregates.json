@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "study_id": "NOEMA-2026-046",
+  "study_id": "NOEMA-2026-006",
   "source": {
     "dataset": "World Risk Poll 2025 (Wave 4)",
     "repository": "https://github.com/lrfoundation/world_risk_poll_data",
@@ -1299,5 +1299,17 @@
     "No design-based confidence intervals computed; country estimates are descriptive only.",
     "Do not use as an operational potability decision or public-health alert threshold.",
     "Only aggregate estimates are stored; no respondent-level microdata or identifiers are committed."
-  ]
+  ],
+  "cross_format_validation": {
+    "reference_parquet_git_blob_sha1": "3e785688e067ded5fdfbe9b50721023ecea87826",
+    "reference_parquet_sha256": "07b4632826e13ec1975ec977b0e057b528547c6f7805c0838abc1586b78da56b",
+    "reference_parquet_exact_pct": 12.957197561903236,
+    "csv_exact_pct_rounded_6": 12.957198,
+    "matches_at_6dp": true,
+    "publisher_rounded_sum_pct": 13
+  },
+  "privacy": {
+    "raw_microdata_committed": false,
+    "respondent_ids_committed": false
+  }
 }
