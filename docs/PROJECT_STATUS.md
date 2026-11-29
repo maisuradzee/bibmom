@@ -1818,3 +1818,8 @@ No fifth stream was added. Four catalogue entries remain Preliminary; zero are P
 ### Source-table correction — 2026-11-28
 
 A second inspection of the NEA 2025 report corrected two errors in the first Run 60 transcription. The nitrate table header on p. 11 is **„საყოფაცხოვრებო ჭა“ (household well)**, not „საკონტროლო ჭა“ (control well). The **73 parameter-coverage points** appear under the **surface-water** section on p. 13, not groundwater. Corrected frames: groundwater **124 = 74 + 50**, with **74** laboratory sampling points; surface water **238 points / 2,571 samples / 73 parameter-coverage points**; nitrate field points **30 springs + 19 boreholes + 1 household well = 50**. The previous cross-matrix comparison is withdrawn. PR #316 carries the corrected JSON, schema, validator, tests and documentation. No concentration or compliance conclusion is changed.
+
+
+## Post-PR400 verification — 2026-11-29
+
+After the Run81 status synchronization PR #400 merged, the verified Main snapshot was `02df8dc6a6f0bbcbcdf8f606b3dbed5254b10158`. Main Quality CI [#46234628448](https://github.com/maisuradzee/bibmom/actions/runs/46234628448) and GitHub Pages build/deploy [#46234628476](https://github.com/maisuradzee/bibmom/actions/runs/46234628476) both succeeded. The current open-PR count at that verification point was 39 (the earlier Run81 audit snapshot recorded 40 while PR #400 was still open). Main remains unprotected according to the branch API, repository rulesets remain empty, PR #358 is still Draft on an old base, and Issue #362 remains open. This verification did not change protection settings or close/rebase stale PRs.
