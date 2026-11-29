@@ -1,29 +1,31 @@
 # INFRA-001 — Run103 current-Main audit of PR #429
 
 - **Date:** 2026-11-30
-- **Main SHA:** \`8909810806593c7c0234242ae8ce7f880a8c2194\`
+- **Main SHA after PR #484:** `b7733454a6bf963263e530b233206d780749c877`
 - **PR:** [#429 — Signed Backup Restore](https://github.com/maisuradzee/bibmom/pull/429)
 - **Decision:** keep open and unmerged
 
-## FACT — exact Git comparison
+## FACT — exact Git comparison after PR #484
 
 The current Main SHA was compared with the exact PR head:
 
-- Main: \`8909810806593c7c0234242ae8ce7f880a8c2194\`
-- PR head: \`0b2116c3c6109b398ac5ee450e8ae32dd79c5039\`
-- Merge base: \`50aac5e905fcf09b13c433acd82824d56c5d9231\`
+- Main: `b7733454a6bf963263e530b233206d780749c877`
+- PR head: `0b2116c3c6109b398ac5ee450e8ae32dd79c5039`
+- Merge base: `50aac5e905fcf09b13c433acd82824d56c5d9231`
 - PR-only commits: 14 ahead
-- Main-only commits: 399 behind
+- Main-only commits: 406 behind
 - Comparison: diverged
 - Changed files: 8
-- GitHub PR metadata: \`mergeable=false\`
+- GitHub PR metadata: `mergeable=false`
 - Submitted review objects: 0
 
 The PR changes the CI workflow, research portfolio/catalogue, restore gate documentation, backup manifest and verified-restore implementation, and adds a restore test suite.
 
 ## FACT — protection evidence boundary
 
-The last recorded owner-side read-back is from Run102 at Main \`6b572915b9058c9b48818b17d3f8c39f25d26289\`. It reported \`protected=false\` and an empty rulesets collection; the detailed classic protection endpoint returned HTTP 403 to the connected integration.
+The first Run103 comparison was taken after PR #483 but before PR #484: Main `8909810806593c7c0234242ae8ce7f880a8c2194`, 14 ahead / 399 behind. After PR #484 merged, Main advanced to `b7733454a6bf963263e530b233206d780749c877` and the same PR head is now 14 ahead / 406 behind. Both comparisons share merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`.
+
+The last recorded owner-side read-back is from Run102 at Main `6b572915b9058c9b48818b17d3f8c39f25d26289`. It reported `protected=false` and an empty rulesets collection; the detailed classic protection endpoint returned HTTP 403 to the connected integration.
 
 The current integration run can list branch names but does not expose an owner-authorized live protection read-back. Therefore the Run102 setting is **last-known**, not a newly verified current setting. No claim is made that protection is still disabled or has been enabled since that read-back.
 
@@ -56,9 +58,9 @@ No production restore, clean-host drill or independent security certification wa
 
 ## Machine-readable record
 
-- Snapshot: \`data/infra-001/run103-pr429-audit.json\`
-- Schema: \`data/infra-001/run103-pr429-audit.schema.json\`
-- Regression tests: \`tests/test_infra001_run103_pr429_audit.py\`
+- Snapshot: `data/infra-001/run103-pr429-audit.json` (post-PR #484 Main; previous comparison retained in previous_comparisons)
+- Schema: `data/infra-001/run103-pr429-audit.schema.json`
+- Regression tests: `tests/test_infra001_run103_pr429_audit.py`
 
 ## Evidence classes
 
