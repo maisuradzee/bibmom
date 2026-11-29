@@ -34,7 +34,7 @@ class Run85StatusSyncTests(unittest.TestCase):
         self.assertEqual({record["id"] for record in records[-2:]}, {"NOEMA-2026-046", "NOEMA-2026-047"})
         accessible = next(record for record in records if record["id"] == "NOEMA-2026-047")
         self.assertIn("6,342", accessible["summary"])
-        self.assertIn("not a Georgia", accessible["summary"].casefold())
+        self.assertIn("არა საქართველოს შეფასება", accessible["summary"])
 
     def test_run85_sha_and_exact_head_checks_are_recorded(self):
         for document in (self.audit, self.readme, self.project_status):
