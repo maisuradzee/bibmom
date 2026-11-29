@@ -49,7 +49,7 @@ class Noema007EffectivenessEvidenceTests(unittest.TestCase):
         self.assertEqual(mhews["reporting_countries"], 136)
         self.assertEqual(mhews["all_four_pillars"], 64)
         self.assertEqual(finding["denominator"]["n"], 136)
-        self.assertIn("not individual reach", " ".join(finding["limitations"]).lower())
+        self.assertIn("not people reached", " ".join(finding["limitations"]).lower())
 
     def test_japan_false_alarm_finding_is_observational_not_causal(self):
         finding = next(x for x in self.data["findings"] if x["id"] == "KOTANI_FALSE_ALARM")

@@ -164,6 +164,24 @@
                     "type": "string"
                   }
                 }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "studies",
+                  "countries"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "studies": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "countries": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
               }
             ]
           },
