@@ -24,7 +24,8 @@ class Run104StatusSyncTests(unittest.TestCase):
         cls.plan_schema = json.loads((ROOT / "data/noema-006/decree447-2027-plan-evidence.schema.json").read_text(encoding="utf-8"))
         cls.accumulator = json.loads((ROOT / "data/noema-005/fixed-point-superaccumulator-prototype-2026-11-30.json").read_text(encoding="utf-8"))
         cls.accumulator_schema = json.loads((ROOT / "data/noema-005/fixed-point-superaccumulator-prototype-2026-11-30.schema.json").read_text(encoding="utf-8"))
-        cls.infra = json.loads((ROOT / "data/infra-001/run104-pr429-audit.json").read_text(encoding="utf-8"))
+        cls.infra = json.loads((ROOT / "data/infra-001/run104-postmerge-pr429-audit.json").read_text(encoding="utf-8"))
+        cls.infra_schema = json.loads((ROOT / "data/infra-001/run104-postmerge-pr429-audit.schema.json").read_text(encoding="utf-8"))
 
     def test_readme_and_project_status_identify_run104_and_exact_main(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -74,6 +75,7 @@ class Run104StatusSyncTests(unittest.TestCase):
         self.assertFalse(self.accumulator["bare_metal_benchmarked"])
 
     def test_infra001_pr429_current_main_snapshot_is_exact_and_unmergeable(self):
+        jsonschema.validate(self.infra, self.infra_schema)
         self.assertEqual(self.infra["main_sha"], "c4506de40cb33c8096549c49902b06bc9b1e2338")
         pr = self.infra["pull_request"]
         self.assertEqual((pr["ahead_by"], pr["behind_by"]), (14, 453))
@@ -90,12 +92,17 @@ class Run104StatusSyncTests(unittest.TestCase):
         self.assertIn("Pages", audit)
         self.assertIn("not claimed updated", audit)
         self.assertIn("14 ahead / 453 behind", audit)
+        self.assertIn("HYPOTHESIS", audit)
+        self.assertIn("UNTESTED IDEA", audit)
 
     def test_ci_requires_run104_artifacts_and_focused_test(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         for path in (
             "docs/run-audits/2026-11-30-run-104.md",
             "data/infra-001/run104-pr429-audit.json",
+            "data/infra-001/run104-postmerge-pr429-audit.json",
+            "data/infra-001/run104-postmerge-pr429-audit.schema.json",
+            "docs/run-audits/2026-11-30-run-104-infra001-postmerge.md",
             "data/noema-006/decree447-2027-plan-evidence.json",
             "data/noema-005/fixed-point-superaccumulator-prototype-2026-11-30.json",
             "tests/test_run104_status_sync.py",
