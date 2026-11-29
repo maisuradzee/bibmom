@@ -1,10 +1,10 @@
 ## NOEMA Run85 — WRP 2025 cross-format reproduction and governance audit (2026-11-29)
 
-- **Main after PR #406:** `70be78de875a5330224eb82d1bfbc1630ea9f616`.
+- **Main after PR #406:** `70be78de875a5330224eb82d1bfbc1630ea9f616`; status-sync PR #407 then merged as final Main `024ceaa6c85a9e88a8d4be70d3dbe2d51b19a99a`.
 - **AquaSignal:** PR [#406](https://github.com/maisuradzee/bibmom/pull/406) merged. The pinned WRP 2025 CSV and existing Parquet reproduce WP22443 code 1 + code 3 at 12.957198% exact / 13% publisher-rounded. Georgia is n=1,000, 2.771469% exact / 3% rounded. This is self-reported serious harm, not laboratory contamination or potability.
 - **NOEMA-007:** the same pinned CSV now regenerates the warning/action and water-harm aggregates; both frozen JSON snapshots match exactly. No MHEWS cross-level join or causal claim is made.
 - **Portfolio:** four streams retained; 39 Preliminary / 0 Published. NOEMA-005 had frozen-result CI reproduction but no new physical benchmark.
-- **Governance:** PR #358 remains Draft and diverged from Main (103 ahead / 6 behind); 40 PRs were open. Last direct protection observation from Run83 was `protected=false`, rulesets 0; no fresh protection read or settings change in Run85. Issue #362 received a new audit comment.
+- **Governance:** PR #358 remains Draft and diverged from Main: Main has 135 commits not present in PR #358, while PR #358 has 6 commits not present in Main; 39 PRs remain open after PR #407 merged. Last direct protection observation from Run83 was `protected=false`, rulesets 0; no fresh protection read or settings change in Run85. Issue #362 received a new audit comment.
 - **Exact-head checks:** Quality CI [#46244421699](https://github.com/maisuradzee/bibmom/actions/runs/46244421699) passed 1,230 tests (1 skipped); CSV cross-format [#46244421737](https://github.com/maisuradzee/bibmom/actions/runs/46244421737) and independent Parquet reproduction [#46244421656](https://github.com/maisuradzee/bibmom/actions/runs/46244421656) succeeded. Post-merge Main CI and Pages deployment are not independently verified; Pages is not claimed updated.
 - Full audit: [Run85](docs/run-audits/2026-11-29-run-85.md).
 
