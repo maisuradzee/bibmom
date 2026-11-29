@@ -28,22 +28,22 @@ Full Neumaier state matched the exact integer reference in all 60 runs. Kahan st
 
 | Layout / method | 1 thread | 2 threads | 4 threads |
 |---|---:|---:|---:|
-| Interleaved — naive | 7.355 | 3.785 | 1.953 |
-| Interleaved — Kahan scalar | 30.848 | 15.483 | 8.078 |
-| Interleaved — Kahan state + Kahan merge | 30.897 | 15.415 | 7.863 |
-| Interleaved — Kahan state + Neumaier merge | 28.415 | 14.784 | 7.749 |
-| Interleaved — Neumaier state | 9.038 | 4.487 | 3.268 |
-| Interleaved — long double | 16.421 | 8.213 | 3.974 |
-| Interleaved — pairwise | 5.492 | 2.768 | 1.634 |
-| Grouped — naive | 7.084 | 3.529 | 1.790 |
-| Grouped — Kahan scalar | 27.926 | 14.016 | 7.265 |
-| Grouped — Kahan state + Kahan merge | 28.056 | 14.332 | 7.028 |
-| Grouped — Kahan state + Neumaier merge | 27.922 | 15.537 | 8.001 |
-| Grouped — Neumaier state | 8.902 | 4.738 | 2.544 |
-| Grouped — long double | 16.299 | 8.621 | 4.441 |
-| Grouped — pairwise | 5.444 | 3.118 | 1.522 |
+| Interleaved — naive | 7.041 | 3.600 | 1.844 |
+| Interleaved — Kahan scalar | 30.327 | 15.414 | 7.754 |
+| Interleaved — Kahan state + Kahan merge | 29.048 | 15.070 | 7.372 |
+| Interleaved — Kahan state + Neumaier merge | 29.064 | 15.318 | 7.826 |
+| Interleaved — Neumaier state | 9.563 | 4.841 | 3.477 |
+| Interleaved — long double | 16.315 | 8.348 | 4.474 |
+| Interleaved — pairwise | 5.442 | 2.749 | 1.453 |
+| Grouped — naive | 6.990 | 3.754 | 2.148 |
+| Grouped — Kahan scalar | 32.171 | 15.772 | 7.083 |
+| Grouped — Kahan state + Kahan merge | 30.524 | 15.165 | 7.563 |
+| Grouped — Kahan state + Neumaier merge | 29.710 | 14.585 | 7.633 |
+| Grouped — Neumaier state | 9.338 | 4.804 | 2.683 |
+| Grouped — long double | 16.767 | 8.926 | 5.090 |
+| Grouped — pairwise | 5.558 | 3.094 | 1.539 |
 
-Timings are descriptive for one managed guest, include team creation/join and are not DRAM-bandwidth or general speedup claims.
+Timings are descriptive for one managed guest, include team creation/join and are not DRAM-bandwidth or general speedup claims.\n\n**Run98 provenance audit:** the first frozen summary's timing medians did not reproduce from the SHA-256-pinned raw sample file. The raw gzip and source/runner hashes were unchanged; all timing medians above have now been deterministically recomputed from those 420 preserved raw samples, the summary file was rebuilt, and the manifest's summary SHA-256 was updated. This is a correction of derived metadata, not a new benchmark run.
 
 ## Evidence classification
 
