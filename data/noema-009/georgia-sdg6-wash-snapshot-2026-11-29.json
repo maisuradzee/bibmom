@@ -144,7 +144,7 @@
       "denominator_definition": "Total area within Georgia of transboundary river/lake catchments and transboundary aquifers; basin-level areas and the numeric denominator are not shown on the country summary page.",
       "definition": "Share of transboundary basin area covered by an operational arrangement meeting all four UN-Water criteria: joint body, annual formal communication, joint/coordinated management plans or objectives, and annual data exchange.",
       "estimate_type": "official_country_reported_indicator",
-      "note": "A displayed 0% does not prove that no bilateral agreements or contacts exist; it means no transboundary basin area is reported as covered by an arrangement meeting the operational criteria in this snapshot."
+      "note": "A displayed 0% does not prove that no bilateral agreements or contacts exist; it means no transboundary basin area is reported as covered by an arrangement meeting all four operational criteria in this snapshot."
     }
   ],
   "comparability_decisions": [
