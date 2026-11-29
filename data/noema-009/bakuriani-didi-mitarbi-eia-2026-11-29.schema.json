@@ -450,7 +450,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "source_id",
+            "source_ids",
             "observed_date",
             "project_package",
             "reported_completion_percent",
@@ -462,9 +462,6 @@
             "evidence_boundary"
           ],
           "properties": {
-            "source_id": {
-              "const": "UWSCG-2026-07-22-FIRST-ZONE"
-            },
             "observed_date": {
               "const": "2026-07-22"
             },
@@ -491,6 +488,18 @@
             },
             "evidence_boundary": {
               "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "UWSCG-2026-07-22-FIRST-ZONE",
+                  "MOI-2026-07-22-FIRST-ZONE-NETWORKS"
+                ]
+              }
             }
           }
         },
@@ -584,8 +593,8 @@
         },
         "sources": {
           "type": "array",
-          "minItems": 5,
-          "maxItems": 5,
+          "minItems": 6,
+          "maxItems": 6,
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -622,7 +631,8 @@
                   "primary_official_progress_notice",
                   "primary_official_public_participation_notice",
                   "primary_official_public_hearing_notice",
-                  "peer_reviewed_open_access_article"
+                  "peer_reviewed_open_access_article",
+                  "primary_official_progress_notice"
                 ]
               },
               "accessed_at": {
