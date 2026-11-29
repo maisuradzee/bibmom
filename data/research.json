@@ -3291,6 +3291,100 @@
         "No physical ARM64, NUMA scaling, hardware counters or independent numerical-method review was performed."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-041-run81-openmp-scheduling-tree-merge-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-043",
+      "title": "NOEMA-005 Run82 — cancellation accuracy under a 256 MiB memory scan",
+      "date": "2026-11-29",
+      "category": "numerical computing / parallel compensated summation",
+      "summary": "Native C11/OpenMP memory-scan experiment with a deterministic 256 MiB cancellation fixture, 1/2/4 workers and five measured repetitions per cell. Full-state Neumaier serial/tree merges recovered the exact sum in 30/30 runs; naive and Kahan scalar partials failed in 30/30. Merge-order timing did not show a stable tree advantage. One managed KVM guest only; effective scan throughput is not DRAM bandwidth.",
+      "file": "research/preprints/NOEMA-2026-043-run82-openmp-memory-scan-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). The Accuracy of Floating Point Summation. SIAM Journal on Scientific Computing, 14(4), 783–799.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer-reviewed",
+          "publication_date": "1993-07",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Accurate Sum and Dot Product",
+          "authors": [
+            "Takeshi Ogita",
+            "Siegfried M. Rump",
+            "Shin'ichi Oishi"
+          ],
+          "citation": "Ogita, T., Rump, S. M., & Oishi, S. (2005). Accurate Sum and Dot Product. SIAM Journal on Scientific Computing, 26(6), 1955–1988.",
+          "url": "https://doi.org/10.1137/030601818",
+          "type": "peer-reviewed",
+          "publication_date": "2005-01",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "OpenMP API Specification 5.2",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP Architecture Review Board. (2021). OpenMP API Specification 5.2.",
+          "url": "https://www.openmp.org/spec-html/5.2/openmp.html",
+          "type": "primary-specification",
+          "publication_date": "2021-11",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "GNU Offloading and Multi Processing Runtime Library (libgomp)",
+          "authors": [
+            "GCC Project"
+          ],
+          "citation": "GCC Project. GNU Offloading and Multi Processing Runtime Library (libgomp) documentation.",
+          "url": "https://gcc.gnu.org/onlinedocs/libgomp/",
+          "type": "official-documentation",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "native C11/OpenMP benchmark with deterministic generated binary64 input and frozen raw output",
+        "code": "scripts/noema005/run82.py",
+        "native_source": "scripts/noema005/run82_openmp.c",
+        "raw_artifact": "data/noema-005/run82-openmp-raw.csv",
+        "manifest": "data/noema-005/run82-openmp-manifest.json",
+        "schema": "data/noema-005/run82-openmp-manifest.schema.json",
+        "tests": [
+          "tests/test_noema005_run82.py",
+          "tests/test_noema005_run82_native_smoke.py"
+        ],
+        "input_bytes": 268435456,
+        "input_values": 33554432,
+        "measured_repetitions_per_cell": 5,
+        "warmups_per_cell": 1,
+        "workers": [
+          1,
+          2,
+          4
+        ],
+        "algorithms": [
+          "naive",
+          "kahan",
+          "neumaier_serial",
+          "neumaier_tree"
+        ]
+      },
+      "limitations": [
+        "One managed KVM x86-64 container only; no bare-metal or independent-host replication.",
+        "The cgroup CPU quota was four CPU-equivalents while five CPUs were visible.",
+        "The synthetic cancellation fixture is not representative of every scientific workload.",
+        "Effective scan throughput is bytes divided by wall time, not a hardware DRAM-bandwidth measurement.",
+        "Five measured repetitions per cell are descriptive and do not provide confidence intervals.",
+        "No hardware DRAM/cache counters, physical ARM64 host or independent numerical-method review was available."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-043-run82-openmp-memory-scan-2026-11-29.md"
     }
   ]
 }
