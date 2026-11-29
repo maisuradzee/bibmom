@@ -73,7 +73,7 @@ class AquaSignalWaterEvidenceTests(unittest.TestCase):
             "water_matrix": "potable_network", "unit": "CFU_100mL",
             "analytical_method_id": "method-1", "sampling_frame_id": "frame-1",
             "period_start": "2026-01-01", "period_end": "2026-01-31",
-            "detection_limit_status": "reported",
+            "detection_limit_status": "reported", "sample_count": 1,
         }
         self.assertTrue(validate_water_evidence_claim("laboratory_measurement", "measured_analyte_concentration", context)["validated"])
         with self.assertRaisesRegex(ValueError, "authorised assessment"):
@@ -82,15 +82,19 @@ class AquaSignalWaterEvidenceTests(unittest.TestCase):
     def test_regulatory_compliance_requires_standard_and_valid_denominator(self):
         context = {
             "source_id": "regulatory-report", "standard_id": "national-standard",
-            "standard_version": "2024", "water_matrix": "potable_network",
+            "standard_version": "2024", "analyte": "E_coli", "limit_value": 0,
+            "limit_unit": "CFU_100mL", "comparison_operator": "<=", "water_matrix": "potable_network",
             "analytical_method_id": "method-1", "sampling_frame_id": "frame-1",
             "period_start": "2026-01-01", "period_end": "2026-12-31",
             "numerator": 4, "denominator": 20,
         }
         self.assertTrue(validate_water_evidence_claim("regulatory_compliance", "parameter_specific_compliance_assessment", context)["validated"])
-        for numerator, denominator in ((True, 20), (21, 20), (1, False)):
-            invalid = {**context, "numerator": numerator, "denominator": denominator}
-            with self.subTest(numerator=numerator, denominator=denominator), self.assertRaises(ValueError):
+        for invalid_fields in (
+            {"numerator": True}, {"numerator": 21}, {"denominator": False},
+            {"limit_value": True}, {"comparison_operator": "approximately"},
+        ):
+            invalid = {**context, **invalid_fields}
+            with self.subTest(invalid_fields=invalid_fields), self.assertRaises(ValueError):
                 validate_water_evidence_claim("regulatory_compliance", "parameter_specific_compliance_assessment", invalid)
 
     def test_service_access_does_not_support_quality_or_compliance_claims(self):
