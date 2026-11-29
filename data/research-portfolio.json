@@ -2890,7 +2890,8 @@
         "WRP ability-to-act estimates are conditional self-reports and cannot be interpreted as causal protective-action effects or operational warning-system performance.",
         "Country-level comparisons without design-based uncertainty may be unstable; n>=100 is a suppression threshold, not a guarantee of precision.",
         "Country-level WRP data are now available, but MHEWS Appendix C country rows and compatible period/hazard definitions remain unavailable.",
-        "The 2025 peer-reviewed accessibility review is U.S.-focused; transferability to Georgia is untested. A minimum cell size of 10 is only an engineering floor and does not alone prevent re-identification."
+        "The 2025 peer-reviewed accessibility review is U.S.-focused; transferability to Georgia is untested. A minimum cell size of 10 is only an engineering floor and does not alone prevent re-identification.",
+        "The accessibility validator checks caller-declared approval booleans but does not cryptographically authenticate reviewers or approval evidence; independent governance remains required."
       ],
       "blockers": [
         "საქართველოს მოქმედი მუნიციპალური emergency plan-ების და 2026 ICT სისტემის საჯარო data dictionary-ის სრული ვერსიები ჯერ არ არის მოპოვებული",
