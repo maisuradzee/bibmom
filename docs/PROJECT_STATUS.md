@@ -1,18 +1,17 @@
-## NOEMA Run 77 — current portfolio and evidence gates
+## NOEMA Run 78 — current portfolio and evidence gates
 
 **Date:** 2026-11-29  
-**Research snapshot before final audit sync:** 50bc41b439e31cb6af7886f28d08a3a1e70e7c7f  
-**Final Run77 Main after PR #384:** b6514b946e286a2ea95d268f8fbd5d37a1d3b910  
-**Portfolio:** 4 active streams; 30 Preliminary / 0 Published.
+**Latest verified research Main before this status-sync PR:** 5a6f987bb4723bf1de75ec94dda0b3d3895716fe  
+**Portfolio:** 4 active streams; 32 Preliminary / 0 Published.
 
-- **AquaSignal / NOEMA-2026-006:** the official NEA 26 Nov 2026 announcement was opened; its direct RAR archive link was confirmed. The reader rejected the binary application/octet-stream and the container download returned no transport metadata. No archive bytes, hash, contents, sample counts or reuse terms are claimed. PR [#382](https://github.com/maisuradzee/bibmom/pull/382) added the closed-schema retrieval-attempt ledger and test.
-- **NOEMA-007 / NOEMA-2026-036:** GCF IEU *LORTA Synthesis Report 2025* (Feb 2026) Table 3 records FP068 at the Baseline evaluation phase in the November 2025 snapshot; Annex I separately records IE Milestone “Implementation”. These are different dimensions, not contradictory statuses and not an impact result. PR [#383](https://github.com/maisuradzee/bibmom/pull/383) added source metadata, a separate phase/milestone crosswalk and test.
-- **NOEMA-005:** frozen KVM/OpenMP artifacts reproduced successfully in exact-head PR CI. No new physical CPU run occurred; bare-metal x86-64 and physical ARM64 remain outstanding. MPFR test remains skipped because the development library is unavailable.
-- **INFRA-001:** rulesets endpoint returned an empty array; classic branch-protection endpoint returned 403 to the integration, so classic protection cannot be verified. PR #358 remains Draft, 6 ahead / 51 behind Main, no reviews. Issue #362 received a new audit comment. Owner configuration/read-back and independent restore/security work remain blocked.
-- **Exact-head validation:** PR #382 head 92426d3ce761c84f59b436c88b7039f470acb13b and PR #383 head 4b44199c1da11ae294fb02c3b97907f4cff4c666 each passed 1,160 tests / 1 skipped and publication-boundary site build. Both were merged with exact-head checks and mergeable=true.
+- **AquaSignal / NOEMA-2026-006:** NFA's official 2026 programme specifies 550 base drinking-water samples plus approximately 200 additional packaged-water samples (750 planned). No actual execution counts were retrieved; the new ledger blocks use of 750 as an analyte/matrix denominator. Decree №447/2026 Article 3(2)(a) sets the 2027 state water-monitoring plan submission-to-Minister deadline at 1 December. As of 29 November it is upcoming; no submission receipt was verified in the sources checked, and no breach is inferred.
+- **NOEMA-007 / NOEMA-2026-037:** NEA reports 28 monitored landslide bodies and 22 server-integrated systems; UNDP reports 11 landslide-prone locations and 150 mixed observation stations. Units, definitions and periods differ, so no trend is inferred. UNDP says MHDRIS is deployed at EMS but a public data-sharing protocol still needs agreement. The evidence crosswalk distinguishes monitoring, integration, dissemination capability, warning issuance, delivery, receipt, protective action and impact.
+- **NOEMA-005:** frozen Run75 KVM/OpenMP reproduction passed in PR #386/#387 exact-head CI and Main after PR #386. No new physical-host run; bare-metal x86-64 and physical ARM64 remain open. MPFR development library remains unavailable in CI (one skipped test).
+- **INFRA-001:** rulesets endpoint returned an empty array; classic branch-protection detail returned 403 to the integration. The 403 does not prove the classic protection state. Issue #362 remains open. PR #358 remains Draft and based on old Main SHA 4c220f4208aa43a8075523476a9bc9d185cd2b51; no independent security review; not merged.
+- **Exact-head validation:** PR #386 [CI 46220444930](https://github.com/maisuradzee/bibmom/actions/runs/46220444930) passed 1,173 tests / 1 skipped; PR #387 [CI 46220684669](https://github.com/maisuradzee/bibmom/actions/runs/46220684669) passed 1,188 tests / 1 skipped. Both reproduced frozen Run75 results and passed catalogue/schema/publication-boundary checks.
+- **Main/Pages:** after PR #386, Main Quality CI [46220526823](https://github.com/maisuradzee/bibmom/actions/runs/46220526823) and Pages [46220526803](https://github.com/maisuradzee/bibmom/actions/runs/46220526803) succeeded for SHA 11143974713c9c5f683f86683dc242d2bd6e69f0. After PR #387, Main Quality CI [46220769900](https://github.com/maisuradzee/bibmom/actions/runs/46220769900) passed 1,188 tests / 1 skipped and GitHub Pages [46220769915](https://github.com/maisuradzee/bibmom/actions/runs/46220769915) deployed successfully for SHA `5a6f987bb4723bf1de75ec94dda0b3d3895716fe`.
 
-Full record: [Run77 audit](run-audits/2026-11-29-run-77.md). Final Run77 Main Quality CI and Pages deployment both succeeded for exact Main SHA b6514b946e286a2ea95d268f8fbd5d37a1d3b910 (CI 46215240868; Pages 46215240891). PR #384 exact-head CI 46215180437 passed 1,161 tests / 1 skipped and merged. This does not certify later commits.
-
+Full record: [Run78 audit](run-audits/2026-11-29-run-78.md).
 ---
 
 ## NOEMA Run 76 — source provenance, FP068 output evidence and test-discovery correction
