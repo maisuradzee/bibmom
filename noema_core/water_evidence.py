@@ -31,11 +31,12 @@ _REQUIRED_CONTEXT = {
     "laboratory_measurement": {
         "source_id", "analyte", "water_matrix", "unit", "analytical_method_id",
         "sampling_frame_id", "period_start", "period_end", "detection_limit_status",
+        "sample_count",
     },
     "regulatory_compliance": {
-        "source_id", "standard_id", "standard_version", "water_matrix",
-        "analytical_method_id", "sampling_frame_id", "period_start", "period_end",
-        "numerator", "denominator",
+        "source_id", "standard_id", "standard_version", "analyte", "limit_value",
+        "limit_unit", "comparison_operator", "water_matrix", "analytical_method_id",
+        "sampling_frame_id", "period_start", "period_end", "numerator", "denominator",
     },
     "service_access": {
         "source_id", "supply_type_scope", "geography_level", "period_start",
@@ -91,6 +92,10 @@ def validate_water_evidence_claim(
         _positive_number(values["sample_size"], "sample_size")
     elif evidence_class == "service_access":
         _positive_number(values["denominator"], "denominator")
+    elif evidence_class == "laboratory_measurement":
+        sample_count = values["sample_count"]
+        if isinstance(sample_count, bool) or not isinstance(sample_count, int) or sample_count < 1:
+            raise ValueError("sample_count must be a positive integer")
     elif evidence_class == "regulatory_compliance":
         numerator = values["numerator"]
         denominator = values["denominator"]
@@ -100,6 +105,11 @@ def validate_water_evidence_claim(
             raise ValueError("denominator must be a positive integer")
         if numerator > denominator:
             raise ValueError("numerator cannot exceed denominator")
+        _positive_number(values["limit_value"], "limit_value")
+        if not isinstance(values["limit_unit"], str) or not values["limit_unit"].strip():
+            raise ValueError("limit_unit must be a non-empty string")
+        if values["comparison_operator"] not in {"<", "<=", ">", ">=", "="}:
+            raise ValueError("unsupported comparison_operator")
 
     return {
         "evidence_class": evidence_class,
