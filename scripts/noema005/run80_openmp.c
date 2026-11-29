@@ -1,7 +1,6 @@
 #define _GNU_SOURCE
 #include <omp.h>
 #include <math.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -12,7 +11,7 @@
 typedef struct { double sum, correction; } KahanState;
 typedef struct { double sum, compensation; } NeumaierState;
 
-static double seconds(struct timespec a, struct timespec b) {
+static double elapsed(struct timespec a, struct timespec b) {
     return (double)(b.tv_sec - a.tv_sec) + (double)(b.tv_nsec - a.tv_nsec) / 1e9;
 }
 static void kahan_add(KahanState *s, double x) {
@@ -91,7 +90,7 @@ static void run_method(const double *values, long long n, int requested, int rep
     clock_gettime(CLOCK_MONOTONIC_RAW, &wall1);
     printf("%s,%d,%d,%d,%.9f,%.9f,%.17g,%d,%ld\n",
            algorithm, requested, actual, repetition,
-           seconds(wall0, wall1), seconds(cpu0, cpu1), result,
+           elapsed(wall0, wall1), elapsed(cpu0, cpu1), result,
            result == expected ? 1 : 0, peak_rss_kib());
 }
 
@@ -105,6 +104,7 @@ int main(int argc, char **argv) {
     int requested = atoi(argv[3]);
     int repetitions = atoi(argv[4]);
     if (groups <= 0 || requested < 1 || requested > MAX_THREADS || repetitions < 1) return 2;
+
     FILE *file = fopen(path, "rb");
     if (!file) { perror("fopen"); return 3; }
     long long n = 3 * groups;
@@ -115,16 +115,18 @@ int main(int argc, char **argv) {
     fclose(file);
     if (read_count != (size_t)n || extra != EOF) {
         fprintf(stderr, "input length mismatch: expected %lld doubles\n", n);
-        free(values); return 5;
+        free(values);
+        return 5;
     }
+
     omp_set_dynamic(0);
     omp_set_max_active_levels(1);
     printf("algorithm,requested_workers,actual_workers,repetition,wall_seconds,process_cpu_seconds,result,exact_match,peak_rss_kib\n");
     const char *algorithms[] = {"naive", "kahan", "neumaier_state"};
     for (int a = 0; a < 3; ++a) {
-        run_methoi(values, n, requested, 0, algorithms[a], (double)groups); /* warm-up */
+        run_method(values, n, requested, 0, algorithms[a], (double)groups);
         for (int r = 1; r <= repetitions; ++r)
-            run_methoi(values, n, requested, r, algorithms[a], (double)groups);
+            run_method(values, n, requested, r, algorithms[a], (double)groups);
     }
     free(values);
     return 0;
