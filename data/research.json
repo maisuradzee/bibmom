@@ -5500,6 +5500,116 @@
         "Fraction reference and prototype share Python's final Fraction-to-float conversion.",
         "Accepts finite built-in floats only on a binary64 runtime; exact zero is canonicalised to +0.0 and overflow raises OverflowError."
       ]
+    },
+    {
+      "id": "NOEMA-2026-073",
+      "title": "საქართველოს გარემოს ეროვნული სააგენტოს meteo.gov.ge აპლიკაცია — საჯარო ხელმისაწვდომობა, კონფიდენციალურობის გამჟღავნება და გაფრთხილების ეფექტიანობა",
+      "date": "2026-11-30",
+      "category": "ადრეული გაფრთხილება, ციფრული ხელმისაწვდომობა და კონფიდენციალურობა",
+      "summary": "შეჯერდა NEA-ის ოფიციალური განცხადება, Android/iOS მაღაზიის მეტამონაცემები და სააგენტოს კონფიდენციალურობის შეტყობინება. გამოვლინდა პლატფორმებს შორის მონაცემთა გამჟღავნების განსხვავება, რომელიც განმარტებას საჭიროებს; ჩამოტვირთვები და აპის არსებობა არ ითვლება გაფრთხილების მიღების ან მოქმედების მტკიცებულებად.",
+      "file": "research/preprints/NOEMA-2026-073-nea-meteo-app-accessibility-privacy-evidence-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The National Environmental Agency presented climate adaptation and early-warning results at COP31",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "National Environmental Agency of Georgia (2026-11-16). Official announcement.",
+          "url": "https://nea.gov.ge/En/News/3457",
+          "type": "official_primary_source",
+          "publication_date": "2026-11-16",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Weather Application Privacy Notice",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "National Environmental Agency of Georgia. Undated official privacy notice.",
+          "url": "https://nea.gov.ge/En/weather-app-privacy-notice",
+          "type": "official_privacy_notice",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "meteo.gov.ge — Google Play listing",
+          "authors": [
+            "Google Play",
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "Google Play listing; last updated 2026-09-17; developer-provided Data safety disclosure.",
+          "url": "https://play.google.com/store/apps/details?id=ge.gov.nea.mobileweather",
+          "type": "developer_provided_store_listing",
+          "publication_date": "2026-09-17",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "meteo.gov.ge — Apple App Store listing",
+          "authors": [
+            "Apple App Store",
+            "LEPL National Environmental Agency"
+          ],
+          "citation": "Apple App Store listing, version 1.1.1 dated 2026-09-21; developer-provided privacy label.",
+          "url": "https://apps.apple.com/ge/app/meteo-gov-ge/id6760638680",
+          "type": "developer_provided_store_listing",
+          "publication_date": "2026-09-21",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+          "authors": [
+            "United Nations Development Programme"
+          ],
+          "citation": "UNDP Georgia, undated project progress page; SartMet and SmartAlert are described as nearing completion.",
+          "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+          "type": "official_project_progress_page",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "authors": [
+            "UNDRR",
+            "World Meteorological Organization"
+          ],
+          "citation": "UNDRR and WMO (2026-11-11). Global Status of Multi-Hazard Early Warning Systems 2026.",
+          "url": "https://www.undrr.org/reports/global-status-mhews-2026",
+          "type": "official_global_monitoring_report",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Barriers and best practices for inclusive emergency alerts and warnings",
+          "authors": [
+            "Melissa Villarreal",
+            "Carson MacPherson-Krutsky",
+            "Mary Angelica Painter"
+          ],
+          "citation": "Villarreal, M., MacPherson-Krutsky, C., & Painter, M.A. (2025). International Journal of Disaster Risk Reduction, 125, 105581. Formally refereed review; U.S.-focused.",
+          "url": "https://doi.org/10.1016/j.ijdrr.2025.105581",
+          "type": "peer_reviewed_review",
+          "publication_date": "2025-07-01",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "source_review": "Public official NEA/UNDP pages and public Google Play/Apple App Store listings only.",
+        "global_arithmetic": "64 of 136 reporting countries with all four MHEWS pillars; 64/136*100 rounded to four decimals.",
+        "privacy_comparison": "Compare platform developer disclosures with the NEA privacy notice; flag scope differences for clarification without inferring unlawful processing or an incident.",
+        "field_testing": false,
+        "dynamic_app_testing": false,
+        "peer_reviewed_context": "Used a formally refereed U.S.-focused inclusive-alerts review to inform design questions only; no Georgian prevalence estimate or direct external-validity claim."
+      },
+      "limitations": [
+        "No Android/iOS binary or dynamic app test was performed.",
+        "No network capture, SDK inventory, encryption audit or retention audit was performed.",
+        "No accessibility testing with assistive technologies or representative users was performed.",
+        "No event-level notification delivery, human receipt, comprehension, protective-action or outcome data were obtained.",
+        "Platform disclosures are developer-provided and not independently verified by the stores.",
+        "The relationship between meteo.gov.ge and the UNDP page's SartMet/SmartAlert names remains unresolved."
+      ]
     }
   ]
 }
