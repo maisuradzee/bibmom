@@ -3788,7 +3788,9 @@
         "Run90 (2026-11-29): transcribe the official Georgia SDG6 country page's 6.1.1 (71%, 2024), 6.2.1a (63%, 2024), 6.3.1 domestic wastewater (50%, 2024), 6.3.2 ambient water bodies (92%, 2023) and 6.5.2 transboundary basin area with operational cooperation (0%, 2023). Store each unit, scope, period and denominator caveat separately; do not subtract, average, sum or create a composite.",
         "Run90 source-page detail: record the 2024 domestic wastewater generated-flow mix (sewers 68%, septic tanks 4.1%, other sanitation facilities 28%) as a flow-source composition only. Preserve the rounded 100.1% sum; do not renormalise or interpret as household coverage or source-specific treatment performance.",
         "Run91 (2026-11-29): reconcile the 2023 Georgia SDG 6.5.2 baseline with the December 2025 Khrami-Debed(a) MoU and the UNECE 2026 implementation record. Preserve the NEA/UNECE one-day signing-date discrepancy; assess all four operational criteria independently; do not recalculate without the fourth-round national report and basin-area numerator/denominator.",
-        "Run93 no-update review: preserve 2023 reporting period and four 6.5.2 criteria; do not recalculate a current percentage from the MoU alone."
+        "Run93 no-update review: preserve 2023 reporting period and four 6.5.2 criteria; do not recalculate a current percentage from the MoU alone.",
+        "Run98 (2026-11-29): add the Bakuriani/Didi Mitarbi wastewater EIA procedure chronology and public-review window. Preserve the 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19 events as separate portal rows; do not infer the reason for termination or treat an active EIA as an approval.",
+        "Run98: create a metadata-only EIA-to-operations evidence ladder and review matrix for design flow/load, collection coverage, treatment process, receiving water, monitoring, sludge, climate resilience, alternatives and public participation. The current EIA report was not extracted; no local discharge or pollution result is claimed."
       ],
       "sources": [
         {
@@ -3970,6 +3972,33 @@
           "type": "official_reporting_guidance",
           "accessed_at": "2026-11-29",
           "note": "Fourth reporting round deadline was 30 June 2026; Georgia's authenticated national report/publication status was not verified in Run91."
+        },
+        {
+          "title": "NEA public-hearing notice — Bakuriani and Didi Mitarbi wastewater project",
+          "publisher": "National Environmental Agency of Georgia",
+          "publication_date": "undated",
+          "url": "https://nea.gov.ge/ajs/GZSH/7188",
+          "type": "official_primary_notice",
+          "accessed_at": "2026-11-29",
+          "note": "Public hearing 2026-12-29 14:00 at Bakuriani cinema; written comments through 2027-01-20 inclusive; applicant and locations identified."
+        },
+        {
+          "title": "Official Environmental Assessment Portal — Bakuriani and Didi Mitarbi project record",
+          "publisher": "Environmental Assessment Portal of Georgia",
+          "publication_date": "undated",
+          "url": "https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53",
+          "type": "official_primary_procedure_record",
+          "accessed_at": "2026-11-29",
+          "note": "Four procedure rows with status dates 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19; no reason for the 2024 termination shown in the inspected text view."
+        },
+        {
+          "title": "A comparative LCA of three WWTPs in a tourist area: Effects of seasonal loading rate variations",
+          "publisher": "Science of the Total Environment",
+          "publication_date": "2023-03-10",
+          "url": "https://doi.org/10.1016/j.scitotenv.2022.160841",
+          "type": "peer_reviewed_journal_article",
+          "accessed_at": "2026-11-29",
+          "note": "External context only: seasonal loading and environmental impacts in three Italian tourist-area plants; no direct transfer to Georgia."
         }
       ],
       "data_needs": [
@@ -3987,7 +4016,13 @@
         "UN-Water 6.5.2 basin-level area rows and the four operational-cooperation criteria by shared basin.",
         "Subnational and utility-area service coverage, wastewater treatment performance, water-body monitoring results and verified corrective-action logs.",
         "Source-specific 6.3.1 generated, delivered-to-treatment and safely-treated domestic wastewater volumes for sewers, septic tanks and other sanitation facilities; the portal chart values were not extracted in Run90.",
-        "Authenticated Georgia fourth-round SDG 6.5.2 report and acceptance status; signed Khrami-Debed(a) MoU; joint-body mandate; annual formal communication records; adopted joint/coordinated basin-management objectives; dated annual data-exchange records; and official basin-area numerator/denominator."
+        "Authenticated Georgia fourth-round SDG 6.5.2 report and acceptance status; signed Khrami-Debed(a) MoU; joint-body mandate; annual formal communication records; adopted joint/coordinated basin-management objectives; dated annual data-exchange records; and official basin-area numerator/denominator.",
+        "Complete 2026 EIA report, non-technical summary, maps and annexes, with version, page count and SHA-256.",
+        "Any 2024 EIA termination notice or administrative document explaining the 30 September 2024 procedure status.",
+        "Design average/peak flow, population-equivalent, infiltration/inflow and seasonal occupancy assumptions for Bakuriani and Didi Mitarbi.",
+        "Receiving-water body, discharge point, baseline quality, legally applicable effluent limits and monitoring plan.",
+        "Sludge and screenings quantities, stabilisation, transport and authorised final route.",
+        "Hearing minutes, written-comment register, reasoned responses and final environmental decision/conditions."
       ],
       "risks": [
         "The WHO 2024 service-access estimate, 2022 faecal-contamination estimate and annual mortality estimate are not additive and do not share one denominator.",
@@ -4005,7 +4040,11 @@
         "The 6.5.2 zero is an area-based operational-arrangement measure and does not prove the absence of formal bilateral agreements.",
         "The 6.3.1 50% headline is domestic wastewater only; treating it as total industrial-plus-domestic wastewater would overstate the evidence.",
         "The 68% / 4.1% / 28% mix is the composition of generated domestic wastewater flow, not the share of households and not the fraction safely treated by each source. Displayed rounding sums to 100.1% and must not be normalised.",
-        "The 2023 6.5.2 value predates the 2025 MoU and 2026 implementation activity; it must not be presented as a current post-MoU value. A memorandum or joint monitoring activity alone does not verify all four operational criteria."
+        "The 2023 6.5.2 value predates the 2025 MoU and 2026 implementation activity; it must not be presented as a current post-MoU value. A memorandum or joint monitoring activity alone does not verify all four operational criteria.",
+        "The 2026 public notice and procedure metadata do not establish current sewage pollution, an environmental breach, a permit, or an actual health impact.",
+        "The 2024 procedure termination reason is unknown; it must not be inferred from status metadata.",
+        "Seasonal loading effects observed in Italian tourist-area plants are not a measurement or prediction for Bakuriani/Didi Mitarbi.",
+        "Without the EIA report, no design adequacy, receiving-water risk, discharge compliance or sludge-management conclusion can be made."
       ],
       "blockers": [
         "Machine-readable JMP and SDG 6.3.2 country-year exports, uncertainty metadata and documented reuse terms have not yet been pinned in the repository.",
@@ -4014,11 +4053,12 @@
         "The official API endpoints are documented, but live JMP/SDG6 API payloads could not be retrieved in Run89 (web timeout and execution-environment DNS failure); no raw response hash or country-year reanalysis is available.",
         "Run90: the live SDG6 Georgia page displays headline values but no raw source bytes, revision identifier, exact numerators/denominators, uncertainty intervals or basin-area rows; no raw API payload was retrieved.",
         "The 6.3.1 industrial wastewater component is not displayed for Georgia, so 50% applies only to the domestic component shown.",
-        "The 6.5.2 0% country headline has no basin-level breakdown in the retrieved page; formal agreements and the indicator's four operational criteria require separate review."
+        "The 6.5.2 0% country headline has no basin-level breakdown in the retrieved page; formal agreements and the indicator's four operational criteria require separate review.",
+        "The active EIA report and technical annexes were not extractable from the portal text view; obtain an official downloadable copy or agency-provided inspection route."
       ],
       "status": "active",
-      "status_detail": "Run89 (2026-11-29): added a denominator-aware extraction of the WHO/UNICEF GLAAS 2024/2025 report. The cycle includes 105 countries/territories, including Georgia, and reports 62% global-population coverage; not every participant answered every question. Selected reported indicators include 75% (76/101) with defined national WASH monitoring indicators, 61% (46/76) with a regular monitoring/review process, 84% (65/77) with subnational data consolidated nationally, 21% (21/102) reporting urban drinking-water surveillance at 95–100% of required frequency, 43% (40/94) with public urban drinking-water quality reports, and 61% (57/94) reporting full regulatory enforcement of non-compliance action. Question denominators differ; these are not a single funnel or population outcomes. Georgia participation is recorded, but no Georgian response values were extracted. A metadata-only snapshot/schema/validator was added; raw country data were not downloaded and underlying WHO data reuse terms remain unconfirmed. Run89 (2026-11-29): the live UN-Water SDG 6.3.2 portal table reports 56% global monitored water bodies with good ambient quality in 2023 and 123 countries/areas reporting in the rolling last-five-years window. Its Georgia row shows overall=92 and groundwater=92, with river/open-water cells blank and no visible numerator/denominator/site count. This is direct source-reported ambient-water evidence only; no drinking-water potability or household exposure inference is made. JMP and SDG6 API documentation and endpoint parameters were reviewed, but live API payloads timed out/DNS failed and no response hash is claimed. The 56%/123 portal snapshot is kept separate from the UN report's 'around half'/124 fixed 2017-2023 reporting values. Run89 source-page detail: the World 2023 6.3.2 row lists rivers=49.7, open water bodies=52.2 and groundwater=79.9; the reporting set covers 80% of world population, 88% of economy and 81% of land area. These are separate monitoring-component and reporting-coverage measures, not drinking-water service outcomes. The JMP OpenAPI document shows country/year/residence/service filters and JSON/CSV responses but declares no security scheme; actual authentication behavior remains unverified. Run90 (2026-11-29): the Georgia SDG6 page displays 71% safely managed drinking-water services (2024), 63% safely managed sanitation (2024), 50% safely treated domestic wastewater flow (2024), 92% monitored water bodies with good ambient quality (2023), and 0% transboundary basin area covered by an operational cooperation arrangement (2023). These are five distinct indicators; no composite, subtraction, causal inference or subnational ranking is made. Exact denominators, raw source bytes and uncertainty intervals were not retrieved. Run90 source-page detail: the portal reports generated domestic wastewater flow by source as 68% sewers, 4.1% septic tanks and 28% other sanitation facilities. These are flow shares, not household shares or source-specific treatment rates; the displayed sum is 100.1% due rounding and is preserved. The separate source-specific delivered/safely-treated chart values were not extracted. Run93: no new denominator-level WASH data or fourth-cycle SDG 6.5.2 country submission was obtained; 2023 values remain historical and the 2025 MoU alone does not support a new percentage. Run94 (2026-11-29): no authenticated fourth-cycle Georgia SDG 6.5.2 submission or basin-area table was obtained. The 2023 0% value remains a historical baseline; the 2025 Khrami-Debeda MoU and 2026 implementation evidence do not justify a new percentage. The four operational criteria remain individually unverified.",
-      "next_step": "Obtain the authenticated fourth-round Georgia 6.5.2 report and basin-area table; verify joint-body mandate, annual formal communication, adopted coordinated objectives and completed annual data exchanges before calculating any updated percentage.",
+      "status_detail": "Run89 (2026-11-29): added a denominator-aware extraction of the WHO/UNICEF GLAAS 2024/2025 report. The cycle includes 105 countries/territories, including Georgia, and reports 62% global-population coverage; not every participant answered every question. Selected reported indicators include 75% (76/101) with defined national WASH monitoring indicators, 61% (46/76) with a regular monitoring/review process, 84% (65/77) with subnational data consolidated nationally, 21% (21/102) reporting urban drinking-water surveillance at 95–100% of required frequency, 43% (40/94) with public urban drinking-water quality reports, and 61% (57/94) reporting full regulatory enforcement of non-compliance action. Question denominators differ; these are not a single funnel or population outcomes. Georgia participation is recorded, but no Georgian response values were extracted. A metadata-only snapshot/schema/validator was added; raw country data were not downloaded and underlying WHO data reuse terms remain unconfirmed. Run89 (2026-11-29): the live UN-Water SDG 6.3.2 portal table reports 56% global monitored water bodies with good ambient quality in 2023 and 123 countries/areas reporting in the rolling last-five-years window. Its Georgia row shows overall=92 and groundwater=92, with river/open-water cells blank and no visible numerator/denominator/site count. This is direct source-reported ambient-water evidence only; no drinking-water potability or household exposure inference is made. JMP and SDG6 API documentation and endpoint parameters were reviewed, but live API payloads timed out/DNS failed and no response hash is claimed. The 56%/123 portal snapshot is kept separate from the UN report's 'around half'/124 fixed 2017-2023 reporting values. Run89 source-page detail: the World 2023 6.3.2 row lists rivers=49.7, open water bodies=52.2 and groundwater=79.9; the reporting set covers 80% of world population, 88% of economy and 81% of land area. These are separate monitoring-component and reporting-coverage measures, not drinking-water service outcomes. The JMP OpenAPI document shows country/year/residence/service filters and JSON/CSV responses but declares no security scheme; actual authentication behavior remains unverified. Run90 (2026-11-29): the Georgia SDG6 page displays 71% safely managed drinking-water services (2024), 63% safely managed sanitation (2024), 50% safely treated domestic wastewater flow (2024), 92% monitored water bodies with good ambient quality (2023), and 0% transboundary basin area covered by an operational cooperation arrangement (2023). These are five distinct indicators; no composite, subtraction, causal inference or subnational ranking is made. Exact denominators, raw source bytes and uncertainty intervals were not retrieved. Run90 source-page detail: the portal reports generated domestic wastewater flow by source as 68% sewers, 4.1% septic tanks and 28% other sanitation facilities. These are flow shares, not household shares or source-specific treatment rates; the displayed sum is 100.1% due rounding and is preserved. The separate source-specific delivered/safely-treated chart values were not extracted. Run93: no new denominator-level WASH data or fourth-cycle SDG 6.5.2 country submission was obtained; 2023 values remain historical and the 2025 MoU alone does not support a new percentage. Run94 (2026-11-29): no authenticated fourth-cycle Georgia SDG 6.5.2 submission or basin-area table was obtained. The 2023 0% value remains a historical baseline; the 2025 Khrami-Debeda MoU and 2026 implementation evidence do not justify a new percentage. The four operational criteria remain individually unverified. Run98 adds the Bakuriani/Didi Mitarbi active EIA chronology and public participation dates; the technical report remains unreviewed and no local impact finding is made.",
+      "next_step": "Before the 2026-12-29 hearing, obtain and review the complete EIA report, non-technical summary and annexes; prepare a source-linked review matrix for design flows, seasonal loads, receiving water, discharge limits, monitoring, sludge and climate resilience. Capture the hearing record and comments register, then verify the final decision. Continue the separate Georgia 6.5.2 fourth-round report and basin-area denominator request.",
       "success_metrics": [
         "Every indicator has a source, release date, reference period, unit, population scope, denominator definition and estimation method.",
         "No comparison or aggregation is permitted across incompatible years, populations, units, indicator definitions or denominator bases.",
@@ -4029,7 +4069,8 @@
         "Every GLAAS indicator retains its published numerator, denominator, respondent scope and report page; automated validation rejects mismatched percentages or missing denominators.",
         "No country-specific response, ranking, composite score or causal claim is made from participation status or mismatched survey denominators.",
         "Georgia's five headline SDG6 indicators remain separate by definition, reference year, unit and denominator; no composite or arithmetic gap is published.",
-        "A future subnational join includes exact source revision, numerator/denominator, uncertainty, basin/catchment geography and an independently checked methodology."
+        "A future subnational join includes exact source revision, numerator/denominator, uncertainty, basin/catchment geography and an independently checked methodology.",
+        "Every critical EIA commitment is linked to a dated source section, accountable actor, due date, measurable operating indicator and post-commissioning evidence before it is marked implemented or operationally verified."
       ],
       "last_reviewed": "2026-11-29"
     }
