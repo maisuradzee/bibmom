@@ -36,8 +36,8 @@ Current Main after PR #460: `e41257fb75869fe30273071e03c81d538b9e8cb1`. PR #429 
 ## CI / deployment
 
 - PR #459 exact-head Quality CI and WRP reproduction succeeded; merged only after confirming mergeable=true.
-- PR #460 is open. Required schema, unit, frozen-result, site-build and publication-boundary checks are pending; no merge is authorised until the exact head SHA passes.
-- No Run98 Pages deployment is claimed until a successful deployment job is observed.
+- PR #460 exact head `d1f4778d9e266ead2e44667a26a40128267e9ab1` passed Quality CI #4053 (1,424 tests, one MPFR skip) and WRP cross-format reproduction #161, then merged as `e41257fb75869fe30273071e03c81d538b9e8cb1`.
+- Post-merge Main Quality CI and GitHub Pages deployment are not independently verified; Pages is not claimed updated.
 
 Full audit: [docs/run-audits/2026-11-29-run-98.md](run-audits/2026-11-29-run-98.md).
 
