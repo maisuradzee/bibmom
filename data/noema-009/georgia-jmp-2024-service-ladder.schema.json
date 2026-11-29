@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-009/georgia-jmp-2024-service-ladder.schema.json",
+  "title": "Georgia 2024 WHO/UNICEF JMP household WASH service-ladder snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "snapshot_date",
+    "evidence_status",
+    "geography",
+    "reference_year",
+    "source",
+    "population_context",
+    "drinking_water",
+    "sanitation",
+    "global_context",
+    "method",
+    "limitations",
+    "data_needs",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-069"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30"
+    },
+    "evidence_status": {
+      "const": "preliminary"
+    },
+    "geography": {
+      "const": "Georgia"
+    },
+    "reference_year": {
+      "const": 2024
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "title",
+        "publisher",
+        "publication_date",
+        "url",
+        "references",
+        "accessed_at"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "WHO_UNICEF_JMP_2025"
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "publication_date": {
+          "const": "2025-08-26"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "references": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "accessed_at": {
+          "const": "2026-11-30"
+        }
+      }
+    },
+    "population_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "population_thousands",
+        "urban_population_percent",
+        "source_locator"
+      ],
+      "properties": {
+        "population_thousands": {
+          "const": 3808
+        },
+        "urban_population_percent": {
+          "const": 61
+        },
+        "source_locator": {
+          "type": "string"
+        }
+      }
+    },
+    "drinking_water": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "at_least_basic",
+        "safely_managed",
+        "components",
+        "derived"
+      ],
+      "properties": {
+        "unit": {
+          "const": "percent_of_population"
+        },
+        "at_least_basic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_locator",
+            "rural",
+            "urban",
+            "total"
+          ],
+          "properties": {
+            "source_locator": {
+              "type": "string"
+            },
+            "rural": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "urban": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                {
+                  "$ref": "#/$defs/lower_bound"
+                }
+              ]
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "safely_managed": {
+          "$ref": "#/$defs/geo_values"
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_locator",
+            "rural",
+            "urban",
+            "total"
+          ],
+          "properties": {
+            "source_locator": {
+              "type": "string"
+            },
+            "rural": {
+              "$ref": "#/$defs/components"
+            },
+            "urban": {
+              "$ref": "#/$defs/components"
+            },
+            "total": {
+              "$ref": "#/$defs/components"
+            }
+          }
+        },
+        "derived": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basic_not_safely_managed_gap_pp",
+            "safely_managed_rural_urban_gap_pp",
+            "at_least_basic_rural_urban_gap_pp",
+            "minimum_component_by_geography"
+          ],
+          "properties": {
+            "basic_not_safely_managed_gap_pp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rural",
+                "urban",
+                "total"
+              ],
+              "properties": {
+                "rural": {
+                  "$ref": "#/$defs/exact_gap"
+                },
+                "urban": {
+                  "$ref": "#/$defs/lower_bound"
+                },
+                "total": {
+                  "$ref": "#/$defs/exact_gap"
+                }
+              }
+            },
+            "safely_managed_rural_urban_gap_pp": {
+              "const": 48
+            },
+            "at_least_basic_rural_urban_gap_pp": {
+              "$ref": "#/$defs/lower_bound"
+            },
+            "minimum_component_by_geography": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rural",
+                "urban",
+                "total"
+              ],
+              "properties": {
+                "rural": {
+                  "const": "free_from_contamination"
+                },
+                "urban": {
+                  "const": "free_from_contamination"
+                },
+                "total": {
+                  "const": "free_from_contamination"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sanitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "at_least_basic",
+        "safely_managed",
+        "derived"
+      ],
+      "properties": {
+        "unit": {
+          "const": "percent_of_population"
+        },
+        "at_least_basic": {
+          "$ref": "#/$defs/geo_values"
+        },
+        "safely_managed": {
+          "$ref": "#/$defs/geo_values"
+        },
+        "derived": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basic_not_safely_managed_gap_pp",
+            "safely_managed_rural_urban_gap_pp",
+            "at_least_basic_rural_urban_gap_pp"
+          ],
+          "properties": {
+            "basic_not_safely_managed_gap_pp": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rural",
+                "urban",
+                "total"
+              ],
+              "properties": {
+                "rural": {
+                  "const": 30
+                },
+                "urban": {
+                  "const": 27
+                },
+                "total": {
+                  "const": 28
+                }
+              }
+            },
+            "safely_managed_rural_urban_gap_pp": {
+              "const": 21
+            },
+            "at_least_basic_rural_urban_gap_pp": {
+              "const": 18
+            }
+          }
+        }
+      }
+    },
+    "global_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_year",
+        "people_without_safely_managed_drinking_water_billion",
+        "people_without_safely_managed_sanitation_billion",
+        "source_locator"
+      ],
+      "properties": {
+        "reference_year": {
+          "const": 2024
+        },
+        "people_without_safely_managed_drinking_water_billion": {
+          "const": 2.1
+        },
+        "people_without_safely_managed_sanitation_billion": {
+          "const": 3.4
+        },
+        "source_locator": {
+          "type": "string"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safely_managed_drinking_water",
+        "at_least_basic",
+        "component_interpretation",
+        "rounding"
+      ],
+      "properties": {
+        "safely_managed_drinking_water": {
+          "type": "string"
+        },
+        "at_least_basic": {
+          "type": "string"
+        },
+        "component_interpretation": {
+          "type": "string"
+        },
+        "rounding": {
+          "type": "string"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "data_needs": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "household_microdata_included",
+        "personal_data_included",
+        "exact_site_coordinates_included",
+        "health_records_included"
+      ],
+      "properties": {
+        "household_microdata_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "exact_site_coordinates_included": {
+          "const": false
+        },
+        "health_records_included": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accessible_on_premises",
+        "available_when_needed",
+        "free_from_contamination"
+      ],
+      "properties": {
+        "accessible_on_premises": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "available_when_needed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "free_from_contamination": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "geo_values": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_locator",
+        "rural",
+        "urban",
+        "total"
+      ],
+      "properties": {
+        "source_locator": {
+          "type": "string"
+        },
+        "rural": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "urban": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "lower_bound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator",
+        "value"
+      ],
+      "properties": {
+        "operator": {
+          "const": ">"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "exact_gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator",
+        "value"
+      ],
+      "properties": {
+        "operator": {
+          "const": "="
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    }
+  }
+}

@@ -5287,6 +5287,46 @@
         "No positive nitrate detection count, concentration distribution, prevalence, potability or legal-compliance result is calculated.",
         "No source PDF byte-level SHA-256 is claimed because raw PDF bytes were not downloaded."
       ]
+    },
+    {
+      "id": "NOEMA-2026-069",
+      "title": "Georgia 2024 safely managed WASH service-ladder gap",
+      "date": "2026-11-30",
+      "category": "Global WASH / Georgia / drinking-water quality and service inequality",
+      "summary": "WHO/UNICEF JMP 2025 estimates for Georgia in 2024 show safely managed drinking water of 41% rural, 89% urban and 71% total, versus at-least-basic coverage of 94%, >99% and 97%. The free-from-contamination component is the minimum in all three estimates. Safely managed sanitation is 50% rural, 71% urban and 63% total. The large service-ladder gaps are not contamination prevalence or causal health effects.",
+      "file": "research/preprints/NOEMA-2026-069-georgia-jmp-2024-service-ladder-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP, Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities, published 2025-08-26; Annex 3 pp.120–122, Annex 4 p.138, methods p.108, overview pp.4–5.",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true",
+          "type": "official_primary_estimate_report",
+          "publication_date": "2025-08-26",
+          "accessed_at": "2026-11-30",
+          "publication_note": "Georgia 2024 country estimates; source-rounded integer percentages and >99 censoring preserved."
+        }
+      ],
+      "methodology": {
+        "transcription": "Read the official JMP 2025 report's Georgia 2024 drinking-water and sanitation table cells; preserve printed percentages and the >99 operator.",
+        "derivation": "Compute only within-source percentage-point gaps between at-least-basic and safely-managed service levels and rural–urban differences; do not compute population counts or averages.",
+        "validation": "Verify that safely managed drinking-water values equal the minimum of the three published component estimates, as required by the JMP method.",
+        "evidence_status": "FACT for source-reported estimates and method; REPRODUCED RESULT for arithmetic and schema/unit tests; INFERENCE for the rural–urban inequality and binding component; HYPOTHESIS for future rural-first corrective-action design.",
+        "privacy": "National aggregate estimates only; no household microdata, personal identifiers, health records or exact coordinates."
+      },
+      "limitations": [
+        "JMP values are modelled national estimates, not a new household survey or direct laboratory measurement.",
+        "All percentages are rounded as printed; no exact decimals, uncertainty intervals or population counts are inferred.",
+        "The >99 urban at-least-basic drinking-water value creates a strict lower-bound gap (>10 points), not an exact gap.",
+        "The free-from-contamination component is the binding published estimate; this does not identify a contaminant or prove a causal mechanism.",
+        "The at-least-basic minus safely-managed difference is the basic-only service share, not the proportion of households with contaminated water.",
+        "No subnational utility, NEA groundwater, water-quality sample or health-outcome linkage is established."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-069-georgia-jmp-2024-service-ladder-2026-11-30.md"
     }
   ]
 }
