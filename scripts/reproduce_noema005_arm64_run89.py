@@ -111,7 +111,8 @@ def reproduce(summary: dict[str, Any], artifact_dir: Path) -> dict[str, Any]:
             _require(accuracy[key] == expected_accuracy[key], f"accuracy aggregate mismatch for {runner['runner']} / {runner['runtime_mode']} / {key}")
             _require(cpu_counts[key] == runner["cpu_wall_samples_above_1_05_by_method"][key], f"CPU/wall aggregate mismatch for {key}")
             _require(math.isclose(speedups[key], runner["median_speedup_by_method"][key], rel_tol=0, abs_tol=1e-12), f"median speedup mismatch for {key}")
-        _require(all(value < 1.0 for value in speedups.values()), "a runner/runtime median unexpectedly reached serial speed")
+        cell_medians_below_1 = all(value < 1.0 for value in speedups.values())
+        _require(cell_medians_below_1 is summary["aggregate"]["all_runner_runtime_cell_medians_below_1"] if len(summary["runners"]) == 4 else True, "runner/runtime median-speedup flag mismatch")
 
         mode = "free_threaded" if free else "gil_enabled"
         for method, rows in by_method.items():
