@@ -26,7 +26,7 @@
       "const": 1
     },
     "record_id": {
-      "const": "AQUASIGNAL-NEA-RAR-ACCESS-2026-11-29-RUN90"
+      "const": "AQUASIGNAL-NEA-RAR-ACCESS-2026-11-29-RUN91"
     },
     "study_id": {
       "const": "NOEMA-2026-006"
@@ -81,7 +81,9 @@
           "channel": {
             "enum": [
               "public_web_reader",
-              "container_download"
+              "container_download",
+              "public_web_reader_article_link",
+              "container_download_retry"
             ]
           },
           "outcome": {

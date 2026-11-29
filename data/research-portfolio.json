@@ -116,7 +116,8 @@
         "Run84: reproduce WP22443 codes 1+3 with PROJWT; include DK/refused in the asked denominator; use the publisher's separate-category half-up rounding; publish 140 country aggregates only, no respondent-level microdata or operational water-quality interpretation.",
         "Run84 cross-format check: aggregate WP22443 from the pinned CSV with PROJWT, compare global 6-decimal exact percentage and publisher-rounded sum to the already frozen Parquet reproduction; retain 140 country-level aggregates only and do not compute design-based confidence intervals.",
         "Track Georgian water-law implementation using the consolidated Water Resources Management Law and official Matsne implementing acts; distinguish enactment, effective date, statutory deadline, submission evidence and operational implementation.",
-        "Run90 (2026-11-29): re-open the official NEA 2026-11-26 announcement and follow its direct 2021–2025 groundwater RAR link. The web reader rejected the archive response as application/octet-stream and a separate container download failed; no bytes, checksum, file list, data dictionary, numerical result or reuse permission are claimed. Record source-link resolution and payload retrieval as separate evidence states."
+        "Run90 (2026-11-29): re-open the official NEA 2026-11-26 announcement and follow its direct 2021–2025 groundwater RAR link. The web reader rejected the archive response as application/octet-stream and a separate container download failed; no bytes, checksum, file list, data dictionary, numerical result or reuse permission are claimed. Record source-link resolution and payload retrieval as separate evidence states.",
+        "Run91 (2026-11-29): followed the direct RAR link from the 26 November NEA article and retried the exact FTP URL with a separate container download utility. Both attempts failed without retrieving bytes; no hash, contents, data dictionary or reuse terms are claimed."
       ],
       "sources": [
         {
@@ -939,7 +940,8 @@
         "Survey and laboratory records have different units, sampling frames and time periods; they must not be merged without a comparability review.",
         "NEA 2024 and UNECE/WHO 6th-cycle values agree across two publications but may derive from the same agency reporting chain; this is not independent field/laboratory verification.",
         "The new well registry excludes wells drilled before 2026-09-01 and permits a no-sample declaration; registry presence is not a laboratory result or potability certificate.",
-        "Legal deadlines and published implementing acts are not proof of operational implementation; absence of a public announcement is not proof that an administrative submission did not occur."
+        "Legal deadlines and published implementing acts are not proof of operational implementation; absence of a public announcement is not proof that an administrative submission did not occur.",
+        "A public-reader content-type rejection and a failed container download are client-specific access failures; they do not prove general FTP unavailability or agency non-disclosure."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",

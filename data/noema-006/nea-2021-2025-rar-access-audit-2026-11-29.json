@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "record_id": "AQUASIGNAL-NEA-RAR-ACCESS-2026-11-29-RUN90",
+  "record_id": "AQUASIGNAL-NEA-RAR-ACCESS-2026-11-29-RUN91",
   "study_id": "NOEMA-2026-006",
   "snapshot_date": "2026-11-29",
   "source_announcement": {
@@ -23,6 +23,19 @@
       "outcome": "download_failed",
       "observed_error": "download utility returned failure; no local archive file was created",
       "raw_bytes_retrieved": false
+    },
+    {
+      "channel": "public_web_reader_article_link",
+      "outcome": "unsupported_content_type",
+      "observed_content_type": "application/octet-stream",
+      "observed_error": "On 2026-11-29, followed the direct RAR link from the official NEA article; the reader returned HTTP 400 unsupported content-type and retrieved no bytes.",
+      "raw_bytes_retrieved": false
+    },
+    {
+      "channel": "container_download_retry",
+      "outcome": "download_failed",
+      "observed_error": "On 2026-11-29, retried the exact official FTP archive URL with the container download utility; the attempt failed and /mnt/data/nea_2021_2025_rar.rar was not created.",
+      "raw_bytes_retrieved": false
     }
   ],
   "archive_bytes_retrieved": false,
@@ -34,14 +47,16 @@
   "evidence_boundary": {
     "confirmed": [
       "The official NEA announcement dated 2026-11-26 states that the 2021–2025 groundwater monitoring report and nitrate-risk field methodology were prepared.",
-      "The announcement links to a RAR archive at the recorded public FTP URL."
+      "The announcement links to a RAR archive at the recorded public FTP URL.",
+      "Run91 followed the direct archive link from the official NEA article and retried the exact URL with a separate container download utility; neither attempt retrieved archive bytes."
     ],
     "not_established": [
       "The archive's internal file list or contents.",
       "Any sample-level, station-level or numerical result contained in the archive.",
       "A data dictionary, file version, byte size or SHA-256 digest.",
       "A licence or permission for republication or reuse.",
-      "General public-server unavailability or agency non-disclosure."
+      "General public-server unavailability or agency non-disclosure.",
+      "The failed reader and container attempts do not establish general FTP server unavailability or non-disclosure by NEA."
     ]
   },
   "next_step": "Request an alternate public download or an authorised transfer from NEA; preserve the original archive bytes privately, calculate SHA-256 before inspection, then review the file list, data dictionary, matrix/denominator definitions and reuse terms before extracting only safe aggregates.",
