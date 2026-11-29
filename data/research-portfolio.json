@@ -4020,7 +4020,7 @@
           "url": "https://www.water.gov.ge/news/full/9994",
           "type": "primary_official_progress_notice",
           "accessed_at": "2026-11-29",
-          "note": "Reports 43% progress, 19.3 km water-supply and 17.3 km sewerage network arranged; exact equivalence to active 2026 EIA scope and as-built acceptance are unverified."
+          "note": "Reports 43% first-zone progress and a budget above GEL 50.6 million; the 19.3 km water-supply and 17.3 km sewerage quantities are attributed to the Ministry of Infrastructure notice."
         },
         {
           "title": "Bakuriani/Didi Mitarbi scoping public-hearing archive",
@@ -4039,6 +4039,15 @@
           "type": "peer_reviewed_open_access_article",
           "accessed_at": "2026-11-29",
           "note": "Montafon, Austria: 4–5x short-term COD/N peaks and wastewater temperature below 12°C; context only, not a Bakuriani result."
+        },
+        {
+          "title": "Bakuriani first-zone water-supply and sewerage construction: network lengths and progress",
+          "publisher": "Ministry of Infrastructure of Georgia",
+          "publication_date": "2026-07-22",
+          "url": "https://www.moi.gov.ge/ka/press-center/siakhleebi-ghonisdziebebi/revaz-sokhadze-bakurianshi-tsqalmomaragebisa-da-tsqalarinebis-pirveli-zonis-mimdinare-samsheneblo-samushaoebsats-gaetsno",
+          "type": "primary_official_progress_notice",
+          "accessed_at": "2026-11-29",
+          "note": "Reports 19.3 km water-supply and 17.3 km sewerage network arranged; not as-built acceptance or commissioning evidence."
         }
       ],
       "data_needs": [
