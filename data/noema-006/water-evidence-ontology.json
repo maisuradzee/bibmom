@@ -143,7 +143,8 @@
     "Survey perception or self-reported harm alone cannot establish contaminant presence, regulatory non-compliance or potability.",
     "Experiential water-insecurity measures complement observable service and laboratory indicators; they do not replace them.",
     "A laboratory concentration is not a parameter-specific compliance result until the applicable standard, version, matrix, method, period and denominator are identified.",
-    "A parameter-specific compliance result is not by itself an overall potability verdict; an authorised assessment must consider the applicable suite of parameters and operational context."
+    "A parameter-specific compliance result is not by itself an overall potability verdict; an authorised assessment must consider the applicable suite of parameters and operational context.",
+    "A service-ladder category without the required water-quality data cannot be interpreted as safely managed; the PLOS Water 2025 case study reports at-least-basic as its highest class because necessary water-quality data were not collected."
   ],
   "source_notes": [
     {
@@ -165,7 +166,7 @@
       "source": "Miller et al. (2025), PLOS Water",
       "url": "https://doi.org/10.1371/journal.pwat.0000395",
       "construct": "experiential_water_insecurity",
-      "note": "Nepal and Sierra Leone WASH case studies show experiential measures can complement resource-based service indicators. Sierra Leone participant-level data are not publicly shared."
+      "note": "HWISE experiential measures complemented resource-based service indicators in two WASH case studies. The study did not collect the water-quality data required for a safely-managed classification, so its highest service level was at-least basic. Nepal HWISE: 83 baseline, 75 endline, 71 paired; Sierra Leone final matched sample 981. Sierra Leone participant-level data are not publicly shared because of re-identification risk."
     }
   ],
   "status": "draft"
