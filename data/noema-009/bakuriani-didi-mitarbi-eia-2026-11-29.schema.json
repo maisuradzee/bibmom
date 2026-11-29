@@ -21,7 +21,8 @@
     "findings",
     "non_findings",
     "evidence_status",
-    "privacy"
+    "privacy",
+    "related_documents"
   ],
   "properties": {
     "schema_version": {
@@ -142,7 +143,8 @@
         "nea_notice",
         "portal_procedure_metadata",
         "active_eia_report_payload",
-        "reason_for_2024_termination"
+        "reason_for_2024_termination",
+        "linked_documents_content"
       ],
       "properties": {
         "nea_notice": {
@@ -155,7 +157,10 @@
           "const": "not_extracted_from_portal_text_view"
         },
         "reason_for_2024_termination": {
-          "const": "not_found_in_inspected_record"
+          "const": "not_established_from_metadata"
+        },
+        "linked_documents_content": {
+          "const": "not_extracted_from_portal_text_view"
         }
       }
     },
@@ -284,6 +289,50 @@
         },
         "raw_household_or_operator_records": {
           "const": false
+        }
+      }
+    },
+    "related_documents": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "procedure",
+          "document_number",
+          "category",
+          "registered_date",
+          "content_access",
+          "causal_link_to_status_change"
+        ],
+        "properties": {
+          "procedure": {
+            "enum": [
+              "scoping",
+              "environmental_impact_assessment"
+            ]
+          },
+          "document_number": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "registered_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "content_access": {
+            "const": "not_extracted"
+          },
+          "causal_link_to_status_change": {
+            "enum": [
+              "not_assessed",
+              "unverified_same_date_only"
+            ]
+          }
         }
       }
     }
