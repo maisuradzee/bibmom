@@ -1,3 +1,20 @@
+## NOEMA Run86 — 2026-11-29
+
+**Starting Main:** `132e697f3f39ef83427a1386766715ae2ca0064c`  
+**Feature Main after PRs #410/#411:** `0f0ee5fc2c94f28487e473f8386019913265b11a`  
+**Portfolio:** 4 active streams; Run86 catalogue/portfolio sync is in PR #413 (41 Preliminary / 0 Published after merge).
+
+- **AquaSignal:** NEA's 2024 Annual Report is now an accessible primary source. It reports 72 groundwater points, 394 laboratory samples (142/137/100/15 by analysis category), eight regional totals, 42 nitrate-risk field-study points and two automatic stations added. The 42 points are not confirmed positives; two stations are not the total network. NEA's surface-water 237 points/2,168 samples and 12 monthly Black Sea stations remain separate. Cross-publication match with the UNECE/WHO self-report is not independent measurement verification. The 72 vs 66 wells + 8 springs and surface-water 237 vs 331-point/137-water-body differences remain unreconciled. The 2021–2025 RAR is announced but not retrieved, hashed or inspected; NFA's 2025 XLSX remains not retrieved.
+- **NOEMA-007:** a synthetic-only accessible warning-to-action contract now keeps human receipt, comprehension and action feasibility denominators separate by channel/language/format. UNDRR's 2023 disability survey (6,342 responses / 132 countries) reports 11% national-plan awareness, 14% subnational, 8% local plans addressing disability needs and 86% no community-level DRR participation. These are global signals, not Georgia-specific estimates. The prototype contains no observed Georgian data, no causal effect and no person-level disability/mobility/migration data.
+- **NOEMA-005:** existing frozen summation/OpenMP checks re-ran successfully in PR #410/#411 Quality CI. No new physical CPU experiment was performed; bare-metal x86-64, physical ARM64, NUMA and hardware-counter runs remain outstanding.
+- **INFRA-001:** current Main branch object reports `protected=false`; rulesets collection is empty; classic protection detail returns 403 to the integration. PR #358 remains Draft/diverged (Main 151 commits ahead of merge base; PR 6 commits ahead). Open PR count at the Run86 governance read was 40. Issue #362 comments 7253755405 and 7253818235 record owner actions. No settings were changed.
+- **PR #410:** exact head `438acdd753ec1bb33efd501a55986cb8e70190b3`, merged as `0d83c7c9b47d92a86a5bb2b45ce8e22136d2e192`; Quality CI [46247154034](https://github.com/maisuradzee/bibmom/actions/runs/46247154034) passed 1,244 tests (1 MPFR skip); post-merge Main CI [46247384837](https://github.com/maisuradzee/bibmom/actions/runs/46247384837) and Pages deploy [46247384767](https://github.com/maisuradzee/bibmom/actions/runs/46247384767) succeeded.
+- **PR #411:** exact head `ef7bc42dfccf1cb0525cd92e7db4d49a95f22945`, merged as `0f0ee5fc2c94f28487e473f8386019913265b11a`; Quality CI [46247427922](https://github.com/maisuradzee/bibmom/actions/runs/46247427922) passed 1,255 tests (1 MPFR skip); post-merge Main CI [46247510198](https://github.com/maisuradzee/bibmom/actions/runs/46247510198) and Pages deploy [46247510239](https://github.com/maisuradzee/bibmom/actions/runs/46247510239) succeeded.
+- **Catalogue/portfolio sync:** PR #412 was closed unmerged and superseded by PR #413 after an older branch's Quality CI runner stalled without steps/logs. PR #413 carries the same tree; exact-head CI and its post-merge deploy must pass before the 41-entry catalogue is treated as Main/Pages state.
+- **Publication boundary:** both new studies remain Preliminary; Published = 0. No raw samples, respondent microdata, exact coordinates, secrets or private backups were added. No Supabase project or other project's database was used.
+
+Full audit: [Run86](run-audits/2026-11-29-run-86.md).
+
 ## NOEMA Run85 — WRP 2025 cross-format reproduction and codebook hardening (2026-11-29)
 
 **Starting Main:** `d7362076f2b53e1caf19c30b64ee9157fc1f5f84`  
