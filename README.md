@@ -23,10 +23,12 @@ Official UNDP programme pages are primary source statements, not independent imp
 ## Verification
 
 - PR #450 Run94 status update merged at 86fabf40ce8d17161c476ed9183d23a770901bb5.
-- Main Quality CI after PR #450: [46280745314](https://github.com/maisuradzee/bibmom/actions/runs/46280745314) — success.
-- Main WRP frozen reproduction: [46280745286](https://github.com/maisuradzee/bibmom/actions/runs/46280745286) — success.
-- Main Pages deployment: [46280745260](https://github.com/maisuradzee/bibmom/actions/runs/46280745260) — success.
-- The earlier PR #451 branch passed exact-head Quality CI [46280644082](https://github.com/maisuradzee/bibmom/actions/runs/46280644082) and WRP reproduction [46280644091](https://github.com/maisuradzee/bibmom/actions/runs/46280644091), but was based on pre-PR450 Main and contained a stale NOEMA-2026-060 catalogue record. This reconciled branch preserves its unique NOEMA-007 evidence and the current five-batch NOEMA-005 record.
+- PR #452 exact-head Quality CI: [46281186368](https://github.com/maisuradzee/bibmom/actions/runs/46281186368) — success.
+- PR #452 exact-head WRP reproduction: [46281186366](https://github.com/maisuradzee/bibmom/actions/runs/46281186366) — success.
+- Final Main Quality CI after PR #452: [46281270291](https://github.com/maisuradzee/bibmom/actions/runs/46281270291) — success, 1,395 tests, one optional MPFR skip.
+- Final Main WRP frozen reproduction: [46281270347](https://github.com/maisuradzee/bibmom/actions/runs/46281270347) — success.
+- Final Main Pages deployment: [46281270267](https://github.com/maisuradzee/bibmom/actions/runs/46281270267) — success.
+- The earlier PR #451 branch was closed as superseded after its unique NOEMA-2026-061 evidence was reapplied on current Main through PR #452. The five-batch NOEMA-2026-060 record from PR #450 was preserved.
 - PR #452 exact-head Quality CI and WRP reproduction passed; PR #452 was merged at a59be47443f9a88531d441ec1d745590a1a29439. Main post-merge Quality CI and Pages status are recorded below.
 
 ## Records
