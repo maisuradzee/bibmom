@@ -19,6 +19,7 @@ class Run99StatusSyncTests(unittest.TestCase):
             self.assertIn("0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7", text)
             self.assertIn("64ad2bdcfeb9dc07ca92a2822a8023f6bdb3b949", text)
             self.assertIn("2578c01a7faf308b163583ad41fb297616cfb491", text)
+            self.assertIn("14 ahead / 266 behind", text)
 
     def test_five_stream_portfolio_and_catalogue_are_preserved(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
