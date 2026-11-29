@@ -1,7 +1,7 @@
 {
   "project": "NOEMA",
   "schema_version": 2,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "research": [
     {
       "id": "NOEMA-2026-005",
@@ -1108,12 +1108,12 @@
     {
       "id": "NOEMA-2026-008",
       "title": "AquaSignal — Decree 424: ჭაბურღილების რეესტრი და privacy-safe მონაცემთა არქიტექტურა",
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "category": "AquaSignal / legal data governance",
-      "summary": "საქართველოს მთავრობის დადგენილება №424-ის პირველადი ტექსტისა და დანართის წინასწარი ანალიზი. წესი ვრცელდება 20 მეტრზე ღრმა, 2026-09-01-ის შემდეგ გაბურღულ მტკნარი სასმელი წყლის ჭაბურღილებზე; მოიცავს არასაკმარისი შედეგისა და უშედეგო ბურღვის შემთხვევებსაც. დანართი შეიცავს ზუსტ კოორდინატებსა და მფლობელის/მბურღავის იდენტიფიკატორებს, ხოლო სინჯის არქონის სტატუსიც დაშვებულია. რეგისტრაცია არ უდრის წყლის ვარგისიანობის ლაბორატორიულ დასკვნას. NOEMA-მ დაამატა მხოლოდ ველების კატეგორიების privacy-safe სქემა და სინთეზური ტესტები; რეესტრის მონაცემები არ მიუღია.",
+      "summary": "საქართველოს მთავრობის დადგენილება №424-ის პირველადი ტექსტისა და დანართის წინასწარი ანალიზი. წესი ვრცელდება 20 მეტრზე ღრმა, 2026-09-01-ის შემდეგ გაბურღულ მტკნარი სასმელი წყლის ჭაბურღილებზე; მოიცავს არასაკმარისი შედეგისა და უშედეგო ბურღვის შემთხვევებსაც. დანართი შეიცავს ზუსტ კოორდინატებსა და მფლობელის/მბურღავის იდენტიფიკატორებს, ხოლო სინჯის არქონის სტატუსიც დაშვებულია. რეგისტრაცია არ უდრის წყლის ვარგისიანობის ლაბორატორიულ დასკვნას. NOEMA-მ დაამატა მხოლოდ ველების კატეგორიების privacy-safe სქემა და სინთეზური ტესტები; რეესტრის მონაცემები არ მიუღია. NEA-ის 2026-09-01 განცხადება საყოფაცხოვრებო ჭებს გამორიცხავს; ტერმინოლოგიური სხვაობა „ჭა“/„ჭაბურღილი“ არ იძლევა საკარმიდამო ნაკვეთზე მექანიკურად გაბურღული >20 მ ობიექტის ავტომატურ კლასიფიკაციას — საჭიროა ოფიციალური განმარტება.",
       "file": "research/preprints/NOEMA-2026-008-decree424-well-registry-data-governance.md",
       "status": "preliminary",
-      "version": "0.1",
+      "version": "1.1",
       "sources": [
         {
           "title": "საქართველოს მთავრობის დადგენილება №424 — ტექნიკური რეგლამენტი ჭაბურღილების აღრიცხვის წესის შესახებ",
@@ -1125,6 +1125,18 @@
           "type": "primary_legal_source",
           "publication_date": "2026-08-31",
           "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "NEA explanatory notice on household wells and Decree 424",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "National Environmental Agency of Georgia. New state-registration regulation for groundwater fresh drinking-water boreholes enters into force, 2026-09-01.",
+          "url": "https://nea.gov.ge/ge/News/2430",
+          "type": "primary_agency_announcement",
+          "publication_date": "2026-09-01",
+          "accessed_at": "2026-11-30",
+          "note": "States household wells on citizens' homestead plots are excluded; terminology must be reconciled with Decree 424's drilled-borehole scope."
         }
       ],
       "methodology": {
@@ -2594,12 +2606,12 @@
     {
       "id": "NOEMA-2026-030",
       "title": "AquaSignal — 2024 groundwater monitoring denominator and nitrate-risk fieldwork audit",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "category": "groundwater monitoring data quality / denominator semantics",
-      "summary": "საქართველოს 2024 წლის მთავრობის UNECE/WHO ანგარიშში მითითებულია 72 შეფასების წერტილი, 66 ჭა და 8 წყარო; 66+8=74, თუ კატეგორიები განცალკევებულია, ხოლო წყარო ორ ერთეულით სხვაობას არ ხსნის. 394 ლაბორატორიული ნიმუშის ქვეკატეგორიები არ არის დადასტურებული ურთიერთგამომრიცხავად; 42 ნიტრატის საველე კვლევის წერტილი არ უდრის 42 დადებით აღმოჩენას; 56→88 ქსელის მიზანი 72 შეფასების წერტილთან შედარებადი არ არის. დაემატა fail-closed denominator audit და schema. NEA-ს 2021–2025 RAR არქივი ამ გაშვებაში ვერ იქნა მიღებული; მისი შიგთავსი და reuse terms დაუდასტურებელია.",
+      "summary": "საქართველოს 2024 წლის მთავრობის UNECE/WHO თვითანგარიშში მითითებულია 72 შეფასების წერტილი, 66 ჭა და 8 წყარო; 66+8=74, თუ კატეგორიები განცალკევებულია, ხოლო წყარო სხვაობას არ ხსნის. 394 ლაბორატორიული კატეგორია ჯამდება, მაგრამ ურთიერთგამომრიცხაობა დადასტურებული არ არის; 42 ნიტრატის საველე კვლევის წერტილი არ უდრის დადებით აღმოჩენას; 56→88 მიზანი 72 წერტილთან შედარებადი არ არის. UN Treaty Collection ადასტურებს, რომ საქართველო 1999 წელს ხელმომწერია, მაგრამ 2026-10-19 მდგომარეობით არ იყო რატიფიცირებული/მიერთებული; 2025 წლის „მეექვსე ციკლის“ დოკუმენტი არის არაწევრი ქვეყნის ნებაყოფლობითი თვითანგარიში და არა ფორმალური treaty-party compliance.",
       "file": "research/preprints/NOEMA-2026-030-aquasignal-groundwater-2024-denominator-and-nitrate-fieldwork-audit-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle)",
@@ -2623,6 +2635,18 @@
           "type": "primary-official-announcement",
           "publication_date": "2026-11-26",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Protocol on Water and Health — UN Treaty Collection status as at 2026-10-19",
+          "authors": [
+            "United Nations Treaty Collection"
+          ],
+          "citation": "United Nations Treaty Collection. Protocol on Water and Health, status page as at 2026-10-19; Georgia signed 1999-06-17, no ratification/accession recorded.",
+          "url": "https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3",
+          "type": "primary_treaty_depositary_record",
+          "publication_date": "2026-10-19",
+          "accessed_at": "2026-11-30",
+          "note": "Depositary status source; corroborates the 2025 report's statement that Georgia was not a Party. The sixth-cycle-labelled submission is treated as voluntary non-Party reporting."
         }
       ],
       "methodology": {
