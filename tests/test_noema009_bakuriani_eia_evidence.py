@@ -75,6 +75,12 @@ class BakurianiEiaEvidenceTests(unittest.TestCase):
         progress = self.record["project_scope_reconciliation"]["construction_progress"]
         self.assertEqual(progress["reported_completion_percent"], 43)
         self.assertEqual(progress["reported_sewerage_network_km_arranged"], 17.3)
+        self.assertEqual(set(progress["source_ids"]), {
+            "UWSCG-2026-07-22-FIRST-ZONE", "MOI-2026-07-22-FIRST-ZONE-NETWORKS"
+        })
+        self.assertIn("Ministry of Infrastructure", " ".join(
+            x["publisher"] for x in self.record["project_scope_reconciliation"]["sources"]
+        ))
         self.assertEqual(progress["scope_equivalence_to_2026_eia"], "not_established")
         self.assertEqual(progress["as_built_certificate_access"], "not_inspected")
 
