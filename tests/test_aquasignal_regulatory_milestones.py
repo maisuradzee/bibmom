@@ -32,7 +32,7 @@ class AquaSignalRegulatoryMilestoneTests(unittest.TestCase):
 
     def test_2027_article_37_obligations_are_future_due_not_overdue(self):
         future = [item for item in self.record["milestones"] if item["status"] == "future_due"]
-        self.assertGreaterEqual(len(future), 5)
+        self.assertGreaterEqual(len(future), 10)
         self.assertTrue(all(item["deadline"] == "2027-09-01" for item in future))
         self.assertTrue(all("2027-09-01" in item["status_evidence"] or "not verified" in item["status_evidence"] for item in future))
 
