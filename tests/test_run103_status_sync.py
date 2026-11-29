@@ -28,13 +28,15 @@ class Run103StatusSyncTests(unittest.TestCase):
         self.assertIn("Run102 archive", readme)
         self.assertIn("Run102 archive", status)
 
-    def test_five_streams_and_sixty_preliminary_records(self):
+    def test_five_streams_and_append_only_preliminary_catalogue(self):
         self.assertEqual(len(self.portfolio["streams"]), 5)
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 60)
-        self.assertEqual(sum(x["status"] == "preliminary" for x in records), 60)
+        self.assertGreaterEqual(len(records), 61)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in records), len(records))
         self.assertEqual(sum(x["status"] == "published" for x in records), 0)
-        self.assertEqual(next(x for x in records if x["id"] == "NOEMA-2026-070")["status"], "preliminary")
+        by_id = {x["id"]: x for x in records}
+        self.assertEqual(by_id["NOEMA-2026-070"]["status"], "preliminary")
+        self.assertEqual(by_id["NOEMA-2026-071"]["status"], "preliminary")
 
     def test_jmp_sanitation_trend_is_reproduced_without_causal_attribution(self):
         result = analyze_series(self.trend["series"][0])
