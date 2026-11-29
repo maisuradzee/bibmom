@@ -50,7 +50,8 @@
     "nea_notice": "inspected",
     "portal_procedure_metadata": "inspected",
     "active_eia_report_payload": "not_extracted_from_portal_text_view",
-    "reason_for_2024_termination": "not_found_in_inspected_record"
+    "reason_for_2024_termination": "not_established_from_metadata",
+    "linked_documents_content": "not_extracted_from_portal_text_view"
   },
   "review_matrix": [
     {
@@ -148,12 +149,13 @@
   "findings": [
     "The NEA notice identifies the applicant, project type and two project locations.",
     "The portal lists a 2026-11-19 active EIA procedure and prior procedure statuses dated 2023-07-11, 2023-10-25 and 2024-09-30.",
-    "The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive."
+    "The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive.",
+    "The portal related-documents table lists a deficiency letter no. 2939 registered on 2024-09-30, the same date as the terminated EIA procedure; the letter content was not extracted and causality is unverified."
   ],
   "non_findings": [
     "No current sewage discharge, contamination event or local health impact is established by the reviewed notice or portal metadata.",
     "No design capacity, treatment process, receiving-water baseline, discharge point, effluent limit or sludge route was verified.",
-    "The reason for the 2024 EIA procedure termination is not stated in the inspected portal record.",
+    "The portal lists deficiency letter no. 2939 on the same date as the 2024 EIA termination, but the document body was not extracted and a causal relationship is not established.",
     "No approval, construction completion or operational performance is established."
   ],
   "evidence_status": {
@@ -169,10 +171,12 @@
       "chronology_and_deadline_ordering_from_frozen_official_metadata"
     ],
     "inference": [
-      "public_review_window_creates_a_time_bound_accountability_opportunity"
+      "public_review_window_creates_a_time_bound_accountability_opportunity",
+      "The same-date deficiency-letter metadata makes document no. 2939 a priority for retrieval; it does not prove that the letter caused the EIA termination."
     ],
     "hypothesis": [
-      "seasonal_flow_and_pollutant_load_variation_should_be_checked_against_local_data"
+      "seasonal_flow_and_pollutant_load_variation_should_be_checked_against_local_data",
+      "Document no. 2939 may explain or relate to the 2024 EIA status change; this remains untested until the letter is read."
     ],
     "untested_ideas": [
       "EIA_to_operations_evidence_ledger"
@@ -183,5 +187,47 @@
     "contains_private_coordinates": false,
     "contains_nonpublic_documents": false,
     "raw_household_or_operator_records": false
-  }
+  },
+  "related_documents": [
+    {
+      "procedure": "scoping",
+      "document_number": "21/5320",
+      "category": "Letter on termination of administrative proceedings",
+      "registered_date": "2023-07-07",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    },
+    {
+      "procedure": "scoping",
+      "document_number": "-",
+      "category": "Public hearing notice",
+      "registered_date": "2023-09-04",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    },
+    {
+      "procedure": "scoping",
+      "document_number": "584/ს",
+      "category": "Scoping conclusion",
+      "registered_date": "2023-10-24",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "document_number": "2939",
+      "category": "Deficiency letter",
+      "registered_date": "2024-09-30",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "unverified_same_date_only"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "document_number": "-",
+      "category": "Public hearing notice",
+      "registered_date": "2026-11-19",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    }
+  ]
 }
