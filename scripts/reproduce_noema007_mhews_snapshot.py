@@ -91,10 +91,18 @@ def reproduce(snapshot: dict[str, Any]) -> dict[str, Any]:
             pillar: round(counts[pillar] * 100 / denominator, 4)
             for pillar in PILLARS
         },
+        "countries_not_reporting_by_pillar": {
+            pillar: denominator - counts[pillar]
+            for pillar in PILLARS
+        },
         "all_four_pillars": {
             "count": all_four,
             "percent": round(all_four * 100 / denominator, 4),
         },
+        "countries_not_reporting_all_four_pillars": denominator - all_four,
+        "countries_not_reporting_all_four_pillars_percent": round((denominator - all_four) * 100 / denominator, 4),
+        "all_four_share_below_half": (all_four * 2) < denominator,
+        "weakest_reported_pillar": min(PILLARS, key=lambda pillar: counts[pillar]),
         "preparedness_average_score_change": {
             "from_year": score["comparison_period_start"],
             "to_year": score["comparison_period_end"],
@@ -102,7 +110,10 @@ def reproduce(snapshot: dict[str, Any]) -> dict[str, Any]:
             "to": end,
             "absolute_change": round(end - start, 4),
         },
-        "interpretation_boundary": snapshot["interpretation_boundary"],
+        "interpretation_boundary": (
+            snapshot["interpretation_boundary"]
+            + " Counts labelled not_reporting indicate missing source-reported capability evidence, not proven absence of capability."
+        ),
     }
 
 

@@ -1,26 +1,36 @@
 {
-  "schema_version": 1,
-  "study_id": "NOEMA-2026-007",
-  "source_url": "https://www.undrr.org/reports/global-status-mhews-2026",
-  "source_accessed_at": "2026-11-26",
-  "denominator_countries": 136,
-  "denominator_definition": "countries reporting MHEWS in the 2026 source snapshot",
-  "pillar_percentages": {
-    "disaster_risk_knowledge": 52.9412,
-    "detection_monitoring_forecasting": 75,
-    "warning_dissemination_communication": 90.4412,
-    "preparedness_to_respond": 81.6176
-  },
   "all_four_pillars": {
     "count": 64,
     "percent": 47.0588
   },
-  "preparedness_average_score_change": {
-    "from_year": 2022,
-    "to_year": 2026,
-    "from": 0.74,
-    "to": 0.7,
-    "absolute_change": -0.04
+  "all_four_share_below_half": true,
+  "countries_not_reporting_all_four_pillars": 72,
+  "countries_not_reporting_all_four_pillars_percent": 52.9412,
+  "countries_not_reporting_by_pillar": {
+    "detection_monitoring_forecasting": 34,
+    "disaster_risk_knowledge": 64,
+    "preparedness_to_respond": 25,
+    "warning_dissemination_communication": 13
   },
-  "interpretation_boundary": "Counts and scores are country-level reported MHEWS capabilities. They are not population coverage, individual alert receipt, comprehension, protective action, or causal impact estimates."
+  "denominator_countries": 136,
+  "denominator_definition": "countries reporting MHEWS in the 2026 source snapshot",
+  "interpretation_boundary": "Counts and scores are country-level reported MHEWS capabilities. They are not population coverage, individual alert receipt, comprehension, protective action, or causal impact estimates. Counts labelled not_reporting indicate missing source-reported capability evidence, not proven absence of capability.",
+  "pillar_percentages": {
+    "detection_monitoring_forecasting": 75,
+    "disaster_risk_knowledge": 52.9412,
+    "preparedness_to_respond": 81.6176,
+    "warning_dissemination_communication": 90.4412
+  },
+  "preparedness_average_score_change": {
+    "absolute_change": -0.04,
+    "from": 0.74,
+    "from_year": 2022,
+    "to": 0.7,
+    "to_year": 2026
+  },
+  "schema_version": 1,
+  "source_accessed_at": "2026-11-29",
+  "source_url": "https://www.undrr.org/reports/global-status-mhews-2026",
+  "study_id": "NOEMA-2026-007",
+  "weakest_reported_pillar": "disaster_risk_knowledge"
 }
