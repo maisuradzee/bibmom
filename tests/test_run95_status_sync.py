@@ -15,6 +15,10 @@ class Run95StatusSyncTests(unittest.TestCase):
         self.assertTrue(status.startswith("# NOEMA Run95"))
         self.assertIn("f881b7f2ef1f2c2e0cce5dd47e0f25a016713375", readme)
         self.assertIn("f881b7f2ef1f2c2e0cce5dd47e0f25a016713375", status)
+        self.assertIn("Merged PR #452", readme)
+        self.assertIn("Merged PR #452", status)
+        self.assertIn("a59be47443f9a88531d441ec1d745590a1a29439", readme)
+        self.assertIn("a59be47443f9a88531d441ec1d745590a1a29439", status)
 
     def test_catalogue_contains_new_preliminary_records(self):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
