@@ -24,6 +24,11 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def git_blob_sha1(data: bytes) -> str:
+    header = f"blob {len(data)}\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
+
+
 def input_sha256(n: int) -> str:
     import struct
     if sys.byteorder != "little":
@@ -159,6 +164,7 @@ def main() -> None:
     before_usec = counter(before, "throttled_usec")
     after_usec = counter(after, "throttled_usec")
     runner_bytes = Path(__file__).read_bytes()
+    runner_blob_sha1 = git_blob_sha1(runner_bytes)
     manifest = {
         "schema_version": 1,
         "study_id": "NOEMA-2026-005",
@@ -206,7 +212,7 @@ def main() -> None:
         },
         "raw_artifact": {"path": raw_path.name, "sha256": sha256_bytes(raw_bytes), "bytes": len(raw_bytes)},
         "source": {"path": "scripts/noema005/run87_openmp.c", "sha256": sha256_bytes(source_bytes), "bytes": len(source_bytes)},
-        "runner": {"path": "scripts/noema005/run87.py", "sha256": sha256_bytes(runner_bytes), "bytes": len(runner_bytes)},
+        "runner": {"path": "scripts/noema005/run87.py", "git_blob_sha1": runner_blob_sha1, "bytes": len(runner_bytes)},
         "limitations": [
             "This is one managed KVM x86-64 container run, not bare-metal or independent-host replication.",
             "The guest-reported CPU model and four-CPU-equivalent quota match the recorded Run82 environment class; this is a repeat, not a different architecture or host.",
