@@ -1,3 +1,22 @@
+## Run101 — 2026-11-30
+
+**AquaSignal / NOEMA-2026-006**
+- UN Treaty Collection read-back: Georgia signed the Protocol on Water and Health on 1999-06-17; no ratification/accession is recorded as of 2026-10-19.
+- The 2025 “6th cycle” summary explicitly says Georgia was not a Party and had not set Protocol targets. It is treated as a voluntary non-Party self-report, not formal Party compliance.
+- The 72 vs 66+8 groundwater count difference remains unresolved; 42 nitrate fieldwork points are not positive detections.
+- Decree 424 and NEA's household-well notice are cross-referenced; mechanically drilled domestic boreholes deeper than 20 m remain a clarification item.
+- The 2027 annual water-monitoring plan submission deadline is 2026-12-01. The 2026-11-30 public-page check did not locate a plan or receipt; no non-submission or breach finding is made.
+
+**INFRA-001**
+- Main SHA at audit: `b045dc3e4832bfb57df80a4371a86c774afaf61b`.
+- Main `protected=false`; required status checks are off; repository rulesets collection is empty.
+- PR #429 is 14 commits ahead / 303 behind, diverged, `mergeable=false`, with zero submitted reviews. It remains open and unmerged.
+
+**NOEMA-005**
+- No new physical CPU benchmark was run in this cycle. Existing frozen-result status was not represented as a new experiment.
+
+Full audit: [docs/run-audits/2026-11-30-run-101.md](run-audits/2026-11-30-run-101.md).
+
 # NOEMA Run100 — Current research and engineering status (2026-11-29)
 
 **Research Main before status sync:** `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
