@@ -1,3 +1,17 @@
+## NOEMA Run88 — global WASH discovery and Run87 CPU-thread repeat (2026-11-29)
+
+- **Feature Main after PRs #415 and #417:** `ee21637c1f79563592ee905498610f017ebffc44`.
+- **NOEMA-005 / PR #415:** native C/OpenMP Run87 used a 256 MiB deterministic cancellation input, four algorithms, 1/2/4 workers and five repetitions/cell. Neumaier serial/tree state was exact in 30/30 runs; naive and Kahan partial sums were exact in 0/30. This is one four-CPU-equivalent KVM run, not physical-host replication or a general speedup result.
+- **Global WASH / NOEMA-2026-009 / PR #417:** added a fifth independent active stream and Preliminary study [NOEMA-2026-049](research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md). WHO/UNICEF, UN SDG 6 and peer-reviewed evidence are recorded with separate periods, populations, units and denominators. No Georgia-specific or causal inference is made.
+- **Portfolio/catalogue:** five active streams; 43 Preliminary / 0 Published. New WASH evidence snapshot/schema and comparability tests are in `data/noema-009/` and `tests/test_noema009_global_wash_evidence.py`.
+- **AquaSignal:** the NEA 2021–2025 RAR access lead remains metadata-only; archive bytes, SHA-256 and data dictionary are still not retrieved. NFA water-only sample denominators remain outstanding.
+- **NOEMA-007:** no new field data this run; MHEWS Appendix C and a privacy-reviewed Georgian warning-to-action pilot remain next.
+- **INFRA-001:** latest read showed Main `protected=false`, 0 rulesets; PR #358 remains Draft (6 commits ahead, 178 behind). Issue #362 received Run88 owner-action update.
+- **Exact-head CI:** PR #415 [#46251242429](https://github.com/maisuradzee/bibmom/actions/runs/46251242429) passed 1,273 tests (1 MPFR skip). PR #417 [#46251786356](https://github.com/maisuradzee/bibmom/actions/runs/46251786356) passed 1,281 tests (1 MPFR skip); WRP cross-format reproduction [#46251786359](https://github.com/maisuradzee/bibmom/actions/runs/46251786359) succeeded.
+- Full audit: [Run88](docs/run-audits/2026-11-29-run-88.md). Post-merge Main and Pages status is recorded in the audit only after the corresponding jobs complete.
+
+## NOEMA Run86 — groundwater evidence and accessible warning-to-action (2026-11-29)
+
 ## NOEMA Run86 — groundwater evidence and accessible warning-to-action (2026-11-29)
 
 - **Final Main after PR #413:** `35b52584a35eeb146b26f032446b8e017fcf8a5e`. PR #413 merged after exact-head Quality CI; post-merge Main Quality CI and GitHub Pages deployment both succeeded.
