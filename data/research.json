@@ -5132,7 +5132,7 @@
       "title": "Cross-run reproducibility audit of hosted ARM64 threaded reduction",
       "date": "2026-11-30",
       "category": "Numerical computing / reproducibility",
-      "summary": "Three hosted ARM64 Run52/Run58/Run89 batches (2,304 measured runs) reproduce Neumaier state-merge exactness at 576/576. Scalar Neumaier and worker-local fsum each match 504/576; naive scalar 0/576. All overall run-level median threaded-to-serial speedups remain below 1.0; one batch's cell-level >1 medians were not repeated. Neumaier-state process-CPU/wall >1.05 occurs in 211/288 free-threaded samples and 0/288 GIL-enabled samples, which does not establish useful wall-time speedup. Run102 adds Git blob SHA-1 pins for all three frozen source-summary JSON files and hardens runner/runtime-cell, per-cell accuracy, CPU/wall-count and cell-median consistency checks; this is provenance/validation work, not a new benchmark run.",
+      "summary": "Three hosted ARM64 Run52/Run58/Run89 batches (2,304 measured runs) reproduce Neumaier state-merge exactness at 576/576. Scalar Neumaier and worker-local fsum each match 504/576; naive scalar 0/576. All overall run-level median threaded-to-serial speedups remain below 1.0; one batch's cell-level >1 medians were not repeated. Neumaier-state process-CPU/wall >1.05 occurs in 211/288 free-threaded samples and 0/288 GIL-enabled samples, which does not establish useful wall-time speedup. Run102 adds Git blob SHA-1 pins for all three frozen source-summary JSON files and hardens runner/runtime-cell, per-cell accuracy, CPU/wall-count and cell-median consistency checks; this is provenance/validation work, not a new benchmark run. Revision 1.1 pins each source summary by Git blob SHA-1 and verifies the four unique runner/runtime cells, per-cell accuracy and CPU/wall denominators, aggregate reconciliation and runner-cell median flags; no new benchmark run is claimed.",
       "file": "research/preprints/NOEMA-2026-067-noema005-arm64-cross-run-reproducibility-2026-11-30.md",
       "status": "preliminary",
       "version": "1.1",
@@ -5182,9 +5182,15 @@
         ],
         "protocol": "Require identical deterministic fixture, worker, layout, partition, method, repetition and timing/memory protocol across all three frozen summaries.",
         "aggregation": "Sum exact-match and measured-run counts; compute min/median/max of the three run-level median speedups; sum Neumaier-state process-CPU/wall ratio counts.",
-        "reproduction": "python scripts/reproduce_noema005_arm64_cross_run.py --check",
+        "reproduction": "python scripts/reproduce_noema005_arm64_cross_run.py --check; python -m unittest discover -s tests -p 'test_noema005_arm64_cross_run_repro.py' -v",
         "execution_boundary": "No benchmark was re-executed in this audit; only frozen summaries were aggregated.",
-        "source_summary_provenance": "Each source summary is now pinned by its Git blob SHA-1 in the frozen cross-run result; the reproducer computes the Git object hash from exact file bytes."
+        "source_summary_provenance": "Each source summary is now pinned by its Git blob SHA-1 in the frozen cross-run result; the reproducer computes the Git object hash from exact file bytes.",
+        "source_summary_git_blob_sha": {
+          "run52": "0212eaaed8cd98bb5fb06073730a3304efb4b5fd",
+          "run58": "34e7ed5ed8bf5e0f3aaa310a7ed81ba69bb224a7",
+          "run89": "df53cc94bea423196453b04ae0c3f783599209eb"
+        },
+        "integrity_checks": "Require the exact four expected runner/runtime cells, consistent GIL metadata, 48 per-cell accuracy/CPU samples per method, 192 aggregate accuracy observations, 96 CPU/wall observations per runtime mode, reconciled all-method counts and a runner-cell median flag derived from per-cell values."
       },
       "limitations": [
         "Three frozen summaries only; not a new benchmark run or raw-sample re-analysis.",
