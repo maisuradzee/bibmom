@@ -97,3 +97,45 @@ An item cannot advance merely because it appears in a proposal. Each transition 
 3. Pasciucco, F., Pecorini, I. & Iannelli, R. (2023). *Science of the Total Environment*, 863, 160841. https://doi.org/10.1016/j.scitotenv.2022.160841
 
 **Publication status:** Preliminary. Independent environmental-engineering and legal review is required before any compliance or impact conclusion.
+
+
+## Run99 addendum — historical design baseline versus 2026 construction and EIA scopes
+
+### Newly inspected official project material
+
+The United Water Supply Company of Georgia's public technical assignment (PDF, issue date not visible in the extracted text) identifies ADB Urban Services Improvement Investment Program MFF Tranche 6 as the financing context for consultancy work. It separates three work packages: (1) Bakuriani sewerage-network rehabilitation/construction and detailed design; (2) feasibility study and DBO tender preparation for a Bakuriani wastewater-treatment plant; and (3) preliminary water-supply and wastewater design for Didi Mitarbi. The document describes itself as a feasibility/design/tender scope, not a current as-built or operating report.
+
+Its historical baseline says Bakuriani had a 21 km sewer network; the old treatment plant dated from the 1970s and was nonfunctional; Didi Mitarbi had no centralized sewerage; and some main collectors were described as being in poor condition, with ceramic and asbestos materials reported. The issue date is not visible in the inspected text. These statements are therefore retained as historical design-baseline evidence only, not as verified 2026 asset conditions. The source's climate paragraph contains an apparent temperature-text anomaly, so no August temperature value is reused.
+
+A separate official UWSCG update dated 22 July 2026 reports 43% progress for the Bakuriani first-zone water-supply and sewerage works, with 19.3 km of water-supply and 17.3 km of sewerage network arranged, and a project budget above GEL 50.6 million. This is a company progress statement, not an as-built certificate or commissioning record. The exact relationship between this first-zone package and the active 19 November 2026 EIA procedure has not been established. The two descriptions must not be silently merged or treated as proof of either a permitting defect or full EIA coverage.
+
+The Environmental Information and Education Centre's archive also records a scoping-stage public-hearing notice published 4 September 2023, with a hearing on 22 September 2023 and written comments accepted through 25 September 2023. The scoping report body was not extracted. Continuity between that 2023 process, the 2024 terminated EIA row and the 2026 active EIA procedure remains unverified.
+
+### Peer-reviewed seasonal-load context
+
+Pilz et al. (2024) studied the Montafon WWTP in Austria using a dynamic simulation calibrated against full-scale operating data from three winter-tourism seasons. The paper reports short-term COD and nitrogen load increases by factors of 4–5, combined with wastewater temperatures below 12°C, as a treatment challenge. This is relevant to the questions that should be asked of a mountain-resort EIA: peak-hour/peak-day flows, event-scale COD and NH4-N loads, low-temperature nitrification capacity, energy and sludge controls. It is not a Bakuriani measurement, and neither its load factor nor its operating setpoints may be transferred to Georgia without local time-series and process-design evidence.
+
+### Run99 evidence classification
+
+- **FACT:** the public UWSCG technical assignment separates Bakuriani sewer-network design, Bakuriani WWTP DBO procurement preparation and Didi Mitarbi preliminary water/wastewater design; it contains the historical baseline described above, with no visible issue date in the inspected text.
+- **FACT:** UWSCG's 22 July 2026 first-zone update reports 43% progress and 17.3 km sewerage network arranged (plus 19.3 km water-supply network); this is a progress statement, not verified commissioning.
+- **FACT:** the EIEC archive records the 2023 scoping hearing and written-comment dates.
+- **REPRODUCED RESULT:** the added JSON snapshot and closed schema preserve these four source records and their date/scope caveats; unit tests reject any attempt to equate first-zone progress with the 2026 EIA boundary.
+- **INFERENCE:** a project-scope reconciliation is necessary across the historic technical assignment, 2023 scoping, 2024 terminated procedure, 2026 first-zone construction update and 2026 active EIA. This is an evidence gap, not a finding of unlawful work.
+- **HYPOTHESIS:** if Bakuriani experiences similar short-duration winter peaks and low wastewater temperatures, nitrification capacity may be challenged; local hourly/daily flow, COD, NH4-N and temperature data are required to test it.
+- **UNTESTED IDEA:** a scope-to-permit-to-as-built-to-commissioning ledger that links each asset segment to its EIA decision, design version, construction evidence and operational verification.
+
+### Public-hearing review questions
+
+Before the 29 December 2026 hearing, the most decision-relevant questions are: (1) which chainages and assets in the 17.3 km first-zone progress statement fall within the active EIA boundary; (2) which EIA decision/permit covers each work package; (3) how the 2023 scoping and 2024 termination relate to the current EIA; (4) whether 43% and the network lengths represent planned, installed, tested or accepted as-built quantities; (5) what average, peak-day and peak-hour flows and seasonal population equivalents underpin design; (6) what local low-temperature and COD/NH4-N series support nitrification assumptions; (7) which receiving-water body, discharge point, low-flow assumptions and limits apply; and (8) how overflow, snowmelt ingress, sludge, screenings and historically reported asbestos-containing assets are managed.
+
+No EIA report, permit, as-built certificate, discharge measurement, receiving-water sample or local seasonal influent series was obtained in Run99. No pollution, compliance, approval or health-impact conclusion is made.
+
+### Additional sources
+
+- United Water Supply Company of Georgia. *Technical assignment: Bakuriani and Didi Mitarbi water and wastewater feasibility studies and designs* (issue date not visible in inspected text). https://water.gov.ge/public/images/news/pdf/9884.pdf
+- United Water Supply Company of Georgia. *Bakuriani first-zone water-supply and sewerage construction progress*, 22 July 2026. https://www.water.gov.ge/news/full/9994
+- Ministry of Infrastructure of Georgia. *Bakuriani first-zone water-supply and sewerage construction: network lengths and progress*, 22 July 2026. https://www.moi.gov.ge/ka/press-center/siakhleebi-ghonisdziebebi/revaz-sokhadze-bakurianshi-tsqalmomaragebisa-da-tsqalarinebis-pirveli-zonis-mimdinare-samsheneblo-samushaoebsats-gaetsno
+- Environmental Information and Education Centre. *Bakuriani/Didi Mitarbi scoping public-hearing archive*, 4 September 2023. https://eiec.gov.ge/En/PublicHearings/2325
+- National Environmental Agency. *Bakuriani/Didi Mitarbi EIA public-hearing notice*, 19 November 2026. https://nea.gov.ge/ge/GZSH/7188
+- Pilz, F., Svardal, K., Kreuzinger, N. & Krampe, J. (2024). “Model-based dynamic simulation study to boost the WWTP performance in winter tourism regions.” *Journal of Water Process Engineering*, 61, 105266. https://doi.org/10.1016/j.jwpe.2024.105266 (open access, CC BY).

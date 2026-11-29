@@ -62,6 +62,48 @@ class BakurianiEiaEvidenceTests(unittest.TestCase):
         })
         self.assertTrue(all(x["status"] in {"not_assessed", "documented_in_notice"} for x in self.record["review_matrix"]))
 
+    def test_historical_technical_assignment_is_not_current_asset_verification(self):
+        scope = self.record["project_scope_reconciliation"]["technical_assignment"]
+        baseline = scope["historical_baseline"]
+        self.assertEqual(scope["publication_date_status"], "not_visible_in_inspected_text")
+        self.assertEqual(baseline["bakuriani_sewer_network_km"], 21)
+        self.assertEqual(baseline["bakuriani_wwtp_status_in_document"], "nonfunctional")
+        self.assertIs(baseline["didi_mitarbi_centralized_sewerage_in_document"], False)
+        self.assertEqual(baseline["baseline_time_status"], "historical_assignment_issue_date_not_visible")
+
+    def test_2026_construction_progress_is_not_equated_with_eia_scope(self):
+        progress = self.record["project_scope_reconciliation"]["construction_progress"]
+        self.assertEqual(progress["reported_completion_percent"], 43)
+        self.assertEqual(progress["reported_sewerage_network_km_arranged"], 17.3)
+        self.assertEqual(set(progress["source_ids"]), {
+            "UWSCG-2026-07-22-FIRST-ZONE", "MOI-2026-07-22-FIRST-ZONE-NETWORKS"
+        })
+        self.assertIn("Ministry of Infrastructure", " ".join(
+            x["publisher"] for x in self.record["project_scope_reconciliation"]["sources"]
+        ))
+        self.assertEqual(progress["scope_equivalence_to_2026_eia"], "not_established")
+        self.assertEqual(progress["as_built_certificate_access"], "not_inspected")
+
+    def test_2023_scoping_process_continuity_is_not_assumed(self):
+        prior = self.record["project_scope_reconciliation"]["prior_public_participation"]
+        self.assertEqual(prior["hearing_date"], "2023-09-22")
+        self.assertEqual(prior["written_comments_deadline"], "2023-09-25")
+        self.assertEqual(prior["continuity_with_2026_eia_scope"], "not_established")
+        self.assertEqual(prior["scoping_report_body_access"], "not_extracted")
+
+    def test_winter_tourism_load_study_is_context_not_local_evidence(self):
+        seasonal = self.record["project_scope_reconciliation"]["seasonal_load_context"]
+        self.assertEqual(seasonal["reported_short_term_cod_and_n_load_factor_range"], [4, 5])
+        self.assertEqual(seasonal["reported_low_wastewater_temperature_threshold_c"], 12)
+        self.assertEqual(seasonal["study_location"], "Montafon, Austria")
+        self.assertEqual(seasonal["transfer_to_bakuriani"], "not_established")
+        self.assertGreaterEqual(len(seasonal["required_local_data"]), 5)
+
+    def test_scope_reconciliation_questions_cover_permits_and_operations(self):
+        questions = " ".join(self.record["project_scope_reconciliation"]["review_questions"]).lower()
+        for term in ("chainages", "permit", "as-built", "nitrification", "receiving-water"):
+            self.assertIn(term, questions)
+
     def test_evidence_classes_are_separate(self):
         evidence = self.record["evidence_status"]
         self.assertEqual(set(evidence), {"facts", "reproduced_result", "inference", "hypothesis", "untested_ideas"})

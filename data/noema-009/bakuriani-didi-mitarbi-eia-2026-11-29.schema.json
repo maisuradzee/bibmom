@@ -22,7 +22,8 @@
     "non_findings",
     "evidence_status",
     "privacy",
-    "related_documents"
+    "related_documents",
+    "project_scope_reconciliation"
   ],
   "properties": {
     "schema_version": {
@@ -332,6 +333,314 @@
               "not_assessed",
               "unverified_same_date_only"
             ]
+          }
+        }
+      }
+    },
+    "project_scope_reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_assignment",
+        "construction_progress",
+        "prior_public_participation",
+        "seasonal_load_context",
+        "review_questions",
+        "sources"
+      ],
+      "properties": {
+        "technical_assignment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "source_title",
+            "publication_date_status",
+            "funding_context",
+            "planned_scope",
+            "historical_baseline"
+          ],
+          "properties": {
+            "source_id": {
+              "const": "UWSCG-ADB-TOR-9884"
+            },
+            "source_title": {
+              "type": "string"
+            },
+            "publication_date_status": {
+              "const": "not_visible_in_inspected_text"
+            },
+            "funding_context": {
+              "type": "string"
+            },
+            "planned_scope": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "scope",
+                  "status"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "const": "historical_design_scope"
+                  }
+                }
+              }
+            },
+            "historical_baseline": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bakuriani_sewer_network_km",
+                "bakuriani_main_collectors_condition",
+                "bakuriani_wwtp_built_period",
+                "bakuriani_wwtp_status_in_document",
+                "didi_mitarbi_centralized_sewerage_in_document",
+                "collector_materials_reported",
+                "baseline_time_status",
+                "note"
+              ],
+              "properties": {
+                "bakuriani_sewer_network_km": {
+                  "const": 21
+                },
+                "bakuriani_main_collectors_condition": {
+                  "const": "reported_poor_in_historical_assignment"
+                },
+                "bakuriani_wwtp_built_period": {
+                  "const": "1970s"
+                },
+                "bakuriani_wwtp_status_in_document": {
+                  "const": "nonfunctional"
+                },
+                "didi_mitarbi_centralized_sewerage_in_document": {
+                  "const": false
+                },
+                "collector_materials_reported": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "ceramic",
+                      "asbestos"
+                    ]
+                  }
+                },
+                "baseline_time_status": {
+                  "const": "historical_assignment_issue_date_not_visible"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "construction_progress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_ids",
+            "observed_date",
+            "project_package",
+            "reported_completion_percent",
+            "reported_water_supply_network_km_arranged",
+            "reported_sewerage_network_km_arranged",
+            "reported_budget_gel",
+            "as_built_certificate_access",
+            "scope_equivalence_to_2026_eia",
+            "evidence_boundary"
+          ],
+          "properties": {
+            "observed_date": {
+              "const": "2026-07-22"
+            },
+            "project_package": {
+              "type": "string"
+            },
+            "reported_completion_percent": {
+              "const": 43
+            },
+            "reported_water_supply_network_km_arranged": {
+              "const": 19.3
+            },
+            "reported_sewerage_network_km_arranged": {
+              "const": 17.3
+            },
+            "reported_budget_gel": {
+              "const": 50600000
+            },
+            "as_built_certificate_access": {
+              "const": "not_inspected"
+            },
+            "scope_equivalence_to_2026_eia": {
+              "const": "not_established"
+            },
+            "evidence_boundary": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "UWSCG-2026-07-22-FIRST-ZONE",
+                  "MOI-2026-07-22-FIRST-ZONE-NETWORKS"
+                ]
+              }
+            }
+          }
+        },
+        "prior_public_participation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "notice_publication_date",
+            "hearing_date",
+            "written_comments_deadline",
+            "scoping_report_body_access",
+            "continuity_with_2026_eia_scope",
+            "evidence_boundary"
+          ],
+          "properties": {
+            "source_id": {
+              "const": "EIEC-2023-09-04-SCOPING"
+            },
+            "notice_publication_date": {
+              "const": "2023-09-04"
+            },
+            "hearing_date": {
+              "const": "2023-09-22"
+            },
+            "written_comments_deadline": {
+              "const": "2023-09-25"
+            },
+            "scoping_report_body_access": {
+              "const": "not_extracted"
+            },
+            "continuity_with_2026_eia_scope": {
+              "const": "not_established"
+            },
+            "evidence_boundary": {
+              "type": "string"
+            }
+          }
+        },
+        "seasonal_load_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "study_location",
+            "reported_short_term_cod_and_n_load_factor_range",
+            "reported_low_wastewater_temperature_threshold_c",
+            "study_type",
+            "transfer_to_bakuriani",
+            "required_local_data"
+          ],
+          "properties": {
+            "source_id": {
+              "const": "PILZ-2024-WWTP-WINTER-TOURISM"
+            },
+            "study_location": {
+              "const": "Montafon, Austria"
+            },
+            "reported_short_term_cod_and_n_load_factor_range": {
+              "const": [
+                4,
+                5
+              ]
+            },
+            "reported_low_wastewater_temperature_threshold_c": {
+              "const": 12
+            },
+            "study_type": {
+              "type": "string"
+            },
+            "transfer_to_bakuriani": {
+              "const": "not_established"
+            },
+            "required_local_data": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review_questions": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "publisher",
+              "publication_date",
+              "url",
+              "type",
+              "accessed_at",
+              "note"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "publisher": {
+                "type": "string"
+              },
+              "publication_date": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "type": {
+                "enum": [
+                  "primary_official_document",
+                  "primary_official_progress_notice",
+                  "primary_official_public_participation_notice",
+                  "primary_official_public_hearing_notice",
+                  "peer_reviewed_open_access_article"
+                ]
+              },
+              "accessed_at": {
+                "const": "2026-11-29"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
           }
         }
       }

@@ -3791,7 +3791,10 @@
         "Run93 no-update review: preserve 2023 reporting period and four 6.5.2 criteria; do not recalculate a current percentage from the MoU alone.",
         "Run98 (2026-11-29): add the Bakuriani/Didi Mitarbi wastewater EIA procedure chronology and public-review window. Preserve the 2023-07-11, 2023-10-25, 2024-09-30 and 2026-11-19 events as separate portal rows; do not infer the reason for termination or treat an active EIA as an approval.",
         "Run98: create a metadata-only EIA-to-operations evidence ladder and review matrix for design flow/load, collection coverage, treatment process, receiving water, monitoring, sludge, climate resilience, alternatives and public participation. The current EIA report was not extracted; no local discharge or pollution result is claimed.",
-        "Run98 source refinement: the official portal's related-documents table lists a 2023-07-07 termination letter no. 21/5320, a 2023-09-04 scoping notice, a 2023-10-24 scoping conclusion no. 584/ს, a 2024-09-30 deficiency letter no. 2939, and a 2026-11-19 EIA notice. The 2024 deficiency letter shares the status date of the terminated EIA procedure; its body was not extracted, so causality is unverified."
+        "Run98 source refinement: the official portal's related-documents table lists a 2023-07-07 termination letter no. 21/5320, a 2023-09-04 scoping notice, a 2023-10-24 scoping conclusion no. 584/ს, a 2024-09-30 deficiency letter no. 2939, and a 2026-11-19 EIA notice. The 2024 deficiency letter shares the status date of the terminated EIA procedure; its body was not extracted, so causality is unverified.",
+        "Run99 (2026-11-29): reconcile the undated UWSCG/ADB technical assignment's historical Bakuriani/Didi Mitarbi design scope with the 2023 scoping hearing, the 2026-07-22 first-zone construction progress statement and the 2026 active EIA. Preserve 43%, 19.3 km water-supply and 17.3 km sewerage as company-reported progress only; do not equate them with as-built acceptance, commissioning or EIA scope.",
+        "Run99: use Pilz et al. (2024) winter-tourism WWTP evidence (Montafon, Austria: reported 4–5x short-term COD/N load peaks below 12°C) only to formulate local EIA questions; require Bakuriani hourly/daily flow, COD, NH4-N and temperature series before any local load or nitrification conclusion.",
+        "Run99: add a scope-to-permit-to-as-built-to-commissioning evidence contract and public-hearing questions for 2026-12-29; preserve unknown scope equivalence and the issue-date limitation of the historical technical assignment."
       ],
       "sources": [
         {
@@ -4000,6 +4003,51 @@
           "type": "peer_reviewed_journal_article",
           "accessed_at": "2026-11-29",
           "note": "External context only: seasonal loading and environmental impacts in three Italian tourist-area plants; no direct transfer to Georgia."
+        },
+        {
+          "title": "Technical assignment: Bakuriani and Didi Mitarbi water and wastewater feasibility studies and designs",
+          "publisher": "United Water Supply Company of Georgia",
+          "publication_date": "undated",
+          "url": "https://water.gov.ge/public/images/news/pdf/9884.pdf",
+          "type": "primary_official_document",
+          "accessed_at": "2026-11-29",
+          "note": "ADB MFF Tranche 6 consultancy scope; historical 21 km Bakuriani sewer network, nonfunctional 1970s plant and no centralized Didi Mitarbi sewerage are source-reported historical baseline only."
+        },
+        {
+          "title": "Bakuriani first-zone water-supply and sewerage construction progress",
+          "publisher": "United Water Supply Company of Georgia",
+          "publication_date": "2026-07-22",
+          "url": "https://www.water.gov.ge/news/full/9994",
+          "type": "primary_official_progress_notice",
+          "accessed_at": "2026-11-29",
+          "note": "Reports 43% first-zone progress and a budget above GEL 50.6 million; the 19.3 km water-supply and 17.3 km sewerage quantities are attributed to the Ministry of Infrastructure notice."
+        },
+        {
+          "title": "Bakuriani/Didi Mitarbi scoping public-hearing archive",
+          "publisher": "Environmental Information and Education Centre",
+          "publication_date": "2023-09-04",
+          "url": "https://eiec.gov.ge/En/PublicHearings/2325",
+          "type": "primary_official_public_participation_notice",
+          "accessed_at": "2026-11-29",
+          "note": "Records 2023-09-22 hearing and 2023-09-25 written-comment deadline; scoping report body not extracted and continuity with 2026 EIA not established."
+        },
+        {
+          "title": "Model-based dynamic simulation study to boost the WWTP performance in winter tourism regions",
+          "publisher": "Journal of Water Process Engineering",
+          "publication_date": "2024-04-15",
+          "url": "https://doi.org/10.1016/j.jwpe.2024.105266",
+          "type": "peer_reviewed_open_access_article",
+          "accessed_at": "2026-11-29",
+          "note": "Montafon, Austria: 4–5x short-term COD/N peaks and wastewater temperature below 12°C; context only, not a Bakuriani result."
+        },
+        {
+          "title": "Bakuriani first-zone water-supply and sewerage construction: network lengths and progress",
+          "publisher": "Ministry of Infrastructure of Georgia",
+          "publication_date": "2026-07-22",
+          "url": "https://www.moi.gov.ge/ka/press-center/siakhleebi-ghonisdziebebi/revaz-sokhadze-bakurianshi-tsqalmomaragebisa-da-tsqalarinebis-pirveli-zonis-mimdinare-samsheneblo-samushaoebsats-gaetsno",
+          "type": "primary_official_progress_notice",
+          "accessed_at": "2026-11-29",
+          "note": "Reports 19.3 km water-supply and 17.3 km sewerage network arranged; not as-built acceptance or commissioning evidence."
         }
       ],
       "data_needs": [
@@ -4061,7 +4109,7 @@
       ],
       "status": "active",
       "status_detail": "Run89 (2026-11-29): added a denominator-aware extraction of the WHO/UNICEF GLAAS 2024/2025 report. The cycle includes 105 countries/territories, including Georgia, and reports 62% global-population coverage; not every participant answered every question. Selected reported indicators include 75% (76/101) with defined national WASH monitoring indicators, 61% (46/76) with a regular monitoring/review process, 84% (65/77) with subnational data consolidated nationally, 21% (21/102) reporting urban drinking-water surveillance at 95–100% of required frequency, 43% (40/94) with public urban drinking-water quality reports, and 61% (57/94) reporting full regulatory enforcement of non-compliance action. Question denominators differ; these are not a single funnel or population outcomes. Georgia participation is recorded, but no Georgian response values were extracted. A metadata-only snapshot/schema/validator was added; raw country data were not downloaded and underlying WHO data reuse terms remain unconfirmed. Run89 (2026-11-29): the live UN-Water SDG 6.3.2 portal table reports 56% global monitored water bodies with good ambient quality in 2023 and 123 countries/areas reporting in the rolling last-five-years window. Its Georgia row shows overall=92 and groundwater=92, with river/open-water cells blank and no visible numerator/denominator/site count. This is direct source-reported ambient-water evidence only; no drinking-water potability or household exposure inference is made. JMP and SDG6 API documentation and endpoint parameters were reviewed, but live API payloads timed out/DNS failed and no response hash is claimed. The 56%/123 portal snapshot is kept separate from the UN report's 'around half'/124 fixed 2017-2023 reporting values. Run89 source-page detail: the World 2023 6.3.2 row lists rivers=49.7, open water bodies=52.2 and groundwater=79.9; the reporting set covers 80% of world population, 88% of economy and 81% of land area. These are separate monitoring-component and reporting-coverage measures, not drinking-water service outcomes. The JMP OpenAPI document shows country/year/residence/service filters and JSON/CSV responses but declares no security scheme; actual authentication behavior remains unverified. Run90 (2026-11-29): the Georgia SDG6 page displays 71% safely managed drinking-water services (2024), 63% safely managed sanitation (2024), 50% safely treated domestic wastewater flow (2024), 92% monitored water bodies with good ambient quality (2023), and 0% transboundary basin area covered by an operational cooperation arrangement (2023). These are five distinct indicators; no composite, subtraction, causal inference or subnational ranking is made. Exact denominators, raw source bytes and uncertainty intervals were not retrieved. Run90 source-page detail: the portal reports generated domestic wastewater flow by source as 68% sewers, 4.1% septic tanks and 28% other sanitation facilities. These are flow shares, not household shares or source-specific treatment rates; the displayed sum is 100.1% due rounding and is preserved. The separate source-specific delivered/safely-treated chart values were not extracted. Run93: no new denominator-level WASH data or fourth-cycle SDG 6.5.2 country submission was obtained; 2023 values remain historical and the 2025 MoU alone does not support a new percentage. Run94 (2026-11-29): no authenticated fourth-cycle Georgia SDG 6.5.2 submission or basin-area table was obtained. The 2023 0% value remains a historical baseline; the 2025 Khrami-Debeda MoU and 2026 implementation evidence do not justify a new percentage. The four operational criteria remain individually unverified. Run98 adds the Bakuriani/Didi Mitarbi active EIA chronology and public participation dates; the technical report remains unreviewed and no local impact finding is made. Run98 portal refinement: associated-document metadata lists 2024 deficiency letter no. 2939 and 2023 letter no. 21/5320; neither document body was extracted, and no causal claim is made. Run98 PR #460 merged at e41257fb75869fe30273071e03c81d538b9e8cb1 after exact-head Quality CI #4053 and WRP reproduction #161 succeeded. The NEA portal also lists deficiency letter 2939 (same date as the 2024 EIA termination) and 2023 letter 21/5320; linked bodies remain unextracted and causality is unverified.",
-      "next_step": "Retrieve deficiency letter no. 2939 and 2023 letter no. 21/5320 first; then obtain the complete 2026 EIA report, non-technical summary, maps and annexes. Review design flows, seasonal loads, receiving water, discharge limits, monitoring, sludge and climate resilience before the 2026-12-29 hearing; capture hearing minutes, comment responses and final decision. Continue the separate Georgia 6.5.2 fourth-round report and basin-area denominator request.",
+      "next_step": "Obtain the current EIA report, 2023 scoping report and 2024 deficiency letter with versioned files and SHA-256; reconcile the first-zone chainages and permit/EIA boundaries before the 29 December 2026 hearing, then request local seasonal flow, COD, NH4-N and wastewater-temperature series.",
       "success_metrics": [
         "Every indicator has a source, release date, reference period, unit, population scope, denominator definition and estimation method.",
         "No comparison or aggregation is permitted across incompatible years, populations, units, indicator definitions or denominator bases.",
