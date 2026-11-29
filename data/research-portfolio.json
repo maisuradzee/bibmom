@@ -3209,7 +3209,8 @@
         "Run 76 (2026-11-29): PR #358 remains Draft with no submitted reviews. Current Main comparison: 6 commits ahead / 49 behind (merge base 4c220f4208aa43a8075523476a9bc9d185cd2b51). Issue #362 remains open. Repository rulesets were last observed empty and the classic branch-protection detail API returned 403 to the integration; no protection change or owner-level permission is claimed. Do not merge PR #358 as-is.",
         "Run78 (2026-11-29): re-read repository rulesets and classic branch-protection endpoints. Rulesets collection returned an empty array; the classic branch-protection endpoint returned HTTP 403 to the connected integration. The 403 is an access limitation, not proof of the classic protection state.",
         "Run79 (2026-11-29): repository rulesets endpoint returned an empty collection; classic branch-protection detail remained HTTP 403 to the connected integration. PR #358 remains Draft/open on old base 4c220f4208aa43a8075523476a9bc9d185cd2b51 and was not rebased or merged. Issue #362 received a fresh owner-action comment.",
-        "Compare PR #429 exact base/head with current Main; inspect mergeability and submitted review list; record owner/security blockers without attempting restore."
+        "Compare PR #429 exact base/head with current Main; inspect mergeability and submitted review list; record owner/security blockers without attempting restore.",
+        "Run95 (2026-11-29): re-compared PR #429 against post-PR450 Main 86fabf40ce8d17161c476ed9183d23a770901bb5; PR branch remains 14 commits ahead and 143 behind, merge base 50aac5e905fcf09b13c433acd82824d56c5d9231. Main API reports protected=false and repository rulesets are empty. No rebase or merge attempted; independent security review and owner action remain required."
       ],
       "sources": [
         {
@@ -3587,6 +3588,15 @@
           "type": "repository-change-record",
           "accessed_at": "2026-11-29",
           "note": "14 commits ahead, 81 behind current Main; mergeable=false; zero submitted reviews at Run93."
+        },
+        {
+          "title": "PR #429 comparison against Main after PR #450",
+          "publisher": "GitHub repository metadata",
+          "publication_date": "2026-11-29",
+          "url": "https://github.com/maisuradzee/bibmom/pull/429",
+          "type": "repository-governance-audit",
+          "accessed_at": "2026-11-29",
+          "note": "Compared against Main 86fabf40ce8d17161c476ed9183d23a770901bb5: 14 commits ahead, 143 commits behind, merge base 50aac5e905fcf09b13c433acd82824d56c5d9231; Main reports protected=false and rulesets empty."
         }
       ],
       "data_needs": [
