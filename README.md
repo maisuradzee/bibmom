@@ -1,3 +1,14 @@
+## NOEMA Run82–83 — 2026-11-29
+
+- **Feature Main after Run83:** `c902b52fbbb777c3d1cbefe2632e9f4b0b933e9b`.
+- **Run82 / NOEMA-005:** PR [#402](https://github.com/maisuradzee/bibmom/pull/402) merged. Native C/OpenMP 256 MiB cancellation scan: 60 measured rows across 12 cells; full-state Neumaier serial/tree were exact in 30/30 runs, while naive and Kahan partial sums were exact in 0/30. Four workers ran under a four-CPU-equivalent KVM quota. Effective scan throughput is bytes/wall-time, not DRAM bandwidth. An unsupported last-level-cache comparison was removed because cache size was not recorded.
+- **Run83 / NOEMA-007:** PR [#403](https://github.com/maisuradzee/bibmom/pull/403) merged. Added a fail-closed metadata bridge between UNDRR/WMO MHEWS 2026 country-capability counts and LRF WRP 2026 respondent-level warning-action aggregates. The current pair is blocked; no cross-source correlation or causal claim is made. Added Preliminary [NOEMA-2026-044](research/preprints/NOEMA-2026-044-mhews-wrp-cross-level-evidence-bridge-2026-11-29.md).
+- **Portfolio:** four active streams; 38 Preliminary records; 0 Published.
+- **AquaSignal:** no authorized NEA RAR or NFA XLSX payload was retrieved. The recorded 2027 monitoring-plan submission deadline is 2026-12-01 and had not passed on this review date.
+- **Governance:** Main remains `protected=false`, repository rulesets count 0, 39 open PRs; PR #358 remains Draft on stale base SHA `4c220f4208aa43a8075523476a9bc9d185cd2b51`. Issue #362 received a Run83 post-merge re-check.
+- **Validation:** PR #402 and #403 exact-head Quality CI passed. Final Main Quality CI [#46237434786](https://github.com/maisuradzee/bibmom/actions/runs/46237434786) and Pages deploy [#46237434808](https://github.com/maisuradzee/bibmom/actions/runs/46237434808) succeeded. Site build generated 38 Preliminary HTML pages and 0 Published pages.
+- Full audit: [Run83](docs/run-audits/2026-11-29-run-83.md).
+
 ## NOEMA Run81 — 2026-11-29
 
 - **Feature Main before status synchronization:** `ffb730500056353c71c9f82f11a38f3db1df54c4`.
