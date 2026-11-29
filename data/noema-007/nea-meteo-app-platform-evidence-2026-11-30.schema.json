@@ -1,0 +1,544 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-007 NEA meteo.gov.ge public app evidence snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "parent_stream",
+    "as_of",
+    "app_identity",
+    "nea_announcement",
+    "platform_listings",
+    "agency_privacy_notice",
+    "undp_project_page",
+    "global_context",
+    "derived",
+    "evidence_boundary",
+    "sources",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-073-NEA-METEO-APP-2026-11-30"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-073"
+    },
+    "parent_stream": {
+      "const": "NOEMA-2026-007"
+    },
+    "as_of": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "app_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "official_name",
+        "provider",
+        "other_project_names_reported_by_undp",
+        "relationship_to_undp_project_names",
+        "identity_note"
+      ],
+      "properties": {
+        "official_name": {
+          "const": "meteo.gov.ge"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "other_project_names_reported_by_undp": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "relationship_to_undp_project_names": {
+          "const": "unresolved"
+        },
+        "identity_note": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "nea_announcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publication_date",
+        "statement",
+        "does_not_establish"
+      ],
+      "properties": {
+        "publication_date": {
+          "const": "2026-11-16",
+          "format": "date"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 40
+        },
+        "does_not_establish": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "platform_listings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "google_play",
+        "apple_app_store"
+      ],
+      "properties": {
+        "google_play": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "package_id",
+            "app_name",
+            "developer",
+            "last_updated",
+            "downloads_band",
+            "declared_data_types",
+            "declared_data_shared_with_third_parties",
+            "declared_data_encrypted",
+            "disclosure_origin",
+            "platform_verification",
+            "warning_features_claimed"
+          ],
+          "properties": {
+            "package_id": {
+              "const": "ge.gov.nea.mobileweather"
+            },
+            "app_name": {
+              "const": "meteo.gov.ge"
+            },
+            "developer": {
+              "type": "string"
+            },
+            "last_updated": {
+              "const": "2026-09-17",
+              "format": "date"
+            },
+            "downloads_band": {
+              "const": "1K+"
+            },
+            "declared_data_types": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "enum": [
+                  "location",
+                  "device_or_other_ids"
+                ]
+              }
+            },
+            "declared_data_shared_with_third_parties": {
+              "const": false
+            },
+            "declared_data_encrypted": {
+              "const": false
+            },
+            "disclosure_origin": {
+              "type": "string"
+            },
+            "platform_verification": {
+              "const": false
+            },
+            "warning_features_claimed": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "apple_app_store": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "app_id",
+            "app_name",
+            "provider",
+            "current_listed_version",
+            "current_version_date",
+            "languages",
+            "rating_count",
+            "developer_privacy_declaration",
+            "accessibility_features_status",
+            "disclosure_origin",
+            "platform_verification",
+            "warning_features_claimed"
+          ],
+          "properties": {
+            "app_id": {
+              "const": "6760638680"
+            },
+            "app_name": {
+              "const": "meteo.gov.ge"
+            },
+            "provider": {
+              "type": "string"
+            },
+            "current_listed_version": {
+              "const": "1.1.1"
+            },
+            "current_version_date": {
+              "const": "2026-09-21",
+              "format": "date"
+            },
+            "languages": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "enum": [
+                  "English",
+                  "Georgian"
+                ]
+              }
+            },
+            "rating_count": {
+              "const": 4
+            },
+            "developer_privacy_declaration": {
+              "const": "data_not_collected"
+            },
+            "accessibility_features_status": {
+              "const": "not_indicated"
+            },
+            "disclosure_origin": {
+              "type": "string"
+            },
+            "platform_verification": {
+              "const": false
+            },
+            "warning_features_claimed": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "agency_privacy_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "publication_date",
+        "registration_required",
+        "data_may_be_used",
+        "current_location_requires_user_permission",
+        "explicitly_not_collected",
+        "data_shared_with_advertisers",
+        "access_limited_to_authorized_nea_staff",
+        "retention_statement",
+        "encryption_specifics",
+        "third_party_processor_details",
+        "notice_limit"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publication_date": {
+          "const": "undated"
+        },
+        "registration_required": {
+          "const": false
+        },
+        "data_may_be_used": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "current_location_requires_user_permission": {
+          "const": true
+        },
+        "explicitly_not_collected": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "string"
+          }
+        },
+        "data_shared_with_advertisers": {
+          "const": false
+        },
+        "access_limited_to_authorized_nea_staff": {
+          "const": true
+        },
+        "retention_statement": {
+          "type": "string"
+        },
+        "encryption_specifics": {
+          "const": "not_stated"
+        },
+        "third_party_processor_details": {
+          "const": "not_stated"
+        },
+        "notice_limit": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "undp_project_page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publication_date",
+        "statement",
+        "relationship_to_meteo_gov_ge",
+        "url"
+      ],
+      "properties": {
+        "publication_date": {
+          "const": "undated"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 30
+        },
+        "relationship_to_meteo_gov_ge": {
+          "const": "unresolved"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "global_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_date",
+        "reporting_countries",
+        "countries_reporting_all_four_pillars",
+        "pillar_counts",
+        "source_method",
+        "mortality_association_ratio",
+        "affected_people_association_ratio",
+        "association_not_causal"
+      ],
+      "properties": {
+        "report_date": {
+          "const": "2026-11-11",
+          "format": "date"
+        },
+        "reporting_countries": {
+          "const": 136
+        },
+        "countries_reporting_all_four_pillars": {
+          "const": 64
+        },
+        "pillar_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "disaster_risk_knowledge",
+            "detection_monitoring_forecasting",
+            "warning_dissemination_communication",
+            "preparedness_to_respond"
+          ],
+          "properties": {
+            "disaster_risk_knowledge": {
+              "const": 72
+            },
+            "detection_monitoring_forecasting": {
+              "const": 102
+            },
+            "warning_dissemination_communication": {
+              "const": 123
+            },
+            "preparedness_to_respond": {
+              "const": 111
+            }
+          }
+        },
+        "source_method": {
+          "type": "string"
+        },
+        "mortality_association_ratio": {
+          "const": 6.1
+        },
+        "affected_people_association_ratio": {
+          "const": 3.2
+        },
+        "association_not_causal": {
+          "const": true
+        }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_four_pillar_share_percent",
+        "countries_not_reporting_all_four",
+        "platform_privacy_disclosure_requires_reconciliation",
+        "ios_data_not_collected_declaration_differs_from_privacy_notice_data_categories",
+        "android_device_identifier_category_not_explicit_in_privacy_notice",
+        "android_encryption_declaration_not_specified_in_privacy_notice",
+        "android_download_band_is_not_population_reach",
+        "apple_rating_count_is_not_representative_survey",
+        "accessibility_not_indicated_is_not_proof_of_absence",
+        "end_to_end_warning_effectiveness_measured",
+        "product_name_relationship",
+        "mortality_association_not_causal"
+      ],
+      "properties": {
+        "all_four_pillar_share_percent": {
+          "const": 47.0588
+        },
+        "countries_not_reporting_all_four": {
+          "const": 72
+        },
+        "platform_privacy_disclosure_requires_reconciliation": {
+          "const": true
+        },
+        "ios_data_not_collected_declaration_differs_from_privacy_notice_data_categories": {
+          "const": true
+        },
+        "android_device_identifier_category_not_explicit_in_privacy_notice": {
+          "const": true
+        },
+        "android_encryption_declaration_not_specified_in_privacy_notice": {
+          "const": true
+        },
+        "android_download_band_is_not_population_reach": {
+          "const": true
+        },
+        "apple_rating_count_is_not_representative_survey": {
+          "const": true
+        },
+        "accessibility_not_indicated_is_not_proof_of_absence": {
+          "const": true
+        },
+        "end_to_end_warning_effectiveness_measured": {
+          "const": false
+        },
+        "product_name_relationship": {
+          "const": "unresolved"
+        },
+        "mortality_association_not_causal": {
+          "const": true
+        }
+      }
+    },
+    "evidence_boundary": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "publication_date",
+          "url",
+          "type",
+          "accessed_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": "string",
+            "pattern": "^(undated|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string"
+          },
+          "accessed_at": {
+            "const": "2026-11-30",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "user_location_collected_by_noema",
+        "device_identifiers_collected_by_noema",
+        "raw_user_data_included",
+        "exact_vulnerable_site_coordinates_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "user_location_collected_by_noema": {
+          "const": false
+        },
+        "device_identifiers_collected_by_noema": {
+          "const": false
+        },
+        "raw_user_data_included": {
+          "const": false
+        },
+        "exact_vulnerable_site_coordinates_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}
