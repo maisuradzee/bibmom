@@ -1,3 +1,14 @@
+## NOEMA Run81 — 2026-11-29
+
+- **Feature Main before status synchronization:** `ffb730500056353c71c9f82f11a38f3db1df54c4`.
+- **NOEMA-005:** native OpenMP Run81; 192/192 measured results exact. Four-vs-one median speedup 3.412× in one KVM guest; dynamic scheduling and pairwise-tree merge show no stable general advantage.
+- **NOEMA-007:** added a 111-study/54-country warning-effectiveness review synthesis and a source-resolution audit; no causal or Georgia-specific effect is claimed.
+- **Portfolio:** four active streams; 36 Preliminary records; 0 Published.
+- **AquaSignal:** NFA/NEA payloads remain unverified; the project-recorded 2027 plan deadline is 2026-12-01 and had not passed on this review date.
+- **Governance:** Main still reports `protected=false`, rulesets count 0, 40 open PRs; PR #358 remains Draft on an old base. Issue #362 is open.
+- PRs #397–#399 passed exact-head Quality CI; Main Quality CI and Pages deploy after PR #399 both succeeded.
+- Full audit: [Run81](docs/run-audits/2026-11-29-run-81.md).
+
 ## NOEMA Run79 — NFA workbook provenance and FP068 beneficiary-target crosswalk
 
 ## NOEMA Run80 — 2026-11-29

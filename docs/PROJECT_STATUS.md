@@ -1,3 +1,15 @@
+## Run81 — 2026-11-29
+
+Feature Main before status synchronization: `ffb730500056353c71c9f82f11a38f3db1df54c4`.
+
+- NOEMA-005 native OpenMP Run81: 48 cells, 48 warm-ups, 192 measured rows, all 192 exact. Four-vs-one median speedup 3.412× (16 matched comparisons); dynamic/static median ratio 1.073 (dynamic faster 3/8); pairwise-tree/serial median ratio 1.002. One KVM guest only; no bare-metal, ARM64 or DRAM counters.
+- NOEMA-007: LRF repository lists the full systematic-review report and briefing (111 studies, 54 countries), but file bytes/study-level tables were not retrieved. Kotani et al. FAR/MER values are prefecture-level and assigned to municipalities under three assumptions; no causal or municipality-specific claim is made.
+- AquaSignal: no new authorised NEA RAR or NFA XLSX payload; the 2027 plan deadline recorded in the project is 2026-12-01 and had not passed on 2026-11-29.
+- INFRA-001: Main `protected=false`, rulesets 0, 40 open PRs, PR #358 still Draft on an old base; Issue #362 remains open. No protection setting changed.
+- Portfolio: 4 active streams, 36 Preliminary, 0 Published.
+- Research PRs #397–#399 and their exact-head Quality CI passed. Main Quality CI #46234374564 and Pages deploy #46234374587 succeeded.
+- Full audit: [Run81](run-audits/2026-11-29-run-81.md).
+
 ## NOEMA Run79 — NFA workbook provenance and FP068 beneficiary-target crosswalk
 
 ## Run80 — 2026-11-29
