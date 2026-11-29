@@ -2,7 +2,8 @@
 
 - **ID:** NOEMA-2026-030
 - **Status:** preliminary
-- **Date:** 2026-11-29
+- **Date / last updated:** 2026-11-30
+- **Version:** 1.1
 - **Research stream:** NOEMA-2026-006 / AquaSignal
 - **Evidence status:** FACT, REPRODUCED RESULT (deterministic contract tests), INFERENCE, HYPOTHESIS, UNTESTED IDEA
 
@@ -32,6 +33,23 @@ The 66 wells plus 8 springs sum to 74 if treated as disjoint components, two mor
 The same report's executive summary says Georgia was not a Party to the Protocol during the reporting period and that Protocol targets were not set. This must not be misread as a finding that Georgia had no national water-monitoring obligations or programmes.
 
 A separate NEA announcement dated 2026-11-26 confirms that a 2021–2025 groundwater monitoring report and a nitrate-risk field methodology were prepared. Its linked RAR archive was not retrieved or inspected in this execution; no new 2021–2025 sample result is claimed.
+
+
+## FACT — treaty-depositary status and the 2025 report's reporting basis
+
+The United Nations Treaty Collection status page, displayed as at **2026-10-19**, lists Georgia with a signature dated **17 June 1999** and no ratification/accession entry. This independently corroborates the 2025 government report's own statement that Georgia was not a Party to the Protocol on Water and Health and had not set Protocol targets during the reporting period.
+
+The report is labelled “Georgia (6th cycle)” and was submitted on 1 April 2025, but its executive summary explicitly says Georgia is not a Party. It should therefore be treated as a **government-submitted, non-Party summary submission** containing useful national evidence—not as a formal Party compliance report, proof of Protocol target implementation, or independent measurement audit.
+
+This treaty status does not remove or weaken domestic Georgian monitoring duties. Those arise separately under national legislation, including Government Decree No.447/2026. Treaty participation, voluntary reporting and domestic statutory duties must remain separate fields in AquaSignal.
+
+**Evidence classification**
+- **FACT:** UN Treaty Collection lists Georgia's 17 June 1999 signature and no ratification/accession as of 19 October 2026.
+- **FACT:** the 2025 report itself says Georgia was not a Party and that Protocol targets had not been set.
+- **INFERENCE:** the “6th cycle” label must not be interpreted as formal Party compliance reporting for Georgia.
+- **UNTESTED IDEA:** preserve treaty participation, voluntary reporting, domestic statutory duties and observed monitoring outputs as separate dimensions in AquaSignal's evidence model.
+
+Source: [United Nations Treaty Collection — Protocol on Water and Health status](https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3), status as at 2026-10-19; accessed 2026-11-30.
 
 ## REPRODUCED RESULT — denominator audit contract
 
