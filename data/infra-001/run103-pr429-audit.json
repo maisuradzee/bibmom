@@ -3,7 +3,7 @@
   "audit_id": "NOEMA-INFRA-001-RUN103",
   "snapshot_date": "2026-11-30",
   "repository": "maisuradzee/bibmom",
-  "main_sha": "8909810806593c7c0234242ae8ce7f880a8c2194",
+  "main_sha": "b7733454a6bf963263e530b233206d780749c877",
   "pull_request": {
     "number": 429,
     "title": "INFRA-001: port signed backup restore to current Main",
@@ -11,7 +11,7 @@
     "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
     "comparison_status": "diverged",
     "ahead_by": 14,
-    "behind_by": 399,
+    "behind_by": 406,
     "changed_files": 8,
     "mergeable": false,
     "submitted_review_count": 0
@@ -40,5 +40,14 @@
     "Zero submitted reviews is a PR review-list observation, not evidence that no off-platform review occurred.",
     "Branch-protection settings were not freshly verified by a repository owner in this run.",
     "A signed manifest and staged SQLite checks do not prove ciphertext decryption, provider retention, key revocation, rollback resistance or clean-host disaster recovery."
+  ],
+  "previous_comparisons": [
+    {
+      "main_sha": "8909810806593c7c0234242ae8ce7f880a8c2194",
+      "comparison_status": "diverged",
+      "ahead_by": 14,
+      "behind_by": 399,
+      "observed_after_merge_of_pr": 483
+    }
   ]
 }

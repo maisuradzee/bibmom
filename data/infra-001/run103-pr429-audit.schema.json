@@ -14,7 +14,8 @@
     "branch_protection",
     "restore_assurance",
     "decision",
-    "limitations"
+    "limitations",
+    "previous_comparisons"
   ],
   "properties": {
     "schema_version": {
@@ -71,7 +72,7 @@
           "const": 14
         },
         "behind_by": {
-          "const": 399
+          "const": 406
         },
         "changed_files": {
           "const": 8
@@ -168,6 +169,39 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "previous_comparisons": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "main_sha",
+          "comparison_status",
+          "ahead_by",
+          "behind_by",
+          "observed_after_merge_of_pr"
+        ],
+        "properties": {
+          "main_sha": {
+            "const": "8909810806593c7c0234242ae8ce7f880a8c2194"
+          },
+          "comparison_status": {
+            "const": "diverged"
+          },
+          "ahead_by": {
+            "const": 14
+          },
+          "behind_by": {
+            "const": 399
+          },
+          "observed_after_merge_of_pr": {
+            "const": 483
+          }
+        }
       }
     }
   }

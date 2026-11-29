@@ -1,5 +1,26 @@
 ## Latest research run — 2026-11-30
 
+**Run103** completed a source-grounded Global WASH trend audit, a separate INFRA-001 current-Main audit, and an AquaSignal archive-access retry.
+
+- **NOEMA-2026-009 / NOEMA-2026-070:** WHO/UNICEF JMP 2025 reports Georgia safely managed sanitation at 40% rural / 6% urban / 21% total in 2015 and 50% / 71% / 63% in 2024. Source-rounded change is +10 / +65 / +42 percentage points. The urban-minus-rural difference shifts from -34 to +21 points (+55 pp), an estimate-order reversal, not a causal infrastructure or health effect. WHO metadata identifies survey/census and administrative treatment inputs with regression and adjusted/predicted estimates.
+- **Source-page correction:** Annex 3 p.120 is at-least-basic drinking water/population context; p.121 is safely managed drinking water. Annex 4 p.138 is at-least-basic sanitation; p.139 is safely managed sanitation. NOEMA-2026-069 and its JSON locator were corrected.
+- **INFRA-001:** after PR #484, Main is `b7733454a6bf963263e530b233206d780749c877`. PR #429 remains diverged, 14 ahead / 406 behind, 8 changed files, `mergeable=false`, and zero submitted review objects. Current owner-authorized branch-protection read-back was unavailable; the Run102 `protected=false` result remains last-known only.
+- **AquaSignal:** retried the official NEA 2021–2025 groundwater RAR archive; web reader rejected its content type and the container could not resolve the FTP host. No bytes, SHA-256 or licence were obtained. The 2027 monitoring-plan deadline is 2026-12-01 and remains upcoming at this snapshot.
+- **NOEMA-005 / NOEMA-007:** no new physical CPU benchmark or field warning-outcome dataset. Existing frozen results and repository tests were reproduced in CI; no bare-metal speedup or operational warning effectiveness is claimed.
+
+**Merged research PRs:** [#483](https://github.com/maisuradzee/bibmom/pull/483) and [#484](https://github.com/maisuradzee/bibmom/pull/484).
+
+**Portfolio:** five active streams; 60 Preliminary / 0 Published.
+
+**Main before this status-sync PR:** `b7733454a6bf963263e530b233206d780749c877`. The final merge commit is recorded in PR #485; post-merge Pages deployment is not claimed until a successful deploy job is verified.
+
+Full audit: [Run103](docs/run-audits/2026-11-30-run-103.md).
+Research: [NOEMA-2026-070](research/preprints/NOEMA-2026-070-georgia-jmp-sanitation-trend-2015-2024-2026-11-30.md), [NOEMA-2026-069](research/preprints/NOEMA-2026-069-georgia-jmp-2024-service-ladder-2026-11-30.md).
+Governance: [INFRA-001 Run103](docs/run-audits/2026-11-30-run-103-infra001-pr429-readback.md).
+Live portal: [NOEMA Research Portal](https://maisuradzee.github.io/bibmom/).
+
+## Run102 archive — 2026-11-30
+
 **Run102** completed three substantive research/engineering cycles and a fresh governance read-back:
 
 - **AquaSignal / NOEMA-2026-068:** reconciles 2024 government-summary groundwater counts with the 2025 MEPA Annual Report while keeping assessed points, wells, springs, network stations, automatic stations, laboratory water points, sample totals, analysis categories and nitrate fieldwork points separate. No cross-year growth rate or unique-site delta is inferred. The 2021–2025 NEA RAR remains linked but its bytes were not retrieved.

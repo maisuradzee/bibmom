@@ -7,13 +7,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class Run102StatusSyncTests(unittest.TestCase):
-    def test_readme_and_project_status_identify_run102(self):
+class Run95HistoricalStatusSyncTests(unittest.TestCase):
+    def test_readme_and_project_status_keep_run103_latest_and_run99_history(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run102 — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run103 — 2026-11-30"))
         self.assertIn("# NOEMA Run99", readme)
+        self.assertIn("Run103", readme)
+        self.assertIn("Run103", status)
+        self.assertIn("Run102 archive", readme)
+        self.assertIn("Run102 archive", status)
         self.assertIn("# NOEMA Run99", status)
         self.assertIn("b2c0a1a725badd7abfc9729c060879b4a8e99ef2", readme)
         self.assertIn("17f593757df547de397f10c68bf9741dbe41393e", status)
