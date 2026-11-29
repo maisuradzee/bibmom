@@ -2,8 +2,9 @@
 
 **Starting Main:** f881b7f2ef1f2c2e0cce5dd47e0f25a016713375  
 **Main after PR #450:** 86fabf40ce8d17161c476ed9183d23a770901bb5  
-**Research branch:** research/noema007-mhews-progress-reconciliation-main-reconciled-2026-11-29  
-**Proposed PR:** #452  
+**Merged PR #452:** exact head `fd99743e080accd8579c2d62d4d915aa5d8ee001`; merge commit `a59be47443f9a88531d441ec1d745590a1a29439`.  
+**Post-merge checks:** Quality CI #46281270291, WRP reproduction #46281270347 and Pages deployment #46281270267 all succeeded.  
+**Superseded PR #451:** closed unmerged after PR #450 changed Main.  
 **Portfolio:** five active streams; 52 Preliminary / 0 Published.
 
 ## Run95 results
