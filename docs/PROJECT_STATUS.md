@@ -1,3 +1,52 @@
+# NOEMA Run99 — Current research and engineering status (2026-11-29)
+
+**Starting Main:** `8ccc8b66203861f1af8497e9191a76499abd9056`  
+**PR #464 exact head:** `e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5` — merged Main `5a2c1c156eb82e604ba8d98dc85ba867064dcec5`.  
+**PR #463 exact head:** `d9a7603968c59cb4c98274527bc5ea9ab93de47d` — merged Main `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`.  
+**Portfolio:** five active streams; 56 Preliminary / 0 Published.
+
+## Current portfolio
+
+| Stream | Status | Run99 update / next evidence |
+|---|---|---|
+| AquaSignal / NOEMA-2026-006 | Data blocked | NEA 2021–2025 groundwater RAR bytes, SHA-256, data dictionary and reuse terms remain outstanding. The 1 December 2026 annual-plan date is upcoming in this snapshot. |
+| NOEMA-2026-005 | Active | PR #464 hardened the Run97 exact Fraction oracle input domain; frozen reproduction passed. Physical x86-64/ARM64, binned/superaccumulator and representative workload experiments remain outstanding. |
+| NOEMA-2026-007 | Data blocked | Approved 11-basin plans and privacy-approved warning issue/receipt/comprehension/protective-action/outcome aggregates remain outstanding. |
+| NOEMA-INFRA-001 | Owner blocked | Main remains unprotected; PR #429 is 14 ahead / 237 behind and unmergeable, with zero submitted reviews. Owner/admin action and independent restore review required. |
+| NOEMA-2026-009 | Active | PR #463 adds historic design/construction/EIA scope reconciliation and seasonal-load context. Next: obtain versioned EIA/scoping/deficiency documents, chainages, permits and local influent time series. |
+
+## Run99 work
+
+### NOEMA-009 — Bakuriani and Didi Mitarbi wastewater EIA
+
+- Inspected the UWSCG/ADB technical assignment. It describes a historical 21 km Bakuriani sewer network, a 1970s nonfunctional treatment plant, poor-condition collectors and no centralized Didi Mitarbi sewerage. The issue date is not visible; these are not verified 2026 asset conditions.
+- UWSCG and the Ministry of Infrastructure's 22 July 2026 notices report 43% first-zone progress, 19.3 km water-supply and 17.3 km sewerage network arranged, and a budget above GEL 50.6 million. These are progress statements, not accepted as-built or commissioning records. Exact scope equivalence to the active 2026 EIA is not established.
+- EIEC records a 2023 scoping hearing and written-comment deadline; the report body and continuity with the 2026 EIA are not verified.
+- Pilz et al. (2024) report 4–5x short-term COD/N peaks below 12°C in a Montafon, Austria winter-tourism WWTP. This supports questions about seasonal peak loads and cold-weather nitrification but is not local evidence.
+- NEA's current notice schedules a hearing on 29 December 2026 at 14:00 and accepts written comments through 20 January 2027 inclusive.
+- The record remains Preliminary. No pollution, permit defect, approval, commissioning or health-impact conclusion is made.
+
+### NOEMA-005 — Run97 oracle contract
+
+- PR #464 added an explicit positive-integer, divisible-by-four guard to the Fraction oracle for the four-value cancellation fixture.
+- Invalid lengths, booleans and malformed raw summaries are rejected; valid lengths remain accepted.
+- Frozen Run97 reproduction passed. No new benchmark run or performance result is claimed.
+
+### INFRA-001 — governance read-back
+
+Main branch metadata reports `protected=false`; repository rulesets are empty. PR #429 is open, 14 commits ahead / 237 behind Main, diverged and `mergeable=false`, with zero submitted independent reviews. The detailed branch-protection endpoint remains HTTP 403 to the integration. No protection settings were changed. Issue #362 has the Run99 owner-action snapshot.
+
+## CI / deployment
+
+- PR #464 exact-head Quality CI [#46297188049](https://github.com/maisuradzee/bibmom/actions/runs/46297188049): success, 1,426 tests, one optional MPFR skip; Run97 frozen reproduction and new oracle tests passed.
+- PR #463 exact-head Quality CI [#46297543788](https://github.com/maisuradzee/bibmom/actions/runs/46297543788): success, 1,431 tests, one optional MPFR skip; WRP reproduction [#46297543790](https://github.com/maisuradzee/bibmom/actions/runs/46297543790): success.
+- Main after PR #464 Quality CI [#46297369809](https://github.com/maisuradzee/bibmom/actions/runs/46297369809): success; Pages deployment [#46297369777](https://github.com/maisuradzee/bibmom/actions/runs/46297369777): success.
+- Main after PR #463 Quality CI [#46297629339](https://github.com/maisuradzee/bibmom/actions/runs/46297629339): success, 1,431 tests, one optional MPFR skip; WRP [#46297629387](https://github.com/maisuradzee/bibmom/actions/runs/46297629387): success; Pages [#46297629342](https://github.com/maisuradzee/bibmom/actions/runs/46297629342): success.
+
+Full audit: [docs/run-audits/2026-11-29-run-99.md](run-audits/2026-11-29-run-99.md).
+
+---
+
 # NOEMA Run98 — Current research and engineering status (2026-11-29)
 
 **Starting Main:** b2c0a1a725badd7abfc9729c060879b4a8e99ef2  
