@@ -1607,11 +1607,11 @@
         },
         {
           "title": "PEP 703 — Making the Global Interpreter Lock Optional in CPython",
-          "publisher": "Python Enhancement Proposals",
-          "publication_date": "undated",
+          "publisher": "Python Software Foundation",
+          "publication_date": "2023-10-05",
           "url": "https://peps.python.org/pep-0703/",
           "type": "official_language_proposal",
-          "accessed_at": "2026-11-27",
+          "accessed_at": "2026-11-29",
           "note": ""
         },
         {
@@ -1844,22 +1844,34 @@
         {
           "title": "PEP 703 — Making the Global Interpreter Lock Optional in CPython",
           "url": "https://peps.python.org/pep-0703/",
-          "type": "primary_technical_proposal"
+          "type": "primary_technical_proposal",
+          "publisher": "Python Software Foundation",
+          "publication_date": "2023-10-05",
+          "accessed_at": "2026-11-29"
         },
         {
           "title": "Python 3.14 free-threading guide",
           "url": "https://docs.python.org/3.14/howto/free-threading-python.html",
-          "type": "official_technical_documentation"
+          "type": "official_technical_documentation",
+          "publisher": "Python Software Foundation",
+          "publication_date": "2025",
+          "accessed_at": "2026-11-29"
         },
         {
           "title": "Higham (1993), The accuracy of floating point summation",
           "url": "https://doi.org/10.1137/0914050",
-          "type": "peer_reviewed_journal_article"
+          "type": "peer_reviewed_journal_article",
+          "publisher": "SIAM Journal on Scientific Computing",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-29"
         },
         {
           "title": "NOEMA-2026-060 five-batch ARM64 replication",
           "url": "research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md",
-          "type": "preliminary_research_record"
+          "type": "preliminary_research_record",
+          "publisher": "NOEMA Research Repository",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
         }
       ],
       "data_needs": [
