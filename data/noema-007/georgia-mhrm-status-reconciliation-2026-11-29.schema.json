@@ -3,80 +3,579 @@
   "title": "Georgia multi-hazard river-basin programme status reconciliation",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "record_id", "study_id", "parent_stream", "as_of", "geography", "programme", "basin_plan_status_observations", "system_readiness_observations", "status_crosswalk", "evidence_status", "sources", "limitations", "privacy"],
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "parent_stream",
+    "as_of",
+    "geography",
+    "programme",
+    "basin_plan_status_observations",
+    "system_readiness_observations",
+    "status_crosswalk",
+    "evidence_status",
+    "sources",
+    "limitations",
+    "privacy"
+  ],
   "properties": {
-    "schema_version": {"const": 1},
-    "record_id": {"const": "NOEMA-2026-058-GEORGIA-MHRM-STATUS-2026-11-29"},
-    "study_id": {"const": "NOEMA-2026-058"},
-    "parent_stream": {"const": "NOEMA-2026-007"},
-    "as_of": {"const": "2026-11-29", "format": "date"},
-    "geography": {"const": "Georgia"},
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-058-GEORGIA-MHRM-STATUS-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-058"
+    },
+    "parent_stream": {
+      "const": "NOEMA-2026-007"
+    },
+    "as_of": {
+      "const": "2026-11-29",
+      "format": "date"
+    },
+    "geography": {
+      "const": "Georgia"
+    },
     "programme": {
-      "type": "object", "additionalProperties": false,
-      "required": ["target_basins", "hazards"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_basins",
+        "hazards"
+      ],
       "properties": {
-        "target_basins": {"const": 11},
-        "hazards": {"type": "array", "minItems": 7, "maxItems": 7, "uniqueItems": true, "items": {"enum": ["floods", "mudflows", "avalanches", "landslides", "droughts", "hail", "strong winds"]}}
+        "target_basins": {
+          "const": 11
+        },
+        "hazards": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "floods",
+              "mudflows",
+              "avalanches",
+              "landslides",
+              "droughts",
+              "hail",
+              "strong winds"
+            ]
+          }
+        }
       }
     },
     "basin_plan_status_observations": {
-      "type": "array", "minItems": 4,
+      "type": "array",
+      "minItems": 4,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["source_id", "publisher", "status", "count", "basins", "note"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "publisher",
+          "status",
+          "count",
+          "basins",
+          "note"
+        ],
         "properties": {
-          "source_id": {"type": "string"}, "publisher": {"type": "string"}, "status": {"type": "string"},
-          "count": {"type": "integer", "minimum": 0}, "basins": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-          "note": {"type": "string", "minLength": 40}, "project_period": {"type": "string"}
+          "source_id": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "basins": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string",
+            "minLength": 40
+          },
+          "project_period": {
+            "type": "string"
+          }
         }
       }
     },
-    "system_readiness_observations": {"type": "object", "additionalProperties": true},
-    "status_crosswalk": {
-      "type": "object", "additionalProperties": false,
-      "required": ["basin_plans_approved", "basin_plans_publicly_published", "basin_plans_operational", "mhris_public_access_enabled", "forecast_skill_published", "end_to_end_warning_effectiveness_measured", "reason"],
+    "system_readiness_observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "monitoring_stations",
+        "multi_hazard_risk_information_system",
+        "forecasting",
+        "hazard_and_multi_hazard_mapping",
+        "municipal_emergency_plans",
+        "community_based_climate_risk_management",
+        "flood_protection_works"
+      ],
       "properties": {
-        "basin_plans_approved": {"type": ["boolean", "null"]},
-        "basin_plans_publicly_published": {"type": ["boolean", "null"]},
-        "basin_plans_operational": {"type": ["boolean", "null"]},
-        "mhris_public_access_enabled": {"type": ["boolean", "null"]},
-        "forecast_skill_published": {"type": ["boolean", "null"]},
-        "end_to_end_warning_effectiveness_measured": {"const": false},
-        "reason": {"type": "string", "minLength": 80}
+        "monitoring_stations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "planned",
+            "in_place",
+            "meteorological",
+            "hydrometeorological",
+            "agrometeorological",
+            "operational_status",
+            "source_id",
+            "note",
+            "derived_placement",
+            "operational_metrics"
+          ],
+          "properties": {
+            "planned": {
+              "const": 154
+            },
+            "in_place": {
+              "const": 150
+            },
+            "meteorological": {
+              "const": 94
+            },
+            "hydrometeorological": {
+              "const": 43
+            },
+            "agrometeorological": {
+              "const": 13
+            },
+            "operational_status": {
+              "const": "not_fully_verified"
+            },
+            "source_id": {
+              "const": "UNDP-MHEWS-PROJECT-UNDATED"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 40
+            },
+            "derived_placement": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "not_reported_in_place",
+                "in_place_share",
+                "evidence_label",
+                "interpretation"
+              ],
+              "properties": {
+                "not_reported_in_place": {
+                  "const": 4
+                },
+                "in_place_share": {
+                  "const": 0.974025974025974
+                },
+                "evidence_label": {
+                  "const": "INFERENCE"
+                },
+                "interpretation": {
+                  "type": "string",
+                  "minLength": 100
+                }
+              }
+            },
+            "operational_metrics": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "commissioned_count",
+                "uptime_fraction",
+                "telemetry_freshness_hours",
+                "forecast_skill_score"
+              ],
+              "properties": {
+                "commissioned_count": {
+                  "type": "null"
+                },
+                "uptime_fraction": {
+                  "type": "null"
+                },
+                "telemetry_freshness_hours": {
+                  "type": "null"
+                },
+                "forecast_skill_score": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        },
+        "multi_hazard_risk_information_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "basins_with_information_uploaded",
+            "public_data_sharing_protocol",
+            "source_id",
+            "note"
+          ],
+          "properties": {
+            "status": {
+              "const": "reported_developed_and_deployed_at_EMS"
+            },
+            "basins_with_information_uploaded": {
+              "const": 11
+            },
+            "public_data_sharing_protocol": {
+              "const": "still_to_be_agreed_per_undp_page"
+            },
+            "source_id": {
+              "const": "UNDP-CLIMATE-DISASTER-PROJECT-UNDATED"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 40
+            }
+          }
+        },
+        "forecasting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platform",
+            "status",
+            "selected_basins",
+            "coverage_note",
+            "source_id"
+          ],
+          "properties": {
+            "platform": {
+              "const": "Delft-FEWS"
+            },
+            "status": {
+              "const": "reported_established"
+            },
+            "selected_basins": {
+              "const": 11
+            },
+            "coverage_note": {
+              "type": "string",
+              "minLength": 40
+            },
+            "source_id": {
+              "const": "UNDP-CLIMATE-DISASTER-PROJECT-UNDATED"
+            }
+          }
+        },
+        "hazard_and_multi_hazard_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "individual_hazard_maps",
+            "multi_hazard_basins",
+            "socioeconomic_vulnerability_assessment_basins",
+            "source_id",
+            "status"
+          ],
+          "properties": {
+            "individual_hazard_maps": {
+              "const": 7
+            },
+            "multi_hazard_basins": {
+              "const": 11
+            },
+            "socioeconomic_vulnerability_assessment_basins": {
+              "const": 11
+            },
+            "source_id": {
+              "const": "UNDP-CLIMATE-DISASTER-PROJECT-UNDATED"
+            },
+            "status": {
+              "const": "reported_completed"
+            }
+          }
+        },
+        "municipal_emergency_plans": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "developed",
+            "officially_adopted",
+            "not_yet_adopted_per_page",
+            "source_id"
+          ],
+          "properties": {
+            "developed": {
+              "const": 11
+            },
+            "officially_adopted": {
+              "const": 6
+            },
+            "not_yet_adopted_per_page": {
+              "const": 5
+            },
+            "source_id": {
+              "const": "UNDP-MHEWS-PROJECT-UNDATED"
+            }
+          }
+        },
+        "community_based_climate_risk_management": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "most_vulnerable_communities_identified",
+            "planning_completed",
+            "non_structural_measures_ongoing",
+            "geographic_note",
+            "source_id"
+          ],
+          "properties": {
+            "most_vulnerable_communities_identified": {
+              "const": 100
+            },
+            "planning_completed": {
+              "const": 45
+            },
+            "non_structural_measures_ongoing": {
+              "const": 15
+            },
+            "geographic_note": {
+              "type": "string",
+              "minLength": 40
+            },
+            "source_id": {
+              "const": "UNDP-MHEWS-PROJECT-UNDATED"
+            }
+          }
+        },
+        "flood_protection_works": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "locations",
+            "works_finalized",
+            "largest_gcf_site",
+            "other_unreported_statuses",
+            "source_id",
+            "note"
+          ],
+          "properties": {
+            "locations": {
+              "const": 15
+            },
+            "works_finalized": {
+              "const": 12
+            },
+            "largest_gcf_site": {
+              "const": "under_construction"
+            },
+            "other_unreported_statuses": {
+              "const": 2
+            },
+            "source_id": {
+              "const": "UNDP-MHEWS-PROJECT-UNDATED"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 40
+            }
+          }
+        }
+      }
+    },
+    "status_crosswalk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basin_plans_approved",
+        "basin_plans_publicly_published",
+        "basin_plans_operational",
+        "mhris_public_access_enabled",
+        "forecast_skill_published",
+        "end_to_end_warning_effectiveness_measured",
+        "reason"
+      ],
+      "properties": {
+        "basin_plans_approved": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "basin_plans_publicly_published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "basin_plans_operational": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "mhris_public_access_enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "forecast_skill_published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "end_to_end_warning_effectiveness_measured": {
+          "const": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 80
+        }
       }
     },
     "evidence_status": {
-      "type": "object", "additionalProperties": false,
-      "required": ["facts", "reproduced_result", "inference", "hypothesis", "untested_idea"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "facts",
+        "reproduced_result",
+        "inference",
+        "hypothesis",
+        "untested_idea"
+      ],
       "properties": {
-        "facts": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 30}},
-        "reproduced_result": {"type": "array", "maxItems": 0},
-        "inference": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 30}},
-        "hypothesis": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 30}},
-        "untested_idea": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 30}}
-      }
-    },
-    "sources": {
-      "type": "array", "minItems": 5, "uniqueItems": true,
-      "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "publisher", "title", "publication_date", "url", "accessed_at", "type", "note"],
-        "properties": {
-          "id": {"type": "string"}, "publisher": {"type": "string"}, "title": {"type": "string"},
-          "publication_date": {"type": "string"}, "url": {"type": "string", "format": "uri"},
-          "accessed_at": {"const": "2026-11-29", "format": "date"}, "type": {"type": "string"},
-          "note": {"type": "string", "minLength": 30}
+        "facts": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 30
+          }
+        },
+        "reproduced_result": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "inference": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 30
+          }
+        },
+        "hypothesis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 30
+          }
+        },
+        "untested_idea": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 30
+          }
         }
       }
     },
-    "limitations": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 30}},
+    "sources": {
+      "type": "array",
+      "minItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "publication_date",
+          "url",
+          "accessed_at",
+          "type",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "accessed_at": {
+            "const": "2026-11-29",
+            "format": "date"
+          },
+          "type": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
     "privacy": {
-      "type": "object", "additionalProperties": false,
-      "required": ["personal_data_included", "household_data_included", "exact_vulnerable_community_coordinates_included", "nonpublic_risk_scores_included", "private_operational_data_included"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "household_data_included",
+        "exact_vulnerable_community_coordinates_included",
+        "nonpublic_risk_scores_included",
+        "private_operational_data_included"
+      ],
       "properties": {
-        "personal_data_included": {"const": false}, "household_data_included": {"const": false},
-        "exact_vulnerable_community_coordinates_included": {"const": false}, "nonpublic_risk_scores_included": {"const": false},
-        "private_operational_data_included": {"const": false}
+        "personal_data_included": {
+          "const": false
+        },
+        "household_data_included": {
+          "const": false
+        },
+        "exact_vulnerable_community_coordinates_included": {
+          "const": false
+        },
+        "nonpublic_risk_scores_included": {
+          "const": false
+        },
+        "private_operational_data_included": {
+          "const": false
+        }
       }
     }
   }

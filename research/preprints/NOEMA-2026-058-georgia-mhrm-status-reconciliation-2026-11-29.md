@@ -76,3 +76,16 @@ UNDP-ის გვერდი კვლავ აღწერს შვიდ�
 - არ იქნა მიღებული forecast-skill, warning delivery, human receipt, comprehension ან protective-action outcome მონაცემები.
 - შედეგები არ ადასტურებს, რომ 11-ვე აუზში გაფრთხილების ჯაჭვი სრულად ოპერაციულია ან ადამიანური ზარალი შემცირდა.
 - ზუსტი მოწყვლადი თემების კოორდინატები და არაკონფიდენციალური რისკის ქულები საჯარო საცავში არ ინახება.
+
+
+## Derived station-placement arithmetic — not operational readiness
+
+The undated UNDP project page reports 150 of 154 planned observation stations as “in place”: 94 meteorological + 43 hydrometeorological + 13 agrometeorological, which sum to 150. The deterministic arithmetic is:
+
+- reported in-place share = 150 / 154 = **97.4026%** (97.4% rounded to one decimal place);
+- planned stations not reported as in place = 154 − 150 = **4**;
+- station-type counts reconcile exactly to the reported in-place count: 94 + 43 + 13 = 150.
+
+**Evidence classification: INFERENCE (source-count arithmetic), not REPRODUCED RESULT.** The source says “in place” but does not publish a station-by-station commissioning register, operating status, uptime, telemetry freshness, data-quality audit or forecast-skill evidence. Therefore 97.4% must not be labelled operational coverage or readiness. Those operational metrics remain explicitly null/unknown in the machine-readable record.
+
+The schema now closes every nested object in system_readiness_observations; tests enforce the count identities, preserve unknown operational metrics as null, and reject unrecognised fields. This prevents a public dashboard from silently promoting installation counts into service availability.
