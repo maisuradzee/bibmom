@@ -90,7 +90,7 @@
       "source_type": "official_api_documentation",
       "accessed_at": "2026-11-29",
       "license_status": "API and dataset reuse terms must be checked per dataset",
-      "note": "Documents a free JSON/CSV API with country-year and service filters and no API key. Documentation does not establish that a live payload was retrieved or grant a blanket licence for redistribution."
+      "note": "Documents JSON/CSV country-level WASH estimates with country/year/residence/service filters. The OpenAPI document does not declare an authentication scheme; actual access/authentication behavior was not independently verified. Dataset reuse terms must be checked per dataset. No live payload was retrieved."
     },
     {
       "id": "UNWATER-SDG6-API-2026",
@@ -101,7 +101,7 @@
       "source_type": "official_api_documentation",
       "accessed_at": "2026-11-29",
       "license_status": "link_and_paraphrase_only",
-      "note": "Documents JSON/XML indicator endpoints, country/date filters and page/per_page pagination. The live 6.3.2 API query timed out in this run; no raw response or data hash was obtained."
+      "note": "Documents JSON/XML indicator endpoints with country/date filters and pagination. The live 6.3.2 API query timed out in this run; the documentation does not expose a successful response or source revision, and no raw response or data hash was obtained."
     }
   ],
   "indicators": [
@@ -365,6 +365,78 @@
       "denominator_definition": "The rendered portal table does not expose the number of monitored water bodies, numerator, sampling frame or exact denominator underlying Georgia's 2023 percentage.",
       "estimate_type": "official_country_reported_indicator",
       "note": "The table row shows Georgia 2023 overall=92 and groundwater=92; river and open-water-body cells are blank. This is ambient-water quality under the indicator's national/subnational standards and five core parameter groups, not drinking-water potability, household service access, population exposure or utility compliance."
+    },
+    {
+      "id": "UNWATER-WORLD-632-RIVERS-2023",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "proportion_of_monitored_rivers_with_good_ambient_quality",
+      "reference_period": "2023",
+      "value": 49.7,
+      "unit": "percent_of_monitored_rivers",
+      "population_scope": "monitored_rivers_world",
+      "denominator_definition": "River water bodies included in the SDG 6.3.2 world row for 2023; exact count is not exposed on the rendered page.",
+      "estimate_type": "official_global_estimate",
+      "note": "The portal's World 2023 row lists rivers=49.7. This is a share of monitored river water bodies, not the share of people with safe drinking water."
+    },
+    {
+      "id": "UNWATER-WORLD-632-OPEN-WATER-2023",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "proportion_of_monitored_open_water_bodies_with_good_ambient_quality",
+      "reference_period": "2023",
+      "value": 52.2,
+      "unit": "percent_of_monitored_open_water_bodies",
+      "population_scope": "monitored_open_water_bodies_world",
+      "denominator_definition": "Open water bodies included in the SDG 6.3.2 world row for 2023; exact count is not exposed on the rendered page.",
+      "estimate_type": "official_global_estimate",
+      "note": "The portal's World 2023 row lists open water bodies=52.2. This is not household drinking-water service coverage."
+    },
+    {
+      "id": "UNWATER-WORLD-632-GROUNDWATER-2023",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "proportion_of_monitored_groundwater_bodies_with_good_ambient_quality",
+      "reference_period": "2023",
+      "value": 79.9,
+      "unit": "percent_of_monitored_groundwater_bodies",
+      "population_scope": "monitored_groundwater_bodies_world",
+      "denominator_definition": "Groundwater bodies included in the SDG 6.3.2 world row for 2023; exact count is not exposed on the rendered page.",
+      "estimate_type": "official_global_estimate",
+      "note": "The portal's World 2023 row lists groundwater=79.9. The component denominator is not displayed."
+    },
+    {
+      "id": "UNWATER-PORTAL-POPULATION-COVERAGE-ROLLING-5Y",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "world_population_covered_by_countries_reporting_sdg_6_3_2_in_last_five_years",
+      "reference_period": "rolling_last_five_years_as_displayed_2026-11-29",
+      "value": 80,
+      "unit": "percent_of_world_population",
+      "population_scope": "world_population_in_reporting_countries",
+      "denominator_definition": "The portal's reported population coverage for the countries/areas that reported SDG 6.3.2 in the last five years; this is reporting coverage, not population with good water quality.",
+      "estimate_type": "official_global_estimate",
+      "note": "The portal reports 80% population coverage by the reporting set. It does not mean 80% of the world's population has safe drinking water or that 80% of people were exposed to good-quality water."
+    },
+    {
+      "id": "UNWATER-PORTAL-ECONOMY-COVERAGE-ROLLING-5Y",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "world_economy_covered_by_countries_reporting_sdg_6_3_2_in_last_five_years",
+      "reference_period": "rolling_last_five_years_as_displayed_2026-11-29",
+      "value": 88,
+      "unit": "percent_of_world_economy",
+      "population_scope": "world_economy_in_reporting_countries",
+      "denominator_definition": "The portal's reported share of world economy represented by reporting countries/areas; not a water-quality outcome.",
+      "estimate_type": "official_global_estimate",
+      "note": "Reporting-set coverage only; not an economic impact estimate."
+    },
+    {
+      "id": "UNWATER-PORTAL-LAND-COVERAGE-ROLLING-5Y",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "world_land_area_covered_by_countries_reporting_sdg_6_3_2_in_last_five_years",
+      "reference_period": "rolling_last_five_years_as_displayed_2026-11-29",
+      "value": 81,
+      "unit": "percent_of_world_land_area",
+      "population_scope": "world_land_area_in_reporting_countries",
+      "denominator_definition": "The portal's reported share of world land area represented by reporting countries/areas; not a water-quality outcome.",
+      "estimate_type": "official_global_estimate",
+      "note": "Reporting-set coverage only; not the share of land or residents with safe drinking water."
     }
   ],
   "comparability_decisions": [
@@ -450,6 +522,24 @@
       "reasons": [
         "Georgia's 6.3.2 value is an ambient-water quality share among reported monitored water bodies; WHO safely managed drinking-water coverage is a household/service-level measure.",
         "The 6.3.2 rendered table does not expose Georgia's denominator or water-body sampling frame, and the measures do not establish household tap-water potability or population exposure."
+      ]
+    },
+    {
+      "left_indicator_id": "UNWATER-GEO-632-OVERALL-2023",
+      "right_indicator_id": "UNWATER-WORLD-632-GROUNDWATER-2023",
+      "status": "DESCRIPTIVE_ONLY",
+      "reasons": [
+        "The Georgia row's groundwater component is 92, while the World row's groundwater component is 79.9, but the portal does not expose country/world component denominators or monitored-site counts.",
+        "The indicator applies national/subnational standards and the Georgia row leaves river/open-water components blank; do not infer a national ranking or population exposure from the displayed percentages."
+      ]
+    },
+    {
+      "left_indicator_id": "UNWATER-PORTAL-POPULATION-COVERAGE-ROLLING-5Y",
+      "right_indicator_id": "WHO-SMDWS-COVERAGE-2024",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "The 80% figure describes population represented by countries reporting ambient-water indicator 6.3.2; the 74% figure is global population using safely managed household drinking-water services.",
+        "Reporting-set coverage is not service access, water quality or population exposure."
       ]
     }
   ],
