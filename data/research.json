@@ -4112,6 +4112,103 @@
         "The State water-use accounting order's annex and live register were not inspected.",
         "Other Article 37(1)(a) acts due 2026-09-01 (basin boundaries/procedure, flood-risk assessment, wastewater discharge rules and basin advisory councils) were not individually verified in Run89; this is not a non-compliance finding."
       ]
+    },
+    {
+      "id": "NOEMA-2026-055",
+      "title": "საქართველო — SDG 6: სასმელი წყლის სერვისები, სანიტარია, ჩამდინარე წყლები და ტრანსსასაზღვრო თანამშრომლობა",
+      "date": "2026-11-29",
+      "category": "water safety / WASH / SDG 6",
+      "summary": "UN-Water-ის საქართველოს გვერდი აჩვენებს 71% safely managed drinking-water services (2024), 63% safely managed sanitation (2024), 50% safely treated domestic wastewater flow (2024), 92% good ambient quality among monitored water bodies (2023) და 0% transboundary basin area covered by an operational cooperation arrangement (2023). ეს მაჩვენებლები სხვადასხვა ერთეულს, პერიოდსა და მნიშვნელს იყენებს და პირდაპირ შედარებას ან გაერთიანებას არ ექვემდებარება. 6.3.1-ის გვერდზე ინდუსტრიული wastewater მაჩვენებელი არ არის; 6.5.2-ის 0% არ ადასტურებს, რომ ფორმალური შეთანხმებები არ არსებობს. Raw source bytes/denominator-ები არ ჩამოტვირთულა ან არ გამეორებულა; კვლევა რჩება Preliminary.",
+      "file": "research/preprints/NOEMA-2026-055-georgia-sdg6-water-services-and-wastewater-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Country (or area): Georgia — SDG 6 snapshot",
+          "authors": [
+            "UN-Water SDG 6 Data Portal"
+          ],
+          "citation": "UN-Water SDG 6 Data Portal. (undated). Country (or area): Georgia — SDG 6 snapshot. Accessed 2026-11-29.",
+          "url": "https://www.sdg6data.org/en/country-or-area/Georgia",
+          "type": "official_country_indicator_portal",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "SDG Goal 6: Clean Water and Sanitation",
+          "authors": [
+            "UNICEF Data",
+            "WHO/UNICEF JMP"
+          ],
+          "citation": "UNICEF Data / WHO-UNICEF JMP. (undated). SDG Goal 6: Clean Water and Sanitation. Accessed 2026-11-29.",
+          "url": "https://data.unicef.org/sdgs/goal-6-clean-water-sanitation/",
+          "type": "official_indicator_definition",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Sanitation — JMP service ladder",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP. (undated). Sanitation. Accessed 2026-11-29.",
+          "url": "https://washdata.org/topics/sanitation",
+          "type": "official_indicator_definition",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Wastewater flows, safely treated domestic wastewater flows, proportion SDG 6.3.1",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "World Health Organization. (undated). Indicator metadata registry, SDG 6.3.1, IMRID 5750. Accessed 2026-11-29.",
+          "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/5750",
+          "type": "official_indicator_methodology",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Indicator 6.3.1 — Proportion of domestic and industrial wastewater flow safely treated",
+          "authors": [
+            "UN-Water"
+          ],
+          "citation": "UN-Water. (undated). Indicator 6.3.1 methodology. Accessed 2026-11-29.",
+          "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-631-proportion-domestic-and-industrial",
+          "type": "official_indicator_methodology",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Indicator 6.5.2 — Proportion of transboundary basin area with an operational arrangement",
+          "authors": [
+            "UN-Water"
+          ],
+          "citation": "UN-Water. (undated). Indicator 6.5.2 methodology. Accessed 2026-11-29.",
+          "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-652-proportion-transboundary-basin-area",
+          "type": "official_indicator_methodology",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "primary-source country-page transcription plus explicit indicator comparability contract",
+        "snapshot": "data/noema-009/georgia-sdg6-wash-snapshot-2026-11-29.json",
+        "schema": "data/noema-009/georgia-sdg6-wash-snapshot.schema.json",
+        "test": "tests/test_noema009_georgia_sdg6_snapshot.py",
+        "method": "Transcribe only the five displayed Georgia SDG6 values; retain each indicator's reference period, unit, scope and denominator caveat; add explicit NOT_COMPARABLE decisions; validate that no composite or causal inference is permitted. No raw API payload, denominator reanalysis or independent statistical reproduction is claimed."
+      },
+      "limitations": [
+        "The SDG6 country page is live HTML; raw bytes, a revision identifier and SHA-256 were not obtained.",
+        "The displayed values have different units, scopes, denominators and reference periods and must not be combined.",
+        "The exact numerators, denominators, basin-area rows and uncertainty intervals are not displayed on the country summary page.",
+        "The 6.3.1 Georgia summary displays domestic wastewater only; the industrial component is unavailable.",
+        "The 6.3.2 ambient-water indicator is not a drinking-water potability or household exposure measure.",
+        "The 6.5.2 0% value does not prove that no formal bilateral agreements exist; operational criteria may not be fully met.",
+        "No subnational, utility-level, laboratory or basin-level operational dataset was obtained.",
+        "No causal, health-outcome, legal-compliance or local contamination inference is made."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-055-georgia-sdg6-water-services-and-wastewater-2026-11-29.md"
     }
   ]
 }
