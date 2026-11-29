@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-065",
+  "project_id": "BAKURIANI-DIDI-MITARBI-WWTP",
+  "observed_at": "2026-11-29",
+  "applicant": "United Water Supply Company of Georgia LLC",
+  "project_title": "Construction and operation of the sewerage system and wastewater treatment plant in Bakuriani and Didi Mitarbi",
+  "locations": [
+    "Bakuriani",
+    "Didi Mitarbi"
+  ],
+  "municipality": "Borjomi",
+  "procedures": [
+    {
+      "procedure": "scoping",
+      "status": "completed",
+      "status_date": "2023-10-25",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "status": "terminated",
+      "status_date": "2024-09-30",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    },
+    {
+      "procedure": "scoping",
+      "status": "terminated",
+      "status_date": "2023-07-11",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "status": "active",
+      "status_date": "2026-11-19",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    }
+  ],
+  "public_process": {
+    "hearing_date": "2026-12-29",
+    "hearing_time_local": "14:00",
+    "venue": "Bakuriani cinema building, Borjomi Municipality, Georgia",
+    "written_comments_deadline": "2027-01-20",
+    "deadline_inclusive": true,
+    "submission_email": "eia@mepa.gov.ge",
+    "submission_address": "National Environmental Agency, 150 David Aghmashenebeli Avenue, Tbilisi, Georgia",
+    "addressee": "National Environmental Agency"
+  },
+  "access": {
+    "nea_notice": "inspected",
+    "portal_procedure_metadata": "inspected",
+    "active_eia_report_payload": "not_extracted_from_portal_text_view",
+    "reason_for_2024_termination": "not_found_in_inspected_record"
+  },
+  "review_matrix": [
+    {
+      "id": "design_basis",
+      "status": "not_assessed",
+      "required_evidence": [
+        "average, peak-day and peak-hour flow",
+        "population equivalent and seasonal occupancy basis",
+        "infiltration/inflow assumptions",
+        "design horizon and reserve capacity"
+      ]
+    },
+    {
+      "id": "collection_coverage",
+      "status": "not_assessed",
+      "required_evidence": [
+        "service-area and connection coverage",
+        "pumping station inventory",
+        "overflow and bypass pathways"
+      ]
+    },
+    {
+      "id": "treatment_process",
+      "status": "not_assessed",
+      "required_evidence": [
+        "process train and treatment targets",
+        "cold-weather operating basis",
+        "redundancy, standby power and maintenance plan"
+      ]
+    },
+    {
+      "id": "effluent_receiving_water",
+      "status": "not_assessed",
+      "required_evidence": [
+        "receiving water body and discharge point",
+        "baseline upstream/downstream quality",
+        "applicable legal discharge limits and source version",
+        "low-flow and dilution assumptions"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "status": "not_assessed",
+      "required_evidence": [
+        "parameters and sampling points",
+        "frequency, method, laboratory and QA/QC",
+        "reporting and exceedance notification procedure"
+      ]
+    },
+    {
+      "id": "sludge_screenings",
+      "status": "not_assessed",
+      "required_evidence": [
+        "quantity and characterisation",
+        "stabilisation and storage",
+        "authorised transport and final treatment/disposal route"
+      ]
+    },
+    {
+      "id": "climate_resilience",
+      "status": "not_assessed",
+      "required_evidence": [
+        "flood and snowmelt ingress assumptions",
+        "extreme precipitation and access disruption",
+        "emergency storage and safe failure controls"
+      ]
+    },
+    {
+      "id": "alternatives_cumulative_effects",
+      "status": "not_assessed",
+      "required_evidence": [
+        "centralised/decentralised alternatives",
+        "construction and cumulative impacts",
+        "downstream user and ecosystem assessment"
+      ]
+    },
+    {
+      "id": "public_participation",
+      "status": "documented_in_notice",
+      "required_evidence": [
+        "accessible EIA and non-technical summary",
+        "hearing minutes and attendance record",
+        "comments register and reasoned responses",
+        "final decision and conditions"
+      ]
+    }
+  ],
+  "evidence_ladder": [
+    "not_assessed",
+    "documented_in_EIA",
+    "approved_in_decision",
+    "implemented",
+    "operationally_verified"
+  ],
+  "findings": [
+    "The NEA notice identifies the applicant, project type and two project locations.",
+    "The portal lists a 2026-11-19 active EIA procedure and prior procedure statuses dated 2023-07-11, 2023-10-25 and 2024-09-30.",
+    "The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive."
+  ],
+  "non_findings": [
+    "No current sewage discharge, contamination event or local health impact is established by the reviewed notice or portal metadata.",
+    "No design capacity, treatment process, receiving-water baseline, discharge point, effluent limit or sludge route was verified.",
+    "The reason for the 2024 EIA procedure termination is not stated in the inspected portal record.",
+    "No approval, construction completion or operational performance is established."
+  ],
+  "evidence_status": {
+    "facts": [
+      "applicant",
+      "project_description",
+      "locations",
+      "procedure_statuses_and_dates",
+      "hearing_date_time_venue",
+      "written_comment_deadline"
+    ],
+    "reproduced_result": [
+      "chronology_and_deadline_ordering_from_frozen_official_metadata"
+    ],
+    "inference": [
+      "public_review_window_creates_a_time_bound_accountability_opportunity"
+    ],
+    "hypothesis": [
+      "seasonal_flow_and_pollutant_load_variation_should_be_checked_against_local_data"
+    ],
+    "untested_ideas": [
+      "EIA_to_operations_evidence_ledger"
+    ]
+  },
+  "privacy": {
+    "contains_personal_data": false,
+    "contains_private_coordinates": false,
+    "contains_nonpublic_documents": false,
+    "raw_household_or_operator_records": false
+  }
+}
