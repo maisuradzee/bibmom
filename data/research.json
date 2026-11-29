@@ -4946,6 +4946,83 @@
         "The public procurement contract contains personal and banking fields; these were deliberately excluded from the repository record.",
         "No sample-level or station-level water-quality results are contained in the announcement or the inspected contract text."
       ]
+    },
+    {
+      "id": "NOEMA-2026-064",
+      "title": "NOEMA-005 — Run97 Kahan compensation-state merge versus Neumaier state on OpenMP threads",
+      "date": "2026-11-29",
+      "category": "numerical analysis / parallel computing",
+      "summary": "A native C11/OpenMP experiment compared seven reduction methods on two 64 MiB binary64 cancellation layouts at 1/2/4 observed threads (42 configurations, 420 measured reductions). Full Neumaier state matched the Fraction-derived exact reference in 60/60 runs; Kahan worker state merged with Neumaier matched 30/60, Kahan state merged with Kahan 10/60, scalar Kahan 10/60, long double 40/60, naive and pairwise 0/60. One managed KVM guest only; bare-metal and independent physical-host replication are not verified.",
+      "file": "research/preprints/NOEMA-2026-064-run97-kahan-state-merge-openmp-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "The accuracy of floating point summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). SIAM Journal on Scientific Computing, 14(4), 783–799. DOI: 10.1137/0914050.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Accurate Sum and Dot Product",
+          "authors": [
+            "Takeshi Ogita",
+            "Siegfried M. Rump",
+            "Shin'ichi Oishi"
+          ],
+          "citation": "Ogita, T., Rump, S. M., & Oishi, S. (2005). SIAM Journal on Scientific Computing, 26(6), 1955–1988. DOI: 10.1137/030601818.",
+          "url": "https://doi.org/10.1137/030601818",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "2005",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "OpenMP API Specification 5.2 — parallel Construct",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP API Specification 5.2, §10.1, parallel construct semantics and team creation.",
+          "url": "https://www.openmp.org/spec-html/5.2/openmpse57.html",
+          "type": "official_technical_standard",
+          "publication_date": "2021",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Run97 raw OpenMP samples and provenance manifest",
+          "authors": [
+            "NOEMA Research"
+          ],
+          "citation": "NOEMA-2026-005-OPENMP-LOCAL-004: 42 configurations, 420 measured reductions, raw compressed samples and SHA-256 manifest.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-005/run97-kahan-state-manifest-2026-11-29.json",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "experiment_id": "NOEMA-2026-005-OPENMP-LOCAL-004",
+        "design": "C11/OpenMP, 8,388,608 binary64 values (64 MiB), interleaved and grouped cancellation layouts, seven methods, 1/2/4 requested and observed threads, two warm-ups and ten measured repetitions per configuration.",
+        "exact_reference": "Python fractions.Fraction over exact binary64 fixture values; closed-form exact sum N/2 = 4,194,304.",
+        "merge_comparison": "Kahan scalar partial; Kahan (sum, correction) state merged by Kahan; Kahan state merged by Neumaier; full Neumaier state; naive; long double; pairwise.",
+        "timing": "CLOCK_MONOTONIC_RAW wall time and CLOCK_PROCESS_CPUTIME_ID process CPU time; timed region includes OpenMP team creation/join, full array scan and partial merge; peak process RSS recorded separately.",
+        "reproduction": "scripts/reproduce_noema005_run97.py verifies compressed and uncompressed raw SHA-256, source and runner SHA-256, summary SHA-256, Fraction oracle and all 42 derived summaries.",
+        "evidence_boundary": "One managed KVM guest with five visible CPUs and four-CPU-equivalent cgroup quota; bare metal and independent physical-host replication are not verified. No CPU pinning, NUMA controls, hardware counters or DRAM-bandwidth measurement."
+      },
+      "limitations": [
+        "Synthetic cancellation fixtures only; not representative of every production numerical distribution.",
+        "One managed KVM guest only; no physical-host or external-team replication.",
+        "Timed region includes OpenMP team creation/join; no persistent-team steady-state benchmark.",
+        "No CPU pinning, frequency locking, NUMA experiment, hardware counters or DRAM-bandwidth measurement.",
+        "The exact oracle uses Python Fraction; MPFR was not available.",
+        "long double precision is ABI-dependent and is not a portable exact accumulator.",
+        "Ten repetitions per configuration are descriptive; no confidence intervals or general performance claims are made.",
+        "This comparison covers the named Kahan merge variants only; it does not prove every compensated or exact-summation algorithm fails."
+      ]
     }
   ]
 }

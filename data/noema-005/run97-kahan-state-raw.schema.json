@@ -1,0 +1,27 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://maisuradzee.github.io/bibmom/schemas/noema005-run97-raw.schema.json",
+  "title":"NOEMA-005 Run97 Kahan-state OpenMP raw measurements",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","run_id","research_id","source_commit","n","array_bytes","warmups","repetitions","leaf_size","layouts","max_rss_kib","environment","compiler_flags"],
+  "properties":{
+    "schema_version":{"const":1},"run_id":{"const":"run97-kahan-state-openmp-x86_64-2026-11-29"},"research_id":{"const":"NOEMA-2026-064"},
+    "source_commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},"n":{"const":8388608},"array_bytes":{"const":67108864},"warmups":{"const":2},"repetitions":{"const":10},"leaf_size":{"const":256},
+    "max_rss_kib":{"type":"integer","minimum":1},"compiler_flags":{"type":"array","minItems":8,"maxItems":8,"items":{"type":"string"}},
+    "environment":{"type":"object","additionalProperties":false,"required":["system","release","machine","python","compiler","visible_cpu_count","guest_reported_cpu_model","hypervisor_context","cgroup_cpu_max","cgroup_memory_max_bytes","host_identifier_persisted","bare_metal_verified"],"properties":{
+      "system":{"const":"Linux"},"release":{"type":"string"},"machine":{"const":"x86_64"},"python":{"type":"string"},"compiler":{"type":"string"},"visible_cpu_count":{"type":"integer","minimum":1},
+      "guest_reported_cpu_model":{"type":["string","null"]},"hypervisor_context":{"type":"string"},"cgroup_cpu_max":{"type":["string","null"]},"cgroup_memory_max_bytes":{"type":["string","null"]},
+      "host_identifier_persisted":{"const":false},"bare_metal_verified":{"const":false}
+    }},
+    "layouts":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"object","additionalProperties":false,"required":["name","exact_reference","cases"],"properties":{
+      "name":{"enum":["interleaved","grouped"]},"exact_reference":{"const":4194304},
+      "cases":{"type":"array","minItems":21,"maxItems":21,"items":{"type":"object","additionalProperties":false,"required":["method","requested_threads","actual_threads","wall_ns","process_cpu_ns","results"],"properties":{
+        "method":{"enum":["naive","kahan_scalar","kahan_state_kahan_merge","kahan_state_neumaier_merge","neumaier_state","long_double","pairwise"]},
+        "requested_threads":{"enum":[1,2,4]},"actual_threads":{"enum":[1,2,4]},
+        "wall_ns":{"type":"array","minItems":10,"maxItems":10,"items":{"type":"integer","minimum":1}},
+        "process_cpu_ns":{"type":"array","minItems":10,"maxItems":10,"items":{"type":"integer","minimum":1}},
+        "results":{"type":"array","minItems":10,"maxItems":10,"items":{"type":"number"}}
+      }}}
+    }}}
+  }
+}

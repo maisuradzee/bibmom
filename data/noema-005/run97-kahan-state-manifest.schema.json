@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://maisuradzee.github.io/bibmom/schemas/noema005-run97-manifest.schema.json",
+  "title":"NOEMA-005 Run97 provenance manifest",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","research_id","run_id","source_commit","source_path","runner_path","source_sha256","runner_sha256","binary_sha256","raw_path","raw_sha256","raw_uncompressed_sha256","summary_path","summary_sha256","exact_reference_fraction","exact_reference_method","compiler_flags","environment","limitations"],
+  "properties":{
+    "schema_version":{"const":1},"research_id":{"const":"NOEMA-2026-064"},"run_id":{"const":"run97-kahan-state-openmp-x86_64-2026-11-29"},
+    "source_commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},"source_path":{"const":"scripts/noema005_run97_kahan_state_openmp.c"},"runner_path":{"const":"scripts/run_noema005_run97.py"},
+    "source_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"runner_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"binary_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "raw_path":{"const":"run97-kahan-state-raw-2026-11-29.json.gz"},"raw_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"raw_uncompressed_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "summary_path":{"const":"run97-kahan-state-summary-2026-11-29.json"},"summary_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "exact_reference_fraction":{"const":"4194304/1"},"exact_reference_method":{"type":"string"},
+    "compiler_flags":{"type":"array","minItems":8,"maxItems":8,"items":{"type":"string"}},
+    "environment":{"type":"object"},"limitations":{"type":"array","minItems":4,"items":{"type":"string"}}
+  }
+}
