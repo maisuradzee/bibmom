@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-064",
+  "run_id": "run97-kahan-state-openmp-x86_64-2026-11-29",
+  "source_commit": "b2c0a1a725badd7abfc9729c060879b4a8e99ef2",
+  "source_path": "scripts/noema005_run97_kahan_state_openmp.c",
+  "runner_path": "scripts/run_noema005_run97.py",
+  "source_sha256": "18de5792cfd982948ddd401941b2b77160ed5202320936236e27f7245c451bb6",
+  "runner_sha256": "dfc2e5d0b98536a42ed5e5e5f1f0e6358bb22936821c48499c5cb3e68d773450",
+  "binary_sha256": "2b818fd4f774eedb225a30245128844f99ea2b65cfab5032f04bf8eabdfd759b",
+  "raw_path": "run97-kahan-state-raw-2026-11-29.json.gz",
+  "raw_sha256": "7af71dc7120ab5bd7f36cfed96e6a9def8789836316e25729d85f9d208b6edfb",
+  "raw_uncompressed_sha256": "9cca82b33960b5c27f1c81e75585ff94c8bc28a6daab1bc3c68bd03493d53072",
+  "summary_path": "run97-kahan-state-summary-2026-11-29.json",
+  "summary_sha256": "760bc4c7fbeed4fffb91b059d32da343d6e6a62807ce23157910b9567d12e893",
+  "exact_reference_fraction": "4194304/1",
+  "exact_reference_method": "Python fractions.Fraction over the exact binary64 fixture values; closed-form N/2 cross-check",
+  "compiler_flags": [
+    "-O3",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fopenmp",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "environment": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "visible_cpu_count": 5,
+    "guest_reported_cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "hypervisor_context": "KVM reported by the guest environment; physical host identity not verified",
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max_bytes": "4294967296",
+    "host_identifier_persisted": false,
+    "bare_metal_verified": false
+  },
+  "limitations": [
+    "64 MiB synthetic cancellation fixtures only; this run is an algorithm comparison, not a production workload.",
+    "One managed KVM guest only; physical host and bare-metal status are not verified.",
+    "Timings include OpenMP team creation and join; no CPU pinning, NUMA controls or hardware counters were available.",
+    "No DRAM bandwidth, independent physical-host replication, MPFR result or external review is claimed."
+  ]
+}

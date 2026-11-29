@@ -76,6 +76,17 @@ jobs:
           test -f scripts/run_noema005_run96.py
           test -f scripts/reproduce_noema005_run96.py
           test -f tests/test_noema005_run96_openmp.py
+          test -f scripts/noema005_run97_kahan_state_openmp.c
+          test -f scripts/run_noema005_run97.py
+          test -f scripts/reproduce_noema005_run97.py
+          test -f data/noema-005/run97-kahan-state-raw-2026-11-29.json.gz
+          test -f data/noema-005/run97-kahan-state-summary-2026-11-29.json
+          test -f data/noema-005/run97-kahan-state-manifest-2026-11-29.json
+          test -f data/noema-005/run97-kahan-state-raw.schema.json
+          test -f data/noema-005/run97-kahan-state-summary.schema.json
+          test -f data/noema-005/run97-kahan-state-manifest.schema.json
+          test -f research/preprints/NOEMA-2026-064-run97-kahan-state-merge-openmp-2026-11-29.md
+          test -f tests/test_noema005_run97_kahan_state.py
           test -f data/noema-005/run96-openmp-raw-2026-11-29.json.gz
           test -f data/noema-005/run96-openmp-summary-2026-11-29.json
           test -f data/noema-005/run96-openmp-manifest-2026-11-29.json
@@ -562,6 +573,10 @@ jobs:
         run: python scripts/verify_noema005_run51_local_openmp.py
       - name: Reproduce NOEMA-005 Run73 frozen native OpenMP algorithm artifact
         run: python scripts/run_noema005_run73.py --check
+      - name: Reproduce NOEMA-005 Run97 frozen Kahan-state OpenMP measurements
+        run: python scripts/reproduce_noema005_run97.py
+      - name: Validate NOEMA-005 Run97 Kahan-state schemas and exactness results
+        run: python -m unittest discover -s tests -p 'test_noema005_run97_kahan_state.py' -v
       - name: Reproduce NOEMA-007 MHEWS 2026 reporting-gap snapshot
         run: python -m unittest discover -s tests -p 'test_noema007_mhews_snapshot.py' -v
       - name: Reproduce NOEMA-005 sharded reduction simulation and compare frozen results

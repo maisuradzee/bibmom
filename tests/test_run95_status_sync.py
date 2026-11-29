@@ -21,7 +21,9 @@ class Run96StatusSyncTests(unittest.TestCase):
         by_id = {item["id"]: item for item in catalogue["research"]}
         self.assertIn("NOEMA-2026-062", by_id)
         self.assertEqual(by_id["NOEMA-2026-062"]["status"], "preliminary")
-        self.assertEqual(len(catalogue["research"]), 54)
+        self.assertEqual(len({item["id"] for item in catalogue["research"]}), len(catalogue["research"]))
+        self.assertIn("NOEMA-2026-064", by_id)
+        self.assertEqual(by_id["NOEMA-2026-064"]["status"], "preliminary")
         self.assertIn("NOEMA-2026-063", by_id)
 
     def test_five_stream_portfolio_is_preserved(self):
