@@ -5076,12 +5076,13 @@
         "chronology": "Preserve each procedure row and its status date as a separate event; do not infer the reason for the 2024 termination or treat the 2026 active procedure as an approval.",
         "public_participation": "Record the notice's 2026-12-29 14:00 hearing and 2027-01-20 inclusive written-comment deadline with the stated official submission route.",
         "peer_review_context": "Use the Italian tourist-area WWTP LCA only to justify checking seasonal flow/load assumptions; do not transfer its measurements or conclusions to Georgia.",
-        "innovation": "Prototype a metadata-only EIA-to-operations evidence ladder. Require dated source evidence for each promotion from not_assessed through documented, approved, implemented and operationally_verified."
+        "innovation": "Prototype a metadata-only EIA-to-operations evidence ladder. Require dated source evidence for each promotion from not_assessed through documented, approved, implemented and operationally_verified.",
+        "related_documents": "Transcribed five related-document metadata rows (registration dates, document numbers and categories); none of the linked document bodies was extracted."
       },
       "limitations": [
         "No current EIA report, non-technical summary, maps or technical annexes were extracted.",
         "No design flow, population equivalent, treatment process, receiving-water baseline, discharge point, effluent limit or sludge route was verified.",
-        "The reason for the 2024 EIA procedure termination is not stated in the inspected portal record.",
+        "The portal lists deficiency letter no. 2939 on the 2024-09-30 termination date, but its contents and causal relationship are unverified.",
         "No local wastewater flow/load or seasonal occupancy series was obtained.",
         "The peer-reviewed seasonal-loading study concerns Italian plants and is contextual only; it does not establish a local effect in Bakuriani or Didi Mitarbi.",
         "No environmental approval, construction completion, current discharge or public-health impact is established."
