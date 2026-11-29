@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "audit_id": "NOEMA-INFRA-001-RUN104-POSTMERGE",
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "c4506de40cb33c8096549c49902b06bc9b1e2338",
+  "pull_request": {
+    "number": 429,
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "comparison_status": "diverged",
+    "ahead_by": 14,
+    "behind_by": 453,
+    "changed_files": 8,
+    "mergeable": false,
+    "submitted_review_count": 0
+  },
+  "branch_protection": {
+    "current_owner_readback_available": false,
+    "last_recorded_readback_source": "Run102",
+    "last_recorded_protected": false,
+    "interpretation": "Run102 protected=false is stale relative to this Main. The current integration cannot obtain an owner-authorized live ruleset read-back; HTTP 403 is an access limitation, not proof that settings are absent."
+  },
+  "restore_assurance": {
+    "independent_security_review_completed": false,
+    "conflict_safe_reconciliation_completed": false,
+    "clean_host_restore_drill_completed": false,
+    "external_trust_and_anti_rollback_verified": false,
+    "production_restore_performed": false
+  },
+  "decision": "keep_open_unmerged",
+  "comparison_context": "Post-merge comparison after PRs #486, #487 and #488; PR #488's own pre-merge snapshot was 14 ahead / 446 behind against Main b4fda23c3b1f2e5e8448f70341ae25cec6a949c3.",
+  "previous_comparisons": [
+    {
+      "main_sha": "b4fda23c3b1f2e5e8448f70341ae25cec6a949c3",
+      "comparison_status": "diverged",
+      "ahead_by": 14,
+      "behind_by": 446,
+      "observed_after_merge_of_pr": 487
+    },
+    {
+      "main_sha": "476a81b533dd2aa7ca14bb6a3deba50f35d75076",
+      "comparison_status": "diverged",
+      "ahead_by": 14,
+      "behind_by": 422,
+      "observed_after_merge_of_pr": 485
+    }
+  ],
+  "limitations": [
+    "The exact compare is pinned to Main c4506de40cb33c8096549c49902b06bc9b1e2338 and PR #429 head 0b2116c3c6109b398ac5ee450e8ae32dd79c5039.",
+    "Zero submitted review objects is not evidence that no off-platform review occurred.",
+    "No current owner-authorized live branch-protection/ruleset read-back was available.",
+    "The PR remains 14 ahead / 453 behind and diverged; no rebase or merge was attempted.",
+    "No independent security review or clean-host restore drill was completed.",
+    "No production or private backup data was accessed."
+  ]
+}
