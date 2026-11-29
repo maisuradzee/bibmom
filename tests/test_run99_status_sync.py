@@ -35,7 +35,9 @@ class Run99StatusSyncTests(unittest.TestCase):
         })
         by_id = {x["id"]: x for x in catalogue["research"]}
         self.assertEqual(by_id["NOEMA-2026-065"]["status"], "preliminary")
-        self.assertEqual(len(by_id), 56)
+        self.assertEqual(len(by_id), 57)
+        self.assertIn("NOEMA-2026-067", by_id)
+        self.assertEqual(by_id["NOEMA-2026-067"]["status"], "preliminary")
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_run99_audit_keeps_evidence_classes_and_limits(self):

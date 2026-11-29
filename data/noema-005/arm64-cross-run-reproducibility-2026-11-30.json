@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-067",
+  "snapshot_date": "2026-11-30",
+  "evidence_status": "reproduced_result",
+  "source_protocol_consistent": true,
+  "source_runs": [
+    {
+      "label": "run52",
+      "summary_path": "data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run52.json",
+      "source_commit": "8127a3e91ac348651de14c05afb8b77d162a83ab",
+      "pull_request": 443,
+      "benchmark_run_head_sha": "76e1beef01ebdef0e59db443f81d7f59991585d6",
+      "workflow_run_id": 46274612374,
+      "workflow_run_conclusion": "success",
+      "measured_runs": 768,
+      "runner_runtime_cells": 4
+    },
+    {
+      "label": "run58",
+      "summary_path": "data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run58.json",
+      "source_commit": "34f157ad9e4bdc0d4be918c8b83e89dd7a3f0991",
+      "pull_request": 445,
+      "benchmark_run_head_sha": "3b2098973e2818ead33f4559a2f9193dcaaddfc4",
+      "workflow_run_id": 46275153969,
+      "workflow_run_conclusion": "success",
+      "measured_runs": 768,
+      "runner_runtime_cells": 4
+    },
+    {
+      "label": "run89",
+      "summary_path": "data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json",
+      "source_commit": "b61eb884d7c802ac6fbadb1fd5a4ab6488f35c0c",
+      "pull_request": 423,
+      "benchmark_run_head_sha": "ca623c9e90ce57dceaf08745724ccaf6a2f93052",
+      "workflow_run_id": 46254089134,
+      "workflow_run_conclusion": "success",
+      "measured_runs": 768,
+      "runner_runtime_cells": 4
+    }
+  ],
+  "protocol": {
+    "repeat_count": 65536,
+    "value_count_per_layout": 196608,
+    "workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "layouts": [
+      "triplet_order",
+      "grouped_cancellation"
+    ],
+    "partitions": [
+      "contiguous",
+      "round_robin"
+    ],
+    "methods": [
+      "threaded_naive_scalar",
+      "threaded_neumaier_scalar",
+      "threaded_neumaier_state",
+      "threaded_fsum_partials"
+    ],
+    "warmups": 1,
+    "repetitions": 3,
+    "runner_runtime_cells": 4,
+    "configurations_per_cell": 64,
+    "measured_runs_per_cell": 192,
+    "random_seed": null,
+    "randomness": "none; deterministic constructed inputs",
+    "reference": "exact rational sum of the input binary64 values, rounded once to binary64",
+    "cpu_metric": "time.process_time_ns / time.perf_counter_ns",
+    "memory_metric": "tracemalloc peak delta; Python allocations only, not RSS or all native allocations",
+    "thread_identity": "threading.get_native_id; distinct native thread IDs per worker before sanitization"
+  },
+  "total_measured_runs": 2304,
+  "accuracy_totals": {
+    "naive_scalar": {
+      "correct": 0,
+      "total": 576
+    },
+    "neumaier_scalar": {
+      "correct": 504,
+      "total": 576
+    },
+    "neumaier_state": {
+      "correct": 576,
+      "total": 576
+    },
+    "fsum_partials": {
+      "correct": 504,
+      "total": 576
+    }
+  },
+  "median_speedup_by_method": {
+    "naive_scalar": {
+      "min": 0.417852208948039,
+      "median": 0.4347827634052711,
+      "max": 0.4476623748145253,
+      "all_run_level_medians_below_1": true
+    },
+    "neumaier_scalar": {
+      "min": 0.7377315232826089,
+      "median": 0.7576883643180576,
+      "max": 0.774990873279819,
+      "all_run_level_medians_below_1": true
+    },
+    "neumaier_state": {
+      "min": 0.7302495788898157,
+      "median": 0.7625547048146375,
+      "max": 0.771219439727008,
+      "all_run_level_medians_below_1": true
+    },
+    "fsum_partials": {
+      "min": 0.10634771842096383,
+      "median": 0.10741689992756483,
+      "max": 0.107533202459411,
+      "all_run_level_medians_below_1": true
+    }
+  },
+  "neumaier_state_cpu_wall_ratio_above_1_05": {
+    "gil_enabled": {
+      "count": 0,
+      "total": 288
+    },
+    "free_threaded": {
+      "count": 211,
+      "total": 288
+    }
+  },
+  "runner_cell_median_consistency": {
+    "per_run": [
+      {
+        "label": "run52",
+        "all_runner_runtime_cell_medians_below_1": false
+      },
+      {
+        "label": "run58",
+        "all_runner_runtime_cell_medians_below_1": true
+      },
+      {
+        "label": "run89",
+        "all_runner_runtime_cell_medians_below_1": true
+      }
+    ],
+    "all_batches_cell_medians_below_1": false,
+    "all_overall_method_medians_below_1": true
+  },
+  "interpretation": "Across three frozen hosted-ARM64 batches (2,304 measured runs), Neumaier compensation-state merging matched the exact binary64 reference in 576/576 runs. Scalar Neumaier and worker-local math.fsum partials each matched in 504/576; naive scalar partials matched in 0/576. Every run-level overall median threaded-to-serial speedup was below 1.0 for every method. Run52 contained some runner-cell medians above 1.0, but this was not reproduced in Run58 or Run89. For Neumaier-state, process CPU time / wall time exceeded 1.05 in 211/288 free-threaded samples and 0/288 GIL-enabled samples. This is consistent with CPU work occurring concurrently in free-threaded cells, but it does not establish useful wall-time speedup.",
+  "limitations": [
+    "This is a deterministic aggregation of three frozen run summaries, not a new execution of the benchmark or a re-analysis of raw timing samples.",
+    "All three batches used GitHub-hosted ARM64 runner cells; physical host identity and bare-metal status are not verified.",
+    "Run52 had some runner-cell median speedups above 1.0; this was not reproduced in Run58 and Run89, so per-cell wall-time gains are not stable.",
+    "Every run-level overall method median speedup was below 1.0; no robust wall-time speedup is established.",
+    "process_time_ns/perf_counter_ns above 1.05 indicates CPU time accumulation across threads, not necessarily useful throughput improvement.",
+    "tracemalloc measures Python allocations only; it is not RSS and does not capture all native allocations. No NUMA controls or hardware counters are available.",
+    "Inputs are deterministic constructed cancellation fixtures, not representative production workloads.",
+    "Only three hosted batches are included; independent external laboratory replication and peer review remain pending."
+  ]
+}
