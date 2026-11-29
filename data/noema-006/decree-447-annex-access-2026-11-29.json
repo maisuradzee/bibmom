@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-006",
+  "source_id": "georgia_decree_447_annex_2026",
+  "source_availability_status": "linked_on_official_matsne_page",
+  "official_document_url": "https://matsne.gov.ge/ka/document/view/7000572",
+  "attachment": {
+    "name": "447-დან.docx",
+    "listing_label": "447-დან.docx (46049b) - კორექტირებული",
+    "reported_size_bytes": 46049,
+    "download_url": "https://matsne.gov.ge/ka/document/download/7000572/0/1"
+  },
+  "accessed_at": "2026-11-29",
+  "retrieval_attempts": [
+    {
+      "method": "web_reader",
+      "outcome": "unsupported_content_type",
+      "detail": "The web reader returned 400 Unsupported content-type: application/msword; no attachment bytes were provided."
+    },
+    {
+      "method": "container_download",
+      "outcome": "failed_without_transport_metadata",
+      "detail": "The download operation failed without exposing an HTTP status, response headers or body."
+    }
+  ],
+  "content": {
+    "bytes_obtained": false,
+    "sha256": null,
+    "extracted_text_obtained": false,
+    "licence_or_reuse_terms_verified": false
+  },
+  "secondary_transcription": {
+    "source": "Legali.ge",
+    "evidence_status": "secondary_transcription_only",
+    "production_schedule_use_allowed": false
+  },
+  "operational_use_status": "blocked_pending_primary_payload_review",
+  "limitations": [
+    "The official HTML attachment listing establishes a linked file name and displayed byte size, not the attachment contents.",
+    "The web-reader content-type error does not establish that the Matsne server is unavailable.",
+    "The failed container download did not expose transport metadata and cannot establish a server-side outage.",
+    "No SHA-256 can be calculated without the exact attachment bytes.",
+    "No Annex-specific groundwater frequency or low-flow nitrate method may be operationalized from the secondary transcription alone.",
+    "Reuse/licensing terms for the attachment have not been verified."
+  ]
+}
