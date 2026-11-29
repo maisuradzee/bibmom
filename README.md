@@ -2,7 +2,8 @@
 
 **Starting Main:** b2c0a1a725badd7abfc9729c060879b4a8e99ef2  
 **PR #459 merge:** 17f593757df547de397f10c68bf9741dbe41393e  
-**Run98 research PR:** [#460 — NOEMA-009 Bakuriani/Didi Mitarbi wastewater EIA](https://github.com/maisuradzee/bibmom/pull/460)  
+**PR #460 merged Main:** e41257fb75869fe30273071e03c81d538b9e8cb1  
+**Research PR:** [#460 — NOEMA-009 Bakuriani/Didi Mitarbi wastewater EIA](https://github.com/maisuradzee/bibmom/pull/460) — merged.
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
 ## Run98 results
@@ -19,7 +20,8 @@
 ## CI and deployment
 
 - PR #459 exact head `df46e2f54e6436826a0bff8d8fc9c2d8b89cb0df`: Quality CI run #4039 and WRP cross-format reproduction run #147 passed; merged as `17f593757df547de397f10c68bf9741dbe41393e`.
-- PR #460 exact head `d1f4778d9e266ead2e44667a26a40128267e9ab1`: Quality CI run #4053 passed 1,424 tests (one MPFR skip), including schema, frozen-result, site-build and publication-boundary checks; WRP cross-format reproduction run #161 passed. Merged as `e41257fb75869fe30273071e03c81d538b9e8cb1`.\n- Post-merge Main Quality CI and GitHub Pages deploy job are not independently verified in this run; the public site is not claimed updated.
+- PR #460 exact head `d1f4778d9e266ead2e44667a26a40128267e9ab1`: Quality CI run #4053 passed 1,424 tests (one MPFR skip), including schema, frozen-result, site-build and publication-boundary checks; WRP cross-format reproduction run #161 passed. Merged as `e41257fb75869fe30273071e03c81d538b9e8cb1`.
+- Post-merge Main Quality CI and GitHub Pages deploy job are not independently verified in this run; the public site is not claimed updated.
 - MPFR development-library skip remains separately disclosed in the CI environment.
 
 Detailed report: [Run98 audit](docs/run-audits/2026-11-29-run-98.md).  
