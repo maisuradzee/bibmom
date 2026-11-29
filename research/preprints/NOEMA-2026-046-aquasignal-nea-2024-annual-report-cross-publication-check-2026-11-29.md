@@ -79,7 +79,7 @@ The new machine-readable cross-check record preserves the original reported coun
 
 1. LEPL National Environmental Agency of Georgia. *2024 Annual Report*. Official PDF, groundwater pp. 7–8 and surface-water monitoring p. 11. https://www.nea.gov.ge/Ge/Download/File/1354
 2. Government of Georgia. *Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle)*, submitted 2025-04-01. https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf
-3. National Environmental Agency of Georgia. Announcement of the 2021–2025 groundwater monitoring report and nitrate-risk field methodology, 2026-11-26. https://www.nea.gov.ge/Ge/News/3461
+3. National Environmental Agency of Georgia. Announcement of the 2021–2025 groundwater monitoring report and nitrate-risk field methodology, 2026-11-26. https://nea.gov.ge/ajs/News/3461
 
 ## Verification status
 
