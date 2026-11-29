@@ -17,6 +17,9 @@ class Run98StatusSyncTests(unittest.TestCase):
         self.assertIn("17f593757df547de397f10c68bf9741dbe41393e", status)
         self.assertIn("e41257fb75869fe30273071e03c81d538b9e8cb1", readme)
         self.assertIn("e41257fb75869fe30273071e03c81d538b9e8cb1", status)
+        self.assertIn("8ccc8b66203861f1af8497e9191a76499abd9056", readme)
+        self.assertIn("8ccc8b66203861f1af8497e9191a76499abd9056", status)
+        self.assertIn("PR #461 exact head", status)
         self.assertIn("PR #460 exact head", status)
 
     def test_catalogue_contains_run96_preliminary_record(self):
@@ -40,7 +43,7 @@ class Run98StatusSyncTests(unittest.TestCase):
             "NOEMA-INFRA-001", "NOEMA-2026-009"
         })
         self.assertTrue(any("Run96" in x for x in by_id["NOEMA-2026-005"]["methodology"]))
-        self.assertIn("14 ahead / 223 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
+        self.assertIn("14 ahead / 234 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
         self.assertEqual(by_id["NOEMA-2026-007"]["status"], "active")
 
     def test_run98_audit_and_bakuriani_privacy_boundary(self):
@@ -48,6 +51,8 @@ class Run98StatusSyncTests(unittest.TestCase):
         self.assertIn("NOEMA-2026-065", audit)
         self.assertIn("17f593757df547de397f10c68bf9741dbe41393e", audit)
         self.assertIn("e41257fb75869fe30273071e03c81d538b9e8cb1", audit)
+        self.assertIn("8ccc8b66203861f1af8497e9191a76499abd9056", audit)
+        self.assertIn("PR #461 exact head", audit)
         self.assertIn("PR #460 exact head", audit)
         self.assertIn("Pages is not claimed updated", audit)
         self.assertIn("not extracted", audit.lower())
