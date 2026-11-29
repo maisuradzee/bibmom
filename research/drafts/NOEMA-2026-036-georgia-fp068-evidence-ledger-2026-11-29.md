@@ -60,6 +60,7 @@ The accompanying JSON snapshot and closed schema preserve each component's stage
 - **ID:** NOEMA-2026-036
 - **სტატუსი:** preliminary
 - **მტკიცებულების სტატუსი:** FACT / INFERENCE / UNTESTED IDEA
+- **თარიღი:** 2026-11-29
 - **თარიღი / ბოლო განახლება:** 2026-11-29
 - **სფერო / გეოგრაფიული ფარგლები:** საქართველოს GCF-FP068 პროექტის საჯარო, აგრეგირებული განხორციელების მტკიცებულება
 - **ავტორი / მომზადების სისტემა:** NOEMA research workflow
