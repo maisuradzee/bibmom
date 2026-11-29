@@ -533,3 +533,27 @@ The full audit and exact digest references are in [the Run 55 artifact reproduct
 ## Run81 — OpenMP scheduling and full-state merge order (2026-11-29)
 
 See [NOEMA-2026-041](NOEMA-2026-041-run81-openmp-scheduling-tree-merge-2026-11-29.md). The native C/OpenMP Run81 protocol tested static/dynamic schedules, 4096/65536 chunks, serial/pairwise full-Neumaier-state merge and 1/2/4 workers on two deterministic cancellation layouts. All 192 measured rows were exact. Four-vs-one median speedup was 3.412× across 16 matched comparisons; dynamic scheduling was faster in 3/8 four-worker comparisons (median dynamic/static ratio 1.073); pairwise tree versus serial state merge was effectively tied (median ratio 1.002). The run used one managed KVM x86-64 guest with five visible CPUs and a four-CPU quota. Timing is descriptive; no bare-metal, independent-host, physical ARM64 or DRAM-counter evidence is claimed.
+
+
+## 2026-11-29 — Run89 hosted ARM64 experiment-002 replication
+
+**Evidence status:** preliminary; no independent external review. The exact PR #423 head `ca623c9e90ce57dceaf08745724ccaf6a2f93052` completed workflow [46254089134](https://github.com/maisuradzee/bibmom/actions/runs/46254089134) successfully, with a separate Quality CI run [46254089097](https://github.com/maisuradzee/bibmom/actions/runs/46254089097). Four GitHub-hosted ARM64 cells were executed: Ubuntu 24.04 ARM64 and macOS 15 ARM64, each with GIL-enabled and free-threaded CPython 3.14.10.
+
+**Protocol:** two deterministic binary64 layouts; 65,536 repeats per triplet and 196,608 values per layout; 1/2/4/8 workers; contiguous and round-robin partitions; four methods (naive scalar partials, Neumaier scalar partials, Neumaier compensation-state merge, and worker-local `math.fsum` partials); one warm-up and three measured repetitions. This gives 64 configurations per cell, 256 configurations and 768 measured threaded runs in total. The two input SHA-256 values matched across all four reports.
+
+**Accuracy against the exact rational sum rounded once to binary64:**
+
+| Method | Correct runs | Total |
+|---|---:|---:|
+| Naive scalar partials | 0 | 192 |
+| Neumaier scalar partials | 168 | 192 |
+| Neumaier compensation-state merge | **192** | **192** |
+| Worker-local `math.fsum` partials | 168 | 192 |
+
+**CPU concurrency and wall-time:** for Neumaier-state, process CPU-time/wall-time exceeded 1.05 in 70/96 free-threaded samples and 0/96 GIL-enabled samples. However, every runner/runtime cell's median threaded-to-serial speedup was below 1.0 for every method. Across all cells, the median speedup was 0.7302 for Neumaier-state. This is evidence of aggregate CPU activity in free-threaded CPython, not a wall-time speedup. Isolated individual configurations can exceed 1.0; the cell-level medians do not.
+
+**Memory and limitations:** the recorded memory metric is `tracemalloc` peak delta (Python allocations only), not RSS or native allocations. These are GitHub-hosted ARM64 jobs, not a user-controlled bare-metal host or an independent external replication. The synthetic cancellation workload, three repetitions, runner quota/host variation and absence of DRAM/cache counters limit generalisation. No production speedup is claimed.
+
+**Artifact provenance:** all four downloaded artifact ZIP SHA-256 values matched the GitHub Actions artifact API digests; extracted sanitized JSON SHA-256 values and byte counts are pinned in [the Run89 frozen summary](../../data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json). The downloadable artifacts expire on 2026-12-29. Raw native thread IDs and detailed host build strings were removed before public upload.
+
+**Conclusion:** the compensation-state method retained the tested accuracy invariant on all 192 hosted ARM64 runs, but the Python-thread implementation did not show a median wall-time advantage over serial execution. The next meaningful step is same-host physical ARM64 and x86-64 benchmarking with native kernels, affinity, memory-bandwidth counters and independent repetitions.
