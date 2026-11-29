@@ -1,0 +1,67 @@
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Run85StatusSyncTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.audit = (ROOT / "docs/run-audits/2026-11-29-run-85.md").read_text(encoding="utf-8")
+        cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        cls.project_status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
+        cls.portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
+        cls.portfolio_schema = json.loads((ROOT / "data/research-portfolio.schema.json").read_text(encoding="utf-8"))
+        cls.catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
+        cls.streams = {item["id"]: item for item in cls.portfolio["streams"]}
+
+    def test_portfolio_schema_and_four_streams_remain_valid(self):
+        Draft202012Validator(self.portfolio_schema).validate(self.portfolio)
+        self.assertEqual(
+            set(self.streams),
+            {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001"},
+        )
+
+    def test_catalogue_remains_preliminary_until_independent_review(self):
+        records = self.catalogue["research"]
+        self.assertEqual(len(records), 39)
+        self.assertTrue(all(record["status"] == "preliminary" for record in records))
+
+    def test_run85_sha_and_exact_head_checks_are_recorded(self):
+        for document in (self.audit, self.readme, self.project_status):
+            self.assertIn("70be78de875a5330224eb82d1bfbc1630ea9f616", document)
+        self.assertIn("a0a1f2e0bcd5586f8d6958158719cd59741f78a2", self.audit)
+        self.assertIn("46244421699", self.audit)
+        self.assertIn("46244421737", self.audit)
+        self.assertIn("46244421656", self.audit)
+
+    def test_aquasignal_historical_denominators_and_evidence_boundary_are_preserved(self):
+        detail = self.streams["NOEMA-2026-006"]["status_detail"].casefold()
+        self.assertIn("750", detail)
+        self.assertIn("694", detail)
+        self.assertIn("129", detail)
+        self.assertIn("not laboratory", detail)
+        self.assertIn("self-reported", detail)
+
+    def test_noema007_is_not_promoted_to_cross_level_or_causal_result(self):
+        detail = self.streams["NOEMA-2026-007"]["status_detail"].casefold()
+        self.assertIn("appendix c", detail)
+        self.assertIn("not a new sample", detail)
+        self.assertIn("cross-level", detail)
+
+    def test_infra_blocker_and_post_merge_deployment_uncertainty_are_explicit(self):
+        detail = self.streams["NOEMA-INFRA-001"]["status_detail"].casefold()
+        self.assertIn("protected=false", detail)
+        self.assertIn("not re-read", detail)
+        self.assertIn("pr #358", detail)
+        self.assertIn("post-merge limitation", self.audit.casefold())
+        self.assertIn("pages is not marked updated", self.audit.casefold())
+
+
+if __name__ == "__main__":
+    unittest.main()
