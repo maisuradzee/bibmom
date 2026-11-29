@@ -281,6 +281,96 @@
       "scope_limitations": [
         "This grouped milestone records acts not individually verified in Run89; it does not assert non-adoption or legal non-compliance."
       ]
+    },
+    {
+      "id": "GE-WATERBODY-IDENTIFICATION-BOUNDARIES",
+      "authority": "Government of Georgia",
+      "action": "Adopt the procedure for identification of water bodies and determination of their boundaries.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(a)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-WATER-PROTECTION-STRIPS",
+      "authority": "Government of Georgia",
+      "action": "Adopt the regulation on water-protection strips.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(c)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-DRINKING-WATER-SANITARY-PROTECTION-ZONES",
+      "authority": "Government of Georgia",
+      "action": "Approve the procedure for establishing sanitary protection zones around drinking-water supply facilities and regulating activities within them.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(d)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-SURFACE-WATER-QUALITY-STANDARDS",
+      "authority": "Government of Georgia",
+      "action": "Approve surface-water quality standards.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(e)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
+    },
+    {
+      "id": "GE-SPECIAL-WATER-USE-PERMIT-RULE",
+      "authority": "Government of Georgia",
+      "action": "Approve the procedure and conditions for issuing special water-use permits for surface-water bodies.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(b)(f)",
+      "deadline": "2027-09-01",
+      "status": "future_due",
+      "status_evidence": "The consolidated law sets the 2027-09-01 deadline. The deadline is in the future as of 2026-11-29; completion is not yet due or verified.",
+      "verification_items": [
+        "official_act_number_and_date",
+        "full_regulation_or_procedure_text",
+        "effective_date_and_transition",
+        "public_data_or_map_access"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ]
     }
   ],
   "data_needs": [
