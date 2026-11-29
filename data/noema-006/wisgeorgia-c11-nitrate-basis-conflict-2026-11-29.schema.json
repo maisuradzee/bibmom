@@ -16,7 +16,8 @@
     "resolution",
     "scope",
     "limitations",
-    "privacy"
+    "privacy",
+    "cross_source_check"
   ],
   "properties": {
     "schema_version": {
@@ -186,6 +187,132 @@
         },
         "personal_data_included": {
           "const": false
+        }
+      }
+    },
+    "cross_source_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "title",
+        "url",
+        "publication_date",
+        "last_modified",
+        "accessed_at",
+        "data_provider",
+        "unit_statement",
+        "groundwater_scope",
+        "narrative_scope",
+        "source_lineage_status",
+        "conclusion"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "last_modified": {
+          "type": "string",
+          "format": "date"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "data_provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_statement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rivers_and_lakes",
+            "groundwater"
+          ],
+          "properties": {
+            "rivers_and_lakes": {
+              "const": "mg NO3-N/L"
+            },
+            "groundwater": {
+              "const": "mg NO3/L"
+            }
+          }
+        },
+        "groundwater_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "period",
+            "listed_monitoring_points",
+            "points_with_data",
+            "sampling_frequency_per_year",
+            "aggregated_values"
+          ],
+          "properties": {
+            "period": {
+              "const": "2016-2017"
+            },
+            "listed_monitoring_points": {
+              "const": 45
+            },
+            "points_with_data": {
+              "const": 34
+            },
+            "sampling_frequency_per_year": {
+              "const": 2
+            },
+            "aggregated_values": {
+              "const": true
+            }
+          }
+        },
+        "narrative_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claims",
+            "regional_site_denominators_in_text",
+            "status"
+          ],
+          "properties": {
+            "claims": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 20
+              }
+            },
+            "regional_site_denominators_in_text": {
+              "const": false
+            },
+            "status": {
+              "const": "ambiguous_without_regional_denominators"
+            }
+          }
+        },
+        "source_lineage_status": {
+          "const": "same_underlying_source_version_not_verified"
+        },
+        "conclusion": {
+          "type": "string",
+          "minLength": 100
         }
       }
     }
