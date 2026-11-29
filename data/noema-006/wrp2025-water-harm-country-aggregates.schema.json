@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NOEMA-2026-046 WRP 2025 self-reported drinking-water harm aggregates",
+  "title": "NOEMA-2026-006 WRP 2025 CSV country-level water-harm extension",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,14 +11,16 @@
     "global",
     "country_rows",
     "country_set_git_blob_sha1",
-    "limitations"
+    "limitations",
+    "cross_format_validation",
+    "privacy"
   ],
   "properties": {
     "schema_version": {
       "const": 1
     },
     "study_id": {
-      "const": "NOEMA-2026-046"
+      "const": "NOEMA-2026-006"
     },
     "source": {
       "type": "object",
@@ -211,6 +213,54 @@
       "items": {
         "type": "string",
         "minLength": 10
+      }
+    },
+    "cross_format_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_parquet_git_blob_sha1",
+        "reference_parquet_sha256",
+        "reference_parquet_exact_pct",
+        "csv_exact_pct_rounded_6",
+        "matches_at_6dp",
+        "publisher_rounded_sum_pct"
+      ],
+      "properties": {
+        "reference_parquet_git_blob_sha1": {
+          "const": "3e785688e067ded5fdfbe9b50721023ecea87826"
+        },
+        "reference_parquet_sha256": {
+          "const": "07b4632826e13ec1975ec977b0e057b528547c6f7805c0838abc1586b78da56b"
+        },
+        "reference_parquet_exact_pct": {
+          "const": 12.957197561903236
+        },
+        "csv_exact_pct_rounded_6": {
+          "const": 12.957198
+        },
+        "matches_at_6dp": {
+          "const": true
+        },
+        "publisher_rounded_sum_pct": {
+          "const": 13
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_microdata_committed",
+        "respondent_ids_committed"
+      ],
+      "properties": {
+        "raw_microdata_committed": {
+          "const": false
+        },
+        "respondent_ids_committed": {
+          "const": false
+        }
       }
     }
   }
