@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-007 Georgia landslide monitoring-to-action evidence crosswalk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "as_of",
+    "sources",
+    "observations",
+    "observed_stages",
+    "interpretation_limits",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-007-GEORGIA-LANDSLIDE-EVIDENCE-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-007"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "const": "2026-11-29"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "observed_stages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "monitoring_installed",
+          "telemetry_integrated",
+          "target_only",
+          "platform_deployed",
+          "warning_dissemination_capability",
+          "forecast_or_threshold",
+          "warning_issued",
+          "delivery_verified",
+          "human_receipt_verified",
+          "protective_action_verified",
+          "impact_evaluated",
+          "data_sharing_protocol_agreed",
+          "public_data_access_confirmed"
+        ]
+      }
+    },
+    "interpretation_limits": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "exact_site_coordinates_included",
+        "raw_sensor_telemetry_included",
+        "community_participant_records_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "exact_site_coordinates_included": {
+          "const": false
+        },
+        "raw_sensor_telemetry_included": {
+          "const": false
+        },
+        "community_participant_records_included": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "title",
+        "publisher",
+        "publication_date",
+        "source_type",
+        "url",
+        "accessed_at",
+        "note"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{3,64}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 10
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 3
+        },
+        "publication_date": {
+          "type": "string",
+          "pattern": "^(undated|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+        },
+        "source_type": {
+          "enum": [
+            "primary_agency_page",
+            "primary_implementer_page",
+            "peer_reviewed_review"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date",
+          "const": "2026-11-29"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "source_id",
+        "metric",
+        "value",
+        "unit",
+        "geographic_scope",
+        "reference_period",
+        "definition",
+        "evidence_stage"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{3,64}$"
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{3,64}$"
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 3
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "hydrometeorological_station",
+            "mixed_observation_station",
+            "landslide_body",
+            "landslide_prone_location",
+            "information_platform"
+          ]
+        },
+        "geographic_scope": {
+          "const": "Georgia"
+        },
+        "reference_period": {
+          "type": "string",
+          "minLength": 5
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 20
+        },
+        "evidence_stage": {
+          "enum": [
+            "monitoring_installed",
+            "telemetry_integrated",
+            "target_only",
+            "platform_deployed",
+            "warning_dissemination_capability",
+            "forecast_or_threshold",
+            "warning_issued",
+            "delivery_verified",
+            "human_receipt_verified",
+            "protective_action_verified",
+            "impact_evaluated",
+            "data_sharing_protocol_agreed",
+            "public_data_access_confirmed"
+          ]
+        }
+      }
+    }
+  }
+}

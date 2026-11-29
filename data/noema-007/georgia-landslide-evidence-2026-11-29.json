@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-007-GEORGIA-LANDSLIDE-EVIDENCE-2026-11-29",
+  "study_id": "NOEMA-2026-007",
+  "as_of": "2026-11-29",
+  "sources": [
+    {
+      "source_id": "nea_2026_07_14",
+      "title": "Nino Tandilashvili on the expansion of the hydrometeorological observation network of the National Environmental Agency",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-07-14",
+      "source_type": "primary_agency_page",
+      "url": "https://nea.gov.ge/En/News/2419",
+      "accessed_at": "2026-11-29",
+      "note": "NEA reports 278 hydrometeorological stations installed, 298 as an end-2026 target, monitoring systems on 28 landslide bodies including 22 integrated into one server platform, and an ICT capability for warning dissemination."
+    },
+    {
+      "source_id": "undp_fp068_current_page",
+      "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publisher": "United Nations Development Programme Georgia",
+      "publication_date": "undated",
+      "source_type": "primary_implementer_page",
+      "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+      "accessed_at": "2026-11-29",
+      "note": "The page reports 150 of 154 mixed observation stations, 11 landslide-prone locations, MHDRIS deployed at EMS with a public data-sharing protocol still to be agreed, and project status ongoing with an end date of January 2028."
+    },
+    {
+      "source_id": "salam_etal_nhess_2026",
+      "title": "Review article: rainfall-induced landslide early warning systems through the lens of the early warnings for all framework — advances, gaps, and perspectives",
+      "publisher": "Natural Hazards and Earth System Sciences",
+      "publication_date": "2026-11-02",
+      "source_type": "peer_reviewed_review",
+      "url": "https://doi.org/10.5194/nhess-26-5469-2026",
+      "accessed_at": "2026-11-29",
+      "note": "Peer-reviewed review of 45 rainfall-induced landslide warning/forecasting systems; 27 were classified operational (26 LEWS and one forecast-focused system) across 19 countries. The review discusses local scalability, sensor maintenance, data scarcity, forecast verification and community-engagement gaps."
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "nea_hydromet_278",
+      "source_id": "nea_2026_07_14",
+      "metric": "hydrometeorological_stations_installed",
+      "value": 278,
+      "unit": "hydrometeorological_station",
+      "geographic_scope": "Georgia",
+      "reference_period": "as_reported_2026-07-14",
+      "definition": "NEA reports 278 hydrometeorological stations already installed across Georgia; the separately stated 298 is a target by the end of 2026.",
+      "evidence_stage": "monitoring_installed"
+    },
+    {
+      "observation_id": "nea_hydromet_target_298",
+      "source_id": "nea_2026_07_14",
+      "metric": "hydrometeorological_stations_target",
+      "value": 298,
+      "unit": "hydrometeorological_station",
+      "geographic_scope": "Georgia",
+      "reference_period": "target_by_2026-12-31",
+      "definition": "NEA states a target of 298 hydrometeorological stations or observation points by the end of 2026; this is not an installed count.",
+      "evidence_stage": "target_only"
+    },
+    {
+      "observation_id": "nea_landslide_28",
+      "source_id": "nea_2026_07_14",
+      "metric": "landslide_monitoring_systems_installed",
+      "value": 28,
+      "unit": "landslide_body",
+      "geographic_scope": "Georgia",
+      "reference_period": "as_reported_2026-07-14",
+      "definition": "NEA reports modern monitoring systems installed on 28 landslide bodies across the country.",
+      "evidence_stage": "monitoring_installed"
+    },
+    {
+      "observation_id": "nea_landslide_integrated_22",
+      "source_id": "nea_2026_07_14",
+      "metric": "landslide_monitoring_systems_server_integrated",
+      "value": 22,
+      "unit": "landslide_body",
+      "geographic_scope": "Georgia",
+      "reference_period": "as_reported_2026-07-14",
+      "definition": "NEA says 22 of the reported landslide monitoring systems are integrated into a single server platform; this is telemetry/platform integration, not event delivery.",
+      "evidence_stage": "telemetry_integrated"
+    },
+    {
+      "observation_id": "nea_ict_warning_capability",
+      "source_id": "nea_2026_07_14",
+      "metric": "ict_warning_dissemination_capability",
+      "value": 1,
+      "unit": "information_platform",
+      "geographic_scope": "Georgia",
+      "reference_period": "as_reported_2026-07-14",
+      "definition": "NEA describes an ICT system that operationally collects and analyses data and enables timely dissemination of relevant warnings; no event-specific delivery or receipt log is supplied.",
+      "evidence_stage": "warning_dissemination_capability"
+    },
+    {
+      "observation_id": "undp_landslide_11",
+      "source_id": "undp_fp068_current_page",
+      "metric": "geological_monitoring_station_locations",
+      "value": 11,
+      "unit": "landslide_prone_location",
+      "geographic_scope": "Georgia",
+      "reference_period": "undated_page_snapshot_accessed_2026-11-29",
+      "definition": "UNDP reports geological monitoring stations installed at 11 landslide-prone locations; the page does not state a comparable body-level definition or dated baseline.",
+      "evidence_stage": "monitoring_installed"
+    },
+    {
+      "observation_id": "undp_mixed_stations_150",
+      "source_id": "undp_fp068_current_page",
+      "metric": "mixed_observation_stations_installed",
+      "value": 150,
+      "unit": "mixed_observation_station",
+      "geographic_scope": "Georgia",
+      "reference_period": "undated_page_snapshot_accessed_2026-11-29",
+      "definition": "UNDP reports 150 of 154 planned mixed stations: 94 meteorological, 43 hydrometeorological and 13 agrometeorological; this is not the same unit as NEA's hydrometeorological-only count.",
+      "evidence_stage": "monitoring_installed"
+    },
+    {
+      "observation_id": "undp_mhdris_deployed",
+      "source_id": "undp_fp068_current_page",
+      "metric": "mhdris_deployment_at_ems",
+      "value": 1,
+      "unit": "information_platform",
+      "geographic_scope": "Georgia",
+      "reference_period": "undated_page_snapshot_accessed_2026-11-29",
+      "definition": "UNDP says MHDRIS is deployed at EMS, while a data-sharing protocol still needs to be agreed to enable public access.",
+      "evidence_stage": "platform_deployed"
+    }
+  ],
+  "observed_stages": [
+    "monitoring_installed",
+    "telemetry_integrated",
+    "target_only",
+    "warning_dissemination_capability",
+    "platform_deployed"
+  ],
+  "interpretation_limits": [
+    "NEA's 28 monitored landslide bodies and UNDP's 11 landslide-prone locations use different units, definitions and reporting periods; they are not a growth trend or a direct discrepancy.",
+    "NEA's 278 hydrometeorological-only stations and UNDP's 150 mixed meteorological, hydrometeorological and agrometeorological stations are not comparable counts.",
+    "The 22 systems integrated into a server platform describe monitoring/telemetry integration, not proof of a warning being issued, delivered, received or acted upon.",
+    "The NEA ICT description establishes a stated dissemination capability, not event-specific delivery success or public receipt.",
+    "UNDP reports MHDRIS deployed at EMS but says a data-sharing protocol still needs agreement for public access; this does not establish that the system is unavailable to authorised agencies.",
+    "The peer-reviewed review's 45-system and 27-operational counts are global literature-review results, not a measurement of Georgia's warning-system effectiveness.",
+    "The reviewed public pages do not provide per-site commissioning dates, sensor uptime, thresholds, forecast verification, event warning timestamps, delivery receipts, protective actions or impact estimates.",
+    "The UNDP project page is undated; its 150/154, 11-location and project end-date fields must be treated as a page snapshot accessed on 2026-11-29, not a dated independent evaluation."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "exact_site_coordinates_included": false,
+    "raw_sensor_telemetry_included": false,
+    "community_participant_records_included": false
+  }
+}
