@@ -1,3 +1,36 @@
+## NOEMA Run 76 — source provenance, FP068 output evidence and test-discovery correction
+
+**Date:** 2026-11-29  
+**Starting Main:** cb8c25e2b3515ca46457b8611e999b1a9d5018ff  
+**Feature Main after PRs #376–#379:** 730fcf57b9b02789927372400bc13d060a39ef2e  
+**Portfolio:** 4 active streams; catalogue 30 Preliminary / 0 Published. NOEMA-2026-036 remains Draft/Preliminary and outside the public catalogue.
+
+- **AquaSignal / Decree №447 Annex:** PR #376 records the official Matsne attachment listing for the corrected 46,049-byte `447-დან.docx` and its exact download endpoint. The web reader rejected `application/msword`; the container download failed without transport metadata. No bytes, SHA-256, extracted Annex text or reuse terms were obtained. The linked source is not labelled unavailable or retrieved; the Legali.ge transcription remains secondary-only and no Annex-specific schedule is operationalized.
+- **NOEMA-007 / Georgia FP068:** PR #377 extends the public aggregate ledger. The undated UNDP page reports 100 vulnerable communities identified; 45 western communities with planning; 15/45 with non-structural measures underway; implementation in the remaining 30 said to begin in autumn 2025; and 50 eastern communities to be covered from 2026. It reports flood-protection works at 15 locations, 12 completed, the final/largest GCF-funded facility under construction, and two residual site statuses not individually stated. It also reports activity in 46 municipalities, more than 10,000 people trained, more than 200 young people in a Green Camp, and 128 scholarship recipients across eight universities. These are implementer-reported outputs, not warning receipt, comprehension, protective action or impact.
+- **NOEMA-007 source metadata:** PR #379 records the GCF catalogue entry for the 2025 FP068 Annual Performance Report (UNDP submission, cover date 30 July 2026, 833 KB). The catalogue says it is under GCF Secretariat review and may change. The page returned 403 to the reader; the PDF body was not retrieved or inspected. No report findings are extracted.
+- **Test discovery correction:** Exact-head logs for PRs #376 and #377 showed that newly added top-level test functions were not executed because CI uses `unittest discover`. PR #378 converted four AquaSignal and eleven FP068 assertions into `unittest.TestCase` methods. Exact-head CI then discovered and passed all 15. PR #379 added and passed one further metadata guard.
+- **NOEMA-005:** Frozen native/CPU-thread reproductions and runtime/memory smoke checks passed in exact-head CI. No new physical-host experiment was performed. Bare-metal x86-64 and physical ARM64 remain open requirements; one MPFR test class was skipped because the MPFR development library is unavailable.
+- **INFRA-001:** PR #358 remains Draft, with no submitted reviews; it is 6 commits ahead / 49 behind Main (merge base `4c220f4208aa43a8075523476a9bc9d185cd2b51`). Issue #362 remains open. Rulesets were last observed empty; classic branch-protection details returned 403 to the integration. No administrative protection change is claimed.
+- **Governance:** 39 PRs were open at the final check. Only the Run76 PRs were merged, after exact-head CI and public-content checks. No legacy Draft PR was auto-merged.
+- **Safety:** No household-level records, exact well coordinates, private samples, secrets, private backup contents, new Supabase project or other project's database were added or used.
+
+Exact-head CI:
+- PR #376 [46212567547](https://github.com/maisuradzee/bibmom/actions/runs/46212567547) — success; 1,142 tests / 1 skipped. The new function-style tests were not discovered; this was corrected in PR #378.
+- PR #377 [46212731475](https://github.com/maisuradzee/bibmom/actions/runs/46212731475) — success; 1,142 tests / 1 skipped. Its new function-style tests were likewise not discovered; corrected in PR #378.
+- PR #378 [46212918306](https://github.com/maisuradzee/bibmom/actions/runs/46212918306) — success; 1,157 tests / 1 skipped, including all 15 newly discoverable AquaSignal/FP068 tests.
+- PR #379 [46213045537](https://github.com/maisuradzee/bibmom/actions/runs/46213045537) — success; 1,158 tests / 1 skipped, including the GCF APR metadata guard.
+
+PRs merged:
+- [#376](https://github.com/maisuradzee/bibmom/pull/376) — `b1af3e825acddfd3c7c66aa2a13c8412df7b00e5`
+- [#377](https://github.com/maisuradzee/bibmom/pull/377) — `f32d69f391b96caede0fc898663de9bb7cbb56d7`
+- [#378](https://github.com/maisuradzee/bibmom/pull/378) — `52b76bbc79a4d416488b2fa828eb6d4a38b69634`
+- [#379](https://github.com/maisuradzee/bibmom/pull/379) — `730fcf57b9b02789927372400bc13d060a39ef2e`
+
+**Deployment:** PR build, schema validation, frozen-result reproduction and publication-boundary checks succeeded. A post-merge Main Quality CI run and GitHub Pages deployment for final feature Main `730fcf57` were not independently exposed by the available workflow-run query; therefore Pages is not claimed updated in this audit.
+
+Full audit: [docs/run-audits/2026-11-29-run-76.md](docs/run-audits/2026-11-29-run-76.md).
+---
+
 ## NOEMA Run 75 — completed and deployed
 
 **Date:** 2026-11-29  
