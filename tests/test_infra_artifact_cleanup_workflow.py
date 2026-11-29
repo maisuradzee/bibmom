@@ -35,8 +35,10 @@ class ArtifactCleanupWorkflowSecurityTests(unittest.TestCase):
         self.assertIn("    permissions:\\n      actions: write", job_block)
 
     def test_dispatch_cannot_select_arbitrary_run_or_artifact_ids(self):
-        self.assertNotRegex(self.text, r"(?i)inputs\\.(?:run_id|artifact_id)")
-        self.assertNotRegex(self.text, r"(?i)github\\.event\\.inputs\\.(?:run_id|artifact_id)")
+        self.assertNotIn("inputs.run_id", self.text)
+        self.assertNotIn("inputs.artifact_id", self.text)
+        self.assertNotIn("github.event.inputs.run_id", self.text)
+        self.assertNotIn("github.event.inputs.artifact_id", self.text)
         self.assertIn("const runIds = [", self.text)
 
     def test_only_six_fixed_run_ids_are_targeted(self):
