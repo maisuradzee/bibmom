@@ -51,6 +51,11 @@ jobs:
           test -f noema_core/jmp_service_ladder.py
           test -f tests/test_noema009_georgia_jmp_2024.py
           test -f research/preprints/NOEMA-2026-069-georgia-jmp-2024-service-ladder-2026-11-30.md
+          test -f data/noema-009/georgia-jmp-sanitation-trend-2015-2024-2026-11-30.json
+          test -f data/noema-009/georgia-jmp-sanitation-trend-2015-2024-2026-11-30.schema.json
+          test -f noema_core/jmp_sanitation_trend.py
+          test -f tests/test_noema009_georgia_sanitation_trend.py
+          test -f research/preprints/NOEMA-2026-070-georgia-jmp-sanitation-trend-2015-2024-2026-11-30.md
           test -f docs/run-audits/2026-11-30-run-102.md
           test -f tests/test_run102_status_sync.py
           test -f tests/test_infra_artifact_cleanup_workflow.py
@@ -377,6 +382,8 @@ jobs:
         run: python scripts/validate_drafts.py
       - name: Validate research index
         run: python scripts/validate_research.py
+      - name: Validate NOEMA-009 Georgia sanitation trend and attribution guard
+        run: python -m unittest discover -s tests -p 'test_noema009_georgia_sanitation_trend.py' -v
       - name: Reproduce NOEMA-007 WMO roadmap aggregates
         run: python scripts/reproduce_noema007_wmo_roadmaps.py --check
       - name: Reproduce NOEMA-007 anticipatory-action aggregates
