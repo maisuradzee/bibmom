@@ -12,7 +12,7 @@
     "effective_date": "2026-09-01",
     "url": "https://matsne.gov.ge/ka/document/view/6991245",
     "source_type": "primary_legislation",
-    "accessed_at": "2026-11-28"
+    "accessed_at": "2026-11-30"
   },
   "scope": {
     "purpose": "მიწისქვეშა მტკნარი სასმელი წყლის მოპოვების მიზნით ჭაბურღილების სახელმწიფო აღრიცხვა",
@@ -193,5 +193,15 @@
     "No operational audit established whether NEA's register is populated, complete, accurate or routinely updated.",
     "This is a research and data-governance note, not legal advice or a drinking-water quality assessment."
   ],
-  "catalogue_id": "NOEMA-2026-008"
+  "catalogue_id": "NOEMA-2026-008",
+  "agency_notice_crosswalk": {
+    "publisher": "National Environmental Agency of Georgia",
+    "publication_date": "2026-09-01",
+    "url": "https://nea.gov.ge/ge/News/2430",
+    "agency_statement": "The NEA notice says the regulation does not apply to household wells on citizens' homestead plots, whether constructed before or after 2026-09-01.",
+    "legal_text_scope": "Article 2 of Decree 424 addresses mechanically drilled boreholes deeper than 20 metres for extraction of fresh drinking groundwater and excludes pre-commencement boreholes and specified mineral, thermal and therapeutic-balneological waters.",
+    "terminology_note": "The NEA notice uses the household-well term ჭები, while Decree 424 regulates drilled boreholes ჭაბურღილები. The reviewed sources do not conclusively classify a mechanically drilled domestic borehole deeper than 20 metres on a homestead plot.",
+    "interpretation_status": "clarification_required",
+    "prohibited_inference": "Do not infer that every domestic groundwater point is covered by the registry, or that every mechanically drilled domestic borehole is exempt, without an authoritative classification."
+  }
 }
