@@ -118,7 +118,7 @@ def validate_georgia_landslide_evidence_record(record: Mapping[str, Any]) -> Non
         for field in ("title", "publisher", "note"):
             if not isinstance(source[field], str) or len(source[field].strip()) < 10:
                 raise GeorgiaLandslideEvidenceError(f"source.{field} must be meaningful text")
-        if source["source_type"] not in _ALLOWED_SOURCE_TYPES:
+        if not isinstance(source["source_type"], str) or source["source_type"] not in _ALLOWED_SOURCE_TYPES:
             raise GeorgiaLandslideEvidenceError("source_type is not approved")
         if source["publication_date"] != "undated":
             _iso_date(source["publication_date"], "source.publication_date")
@@ -139,7 +139,7 @@ def validate_georgia_landslide_evidence_record(record: Mapping[str, Any]) -> Non
         if not isinstance(observation_id, str) or not _ID.fullmatch(observation_id) or observation_id in observation_ids:
             raise GeorgiaLandslideEvidenceError("observation_id must be unique bounded lowercase text")
         observation_ids.add(observation_id)
-        if observation["source_id"] not in source_ids:
+        if not isinstance(observation["source_id"], str) or observation["source_id"] not in source_ids:
             raise GeorgiaLandslideEvidenceError("observation references an unknown source_id")
         if not isinstance(observation["metric"], str) or len(observation["metric"].strip()) < 3:
             raise GeorgiaLandslideEvidenceError("metric must be non-empty text")
@@ -160,10 +160,12 @@ def validate_georgia_landslide_evidence_record(record: Mapping[str, Any]) -> Non
         observed_stages.add(stage)
 
     stages = record["observed_stages"]
-    if not isinstance(stages, list) or len(stages) != len(set(stages)):
-        raise GeorgiaLandslideEvidenceError("observed_stages must be a unique list")
+    if not isinstance(stages, list):
+        raise GeorgiaLandslideEvidenceError("observed_stages must be a list")
     if any(not isinstance(stage, str) or stage not in _ALLOWED_STAGES for stage in stages):
         raise GeorgiaLandslideEvidenceError("observed_stages contains an unknown stage")
+    if len(stages) != len(set(stages)):
+        raise GeorgiaLandslideEvidenceError("observed_stages must be a unique list")
     if set(stages) != observed_stages:
         raise GeorgiaLandslideEvidenceError("observed_stages must exactly match source-linked observations")
 

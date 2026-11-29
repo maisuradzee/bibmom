@@ -99,6 +99,24 @@ class GeorgiaLandslideEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(GeorgiaLandslideEvidenceError, "observation_id must be unique"):
             validate_georgia_landslide_evidence_record(value)
 
+    def test_unhashable_observed_stage_is_rejected_cleanly(self):
+        value = record()
+        value["observed_stages"][0] = ["monitoring_installed"]
+        with self.assertRaisesRegex(GeorgiaLandslideEvidenceError, "unknown stage"):
+            validate_georgia_landslide_evidence_record(value)
+
+    def test_unhashable_unit_is_rejected_cleanly(self):
+        value = record()
+        value["observations"][0]["unit"] = ["landslide_body"]
+        with self.assertRaisesRegex(GeorgiaLandslideEvidenceError, "unit is not approved"):
+            validate_georgia_landslide_evidence_record(value)
+
+    def test_unhashable_source_type_is_rejected_cleanly(self):
+        value = record()
+        value["sources"][0]["source_type"] = ["primary_agency_page"]
+        with self.assertRaisesRegex(GeorgiaLandslideEvidenceError, "source_type is not approved"):
+            validate_georgia_landslide_evidence_record(value)
+
     def test_private_site_data_are_rejected(self):
         value = record()
         value["privacy"]["exact_site_coordinates_included"] = True
