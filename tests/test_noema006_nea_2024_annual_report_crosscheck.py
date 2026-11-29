@@ -37,6 +37,16 @@ class Nea2024AnnualReportCrosscheckTests(unittest.TestCase):
         self.assertEqual(sum(groundwater["analysis_or_sample_counts"].values()), 394)
         self.assertTrue(groundwater["category_sum_matches_reported_total"])
 
+    def test_regional_table_reconciles_to_reported_category_totals_without_unique_sample_claim(self):
+        rows = self.record["groundwater_2024"]["regional_analysis_counts"]
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(sum(row["reported_total"] for row in rows), 394)
+        self.assertEqual(sum(row["chemical"] for row in rows), 142)
+        self.assertEqual(sum(row["microbiological"] for row in rows), 137)
+        self.assertEqual(sum(row["heavy_metals"] for row in rows), 100)
+        self.assertEqual(sum(row["petroleum_products"] for row in rows), 15)
+        self.assertIn("regions absent from the table are not assumed", " ".join(self.record["guardrails"]))
+
     def test_arithmetic_does_not_authorize_category_percentages_or_unique_sample_claims(self):
         groundwater = self.record["groundwater_2024"]
         self.assertEqual(groundwater["categories_mutually_exclusive"], "not_stated")
