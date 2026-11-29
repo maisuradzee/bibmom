@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "record_type": "synthetic_fixture",
-  "record_id": "wa_synthetic_20261129_01",
+  "record_id": "wa_synthetic_20261129_02",
   "event": {
     "hazard": "flood",
     "authority": "SYNTHETIC FIXTURE ONLY — no real issuing authority",
@@ -31,7 +31,8 @@
       "comprehension_assessed_n": 70,
       "comprehension_correct_n": 60,
       "action_feasibility_assessed_n": 90,
-      "action_feasible_n": 70
+      "action_feasible_n": 70,
+      "message_presented_for_assessment_n": 90
     },
     {
       "channel": "community_relay",
@@ -45,7 +46,8 @@
       "comprehension_assessed_n": 18,
       "comprehension_correct_n": 16,
       "action_feasibility_assessed_n": 25,
-      "action_feasible_n": 19
+      "action_feasible_n": 19,
+      "message_presented_for_assessment_n": 25
     }
   ],
   "privacy": {
