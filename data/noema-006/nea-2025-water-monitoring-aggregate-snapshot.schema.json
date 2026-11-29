@@ -303,10 +303,10 @@
               "minimum": 0
             },
             "source_term_control_well": {
-              "const": "საყოფაცხოვრებო ჭა"
+              "const": "საკონტროლო ჭა"
             },
             "control_well_translation": {
-              "const": "household well"
+              "const": "control well"
             }
           }
         },
