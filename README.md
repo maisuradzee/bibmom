@@ -1,3 +1,25 @@
+# NOEMA Run96 — Native OpenMP reproduction and governance read-back (2026-11-29)
+
+**Starting Main:** 8a428fd4b80f57f8946b8bcebe276fa1d9ae5a2a  
+**PR #455 merge:** 616b9c472e5b2122933a33459c41aa3c08494410  
+**PR #456 merge:** ca0fe7e07a46729079491d9b4164d4bc6027a368  
+**Portfolio:** five active streams; 53 Preliminary / 0 Published.
+
+## Run96 results
+
+- **NOEMA-005 / NOEMA-2026-062:** native C11/OpenMP 256 MiB reduction experiment; two cancellation layouts, five methods, 1/2/4 observed threads, 30 configurations and 600 measured reductions.
+- **Numerical result:** Neumaier `(sum, compensation)` state matched the Fraction-derived exact reference in 120/120 runs. Naive 0/120, Kahan 20/120, ABI-dependent `long double` 80/120, pairwise 0/120.
+- **Performance boundary:** one managed KVM x86-64 container only. Neumaier 4-thread/1-thread median ratios were 2.879x and 3.3408x for the two synthetic layouts. Timings include OpenMP team creation/join; effective input throughput is not DRAM bandwidth. No bare-metal or general speedup claim.
+- **INFRA-001:** Main branch metadata reports protected=false and rulesets collection is empty. PR #429 is 14 ahead / 176 behind, diverged, zero submitted independent reviews; no rebase/merge or settings change.
+- **AquaSignal / NOEMA-006:** NEA RAR remains not retrieved/hashed; 1 December annual-plan deadline had not elapsed on 29 November.
+- **NOEMA-007 / NOEMA-009:** reviewed with no new primary field/API data; no new result claimed.
+
+Exact-head PR #455 Quality CI and WRP reproduction passed; PR #456 Quality CI passed. Post-status-sync Main CI and Pages deployment are checked separately after merge.
+
+Detailed report: [Run96 audit](docs/run-audits/2026-11-29-run-96.md).
+
+---
+
 # NOEMA Run95 — Georgia MHEWS progress reconciliation and ARM64 artifact re-verification (2026-11-29)
 
 **Starting Main:** f881b7f2ef1f2c2e0cce5dd47e0f25a016713375  
