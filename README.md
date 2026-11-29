@@ -1,3 +1,28 @@
+# NOEMA Run100 — AquaSignal C11 cross-source reconciliation and INFRA governance audit (2026-11-29)
+
+**Starting Main:** `e6588407afdd0158e07325d85677628a648ca46c`  
+**PR #467 exact head:** `76d7fdfbb6a10ecf4ae871375814e71296155d55` — merged as `94cae440c67d90054a01ee49b0c5f038e8a477fc`.  
+**PR #469 exact head:** `9bfe9c8c5d974e685f16fc60f6397c808e1c8cea` — merged as final Run100 research Main `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
+**PR #468:** closed as superseded; no merge.  
+**Portfolio:** five active streams; 56 Preliminary / 0 Published.
+
+## Run100 results
+
+- **AquaSignal / NOEMA-2026-029 v1.1:** the separate ENI SEIS II East / EEA C11 presentation specifies nitrate as mg NO3/L for groundwater and mg NO3-N/L for rivers/lakes. It is based on NEA-provided data, but identical version lineage with the separate WiseGeorgia page is unverified; the WiseGeorgia page-level conflict remains unresolved.
+- **Historical coverage:** the EEA/ENI page describes 2016–2017 groundwater monitoring, 45 listed sites, data available for 34, and twice-yearly sampling. These are historical aggregate metadata, not current exposure.
+- **Narrative boundary:** the page's “all but one above 10 mg NO3/L” and western sites below 1 mg NO3/L statements lack regional denominators in the text. NOEMA records scope ambiguity, not a proven contradiction or prevalence estimate.
+- **AquaSignal engineering:** cross-source metadata, closed JSON Schema, regression tests, preprint v1.1, catalogue and portfolio next-step were updated.
+- **INFRA-001:** Main was unprotected at observed SHA e658840; rulesets were empty. PR #429 was 14 ahead / 275 behind, diverged, mergeable=false and had zero submitted reviews. No settings were changed; owner action remains required.
+- **NOEMA-005:** no new physical benchmark was run; existing frozen results were re-executed by CI only.
+- **Portfolio:** five active streams; 56 Preliminary / 0 Published.
+
+Full audit: [Run100 audit](docs/run-audits/2026-11-29-run-100.md).  
+Research record: [NOEMA-2026-029](research/preprints/NOEMA-2026-029-aquasignal-c11-nitrate-basis-conflict-and-provenance-2026-11-29.md).  
+Governance record: [INFRA-001 Run100 read-back](docs/run-audits/2026-11-29-run-100-infra001-governance-readback.md).  
+Live portal: [NOEMA Research Portal](https://maisuradzee.github.io/bibmom/).
+
+---
+
 # NOEMA Run99 — Bakuriani wastewater scope reconciliation and research-integrity hardening (2026-11-29)
 
 **Starting Main:** `8ccc8b66203861f1af8497e9191a76499abd9056`  
