@@ -138,6 +138,12 @@ if __name__ == "__main__":
         metrics = {item["id"]: item for item in self.record["indicators"]}
         self.assertEqual(metrics["UNWATER-PORTAL-GOOD-AMBIENT-2023"]["value"], 56)
         self.assertEqual(metrics["UNWATER-PORTAL-REPORTING-COUNTRIES-ROLLING-5Y"]["value"], 123)
+        self.assertEqual(metrics["UNWATER-WORLD-632-RIVERS-2023"]["value"], 49.7)
+        self.assertEqual(metrics["UNWATER-WORLD-632-OPEN-WATER-2023"]["value"], 52.2)
+        self.assertEqual(metrics["UNWATER-WORLD-632-GROUNDWATER-2023"]["value"], 79.9)
+        self.assertEqual(metrics["UNWATER-PORTAL-POPULATION-COVERAGE-ROLLING-5Y"]["value"], 80)
+        self.assertEqual(metrics["UNWATER-PORTAL-ECONOMY-COVERAGE-ROLLING-5Y"]["value"], 88)
+        self.assertEqual(metrics["UNWATER-PORTAL-LAND-COVERAGE-ROLLING-5Y"]["value"], 81)
         georgia = metrics["UNWATER-GEO-632-OVERALL-2023"]
         self.assertEqual((georgia["reference_period"], georgia["value"]), ("2023", 92))
         self.assertIn("groundwater=92", georgia["note"])
@@ -154,4 +160,8 @@ if __name__ == "__main__":
         self.assertEqual(
             decisions[("UNWATER-GEO-632-OVERALL-2023", "WHO-SMDWS-COVERAGE-2024")]["status"],
             "NOT_COMPARABLE",
+        )
+        self.assertEqual(
+            decisions[("UNWATER-GEO-632-OVERALL-2023", "UNWATER-WORLD-632-GROUNDWATER-2023")]["status"],
+            "DESCRIPTIVE_ONLY",
         )
