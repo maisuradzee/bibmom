@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run80 native OpenMP cancellation benchmark raw report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "run_date_utc", "evidence_status", "environment", "protocol", "inputs", "observed_actual_worker_counts", "rows", "limitations"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "experiment_id": {"const": "NOEMA-2026-005-RUN80-OPENMP-CANCELLATION-001"},
+    "run_date_utc": {"type": "string", "format": "date"},
+    "evidence_status": {"const": "REPRODUCED_RESULT"},
+    "environment": {
+      "type": "object",
+      "required": ["platform", "machine", "processor", "cpu_model_guest_reported", "visible_cpu_count", "virtualization", "cgroup_cpu", "cgroup_memory", "compiler", "compile_flags", "openmp_macro", "numa_nodes"],
+      "properties": {
+        "platform": {"type": "string"}, "machine": {"const": "x86_64"}, "processor": {"type": "string"},
+        "cpu_model_guest_reported": {"type": "string"}, "visible_cpu_count": {"type": "integer", "minimum": 1},
+        "virtualization": {"type": "string"},
+        "cgroup_cpu": {"type": "object", "required": ["cpu_max", "quota_cpu_equivalents"], "properties": {"cpu_max": {"const": "400000 100000"}, "quota_cpu_equivalents": {"const": 4}}, "additionalProperties": false},
+        "cgroup_memory": {"type": "object", "required": ["memory_max_bytes"], "properties": {"memory_max_bytes": {"const": 4294967296}}, "additionalProperties": false},
+        "compiler": {"type": "string"}, "compile_flags": {"type": "array", "minItems": 6, "items": {"type": "string"}},
+        "openmp_macro": {"const": "201511"}, "numa_nodes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "protocol": {
+      "type": "object",
+      "required": ["layouts", "algorithms", "requested_workers", "repetitions_per_cell", "warmup_runs_per_cell", "schedule", "input_elements_per_layout", "timing", "correctness"],
+      "properties": {
+        "layouts": {"const": ["interleaved", "grouped"]},
+        "algorithms": {"const": ["naive", "kahan", "neumaier_state"]},
+        "requested_workers": {"const": [1, 2, 4, 8]},
+        "repetitions_per_cell": {"const": 5}, "warmup_runs_per_cell": {"const": 1},
+        "schedule": {"const": "OpenMP schedule(static)"}, "input_elements_per_layout": {"const": 12582912},
+        "timing": {"type": "string"}, "correctness": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "inputs": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "required": ["layout", "sha256", "bytes", "groups", "elements", "expected_exact_sum", "generation"],
+        "properties": {
+          "layout": {"enum": ["interleaved", "grouped"]}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"const": 100663296}, "groups": {"const": 4194304}, "elements": {"const": 12582912},
+          "expected_exact_sum": {"const": 4194304}, "generation": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "observed_actual_worker_counts": {"const": [1, 2, 4, 8]},
+    "rows": {
+      "type": "array", "minItems": 144, "maxItems": 144,
+      "items": {
+        "type": "object",
+        "required": ["algorithm", "requested_workers", "actual_workers", "repetition", "wall_seconds", "process_cpu_seconds", "result", "exact_match", "peak_rss_kib", "layout", "phase"],
+        "properties": {
+          "algorithm": {"enum": ["naive", "kahan", "neumaier_state"]},
+          "requested_workers": {"enum": [1, 2, 4, 8]}, "actual_workers": {"enum": [1, 2, 4, 8]},
+          "repetition": {"type": "integer", "minimum": 0, "maximum": 5},
+          "wall_seconds": {"type": "number", "exclusiveMinimum": 0}, "process_cpu_seconds": {"type": "number", "exclusiveMinimum": 0},
+          "result": {"type": "number"}, "exact_match": {"type": "boolean"}, "peak_rss_kib": {"type": "integer", "minimum": 0},
+          "layout": {"enum": ["interleaved", "grouped"]}, "phase": {"enum": ["warmup", "measured"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {"type": "array", "minItems": 7, "items": {"type": "string", "minLength": 20}}
+  }
+}
