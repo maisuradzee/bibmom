@@ -2002,7 +2002,7 @@
         "No user-controlled bare-metal x86-64/ARM64 host, hardware counters or independent external replication; GitHub artifacts expire 2026-12-29."
       ],
       "status": "active",
-      "status_detail": "Five successful four-cell hosted ARM64 batches (#64, #65, #66, #74, #76), each with 30 repetitions per configuration, now total 38,400 threaded measurements. Neumaier compensation-state merge is exact in 9,600/9,600 runs. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0; no general wall-time speedup is supported. Free-threaded CPU/wall ratios indicate concurrency, not wall-time benefit. Run75 validator-interface failure was corrected before Run76.",
+      "status_detail": "Five successful four-cell hosted ARM64 batches (#64, #65, #66, #74, #76), each with 30 repetitions per configuration, now total 38,400 threaded measurements. Neumaier compensation-state merge is exact in 9,600/9,600 runs. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0; no general wall-time speedup is supported. Free-threaded CPU/wall ratios indicate concurrency, not wall-time benefit. Run75 validator-interface failure was corrected before Run76. Physical bare-metal x86-64 and ARM64 access remains outstanding; hosted ARM64 measurements are not bare-metal evidence.",
       "next_step": "Run controlled bare-metal ARM64 and x86-64 repetitions; compare pairwise, binned/superaccumulator and native OpenMP reductions; collect cache/DRAM hardware counters; obtain independent external replication.",
       "success_metrics": [
         "exact-reference accuracy თითოეული მეთოდისა და runtime-ის მიხედვით",
