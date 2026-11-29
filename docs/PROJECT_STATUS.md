@@ -3,6 +3,7 @@
 **Starting Main:** b2c0a1a725badd7abfc9729c060879b4a8e99ef2  
 **PR #459 merged Main:** 17f593757df547de397f10c68bf9741dbe41393e  
 **PR #460 merged Main:** e41257fb75869fe30273071e03c81d538b9e8cb1  
+**PR #461 status-sync merge / Main snapshot:** 8ccc8b66203861f1af8497e9191a76499abd9056  
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
 ## Current portfolio
@@ -12,7 +13,7 @@
 | AquaSignal / NOEMA-2026-006 | Data blocked | Obtain the NEA 2021–2025 groundwater RAR bytes and SHA-256; recheck the 2027 monitoring plan after the 1 December submission date. |
 | NOEMA-2026-005 | Active | Run97 Kahan-state merge comparison and corrected frozen summary. Next: controlled bare-metal x86-64 and physical ARM64, binned/superaccumulator, representative workloads and independent numerical review. |
 | NOEMA-2026-007 | Data blocked | Obtain warning issue/receipt/comprehension/protective-action and outcome denominators for the 11-basin MHEWS programme. |
-| NOEMA-INFRA-001 | Owner blocked | PR #429 is 14 ahead / 223 behind, diverged and mergeable=false; owner must re-read and enable Main protection, then independent security review and clean-host restore. |
+| NOEMA-INFRA-001 | Owner blocked | PR #429 is 14 ahead / 234 behind, diverged and mergeable=false; owner must re-read and enable Main protection, then independent security review and clean-host restore. |
 | NOEMA-2026-009 | Active | Added NOEMA-2026-065 for the Bakuriani/Didi Mitarbi wastewater EIA process and public-review dates; fourth-round SDG 6.5.2 report and basin-area denominator remain outstanding. |
 
 ## Run98 evidence and engineering
@@ -31,7 +32,7 @@ The active EIA report and the linked 2023/2024 document bodies were not extracte
 
 ### INFRA-001 governance read-back
 
-Current Main after PR #460: `e41257fb75869fe30273071e03c81d538b9e8cb1`. PR #429 head `0b2116c3c6109b398ac5ee450e8ae32dd79c5039`, merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`, 14 ahead / 223 behind, diverged, mergeable=false. No rebase or merge was performed. The latest recorded branch-protection read-back predates this Main update and reported protected=false / zero rulesets; the owner must re-read live settings. Detailed protection endpoint access remains HTTP 403 for the integration.
+Current Main after PR #461: `8ccc8b66203861f1af8497e9191a76499abd9056`. PR #429 head `0b2116c3c6109b398ac5ee450e8ae32dd79c5039`, merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`, 14 ahead / 234 behind, diverged, mergeable=false. No rebase or merge was performed. The latest recorded branch-protection read-back predates this Main update and reported protected=false / zero rulesets; the owner must re-read live settings. Detailed protection endpoint access remains HTTP 403 for the integration.
 
 ## CI / deployment
 
