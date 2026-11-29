@@ -4612,7 +4612,7 @@
       "title": "NOEMA-005 — five 30-repeat ARM64 real-thread batches: exactness and speedup stability",
       "date": "2026-11-29",
       "category": "numerical analysis / parallel computing",
-      "summary": "Five successful four-cell hosted ARM64 batches (Runs 64, 65, 66, 74 and 76) produced 38,400 threaded and 3,600 serial-baseline measurements. Neumaier (sum, compensation) state matched the exact rational reference in 9,600/9,600 runs; naive scalar partials matched 0/9,600, while scalar Neumaier and worker-local math.fsum partials each matched 8,400/9,600. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0, so no general wall-time speedup is supported. Free-threaded CPU/wall ratios above 1.05 indicate concurrent CPU use in this workload, not a wall-time benefit.",
+      "summary": "Five successful four-cell hosted ARM64 batches (Runs 64, 65, 66, 74 and 76) produced 38,400 threaded and 3,600 serial-baseline measurements. Neumaier (sum, compensation) state matched the exact rational reference in 9,600/9,600 runs; naive scalar partials matched 0/9,600, while scalar Neumaier and worker-local math.fsum partials each matched 8,400/9,600. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0, so no general wall-time speedup is supported. Free-threaded CPU/wall ratios above 1.05 indicate concurrent CPU use in this workload, not a wall-time benefit. Run95 independently re-downloaded all 20 ZIPs and embedded reports, matched every byte count and SHA-256 to the manifest, and recomputed the aggregate from the 20 reports.",
       "file": "research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md",
       "status": "preliminary",
       "version": "1.1",
@@ -4723,7 +4723,8 @@
         "exact_reference": "Rational sum of the input binary64 values, rounded once to binary64.",
         "measurements": "perf_counter_ns wall time; process_time_ns process CPU; tracemalloc peak delta for traced Python allocations.",
         "reproduction": "Twenty public GitHub Actions artifact ZIPs and their sanitized JSON reports were downloaded and byte-count/SHA-256 verified. The repository includes an artifact-based reproducer and frozen aggregate tests.",
-        "evidence_boundary": "Hosted ARM64 measurements only. No bare-metal host, cache/DRAM hardware counters or independent external implementation was used."
+        "evidence_boundary": "Hosted ARM64 measurements only. No bare-metal host, cache/DRAM hardware counters or independent external implementation was used.",
+        "run95_independent_verification": "All 20 artifact ZIPs from runs 64,65,66,74,76 and all 20 embedded sanitized JSON reports were independently downloaded, byte-count checked and SHA-256 checked against the manifest. Aggregate recomputed from actual report contents: 38,400 threaded, 3,600 serial, 9,600/9,600 Neumaier-state exact, 0/9,600 naive, 8,400/9,600 scalar Neumaier, 8,400/9,600 worker-local math.fsum, 25/320 medians >1 and 19/20 run/cell medians <1."
       },
       "limitations": [
         "Synthetic deterministic cancellation workload; not representative of every production numerical distribution.",
