@@ -1,8 +1,8 @@
 # NOEMA Run99 — Current research and engineering status (2026-11-29)
 
 **Starting Main:** `8ccc8b66203861f1af8497e9191a76499abd9056`  
-**PR #464 merged Main:** `5a2c1c156eb82e604ba8d98dc85ba867064dcec5`  
-**PR #463 merged Main:** `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`  
+**PR #464 exact head:** `e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5` — merged Main `5a2c1c156eb82e604ba8d98dc85ba867064dcec5`.  
+**PR #463 exact head:** `d9a7603968c59cb4c98274527bc5ea9ab93de47d` — merged Main `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`.  
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
 ## Current portfolio
