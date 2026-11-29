@@ -4,6 +4,8 @@
 **PR #464 exact head:** `e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5` — merged as `5a2c1c156eb82e604ba8d98dc85ba867064dcec5`.  
 **PR #463 exact head:** `d9a7603968c59cb4c98274527bc5ea9ab93de47d` — merged as `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`.  
 **Research Main before this status sync:** `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`.  
+**PR #465 exact head:** `64ad2bdcfeb9dc07ca92a2822a8023f6bdb3b949` — merged as final Run99 Main `2578c01a7faf308b163583ad41fb297616cfb491`.  
+**Final governance read-back:** PR #429 remains 14 ahead / 266 behind; Main `protected=false`, 0 rulesets, 0 independent reviews.
 **Portfolio:** five active streams; 56 Preliminary / 0 Published.
 
 ## Run99 results
