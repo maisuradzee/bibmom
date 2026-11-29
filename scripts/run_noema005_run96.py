@@ -6,7 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "noema005_run96.c"
+SOURCE = ROOT / "noema005_run96_openmp.c"
 FLAGS = ["-O3", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fopenmp", "-ffp-contract=off", "-fno-fast-math"]
 SOURCE_COMMIT = "8a428fd4b80f57f8946b8bcebe276fa1d9ae5a2a"
 RUN_ID = "run96-local-openmp-x86_64-2026-11-29"

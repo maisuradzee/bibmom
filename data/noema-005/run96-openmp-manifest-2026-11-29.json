@@ -6,7 +6,7 @@
   "source_path": "scripts/noema005_run96_openmp.c",
   "runner_path": "scripts/run_noema005_run96.py",
   "source_sha256": "1331aeea9206495d46d72d56a2b9da8d90cda7a911e3e9edff7ed23766237f0a",
-  "runner_sha256": "817b0b4143e14d0e541dca2236ccc2550c0083686e86c33989a21f06cd2d0b1f",
+  "runner_sha256": "a421e92622d69015e9c39b895cd04cdf6a1cada1be546e4ee8b748eddd39c6f6",
   "binary_sha256": "500572496709a4db004254bf83fc7c1732fb936d4c81502afff172ed5705db71",
   "raw_path": "data/noema-005/run96-openmp-raw-2026-11-29.json.gz",
   "raw_sha256": "4cb6be4ba1ae1ea025ca379185e31196cbc037c31a2d3a7e34a777db5792b369",
