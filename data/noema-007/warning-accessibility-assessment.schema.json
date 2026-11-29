@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-007 aggregate accessible-warning assessment contract",
+  "description": "Synthetic or privacy-approved aggregate assessment by channel, language and format. It is not a live warning system and must not contain person-level disability, mobility or migration status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "record_id",
+    "event",
+    "scope",
+    "assessment_window",
+    "cells",
+    "privacy",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_type": {
+      "enum": [
+        "synthetic_fixture",
+        "observed_aggregate"
+      ]
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^wa_[A-Za-z0-9_-]{8,48}$"
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hazard",
+        "authority",
+        "warning_reference",
+        "source_url",
+        "issued_at_utc",
+        "action_deadline_utc"
+      ],
+      "properties": {
+        "hazard": {
+          "enum": [
+            "flood",
+            "landslide",
+            "debris_flow",
+            "avalanche",
+            "drought",
+            "heat",
+            "hail",
+            "wind",
+            "other"
+          ]
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "warning_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{4,64}$"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2048
+        },
+        "issued_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "action_deadline_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area_level",
+        "area_code"
+      ],
+      "properties": {
+        "area_level": {
+          "enum": [
+            "river_basin",
+            "municipality",
+            "region"
+          ]
+        },
+        "area_code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9_-]{1,31}$"
+        }
+      }
+    },
+    "assessment_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_utc",
+        "end_utc"
+      ],
+      "properties": {
+        "start_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        },
+        "end_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel",
+          "language_code",
+          "format",
+          "frame_n",
+          "invited_n",
+          "completed_n",
+          "receipt_assessed_n",
+          "received_n",
+          "comprehension_assessed_n",
+          "comprehension_correct_n",
+          "action_feasibility_assessed_n",
+          "action_feasible_n"
+        ],
+        "properties": {
+          "channel": {
+            "enum": [
+              "cell_broadcast",
+              "sms",
+              "radio",
+              "siren",
+              "official_app",
+              "community_relay",
+              "broadcast_tv",
+              "other"
+            ]
+          },
+          "language_code": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$"
+          },
+          "format": {
+            "enum": [
+              "plain_text",
+              "screen_reader_compatible_text",
+              "large_print",
+              "audio",
+              "captioned_video",
+              "sign_language_video",
+              "easy_read",
+              "pictogram",
+              "vibration"
+            ]
+          },
+          "frame_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "invited_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "receipt_assessed_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "received_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "comprehension_assessed_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "comprehension_correct_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action_feasibility_assessed_n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action_feasible_n": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aggregation_only",
+        "person_level_records_included",
+        "direct_identifiers_included",
+        "disability_or_mobility_status_included",
+        "exact_coordinates_included",
+        "raw_message_content_included",
+        "small_cell_suppression_applied",
+        "minimum_cell_size",
+        "data_controller_approved",
+        "privacy_reviewer_approved",
+        "approval_date_utc"
+      ],
+      "properties": {
+        "aggregation_only": {
+          "const": true
+        },
+        "person_level_records_included": {
+          "const": false
+        },
+        "direct_identifiers_included": {
+          "const": false
+        },
+        "disability_or_mobility_status_included": {
+          "const": false
+        },
+        "exact_coordinates_included": {
+          "const": false
+        },
+        "raw_message_content_included": {
+          "const": false
+        },
+        "small_cell_suppression_applied": {
+          "const": true
+        },
+        "minimum_cell_size": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "data_controller_approved": {
+          "type": "boolean"
+        },
+        "privacy_reviewer_approved": {
+          "type": "boolean"
+        },
+        "approval_date_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "observed_aggregate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "privacy": {
+            "properties": {
+              "data_controller_approved": {
+                "const": true
+              },
+              "privacy_reviewer_approved": {
+                "const": true
+              },
+              "approval_date_utc": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "synthetic_fixture"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "privacy": {
+            "properties": {
+              "data_controller_approved": {
+                "const": false
+              },
+              "privacy_reviewer_approved": {
+                "const": false
+              },
+              "approval_date_utc": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
