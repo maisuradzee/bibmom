@@ -94,7 +94,7 @@ def run(root: Path, source_commit: str) -> dict:
     src = root / "noema005_kahan_state_run97.c"
     binary = root / "noema005_kahan_state_run97"
     raw_path = root / "run97-kahan-state-raw-2026-11-29.json.gz"
-    summary_path = root / "run97-kahan-state-summary-2026-11-29.json"
+    summary_path = root / "run97-kahan-state-summary-2026-11-29.json.gz"
     manifest_path = root / "run97-kahan-state-manifest-2026-11-29.json"
     compile_cmd = ["gcc", *FLAGS, str(src), "-lm", "-o", str(binary)]
     subprocess.run(compile_cmd, check=True, capture_output=True, text=True)
@@ -114,14 +114,15 @@ def run(root: Path, source_commit: str) -> dict:
     raw_path.write_bytes(raw_gz)
     summary = summarize(raw)
     summary_bytes = (json.dumps(summary, sort_keys=True, separators=(",", ":")) + "\n").encode()
-    summary_path.write_bytes(summary_bytes)
+    summary_gz = gzip.compress(summary_bytes, mtime=0)
+    summary_path.write_bytes(summary_gz)
     manifest = {
         "schema_version": 1, "research_id": RESEARCH_ID, "run_id": RUN_ID,
         "source_commit": source_commit, "source_path": src.name,
         "source_sha256": sha(src.read_bytes()), "runner_path": Path(__file__).name,
         "runner_sha256": sha(Path(__file__).read_bytes()), "binary_sha256": sha(binary.read_bytes()),
         "raw_path": raw_path.name, "raw_sha256": sha(raw_gz), "raw_uncompressed_sha256": sha(raw_bytes),
-        "summary_path": summary_path.name, "summary_sha256": sha(summary_bytes),
+        "summary_path": summary_path.name, "summary_sha256": sha(summary_gz), "summary_uncompressed_sha256": sha(summary_bytes),
         "exact_reference_fraction": summary["exact_reference_fraction"],
         "exact_reference_method": "Python fractions.Fraction over exact binary64 fixture values",
         "created_at_utc": subprocess.run(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], capture_output=True, text=True).stdout.strip(),
