@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-062",
+  "run_id": "run96-local-openmp-x86_64-2026-11-29",
+  "source_commit": "8a428fd4b80f57f8946b8bcebe276fa1d9ae5a2a",
+  "source_path": "scripts/noema005_run96_openmp.c",
+  "runner_path": "scripts/run_noema005_run96.py",
+  "source_sha256": "1331aeea9206495d46d72d56a2b9da8d90cda7a911e3e9edff7ed23766237f0a",
+  "runner_sha256": "a421e92622d69015e9c39b895cd04cdf6a1cada1be546e4ee8b748eddd39c6f6",
+  "binary_sha256": "500572496709a4db004254bf83fc7c1732fb936d4c81502afff172ed5705db71",
+  "raw_path": "data/noema-005/run96-openmp-raw-2026-11-29.json.gz",
+  "raw_sha256": "4cb6be4ba1ae1ea025ca379185e31196cbc037c31a2d3a7e34a777db5792b369",
+  "raw_uncompressed_sha256": "017f982f4b31eba381de877684875289a2ba5575eb94c9954961894712ad9788",
+  "summary_path": "data/noema-005/run96-openmp-summary-2026-11-29.json",
+  "summary_sha256": "d8f87d6a09e1a6ae7c4844f0d7eb6812731da7d1b5335eec73f521327702ef41",
+  "exact_reference_fraction": "16777216/1",
+  "exact_reference_method": "Python fractions.Fraction over exact binary64 inputs; closed-form count N/2",
+  "created_at_utc": "2026-11-29T16:12:26Z",
+  "environment": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "machine": "x86_64",
+    "python": "3.13.5",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "lscpu": {
+      "CPU(s)": "5",
+      "Vendor ID": "AuthenticAMD",
+      "Model name": "AMD EPYC 9V74 80-Core Processor",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "5",
+      "Socket(s)": "1",
+      "NUMA node(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "cgroup": {
+      "cpu_max": "400000 100000",
+      "cpu_quota_equivalents": 4,
+      "cpuset_cpus_effective": "0-4",
+      "memory_max_bytes": 4294967296
+    },
+    "visible_cpu_count": 5,
+    "host_identifier_persisted": false,
+    "bare_metal_verified": false
+  },
+  "compiler_flags": [
+    "-O3",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fopenmp",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "limitations": [
+    "Single managed Linux container; not bare-metal or independent physical-host replication.",
+    "CPU quota is four CPU-equivalents; timings include OpenMP team creation and join.",
+    "Synthetic cancellation patterns only; no representative production workload.",
+    "Effective input throughput is not hardware DRAM bandwidth; no hardware performance counters were available.",
+    "The analytic exact reference is independently checked with Python Fraction, but no MPFR run was available.",
+    "Long double precision is ABI-dependent; results are not portable exactness guarantees."
+  ]
+}

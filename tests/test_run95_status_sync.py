@@ -19,11 +19,10 @@ class Run95StatusSyncTests(unittest.TestCase):
     def test_catalogue_contains_new_preliminary_records(self):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         by_id = {item["id"]: item for item in catalogue["research"]}
-        self.assertIn("NOEMA-2026-060", by_id)
-        self.assertIn("NOEMA-2026-061", by_id)
-        self.assertEqual(by_id["NOEMA-2026-060"]["status"], "preliminary")
-        self.assertEqual(by_id["NOEMA-2026-061"]["status"], "preliminary")
-        self.assertEqual(len(catalogue["research"]), 52)
+        for research_id in ("NOEMA-2026-060", "NOEMA-2026-061", "NOEMA-2026-062"):
+            self.assertIn(research_id, by_id)
+            self.assertEqual(by_id[research_id]["status"], "preliminary")
+        self.assertEqual(len(catalogue["research"]), 53)
 
     def test_five_stream_portfolio_is_preserved_and_updated(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
@@ -34,6 +33,7 @@ class Run95StatusSyncTests(unittest.TestCase):
             "NOEMA-INFRA-001", "NOEMA-2026-009"
         })
         self.assertTrue(any("Run95" in x for x in by_id["NOEMA-2026-005"]["methodology"]))
+        self.assertTrue(any("Run96" in x for x in by_id["NOEMA-2026-005"]["methodology"]))
         self.assertTrue(any("Run95" in x for x in by_id["NOEMA-2026-007"]["methodology"]))
         self.assertEqual(by_id["NOEMA-2026-007"]["status"], "active")
 

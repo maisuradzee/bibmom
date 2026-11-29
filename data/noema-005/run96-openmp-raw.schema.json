@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run96 native OpenMP raw report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "n",
+    "array_bytes",
+    "warmups",
+    "repetitions",
+    "leaf_size",
+    "layouts",
+    "max_rss_kib",
+    "research_id",
+    "experiment_id",
+    "run_id",
+    "source_commit",
+    "environment",
+    "compiler_flags",
+    "binary_sha256",
+    "input_spec",
+    "started_at_utc"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "n": {
+      "const": 33554432
+    },
+    "array_bytes": {
+      "const": 268435456
+    },
+    "warmups": {
+      "const": 2
+    },
+    "repetitions": {
+      "const": 20
+    },
+    "leaf_size": {
+      "const": 256
+    },
+    "research_id": {
+      "const": "NOEMA-2026-062"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-OPENMP-LOCAL-003"
+    },
+    "run_id": {
+      "const": "run96-local-openmp-x86_64-2026-11-29"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "max_rss_kib": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "binary_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "layouts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "exact_reference",
+          "cases"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "interleaved",
+              "grouped"
+            ]
+          },
+          "exact_reference": {
+            "const": 16777216
+          },
+          "cases": {
+            "type": "array",
+            "minItems": 15,
+            "maxItems": 15,
+            "items": {
+              "type": "object",
+              "required": [
+                "method",
+                "requested_threads",
+                "actual_threads",
+                "wall_ns",
+                "process_cpu_ns",
+                "results"
+              ],
+              "properties": {
+                "method": {
+                  "enum": [
+                    "naive",
+                    "kahan",
+                    "neumaier",
+                    "long_double",
+                    "pairwise"
+                  ]
+                },
+                "requested_threads": {
+                  "enum": [
+                    1,
+                    2,
+                    4
+                  ]
+                },
+                "actual_threads": {
+                  "enum": [
+                    1,
+                    2,
+                    4
+                  ]
+                },
+                "wall_ns": {
+                  "type": "array",
+                  "minItems": 20,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "process_cpu_ns": {
+                  "type": "array",
+                  "minItems": 20,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "results": {
+                  "type": "array",
+                  "minItems": 20,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object"
+    },
+    "compiler_flags": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_spec": {
+      "type": "object"
+    },
+    "started_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

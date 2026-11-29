@@ -1146,7 +1146,10 @@
         "Run51/Run52/Run58: four hosted ARM64 runner/runtime cells per batch, 64 configurations per cell, three repetitions, exact rational binary64 reference; verify ZIP and sanitized-report digests; keep timing batches separate.",
         "Run94 added five-batch 30-repeat ARM64 reproduction, a SHA-256 artifact manifest, exact-rational accuracy comparison and an artifact-based frozen-result reproducer. Hosted runners only; no bare-metal or hardware-counter claim.",
         "Run95 independently downloaded and rechecked all 20 public ARM64 artifact ZIPs and sanitized reports from Runs64,65,66,74,76 against the manifest; all byte counts and SHA-256 values matched.",
-        "Run95 independent aggregate re-computation: 38,400 threaded and 3,600 serial measurements; Neumaier state 9,600/9,600 exact-reference matches; naive scalar 0/9,600; scalar Neumaier and worker-local math.fsum 8,400/9,600 each; 25/320 medians >1.0; 19/20 run/cell medians <1.0. CPU/wall and tracemalloc values are reproduced but do not support a general speedup or RSS claim."
+        "Run95 independent aggregate re-computation: 38,400 threaded and 3,600 serial measurements; Neumaier state 9,600/9,600 exact-reference matches; naive scalar 0/9,600; scalar Neumaier and worker-local math.fsum 8,400/9,600 each; 25/320 medians >1.0; 19/20 run/cell medians <1.0. CPU/wall and tracemalloc values are reproduced but do not support a general speedup or RSS claim.",
+        "Run96 local managed-KVM x86-64 OpenMP reproduction: 256 MiB resident binary64 array, two cancellation layouts, naive/Kahan/Neumaier-state/long-double/pairwise methods, 1/2/4 actual threads, two warm-ups and 20 repetitions per configuration (30 configurations, 600 measurements).",
+        "Run96 exact reference computed independently with Python fractions.Fraction; frozen raw gzip and uncompressed hashes, source/runner/binary hashes and derived-summary hash are stored in the manifest; summary is recomputed from all raw samples.",
+        "Run96 reports wall time, process CPU time, process peak RSS and effective input throughput separately; no hardware DRAM bandwidth or bare-metal performance claim is made."
       ],
       "sources": [
         {
@@ -1929,6 +1932,33 @@
           "publisher": "NOEMA Research Repository",
           "publication_date": "2026-11-29",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "publisher": "SIAM Journal on Scientific Computing",
+          "publication_date": "1993",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer-reviewed journal article",
+          "accessed_at": "2026-11-29",
+          "note": "Rounding-error analysis and numerical experiments compare summation methods; no method is uniformly most accurate."
+        },
+        {
+          "title": "Accurate Sum and Dot Product",
+          "publisher": "SIAM Journal on Scientific Computing",
+          "publication_date": "2005",
+          "url": "https://doi.org/10.1137/030601818",
+          "type": "peer-reviewed journal article",
+          "accessed_at": "2026-11-29",
+          "note": "Error-free transformations and accurate summation/dot-product algorithms."
+        },
+        {
+          "title": "OpenMP API Specification 5.2 — parallel Construct",
+          "publisher": "OpenMP Architecture Review Board",
+          "publication_date": "2021",
+          "url": "https://www.openmp.org/spec-html/5.2/openmpse57.html",
+          "type": "official technical standard",
+          "accessed_at": "2026-11-29",
+          "note": "Defines team creation and actual team thread semantics for parallel regions."
         }
       ],
       "data_needs": [
@@ -1946,7 +1976,9 @@
         "Bare-metal x86-64 and physical ARM64 devices with CPU affinity, frequency, NUMA and hardware memory counters; resident-array workloads and independent host replication.",
         "Independent bare-metal x86-64 and physical ARM64 replication of Run73; binned and exact/superaccumulator alternatives; representative application data; hardware DRAM counters and controlled affinity/frequency/NUMA.",
         "Run75 second guest report is a cross-VM reproduction only; independent bare-metal x86-64 and physical ARM64 hosts remain required, with controlled affinity/NUMA/frequency, uncertainty intervals, RSS/native memory and hardware DRAM counters.",
-        "Bare-metal x86-64 and physical ARM64 hosts with recorded CPU affinity, compiler/runtime, NUMA, RSS/native allocation and hardware DRAM counters."
+        "Bare-metal x86-64 and physical ARM64 hosts with recorded CPU affinity, compiler/runtime, NUMA, RSS/native allocation and hardware DRAM counters.",
+        "Controlled bare-metal x86-64 and physical ARM64 replication with pinned affinity, frequency and NUMA provenance.",
+        "Representative application arrays and hardware cache/DRAM counters; separate per-method RSS/native allocation."
       ],
       "risks": [
         "Hosted runner-ების CPU მოდელი, virtualization და host contention იცვლება",
@@ -1976,7 +2008,9 @@
         "Run73 uses two synthetic cancellation fixtures on one four-CPU-quota KVM guest; eight workers are oversubscribed and the observed scaling ratios must not be generalized.",
         "Run78 CI reproduces the managed-KVM frozen artifact only; it does not substitute for independent bare-metal x86-64 or physical ARM64 experiments, and one MPFR test remains skipped because the development library is unavailable.",
         "Run80 is one managed KVM guest with five visible CPUs and a four-CPU-equivalent cgroup quota; eight workers oversubscribe that quota. Five timing repetitions and synthetic inputs do not establish production speedup.",
-        "Run51/Run52/Run58 reproduced accuracy and free-threaded CPU activity, but hosted timing varied: Run52's macOS medians above 1.0 did not repeat in Run58; no robust speedup is established."
+        "Run51/Run52/Run58 reproduced accuracy and free-threaded CPU activity, but hosted timing varied: Run52's macOS medians above 1.0 did not repeat in Run58; no robust speedup is established.",
+        "Run96 is a single managed KVM x86-64 container; its guest-reported AMD EPYC model is not physical-host identity.",
+        "Run96's synthetic 256 MiB cancellation fixtures do not represent production scientific workloads; effective input throughput is not DRAM bandwidth."
       ],
       "blockers": [
         "The native experiment still uses two synthetic cancellation fixtures; representative application workloads and memory-bandwidth tests remain outstanding.",
@@ -2001,11 +2035,12 @@
         "Run73 has no physical-device or independent-host replication; binned and exact/superaccumulator methods were not included in this run.",
         "No verified bare-metal x86-64 or physical ARM64 execution environment and no MPFR development library in the current CI image.",
         "Run81 remains one managed KVM guest with a four-CPU quota; no independent physical x86-64 or ARM64 reproduction, NUMA or DRAM-bandwidth evidence is available.",
-        "No user-controlled bare-metal x86-64/ARM64 host, hardware counters or independent external replication; GitHub artifacts expire 2026-12-29."
+        "No user-controlled bare-metal x86-64/ARM64 host, hardware counters or independent external replication; GitHub artifacts expire 2026-12-29.",
+        "No independent physical-host replication, MPFR cross-check, hardware DRAM counters or representative application workload for Run96."
       ],
       "status": "active",
-      "status_detail": "Five successful four-cell hosted ARM64 batches (#64, #65, #66, #74, #76), each with 30 repetitions per configuration, now total 38,400 threaded measurements. Neumaier compensation-state merge is exact in 9,600/9,600 runs. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0; no general wall-time speedup is supported. Free-threaded CPU/wall ratios indicate concurrency, not wall-time benefit. Run75 validator-interface failure was corrected before Run76. Physical bare-metal x86-64 and ARM64 access remains outstanding; hosted ARM64 measurements are not bare-metal evidence. Run95 independently re-verified all 20 artifact ZIPs and sanitized report hashes against the manifest; all matched. Run95 independently re-computed the 20-artifact aggregate: 9,600/9,600 exact Neumaier-state results and only 19/20 run/cell medians below 1.0; hosted timing is not a general speedup claim.",
-      "next_step": "Run controlled bare-metal ARM64 and x86-64 repetitions; compare pairwise, binned/superaccumulator and native OpenMP reductions; collect cache/DRAM hardware counters; obtain independent external replication.",
+      "status_detail": "Five successful four-cell hosted ARM64 batches (#64, #65, #66, #74, #76), each with 30 repetitions per configuration, now total 38,400 threaded measurements. Neumaier compensation-state merge is exact in 9,600/9,600 runs. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0; no general wall-time speedup is supported. Free-threaded CPU/wall ratios indicate concurrency, not wall-time benefit. Run75 validator-interface failure was corrected before Run76. Physical bare-metal x86-64 and ARM64 access remains outstanding; hosted ARM64 measurements are not bare-metal evidence. Run95 independently re-verified all 20 artifact ZIPs and sanitized report hashes against the manifest; all matched. Run95 independently re-computed the 20-artifact aggregate: 9,600/9,600 exact Neumaier-state results and only 19/20 run/cell medians below 1.0; hosted timing is not a general speedup claim. Run96 local native OpenMP experiment: two 256 MiB cancellation layouts, five methods, 1/2/4 observed threads, 20 repetitions/configuration (30 configurations, 600 measurements). Neumaier compensation-state matched the Fraction-derived exact result in 120/120 runs; naive and pairwise 0/120, Kahan 20/120, long double 80/120. One managed KVM container only; no bare-metal or external replication and no general speedup claim.",
+      "next_step": "Repeat Run96 on controlled bare-metal x86-64 and physical ARM64; add binned/exact superaccumulator and representative application workloads, and collect CPU affinity, NUMA, RSS/native allocation and hardware DRAM counters.",
       "success_metrics": [
         "exact-reference accuracy თითოეული მეთოდისა და runtime-ის მიხედვით",
         "median wall-time და uncertainty interval წინასწარ განსაზღვრული repetition protocol-ით",
@@ -2051,7 +2086,8 @@
         "Run80 frozen matrix: Neumaier full state exact in 40/40 measured cells; raw report and both input SHA-256 values validate.",
         "The same frozen input/protocol is repeated on independent bare-metal x86-64 and physical ARM64 hosts with per-thread affinity, CPU clocks, memory bandwidth and at least five measured repetitions per cell.",
         "A scheduling or merge-order default is accepted only if correctness remains exact and performance gains reproduce across independent hosts without material regressions in other fixtures.",
-        "Across five hosted batches, preserve exact-reference accuracy across all tested worker counts and report wall-time, CPU-time and traced allocation separately; require controlled bare-metal and external replication before performance claims."
+        "Across five hosted batches, preserve exact-reference accuracy across all tested worker counts and report wall-time, CPU-time and traced allocation separately; require controlled bare-metal and external replication before performance claims.",
+        "Run96 frozen report: 30 unique configurations and 600 raw timed reductions; all 120 Neumaier-state results match the Fraction-derived exact reference and every derived median/speedup reproduces from raw samples."
       ],
       "last_reviewed": "2026-11-29"
     },

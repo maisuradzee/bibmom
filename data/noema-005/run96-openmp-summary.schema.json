@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run96 OpenMP derived summary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "research_id",
+    "run_id",
+    "source_commit",
+    "total_configurations",
+    "total_measurements",
+    "exact_reference",
+    "by_layout_method",
+    "configuration_summaries",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-062"
+    },
+    "run_id": {
+      "const": "run96-local-openmp-x86_64-2026-11-29"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "total_configurations": {
+      "const": 30
+    },
+    "total_measurements": {
+      "const": 600
+    },
+    "exact_reference": {
+      "const": 16777216
+    },
+    "by_layout_method": {
+      "type": "object",
+      "minProperties": 10
+    },
+    "configuration_summaries": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}
