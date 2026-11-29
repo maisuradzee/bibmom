@@ -242,7 +242,7 @@
       "reasons": [
         "Different reference years (2024 vs 2022).",
         "Service-level classification and faecal contamination are different constructs.",
-        "The 106 million untreated-surface-water group is already within the 2.1 billion total and must not be added to it."
+        "The 106 million untreated-surface-water group is a subset of the 2.1 billion total and must not be added to it."
       ]
     },
     {
