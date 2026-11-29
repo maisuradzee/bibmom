@@ -53,13 +53,13 @@ class Nea2025WaterAggregateSnapshotTests(unittest.TestCase):
         with self.assertRaises(Nea2025AggregateError):
             validate_nea_2025_aggregate(changed)
 
-    def test_nitrate_point_types_reproduce_50_and_household_well_translation(self):
+    def test_nitrate_point_types_reproduce_50_and_control_well_translation(self):
         points = self.data["groundwater"]["nitrate_field_study_points"]
-        self.assertEqual(points["boreholes"] + points["springs"] + points["household_wells"], 50)
-        self.assertEqual(points["household_wells"], 1)
-        self.assertEqual(points["source_term_household_well"], "საყოფაცხოვრებო ჭა")
-        self.assertEqual(points["household_well_translation"], "household well")
-        self.assertNotIn("control_wells", points)
+        self.assertEqual(points["boreholes"] + points["springs"] + points["control_wells"], 50)
+        self.assertEqual(points["control_wells"], 1)
+        self.assertEqual(points["source_term_control_well"], "საკონტროლო ჭა")
+        self.assertEqual(points["control_well_translation"], "control well")
+        self.assertNotIn("household_wells", points)
 
     def test_groundwater_and_surface_water_reporting_frames_remain_distinct(self):
         groundwater = self.data["groundwater"]
@@ -71,9 +71,9 @@ class Nea2025WaterAggregateSnapshotTests(unittest.TestCase):
         self.assertIsNone(groundwater["unique_site_count"])
         self.assertEqual(groundwater["overlap_assessment"]["groundwater_lab_vs_surface_water_parameter_coverage"], "not_comparable_different_matrix")
 
-    def test_wrong_control_well_translation_is_rejected(self):
+    def test_wrong_source_term_translation_is_rejected(self):
         changed = copy.deepcopy(self.data)
-        changed["groundwater"]["nitrate_field_study_points"]["source_term_household_well"] = "საკონტროლო ჭა"
+        changed["groundwater"]["nitrate_field_study_points"]["source_term_control_well"] = "საყოფაცხოვრებო ჭა"
         with self.assertRaises(Nea2025AggregateError):
             validate_nea_2025_aggregate(changed)
 
