@@ -568,3 +568,14 @@ A second four-cell run was triggered by the result-freeze PR and completed succe
 **Timing was not stable.** In Run52, the macOS GIL-enabled Neumaier-state cell median was 1.1575x and the macOS free-threaded scalar/state medians were 1.1137x / 1.1057x. In Run51, those same cells were 0.7239x and 0.8950x / 0.8811x. The GIL-enabled macOS cell exceeded 1.0 despite zero Neumaier-state CPU/wall samples above 1.05, which is a warning that baseline and hosted-runner noise can dominate this small microbenchmark. Overall median speedups across the four Run52 cells remained below 1.0 for all methods (Neumaier-state 0.7626x). Isolated per-cell medians above 1.0 do not establish a repeatable speedup.
 
 **Updated inference:** the accuracy result is reproducible across two hosted ARM64 batches; the timing result is not. The next performance experiment must pin a same host, control affinity and frequency, increase repetitions substantially, and report confidence intervals plus RSS/native allocation and hardware counters. No general wall-time speedup is claimed.
+
+
+## 2026-11-29 — Run58 third hosted ARM64 repeat
+
+A third four-cell repeat completed successfully in [workflow 46275153969](https://github.com/maisuradzee/bibmom/actions/runs/46275153969). Its four ZIP digests and sanitized-report SHA-256 values are frozen separately in [Run58 summary](../../data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run58.json). It again used the same two deterministic inputs and 256 configurations / 768 measured threaded runs.
+
+**Accuracy remained unchanged:** Neumaier-state 192/192, scalar Neumaier 168/192, worker-local `math.fsum` partials 168/192, naive scalar 0/192. For Neumaier-state, process CPU-time/wall-time exceeded 1.05 in 71/96 free-threaded samples and 0/96 GIL-enabled samples.
+
+**Timing returned below serial medians:** all four Run58 runner/runtime cells had median speedups below 1.0 for every method. The two macOS Neumaier-state medians that exceeded 1.0 in Run52 (1.1575x GIL-enabled and 1.1057x free-threaded) returned to 0.8700x and 0.8836x in Run58. Across Run58, the overall Neumaier-state median was 0.7712x. This third batch strengthens the conclusion that timing on these hosted runners is variable and does not establish a robust wall-time advantage.
+
+**Three-batch synthesis (Run51, Run52, Run58):** Neumaier-state matched the reference in 576/576 measured runs; scalar Neumaier and worker-local `math.fsum` each in 504/576; naive scalar in 0/576. For Neumaier-state, the CPU/wall threshold was exceeded in 0/288 GIL-enabled samples and 211/288 free-threaded samples (70 + 70 + 71). These repeated hosted synthetic results support the accuracy and CPU-concurrency observations, but they are not bare-metal or external replication and do not demonstrate general wall-time speedup.
