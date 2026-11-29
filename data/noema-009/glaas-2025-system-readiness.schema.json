@@ -1,0 +1,480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA GLAAS 2024/2025 system-readiness evidence snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "as_of",
+    "sources",
+    "survey_context",
+    "country_participation",
+    "indicators",
+    "data_access",
+    "comparability_rules",
+    "privacy",
+    "methodology"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-009-GLAAS-2025-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-050"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "publication_date",
+          "url",
+          "type",
+          "license_note",
+          "accessed_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 2
+          },
+          "publication_date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 3
+          },
+          "license_note": {
+            "type": "string",
+            "minLength": 10
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "survey_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cycle",
+        "report_publication_date",
+        "participating_countries_and_territories",
+        "population_covered_billions",
+        "reported_global_population_coverage_percent",
+        "development_partner_surveys",
+        "country_survey_self_reported",
+        "not_every_country_answered_every_question",
+        "question_denominators_vary",
+        "quality_assurance"
+      ],
+      "properties": {
+        "cycle": {
+          "const": "2024/2025"
+        },
+        "report_publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "participating_countries_and_territories": {
+          "type": "integer",
+          "const": 105
+        },
+        "population_covered_billions": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reported_global_population_coverage_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "development_partner_surveys": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "country_survey_self_reported": {
+          "const": true
+        },
+        "not_every_country_answered_every_question": {
+          "const": true
+        },
+        "question_denominators_vary": {
+          "const": true
+        },
+        "quality_assurance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "review_window_min_weeks",
+            "review_window_max_weeks",
+            "country_focal_point_review",
+            "multi_stakeholder_validation_in_most_countries",
+            "median_government_institutions_involved",
+            "median_non_government_entities_involved"
+          ],
+          "properties": {
+            "review_window_min_weeks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "review_window_max_weeks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "country_focal_point_review": {
+              "type": "boolean"
+            },
+            "multi_stakeholder_validation_in_most_countries": {
+              "type": "boolean"
+            },
+            "median_government_institutions_involved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "median_non_government_entities_involved": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "country_participation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country_name",
+        "participated_in_cycle",
+        "country_response_values_extracted",
+        "country_specific_inference_permitted",
+        "note"
+      ],
+      "properties": {
+        "country_name": {
+          "const": "Georgia"
+        },
+        "participated_in_cycle": {
+          "const": true
+        },
+        "country_response_values_extracted": {
+          "const": false
+        },
+        "country_specific_inference_permitted": {
+          "const": false
+        },
+        "note": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "reported_percent",
+          "numerator",
+          "denominator",
+          "unit",
+          "denominator_scope",
+          "reference_cycle",
+          "source_id",
+          "report_page",
+          "evidence_status",
+          "data_type",
+          "not_population_coverage",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 5
+          },
+          "reported_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "numerator": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "denominator": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit": {
+            "const": "percent_of_responding_countries"
+          },
+          "denominator_scope": {
+            "type": "string",
+            "minLength": 10
+          },
+          "reference_cycle": {
+            "const": "2024/2025"
+          },
+          "source_id": {
+            "const": "WHO-GLAAS-2025-REPORT"
+          },
+          "report_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "evidence_status": {
+            "const": "FACT"
+          },
+          "data_type": {
+            "const": "country_survey_self_report"
+          },
+          "not_population_coverage": {
+            "const": true
+          },
+          "note": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "data_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "official_dataset_advertised_on_portal",
+        "raw_dataset_downloaded",
+        "raw_dataset_sha256",
+        "codebook_downloaded",
+        "reuse_terms_confirmed",
+        "raw_dataset_copied_to_public_repository",
+        "third_party_package_metadata"
+      ],
+      "properties": {
+        "official_dataset_advertised_on_portal": {
+          "type": "boolean"
+        },
+        "raw_dataset_downloaded": {
+          "const": false
+        },
+        "raw_dataset_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "codebook_downloaded": {
+          "type": "boolean"
+        },
+        "reuse_terms_confirmed": {
+          "const": false
+        },
+        "raw_dataset_copied_to_public_repository": {
+          "const": false
+        },
+        "third_party_package_metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "version",
+            "commit_sha",
+            "package_date",
+            "source_endpoint",
+            "source_snapshot_date",
+            "rows",
+            "variables",
+            "newest_source_load_utc",
+            "declared_package_license",
+            "underlying_who_data_reuse_terms_independently_confirmed",
+            "raw_data_copied",
+            "note"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "commit_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "package_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "source_snapshot_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "variables": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "newest_source_load_utc": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "declared_package_license": {
+              "type": "string"
+            },
+            "underlying_who_data_reuse_terms_independently_confirmed": {
+              "const": false
+            },
+            "raw_data_copied": {
+              "const": false
+            },
+            "note": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
+        }
+      }
+    },
+    "comparability_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cross_indicator_aggregation_permitted",
+        "cross_cycle_comparison_permitted",
+        "country_ranking_permitted",
+        "causal_inference_permitted",
+        "composite_score_permitted",
+        "rules"
+      ],
+      "properties": {
+        "cross_indicator_aggregation_permitted": {
+          "const": false
+        },
+        "cross_cycle_comparison_permitted": {
+          "const": false
+        },
+        "country_ranking_permitted": {
+          "const": false
+        },
+        "causal_inference_permitted": {
+          "const": false
+        },
+        "composite_score_permitted": {
+          "const": false
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_microdata_included",
+        "personal_data_included",
+        "individual_names_extracted",
+        "exact_site_coordinates_included",
+        "private_operational_data_included"
+      ],
+      "properties": {
+        "raw_microdata_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "individual_names_extracted": {
+          "const": false
+        },
+        "exact_site_coordinates_included": {
+          "const": false
+        },
+        "private_operational_data_included": {
+          "const": false
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "extraction_method",
+        "dynamic_portal_used_for_discovery_only",
+        "raw_country_dataset_reanalysed",
+        "independent_country_response_reproduction"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 10
+        },
+        "extraction_method": {
+          "type": "string",
+          "minLength": 40
+        },
+        "dynamic_portal_used_for_discovery_only": {
+          "const": true
+        },
+        "raw_country_dataset_reanalysed": {
+          "const": false
+        },
+        "independent_country_response_reproduction": {
+          "const": false
+        }
+      }
+    }
+  }
+}

@@ -3528,7 +3528,8 @@
         "Compare only records with compatible geography, time, population, indicator definition and denominator; mark all other pairs NOT_COMPARABLE or NOT_ADDITIVE.",
         "Reproduce selected published country estimates from pinned machine-readable source exports before any ranking or trend analysis.",
         "Assess missingness by income group and urban/rural scope; do not treat unreported data as zero or safe.",
-        "Evaluate monitoring-to-action only where an authorised or public response log identifies responsible actor, corrective action, closure time and verification."
+        "Evaluate monitoring-to-action only where an authorised or public response log identifies responsible actor, corrective action, closure time and verification.",
+        "GLAAS 2024/2025 report extraction: preserve each question's numerator, denominator, respondent scope and printed page; validate only the published rounded percentage, without re-analysing the raw survey dataset."
       ],
       "sources": [
         {
@@ -3584,6 +3585,24 @@
           "type": "peer_reviewed_article",
           "accessed_at": "2026-11-29",
           "note": "Greenwood et al.; geospatial model for 135 LMICs in 2020; its population, year and method differ from the WHO global 2024 estimate."
+        },
+        {
+          "title": "State of systems for drinking-water, sanitation and hygiene — Global update 2025",
+          "publisher": "WHO and UNICEF",
+          "publication_date": "2026-01-26",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/glaas/glaas-2024-2025/en_who-unicef-state-of-systems-for-drinking-water--sanitation-and-hygiene---un-water-glaas-global-update-2025_final.pdf",
+          "type": "official_primary_report",
+          "accessed_at": "2026-11-29",
+          "note": "GLAAS 2024/2025 country survey; 105 countries/territories, including Georgia; question denominators vary. No country response values extracted."
+        },
+        {
+          "title": "openwashdata GLAAS R data package 0.3.0",
+          "publisher": "openwashdata / ETH Zurich",
+          "publication_date": "2026-11-13",
+          "url": "https://github.com/openwashdata/glaas",
+          "type": "third_party_data_package_metadata",
+          "accessed_at": "2026-11-29",
+          "note": "Pinned package metadata at commit 02c53691894382141f4abeee2d45de0fbf0d5317; raw data not copied and underlying WHO reuse terms remain unconfirmed."
         }
       ],
       "data_needs": [
@@ -3591,7 +3610,8 @@
         "SDG 6.3.2 country-year water-quality records with water matrix, parameter, method, denominator and reporting coverage.",
         "GLAAS country data on regulation, water-safety plans, surveillance and corrective action.",
         "Comparable operational response data with responsible actor, corrective action, closure time and independent verification.",
-        "Country-year population and rural/urban disaggregation, source revisions and documented reuse terms."
+        "Country-year population and rural/urban disaggregation, source revisions and documented reuse terms.",
+        "Official GLAAS 2024/2025 country dataset, full data dictionary, exact question text, source revision and authoritative reuse terms; inspect the 2024 comparability flags before country or cycle analysis."
       ],
       "risks": [
         "The WHO 2024 service-access estimate, 2022 faecal-contamination estimate and annual mortality estimate are not additive and do not share one denominator.",
@@ -3599,22 +3619,26 @@
         "The Science geospatial model for 135 LMICs in 2020 is not directly comparable with the WHO global 2024 estimate.",
         "The 24-country Nature Water study is observational and its associations are not causal or automatically transferable to Georgia.",
         "Country reporting counts do not measure population coverage, monitoring quality, timeliness or corrective action.",
-        "Missing country-year observations may be non-random and can distort rankings or apparent trends."
+        "Missing country-year observations may be non-random and can distort rankings or apparent trends.",
+        "GLAAS question denominators vary; country-survey shares are not population coverage, utility-level audits or water-quality prevalence. The live portal can differ from the pinned report."
       ],
       "blockers": [
         "Machine-readable JMP and SDG 6.3.2 country-year exports, uncertainty metadata and documented reuse terms have not yet been pinned in the repository.",
-        "No comparable global operational corrective-action dataset has been acquired."
+        "No comparable global operational corrective-action dataset has been acquired.",
+        "The raw GLAAS country dataset and codebook have not been downloaded, and reuse terms for the underlying WHO data have not been independently confirmed."
       ],
       "status": "active",
-      "status_detail": "Run88 (2026-11-29): discovered a high-human-benefit global WASH monitoring-to-action gap. WHO reports 2.1 billion people without safely managed drinking-water services in 2024; 1.7 billion used faecally contaminated sources in 2022; WHO estimates 505,000 annual diarrhoeal deaths from microbiologically contaminated drinking water. WHO/UNICEF JMP reports 2.2 billion people gained access between 2000 and 2024 but persistent urban and low-income inequalities, while UN SDG 6 reports increased country reporting of water-quality indicator 6.3.2 (72 in 2017 to 124 in 2023). These are separate indicators; no cross-indicator sum, country ranking or Georgia inference is made. Public source metadata and a fail-closed comparability snapshot were added; underlying country-year data reproduction remains pending.",
-      "next_step": "Acquire and pin the official JMP 6.1.1 and SDG 6.3.2 country-year exports with uncertainty, source revision and reuse metadata; build a coverage/missingness matrix before any cross-country comparison, then identify whether operational corrective-action data are available.",
+      "status_detail": "Run89 (2026-11-29): added a denominator-aware extraction of the WHO/UNICEF GLAAS 2024/2025 report. The cycle includes 105 countries/territories, including Georgia, and reports 62% global-population coverage; not every participant answered every question. Selected reported indicators include 75% (76/101) with defined national WASH monitoring indicators, 61% (46/76) with a regular monitoring/review process, 84% (65/77) with subnational data consolidated nationally, 21% (21/102) reporting urban drinking-water surveillance at 95–100% of required frequency, 43% (40/94) with public urban drinking-water quality reports, and 61% (57/94) reporting full regulatory enforcement of non-compliance action. Question denominators differ; these are not a single funnel or population outcomes. Georgia participation is recorded, but no Georgian response values were extracted. A metadata-only snapshot/schema/validator was added; raw country data were not downloaded and underlying WHO data reuse terms remain unconfirmed.",
+      "next_step": "Obtain the official GLAAS country dataset, data dictionary and written reuse terms; pin file size, SHA-256 and source revision. Inspect exact question wording and the source IsComparable_2024/cycle flags before extracting any Georgia-only response or comparing GLAAS with NEA/NFA operational records.",
       "success_metrics": [
         "Every indicator has a source, release date, reference period, unit, population scope, denominator definition and estimation method.",
         "No comparison or aggregation is permitted across incompatible years, populations, units, indicator definitions or denominator bases.",
         "Selected country-year estimates reproduce from pinned official exports within the publisher's stated precision.",
         "Missingness is reported by income group and rural/urban scope; missing data are never treated as zero or safe.",
         "Any monitoring-to-action measure includes responsible actor, corrective action, closure time and independent verification.",
-        "No causal effect, Georgia-specific prevalence or composite country safety score is published without preregistered methods and independent review."
+        "No causal effect, Georgia-specific prevalence or composite country safety score is published without preregistered methods and independent review.",
+        "Every GLAAS indicator retains its published numerator, denominator, respondent scope and report page; automated validation rejects mismatched percentages or missing denominators.",
+        "No country-specific response, ranking, composite score or causal claim is made from participation status or mismatched survey denominators."
       ],
       "last_reviewed": "2026-11-29"
     }
