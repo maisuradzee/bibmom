@@ -53,8 +53,11 @@ class Run86StatusSyncTests(unittest.TestCase):
     def test_infra_owner_blocker_is_preserved(self):
         detail = next(s for s in self.portfolio["streams"] if s["id"] == "NOEMA-INFRA-001")["status_detail"].casefold()
         self.assertIn("protected=false", detail)
-        self.assertIn("pr #358", detail)
-        self.assertIn("39 open pr", detail)
+        self.assertIn("pr #429", detail)
+        self.assertIn("14 ahead / 275 behind", detail)
+        self.assertIn("mergeable=false", detail)
+        self.assertIn("independent security review", detail)
+        self.assertIn("not re-read", detail)
 
 
 if __name__ == "__main__":

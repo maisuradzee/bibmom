@@ -1,3 +1,53 @@
+# NOEMA Run100 — Current research and engineering status (2026-11-29)
+
+**Research Main before status sync:** `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
+**PR #467:** AquaSignal C11 cross-source reconciliation, merged.  
+**PR #469 exact head:** `9bfe9c8c5d974e685f16fc60f6397c808e1c8cea` — merged as `d5dd6d57f2e91d52d35d11b190996890c3ea9d8d`.  
+**PR #468:** superseded and closed without merge.  
+**Portfolio:** five active streams; 56 Preliminary / 0 Published.
+
+## Current portfolio
+
+| Stream | Status | Run100 update / next evidence |
+|---|---|---|
+| AquaSignal / NOEMA-2026-006 | Data blocked | Separate ENI/EEA C11 presentation confirms matrix-specific units for its own NEA-provided dataset, but WiseGeorgia page-version lineage remains unresolved. Obtain NEA data dictionary, regional denominators and source-version confirmation; continue groundwater-report access path. |
+| NOEMA-2026-005 | Active | No new physical benchmark in Run100. CI re-executed frozen artifacts; bare-metal x86-64/physical ARM64, binned/superaccumulator and controlled hardware-counter experiments remain outstanding. |
+| NOEMA-2026-007 | Data blocked | Approved 11-basin plans and privacy-approved warning issue/receipt/comprehension/protective-action/outcome aggregates remain outstanding. |
+| NOEMA-INFRA-001 | Owner blocked | Main remains unprotected at last read-back; PR #429 remains diverged and unreviewed. Owner/admin ruleset configuration, independent review and clean-host restore drill required. |
+| NOEMA-2026-009 | Active | Bakuriani/Didi Mitarbi EIA report, 2023 scoping report, 2024 deficiency letter, chainages, permits and local seasonal flow/COD/NH4-N/temperature series remain outstanding. |
+
+## Run100 work
+
+### AquaSignal — C11 cross-source reconciliation
+- The ENI SEIS II East / EEA C11 page states nitrate units as mg NO3-N/L for rivers/lakes and mg NO3/L for groundwater. It identifies NEA as data provider and describes groundwater 2016–2017, 45 listed sites, 34 with data and twice-yearly sampling.
+- This is a separate official presentation based on NEA-provided data; identical version lineage with WiseGeorgia is not established. The WiseGeorgia conflict remains unresolved.
+- The EEA narrative's “all but one above 10 mg NO3/L” and western-sites-below-1 statements have no regional denominators in the page text. This is an ambiguity, not a proven contradiction.
+- PR #467 updates NOEMA-2026-029 to v1.1, the snapshot/schema, three regression tests, catalogue source metadata and AquaSignal next-step.
+
+### INFRA-001 — governance read-back
+- Main at `e6588407afdd0158e07325d85677628a648ca46c` reported `protected=false`, protection disabled, required checks off and no rulesets.
+- PR #429 comparison against that exact Main: 14 ahead / 275 behind, diverged, mergeable=false, zero submitted reviews.
+- The detailed classic branch-protection endpoint returned HTTP 403 to the integration. No settings were changed.
+- PR #469 preserves the dated audit; Issue #362 contains the live owner-action comment.
+
+### NOEMA-005
+- No new CPU benchmark was executed. Frozen results were re-executed by Quality CI; this does not constitute bare-metal or independent-device replication.
+
+## CI / deployment
+- PR #467 exact-head Quality CI and AquaSignal WRP reproduction: success.
+- Main after PR #467: Quality CI, WRP reproduction and Pages deployment: success.
+- PR #469 exact-head Quality CI: success.
+- Final status-sync PR and post-merge Main checks are tracked by their exact head SHA and Actions run IDs in the PR history. Pages is considered current only after the deploy job succeeds.
+
+## Evidence boundary and safety
+- No raw samples, exact monitoring coordinates, private well data, credentials, secrets or private backup were added.
+- No new Supabase project was created; no unrelated database was used.
+- No Published status was assigned. The catalogue remains 56 Preliminary / 0 Published.
+
+Full report: [Run100 audit](run-audits/2026-11-29-run-100.md).
+
+---
+
 # NOEMA Run99 — Current research and engineering status (2026-11-29)
 
 **Starting Main:** `8ccc8b66203861f1af8497e9191a76499abd9056`  
