@@ -6,24 +6,404 @@
   "as_of": "2026-11-29",
   "scope": "Public, aggregate, source-attributed implementation evidence only. This is not a live operational-status feed or a national MHEWS readiness score.",
   "components": [
-    {"component_id":"observation_network","label":"Hydrometeorological observation network","status":"installed_reported","evidence_basis":"implementer_project_page","verification":"publisher_reported_not_independently_verified","measures":[{"name":"stations_in_place","value":150,"unit":"stations","denominator":154,"note":"UNDP project page reports 150 of 154 planned stations in place: 94 meteorological, 43 hydrometeorological and 13 agrometeorological."}],"source_refs":["undp_fp068_project_page"],"limitations":["In place does not establish telemetry uptime, calibration, data completeness, maintenance status or forecast skill."]},
-    {"component_id":"poti_upper_air_system","label":"Poti upper-air sounding system","status":"installed_operationalization_pending","evidence_basis":"implementer_project_page","verification":"publisher_reported_not_independently_verified","measures":[{"name":"installation","value":"reported installed","unit":"status","note":"The page says the system will become operational shortly; it gives no commissioning date."}],"source_refs":["undp_fp068_project_page"],"limitations":["Do not count as operational until commissioning and sustained data delivery are evidenced."]},
-    {"component_id":"mhdris_public_access","label":"Multi-Hazard Disaster Risk Information System","status":"deployed_public_access_pending","evidence_basis":"implementer_project_page","verification":"publisher_reported_not_independently_verified","measures":[{"name":"basins_with_hazard_risk_information_uploaded","value":11,"unit":"river basins","denominator":11,"note":"UNDP reports hazard and risk information uploaded at EMS for all 11 basins."},{"name":"public_data_sharing_protocol","value":"pending","unit":"status","note":"The page says a data-sharing protocol is still to be agreed before public access."}],"source_refs":["undp_fp068_project_page"],"limitations":["Deployment at EMS and uploaded data do not establish public access, data freshness, completeness or operational use by all agencies."]},
-    {"component_id":"basin_risk_management_plans","label":"River-basin multi-hazard risk-management plans","status":"partially_prepared","evidence_basis":"implementer_project_page","verification":"publisher_reported_not_independently_verified","measures":[{"name":"plans_prepared","value":4,"unit":"plans","denominator":11,"note":"Khobistskali, Kintrishi, Natanebi and Supsa."},{"name":"remaining_plans_initiated","value":7,"unit":"plans","denominator":11,"note":"The page says the remaining seven were initiated and were to be completed in 2026; completion is not independently verified here."}],"source_refs":["undp_fp068_project_page"],"limitations":["Prepared, initiated, approved and implemented are distinct states; the page does not establish formal adoption or implementation of all plans."]},
-    {"component_id":"municipal_emergency_plans","label":"Municipal emergency-management plans","status":"developed_partial_adoption","evidence_basis":"implementer_project_page","verification":"publisher_reported_not_independently_verified","measures":[{"name":"plans_developed","value":11,"unit":"municipal plans","denominator":11},{"name":"plans_officially_adopted","value":6,"unit":"municipal plans","denominator":11},{"name":"plans_awaiting_adoption","value":5,"unit":"municipal plans","denominator":11}],"source_refs":["undp_fp068_project_page"],"limitations":["Development is not formal adoption; adoption is not proof of exercise, resourcing or response performance."]},
-    {"component_id":"community_based_risk_management","label":"Community-based climate-risk management","status":"reported_partial_implementation","evidence_basis":"implementer_project_page","verification":"publisher_reported_not_independently_verified","measures":[{"name":"vulnerable_communities_identified","value":100,"unit":"communities"},{"name":"western_communities_with_planning_reported","value":45,"unit":"communities"},{"name":"western_communities_with_non_structural_measures_underway","value":15,"unit":"communities","denominator":45}],"source_refs":["undp_fp068_project_page","undp_100_communities_press_release"],"limitations":["The project page is not dated. The 11 May 2026 press release describes a target of 50 western communities by end-May and 50 eastern communities by end-2027; the target and the page's 45-community planning figure may use different dates or definitions and must not be added or treated as a verified contradiction."]},
-    {"component_id":"delft_fews_western_basins","label":"Delft-FEWS forecasting platform evidence","status":"forecast_platform_reported_established","evidence_basis":"independent_documentary_evaluation","verification":"independent_documentary_assessment_not_operational_test","measures":[{"name":"reported_flood_map_update_interval","value":12,"unit":"hours","note":"The GCF IEU evaluation reports forecasting platforms for Western Georgia basins with flood maps updated every 12 hours."}],"source_refs":["gcf_ieu_ciews_2026"],"limitations":["The report's statement is documentary evaluation evidence, not a live forecast-verification study; no uptime, warning latency or forecast-skill series is included in this snapshot."]},
-    {"component_id":"mhews_pillar_scorecard","label":"GCF IEU FP068 MHEWS pillar assessment","status":"documentary_scorecard","evidence_basis":"independent_documentary_evaluation","verification":"independent_documentary_assessment","measures":[{"name":"pillar_1_disaster_risk_knowledge","value":"high","unit":"qualitative score"},{"name":"pillar_2_detection_observation_monitoring_forecasting","value":"high","unit":"qualitative score"},{"name":"pillar_3_warning_communication","value":"moderate","unit":"qualitative score"},{"name":"pillar_4_preparedness_response","value":"moderate","unit":"qualitative score"},{"name":"cross_pillar_foundational_elements","value":"moderate","unit":"qualitative score"},{"name":"site_visit_indicator","value":"not_marked_in_table","unit":"source-table indicator"}],"source_refs":["gcf_ieu_ciews_2026"],"limitations":["Table 7-2 says the source is sampled project documentation; the FP068 site-visit cell is blank. Ratings are qualitative portfolio-evaluation scores, not measured national system uptime or causal impact."]},
-    {"component_id":"lorta_impact_evaluation","label":"GCF IEU LORTA impact evaluation of CBEWS and CBCRM","status":"baseline_collected_endline_pending","evidence_basis":"independent_evaluation_design","verification":"evaluation_registry_metadata","measures":[{"name":"baseline_households","value":2103,"unit":"households"},{"name":"treatment_group","value":1065,"unit":"households"},{"name":"control_group","value":1038,"unit":"households"},{"name":"baseline_collection","value":"2023-12","unit":"month"},{"name":"endline_report_expected","value":"2027-07","unit":"month"}],"source_refs":["gcf_ieu_fp068_lorta_page"],"limitations":["Baseline sample and RCT design are not impact findings. The evaluation covers CBEWS and CBCRM components, not every element of the national MHEWS. No household-level data are included."]},
-    {"component_id":"nea_ict_and_mobile_warning","label":"NEA ICT system and public mobile warning channel","status":"introduced_to_agencies_reported","evidence_basis":"agency_announcement","verification":"agency_reported_not_independently_verified","measures":[{"name":"ict_system_meeting","value":"2026-07-10","unit":"date"},{"name":"regional_mobile_app_presentation","value":"2026-08-11","unit":"date","note":"NEA reports presentations of the ICT system and meteo.gov.ge mobile application to Racha-Lechkhumi-Kvemo Svaneti municipal representatives."}],"source_refs":["nea_ict_july_2026","nea_mobile_august_2026"],"limitations":["Agency presentations and app availability do not quantify alert delivery, receipt, comprehension, accessibility or protective action."]}
+    {
+      "component_id": "observation_network",
+      "label": "Hydrometeorological observation network",
+      "status": "installed_reported",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "stations_in_place",
+          "value": 150,
+          "unit": "stations",
+          "denominator": 154,
+          "note": "UNDP project page reports 150 of 154 planned stations in place: 94 meteorological, 43 hydrometeorological and 13 agrometeorological."
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page"
+      ],
+      "limitations": [
+        "In place does not establish telemetry uptime, calibration, data completeness, maintenance status or forecast skill."
+      ]
+    },
+    {
+      "component_id": "poti_upper_air_system",
+      "label": "Poti upper-air sounding system",
+      "status": "installed_operationalization_pending",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "installation",
+          "value": "reported installed",
+          "unit": "status",
+          "note": "The page says the system will become operational shortly; it gives no commissioning date."
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page"
+      ],
+      "limitations": [
+        "Do not count as operational until commissioning and sustained data delivery are evidenced."
+      ]
+    },
+    {
+      "component_id": "mhdris_public_access",
+      "label": "Multi-Hazard Disaster Risk Information System",
+      "status": "deployed_public_access_pending",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "basins_with_hazard_risk_information_uploaded",
+          "value": 11,
+          "unit": "river basins",
+          "denominator": 11,
+          "note": "UNDP reports hazard and risk information uploaded at EMS for all 11 basins."
+        },
+        {
+          "name": "public_data_sharing_protocol",
+          "value": "pending",
+          "unit": "status",
+          "note": "The page says a data-sharing protocol is still to be agreed before public access."
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page"
+      ],
+      "limitations": [
+        "Deployment at EMS and uploaded data do not establish public access, data freshness, completeness or operational use by all agencies."
+      ]
+    },
+    {
+      "component_id": "basin_risk_management_plans",
+      "label": "River-basin multi-hazard risk-management plans",
+      "status": "partially_prepared",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "plans_prepared",
+          "value": 4,
+          "unit": "plans",
+          "denominator": 11,
+          "note": "Khobistskali, Kintrishi, Natanebi and Supsa."
+        },
+        {
+          "name": "remaining_plans_initiated",
+          "value": 7,
+          "unit": "plans",
+          "denominator": 11,
+          "note": "The page says the remaining seven were initiated and were to be completed in 2026; completion is not independently verified here."
+        },
+        {
+          "name": "seven_basin_consultation_date",
+          "value": "2026-11-25",
+          "unit": "date",
+          "note": "NEA reports a two-day consultative meeting on preparation of plans for seven basins."
+        },
+        {
+          "name": "basins_discussed_in_consultation",
+          "value": 7,
+          "unit": "river basins",
+          "denominator": 11,
+          "note": "Alazani, Iori, Mtkvari, Khrami-Ktsia, Chorokhi-Acharistskali, Enguri and Rioni."
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page",
+        "nea_seven_basin_consultation_2026_11_25"
+      ],
+      "limitations": [
+        "Prepared, initiated, approved and implemented are distinct states; the page does not establish formal adoption or implementation of all plans.",
+        "The 25 Nov 2026 consultation establishes a dated preparation/consultation event, not final approval, adoption or implementation of all seven plans."
+      ]
+    },
+    {
+      "component_id": "municipal_emergency_plans",
+      "label": "Municipal emergency-management plans",
+      "status": "developed_partial_adoption",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "plans_developed",
+          "value": 11,
+          "unit": "municipal plans",
+          "denominator": 11
+        },
+        {
+          "name": "plans_officially_adopted",
+          "value": 6,
+          "unit": "municipal plans",
+          "denominator": 11
+        },
+        {
+          "name": "plans_awaiting_adoption",
+          "value": 5,
+          "unit": "municipal plans",
+          "denominator": 11
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page"
+      ],
+      "limitations": [
+        "Development is not formal adoption; adoption is not proof of exercise, resourcing or response performance."
+      ]
+    },
+    {
+      "component_id": "community_based_risk_management",
+      "label": "Community-based climate-risk management",
+      "status": "reported_partial_implementation",
+      "evidence_basis": "implementer_project_page",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "vulnerable_communities_identified",
+          "value": 100,
+          "unit": "communities"
+        },
+        {
+          "name": "western_communities_with_planning_reported",
+          "value": 45,
+          "unit": "communities"
+        },
+        {
+          "name": "western_communities_with_non_structural_measures_underway",
+          "value": 15,
+          "unit": "communities",
+          "denominator": 45
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page",
+        "undp_100_communities_press_release"
+      ],
+      "limitations": [
+        "The project page is not dated. The 11 May 2026 press release describes a target of 50 western communities by end-May and 50 eastern communities by end-2027; the target and the page's 45-community planning figure may use different dates or definitions and must not be added or treated as a verified contradiction."
+      ]
+    },
+    {
+      "component_id": "delft_fews_western_basins",
+      "label": "Delft-FEWS forecasting platform evidence",
+      "status": "forecast_platform_reported_established",
+      "evidence_basis": "independent_documentary_evaluation",
+      "verification": "independent_documentary_assessment_not_operational_test",
+      "measures": [
+        {
+          "name": "reported_flood_map_update_interval",
+          "value": 12,
+          "unit": "hours",
+          "note": "The GCF IEU evaluation reports forecasting platforms for Western Georgia basins with flood maps updated every 12 hours."
+        }
+      ],
+      "source_refs": [
+        "gcf_ieu_ciews_2026"
+      ],
+      "limitations": [
+        "The report's statement is documentary evaluation evidence, not a live forecast-verification study; no uptime, warning latency or forecast-skill series is included in this snapshot."
+      ]
+    },
+    {
+      "component_id": "mhews_pillar_scorecard",
+      "label": "GCF IEU FP068 MHEWS pillar assessment",
+      "status": "documentary_scorecard",
+      "evidence_basis": "independent_documentary_evaluation",
+      "verification": "independent_documentary_assessment",
+      "measures": [
+        {
+          "name": "pillar_1_disaster_risk_knowledge",
+          "value": "high",
+          "unit": "qualitative score"
+        },
+        {
+          "name": "pillar_2_detection_observation_monitoring_forecasting",
+          "value": "high",
+          "unit": "qualitative score"
+        },
+        {
+          "name": "pillar_3_warning_communication",
+          "value": "moderate",
+          "unit": "qualitative score"
+        },
+        {
+          "name": "pillar_4_preparedness_response",
+          "value": "moderate",
+          "unit": "qualitative score"
+        },
+        {
+          "name": "cross_pillar_foundational_elements",
+          "value": "moderate",
+          "unit": "qualitative score"
+        },
+        {
+          "name": "site_visit_indicator",
+          "value": "not_marked_in_table",
+          "unit": "source-table indicator"
+        }
+      ],
+      "source_refs": [
+        "gcf_ieu_ciews_2026"
+      ],
+      "limitations": [
+        "Table 7-2 says the source is sampled project documentation; the FP068 site-visit cell is blank. Ratings are qualitative portfolio-evaluation scores, not measured national system uptime or causal impact."
+      ]
+    },
+    {
+      "component_id": "lorta_impact_evaluation",
+      "label": "GCF IEU LORTA impact evaluation of CBEWS and CBCRM",
+      "status": "baseline_collected_endline_pending",
+      "evidence_basis": "independent_evaluation_design",
+      "verification": "evaluation_registry_metadata",
+      "measures": [
+        {
+          "name": "baseline_households",
+          "value": 2103,
+          "unit": "households"
+        },
+        {
+          "name": "treatment_group",
+          "value": 1065,
+          "unit": "households"
+        },
+        {
+          "name": "control_group",
+          "value": 1038,
+          "unit": "households"
+        },
+        {
+          "name": "baseline_collection",
+          "value": "2023-12",
+          "unit": "month"
+        },
+        {
+          "name": "endline_report_expected",
+          "value": "2027-07",
+          "unit": "month"
+        }
+      ],
+      "source_refs": [
+        "gcf_ieu_fp068_lorta_page"
+      ],
+      "limitations": [
+        "Baseline sample and RCT design are not impact findings. The evaluation covers CBEWS and CBCRM components, not every element of the national MHEWS. No household-level data are included."
+      ]
+    },
+    {
+      "component_id": "nea_ict_and_mobile_warning",
+      "label": "NEA ICT system and public mobile warning channel",
+      "status": "introduced_to_agencies_reported",
+      "evidence_basis": "agency_announcement",
+      "verification": "agency_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "ict_system_meeting",
+          "value": "2026-07-10",
+          "unit": "date"
+        },
+        {
+          "name": "regional_mobile_app_presentation",
+          "value": "2026-08-11",
+          "unit": "date",
+          "note": "NEA reports presentations of the ICT system and meteo.gov.ge mobile application to Racha-Lechkhumi-Kvemo Svaneti municipal representatives."
+        },
+        {
+          "name": "cop31_presentation_date",
+          "value": "2026-11-16",
+          "unit": "date",
+          "note": "NEA reports presenting Georgia's climate adaptation and early-warning capabilities at COP31, including the meteo.gov.ge system; no alert delivery, receipt or action metrics are provided."
+        }
+      ],
+      "source_refs": [
+        "nea_ict_july_2026",
+        "nea_mobile_august_2026",
+        "nea_cop31_2026"
+      ],
+      "limitations": [
+        "Agency presentations and app availability do not quantify alert delivery, receipt, comprehension, accessibility or protective action."
+      ]
+    }
   ],
   "sources": [
-    {"source_id":"undp_fp068_project_page","title":"Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia","publisher":"UNDP Georgia","publication_date":null,"accessed_at":"2026-11-29","url":"https://www.undp.org/georgia/projects/early-warning-climate-information","source_type":"implementer_project_page"},
-    {"source_id":"gcf_ieu_ciews_2026","title":"Independent Evaluation of the GCF's Approach to and Portfolio of Climate Information and Early Warning System Interventions","publisher":"Green Climate Fund Independent Evaluation Unit","publication_date":"2026-02","accessed_at":"2026-11-29","url":"https://ieu.greenclimate.fund/sites/default/files/document/ciews-2025-final-report.pdf","source_type":"independent_evaluation_report","relevant_locations":["Table 7-2, PDF pp. 87-88","paragraphs 223-224, 276-277, PDF pp. 81, 99-100"]},
-    {"source_id":"gcf_ieu_fp068_lorta_page","title":"FP068: Scaling-up multi-hazard early warning system and the use of climate information in Georgia","publisher":"Green Climate Fund Independent Evaluation Unit","publication_date":null,"accessed_at":"2026-11-29","url":"https://ieu.greenclimate.fund/project/fp068","source_type":"independent_evaluation_registry"},
-    {"source_id":"nea_ict_july_2026","title":"A working meeting on the new information and communication technology (ICT) system was held by the Agency","publisher":"National Environmental Agency of Georgia","publication_date":"2026-07-10","accessed_at":"2026-11-29","url":"https://nea.gov.ge/En/News/2416","source_type":"agency_announcement"},
-    {"source_id":"nea_mobile_august_2026","title":"The National Environmental Agency presented a new ICT system and mobile application to representatives of the Racha-Lechkhumi-Kvemo Svaneti region","publisher":"National Environmental Agency of Georgia","publication_date":"2026-08-11","accessed_at":"2026-11-29","url":"https://nea.gov.ge/En/News/2427","source_type":"agency_announcement"},
-    {"source_id":"undp_100_communities_press_release","title":"Georgia Scales Up Climate Resilience in 100 Communities","publisher":"UNDP Georgia","publication_date":"2026-05-11","accessed_at":"2026-11-29","url":"https://www.undp.org/georgia/press-releases/climate-resilience","source_type":"implementer_press_release"}
+    {
+      "source_id": "undp_fp068_project_page",
+      "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publisher": "UNDP Georgia",
+      "publication_date": null,
+      "accessed_at": "2026-11-29",
+      "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+      "source_type": "implementer_project_page"
+    },
+    {
+      "source_id": "gcf_ieu_ciews_2026",
+      "title": "Independent Evaluation of the GCF's Approach to and Portfolio of Climate Information and Early Warning System Interventions",
+      "publisher": "Green Climate Fund Independent Evaluation Unit",
+      "publication_date": "2026-02",
+      "accessed_at": "2026-11-29",
+      "url": "https://ieu.greenclimate.fund/sites/default/files/document/ciews-2025-final-report.pdf",
+      "source_type": "independent_evaluation_report",
+      "relevant_locations": [
+        "Table 7-2, PDF pp. 87-88",
+        "paragraphs 223-224, 276-277, PDF pp. 81, 99-100"
+      ]
+    },
+    {
+      "source_id": "gcf_ieu_fp068_lorta_page",
+      "title": "FP068: Scaling-up multi-hazard early warning system and the use of climate information in Georgia",
+      "publisher": "Green Climate Fund Independent Evaluation Unit",
+      "publication_date": null,
+      "accessed_at": "2026-11-29",
+      "url": "https://ieu.greenclimate.fund/project/fp068",
+      "source_type": "independent_evaluation_registry"
+    },
+    {
+      "source_id": "nea_ict_july_2026",
+      "title": "A working meeting on the new information and communication technology (ICT) system was held by the Agency",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-07-10",
+      "accessed_at": "2026-11-29",
+      "url": "https://nea.gov.ge/En/News/2416",
+      "source_type": "agency_announcement"
+    },
+    {
+      "source_id": "nea_mobile_august_2026",
+      "title": "The National Environmental Agency presented a new ICT system and mobile application to representatives of the Racha-Lechkhumi-Kvemo Svaneti region",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-08-11",
+      "accessed_at": "2026-11-29",
+      "url": "https://nea.gov.ge/En/News/2427",
+      "source_type": "agency_announcement"
+    },
+    {
+      "source_id": "undp_100_communities_press_release",
+      "title": "Georgia Scales Up Climate Resilience in 100 Communities",
+      "publisher": "UNDP Georgia",
+      "publication_date": "2026-05-11",
+      "accessed_at": "2026-11-29",
+      "url": "https://www.undp.org/georgia/press-releases/climate-resilience",
+      "source_type": "implementer_press_release"
+    },
+    {
+      "source_id": "nea_seven_basin_consultation_2026_11_25",
+      "title": "A two-day consultative meeting was held on the preparation of multi-hazard risk-management plans for seven river basins",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-11-25",
+      "accessed_at": "2026-11-29",
+      "url": "https://nea.gov.ge/En/News/3459",
+      "source_type": "agency_announcement"
+    },
+    {
+      "source_id": "nea_cop31_2026",
+      "title": "Georgia's climate adaptation and early-warning achievements presented at COP31",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-11-16",
+      "accessed_at": "2026-11-29",
+      "url": "https://nea.gov.ge/En/News/3457",
+      "source_type": "agency_announcement"
+    }
   ],
   "guardrails": [
     "Do not calculate one overall readiness score from these mixed evidence types.",
