@@ -112,6 +112,32 @@ class HistoricalBaselineAndGeorgianLegalCrosswalkTests(unittest.TestCase):
         self.assertIn("not a current 2026", " ".join(baseline["limitations"]))
         self.assertIn("no uncertainty", " ".join(baseline["limitations"]).lower())
 
+    def test_2026_11_29_access_audit_separates_html_success_from_binary_reader_limit(self):
+        source = self.record["source"]
+        self.assertEqual(source["accessed_at"], "2026-11-29")
+        attempts = {item["attempt_id"]: item for item in source["retrieval_observations"]}
+        self.assertEqual(attempts["announcement_html"]["result"], "retrieved")
+        self.assertEqual(attempts["announcement_html"]["reader_content_type"], "text/html")
+        self.assertEqual(
+            attempts["archive_reader"]["result"],
+            "reader_rejected_binary_content_type",
+        )
+        self.assertEqual(
+            attempts["archive_reader"]["reader_content_type"],
+            "application/octet-stream",
+        )
+        self.assertEqual(
+            attempts["archive_download"]["result"],
+            "download_failed_without_transport_metadata",
+        )
+        self.assertIsNone(attempts["archive_download"]["reader_content_type"])
+        self.assertEqual(source["archive_retrieval_status"], "not_retrieved")
+        self.assertIsNone(source["archive_sha256"])
+        self.assertFalse(source["archive_contents_inspected"])
+        self.assertTrue(
+            any("not proof" in item for item in self.record["interpretation_limits"])
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
