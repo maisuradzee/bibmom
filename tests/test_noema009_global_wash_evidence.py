@@ -149,6 +149,8 @@ if __name__ == "__main__":
         self.assertIn("groundwater=92", georgia["note"])
         self.assertIn("river and open-water-body cells are blank", georgia["note"])
         self.assertIn("denominator", georgia["denominator_definition"].lower())
+        self.assertIn("at least 80%", georgia["note"])
+        self.assertIn("not a 92% sample pass rate", georgia["note"])
         decisions = {
             (item["left_indicator_id"], item["right_indicator_id"]): item
             for item in self.record["comparability_decisions"]
