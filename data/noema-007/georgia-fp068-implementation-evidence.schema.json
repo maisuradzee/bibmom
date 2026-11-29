@@ -3,29 +3,215 @@
   "title": "NOEMA Georgia FP068 implementation evidence ledger",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "research_id", "project_id", "country", "as_of", "scope", "components", "sources", "guardrails"],
+  "required": [
+    "schema_version",
+    "research_id",
+    "project_id",
+    "country",
+    "as_of",
+    "scope",
+    "components",
+    "sources",
+    "guardrails"
+  ],
   "properties": {
-    "schema_version": {"const": 1},
-    "research_id": {"const": "NOEMA-2026-036"},
-    "project_id": {"const": "GCF-FP068"},
-    "country": {"const": "Georgia"},
-    "as_of": {"type": "string", "format": "date"},
-    "scope": {"type": "string", "minLength": 40},
-    "components": {"type": "array", "minItems": 8, "items": {
-      "type": "object", "additionalProperties": false,
-      "required": ["component_id", "label", "status", "evidence_basis", "verification", "measures", "source_refs", "limitations"],
-      "properties": {
-        "component_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-        "label": {"type": "string", "minLength": 4},
-        "status": {"enum": ["installed_reported","installed_operationalization_pending","deployed_public_access_pending","partially_prepared","developed_partial_adoption","reported_partial_implementation","forecast_platform_reported_established","documentary_scorecard","baseline_collected_endline_pending","introduced_to_agencies_reported"]},
-        "evidence_basis": {"enum": ["implementer_project_page","independent_documentary_evaluation","independent_evaluation_design","agency_announcement"]},
-        "verification": {"enum": ["publisher_reported_not_independently_verified","independent_documentary_assessment_not_operational_test","independent_documentary_assessment","evaluation_registry_metadata","agency_reported_not_independently_verified"]},
-        "measures": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["name","value","unit"], "properties": {"name": {"type": "string", "pattern": "^[a-z0-9_]+$"}, "value": {"type": ["number","string"]}, "unit": {"type": "string"}, "denominator": {"type": "number", "exclusiveMinimum": 0}, "note": {"type": "string"}}}},
-        "source_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
-        "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 20}}
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-036"
+    },
+    "project_id": {
+      "const": "GCF-FP068"
+    },
+    "country": {
+      "const": "Georgia"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 40
+    },
+    "components": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component_id",
+          "label",
+          "status",
+          "evidence_basis",
+          "verification",
+          "measures",
+          "source_refs",
+          "limitations"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 4
+          },
+          "status": {
+            "enum": [
+              "installed_reported",
+              "installed_operationalization_pending",
+              "deployed_public_access_pending",
+              "partially_prepared",
+              "developed_partial_adoption",
+              "reported_partial_implementation",
+              "forecast_platform_reported_established",
+              "documentary_scorecard",
+              "baseline_collected_endline_pending",
+              "introduced_to_agencies_reported",
+              "reported_partial_completion_with_unreported_sites",
+              "reported_outputs_no_outcome_evidence"
+            ]
+          },
+          "evidence_basis": {
+            "enum": [
+              "implementer_project_page",
+              "independent_documentary_evaluation",
+              "independent_evaluation_design",
+              "agency_announcement"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "publisher_reported_not_independently_verified",
+              "independent_documentary_assessment_not_operational_test",
+              "independent_documentary_assessment",
+              "evaluation_registry_metadata",
+              "agency_reported_not_independently_verified"
+            ]
+          },
+          "measures": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "value",
+                "unit"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "denominator": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
       }
-    }},
-    "sources": {"type": "array", "minItems": 5, "items": {"type": "object", "additionalProperties": false, "required": ["source_id","title","publisher","accessed_at","url","source_type"], "properties": {"source_id": {"type": "string", "pattern": "^[a-z0-9_]+$"}, "title": {"type": "string"}, "publisher": {"type": "string"}, "publication_date": {"type": ["string","null"]}, "accessed_at": {"type": "string", "format": "date"}, "url": {"type": "string", "format": "uri", "pattern": "^https://"}, "source_type": {"enum": ["implementer_project_page","independent_evaluation_report","independent_evaluation_registry","agency_announcement","implementer_press_release"]}, "relevant_locations": {"type": "array", "items": {"type": "string"}}}}},
-    "guardrails": {"type": "array", "minItems": 5, "items": {"type": "string", "minLength": 20}}
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "title",
+          "publisher",
+          "accessed_at",
+          "url",
+          "source_type"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "source_type": {
+            "enum": [
+              "implementer_project_page",
+              "independent_evaluation_report",
+              "independent_evaluation_registry",
+              "agency_announcement",
+              "implementer_press_release"
+            ]
+          },
+          "relevant_locations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "guardrails": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    }
   }
 }
