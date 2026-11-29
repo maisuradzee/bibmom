@@ -48,7 +48,7 @@ class Noema005Arm64Run52SummaryTests(unittest.TestCase):
         state = self.summary["aggregate"]["neumaier_state_cpu_wall_samples_above_1_05"]
         self.assertEqual(state["gil_enabled"], {"count": 0, "total": 96})
         self.assertEqual(state["free_threaded"], {"count": 70, "total": 96})
-        self.assertIn("not a robust wall-time speedup", self.summary["aggregate"]["interpretation"])
+        self.assertIn("prevents a robust wall-time speedup claim", self.summary["aggregate"]["interpretation"])
 
     def test_four_artifacts_have_digest_provenance_and_no_raw_thread_ids(self):
         self.assertEqual(len(self.summary["runners"]), 4)
