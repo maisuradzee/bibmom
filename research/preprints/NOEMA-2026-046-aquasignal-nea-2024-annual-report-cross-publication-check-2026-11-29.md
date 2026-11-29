@@ -8,7 +8,7 @@
 
 ## საკვლევი კითხვა
 
-Does the National Environmental Agency's accessible 2024 Annual Report independently expose a consistent, matrix-specific groundwater-monitoring aggregate that can be cross-checked against Georgia's 6th-cycle Protocol on Water and Health self-report, without overstating sample uniqueness, nitrate-positive prevalence or station coverage?
+Does the accessible NEA 2024 Annual Report provide a second public publication of a consistent, matrix-specific groundwater-monitoring aggregate that can be cross-checked against Georgia's 6th-cycle Protocol on Water and Health self-report, without overstating sample uniqueness, nitrate-positive prevalence or station coverage?
 
 ## ადამიანური სარგებელი და პრიორიტეტი
 
