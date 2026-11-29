@@ -3780,7 +3780,7 @@
       "title": "Global WASH — safely managed drinking-water inequality and monitoring-to-action gap",
       "date": "2026-11-29",
       "category": "global WASH / drinking-water access / monitoring-to-action",
-      "summary": "WHO-ის 2026 წლის ფაქტშიტი მიუთითებს, რომ 2024 წელს გლობალური მოსახლეობის 74% იყენებდა უსაფრთხოდ მართულ სასმელი წყლის სერვისს, ხოლო 2.1 მილიარდ ადამიანს ასეთი სერვისი არ ჰქონდა; 2022 წელს მინიმუმ 1.7 მილიარდი იყენებდა ფეკალიებით დაბინძურებულ წყლის წყაროს. WHO-ის წლიური 505,000 დიარეით სიკვდილის შეფასება სასმელი წყლის მიკრობულ დაბინძურებას ეხება, ხოლო 1.4 მილიონი — მთლიანად WASH-ს და მათი შეკრება დაუშვებელია. WHO/UNICEF JMP აღწერს ურბანულ და დაბალშემოსავლიან ჯგუფებში უთანასწორობის შენარჩუნებას; UN SDG 6 მიუთითებს წყლის ხარისხის 6.3.2 მაჩვენებლის ანგარიშგების ზრდაზე 72 ქვეყნიდან (2017) 124-მდე (2023), რაც არც მოსახლეობის დაფარვაა და არც რეაგირების მტკიცებულება. ორი რეცენზირებული კვლევა განსხვავებულ პოპულაციასა და მეთოდს იყენებს. საქართველოსთვის შედეგი არ განზოგადებულა; კვლევა preliminary-ა და ქვეყნის დონის მონაცემთა გამეორება ჯერ არ ჩატარებულა.",
+      "summary": "WHO-ის 2026 წლის ფაქტშიტი მიუთითებს, რომ 2024 წელს გლობალური მოსახლეობის 74% იყენებდა უსაფრთხოდ მართულ სასმელი წყლის სერვისს, ხოლო 2.1 მილიარდ ადამიანს ასეთი სერვისი არ ჰქონდა; 2022 წელს მინიმუმ 1.7 მილიარდი იყენებდა ფეკალიებით დაბინძურებულ წყლის წყაროს. WHO-ის წლიური 505,000 დიარეით სიკვდილის შეფასება სასმელი წყლის მიკრობულ დაბინძურებას ეხება, ხოლო 1.4 მილიონი — მთლიანად WASH-ს და მათი შეკრება დაუშვებელია. WHO/UNICEF JMP აღწერს ურბანულ და დაბალშემოსავლიან ჯგუფებში უთანასწორობის შენარჩუნებას; UN SDG 6 მიუთითებს წყლის ხარისხის 6.3.2 მაჩვენებლის ანგარიშგების ზრდაზე 72 ქვეყნიდან (2017) 124-მდე (2023), რაც არც მოსახლეობის დაფარვაა და არც რეაგირების მტკიცებულება. ორი რეცენზირებული კვლევა განსხვავებულ პოპულაციასა და მეთოდს იყენებს. საქართველოსთვის შედეგი არ განზოგადებულა; კვლევა preliminary-ა და ქვეყნის დონის მონაცემთა გამეორება ჯერ არ ჩატარებულა. Run89 adds the live UN-Water SDG 6.3.2 portal snapshot: 56% of monitored water bodies globally in 2023, 123 countries/areas reporting in the rolling last-five-years window, and a Georgia 2023 row of overall 92 / groundwater 92 with river/open-water cells blank and no visible denominator. These are ambient-water reporting metrics, not drinking-water potability or household exposure. The portal snapshots remain distinct from the UN report's approximate 'around half' and fixed 2017-2023 reporting count. JMP/SDG6 API documentation was reviewed, but live payloads were not retrieved or hashed.",
       "file": "research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md",
       "status": "preliminary",
       "version": "1.0",
@@ -3865,14 +3865,48 @@
           "type": "peer_reviewed_article",
           "publication_date": "2024-08-15",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Progress on Ambient Water Quality (SDG target 6.3)",
+          "authors": [
+            "UN-Water SDG 6 Data Portal",
+            "UNEP GEMS/Water"
+          ],
+          "citation": "UN-Water SDG 6 Data Portal. (undated). Progress on Ambient Water Quality (SDG target 6.3), accessed 2026-11-29.",
+          "url": "https://www.sdg6data.org/en/indicator/6.3.2",
+          "type": "official_indicator_portal",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "JMP WASH data API documentation",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP. (undated). JMP WASH data API documentation, accessed 2026-11-29.",
+          "url": "https://washdata.org/data/api",
+          "type": "official_api_documentation",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "UN-Water Indicators API documentation",
+          "authors": [
+            "UN-Water SDG 6 Data Portal"
+          ],
+          "citation": "UN-Water SDG 6 Data Portal. (undated). Indicators API documentation, accessed 2026-11-29.",
+          "url": "https://www.sdg6data.org/en/api",
+          "type": "official_api_documentation",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
         }
       ],
       "methodology": {
-        "type": "primary-source documentary synthesis and metadata-only indicator comparability audit",
+        "type": "primary-source portal table transcription plus API availability audit and denominator-aware comparability validation",
         "snapshot": "data/noema-009/global-wash-evidence.json",
         "schema": "data/noema-009/global-wash-evidence.schema.json",
         "test": "tests/test_noema009_global_wash_evidence.py",
-        "method": "Keep service access, faecal contamination, mortality, country reporting and peer-reviewed associations separate by year, population, unit and method; no country-year dataset was re-analysed in this run."
+        "method": "Keep service access, faecal contamination, mortality, country reporting and peer-reviewed associations separate by year, population, unit and method; no country-year dataset was re-analysed in this run. Run89 additionally transcribed the SDG 6.3.2 portal's 2023 global and Georgia table cells, preserving blank component cells and the undisclosed denominator. The JMP and SDG6 API documentation was inspected, but no live payload was retrieved; no API data reproduction is claimed."
       },
       "limitations": [
         "No raw WHO/UNICEF JMP or SDG 6 country-year data were downloaded or independently reproduced.",
@@ -3881,7 +3915,11 @@
         "The 24-country Nature Water study is observational and not a Georgia estimate or causal intervention trial.",
         "The Science 2024 geospatial model covers 135 LMICs in 2020 and is not directly comparable with the WHO global 2024 estimate.",
         "Country reporting counts do not measure population coverage, monitoring quality or corrective action.",
-        "No Georgia-specific prevalence, exposure, mortality or utility performance is inferred."
+        "No Georgia-specific prevalence, exposure, mortality or utility performance is inferred.",
+        "The SDG 6.3.2 Georgia row shows overall 92 and groundwater 92, but the rendered table leaves river/open-water cells blank and does not expose numerator, denominator or site count.",
+        "The 92% Georgia ambient-water result is not a drinking-water potability, household service, exposure or utility-compliance estimate.",
+        "The live portal's 56% and 123 rolling-five-year values are not silently substituted for the UN SDG 6 report's approximate 'around half' and fixed 2017-2023 reporting count.",
+        "No live JMP or SDG6 API response was retrieved, hashed or independently reanalysed in Run89."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md"
     },
