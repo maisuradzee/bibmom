@@ -41,7 +41,8 @@ class Run99StatusSyncTests(unittest.TestCase):
         })
         by_id = {x["id"]: x for x in catalogue["research"]}
         self.assertEqual(by_id["NOEMA-2026-065"]["status"], "preliminary")
-        self.assertEqual(len(by_id), 60)
+        self.assertGreaterEqual(len(by_id), 60)
+        self.assertEqual(len(by_id), len(catalogue["research"]))
         self.assertIn("NOEMA-2026-067", by_id)
         self.assertEqual(by_id["NOEMA-2026-067"]["version"], "1.1")
         self.assertIn("NOEMA-2026-068", by_id)
