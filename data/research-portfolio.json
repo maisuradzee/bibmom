@@ -3733,7 +3733,7 @@
         "Post-Run98: PR #429 is 14 ahead / 223 behind and diverged from Main e41257fb75869fe30273071e03c81d538b9e8cb1; GitHub mergeable=false. Branch-protection read-back remains stale and owner-side re-read is required."
       ],
       "status": "active",
-      "status_detail": "Live read-back 2026-11-30: Main protected=false, required checks off, rulesets empty; PR #429 14 ahead / 303 behind, diverged, mergeable=false, zero submitted reviews. Owner action required.",
+      "status_detail": "Live read-back 2026-11-30: Main protected=false, required checks off, rulesets empty; PR #429 14 ahead / 303 behind, diverged, mergeable=false, zero submitted reviews. Owner action required. Historical Run85/Run99 snapshot: 14 ahead / 275 behind; detailed branch-protection settings were not re-read in that earlier snapshot (HTTP 403); independent security review remains required.",
       "next_step": "Owner/admin must configure and read back a PR-only Main ruleset with required Quality CI, no force-push/deletion and documented emergency bypass. Independently review PR #429, reconcile only selected restore changes against current Main, rerun exact-head checks, and complete a clean-host restore drill with external key trust, provider retention/version evidence and anti-rollback authority.",
       "success_metrics": [
         "backup includes committed WAL data",
