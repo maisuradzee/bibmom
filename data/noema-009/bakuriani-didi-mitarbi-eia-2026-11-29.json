@@ -282,7 +282,6 @@
       }
     },
     "construction_progress": {
-      "source_id": "UWSCG-2026-07-22-FIRST-ZONE",
       "observed_date": "2026-07-22",
       "project_package": "Bakuriani water-supply and sewerage first zone",
       "reported_completion_percent": 43,
@@ -291,7 +290,11 @@
       "reported_budget_gel": 50600000,
       "as_built_certificate_access": "not_inspected",
       "scope_equivalence_to_2026_eia": "not_established",
-      "evidence_boundary": "Official company progress statement; it is not an as-built certificate, commissioning record or proof that the first-zone package is identical to the active 2026 EIA scope."
+      "evidence_boundary": "The 43% completion and budget are reported by UWSCG; the 19.3 km water-supply and 17.3 km sewerage network figures are reported by the Ministry of Infrastructure. These are official progress statements, not as-built certificates, commissioning records or proof that the first-zone package is identical to the active 2026 EIA scope.",
+      "source_ids": [
+        "UWSCG-2026-07-22-FIRST-ZONE",
+        "MOI-2026-07-22-FIRST-ZONE-NETWORKS"
+      ]
     },
     "prior_public_participation": {
       "source_id": "EIEC-2023-09-04-SCOPING",
@@ -350,7 +353,7 @@
         "url": "https://www.water.gov.ge/news/full/9994",
         "type": "primary_official_progress_notice",
         "accessed_at": "2026-11-29",
-        "note": "Reports 43% completion, 19.3 km water-supply and 17.3 km sewerage network arranged, and a project budget above GEL 50.6 million. This is a progress statement, not as-built or commissioning evidence."
+        "note": "UWSCG reports 43% first-zone completion and a budget above GEL 50.6 million. The 19.3 km water-supply and 17.3 km sewerage figures are attributed separately to the Ministry of Infrastructure notice."
       },
       {
         "id": "EIEC-2023-09-04-SCOPING",
@@ -381,6 +384,16 @@
         "type": "peer_reviewed_open_access_article",
         "accessed_at": "2026-11-29",
         "note": "Montafon, Austria study reports short-term COD/N load increases by factors of 4–5 with wastewater temperatures below 12°C; model was calibrated/validated against full-scale data. It is context for local questions, not a Bakuriani measurement or transferable design value."
+      },
+      {
+        "id": "MOI-2026-07-22-FIRST-ZONE-NETWORKS",
+        "title": "Bakuriani first-zone water-supply and sewerage construction: network lengths and progress",
+        "publisher": "Ministry of Infrastructure of Georgia",
+        "publication_date": "2026-07-22",
+        "url": "https://www.moi.gov.ge/ka/press-center/siakhleebi-ghonisdziebebi/revaz-sokhadze-bakurianshi-tsqalmomaragebisa-da-tsqalarinebis-pirveli-zonis-mimdinare-samsheneblo-samushaoebsats-gaetsno",
+        "type": "primary_official_progress_notice",
+        "accessed_at": "2026-11-29",
+        "note": "Reports 19.3 km of water-supply and 17.3 km of sewerage network arranged. These quantities are not as-built acceptance or commissioning evidence."
       }
     ]
   }
