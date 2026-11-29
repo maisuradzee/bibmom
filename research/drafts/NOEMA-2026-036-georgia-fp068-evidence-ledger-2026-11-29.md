@@ -36,7 +36,11 @@ The UNDP page also reports 100 vulnerable communities identified across western 
 2. NEA announcements dated 10 July and 11 August 2026 report the ICT system and a mobile application being introduced to agencies/municipalities. This proves presentations and agency-reported implementation, not successful alert receipt, comprehension or protective action.
 3. The IEU's FP068 scorecard is a qualitative assessment of sampled project documents. It is not a national four-pillar score or a direct measurement of system performance.
 4. The LORTA baseline is not an outcome estimate. The endline is expected in July 2027; no endline result was used here.
-5. The UNDP FP068 project page has no visible publication/last-updated date. Its additional community, infrastructure and education figures are recorded as page statements accessed on 2026-11-29, not as a precisely dated operational snapshot. The two residual flood-protection locations are status-unreported, not assumed inactive.
+5. The UNDP FP068 project page has no visible publication/last-updated date. The GCF and UNDP project pages also show different timeline metadata; the discrepancy is unresolved and neither a closure nor a formal extension is inferred. Its additional community, infrastructure and education figures are recorded as page statements accessed on 2026-11-29, not as a precisely dated operational snapshot. The two residual flood-protection locations are status-unreported, not assumed inactive.
+
+## Cross-source project timeline discrepancy
+
+The GCF FP068 project page lists the project as **Under implementation** with an estimated completion date of **12 April 2027**. The UNDP Climate Change Adaptation project page lists project dates as **2018–2025** and also labels the project Under Implementation. Neither retrieved page text exposes a clear last-updated timestamp for these fields. This is an unresolved metadata difference: it may reflect a stale UNDP page, a later GCF schedule revision or different date definitions. No signed amendment or current financing-agreement change was retrieved. NOEMA does not infer closure in 2025 or a formally approved extension from these page entries alone.
 
 ## New source lead — GCF 2025 Annual Performance Report
 
@@ -57,6 +61,10 @@ The accompanying JSON snapshot and closed schema preserve each component's stage
 7. Coordinate with the GCF IEU/UNDP FP068 evaluation team before any field research; use the July 2027 endline when available.
 
 ## Sources
+
+8. GCF FP068 project page, status Under implementation and estimated completion 2027-04-12; no explicit last-updated timestamp in retrieved text. https://www.greenclimate.fund/portfolio/projects/fp068
+9. UNDP Climate Change Adaptation FP068 project page, project dates 2018–2025 and status Under Implementation; no explicit last-updated timestamp in retrieved text. https://www.adaptation-undp.org/projects/scaling-multi-hazard-early-warning-system-and-use-climate-information-georgia
+
 
 7. GCF document catalogue, *2025 Annual Performance Report for FP068*, cover date 2026-07-30, UNDP submission; catalogue states the report is under Secretariat review. PDF body not retrieved or inspected. https://www.greenclimate.fund/document/2025-annual-performance-report-fp068-scaling-multi-hazard-early-warning-system-and-use-climate-information-georgia
 
