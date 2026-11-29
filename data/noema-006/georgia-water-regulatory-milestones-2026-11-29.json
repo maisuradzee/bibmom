@@ -128,11 +128,11 @@
     {
       "id": "GE-NEW-DRINKING-WELL-REGISTRY",
       "authority": "National Environmental Agency (NEA)",
-      "action": "Create and maintain a hydrogeological database from borehole passport data for new freshwater drinking-water boreholes deeper than 20 metres.",
+      "action": "Create and maintain a hydrogeological database from borehole passport data for new freshwater drinking-water boreholes deeper than 20 metres, including wells that fail to yield the expected quantity/quality or yield no groundwater.",
       "legal_basis": "Government Decree No. 424 of 2026-08-31, Technical Regulation Articles 2, 4–7",
       "effective_from": "2026-09-01",
       "status": "in_force_scope_limited",
-      "status_evidence": "The regulation is published and effective from 2026-09-01. It requires a borehole passport after drilling and a hydrogeological database; database completeness was not inspected.",
+      "status_evidence": "The regulation is published and effective from 2026-09-01. It requires the driller to submit the passport within 15 working days after completion, and NEA to maintain a hydrogeological database. Database completeness and sampling coverage were not inspected.",
       "verification_items": [
         "passport_submission_process",
         "database_schema_and_dictionary",
@@ -143,13 +143,14 @@
         "MATSNE-DECREE-424-2026"
       ],
       "scope_limitations": [
-        "Applies to freshwater drinking-water boreholes deeper than 20 metres.",
+        "Applies to freshwater drinking-water boreholes deeper than 20 metres, including wells where expected quantity/quality is not obtained or no groundwater is obtained.",
         "Does not apply to wells drilled before 2026-09-01.",
-        "Excludes mineral, thermal and medicinal waters."
+        "Excludes mineral, thermal and medicinal/balneological waters."
       ],
       "data_quality_limits": [
         "The passport permits a declaration that no water sample was taken; registration is not proof of laboratory testing or potability.",
-        "Laboratory analysis results are attached only where samples were taken."
+        "Laboratory analysis results are attached only where samples were taken and analysed.",
+        "NEA may conduct field sampling and laboratory monitoring when required by location and hydrogeological conditions; this is not automatic for every registered well."
       ],
       "privacy_boundary": "The statutory passport contains owner identity/contact fields, cadastral information and precise UTM coordinates. No personal values or coordinates are stored in this public snapshot; any future operational integration must keep identifiable records in an authorised private system."
     },
@@ -257,6 +258,29 @@
       "source_ids": [
         "MATSNE-WATER-LAW-2026"
       ]
+    },
+    {
+      "id": "GE-2026-09-01-REMAINING-IMPLEMENTING-ACTS",
+      "authority": "Government of Georgia",
+      "action": "Verify the remaining Article 37(1)(a) acts due by 2026-09-01: river-basin/sub-basin boundaries; basin-plan development, consultation and approval procedure; flood-risk area assessment; urban/industrial wastewater discharge conditions; sewerage-system discharge/acceptance and pollutant limits; and basin advisory-coordination councils.",
+      "legal_basis": "Water Resources Management Law, Article 37(1)(a)(a), (b), (d), (e), (f) and (h)",
+      "deadline": "2026-09-01",
+      "status": "overdue_unverified",
+      "status_evidence": "The statutory deadline passed before the 2026-11-29 snapshot. Run89 verified the monitoring rule (Decree 447), new-well registration rule (Decree 424) and state water-use accounting order (Order 2-313), but did not individually verify the remaining listed acts. This is a source-verification gap, not a finding that the acts were not adopted or that the Government is non-compliant.",
+      "verification_items": [
+        "river_basin_boundary_act",
+        "basin_plan_procedure_act",
+        "flood_risk_assessment_act",
+        "urban_industrial_wastewater_discharge_act",
+        "sewerage_discharge_and_pollutant_limits_act",
+        "basin_advisory_council_act"
+      ],
+      "source_ids": [
+        "MATSNE-WATER-LAW-2026"
+      ],
+      "scope_limitations": [
+        "This grouped milestone records acts not individually verified in Run89; it does not assert non-adoption or legal non-compliance."
+      ]
     }
   ],
   "data_needs": [
@@ -270,14 +294,16 @@
     "A published legal obligation is not proof of operational implementation, monitoring coverage, sample completion or drinking-water compliance.",
     "The well registry excludes wells drilled before 2026-09-01 and can record that no sample was taken; registry counts cannot be used as a potability denominator.",
     "The well passport contains personal identifiers, contact information and precise coordinates; none may be copied to the public repository.",
-    "Missing public evidence must not be interpreted as agency non-compliance without an authoritative submission/approval check."
+    "Missing public evidence must not be interpreted as agency non-compliance without an authoritative submission/approval check.",
+    "The 2026-09-01 Article 37 deadline for several other implementing acts has passed, but their status was not individually verified; an evidence gap must not be reported as non-compliance."
   ],
   "next_step": "By 2026-12-01, verify the NEA annual State Water Monitoring Plan submission receipt and ministerial approval as separate states. Obtain the approved plan and standardised public data interface. Then monitor the 2027-09-01 Article 37 deliverables, especially the drinking-water quality regulation, human-consumption water-status report order, approved methodologies and surface/groundwater nitrate-vulnerable zones.",
   "success_metrics": [
     "A verifiable official submission and ministerial approval reference for the annual monitoring plan.",
     "A machine-readable monitoring export with source revision, stable identifiers, method, matrix, parameter, unit, result, tested denominator and missingness.",
     "A documented coverage audit distinguishing legacy wells, newly registered wells, sampled wells and laboratory-tested wells.",
-    "Official 2027-09-01 regulations, methodologies and nitrate-vulnerable-zone designations linked to exact Matsne act numbers and dates."
+    "Official 2027-09-01 regulations, methodologies and nitrate-vulnerable-zone designations linked to exact Matsne act numbers and dates.",
+    "Individually resolve every 2026-09-01 Article 37 implementing act by official Matsne act number, publication date and effective date; keep not-found and not-adopted states separate."
   ],
   "privacy_boundary": "Public repository contains only legal-act metadata and aggregate implementation status. No borehole owner names, personal IDs, phone numbers, emails, cadastral identifiers, precise coordinates, private utility records or raw water samples are stored."
 }
