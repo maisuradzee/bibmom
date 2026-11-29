@@ -43,5 +43,16 @@ class GroundwaterDenominatorAuditTests(unittest.TestCase):
   self.assertFalse(source["archive_contents_inspected"])
   self.assertIsNone(source["archive_sha256"])
   self.assertFalse(source["reuse_terms_verified"])
+
+ def test_treaty_depositary_status_is_separate_from_voluntary_report(self):
+  status=self.snapshot["protocol_status"]
+  self.assertEqual(status["georgia"]["signature_date"],"1999-06-17")
+  self.assertFalse(status["georgia"]["ratification_or_accession_recorded"])
+  self.assertEqual(status["georgia"]["status"],"signatory_not_party")
+  self.assertEqual(status["2025_submission"]["basis"],"non_party_summary_submission")
+  self.assertFalse(status["2025_submission"]["protocol_party_reporting_obligation_applies"])
+  self.assertEqual(status["2025_submission"]["invitation_basis"],"not_stated")
+  self.assertFalse(status["2025_submission"]["formal_party_compliance_inferred"])
+
 if __name__=="__main__":
  unittest.main()

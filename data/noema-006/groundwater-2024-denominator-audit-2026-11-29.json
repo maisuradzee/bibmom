@@ -2,7 +2,7 @@
   "schema_version": 1,
   "study_id": "NOEMA-2026-006",
   "record_id": "AQUASIGNAL-GW-2024-DENOMINATOR-AUDIT",
-  "snapshot_date": "2026-11-29",
+  "snapshot_date": "2026-11-30",
   "evidence_status": "FACT_WITH_UNRESOLVED_COUNT_DISCREPANCY",
   "primary_source": {
     "publisher": "Government of Georgia, submitted to the UNECE/WHO Protocol on Water and Health reporting system",
@@ -10,9 +10,13 @@
     "submitted_date": "2025-04-01",
     "generated_at": "2025-04-11T15:29:04Z",
     "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
-    "relevant_pdf_pages": [6, 41, 42],
+    "relevant_pdf_pages": [
+      6,
+      41,
+      42
+    ],
     "source_status": "public_pdf_text_reviewed",
-    "note": "Page references are PDF pages. The report is a government self-report hosted by UNECE/WHO; it is not an independent audit."
+    "note": "Government self-report hosted by UNECE/WHO; not an independent measurement audit. The report itself says Georgia was not a Party and had not set Protocol targets. UN Treaty Collection independently confirms Georgia signed on 1999-06-17 and has no ratification/accession entry as of 2026-10-19."
   },
   "reported_counts": {
     "groundwater_assessment": {
@@ -85,7 +89,35 @@
     "Do not infer the number of automatic devices from the 11 district units or 8 regional administrations.",
     "Do not treat 12 bulletins as monitoring points, samples or independent observations.",
     "Do not treat this 2024 self-reported aggregate as current 2026 field status or as an independent audit.",
-    "Keep NEA environmental groundwater monitoring separate from National Food Agency drinking-water compliance records."
+    "Keep NEA environmental groundwater monitoring separate from National Food Agency drinking-water compliance records.",
+    "Do not describe Georgia's 2025 sixth-cycle-labelled summary as formal Protocol Party compliance: the report says Georgia was not a Party, and the UN Treaty Collection shows signature on 1999-06-17 with no ratification/accession recorded as of 2026-10-19."
   ],
-  "privacy_boundary": "Public aggregate counts and source metadata only; no well coordinates, station identifiers, sample rows, laboratory records, household data or personal information."
+  "privacy_boundary": "Public aggregate counts and source metadata only; no well coordinates, station identifiers, sample rows, laboratory records, household data or personal information.",
+  "protocol_status": {
+    "instrument": "Protocol on Water and Health to the 1992 Convention on the Protection and Use of Transboundary Watercourses and International Lakes",
+    "depositary_status_as_of": "2026-10-19",
+    "georgia": {
+      "signature_date": "1999-06-17",
+      "ratification_or_accession_recorded": false,
+      "status": "signatory_not_party"
+    },
+    "2025_submission": {
+      "submitted_date": "2025-04-01",
+      "report_label": "Georgia (6th cycle)",
+      "basis": "non_party_summary_submission",
+      "report_states_not_party": true,
+      "report_states_protocol_targets_not_set": true,
+      "formal_party_compliance_inferred": false,
+      "protocol_party_reporting_obligation_applies": false,
+      "invitation_basis": "not_stated"
+    },
+    "source": {
+      "publisher": "United Nations Treaty Collection",
+      "title": "Protocol on Water and Health — Status as at 19 October 2026",
+      "url": "https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3",
+      "accessed_at": "2026-11-30",
+      "locator": "Participant table, Georgia row; signature shown, ratification/accession column blank"
+    },
+    "interpretation": "The 2025 sixth-cycle-labelled document is a government-submitted summary from a non-Party, not evidence of formal Party compliance or Protocol target implementation. The reviewed sources do not state whether the non-Party submission was solicited, so it is not labelled voluntary. Domestic Georgian water-monitoring obligations remain separate and continue to arise from national legislation."
+  }
 }

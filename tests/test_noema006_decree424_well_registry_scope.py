@@ -76,6 +76,15 @@ class Decree424WellRegistryScopeTests(unittest.TestCase):
         self.assertFalse(scope["household_plot_exemption_found_in_article_2"])
         self.assertIn("Article 2", scope["household_exemption_review_scope"])
 
+
+    def test_nea_household_well_notice_is_crosswalked_without_overclaiming(self):
+        crosswalk = self.record["agency_notice_crosswalk"]
+        self.assertEqual(crosswalk["publication_date"], "2026-09-01")
+        self.assertEqual(crosswalk["interpretation_status"], "clarification_required")
+        self.assertIn("ჭები", crosswalk["terminology_note"])
+        self.assertIn("ჭაბურღილები", crosswalk["terminology_note"])
+        self.assertIn("Do not infer", crosswalk["prohibited_inference"])
+
     def test_record_contains_no_actual_personal_numbers_or_coordinate_values(self):
         rendered = json.dumps(self.record, ensure_ascii=False)
         self.assertIsNone(re.search(r"\b\d{11}\b", rendered))

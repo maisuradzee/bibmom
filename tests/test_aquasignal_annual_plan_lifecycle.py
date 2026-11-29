@@ -15,8 +15,8 @@ from noema_core.annual_plan_lifecycle import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD_PATH = ROOT / "data/noema-006/annual-plan-lifecycle-2026-11-28.json"
-SCHEMA_PATH = ROOT / "data/noema-006/annual-plan-lifecycle.schema.json"
+RECORD_PATH = ROOT / "data/noema-006/annual-plan-lifecycle-2026-11-30.json"
+SCHEMA_PATH = ROOT / "data/noema-006/annual-plan-lifecycle-2026-11-30.schema.json"
 
 
 def raw_record():
@@ -172,6 +172,17 @@ class AnnualPlanLifecycleTests(unittest.TestCase):
         with self.assertRaisesRegex(AnnualPlanLifecycleError, "must exclude"):
             validate_annual_plan_lifecycle(value)
 
+
+
+    def test_november_30_snapshot_keeps_december_1_deadline_upcoming(self):
+        frozen = record()
+        self.assertEqual(frozen["as_of"], date(2026, 11, 30))
+        self.assertEqual(frozen["due_date"], date(2026, 12, 1))
+        result = assess_annual_plan_lifecycle(frozen)
+        self.assertEqual(result["submission_deadline_status"], "upcoming")
+        self.assertEqual(result["legal_compliance_conclusion"], "not_assessed")
+        self.assertEqual(frozen["milestones"]["submission"]["status"], "not_verified")
+        self.assertTrue(any("not evidence of non-submission" in item for item in frozen["interpretation_limits"]))
 
 if __name__ == "__main__":
     unittest.main()

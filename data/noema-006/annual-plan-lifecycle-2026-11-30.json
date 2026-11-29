@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "record_id": "opaque-plan-2027",
+  "as_of": "2026-11-30",
+  "due_date": "2026-12-01",
+  "public_release_deadline": null,
+  "legal_compliance_conclusion": "not_assessed",
+  "milestones": {
+    "submission": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "ministerial_approval": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "public_release": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "implementation": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    },
+    "monitoring_data_access": {
+      "status": "not_verified",
+      "event_date": null,
+      "evidence_ref": null,
+      "source_sha256": null,
+      "authority_name": null
+    }
+  },
+  "source": {
+    "publisher": "Legislative Herald of Georgia",
+    "instrument": "Government Decree No.447/2026",
+    "articles": [
+      "3(2)(a-c)",
+      "4",
+      "6",
+      "7"
+    ],
+    "url": "https://matsne.gov.ge/ka/document/view/7000572",
+    "accessed_at": "2026-11-30",
+    "annex_url": "https://matsne.gov.ge/ka/document/download/7000572/0/1",
+    "annex_payload_status": "not_retrieved",
+    "annex_byte_length_reported": 46049,
+    "annex_mime_type_reported": "application/msword",
+    "annex_sha256": null
+  },
+  "interpretation_limits": [
+    "Article 3(2)(a) of Government Decree No.447/2026 requires NEA to submit the annual State Water Resources Monitoring Plan to the Minister for approval no later than 1 December; as of 2026-11-30 the deadline is still upcoming.",
+    "NEA public news/search pages were checked on 2026-11-30; no 2027 plan document, submission receipt or ministerial approval instrument was located in the reviewed public pages. This is not evidence of non-submission.",
+    "The legal rule sets a submission deadline, not a separate public-release deadline.",
+    "Submission, ministerial approval, public release, implementation and monitoring-data access remain separate milestones.",
+    "No legal compliance or breach determination is made.",
+    "The official 46,049-byte Annex attachment is listed but its payload was not retrieved or hashed; no Annex-specific schedule is operationalized."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "exact_site_coordinates_included": false,
+    "raw_sample_records_included": false
+  }
+}
