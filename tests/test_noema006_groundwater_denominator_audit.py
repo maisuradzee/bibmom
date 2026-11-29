@@ -49,7 +49,9 @@ class GroundwaterDenominatorAuditTests(unittest.TestCase):
   self.assertEqual(status["georgia"]["signature_date"],"1999-06-17")
   self.assertFalse(status["georgia"]["ratification_or_accession_recorded"])
   self.assertEqual(status["georgia"]["status"],"signatory_not_party")
-  self.assertEqual(status["2025_submission"]["basis"],"voluntary_non_party_summary_submission")
+  self.assertEqual(status["2025_submission"]["basis"],"non_party_summary_submission")
+  self.assertFalse(status["2025_submission"]["protocol_party_reporting_obligation_applies"])
+  self.assertEqual(status["2025_submission"]["invitation_basis"],"not_stated")
   self.assertFalse(status["2025_submission"]["formal_party_compliance_inferred"])
 
 if __name__=="__main__":
