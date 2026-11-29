@@ -9,7 +9,7 @@
 - **NOEMA-005:** frozen KVM/CPU-thread reproduction passed; no new physical-host experiment was run. Bare-metal x86-64 and physical ARM64 remain open.
 - **INFRA-001:** rulesets collection returned an empty array; classic branch-protection detail returned 403 to the integration, so classic protection remains unverified. PR #358 remains Draft, 6 ahead / 51 behind, with no reviews. Issue [#362](https://github.com/maisuradzee/bibmom/issues/362) has a fresh owner-action audit comment.
 - **Validation:** PR #382 final head [92426d3](https://github.com/maisuradzee/bibmom/commit/92426d3ce761c84f59b436c88b7039f470acb13b) and PR #383 head [4b44199](https://github.com/maisuradzee/bibmom/commit/4b44199c1da11ae294fb02c3b97907f4cff4c666) each passed 1,160 tests / 1 skipped, frozen-result reproduction and site/publication-boundary checks; both merged.
-- **Full audit:** [Run77](https://github.com/maisuradzee/bibmom/blob/main/docs/run-audits/2026-11-29-run-77.md). Post-merge Main CI and Pages status are linked in the audit and must be read from their exact run IDs.
+- **Full audit:** [Run77](https://github.com/maisuradzee/bibmom/blob/main/docs/run-audits/2026-11-29-run-77.md). Post-merge Main Quality CI and Pages deployment both succeeded for SHA 50bc41b439e31cb6af7886f28d08a3a1e70e7c7f ([CI](https://github.com/maisuradzee/bibmom/actions/runs/46215062848), [Pages](https://github.com/maisuradzee/bibmom/actions/runs/46215062891)).
 
 ---
 
