@@ -68,10 +68,23 @@ The current snapshot is `data/noema-006/nfa-2026-sampling-execution-snapshot-202
 - No non-compliance percentage is calculated.
 - Synthetic regression tests exercise invalid denominator, count-order and matrix-mismatch cases.
 
+## 2025 NFA monitoring-violations workbook — discovery lead only
+
+**FACT.** The NFA page titled “2025 წელს გამოვლენილი დარღვევები”, published 2026-01-08, reports 21,874 Food Department state-control inspections in 2025: 9,241 planned, 1,833 unplanned and 279 recognition-related checks; it also reports 10,521 business operators checked and critical nonconformities at 554 business operators. These are agency-reported inspection/operator counts, not water-sample counts.
+
+**FACT.** The same official page links a workbook described as violations identified in food/drinking-water samples collected under monitoring: `https://nfa.gov.ge/Ge/Files/Download/8918`. The link is verified on the official page, but the XLSX payload could not be retrieved by the available reader (unsupported XLSX MIME type); the execution environment also could not resolve the host for a direct download. No workbook bytes, filename metadata, SHA-256 digest, worksheet names or data dictionary have been inspected.
+
+**INFERENCE.** The 554 critical-nonconformity figure counts business operators. It must not be reused as a drinking-water failure count, sample numerator or prevalence estimate. The 21,874 inspection total is not a denominator for water samples. The linked workbook may contain a useful monitoring lead, but its matrix, unit of analysis, sample/test denominators and QA/QC context remain unknown.
+
+**UNTESTED IDEA.** After the workbook is obtained through an authorised route, inspect its worksheets and data dictionary in a controlled workspace; separate food from drinking-water rows; distinguish samples, tests, analytes and operators; verify the sampling frame and QA/QC; review reuse terms and privacy risk; then publish only safe aggregate results with a source digest.
+
+The metadata-only source lead is recorded at `data/noema-006/nfa-2025-monitoring-violations-source-lead.json`. Its `payload_status` remains `not_retrieved`, `sha256` is null, reuse terms are not stated on the page, and privacy review is pending. No rates or water-quality conclusions are calculated from this lead.
+
 ## Sources
 
 1. National Food Agency of Georgia. *2026 State Control Programme for Food Safety*. Official document: https://www.nfa.gov.ge/Ge/Files/ViewFile/8866 . Accessed 2026-11-29. Primary programme source; publication date not stated in the retrieved extract.
 2. Legislative Herald of Georgia. Government Decree No.447/2026, 15 September 2026, Article 3(2)(a): https://matsne.gov.ge/ka/document/view/7000572 . Accessed 2026-11-29. Primary legal source for the separate annual state water-resources monitoring-plan submission deadline; it does not supply NFA sample execution counts.
+3. National Food Agency of Georgia. “2025 წელს გამოვლენილი დარღვევები,” 8 January 2026: https://nfa.gov.ge/Ge/IdentifiedViolations/1713 . Accessed 2026-11-29. Official page for annual inspection/operator counts and the linked, not-yet-retrieved food/drinking-water monitoring-violations XLSX.
 
 ## Limitations
 
@@ -81,6 +94,7 @@ The current snapshot is `data/noema-006/nfa-2026-sampling-execution-snapshot-202
 - The function computes a descriptive share only; it does not determine regulatory compliance or potability.
 - Laboratory method, standard version, detection/reporting limits and QA/QC must be checked before any real-data comparison.
 - The denominator helper validates caller-supplied provenance identifiers and digest format only; it does not independently authenticate the source file or verify laboratory QA/QC.
+- The NFA 2025 monitoring-violations XLSX is linked on an official page but its payload was not retrieved; no workbook-derived counts, rates or water-quality findings are reported, and reuse/privacy review remains pending.
 - Independent laboratory/statistical review and authorised execution data remain required.
 
 ## Conclusion
