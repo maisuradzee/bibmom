@@ -67,6 +67,9 @@ class Noema007EffectivenessEvidenceTests(unittest.TestCase):
         finding = next(x for x in self.data["findings"] if x["id"] == "KOTANI_DATA_GRANULARITY")
         self.assertFalse(finding["causal_claim"])
         self.assertIn("prefecture-level", finding["statement"])
+        far = next(x for x in self.data["findings"] if x["id"] == "KOTANI_FALSE_ALARM")
+        self.assertTrue(any("prefecture-level" in limitation for limitation in far["limitations"]))
+        self.assertTrue(any("omitted-variable bias" in limitation for limitation in far["limitations"]))
         self.assertIn("not independent municipality-level measurements", " ".join(finding["limitations"]))
         self.assertTrue(any(x["id"] == "KOTANI_DATASET" for x in self.data["sources"]))
 
