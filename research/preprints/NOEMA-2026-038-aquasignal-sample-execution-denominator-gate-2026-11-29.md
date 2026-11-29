@@ -20,9 +20,9 @@ Can a privacy-safe sample-execution ledger prevent planned programme quantities 
 
 ## Summary
 
-**FACT.** The retrieved NFA 2026 State Control Programme for Food Safety describes 550 base drinking-water samples, calculated as 1.5 × 365 = 547.5 and rounded to 550, plus approximately 200 additional bottled-water samples. The reported planned total is 750. The same extract says produced bottled-water volume monitoring is not planned. It does not provide actual collected, received, valid, tested or reported counts.
+**FACT.** The retrieved NFA 2026 State Control Programme for Food Safety describes 550 base drinking-water samples, calculated as 1.5 × 365 = 547.5 and rounded to 550, plus approximately 200 additional bottled-water samples. The reported planned total is 750. The extract says data on the quantity of produced packaged drinking-water are unavailable; it does not establish that volume monitoring is not planned or never performed. It does not provide actual collected, received, valid, tested or reported counts.
 
-**FACT.** The source document's publication date is not stated in the retrieved extract. The repository's source snapshot was accessed on 2026-11-27; this run did not retrieve a new copy or compute a byte-level source digest.
+**FACT.** The source document's publication date is not stated in the retrieved extract. The official PDF was retrieved through the web reader on 2026-11-29 and the relevant planning lines (PDF pp. 34–35) were inspected. No byte-level source digest is claimed.
 
 **INFERENCE.** A plan count cannot serve as the denominator for a parameter-specific non-compliance percentage. A valid denominator must match the water matrix, analyte, analytical method/version and reporting period, and must represent valid tested samples rather than planned quantities.
 
@@ -30,7 +30,7 @@ Can a privacy-safe sample-execution ledger prevent planned programme quantities 
 
 ## Evidence labels
 
-- **FACT:** the NFA planning extract reports the 550 + approximately 200 = 750 planned quantities and no produced-bottled-water volume monitoring.
+- **FACT:** the NFA planning extract reports the 550 + approximately 200 = 750 planned quantities and a statement that production-volume data for packaged drinking-water were unavailable.
 - **REPRODUCED RESULT:** synthetic unit tests verify schema closure, plan/execution separation, matrix separation, monotone count progression and denominator rejection. These tests do not reproduce agency sampling.
 - **INFERENCE:** a planned programme total is not a sample-level or analyte-level denominator.
 - **HYPOTHESIS:** explicit execution-stage provenance will reduce accidental use of planned counts in compliance reporting.
@@ -67,7 +67,7 @@ The current snapshot is `data/noema-006/nfa-2026-sampling-execution-snapshot-202
 
 ## Sources
 
-1. National Food Agency of Georgia. *2026 State Control Programme for Food Safety*. Official document: https://www.nfa.gov.ge/Ge/Files/ViewFile/8866 . Accessed 2026-11-27. Primary programme source; publication date not stated in the retrieved extract.
+1. National Food Agency of Georgia. *2026 State Control Programme for Food Safety*. Official document: https://www.nfa.gov.ge/Ge/Files/ViewFile/8866 . Accessed 2026-11-29. Primary programme source; publication date not stated in the retrieved extract.
 2. Legislative Herald of Georgia. Government Decree No.447/2026, 15 September 2026, Article 3(2)(a): https://matsne.gov.ge/ka/document/view/7000572 . Accessed 2026-11-29. Primary legal source for the separate annual state water-resources monitoring-plan submission deadline; it does not supply NFA sample execution counts.
 
 ## Limitations

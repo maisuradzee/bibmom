@@ -9,7 +9,7 @@
     "title": "2026 State Control Programme for Food Safety",
     "url": "https://www.nfa.gov.ge/Ge/Files/ViewFile/8866",
     "publication_date_status": "not_stated_in_retrieved_document",
-    "accessed_at": "2026-11-27"
+    "accessed_at": "2026-11-29"
   },
   "planned_groups": [
     {
@@ -53,7 +53,8 @@
     "The retrieved planning extract contains no actual execution counts; null means not retrieved or verified, not zero and not proof that sampling did not occur.",
     "Any non-compliance proportion requires a valid tested-sample denominator for the same analyte, water matrix, method/version and reporting period.",
     "Bottled-water and other drinking-water matrices must remain separate unless an authorised source defines a valid common denominator.",
-    "The source document does not state a publication date in the retrieved extract; no byte-level SHA-256 is claimed in this metadata record."
+    "The source document does not state a publication date in the retrieved extract; no byte-level SHA-256 is claimed in this metadata record.",
+    "The source notes that data on produced packaged drinking-water quantity were unavailable; this does not establish that volume monitoring is prohibited or never performed."
   ],
   "privacy": {
     "respondent_data_included": false,
