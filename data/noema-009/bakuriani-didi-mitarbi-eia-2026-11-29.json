@@ -152,7 +152,7 @@
     "The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive.",
     "The portal related-documents table lists a deficiency letter no. 2939 registered on 2024-09-30, the same date as the terminated EIA procedure; the letter content was not extracted and causality is unverified.",
     "An official UWSCG technical assignment documents a historical 21 km Bakuriani sewer network, a 1970s treatment plant described as nonfunctional, and no centralized sewerage in Didi Mitarbi; its issue date is not visible in the inspected text, so these are not 2026 asset-status claims.",
-    "UWSCG's 2026-07-22 first-zone progress notice reports 43% completion and 17.3 km of sewerage network arranged (alongside 19.3 km of water-supply network); the relationship of this package to the active 2026 EIA boundary is not established.",
+    "UWSCG's 2026-07-22 notice reports 43% first-zone progress and a budget above GEL 50.6 million; the Ministry of Infrastructure's same-day notice reports 19.3 km water-supply and 17.3 km sewerage network arranged.",
     "An official 2023 scoping-stage public-hearing archive exists for the same named Bakuriani/Didi Mitarbi project area; continuity with the 2026 EIA procedure is not established.",
     "A peer-reviewed 2024 winter-tourism WWTP study from Montafon, Austria reports short-term COD and nitrogen load peaks of 4–5 times under wastewater temperatures below 12°C; this supports local peak-load questions but is not a Georgian measurement."
   ],
@@ -174,7 +174,7 @@
       "hearing_date_time_venue",
       "written_comment_deadline",
       "historical_scope_and_baseline_as_reported_in_the_UWSCG_technical_assignment_with_issue_date_not_visible",
-      "UWSCG_first_zone_progress_statement_dated_2026-07-22_reports_43_percent_and_17.3_km_sewerage_network_arranged",
+      "UWSCG_2026-07-22_reports_43_percent_first_zone_progress_and_budget; Ministry_of_Infrastructure_2026-07-22_reports_19.3_km_water_and_17.3_km_sewerage_network_arranged",
       "EIEC_archive_records_2023_scoping_public_hearing_and_written_comment_dates",
       "Pilz_et_al_2024_Montafon_study_reports_4_to_5_fold_short_term_COD_and_N_load_peaks_below_12C"
     ],
