@@ -32,7 +32,7 @@ EXPECTED_NITRATE = {
 }
 
 LAB_FIELDS = ("chemical", "microbiological", "heavy_metals", "petroleum_products", "pesticides", "total")
-NITRATE_FIELDS = ("springs", "boreholes", "household_wells", "total")
+NITRATE_FIELDS = ("springs", "boreholes", "control_wells", "total")
 
 
 def _require_int(value: Any, field: str) -> int:
@@ -108,11 +108,11 @@ def validate_nea_2025_aggregate(snapshot: Any) -> None:
     nitrate = groundwater.get("nitrate_field_study_points")
     if not isinstance(nitrate, dict):
         raise Nea2025AggregateError("nitrate_field_study_points must be an object")
-    for name, expected in (("total", 50), ("boreholes", 19), ("springs", 30), ("household_wells", 1)):
+    for name, expected in (("total", 50), ("boreholes", 19), ("springs", 30), ("control_wells", 1)):
         if _require_int(nitrate.get(name), f"nitrate_field_study_points.{name}") != expected:
             raise Nea2025AggregateError(f"nitrate point count differs for {name}")
-    if nitrate.get("source_term_household_well") != "საყოფაცხოვრებო ჭა" or nitrate.get("household_well_translation") != "household well":
-        raise Nea2025AggregateError("the source term must remain translated as household well")
+    if nitrate.get("source_term_control_well") != "საკონტროლო ჭა" or nitrate.get("control_well_translation") != "control well":
+        raise Nea2025AggregateError("the source term must remain translated as control well")
     if nitrate.get("concentration_results_published") is not False:
         raise Nea2025AggregateError("this aggregate table does not publish nitrate concentrations")
     if nitrate.get("laboratory_confirmation_published") is not False:
