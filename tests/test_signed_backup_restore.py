@@ -90,6 +90,12 @@ class SignedBackupRestoreTests(unittest.TestCase):
         }
         return json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
+    def _signed_manifest(self, **changes) -> tuple[bytes, bytes]:
+        document = json.loads(self.manifest_bytes)
+        document.update(changes)
+        payload = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return payload, self.private_key.sign(payload)
+
     def restore(self, destination: Path, **overrides):
         arguments = {
             "manifest_bytes": self.manifest_bytes,
@@ -115,6 +121,25 @@ class SignedBackupRestoreTests(unittest.TestCase):
         self.assertEqual(result.snapshot.path, str(destination.resolve()))
         self.assertEqual(restored.get(self.job.job_id).status, "succeeded")
         self.assertTrue(restored.integrity_check()["valid"])
+
+    def test_signed_database_metadata_must_match_staged_sqlite_before_destination_creation(self) -> None:
+        cases = {
+            "database_schema_version": 2,
+            "queue_job_count": self.snapshot.job_count + 1,
+            "audit_event_count": self.snapshot.audit_event_count + 1,
+            "audit_last_hash": "f" * 64,
+        }
+        for field, value in cases.items():
+            with self.subTest(field=field):
+                manifest_bytes, signature_bytes = self._signed_manifest(**{field: value})
+                destination = self.root / f"mismatch-{field}.sqlite3"
+                with self.assertRaisesRegex((InvalidJob, ValueError), field):
+                    self.restore(
+                        destination,
+                        manifest_bytes=manifest_bytes,
+                        signature_bytes=signature_bytes,
+                    )
+                self.assertFalse(destination.exists())
 
     def test_wrong_trusted_key_fails_before_destination_creation(self) -> None:
         wrong_key = Ed25519PrivateKey.generate().public_key().public_bytes(
