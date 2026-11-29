@@ -4209,6 +4209,150 @@
         "No causal, health-outcome, legal-compliance or local contamination inference is made."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-055-georgia-sdg6-water-services-and-wastewater-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-056",
+      "title": "Georgia SDG 6.5.2 — temporal reconciliation after the Khrami-Debed(a) MoU",
+      "date": "2026-11-29",
+      "category": "transboundary water cooperation / SDG 6.5.2",
+      "summary": "The official 2023 Georgia SDG 6.5.2 value of 0% predates the December 2025 Armenia–Georgia Khrami-Debed(a) monitoring MoU and 2026 implementation activity reported by UNECE. NEA and UNECE announcements differ by one day on the signing date (4 vs 3 December 2025). All four operational criteria remain individually unverified from the reviewed public sources; no updated percentage is calculated without the authenticated fourth-round national report and basin-area denominator.",
+      "file": "research/preprints/NOEMA-2026-056-georgia-transboundary-cooperation-temporal-reconciliation-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Georgia country profile — SDG indicator 6.5.2",
+          "authors": [
+            "UN-Water SDG 6 Data Portal"
+          ],
+          "citation": "UN-Water. Georgia country profile, SDG 6.5.2 reference year 2023.",
+          "url": "https://www.sdg6data.org/en/country-or-area/Georgia",
+          "type": "official_indicator_portal",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Khrami-Debed(a) MoU announcement",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA. 2025-12-04. Memorandum on transboundary monitoring and information exchange.",
+          "url": "https://nea.gov.ge/Ge/News/2357",
+          "type": "official_agency_announcement",
+          "publication_date": "2025-12-04",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Armenia and Georgia sign agreement on transboundary water monitoring",
+          "authors": [
+            "UNECE"
+          ],
+          "citation": "UNECE. 2025-12-03. Khrami-Debed(a) basin MoU.",
+          "url": "https://unece.org/media/Sustainable-Development/SDGs/press/410107",
+          "type": "official_intergovernmental_announcement",
+          "publication_date": "2025-12-03",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Report of the Working Group on Monitoring and Assessment",
+          "authors": [
+            "UNECE"
+          ],
+          "citation": "ECE/MP.WAT/WG.2/2026/2. 2026-09-25. Paras. 11, 33.",
+          "url": "https://unece.org/sites/default/files/2026-11/ECE_MP.WAT_WG.2_2026_2_Report_ENG.pdf",
+          "type": "official_intergovernmental_meeting_report",
+          "publication_date": "2026-09-25",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Indicator 6.5.2 operational-arrangement methodology",
+          "authors": [
+            "UN-Water"
+          ],
+          "citation": "UN-Water. Indicator 6.5.2 methodology.",
+          "url": "https://www.unwater.org/our-work/sdg-6-integrated-monitoring-initiative/indicator-652-proportion-transboundary-basin-area",
+          "type": "official_indicator_methodology",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Fourth reporting exercise (2026/27)",
+          "authors": [
+            "UNECE",
+            "UNESCO"
+          ],
+          "citation": "UNECE/UNESCO. Fourth reporting exercise on SDG indicator 6.5.2.",
+          "url": "https://unece.org/environmental-policy/water/transboundary_water_cooperation_reporting",
+          "type": "official_reporting_guidance",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "approach": "Primary-source temporal reconciliation of the 2023 indicator baseline, 2025 MoU announcements, 2026 UNECE implementation report and fourth-round reporting guidance.",
+        "evidence_boundary": "No national report, basin-area table or all-four-criteria assessment was retrieved; no new indicator value or causal water-quality claim is made."
+      },
+      "limitations": [
+        "The 2023 value is historical and predates the MoU and 2026 implementation evidence.",
+        "The NEA and UNECE announcements report different signing dates; the signed MoU was not retrieved to resolve the discrepancy.",
+        "Joint body, annual formal communication, joint/coordinated management plan/objectives and annual data exchange were not each verified.",
+        "No basin-area numerator/denominator or authenticated fourth-round Georgia report was obtained."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-057",
+      "title": "Georgia — multi-hazard river-basin planning and warning-to-action evidence gap",
+      "date": "2026-11-29",
+      "category": "multi-hazard early warning / river-basin risk management",
+      "summary": "Official NEA announcements report four basin plans prepared in the previous year (Supsa, Natanebi, Kintrishi, Khobistskali), a 2026 risk-validation process for seven basins and a two-day consultation on 25 November 2026 for Alazani, Iori, Mtkvari, Khrami-Ktsia, Chorokhi-Acharistskali, Enguri and Rioni. The national programme targets 11 basins and seven hazard classes. Preparation and consultation are not treated as approval or operational warning performance; no risk scores, vulnerable-community coordinates or event-level warning outcomes were obtained.",
+      "file": "research/preprints/NOEMA-2026-057-georgia-river-basin-mhrm-planning-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Consultations on multi-hazard risk management plans for seven river basins",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA. 2026-11-25. Seven-basin consultation.",
+          "url": "https://nea.gov.ge/c/News/3459",
+          "type": "official_agency_announcement",
+          "publication_date": "2026-11-25",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Consultation on multi-hazard risk management plans for seven river basins",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA. 2026-04-02. Risk validation and high-risk community prioritisation.",
+          "url": "https://www.nea.gov.ge/Ge/News/2381",
+          "type": "official_agency_announcement",
+          "publication_date": "2026-04-02",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Working meeting on multiple-hazard risk management plans for Georgia's river basins",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA. 2025-10-06. Four previously prepared plans and seven remaining basins.",
+          "url": "https://nea.gov.ge/En/News/2339",
+          "type": "official_agency_announcement",
+          "publication_date": "2025-10-06",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "approach": "Cross-publication review of three official NEA announcements from 2025-10-06, 2026-04-02 and 2026-11-25; closed-schema snapshot and deterministic tests preserve planning-status distinctions.",
+        "evidence_boundary": "No risk model, warning-event dataset or after-action outcome was independently reproduced; the study records institutional planning signals only."
+      },
+      "limitations": [
+        "Agency announcements are not final plan texts or approval instruments.",
+        "No basin-level maps, scores, forecast triggers, lead-time targets, warning-delivery logs or after-action data were obtained.",
+        "No human-outcome improvement or loss reduction is claimed.",
+        "Exact vulnerable-community locations and non-public risk scores are excluded."
+      ]
     }
   ]
 }
