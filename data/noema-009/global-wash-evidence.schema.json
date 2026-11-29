@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA global WASH evidence snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "as_of",
+    "sources",
+    "indicators",
+    "comparability_decisions",
+    "interpretation_limits",
+    "privacy",
+    "no_georgia_specific_inference",
+    "causal_inference_permitted",
+    "cross_indicator_aggregation_permitted"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-009-GLOBAL-WASH-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-049"
+    },
+    "as_of": {
+      "const": "2026-11-29",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "publication_date",
+          "url",
+          "source_type",
+          "accessed_at",
+          "license_status",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 3
+          },
+          "publication_date": {
+            "type": "string",
+            "minLength": 4
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_type": {
+            "type": "string",
+            "minLength": 3
+          },
+          "accessed_at": {
+            "const": "2026-11-29",
+            "format": "date"
+          },
+          "license_status": {
+            "type": "string",
+            "minLength": 5
+          },
+          "note": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source_id",
+          "indicator",
+          "reference_period",
+          "value",
+          "unit",
+          "population_scope",
+          "denominator_definition",
+          "estimate_type",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "indicator": {
+            "type": "string",
+            "minLength": 5
+          },
+          "reference_period": {
+            "type": "string",
+            "minLength": 4
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          },
+          "value_end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 2
+          },
+          "population_scope": {
+            "type": "string",
+            "minLength": 3
+          },
+          "denominator_definition": {
+            "type": "string",
+            "minLength": 10
+          },
+          "estimate_type": {
+            "enum": [
+              "official_global_estimate",
+              "attribution_estimate",
+              "administrative_reporting_count",
+              "peer_reviewed_association",
+              "geospatial_model"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 20
+          },
+          "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lower",
+              "upper"
+            ],
+            "properties": {
+              "lower": {
+                "type": "number",
+                "minimum": 0
+              },
+              "upper": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparability_decisions": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "left_indicator_id",
+          "right_indicator_id",
+          "status",
+          "reasons"
+        ],
+        "properties": {
+          "left_indicator_id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "right_indicator_id": {
+            "type": "string",
+            "minLength": 5
+          },
+          "status": {
+            "enum": [
+              "NOT_COMPARABLE",
+              "NOT_ADDITIVE",
+              "DESCRIPTIVE_ONLY"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        }
+      }
+    },
+    "interpretation_limits": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_microdata_included",
+        "personal_data_included",
+        "household_identifiers_included",
+        "exact_site_coordinates_included",
+        "private_operational_data_included"
+      ],
+      "properties": {
+        "raw_microdata_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "household_identifiers_included": {
+          "const": false
+        },
+        "exact_site_coordinates_included": {
+          "const": false
+        },
+        "private_operational_data_included": {
+          "const": false
+        }
+      }
+    },
+    "no_georgia_specific_inference": {
+      "const": true
+    },
+    "causal_inference_permitted": {
+      "const": false
+    },
+    "cross_indicator_aggregation_permitted": {
+      "const": false
+    }
+  }
+}
