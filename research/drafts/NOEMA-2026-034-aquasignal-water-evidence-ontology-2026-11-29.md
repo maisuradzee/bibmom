@@ -59,6 +59,15 @@
 - ამ გაშვებაში ახალი survey ან laboratory experiment არ ჩატარებულა.
 - საბოლოო overall potability verdict საჭიროებს უფლებამოსილი ორგანოს შეფასებას და შესაბამისი პარამეტრების სრულ კომპლექტს.
 
+## შემოწმების სტატუსი
+
+- [x] პირველადი წყაროების და publisher codebook/reproduction კოდის დოკუმენტური შემოწმება
+- [x] რეცენზირებული Nature Communications და PLOS Water კვლევების გადამოწმება
+- [x] სხვადასხვა survey construct-ის დროითი შედარების აკრძალვის დაფიქსირება
+- [x] ontology schema და claim-scope unit tests დამატებულია
+- [ ] დამოუკიდებელი წყლის ხარისხის ექსპერტის რეცენზია
+- [ ] საქართველოსთვის ავტორიზებული და ანონიმიზებული experiential-water მონაცემების მოპოვება
+
 ## წყაროები
 
 1. Miller, J. D., Staddon, C., Salzberg, A., Lucks, J. B., Bruine de Bruin, W., & Young, S. L. (2024). *Self-reported anticipated harm from drinking water across 141 countries*. Nature Communications, 15. https://doi.org/10.1038/s41467-024-51528-x
