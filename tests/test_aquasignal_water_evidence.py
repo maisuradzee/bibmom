@@ -30,6 +30,13 @@ class AquaSignalWaterEvidenceTests(unittest.TestCase):
             "laboratory_measurement", "regulatory_compliance", "service_access",
         })
 
+    def test_ontology_preserves_water_quality_boundary_for_service_ladder(self):
+        rule = "A service-ladder category without the required water-quality data cannot be interpreted as safely managed; the PLOS Water 2025 case study reports at-least-basic as its highest class because necessary water-quality data were not collected."
+        self.assertIn(rule, self.ontology["cross_construct_rules"])
+        hwise = next(item for item in self.ontology["source_notes"] if item["id"] == "HWISE-WASH-INTERVENTION")
+        self.assertIn("at-least basic", hwise["note"])
+        self.assertIn("water-quality data", hwise["note"])
+
     def test_perception_can_only_support_a_perception_claim(self):
         context = {
             "source_id": "wrp-2019", "survey_question_id": "WP20721",
