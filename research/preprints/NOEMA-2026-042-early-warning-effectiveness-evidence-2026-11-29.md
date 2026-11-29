@@ -102,7 +102,7 @@ For Georgia, the first safe integration point is an authorised, aggregate-only c
 - The 2026 World Risk Poll is retrospective and self-reported; it does not verify timestamps, comprehension, action or avoided losses.
 - The World Risk Poll warning and action estimates use different nested bases and population weights; they are not interchangeable.
 - The MHEWS snapshot is country-level capability reporting; missing or unreported pillars are not proof of no capability.
-- Kotani et al. is an observational analysis of one 2018 Japanese flood event; confounding and transferability limit causal interpretation.
+- Kotani et al. is an observational analysis of one 2018 Japanese flood event. FAR/MER are prefecture-level values assigned to municipalities under three assumptions; the article acknowledges possible omitted-variable bias and does not directly measure trust or protective action. These limitations prevent causal or municipality-specific interpretation.
 - Kuller et al. and Jaime et al. provide review/perspective evidence, not a Georgia operational evaluation.
 - More channels can improve redundancy but can also create inconsistent instructions, message fatigue or exclusion if accessibility is ignored.
 - Event records may expose household vulnerability, precise locations or sensitive operational infrastructure; public outputs must remain coarse-grained and disclosure-reviewed.
@@ -124,11 +124,15 @@ The strongest new discovery is not that warning technology is absent everywhere;
 
 1. Lloyd's Register Foundation Global Safety Evidence Centre (2026-11-09). *Effectiveness of disaster early warning systems in reducing the impact of extreme weather- and climate-related events: a systematic review* (technical report metadata). https://repo.gsec.org.uk/
 2. Lloyd's Register Foundation (2026-11-10). *An hour's flood warning can help limit household losses, global review finds* (publisher-issued release distributed via PublicNow). https://www.publicnow.com/view/9801FECA94960039FE7BDDA747375FB8A044FC60
-3. Kotani, H., Ogawa, W., & Matsushima, K. (2025). Does the Performance of a Flood Early Warning System Affect Casualties and Economic Losses? Empirical Analysis Using Open Data from the 2018 Japan Floods. *Journal of the Meteorological Society of Japan*, 103(4), 481–496. https://doi.org/10.2151/jmsj.2025-025
+3. Kotani, H., Ogawa, W., & Matsushima, K. (2025). Does the Performance of a Flood Early Warning System Affect Casualties and Economic Losses? Empirical Analysis Using Open Data from the 2018 Japan Floods. *Journal of the Meteorological Society of Japan*, 103(4), 481–496. https://www.jstage.jst.go.jp/article/jmsj/103/4/103_2025-025/_html/-char/en (DOI: https://doi.org/10.2151/jmsj.2025-025)
 4. Kuller, M., Schoenholzer, K., & Lienert, J. (2021). Creating effective flood warnings: A framework from a critical review. *Journal of Hydrology*, 602, 126708. https://doi.org/10.1016/j.jhydrol.2021.126708
 5. Jaime, C., Tozier de la Poterie, A., van Aalst, M., et al. (2026). The Long Road to Acting Ahead: Lessons from the Evolution of Early Warning Systems and Anticipatory Action. *International Journal of Disaster Risk Science*. https://doi.org/10.1007/s13753-026-00709-x
 6. UNDRR (2026-11-11). *Global Status of Multi-Hazard Early Warning Systems 2026*. https://www.undrr.org/reports/global-status-mhews-2026
 7. Lloyd's Register Foundation (2026-10-13). *From alert to agency: What turns warnings into action?* https://doi.org/10.60743/yx1k-t541
+
+## Source-audit update — 2026-11-29
+
+The official GSEC Knowledge Repository now confirms that the full LRF technical report and a companion briefing are listed with full metadata/downloads; this run verified the repository entries but did not retrieve the report bytes or study-level evidence tables. The published J-STAGE article was inspected in full. It states that prefecture-level warning-performance values were assigned to municipalities under three assumptions, and acknowledges possible omitted-variable bias and the absence of direct analysis of intervening trust/protective-action processes. The article's Data Availability Statement lists the dataset and analysis code at https://doi.org/10.34474/data.jmsj.29019113; that package has not yet been downloaded or independently reanalysed.
 
 ## Verification status
 
