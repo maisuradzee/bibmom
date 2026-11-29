@@ -1,0 +1,948 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-045",
+  "source": {
+    "dataset": "World Risk Poll 2025 (Wave 4)",
+    "repository": "https://github.com/lrfoundation/world_risk_poll_data",
+    "file": "WRP_2025/WRP_2025.csv",
+    "git_blob_sha1": "9b28c00bb0677da58551d90453b67f447f77e39d",
+    "bytes": 65728226,
+    "dataset_release_date": "2026-08-31",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Lloyd's Register Foundation, World Risk Poll Data (2025 wave), CC BY-SA 4.0"
+  },
+  "methodology": {
+    "weight": "PROJWT population-projection weight; WGT and PROJWT are proportional within each country",
+    "warning_question_base": "WP24181 non-missing; WP24181-WP24188 asked only of impacted respondents who named a disaster type",
+    "warning_definition": "At least one channel equals 1; DK/refused/does-not-apply count as no when asked",
+    "action_definition": "WP24215 code 1 = able, code 2 = not able; DK/refused remain in denominator",
+    "country_suppression": "Warning base n>=100; action estimates suppressed below n=100",
+    "uncertainty": "No design-based confidence intervals computed"
+  },
+  "global": {
+    "respondents_n": 143459,
+    "impacted_n": 25244,
+    "impacted_pct": 20.34091,
+    "warning_base_n": 24249,
+    "warned_n": 16996,
+    "warning_coverage_pct": 80.011542,
+    "action_base_n": 16996,
+    "able_n": 9479,
+    "able_pct": 63.779158,
+    "not_able_pct": 35.759146,
+    "action_unknown_pct": 0.461696
+  },
+  "income_groups": [
+    {
+      "income_code": 1,
+      "income_group": "low_income",
+      "respondents_n": 14015,
+      "warning_base_n": 4029,
+      "warning_coverage_pct": 64.274652,
+      "action_base_n": 2672,
+      "able_pct": 47.995288,
+      "not_able_pct": 51.354937,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "income_code": 2,
+      "income_group": "lower_middle_income",
+      "respondents_n": 39080,
+      "warning_base_n": 7726,
+      "warning_coverage_pct": 76.99844,
+      "action_base_n": 5194,
+      "able_pct": 46.907168,
+      "not_able_pct": 52.11923,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "income_code": 3,
+      "income_group": "upper_middle_income",
+      "respondents_n": 37619,
+      "warning_base_n": 5346,
+      "warning_coverage_pct": 84.036005,
+      "action_base_n": 3656,
+      "able_pct": 75.453296,
+      "not_able_pct": 24.475655,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "income_code": 4,
+      "income_group": "high_income",
+      "respondents_n": 50745,
+      "warning_base_n": 6984,
+      "warning_coverage_pct": 83.676399,
+      "action_base_n": 5423,
+      "able_pct": 70.934689,
+      "not_able_pct": 28.628644,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "income_code": 9,
+      "income_group": "not_classified",
+      "respondents_n": 2000,
+      "warning_base_n": 164,
+      "warning_coverage_pct": 28.558971,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    }
+  ],
+  "country_rows": [
+    {
+      "iso3": "ARE",
+      "warning_base_n": 106,
+      "warning_coverage_pct": 80.001118,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "ARM",
+      "warning_base_n": 138,
+      "warning_coverage_pct": 52.399894,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "AUS",
+      "warning_base_n": 288,
+      "warning_coverage_pct": 93.605203,
+      "action_base_n": 265,
+      "able_pct": 74.643428,
+      "not_able_pct": 24.150974,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "AUT",
+      "warning_base_n": 216,
+      "warning_coverage_pct": 92.36255,
+      "action_base_n": 196,
+      "able_pct": 56.628552,
+      "not_able_pct": 43.371448,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "BEL",
+      "warning_base_n": 129,
+      "warning_coverage_pct": 67.318453,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "BEN",
+      "warning_base_n": 296,
+      "warning_coverage_pct": 37.460198,
+      "action_base_n": 107,
+      "able_pct": 30.956387,
+      "not_able_pct": 69.043613,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "BFA",
+      "warning_base_n": 179,
+      "warning_coverage_pct": 46.553812,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "BGD",
+      "warning_base_n": 299,
+      "warning_coverage_pct": 70.325908,
+      "action_base_n": 199,
+      "able_pct": 21.077082,
+      "not_able_pct": 78.922918,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "BOL",
+      "warning_base_n": 168,
+      "warning_coverage_pct": 66.417509,
+      "action_base_n": 113,
+      "able_pct": 38.903088,
+      "not_able_pct": 60.229963,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "BRA",
+      "warning_base_n": 142,
+      "warning_coverage_pct": 60.760816,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "BWA",
+      "warning_base_n": 133,
+      "warning_coverage_pct": 79.686929,
+      "action_base_n": 104,
+      "able_pct": 34.555113,
+      "not_able_pct": 65.230134,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "CAN",
+      "warning_base_n": 176,
+      "warning_coverage_pct": 79.914187,
+      "action_base_n": 136,
+      "able_pct": 68.502777,
+      "not_able_pct": 30.724048,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "CHE",
+      "warning_base_n": 102,
+      "warning_coverage_pct": 79.999356,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "CHN",
+      "warning_base_n": 893,
+      "warning_coverage_pct": 95.551717,
+      "action_base_n": 870,
+      "able_pct": 79.652962,
+      "not_able_pct": 20.347038,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "CIV",
+      "warning_base_n": 193,
+      "warning_coverage_pct": 42.528338,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "CMR",
+      "warning_base_n": 171,
+      "warning_coverage_pct": 47.663718,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "COD",
+      "warning_base_n": 130,
+      "warning_coverage_pct": 32.825481,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "COG",
+      "warning_base_n": 234,
+      "warning_coverage_pct": 24.396216,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "COM",
+      "warning_base_n": 493,
+      "warning_coverage_pct": 75.827657,
+      "action_base_n": 384,
+      "able_pct": 60.168709,
+      "not_able_pct": 39.590912,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "CYP",
+      "warning_base_n": 117,
+      "warning_coverage_pct": 50.561492,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "CZE",
+      "warning_base_n": 156,
+      "warning_coverage_pct": 72.86017,
+      "action_base_n": 113,
+      "able_pct": 70.503709,
+      "not_able_pct": 28.651083,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "DEU",
+      "warning_base_n": 109,
+      "warning_coverage_pct": 79.730516,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "DZA",
+      "warning_base_n": 161,
+      "warning_coverage_pct": 88.935501,
+      "action_base_n": 138,
+      "able_pct": 55.233166,
+      "not_able_pct": 44.766834,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "ESP",
+      "warning_base_n": 286,
+      "warning_coverage_pct": 87.373151,
+      "action_base_n": 255,
+      "able_pct": 63.079208,
+      "not_able_pct": 36.920792,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "EST",
+      "warning_base_n": 123,
+      "warning_coverage_pct": 71.920271,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "FRA",
+      "warning_base_n": 161,
+      "warning_coverage_pct": 80.112381,
+      "action_base_n": 131,
+      "able_pct": 61.248281,
+      "not_able_pct": 36.365069,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "GAB",
+      "warning_base_n": 165,
+      "warning_coverage_pct": 24.237282,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "GBR",
+      "warning_base_n": 137,
+      "warning_coverage_pct": 94.154361,
+      "action_base_n": 129,
+      "able_pct": 72.592182,
+      "not_able_pct": 27.407818,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "GHA",
+      "warning_base_n": 101,
+      "warning_coverage_pct": 41.425843,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "GIN",
+      "warning_base_n": 189,
+      "warning_coverage_pct": 41.353005,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "GRC",
+      "warning_base_n": 239,
+      "warning_coverage_pct": 55.381616,
+      "action_base_n": 143,
+      "able_pct": 38.684533,
+      "not_able_pct": 61.315467,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "GTM",
+      "warning_base_n": 112,
+      "warning_coverage_pct": 56.454561,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "HKG",
+      "warning_base_n": 508,
+      "warning_coverage_pct": 98.734692,
+      "action_base_n": 499,
+      "able_pct": 90.607719,
+      "not_able_pct": 9.392281,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "HND",
+      "warning_base_n": 144,
+      "warning_coverage_pct": 74.663225,
+      "action_base_n": 114,
+      "able_pct": 62.035027,
+      "not_able_pct": 37.570032,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "HRV",
+      "warning_base_n": 143,
+      "warning_coverage_pct": 28.767483,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "HUN",
+      "warning_base_n": 136,
+      "warning_coverage_pct": 58.038861,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "IDN",
+      "warning_base_n": 212,
+      "warning_coverage_pct": 58.694278,
+      "action_base_n": 129,
+      "able_pct": 75.965475,
+      "not_able_pct": 24.034525,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "IND",
+      "warning_base_n": 476,
+      "warning_coverage_pct": 83.026517,
+      "action_base_n": 402,
+      "able_pct": 39.470033,
+      "not_able_pct": 59.020835,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "IRL",
+      "warning_base_n": 209,
+      "warning_coverage_pct": 94.271763,
+      "action_base_n": 200,
+      "able_pct": 71.484215,
+      "not_able_pct": 28.515785,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "IRQ",
+      "warning_base_n": 214,
+      "warning_coverage_pct": 80.06394,
+      "action_base_n": 165,
+      "able_pct": 61.722578,
+      "not_able_pct": 37.571752,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "ITA",
+      "warning_base_n": 215,
+      "warning_coverage_pct": 71.746907,
+      "action_base_n": 157,
+      "able_pct": 54.892043,
+      "not_able_pct": 45.107957,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "JAM",
+      "warning_base_n": 155,
+      "warning_coverage_pct": 92.627058,
+      "action_base_n": 141,
+      "able_pct": 73.648244,
+      "not_able_pct": 26.351756,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "KAZ",
+      "warning_base_n": 137,
+      "warning_coverage_pct": 60.150162,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "KEN",
+      "warning_base_n": 141,
+      "warning_coverage_pct": 82.75575,
+      "action_base_n": 116,
+      "able_pct": 54.25164,
+      "not_able_pct": 45.74836,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "KHM",
+      "warning_base_n": 165,
+      "warning_coverage_pct": 76.162915,
+      "action_base_n": 122,
+      "able_pct": 57.477772,
+      "not_able_pct": 41.892319,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "KWT",
+      "warning_base_n": 119,
+      "warning_coverage_pct": 83.951319,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "LAO",
+      "warning_base_n": 237,
+      "warning_coverage_pct": 76.662393,
+      "action_base_n": 184,
+      "able_pct": 77.435948,
+      "not_able_pct": 21.562971,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "LBN",
+      "warning_base_n": 122,
+      "warning_coverage_pct": 39.197179,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "LKA",
+      "warning_base_n": 213,
+      "warning_coverage_pct": 74.721742,
+      "action_base_n": 153,
+      "able_pct": 46.220498,
+      "not_able_pct": 52.637832,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "LSO",
+      "warning_base_n": 421,
+      "warning_coverage_pct": 65.944442,
+      "action_base_n": 281,
+      "able_pct": 19.967067,
+      "not_able_pct": 70.258004,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "LTU",
+      "warning_base_n": 148,
+      "warning_coverage_pct": 70.608648,
+      "action_base_n": 107,
+      "able_pct": 46.361385,
+      "not_able_pct": 53.638615,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "LUX",
+      "warning_base_n": 202,
+      "warning_coverage_pct": 91.935606,
+      "action_base_n": 186,
+      "able_pct": 53.316391,
+      "not_able_pct": 46.683609,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "LVA",
+      "warning_base_n": 303,
+      "warning_coverage_pct": 75.81407,
+      "action_base_n": 231,
+      "able_pct": 67.879128,
+      "not_able_pct": 31.387946,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "MDA",
+      "warning_base_n": 132,
+      "warning_coverage_pct": 58.035028,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "MDG",
+      "warning_base_n": 526,
+      "warning_coverage_pct": 65.077226,
+      "action_base_n": 366,
+      "able_pct": 68.235638,
+      "not_able_pct": 31.764362,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "MEX",
+      "warning_base_n": 108,
+      "warning_coverage_pct": 74.871017,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "MLI",
+      "warning_base_n": 316,
+      "warning_coverage_pct": 56.580741,
+      "action_base_n": 189,
+      "able_pct": 28.356914,
+      "not_able_pct": 70.795346,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "MNE",
+      "warning_base_n": 114,
+      "warning_coverage_pct": 74.71018,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "MOZ",
+      "warning_base_n": 520,
+      "warning_coverage_pct": 84.38089,
+      "action_base_n": 458,
+      "able_pct": 35.775656,
+      "not_able_pct": 63.376478,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "MRT",
+      "warning_base_n": 242,
+      "warning_coverage_pct": 57.226814,
+      "action_base_n": 143,
+      "able_pct": 50.149811,
+      "not_able_pct": 49.850189,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "MUS",
+      "warning_base_n": 242,
+      "warning_coverage_pct": 79.666237,
+      "action_base_n": 197,
+      "able_pct": 64.268502,
+      "not_able_pct": 34.859516,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "MWI",
+      "warning_base_n": 465,
+      "warning_coverage_pct": 80.313592,
+      "action_base_n": 387,
+      "able_pct": 47.606224,
+      "not_able_pct": 52.393776,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "MYS",
+      "warning_base_n": 148,
+      "warning_coverage_pct": 66.760961,
+      "action_base_n": 103,
+      "able_pct": 83.800529,
+      "not_able_pct": 15.653055,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "NAM",
+      "warning_base_n": 167,
+      "warning_coverage_pct": 78.041743,
+      "action_base_n": 128,
+      "able_pct": 21.137934,
+      "not_able_pct": 78.719555,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "NER",
+      "warning_base_n": 442,
+      "warning_coverage_pct": 71.390283,
+      "action_base_n": 308,
+      "able_pct": 51.727199,
+      "not_able_pct": 46.364948,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "NGA",
+      "warning_base_n": 110,
+      "warning_coverage_pct": 49.129887,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "NPL",
+      "warning_base_n": 152,
+      "warning_coverage_pct": 47.013467,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "NZL",
+      "warning_base_n": 244,
+      "warning_coverage_pct": 72.518303,
+      "action_base_n": 174,
+      "able_pct": 68.880244,
+      "not_able_pct": 30.597897,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "PAK",
+      "warning_base_n": 114,
+      "warning_coverage_pct": 44.983523,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "PER",
+      "warning_base_n": 207,
+      "warning_coverage_pct": 71.028936,
+      "action_base_n": 151,
+      "able_pct": 48.807423,
+      "not_able_pct": 51.192577,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "PHL",
+      "warning_base_n": 766,
+      "warning_coverage_pct": 91.421532,
+      "action_base_n": 695,
+      "able_pct": 77.251865,
+      "not_able_pct": 22.358465,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "PRT",
+      "warning_base_n": 129,
+      "warning_coverage_pct": 53.019464,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "PRY",
+      "warning_base_n": 231,
+      "warning_coverage_pct": 70.59831,
+      "action_base_n": 164,
+      "able_pct": 44.489784,
+      "not_able_pct": 55.510216,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "RUS",
+      "warning_base_n": 174,
+      "warning_coverage_pct": 82.56897,
+      "action_base_n": 134,
+      "able_pct": 54.79964,
+      "not_able_pct": 44.690076,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "SEN",
+      "warning_base_n": 145,
+      "warning_coverage_pct": 37.324138,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "SLE",
+      "warning_base_n": 116,
+      "warning_coverage_pct": 55.656643,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "SOM",
+      "warning_base_n": 257,
+      "warning_coverage_pct": 83.87769,
+      "action_base_n": 215,
+      "able_pct": 37.050562,
+      "not_able_pct": 62.949438,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "SVK",
+      "warning_base_n": 115,
+      "warning_coverage_pct": 76.211942,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "SVN",
+      "warning_base_n": 161,
+      "warning_coverage_pct": 65.558,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "TCD",
+      "warning_base_n": 576,
+      "warning_coverage_pct": 41.720216,
+      "action_base_n": 277,
+      "able_pct": 59.733586,
+      "not_able_pct": 40.266414,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "TGO",
+      "warning_base_n": 125,
+      "warning_coverage_pct": 34.805058,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "THA",
+      "warning_base_n": 189,
+      "warning_coverage_pct": 54.256472,
+      "action_base_n": 119,
+      "able_pct": 75.002272,
+      "not_able_pct": 24.997728,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "TUN",
+      "warning_base_n": 118,
+      "warning_coverage_pct": 30.959095,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "TUR",
+      "warning_base_n": 129,
+      "warning_coverage_pct": 25.324699,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "TWN",
+      "warning_base_n": 204,
+      "warning_coverage_pct": 88.20449,
+      "action_base_n": 178,
+      "able_pct": 72.183605,
+      "not_able_pct": 27.426568,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "UGA",
+      "warning_base_n": 283,
+      "warning_coverage_pct": 71.88134,
+      "action_base_n": 197,
+      "able_pct": 46.400507,
+      "not_able_pct": 52.225935,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "UKR",
+      "warning_base_n": 164,
+      "warning_coverage_pct": 59.815213,
+      "action_base_n": 107,
+      "able_pct": 55.552553,
+      "not_able_pct": 44.447447,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "URY",
+      "warning_base_n": 161,
+      "warning_coverage_pct": 60.1778,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "USA",
+      "warning_base_n": 215,
+      "warning_coverage_pct": 87.788641,
+      "action_base_n": 190,
+      "able_pct": 87.882154,
+      "not_able_pct": 12.117846,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "VNM",
+      "warning_base_n": 150,
+      "warning_coverage_pct": 99.701798,
+      "action_base_n": 149,
+      "able_pct": 94.527148,
+      "not_able_pct": 5.472852,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "ZAF",
+      "warning_base_n": 146,
+      "warning_coverage_pct": 57.72966,
+      "action_base_n": null,
+      "able_pct": null,
+      "not_able_pct": null,
+      "action_suppressed_below_minimum_base": true
+    },
+    {
+      "iso3": "ZMB",
+      "warning_base_n": 623,
+      "warning_coverage_pct": 82.370272,
+      "action_base_n": 529,
+      "able_pct": 34.963673,
+      "not_able_pct": 64.791428,
+      "action_suppressed_below_minimum_base": false
+    },
+    {
+      "iso3": "ZWE",
+      "warning_base_n": 493,
+      "warning_coverage_pct": 75.869464,
+      "action_base_n": 374,
+      "able_pct": 26.544528,
+      "not_able_pct": 73.455472,
+      "action_suppressed_below_minimum_base": false
+    }
+  ],
+  "country_set_git_blob_sha1": "e99584be1c41be53d4ee18fae28429356e99bc08",
+  "action_country_set_git_blob_sha1": "8b6bbbc4d8469fb1f4dc52f61fcb87dcc9bac328",
+  "thresholds": {
+    "minimum_warning_base_n": 100,
+    "countries_with_warning_estimates": 93,
+    "countries_with_action_estimates": 55,
+    "countries_with_action_suppressed": 38,
+    "countries_excluded_below_warning_base": 47
+  },
+  "limitations": [
+    "Retrospective self-report, not operational warning delivery or an observed protective-action audit.",
+    "Ability to act is conditional on warning receipt and is not a causal effect estimate.",
+    "No design-based confidence intervals or multiple-comparison adjustments were computed.",
+    "Warning country bases below n=100 are omitted; action bases below n=100 are suppressed by this NOEMA protocol.",
+    "WRP country rows alone do not make a comparable join with UNDRR MHEWS capability data.",
+    "Only aggregate estimates are stored; no respondent-level microdata or identifiers are committed."
+  ]
+}
