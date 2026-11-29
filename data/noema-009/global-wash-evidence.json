@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-009-GLOBAL-WASH-2026-11-29",
+  "study_id": "NOEMA-2026-049",
+  "as_of": "2026-11-29",
+  "sources": [
+    {
+      "id": "WHO-DRINKING-WATER-2026",
+      "title": "Drinking-water fact sheet",
+      "publisher": "World Health Organization",
+      "publication_date": "2026-11-19",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water/",
+      "source_type": "official_fact_sheet",
+      "accessed_at": "2026-11-29",
+      "license_status": "link_and_paraphrase_only",
+      "note": "Reports global safely managed service coverage, faecal contamination and drinking-water-attributable diarrhoeal mortality with distinct reference periods."
+    },
+    {
+      "id": "WHO-UNICEF-JMP-2025",
+      "title": "Progress on household drinking-water, sanitation and hygiene 2000-2024: Special focus on inequalities",
+      "publisher": "World Health Organization and UNICEF",
+      "publication_date": "2025-08-26",
+      "url": "https://www.who.int/publications/i/item/9789240115149",
+      "source_type": "official_global_report",
+      "accessed_at": "2026-11-29",
+      "license_status": "CC BY-NC-SA 3.0 IGO; no tables or raw data copied",
+      "note": "Presents 2000-2024 global, regional and inequality estimates; the report says the unserved population increased in urban areas and low-income countries since 2015."
+    },
+    {
+      "id": "UNSD-SDG6-GOAL06-2026",
+      "title": "Sustainable Development Goal 6 — Clean water and sanitation",
+      "publisher": "United Nations Statistics Division",
+      "publication_date": "2026",
+      "url": "https://unstats.un.org/sdgs/report/2026/Goal-06",
+      "source_type": "official_indicator_report",
+      "accessed_at": "2026-11-29",
+      "license_status": "link_and_paraphrase_only",
+      "note": "Reports water-quality indicator country reporting increased from 72 countries in 2017 to 124 in 2023 while data gaps persist in poorer regions; country counts are not population coverage."
+    },
+    {
+      "id": "WHO-WASH-STRATEGY-2026-2035",
+      "title": "WHO water, sanitation, hygiene and waste strategy 2026-2035",
+      "publisher": "World Health Organization",
+      "publication_date": "2026-02-20",
+      "url": "https://www.who.int/publications/i/item/B09661",
+      "source_type": "official_global_strategy",
+      "accessed_at": "2026-11-29",
+      "license_status": "link_and_paraphrase_only",
+      "note": "States at least 1.4 million preventable deaths each year from unsafe WASH combined; this is not a drinking-water-only estimate."
+    },
+    {
+      "id": "GREENWOOD-NATURE-WATER-2026",
+      "title": "Safely managed drinking water service use and child diarrhoea based on evidence from 24 countries",
+      "publisher": "Nature Water",
+      "publication_date": "2026-06-02",
+      "url": "https://doi.org/10.1038/s44221-026-00647-4",
+      "source_type": "peer_reviewed_article",
+      "accessed_at": "2026-11-29",
+      "license_status": "citation_and_short_paraphrase_only",
+      "note": "Greenwood et al.; MICS data from 24 low- and middle-income countries collected 2016-2020; reports protective associations between safely managed service use and child diarrhoea, not a Georgia estimate or causal trial."
+    },
+    {
+      "id": "GREENWOOD-SCIENCE-2024",
+      "title": "Mapping safe drinking water use in low- and middle-income countries",
+      "publisher": "Science",
+      "publication_date": "2024-08-15",
+      "url": "https://doi.org/10.1126/science.adh9578",
+      "source_type": "peer_reviewed_article",
+      "accessed_at": "2026-11-29",
+      "license_status": "citation_and_short_paraphrase_only",
+      "note": "Greenwood et al.; geospatial model for 135 low- and middle-income countries in 2020; the population and method differ from WHO's 2024 global JMP estimate."
+    }
+  ],
+  "indicators": [
+    {
+      "id": "WHO-SMDWS-COVERAGE-2024",
+      "source_id": "WHO-DRINKING-WATER-2026",
+      "indicator": "safely_managed_drinking_water_coverage",
+      "reference_period": "2024",
+      "value": 74,
+      "unit": "percent_of_global_population",
+      "population_scope": "global_population",
+      "denominator_definition": "global population; exact denominator not reproduced in this metadata record",
+      "estimate_type": "official_global_estimate",
+      "note": "Safely managed means an improved source on premises, available when needed and free from contamination."
+    },
+    {
+      "id": "WHO-WITHOUT-SMDWS-2024",
+      "source_id": "WHO-DRINKING-WATER-2026",
+      "indicator": "people_without_safely_managed_drinking_water",
+      "reference_period": "2024",
+      "value": 2.1,
+      "unit": "billion_people",
+      "population_scope": "global_population",
+      "denominator_definition": "global population",
+      "estimate_type": "official_global_estimate",
+      "note": "Includes basic, limited, unimproved and untreated surface-water service levels; category breakdowns are not interchangeable with contamination prevalence."
+    },
+    {
+      "id": "WHO-UNTREATED-SURFACE-2024",
+      "source_id": "WHO-DRINKING-WATER-2026",
+      "indicator": "people_using_untreated_surface_water",
+      "reference_period": "2024",
+      "value": 106,
+      "unit": "million_people",
+      "population_scope": "global_population",
+      "denominator_definition": "global population",
+      "estimate_type": "official_global_estimate",
+      "note": "A subset of people without safely managed services; do not add to the 2.1 billion total."
+    },
+    {
+      "id": "WHO-FECAL-SOURCE-2022",
+      "source_id": "WHO-DRINKING-WATER-2026",
+      "indicator": "people_using_faecally_contaminated_drinking_water_source",
+      "reference_period": "2022",
+      "value": 1.7,
+      "unit": "billion_people",
+      "population_scope": "global_population",
+      "denominator_definition": "global population",
+      "estimate_type": "official_global_estimate",
+      "note": "A different year and construct from safely managed service coverage in 2024."
+    },
+    {
+      "id": "WHO-WATER-DIARRHOEAL-DEATHS-ANNUAL",
+      "source_id": "WHO-DRINKING-WATER-2026",
+      "indicator": "diarrhoeal_deaths_attributed_to_microbiologically_contaminated_drinking_water",
+      "reference_period": "annual_estimate",
+      "value": 505000,
+      "unit": "deaths_per_year",
+      "population_scope": "global_population",
+      "denominator_definition": "WHO annual attribution estimate",
+      "estimate_type": "attribution_estimate",
+      "note": "Annual estimate; not a count of deaths observed in calendar year 2024."
+    },
+    {
+      "id": "WHO-WASH-DEATHS-ANNUAL",
+      "source_id": "WHO-WASH-STRATEGY-2026-2035",
+      "indicator": "preventable_deaths_attributed_to_unsafe_wash",
+      "reference_period": "annual_estimate",
+      "value": 1.4,
+      "unit": "million_deaths_per_year",
+      "population_scope": "global_population",
+      "denominator_definition": "unsafe water, sanitation and hygiene combined",
+      "estimate_type": "attribution_estimate",
+      "note": "Combined WASH burden; not drinking-water-only and not additive to the 505,000 drinking-water estimate."
+    },
+    {
+      "id": "JMP-SMDWS-GAIN-2015-2024",
+      "source_id": "WHO-UNICEF-JMP-2025",
+      "indicator": "people_gaining_safely_managed_drinking_water",
+      "reference_period": "2015-2024",
+      "value": 961,
+      "unit": "million_people",
+      "population_scope": "global_population",
+      "denominator_definition": "population gaining access between 2015 and 2024",
+      "estimate_type": "official_global_estimate",
+      "note": "Publisher reports global safely managed coverage rose from 68% to 74% over the period."
+    },
+    {
+      "id": "JMP-RURAL-COVERAGE-2015-2024",
+      "source_id": "WHO-UNICEF-JMP-2025",
+      "indicator": "rural_safely_managed_drinking_water_coverage",
+      "reference_period": "2015-2024",
+      "value": 50,
+      "value_end": 60,
+      "unit": "percent_of_rural_population",
+      "population_scope": "rural_population",
+      "denominator_definition": "rural population in each reference year",
+      "estimate_type": "official_global_estimate",
+      "note": "Rural coverage rose from 50% to 60%."
+    },
+    {
+      "id": "JMP-URBAN-COVERAGE-2015-2024",
+      "source_id": "WHO-UNICEF-JMP-2025",
+      "indicator": "urban_safely_managed_drinking_water_coverage",
+      "reference_period": "2015-2024",
+      "value": 83,
+      "value_end": 83,
+      "unit": "percent_of_urban_population",
+      "population_scope": "urban_population",
+      "denominator_definition": "urban population in each reference year",
+      "estimate_type": "official_global_estimate",
+      "note": "Urban coverage remained at 83%; the report also says the number of people without safely managed services increased in urban areas and low-income countries."
+    },
+    {
+      "id": "UNSD-WATER-QUALITY-REPORTING-2017-2023",
+      "source_id": "UNSD-SDG6-GOAL06-2026",
+      "indicator": "countries_reporting_water_quality_indicator_6_3_2",
+      "reference_period": "2017-2023",
+      "value": 72,
+      "value_end": 124,
+      "unit": "countries",
+      "population_scope": "countries_reporting_indicator_6_3_2",
+      "denominator_definition": "countries reporting SDG indicator 6.3.2",
+      "estimate_type": "administrative_reporting_count",
+      "note": "Country reporting count, not the share of people with safe water and not proof that monitoring results triggered remediation."
+    },
+    {
+      "id": "NATURE-WATER-SMDWS-CHILD-DIARRHOEA-2026",
+      "source_id": "GREENWOOD-NATURE-WATER-2026",
+      "indicator": "relative_risk_child_diarrhoea_smdws_vs_non_smdws",
+      "reference_period": "2016-2020_surveys",
+      "value": 0.9,
+      "unit": "relative_risk",
+      "population_scope": "children_under_5_in_24_LMICs",
+      "denominator_definition": "multiple-indicator-cluster-survey observations in 24 low- and middle-income countries",
+      "estimate_type": "peer_reviewed_association",
+      "note": "Reported RR 0.90 (95% CI 0.83-0.98); observational association, not a causal effect estimate for Georgia.",
+      "uncertainty": {
+        "lower": 0.83,
+        "upper": 0.98
+      }
+    },
+    {
+      "id": "SCIENCE-LMIC-SMDWS-2020",
+      "source_id": "GREENWOOD-SCIENCE-2024",
+      "indicator": "estimated_safely_managed_drinking_water_share",
+      "reference_period": "2020",
+      "value": 33.3,
+      "unit": "approx_percent_of_population_in_135_LMICs",
+      "population_scope": "population_in_135_low_and_middle_income_countries",
+      "denominator_definition": "modelled population in 135 LMICs",
+      "estimate_type": "geospatial_model",
+      "note": "Paper reports approximately one in three; this is not comparable with WHO's 74% global 2024 estimate because population, year and method differ."
+    }
+  ],
+  "comparability_decisions": [
+    {
+      "left_indicator_id": "WHO-SMDWS-COVERAGE-2024",
+      "right_indicator_id": "SCIENCE-LMIC-SMDWS-2020",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "Different reference years (2024 vs 2020).",
+        "Different populations (global vs 135 LMICs).",
+        "Different estimation approaches (JMP national estimates vs geospatial model)."
+      ]
+    },
+    {
+      "left_indicator_id": "WHO-WITHOUT-SMDWS-2024",
+      "right_indicator_id": "WHO-FECAL-SOURCE-2022",
+      "status": "NOT_ADDITIVE",
+      "reasons": [
+        "Different reference years (2024 vs 2022).",
+        "Service-level classification and faecal contamination are different constructs.",
+        "The 106 million untreated-surface-water group is already within the 2.1 billion total and must not be added to it."
+      ]
+    },
+    {
+      "left_indicator_id": "WHO-WATER-DIARRHOEAL-DEATHS-ANNUAL",
+      "right_indicator_id": "WHO-WASH-DEATHS-ANNUAL",
+      "status": "NOT_ADDITIVE",
+      "reasons": [
+        "The 505,000 estimate is drinking-water and microbiological contamination specific.",
+        "The 1.4 million estimate covers unsafe water, sanitation and hygiene combined.",
+        "The estimates have overlapping causal pathways and must not be summed."
+      ]
+    },
+    {
+      "left_indicator_id": "UNSD-WATER-QUALITY-REPORTING-2017-2023",
+      "right_indicator_id": "WHO-SMDWS-COVERAGE-2024",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "One measure counts countries reporting an indicator; the other is a population coverage estimate.",
+        "Reporting availability does not establish monitoring quality, timeliness or corrective action."
+      ]
+    }
+  ],
+  "interpretation_limits": [
+    "WHO safely managed service coverage (2024), faecally contaminated source use (2022) and annual diarrhoeal mortality are different indicators and must not be added or treated as the same denominator.",
+    "The 1.4 million annual deaths figure covers unsafe water, sanitation and hygiene combined; it is not a drinking-water-only estimate and is not additive to the 505,000 estimate.",
+    "The 106 million untreated-surface-water population is a subset of people without safely managed drinking-water services and must not be added to the 2.1 billion total.",
+    "The peer-reviewed 24-country association and the 135-LMIC geospatial estimate are not Georgia estimates and are not directly comparable with the WHO global 2024 estimate.",
+    "The UN indicator 6.3.2 country reporting count does not measure population coverage, monitoring quality, remediation, or safe water delivery.",
+    "No Georgia-specific prevalence, exposure, mortality, utility performance or causal effect is inferred.",
+    "No household microdata, exact locations, private utility records or raw laboratory results are included."
+  ],
+  "privacy": {
+    "raw_microdata_included": false,
+    "personal_data_included": false,
+    "household_identifiers_included": false,
+    "exact_site_coordinates_included": false,
+    "private_operational_data_included": false
+  },
+  "no_georgia_specific_inference": true,
+  "causal_inference_permitted": false,
+  "cross_indicator_aggregation_permitted": false
+}
