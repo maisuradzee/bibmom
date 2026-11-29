@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "nfa-2025-monitoring-violations-source-lead",
+  "source": {
+    "publisher": "National Food Agency of Georgia",
+    "page_title": "2025 წელს გამოვლენილი დარღვევები",
+    "page_url": "https://nfa.gov.ge/Ge/IdentifiedViolations/1713",
+    "publication_date": "2026-01-08",
+    "accessed_date": "2026-11-29",
+    "evidence_type": "official_primary_page",
+    "claims": {
+      "inspections_total": 21874,
+      "planned_inspections": 9241,
+      "unplanned_inspections": 1833,
+      "recognition_checks": 279,
+      "business_operators_checked": 10521,
+      "critical_nonconformity_business_operators": 554
+    },
+    "scope_note": "These are Food Department state-control counts. The 554 figure counts business operators with critical nonconformities; it is not a count of water samples or drinking-water failures."
+  },
+  "linked_workbook": {
+    "title": "2025 monitoring violations identified in food/drinking-water samples",
+    "url": "https://nfa.gov.ge/Ge/Files/Download/8918",
+    "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "payload_status": "not_retrieved",
+    "retrieval_observation": "The official NFA page links this XLSX. The web reader rejected the binary MIME type, and the container runtime could not resolve the host DNS. No file bytes were downloaded or inspected.",
+    "sha256": null,
+    "reuse_license": "not_stated_on_source_page",
+    "privacy_review": "pending"
+  },
+  "analysis_constraints": [
+    "Do not treat the 554 critical-nonconformity business operators as water samples, drinking-water failures, or a water-quality prevalence numerator.",
+    "Do not calculate a rate or denominator until the workbook payload, data dictionary, sample frame, and QA/QC context are inspected.",
+    "Keep food and drinking-water matrices separate, and keep sample, test, analyte, and operator denominators distinct.",
+    "Do not publish the raw workbook or row-level business/sample records until reuse terms and privacy risks are reviewed."
+  ]
+}
