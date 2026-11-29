@@ -22,9 +22,10 @@ def derive_assessment(snapshot: dict) -> dict:
     notice_types = set(notice["data_may_be_used"])
     ios_declares_none = apple["developer_privacy_declaration"] == "data_not_collected"
     notice_mentions_processing = bool(notice_types)
+    explicitly_named_device_identifiers = {"device_id", "device_identifier", "device_or_other_ids"}
     android_device_id_not_named = (
         "device_or_other_ids" in android_types
-        and not any("device" in item or "identifier" in item for item in notice_types)
+        and not bool(explicitly_named_device_identifiers.intersection(notice_types))
     )
     android_encryption_not_specified = (
         android["declared_data_encrypted"] is False
