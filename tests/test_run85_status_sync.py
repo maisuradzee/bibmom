@@ -35,6 +35,7 @@ class Run85StatusSyncTests(unittest.TestCase):
     def test_run85_sha_and_exact_head_checks_are_recorded(self):
         for document in (self.audit, self.readme, self.project_status):
             self.assertIn("70be78de875a5330224eb82d1bfbc1630ea9f616", document)
+        self.assertIn("d5ab79246084692a1cfeaa32e112d521618ccb19", document)
         self.assertIn("a0a1f2e0bcd5586f8d6958158719cd59741f78a2", self.audit)
         self.assertIn("46244421699", self.audit)
         self.assertIn("46244421737", self.audit)
@@ -62,6 +63,8 @@ class Run85StatusSyncTests(unittest.TestCase):
         self.assertIn("main has 135 commits not present in pr #358", detail)
         self.assertIn("pr #358 has 6 commits not present in main", detail)
         self.assertIn("39 open prs after pr #407 merged", detail)
+        self.assertIn("latest main is d5ab79246084692a1cfeaa32e112d521618ccb19", detail)
+        self.assertIn("main has 142 commits not present in pr #358", detail)
         self.assertIn("post-merge limitation", self.audit.casefold())
         self.assertIn("pages is not marked updated", self.audit.casefold())
 
