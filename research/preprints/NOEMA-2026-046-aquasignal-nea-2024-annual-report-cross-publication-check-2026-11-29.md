@@ -53,7 +53,7 @@ The official NEA 2024 Annual Report reports 72 groundwater monitoring points and
 
 The category sum equals the reported total, but the report does not establish whether the categories are mutually exclusive or whether each count represents a unique physical sample. The existing 72 versus 66 wells + 8 springs discrepancy remains unresolved because the annual report does not reconcile those component definitions.
 
-The 42 nitrate field-study points are a study-frame count, not a confirmed-positive numerator. The two automatic stations are additions, not a network total. Surface-water and Black Sea counts remain separate from groundwater.
+The 42 nitrate field-study points are a study-frame count, not a confirmed-positive numerator. The two automatic stations are additions, not a network total. Surface-water and Black Sea counts remain separate from groundwater. The NEA annual report's 2024 surface-water count (237 points / 2,168 samples) differs from the UNECE/WHO submission's 331 points on 137 water bodies; point versus water-body definitions and reporting frames are not reconciled, so no trend or direct comparison is inferred.
 
 ## კონკურენტი ახსნები და შეზღუდვები
 
