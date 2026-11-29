@@ -206,3 +206,23 @@ class GeorgiaFP068EvidenceTests(unittest.TestCase):
                 for component in self.data["components"]
             )
         )
+
+
+    def test_fp068_timeline_difference_is_preserved_as_unresolved(self):
+        component = next(
+            item for item in self.data["components"]
+            if item["component_id"] == "project_timeline_status"
+        )
+        measures = {item["name"]: item["value"] for item in component["measures"]}
+        self.assertEqual(measures["gcf_project_status"], "under_implementation")
+        self.assertEqual(measures["gcf_estimated_completion_date"], "2027-04-12")
+        self.assertEqual(measures["undp_adaptation_project_dates"], "2018-2025")
+        self.assertEqual(
+            measures["cross_source_relation"], "unresolved_difference"
+        )
+        self.assertEqual(
+            component["status"], "cross_source_timeline_mismatch_unresolved"
+        )
+        self.assertTrue(
+            any("Do not infer" in item for item in component["limitations"])
+        )
