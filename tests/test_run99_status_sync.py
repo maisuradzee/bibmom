@@ -12,22 +12,27 @@ class Run99StatusSyncTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run101 — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run102 — 2026-11-30"))
         for text in (readme, status):
-            self.assertIn("e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5", text)
-            self.assertIn("d9a7603968c59cb4c98274527bc5ea9ab93de47d", text)
-            self.assertIn("0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7", text)
-            self.assertIn("64ad2bdcfeb9dc07ca92a2822a8023f6bdb3b949", text)
-            self.assertIn("2578c01a7faf308b163583ad41fb297616cfb491", text)
-            self.assertIn("# NOEMA Run99", text)
-        self.assertIn("14 ahead / 275 behind", status)
+            self.assertIn("Run102", text)
+            self.assertIn("NOEMA-2026-068", text)
+            self.assertIn("NOEMA-2026-069", text)
+        audit = (ROOT / "docs/run-audits/2026-11-29-run-99.md").read_text(encoding="utf-8")
+        for sha in (
+            "e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5",
+            "d9a7603968c59cb4c98274527bc5ea9ab93de47d",
+            "0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7",
+            "64ad2bdcfeb9dc07ca92a2822a8023f6bdb3b949",
+            "2578c01a7faf308b163583ad41fb297616cfb491",
+        ):
+            self.assertIn(sha, audit)
 
     def test_five_stream_portfolio_and_catalogue_are_preserved(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
-        self.assertIn("14 ahead / 275 behind", infra["status_detail"])
+        self.assertIn("14 ahead / 371 behind", infra["status_detail"])\n        self.assertIn("protected=false", infra["status_detail"])
         self.assertIn("mergeable=false", infra["status_detail"])
         self.assertEqual({x["id"] for x in portfolio["streams"]}, {
             "NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
@@ -36,7 +41,7 @@ class Run99StatusSyncTests(unittest.TestCase):
         by_id = {x["id"]: x for x in catalogue["research"]}
         self.assertEqual(by_id["NOEMA-2026-065"]["status"], "preliminary")
         self.assertEqual(len(by_id), 59)
-        self.assertIn("NOEMA-2026-067", by_id)
+        self.assertIn("NOEMA-2026-067", by_id)\n        self.assertEqual(by_id["NOEMA-2026-067"]["version"], "1.1")\n        self.assertIn("NOEMA-2026-068", by_id)\n        self.assertIn("NOEMA-2026-069", by_id)
         self.assertEqual(by_id["NOEMA-2026-067"]["status"], "preliminary")
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 

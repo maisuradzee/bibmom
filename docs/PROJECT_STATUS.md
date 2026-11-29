@@ -1,3 +1,49 @@
+## Run102 — 2026-11-30
+
+**Main at status-sync start:** e8ba867d7c6309d87c547cb92730b0f23af286f3.
+**Merged research PRs:** #478 (AquaSignal denominator crosswalk), #480 (NOEMA-005 provenance hardening), #481 (Georgia JMP service ladder). PR #479 was superseded and closed; no merge.
+**Portfolio:** five active streams; 59 Preliminary / 0 Published.
+
+### AquaSignal — NOEMA-2026-068
+- 2024 government summary: 72 assessed points; 66 wells; 8 springs; 394 laboratory samples; 42 nitrate-risk field-study points.
+- 2025 MEPA Annual Report: 72 existing network stations plus two new automatic stations; 681 groundwater samples from 74 water points; nitrate primary data from 50 points.
+- Arithmetic equality does not establish entity identity. No cross-year growth rate, unique-site delta or positive nitrate-detection count is inferred.
+- The government summary itself says Georgia was not a Party to the Protocol; UNECE's MOP7 status note records signature without ratification. This is a government submission, not formal Party compliance reporting.
+- NEA's 2026-11-26 notice says the 2021–2025 groundwater report and nitrate methodology were prepared, but the linked RAR bytes were not retrieved. No archive hash or internal contents are claimed.
+- Decree No.447/2026 sets 2026-12-01 as the deadline for NEA to submit the annual monitoring plan for approval. As of 2026-11-30 the deadline is upcoming; no non-submission or breach finding is made.
+
+### NOEMA-005 — NOEMA-2026-067 v1.1
+- Independently re-read Run52/Run58/Run89 frozen summaries: 2,304 measured runs; Neumaier state 576/576 exact; scalar Neumaier 504/576; worker-local fsum 504/576; naive scalar 0/576.
+- Neumaier-state process-CPU/wall >1.05: 211/288 free-threaded samples and 0/288 GIL-enabled samples. This is CPU-time accumulation, not useful wall-time speedup.
+- Source Git blob SHA-1: Run52 0212eaaed8cd98bb5fb06073730a3304efb4b5fd; Run58 34e7ed5ed8bf5e0f3aaa310a7ed81ba69bb224a7; Run89 df53cc94bea423196453b04ae0c3f783599209eb.
+- No new benchmark execution, physical-host experiment or bare-metal replication occurred in Run102.
+
+### NOEMA-009 — NOEMA-2026-069
+- WHO/UNICEF JMP 2025, Georgia 2024: safely managed drinking water 41% rural / 89% urban / 71% total; at-least-basic 94% / >99% / 97%.
+- Free-from-contamination is the minimum of the three published drinking-water components for rural, urban and total estimates. This is a binding modelled component, not a contaminant-specific diagnosis.
+- At-least-basic minus safely-managed drinking-water gaps: 53 percentage points rural, >10 urban and 26 total. Safely managed sanitation: 50% / 71% / 63%. These are rounded national service estimates, not local utility performance, contamination prevalence or health outcomes.
+
+### Current portfolio
+| Stream | Status | Next evidence required |
+|---|---|---|
+| AquaSignal / NOEMA-2026-006 | Data blocked | NEA RAR bytes, SHA-256/reuse terms, versioned station–point–sample crosswalk; verify 2027 plan submission after 1 December |
+| NOEMA-2026-005 | Active | Independent physical ARM64 and x86-64; binned/superaccumulator; affinity, NUMA, RSS and hardware counters |
+| NOEMA-2026-007 | Data blocked | Approved 11-basin plans and privacy-approved warning issue/receipt/comprehension/protective-action/outcome aggregates |
+| NOEMA-INFRA-001 | Owner blocked | Owner-authorized Main protection read-back, independent PR #429 review and clean-host restore |
+| NOEMA-2026-009 | Active | Pinned JMP export/uncertainty and compatible subnational water-quality/utility denominators; preserve GLAAS work |
+
+### INFRA-001 — current read-back
+- Main SHA: e8ba867d7c6309d87c547cb92730b0f23af286f3; branch metadata protected=false.
+- Rulesets collection empty; detailed classic protection endpoint returned HTTP 403 to the connected integration.
+- PR #429 head 0b2116c3c6109b398ac5ee450e8ae32dd79c5039; merge base 50aac5e905fcf09b13c433acd82824d56c5d9231; 14 ahead / 371 behind; diverged; mergeable=false; zero submitted reviews.
+- No protection setting changed; PR #429 not rebased or merged; no restore certification.
+
+### Validation and next priorities
+- PR #478 Quality CI #46308370056 and WRP #46308370053 passed. PR #480 Quality CI #46308511847 and WRP #46308511940 passed. PR #481 Quality CI #46308990399 and WRP #46308990423 passed.
+- Status-sync PR #482 must pass exact-head Quality CI, frozen reproduction, schema validation, site build and publication-boundary checks before merge. Pages is current only after successful post-merge deployment.
+- No private data, raw sample rows, well-owner identifiers, exact vulnerable coordinates, secrets or private backups were added. No new Supabase project or other project's database was used.
+- Next: verify the 2027 plan after 1 December; obtain the NEA archive and data dictionary; obtain a pinned JMP export; secure approved basin warning outcomes; provision independent physical CPU hosts; have the owner enable and verify Main protection.
+
 ## Run101 — 2026-11-30
 
 **AquaSignal / NOEMA-2026-006**

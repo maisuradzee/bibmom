@@ -1,5 +1,24 @@
 ## Latest research run — 2026-11-30
 
+**Run102** completed three substantive research/engineering cycles and a fresh governance read-back:
+
+- **AquaSignal / NOEMA-2026-068:** reconciles 2024 government-summary groundwater counts with the 2025 MEPA Annual Report while keeping assessed points, wells, springs, network stations, automatic stations, laboratory water points, sample totals, analysis categories and nitrate fieldwork points separate. No cross-year growth rate or unique-site delta is inferred. The 2021–2025 NEA RAR remains linked but its bytes were not retrieved.
+- **NOEMA-005 / NOEMA-2026-067 v1.1:** independently re-read Run52/Run58/Run89 frozen summaries (2,304 measurements), pinned exact Git blob SHA-1 values and added fail-closed checks for four runner/runtime cells and per-cell/aggregate accounting. This is not a new benchmark execution and does not establish wall-time speedup.
+- **NOEMA-009 / NOEMA-2026-069:** WHO/UNICEF JMP 2025 reports Georgia 2024 safely managed drinking-water coverage of 41% rural, 89% urban and 71% total, versus at-least-basic coverage of 94%, >99% and 97%. The free-from-contamination component is the minimum in all three estimates. These are rounded service estimates, not contamination prevalence or health outcomes.
+- **INFRA-001:** Main branch metadata still reports protected=false; rulesets are empty; detailed protection endpoint returned HTTP 403 to the connected integration. PR #429 is 14 ahead / 371 behind, diverged and unmergeable, with zero submitted reviews.
+
+**Merged research PRs:** [#478](https://github.com/maisuradzee/bibmom/pull/478), [#480](https://github.com/maisuradzee/bibmom/pull/480), [#481](https://github.com/maisuradzee/bibmom/pull/481). PR #479 was closed as superseded by the rebased #480; it was not merged.
+
+**Portfolio:** five active streams; 59 Preliminary / 0 Published. No new stream was added.
+
+**Main before this status-sync PR:** e8ba867d7c6309d87c547cb92730b0f23af286f3. This PR is based on that exact Main. The final Pages state is considered current only after the post-merge deployment workflow succeeds.
+
+Full audit: [Run102](docs/run-audits/2026-11-30-run-102.md).
+Research: [NOEMA-2026-068](research/preprints/NOEMA-2026-068-georgia-groundwater-monitoring-denominator-crosswalk-2026-11-30.md), [NOEMA-2026-067 v1.1](research/preprints/NOEMA-2026-067-noema005-arm64-cross-run-reproducibility-2026-11-30.md), [NOEMA-2026-069](research/preprints/NOEMA-2026-069-georgia-jmp-2024-service-ladder-2026-11-30.md).
+Live portal: [NOEMA Research Portal](https://maisuradzee.github.io/bibmom/).
+
+## Run101 archive — 2026-11-30
+
 - AquaSignal: the UN Treaty Collection confirms Georgia signed the Protocol on Water and Health on 1999-06-17, with no ratification/accession recorded as of 2026-10-19. The 2025 “6th cycle” report is a non-Party government summary, not formal Party compliance.
 - Groundwater counts remain fail-closed: 72 reported points versus 66 wells + 8 springs (74 if disjoint) remains unresolved; 42 nitrate-risk fieldwork points are not confirmed positive detections.
 - Decree 424 was cross-checked against NEA's household-well notice. The distinction between household wells (ჭები) and drilled boreholes (ჭაბურღილები) is retained; mechanically drilled domestic boreholes over 20 m need agency clarification.
