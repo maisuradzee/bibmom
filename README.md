@@ -8,7 +8,7 @@
 - **NOEMA-007:** no new field data this run; MHEWS Appendix C and a privacy-reviewed Georgian warning-to-action pilot remain next.
 - **INFRA-001:** latest read showed Main `protected=false`, 0 rulesets; PR #358 remains Draft (6 commits ahead, 178 behind). Issue #362 received Run88 owner-action update.
 - **Exact-head CI:** PR #415 [#46251242429](https://github.com/maisuradzee/bibmom/actions/runs/46251242429) passed 1,273 tests (1 MPFR skip). PR #417 [#46251786356](https://github.com/maisuradzee/bibmom/actions/runs/46251786356) passed 1,281 tests (1 MPFR skip); WRP cross-format reproduction [#46251786359](https://github.com/maisuradzee/bibmom/actions/runs/46251786359) succeeded.
-- Full audit: [Run88](docs/run-audits/2026-11-29-run-88.md). Post-merge Main and Pages status is recorded in the audit only after the corresponding jobs complete.
+- Full audit: [Run88](docs/run-audits/2026-11-29-run-88.md). Post-merge Main Quality CI [#46251863448](https://github.com/maisuradzee/bibmom/actions/runs/46251863448) passed 1,281 tests (1 MPFR skip); WRP cross-format reproduction [#46251863447](https://github.com/maisuradzee/bibmom/actions/runs/46251863447) and GitHub Pages deployment [#46251863423](https://github.com/maisuradzee/bibmom/actions/runs/46251863423) succeeded.
 
 ## NOEMA Run86 — groundwater evidence and accessible warning-to-action (2026-11-29)
 
