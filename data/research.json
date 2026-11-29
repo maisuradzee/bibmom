@@ -3974,6 +3974,77 @@
         "No population-level exposure, health outcome, causal effect, country ranking or composite WASH score is estimated."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-050-glaas-2025-monitoring-to-action-readiness-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-054",
+      "title": "AquaSignal — Georgia water-monitoring statutory implementation and coverage gaps",
+      "date": "2026-11-29",
+      "category": "water safety / regulatory implementation and public-data governance",
+      "summary": "Primary-source crosswalk of Georgia's 2026 water-monitoring implementing acts and Article 37 obligations. Decree 447 requires NEA to submit the annual State Water Monitoring Plan by 1 December; the 2026-12-01 submission/approval is not yet verified as of 2026-11-29. Decree 424's new-well registry covers only freshwater drinking-water boreholes deeper than 20m drilled after 2026-09-01, excludes legacy wells and allows a no-sample declaration. Article 37 sets future 2027-09-01 drinking-water, nitrate-vulnerable-zone, methodology and wastewater deliverables. No compliance or potability conclusion is made.",
+      "file": "research/preprints/NOEMA-2026-054-georgia-water-monitoring-legal-implementation-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Water Resources Management Law — consolidated version",
+          "authors": [
+            "Legislative Herald of Georgia (Matsne)"
+          ],
+          "citation": "Water Resources Management Law — consolidated version. Legislative Herald of Georgia (Matsne). 2026-09-16 consolidated update. Accessed 2026-11-29.",
+          "url": "https://new.matsne.gov.ge/ka/document/view/5846594",
+          "type": "primary_legislation",
+          "publication_date": "2026-09-16 consolidated update",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Approval of the Rule for Planning and Implementing Water Resources Monitoring",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Approval of the Rule for Planning and Implementing Water Resources Monitoring. Government of Georgia. 2026-09-15. Accessed 2026-11-29.",
+          "url": "https://www.matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary_implementing_act",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Approval of the Procedure for State Accounting of Water Use",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia"
+          ],
+          "citation": "Approval of the Procedure for State Accounting of Water Use. Ministry of Environmental Protection and Agriculture of Georgia. 2026-07-28. Accessed 2026-11-29.",
+          "url": "https://matsne.gov.ge/ka/document/view/6951340",
+          "type": "primary_implementing_act",
+          "publication_date": "2026-07-28",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Approval of the Rule for Registration of Boreholes for Extraction of Fresh Drinking Groundwater",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Approval of the Rule for Registration of Boreholes for Extraction of Fresh Drinking Groundwater. Government of Georgia. 2026-08-31. Accessed 2026-11-29.",
+          "url": "https://www.matsne.gov.ge/ka/document/view/6991245",
+          "type": "primary_implementing_act",
+          "publication_date": "2026-08-31",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "primary-source legal crosswalk and deterministic regulatory-milestone validation",
+        "method": "Read the consolidated Water Resources Management Law and three official implementing acts; map authority, legal basis, effective date, deadline, scope and required verification evidence. Validate status against explicit as-of date 2026-11-29. Do not infer non-compliance from missing public evidence.",
+        "implementation": "data/noema-006/georgia-water-regulatory-milestones-2026-11-29.json; noema_core/regulatory_milestones.py; tests/test_aquasignal_regulatory_milestones.py",
+        "evidence_status": "FACT for published acts and statutory deadlines; REPRODUCED RESULT for deterministic status validation; INFERENCE for legacy-well and implementation gaps; HYPOTHESIS for improved monitoring integration; UNTESTED IDEA for a public regulatory-to-evidence dashboard."
+      },
+      "limitations": [
+        "The NEA annual monitoring plan due 2026-12-01 and ministerial approval were not verified as of 2026-11-29; no non-submission finding is made.",
+        "The monitoring decree's existence does not prove station coverage, sampling completion, lab results or public data availability.",
+        "The new well registry excludes wells drilled before 2026-09-01 and does not apply to mineral, thermal or medicinal waters.",
+        "The borehole passport can record that no sample was taken; registry presence is not a potability certificate.",
+        "The borehole passport includes personal identifiers, contact details, cadastral information and precise coordinates; no such data are stored in the public repository.",
+        "Article 37's 2027-09-01 obligations are future deadlines; no compliance/non-compliance conclusion is made.",
+        "The State water-use accounting order's annex and live register were not inspected."
+      ]
     }
   ]
 }
