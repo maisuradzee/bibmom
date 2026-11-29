@@ -21,7 +21,7 @@ class Run103StatusSyncTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run104 — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run105 — 2026-11-30"))
         self.assertIn("[#483]", readme)
         self.assertIn("[#484]", readme)
         self.assertIn("Run103", status)
