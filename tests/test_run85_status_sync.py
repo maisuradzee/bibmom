@@ -63,7 +63,7 @@ class Run85StatusSyncTests(unittest.TestCase):
         self.assertIn("main has 135 commits not present in pr #358", detail)
         self.assertIn("pr #358 has 6 commits not present in main", detail)
         self.assertIn("39 open prs after pr #407 merged", detail)
-        self.assertIn("latest main is d5ab79246084692a1cfeaa32e112d521618ccb19", detail)
+        self.assertIn("final main is d5ab79246084692a1cfeaa32e112d521618ccb19", detail)
         self.assertIn("main has 142 commits not present in pr #358", detail)
         self.assertIn("post-merge limitation", self.audit.casefold())
         self.assertIn("pages is not marked updated", self.audit.casefold())
