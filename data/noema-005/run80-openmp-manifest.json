@@ -1,0 +1,17 @@
+{
+  "experiment_id": "NOEMA-2026-005-RUN80-OPENMP-CANCELLATION-001",
+  "raw_report": "run80-openmp-raw.json",
+  "raw_report_sha256": "b1533b491fe394cf39b79ecaf475ec886384a99a1a94b7ce1627cf65270caf14",
+  "compressed_artifact": "run80-openmp-raw.json.gz",
+  "compressed_artifact_sha256": "223206ec9143ee030fb63990ada74e973ac117de3ddc43e8b7fd273ce6f01870",
+  "input_sha256": {
+    "grouped": "9b432668c57d94c0d2a3db41ed0beb0dbf173395dabd3019ce03a8652bbbd927",
+    "interleaved": "403c4370dbf41581f2df40a202cdac59e0cd10763fed94d4367cf32459e9e64c"
+  },
+  "rows_including_warmups": 144,
+  "measured_rows": 120,
+  "measured_exact_matches": 65,
+  "warmup_rows": 24,
+  "warmup_exact_matches": 13,
+  "actual_worker_counts": [1, 2, 4, 8]
+}
