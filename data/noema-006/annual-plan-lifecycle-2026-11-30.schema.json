@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal annual water-monitoring-plan lifecycle evidence — snapshot 2026-11-30",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "as_of",
+    "due_date",
+    "public_release_deadline",
+    "legal_compliance_conclusion",
+    "milestones",
+    "source",
+    "interpretation_limits",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "opaque-plan-2027"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "const": "2026-11-30"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "const": "2026-12-01"
+    },
+    "public_release_deadline": {
+      "type": "null"
+    },
+    "legal_compliance_conclusion": {
+      "const": "not_assessed"
+    },
+    "milestones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "submission",
+        "ministerial_approval",
+        "public_release",
+        "implementation",
+        "monitoring_data_access"
+      ],
+      "properties": {
+        "submission": {
+          "$ref": "#/$defs/milestone"
+        },
+        "ministerial_approval": {
+          "$ref": "#/$defs/milestone"
+        },
+        "public_release": {
+          "$ref": "#/$defs/milestone"
+        },
+        "implementation": {
+          "$ref": "#/$defs/milestone"
+        },
+        "monitoring_data_access": {
+          "$ref": "#/$defs/milestone"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "instrument",
+        "articles",
+        "url",
+        "accessed_at",
+        "annex_url",
+        "annex_payload_status",
+        "annex_byte_length_reported",
+        "annex_mime_type_reported",
+        "annex_sha256"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "Legislative Herald of Georgia"
+        },
+        "instrument": {
+          "const": "Government Decree No.447/2026"
+        },
+        "articles": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "url": {
+          "const": "https://matsne.gov.ge/ka/document/view/7000572"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date",
+          "const": "2026-11-30"
+        },
+        "annex_url": {
+          "const": "https://matsne.gov.ge/ka/document/download/7000572/0/1"
+        },
+        "annex_payload_status": {
+          "const": "not_retrieved"
+        },
+        "annex_byte_length_reported": {
+          "const": 46049
+        },
+        "annex_mime_type_reported": {
+          "const": "application/msword"
+        },
+        "annex_sha256": {
+          "type": "null"
+        }
+      }
+    },
+    "interpretation_limits": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "exact_site_coordinates_included",
+        "raw_sample_records_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "exact_site_coordinates_included": {
+          "const": false
+        },
+        "raw_sample_records_included": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "milestone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "event_date",
+        "evidence_ref",
+        "source_sha256",
+        "authority_name"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_verified",
+            "reported",
+            "document_reviewed",
+            "authority_confirmed"
+          ]
+        },
+        "event_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^opaque-[A-Za-z0-9_-]{3,56}$"
+        },
+        "source_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "authority_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "event_date": {
+                "type": "null"
+              },
+              "evidence_ref": {
+                "type": "null"
+              },
+              "source_sha256": {
+                "type": "null"
+              },
+              "authority_name": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "reported",
+                  "document_reviewed",
+                  "authority_confirmed"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "event_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "evidence_ref": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "document_reviewed",
+                  "authority_confirmed"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_sha256": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "authority_confirmed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "authority_name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
