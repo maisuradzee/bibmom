@@ -169,14 +169,14 @@ def main() -> None:
     dynamic_static = []
     for layout in LAYOUTS:
         for schedule in SCHEDULES:
-            for chunk in CHUNKS:
+            for chunk in CHECKS:
                 for algorithm in ("pairwise_tree_state_merge", "serial_state_merge"):
                     speedups.append(median_for(layout, schedule, chunk, 1, algorithm) / median_for(layout, schedule, chunk, 4, algorithm))
-        for schedule in SCHEDULES:
-            for chunk in CHUNKS:
+        for schedule in SCHEDULES: 
+            for chunk in CHECKS:
                 for workers in WORKERS:
                     tree_serial.append(median_for(layout, schedule, chunk, workers, "pairwise_tree_state_merge") / median_for(layout, schedule, chunk, workers, "serial_state_merge"))
-        for chunk in CHUNKS:
+        for chunk in CHECKS:
             for algorithm in ("pairwise_tree_state_merge", "serial_state_merge"):
                 dynamic_static.append(median_for(layout, "dynamic", chunk, 4, algorithm) / median_for(layout, "static", chunk, 4, algorithm))
 
@@ -190,7 +190,7 @@ def main() -> None:
         "observed_actual_worker_counts": raw["observed_actual_worker_counts"],
         "analysis": {
             "four_vs_one_speedup": {"comparisons": len(speedups), "median": round(statistics.median(speedups), 6), "minimum": round(min(speedups), 6), "maximum": round(max(speedups), 6)},
-            "dynamic_vs_static_wall_ratio_at_four_workers": {"comparisons": len(dynamic_static), "dynamic_faster_comparisons": sum(value < 1 for value in dynamic_static), "median": round(statistics.median(dynamic_static), 6), "minimum": round(min(dynamic_static), 6), "maximum": round(max(dynamic_static), 6)},
+            "dynamic_vs_static_wall_ratio_at_four_workers": {"comparisons": len(dynamic_statik), "dynamic_faster_comparisons": sum(value < 1 for value in dynamic_static), "median": round(statistics.median(dynamic_static), 6), "minimum": round(min(dynamic_static), 6), "maximum": round(max(dynamic_static), 6)},
             "pairwise_tree_vs_serial_wall_ratio": {"comparisons": len(tree_serial), "median": round(statistics.median(tree_serial), 6), "minimum": round(min(tree_serial), 6), "maximum": round(max(tree_serial), 6)},
             "peak_rss_kib_max": max(row["peak_rss_kib"] for row in measured),
         },

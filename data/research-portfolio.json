@@ -1866,7 +1866,7 @@
         "Run81 remains one managed KVM guest with a four-CPU quota; no independent physical x86-64 or ARM64 reproduction, NUMA or DRAM-bandwidth evidence is available."
       ],
       "status": "active",
-      "status_detail": "Run81 (2026-11-29): two synthetic cancellation layouts, static/dynamic OpenMP schedules, chunk sizes 4096/65536, serial/pairwise full-state merge and 1/2/4 workers. All 192 measured rows were exact. Four-vs-one median speedup 3.412× in this guest; dynamic scheduling was faster in 3/8 four-worker comparisons and pairwise tree merge was effectively tied with serial merge. Timing is descriptive; no bare-metal or independent-host replication.",
+      "status_detail": "Run81 (2026-11-29): two synthetic cancellation layouts, static/dynamic OpenMP schedules, chunk sizes 4096/65536, serial/pairwise full-state merge and 1/2/4 workers. All 192 measured rows were exact. Four-vs-one median speedup 3.412× in this guest; dynamic scheduling was faster in 3/8 four-worker comparisons and pairwise tree merge was effectively tied with serial merge. Timing is descriptive; physical x86-64/ARM64, bare-metal and independent-host replication remain unavailable.",
       "next_step": "Repeat the frozen protocol on user-controlled bare-metal x86-64 and physical ARM64; add representative memory-bandwidth-bound workloads, per-thread affinity/CPU clocks, NUMA-local hierarchical merge, DRAM/cache counters and independent repetitions. Do not promote dynamic scheduling or tree merge as a default from this single KVM result.",
       "success_metrics": [
         "exact-reference accuracy თითოეული მეთოდისა და runtime-ის მიხედვით",

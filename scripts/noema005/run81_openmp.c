@@ -19,6 +19,7 @@ static void add(State *s,double x) {
     s->sum=t;
 }
 static void merge(State *a,const State *b) { add(a,b->sum); add(a,b->compensation); }
+static long rss_kib(void) { struct rusage u; return getrusage(RUSAGE_SELF,&u)==0?u.ru_maxrss:-1; }
 static State tree_merge(State *states,int n) {
     State work[MAX_THREADS];
     for(int i=0;i<n;i++) work[i]=states[i];
