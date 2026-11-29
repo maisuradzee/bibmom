@@ -17,7 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "record_type": {
       "enum": [
@@ -138,6 +138,7 @@
           "completed_n",
           "receipt_assessed_n",
           "received_n",
+          "message_presented_for_assessment_n",
           "comprehension_assessed_n",
           "comprehension_correct_n",
           "action_feasibility_assessed_n",
@@ -262,6 +263,17 @@
             ]
           },
           "action_feasible_n": {
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
+          },
+          "message_presented_for_assessment_n": {
             "anyOf": [
               {
                 "const": 0
