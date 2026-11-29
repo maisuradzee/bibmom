@@ -106,3 +106,9 @@ Added noema_core/reporting_status.py with classify_reported_cell(). It distingui
 - **UNTESTED IDEA:** a bilingual municipality-facing disclosure view with an auditable source trail and no household-level coordinates.
 
 No sample-level records, private-well coordinates, personal information or restricted payloads were added. The report remains Preliminary; independent public-health and statistical review is required before stronger claims.
+
+## Run79 source-access update — 2026-11-29
+
+The official NFA landing page was reopened and the 2025 monitoring-violations workbook link resolved to the XLSX endpoint. The browser reader returned HTTP 400 because it does not accept the workbook content type. A separate container-side HTTPS attempt failed during local DNS resolution before a connection to the NFA host was established.
+
+These are retrieval-environment limitations, not evidence of an NFA server outage. No workbook bytes, SHA-256, worksheet names, row counts, sample records or denominator were obtained. The file remains a public access lead only. The next safe step is an authorised, privacy-reviewed aggregate export plus a data dictionary and explicit reuse terms; no row-level business or personal information should be placed in public Git.
