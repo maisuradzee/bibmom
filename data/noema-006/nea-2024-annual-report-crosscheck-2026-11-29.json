@@ -76,7 +76,8 @@
     "The 42 nitrate field-study points are not 42 confirmed positive detections; no positive-point numerator or nitrate prevalence is available.",
     "Two automatic stations added during 2024 are not the total number of automatic stations.",
     "Surface water, groundwater and Black Sea coastal water are distinct matrices and their points, stations and sample denominators must not be pooled.",
-    "The 2024 annual report is historical context and does not establish current 2026 conditions or completion of the 2021-2025 report's archive inspection."
+    "The 2024 annual report is historical context and does not establish current 2026 conditions or completion of the 2021-2025 report's archive inspection.",
+    "The NEA annual report's 2024 surface-water count (237 points / 2,168 samples) differs from the UNECE/WHO submission's 331 points on 137 water bodies; point versus water-body definitions and reporting frames are not reconciled, so no trend or direct comparison is inferred."
   ],
   "privacy_boundary": "Public aggregate counts and source metadata only; no sample rows, station identifiers, exact coordinates, household data, personal information or restricted archive bytes are included."
 }
