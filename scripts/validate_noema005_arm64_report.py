@@ -230,9 +230,14 @@ def main() -> None:
     parser.add_argument("report", type=Path)
     parser.add_argument("--expected-gil", choices=("enabled", "disabled"), required=True)
     parser.add_argument("--expected-architecture", choices=("arm64",), default="arm64")
+    parser.add_argument("--expected-repetitions", type=int, default=3)
     args = parser.parse_args()
+    if args.expected_repetitions < 1:
+        parser.error("--expected-repetitions must be positive")
     report = json.loads(args.report.read_text(encoding="utf-8"))
-    summary = validate_report(report, args.expected_gil, args.expected_architecture)
+    summary = validate_report(
+        report, args.expected_gil, args.expected_architecture, args.expected_repetitions
+    )
     print(
         "PASS: ARM64 report validated; "
         f"architecture={summary['architecture']}; "
