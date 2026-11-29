@@ -113,7 +113,7 @@ def run(root: Path, source_commit: str) -> dict:
     raw_gz = gzip.compress(raw_bytes, mtime=0)
     raw_path.write_bytes(raw_gz)
     summary = summarize(raw)
-    summary_bytes = (json.dumps(summary, sort_keys=True, indent=2) + "\n").encode()
+    summary_bytes = (json.dumps(summary, sort_keys=True, separators=(",", ":")) + "\n").encode()
     summary_path.write_bytes(summary_bytes)
     manifest = {
         "schema_version": 1, "research_id": RESEARCH_ID, "run_id": RUN_ID,
