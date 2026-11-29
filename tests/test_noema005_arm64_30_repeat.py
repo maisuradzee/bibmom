@@ -90,10 +90,10 @@ class NOEMA005ARM6430RepeatTests(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_three_batches_have_complete_measurement_volume(self):
-        self.assertEqual(set(self.summary["runs"]), {"64", "65", "66"})
-        self.assertEqual(self.summary["aggregate"]["threaded_measurements"], 23040)
-        self.assertEqual(self.summary["aggregate"]["serial_baseline_measurements"], 2160)
-        self.assertEqual(self.summary["aggregate"]["threaded_configurations"], 768)
+        self.assertEqual(set(self.summary["runs"]), {"64", "65", "66", "74", "76"})
+        self.assertEqual(self.summary["aggregate"]["threaded_measurements"], 38400)
+        self.assertEqual(self.summary["aggregate"]["serial_baseline_measurements"], 3600)
+        self.assertEqual(self.summary["aggregate"]["threaded_configurations"], 1280)
         for run in self.summary["runs"].values():
             self.assertEqual(len(run["cells"]), 4)
             for cell in run["cells"]:
@@ -104,27 +104,27 @@ class NOEMA005ARM6430RepeatTests(unittest.TestCase):
 
     def test_accuracy_result_and_no_general_speedup_claim(self):
         accuracy = self.summary["aggregate"]["accuracy_by_method"]
-        self.assertEqual(accuracy["threaded_neumaier_state"], {"correct": 5760, "total": 5760})
-        self.assertEqual(accuracy["threaded_naive_scalar"], {"correct": 0, "total": 5760})
-        self.assertEqual(accuracy["threaded_neumaier_scalar"], {"correct": 5040, "total": 5760})
+        self.assertEqual(accuracy["threaded_neumaier_state"], {"correct": 9600, "total": 9600})
+        self.assertEqual(accuracy["threaded_naive_scalar"], {"correct": 0, "total": 9600})
+        self.assertEqual(accuracy["threaded_neumaier_scalar"], {"correct": 8400, "total": 9600})
         self.assertEqual(accuracy["threaded_fsum_partials"], {"correct": 5040, "total": 5760})
-        self.assertEqual(self.summary["aggregate"]["neumaier_state_configuration_medians_above_1"], 21)
-        self.assertEqual(self.summary["aggregate"]["neumaier_state_configuration_medians_total"], 192)
+        self.assertEqual(self.summary["aggregate"]["neumaier_state_configuration_medians_above_1"], 25)
+        self.assertEqual(self.summary["aggregate"]["neumaier_state_configuration_medians_total"], 320)
         run_cells = [cell for run in self.summary["runs"].values() for cell in run["cells"]]
-        self.assertEqual(sum(cell["neumaier_state"]["median_speedup"] < 1 for cell in run_cells), 11)
+        self.assertEqual(sum(cell["neumaier_state"]["median_speedup"] < 1 for cell in run_cells), 19)
 
     def test_cpu_parallelism_and_memory_labels_are_explicit(self):
         cpu = self.summary["aggregate"]["cpu_wall_ratio_gt_1_05"]
-        self.assertEqual(cpu["free_threaded"], {"runs": 2107, "total": 2880})
-        self.assertEqual(cpu["gil_enabled"], {"runs": 3, "total": 2880})
+        self.assertEqual(cpu["free_threaded"], {"runs": 3497, "total": 4800})
+        self.assertEqual(cpu["gil_enabled"], {"runs": 5, "total": 4800})
         memory = self.summary["aggregate"]["median_tracemalloc_peak_bytes"]
-        self.assertEqual(memory["gil_enabled"], 25347)
-        self.assertEqual(memory["free_threaded"], 287241)
-        self.assertEqual(memory["free_to_gil_ratio"], 11.332)
+        self.assertEqual(memory["gil_enabled"], 25375)
+        self.assertEqual(memory["free_threaded"], 287315)
+        self.assertEqual(memory["free_to_gil_ratio"], 11.323)
         self.assertTrue(any("not RSS" in limitation for limitation in self.summary["limitations"]))
 
     def test_artifact_manifest_has_twelve_expiring_public_artifacts(self):
-        self.assertEqual(len(self.manifest["artifacts"]), 12)
+        self.assertEqual(len(self.manifest["artifacts"]), 20)
         self.assertTrue(all(item["expires_at"] == "2026-12-29" for item in self.manifest["artifacts"]))
         self.assertTrue(all(len(item["artifact_zip_sha256"]) == 64 for item in self.manifest["artifacts"]))
         self.assertTrue(all(len(item["report_sha256"]) == 64 for item in self.manifest["artifacts"]))
