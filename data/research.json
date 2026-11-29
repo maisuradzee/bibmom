@@ -3047,6 +3047,129 @@
         "Only static scheduling and one fixed partitioning protocol were tested; no ARM64 or independent external reproduction was performed."
       ],
       "url": "https://github.com/maisuradzee/bibmom/pull/394"
+    },
+    {
+      "id": "NOEMA-2026-042",
+      "title": "NOEMA-007 — კატასტროფის ადრეული გაფრთხილების ეფექტიანობა: სისტემური მტკიცებულება შესაძლებლობიდან დაცულ შედეგამდე",
+      "date": "2026-11-29",
+      "category": "disaster early warning effectiveness",
+      "summary": "2026 წლის LRF systematic review-ის საჯარო შეჯამება (111 კვლევა, 54 ქვეყანა) და რეცენზირებული იაპონიის 2018 წლის წყალდიდობის ანალიზი აძლიერებს გაფრთხილებიდან რეალურ მოქმედებამდე ჯაჭვის შეფასების საჭიროებას. WRP-ის გაფრთხილების მიღებისა და მოქმედების შესაძლებლობის მაჩვენებლები სხვადასხვა მნიშვნელზეა; MHEWS ქვეყნების შესაძლებლობები ადამიანთა დაფარვას არ უდრის. სრული LRF ტექნიკური ანგარიში და საქართველოს ოპერაციული მონაცემები ჯერ არ არის მიღებული; მიზეზობრივი ეფექტი არ არის ნავარაუდევი.",
+      "file": "research/preprints/NOEMA-2026-042-early-warning-effectiveness-evidence-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Effectiveness of disaster early warning systems in reducing the impact of extreme weather- and climate-related events: a systematic review",
+          "authors": [
+            "Lloyd's Register Foundation Global Safety Evidence Centre"
+          ],
+          "citation": "Lloyd's Register Foundation Global Safety Evidence Centre. (2026-11-09). Effectiveness of disaster early warning systems in reducing the impact of extreme weather- and climate-related events: a systematic review (technical report metadata).",
+          "url": "https://repo.gsec.org.uk/",
+          "type": "institutional_systematic_review_metadata",
+          "publication_date": "2026-11-09",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "An hour’s flood warning can help limit household losses, global review finds",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. (2026-11-10). An hour’s flood warning can help limit household losses, global review finds (publisher-issued release distributed via PublicNow).",
+          "url": "https://www.publicnow.com/view/9801FECA94960039FE7BDDA747375FB8A044FC60",
+          "type": "publisher_press_release_syndication",
+          "publication_date": "2026-11-10",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Does the Performance of a Flood Early Warning System Affect Casualties and Economic Losses? Empirical Analysis Using Open Data from the 2018 Japan Floods",
+          "authors": [
+            "Hitomu Kotani",
+            "Wataru Ogawa",
+            "Kakuya Matsushima"
+          ],
+          "citation": "Kotani, H., Ogawa, W., & Matsushima, K. (2025). Journal of the Meteorological Society of Japan, 103(4), 481–496.",
+          "url": "https://doi.org/10.2151/jmsj.2025-025",
+          "type": "peer-reviewed",
+          "publication_date": "2025-05-21",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Creating effective flood warnings: A framework from a critical review",
+          "authors": [
+            "Martijn Kuller",
+            "Kevin Schoenholzer",
+            "Judit Lienert"
+          ],
+          "citation": "Kuller, M., Schoenholzer, K., & Lienert, J. (2021). Journal of Hydrology, 602, 126708.",
+          "url": "https://doi.org/10.1016/j.jhydrol.2021.126708",
+          "type": "peer-reviewed",
+          "publication_date": "2021-11",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "The Long Road to Acting Ahead: Lessons from the Evolution of Early Warning Systems and Anticipatory Action",
+          "authors": [
+            "Catalina Jaime",
+            "Arielle Tozier de la Poterie",
+            "Maarten van Aalst",
+            "Erin Coughlan de Perez",
+            "Andrew Kruczkiewicz",
+            "Richard Choularton",
+            "Kara Siahaan",
+            "Stefanie Lux",
+            "Matthias Ammling",
+            "Nyree Pinder",
+            "Irene Amuron",
+            "Elisabeth Stephens",
+            "Janot Mendler de Suarez",
+            "Arame Tall",
+            "Niccolo Lombardi",
+            "Pan Ei Phyoe"
+          ],
+          "citation": "Jaime, C., Tozier de la Poterie, A., van Aalst, M., et al. (2026). International Journal of Disaster Risk Science.",
+          "url": "https://doi.org/10.1007/s13753-026-00709-x",
+          "type": "peer-reviewed",
+          "publication_date": "2026-03-31",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "UNDRR. (2026-11-11). Global Status of Multi-Hazard Early Warning Systems 2026.",
+          "url": "https://www.undrr.org/reports/global-status-mhews-2026",
+          "type": "official_global_assessment",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. (2026-10-13). From alert to agency: What turns warnings into action?",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "official_global_survey_report",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "structured documentary synthesis; existing NOEMA-007 WRP and MHEWS frozen aggregates; no new microdata or Georgian operational data",
+        "snapshot": "data/noema-007/early-warning-effectiveness-evidence-2026-11-29.json",
+        "schema": "data/noema-007/early-warning-effectiveness-evidence.schema.json",
+        "test": "tests/test_noema007_effectiveness_evidence.py",
+        "method": "preserve hazard, outcome, denominator, survey weighting and study design; no pooling across unlike bases; no causal inference from descriptive or observational findings"
+      },
+      "limitations": [
+        "The full LRF systematic-review technical report and study-level evidence tables were not retrieved; the November 2026 public release does not provide pooled effect sizes.",
+        "The World Risk Poll is retrospective and self-reported; warning receipt and ability to act use distinct question-specific bases and do not verify protective action or avoided loss.",
+        "MHEWS pillar counts are country-level capability reports, not population coverage or individual warning receipt.",
+        "Kotani et al. is observational evidence from one 2018 Japanese flood event and four prefectures; it is not causal or Georgia-specific.",
+        "No authorised Georgian event-level warning, delivery, comprehension, action or outcome dataset was obtained."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-042-early-warning-effectiveness-evidence-2026-11-29.md"
     }
   ]
 }

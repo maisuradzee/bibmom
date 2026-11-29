@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA007-EARLY-WARNING-EFFECTIVENESS-2026-11-29",
+  "study_id": "NOEMA-2026-007",
+  "snapshot_date": "2026-11-29",
+  "scope": "Global documentary evidence synthesis with a Georgia implementation crosswalk; no new Georgian operational data.",
+  "sources": [
+    {
+      "id": "LRF_EVIDENCE_REVIEW",
+      "publisher": "Lloyd's Register Foundation Global Safety Evidence Centre",
+      "title": "Effectiveness of disaster early warning systems in reducing the impact of extreme weather- and climate-related events: a systematic review (Technical report)",
+      "publication_date": "2026-11-09",
+      "url": "https://repo.gsec.org.uk/",
+      "type": "institutional_systematic_review_metadata",
+      "accessed_at": "2026-11-29",
+      "role": "Review metadata; full technical report not retrieved."
+    },
+    {
+      "id": "LRF_PRESS_RELEASE",
+      "publisher": "Lloyd's Register Foundation",
+      "title": "An hour’s flood warning can help limit household losses, global review finds",
+      "publication_date": "2026-11-10",
+      "url": "https://www.publicnow.com/view/9801FECA94960039FE7BDDA747375FB8A044FC60",
+      "type": "publisher_press_release_syndication",
+      "accessed_at": "2026-11-29",
+      "role": "Publisher-issued summary distributed via PublicNow; not a substitute for the full report."
+    },
+    {
+      "id": "KOTANI_2025",
+      "publisher": "Journal of the Meteorological Society of Japan",
+      "title": "Does the Performance of a Flood Early Warning System Affect Casualties and Economic Losses? Empirical Analysis Using Open Data from the 2018 Japan Floods",
+      "publication_date": "2025-05-21",
+      "url": "https://doi.org/10.2151/jmsj.2025-025",
+      "type": "peer_reviewed_empirical_article",
+      "accessed_at": "2026-11-29",
+      "role": "Observational Bayesian regression across 127 municipalities in four prefectures."
+    },
+    {
+      "id": "KULLER_2021",
+      "publisher": "Journal of Hydrology",
+      "title": "Creating effective flood warnings: A framework from a critical review",
+      "publication_date": "2021-11",
+      "url": "https://doi.org/10.1016/j.jhydrol.2021.126708",
+      "type": "peer_reviewed_critical_review",
+      "accessed_at": "2026-11-29",
+      "role": "Warning content, format and channel elements; evidence gaps and transferability limits."
+    },
+    {
+      "id": "JAIME_2026",
+      "publisher": "International Journal of Disaster Risk Science",
+      "title": "The Long Road to Acting Ahead: Lessons from the Evolution of Early Warning Systems and Anticipatory Action",
+      "publication_date": "2026-03-31",
+      "url": "https://doi.org/10.1007/s13753-026-00709-x",
+      "type": "peer_reviewed_perspective",
+      "accessed_at": "2026-11-29",
+      "role": "System-level synthesis of EWS/anticipatory-action integration, financing and local-capacity barriers."
+    },
+    {
+      "id": "UNDRR_MHEWS_2026",
+      "publisher": "United Nations Office for Disaster Risk Reduction",
+      "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+      "publication_date": "2026-11-11",
+      "url": "https://www.undrr.org/reports/global-status-mhews-2026",
+      "type": "official_global_assessment",
+      "accessed_at": "2026-11-29",
+      "role": "Country-level MHEWS capability counts."
+    },
+    {
+      "id": "LRF_WRP_2026",
+      "publisher": "Lloyd's Register Foundation",
+      "title": "From alert to agency: What turns warnings into action?",
+      "publication_date": "2026-10-13",
+      "url": "https://doi.org/10.60743/yx1k-t541",
+      "type": "official_global_survey_report",
+      "accessed_at": "2026-11-29",
+      "role": "Existing NOEMA-007 pinned 2025-wave aggregate reproduction; not new microdata analysis in this record."
+    }
+  ],
+  "findings": [
+    {
+      "id": "LRF_REVIEW_SCOPE",
+      "claim_class": "systematic_review_summary",
+      "evidence_status": "FACT",
+      "statement": "The LRF Global Safety Evidence Centre's November 2026 public release describes a systematic review of 111 studies across 54 countries.",
+      "source_ids": [
+        "LRF_EVIDENCE_REVIEW",
+        "LRF_PRESS_RELEASE"
+      ],
+      "denominator": {
+        "studies": 111,
+        "countries": 54
+      },
+      "causal_claim": false,
+      "limitations": [
+        "The full technical report and study-level evidence tables were not retrieved in this run."
+      ]
+    },
+    {
+      "id": "LRF_FLOOD_PROPERTY",
+      "claim_class": "systematic_review_summary",
+      "evidence_status": "FACT",
+      "statement": "The public release reports the clearest evidence for reduced household/property losses in flood-warning studies; at least one hour of warning can help when people know what steps to take.",
+      "source_ids": [
+        "LRF_PRESS_RELEASE"
+      ],
+      "denominator": null,
+      "causal_claim": false,
+      "limitations": [
+        "No pooled effect size, confidence interval or universal warning threshold is provided in the public release.",
+        "The one-hour finding is specific to the reviewed flood-warning evidence and must not be generalized to other hazards."
+      ]
+    },
+    {
+      "id": "LRF_MIXED_OUTCOMES",
+      "claim_class": "systematic_review_summary",
+      "evidence_status": "FACT",
+      "statement": "The public release describes findings for cyclones/typhoons and evidence for reduced deaths/injuries as more mixed.",
+      "source_ids": [
+        "LRF_PRESS_RELEASE"
+      ],
+      "denominator": null,
+      "causal_claim": false,
+      "limitations": [
+        "The full technical report is required to inspect study-level quality, outcome definitions and heterogeneity."
+      ]
+    },
+    {
+      "id": "WRP_WARNING_RECEIPT",
+      "claim_class": "survey_reach",
+      "evidence_status": "FACT",
+      "statement": "The existing NOEMA-007 WRP 2026 record reports 80.0% weighted warning receipt among the relevant impacted respondents asked the warning-channel question.",
+      "source_ids": [
+        "LRF_WRP_2026"
+      ],
+      "denominator": {
+        "n": 24249,
+        "population": "Impacted respondents who named a disaster type and formed the warning-channel question base.",
+        "weight": "PROJWT"
+      },
+      "causal_claim": false,
+      "limitations": [
+        "Retrospective self-report; not verified delivery, comprehension or all-adult coverage."
+      ]
+    },
+    {
+      "id": "WRP_ABILITY_TO_ACT",
+      "claim_class": "survey_action_capability",
+      "evidence_status": "FACT",
+      "statement": "The existing NOEMA-007 WRP 2026 record reports 63.8% weighted ability to act among respondents who reported receiving a warning.",
+      "source_ids": [
+        "LRF_WRP_2026"
+      ],
+      "denominator": {
+        "n": 16996,
+        "population": "Warned respondents asked the ability-to-act question.",
+        "weight": "PROJWT"
+      },
+      "causal_claim": false,
+      "limitations": [
+        "Warned-only base differs from warning-receipt base; self-reported capability is not verified protective action or avoided loss."
+      ]
+    },
+    {
+      "id": "MHEWS_COUNTRY_CAPABILITY",
+      "claim_class": "system_capability",
+      "evidence_status": "FACT",
+      "statement": "UNDRR reports 64 of 136 countries with all four MHEWS pillars; the four pillar counts are 72, 102, 123 and 111.",
+      "source_ids": [
+        "UNDRR_MHEWS_2026"
+      ],
+      "denominator": {
+        "n": 136,
+        "population": "Countries reporting MHEWS capability to the Sendai Framework Monitor."
+      },
+      "causal_claim": false,
+      "limitations": [
+        "Country-level capability counts are not people reached, warning receipt or event-level action."
+      ]
+    },
+    {
+      "id": "KOTANI_FALSE_ALARM",
+      "claim_class": "observational_association",
+      "evidence_status": "FACT",
+      "statement": "Kotani et al. report that a higher pre-event false-alarm ratio was associated with increases in fatalities, injuries and general-asset economic losses in the 2018 Japan floods; no prominent positive effect of the missed-event ratio was found for the outcomes studied.",
+      "source_ids": [
+        "KOTANI_2025"
+      ],
+      "denominator": {
+        "n": 127,
+        "population": "Municipalities in Okayama, Hiroshima, Ehime and Fukuoka prefectures with available warning-map data."
+      },
+      "causal_claim": false,
+      "limitations": [
+        "Observational Bayesian regression for one event and four prefectures; not a causal estimate or Georgia-specific result."
+      ]
+    },
+    {
+      "id": "KULLER_WARNING_ELEMENTS",
+      "claim_class": "warning_design_review",
+      "evidence_status": "FACT",
+      "statement": "Kuller et al. identify 21 warning elements across content, format and dissemination channel, while noting evidence gaps for speech and SMS and limited transferability beyond industrialised-country literature.",
+      "source_ids": [
+        "KULLER_2021"
+      ],
+      "denominator": {
+        "n": 21,
+        "population": "Warning elements identified by the critical review."
+      },
+      "causal_claim": false,
+      "limitations": [
+        "A review framework does not establish one universally optimal channel or message for every community."
+      ]
+    },
+    {
+      "id": "JAIME_ANTICIPATORY_ACTION",
+      "claim_class": "implementation_perspective",
+      "evidence_status": "FACT",
+      "statement": "Jaime et al. describe communication, local capacity, financing and political-will gaps and argue for coherent links between early-warning systems and anticipatory action.",
+      "source_ids": [
+        "JAIME_2026"
+      ],
+      "denominator": null,
+      "causal_claim": false,
+      "limitations": [
+        "Perspective synthesis, not a new effect-size estimate or local implementation evaluation."
+      ]
+    }
+  ],
+  "evidence_chain": [
+    "risk_and_exposure",
+    "forecast_or_trigger",
+    "warning_issued",
+    "channel_sent_or_delivered",
+    "human_received",
+    "understood",
+    "action_feasible",
+    "protective_action_completed",
+    "outcome_assessed"
+  ],
+  "synthesis": {
+    "inference": "System capability and warning issuance are necessary but insufficient evidence of protective effectiveness; action feasibility, completed action and outcomes need their own denominators and sources.",
+    "hypothesis": "A locally designed package of usable lead time, clear accessible instructions, trusted channels, pre-agreed plans and pre-arranged resources improves feasible and completed protective action compared with dissemination alone.",
+    "innovation": "A privacy-preserving event-level evidence contract with hazard-specific timing, denominator, false-alarm/missed-event, accessibility, feasibility, action and outcome fields.",
+    "success_metrics": [
+      "question- and event-specific denominator completeness",
+      "warning receipt and comprehension with explicit bases",
+      "hazard-specific usable lead time and false-alarm/missed-event rates",
+      "feasible and completed protective action",
+      "independently assessed outcome change with a defensible comparison design"
+    ],
+    "next_data_needed": [
+      "full LRF technical report and study-level evidence tables",
+      "authorised Georgian warning-event and after-action aggregates",
+      "approved MHDRIS data-sharing protocol and public-safe data dictionary",
+      "exposed-population denominators and hazard-specific event windows",
+      "independent warning-system, survey-methodology and privacy review"
+    ]
+  },
+  "privacy": {
+    "raw_microdata_copied": false,
+    "respondent_ids_committed": false,
+    "exact_vulnerable_coordinates_committed": false,
+    "georgian_operational_records_added": false
+  }
+}

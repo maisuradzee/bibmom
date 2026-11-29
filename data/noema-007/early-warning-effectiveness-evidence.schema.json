@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-007 early-warning effectiveness evidence snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "snapshot_date",
+    "scope",
+    "sources",
+    "findings",
+    "evidence_chain",
+    "synthesis",
+    "privacy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "type": "string",
+      "const": "NOEMA007-EARLY-WARNING-EFFECTIVENESS-2026-11-29"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-007"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 30
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "publication_date",
+          "url",
+          "type",
+          "accessed_at",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 2
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publication_date": {
+            "type": "string",
+            "pattern": "^(undated|[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 3
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "claim_class",
+          "evidence_status",
+          "statement",
+          "source_ids",
+          "denominator",
+          "causal_claim",
+          "limitations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "claim_class": {
+            "enum": [
+              "systematic_review_summary",
+              "survey_reach",
+              "survey_action_capability",
+              "system_capability",
+              "observational_association",
+              "warning_design_review",
+              "implementation_perspective"
+            ]
+          },
+          "evidence_status": {
+            "enum": [
+              "FACT",
+              "REPRODUCED_RESULT",
+              "INFERENCE",
+              "HYPOTHESIS",
+              "UNTESTED_IDEA"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 30
+          },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "denominator": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "n",
+                  "population"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "population": {
+                    "type": "string",
+                    "minLength": 10
+                  },
+                  "weight": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "studies",
+                  "countries"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "studies": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "countries": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            ]
+          },
+          "causal_claim": {
+            "const": false
+          },
+          "limitations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        }
+      }
+    },
+    "evidence_chain": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "required": [
+        "inference",
+        "hypothesis",
+        "innovation",
+        "success_metrics",
+        "next_data_needed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "inference": {
+          "type": "string",
+          "minLength": 30
+        },
+        "hypothesis": {
+          "type": "string",
+          "minLength": 30
+        },
+        "innovation": {
+          "type": "string",
+          "minLength": 30
+        },
+        "success_metrics": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "next_data_needed": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "raw_microdata_copied",
+        "respondent_ids_committed",
+        "exact_vulnerable_coordinates_committed",
+        "georgian_operational_records_added"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw_microdata_copied": {
+          "const": false
+        },
+        "respondent_ids_committed": {
+          "const": false
+        },
+        "exact_vulnerable_coordinates_committed": {
+          "const": false
+        },
+        "georgian_operational_records_added": {
+          "const": false
+        }
+      }
+    }
+  }
+}
