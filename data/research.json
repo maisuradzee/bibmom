@@ -4606,6 +4606,137 @@
         "The correction changes a source-native category label only; it does not change the total of 50 or the reported 30/19/1 counts.",
         "The official PDF was inspected through the public browser reader; raw PDF bytes were not available in this runtime, so no SHA-256 is claimed."
       ]
+    },
+    {
+      "id": "NOEMA-2026-060",
+      "title": "NOEMA-005 — five 30-repeat ARM64 real-thread batches: exactness and speedup stability",
+      "date": "2026-11-29",
+      "category": "numerical analysis / parallel computing",
+      "summary": "Five successful four-cell hosted ARM64 batches (Runs 64, 65, 66, 74 and 76) produced 38,400 threaded and 3,600 serial-baseline measurements. Neumaier (sum, compensation) state matched the exact rational reference in 9,600/9,600 runs; naive scalar partials matched 0/9,600, while scalar Neumaier and worker-local math.fsum partials each matched 8,400/9,600. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0, so no general wall-time speedup is supported. Free-threaded CPU/wall ratios above 1.05 indicate concurrent CPU use in this workload, not a wall-time benefit.",
+      "file": "research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.1",
+      "sources": [
+        {
+          "title": "The accuracy of floating point summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). SIAM Journal on Scientific Computing. DOI: 10.1137/0914050.",
+          "url": "https://doi.org/10.1137/0914050",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "PEP 703 — Making the Global Interpreter Lock Optional in CPython",
+          "authors": [
+            "Python Steering Council / PEP authors"
+          ],
+          "citation": "PEP 703. Free-threaded CPython design and compatibility considerations.",
+          "url": "https://peps.python.org/pep-0703/",
+          "type": "primary_technical_proposal",
+          "publication_date": "2023-10-05",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Python 3.14 free-threading guide",
+          "authors": [
+            "Python Software Foundation"
+          ],
+          "citation": "Python 3.14 documentation: free-threaded builds and GIL status.",
+          "url": "https://docs.python.org/3.14/howto/free-threading-python.html",
+          "type": "official_technical_documentation",
+          "publication_date": "2025",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "fractions — Rational numbers",
+          "authors": [
+            "Python Software Foundation"
+          ],
+          "citation": "Python standard library documentation for exact rational arithmetic.",
+          "url": "https://docs.python.org/3/library/fractions.html",
+          "type": "official_technical_documentation",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 replication workflow Run 64",
+          "authors": [
+            "maisuradzee/bibmom GitHub Actions"
+          ],
+          "citation": "Four hosted ARM64 cells; benchmark workflow succeeded; Quality CI on that earlier head failed draft metadata validation.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46277191409",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 replication workflow Run 65",
+          "authors": [
+            "maisuradzee/bibmom GitHub Actions"
+          ],
+          "citation": "Four hosted ARM64 cells; 30 repetitions per configuration; Quality CI passed.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46277739861",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 replication workflow Run 66",
+          "authors": [
+            "maisuradzee/bibmom GitHub Actions"
+          ],
+          "citation": "Four hosted ARM64 cells; 30 repetitions per configuration; Quality CI passed.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46278000524",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 replication workflow Run 74",
+          "authors": [
+            "maisuradzee/bibmom GitHub Actions"
+          ],
+          "citation": "Four hosted ARM64 cells on the superseded PR branch; benchmark and Quality CI passed; source/protocol/input unchanged.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46278849844",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "NOEMA-005 ARM64 replication workflow Run 76",
+          "authors": [
+            "maisuradzee/bibmom GitHub Actions"
+          ],
+          "citation": "Four hosted ARM64 cells on final PR #449 head; benchmark and Quality CI passed.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46279284404",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-29",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "experiment_id": "NOEMA-2026-005-REAL-THREADS-002",
+        "design": "Five hosted workflow batches, each with Ubuntu 24.04 ARM64 and macOS 15 ARM64, GIL-enabled and free-threaded CPython 3.14.10, 64 threaded configurations per cell, 30 repetitions per configuration, six serial baselines, two deterministic binary64 cancellation layouts, workers 1/2/4/8 and contiguous/round-robin partitioning.",
+        "exact_reference": "Rational sum of the input binary64 values, rounded once to binary64.",
+        "measurements": "perf_counter_ns wall time; process_time_ns process CPU; tracemalloc peak delta for traced Python allocations.",
+        "reproduction": "Twenty public GitHub Actions artifact ZIPs and their sanitized JSON reports were downloaded and byte-count/SHA-256 verified. The repository includes an artifact-based reproducer and frozen aggregate tests.",
+        "evidence_boundary": "Hosted ARM64 measurements only. No bare-metal host, cache/DRAM hardware counters or independent external implementation was used."
+      },
+      "limitations": [
+        "Synthetic deterministic cancellation workload; not representative of every production numerical distribution.",
+        "GitHub-hosted runners are not bare metal; CPU quotas, contention, thermal/frequency state and host variation remain confounders.",
+        "Process CPU/wall above one is not a wall-time speedup.",
+        "tracemalloc is not process RSS or total native memory.",
+        "No cache/DRAM hardware counters or independent external replication.",
+        "Run64 benchmark succeeded but Quality CI failed on draft completeness metadata; corrected before Runs65 and66.",
+        "Run74 was produced on superseded PR #447 based on an earlier Main; benchmark source, protocol and input were unchanged, and its Quality CI passed.",
+        "Run75 failed because the workflow passed an expected-repetition CLI argument to an older validator interface; it is excluded. The validator was fixed and Run76 passed.",
+        "Raw GitHub Actions artifacts expire 2026-12-29; hashes and links are preserved, but raw per-repetition JSON is not committed.",
+        "No independent external review has been performed; the record remains Preliminary."
+      ]
     }
   ]
 }
