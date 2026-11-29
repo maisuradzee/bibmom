@@ -1990,7 +1990,8 @@
         "Run79 (2026-11-29): cross-check UNDP's up-to-1.7-million direct-benefit aim against GCF catalogue metadata listing 3.7 million anticipated people with increased resilience. Preserve these as different target indicators; do not add, subtract, divide or infer a target conflict without the approved indicator framework.",
         "Run79: GCF FP068 catalogue metadata lists estimated completion 2027-04-12; the page body returned HTTP 403 to the reader, so these values remain metadata-only. LORTA's 2,103-household baseline and July 2027 endline schedule are evaluation design/timeline facts, not impact results.",
         "Run80: local SQLite metadata-only release ledger using BEGIN IMMEDIATE, unique batch/family constraints, exact-retry idempotency and concurrent synthetic submissions; closed JSON Schema and six unit tests.",
-        "Run81 (2026-11-29): add the LRF Global Safety Evidence Centre's 111-study/54-country systematic-review summary, peer-reviewed flood-warning evidence and a 127-municipality Japan observational study; keep review-level, survey, country-capability and event-outcome evidence separate."
+        "Run81 (2026-11-29): add the LRF Global Safety Evidence Centre's 111-study/54-country systematic-review summary, peer-reviewed flood-warning evidence and a 127-municipality Japan observational study; keep review-level, survey, country-capability and event-outcome evidence separate.",
+        "Run81 source audit (2026-11-29): inspected the published J-STAGE full text and corrected the Kotani evidence boundary. FAR/MER values are prefecture-level and assigned to municipalities under three assumptions; the study acknowledges omitted-variable bias and does not directly measure trust/action mediation. The GSEC repository lists the full LRF report and briefing, but report bytes/study-level tables were not retrieved."
       ],
       "sources": [
         {
@@ -2689,6 +2690,24 @@
           "type": "peer_reviewed_perspective",
           "accessed_at": "2026-11-29",
           "note": "Highlights communication, local-capacity, financing and governance gaps between warning and action."
+        },
+        {
+          "title": "Disaster early warning systems: What works and who gets left behind? (Briefing)",
+          "publisher": "Lloyd's Register Foundation Global Safety Evidence Centre",
+          "publication_date": "2026-11-09",
+          "url": "https://repo.gsec.org.uk/",
+          "type": "institutional_evidence_review_briefing_metadata",
+          "accessed_at": "2026-11-29",
+          "note": "Official repository lists the briefing; file bytes not retrieved."
+        },
+        {
+          "title": "Dataset and codes to analyze the effects of warning performance on flood damage in the 2018 Japan Floods",
+          "publisher": "J-STAGE Data",
+          "publication_date": "2025-06-10",
+          "url": "https://doi.org/10.34474/data.jmsj.29019113",
+          "type": "author_shared_data_and_code",
+          "accessed_at": "2026-11-29",
+          "note": "Listed in the published article's Data Availability Statement; not downloaded or reanalysed in this run."
         }
       ],
       "data_needs": [
@@ -2732,7 +2751,8 @@
         "The agreed MHDRIS data-sharing protocol and a public-safe data dictionary; dated definitions for the NEA 28-body count and UNDP 11-location count.",
         "Trusted stable population-family mapping across overlapping cohorts/windows, authenticated approval evidence, reviewed overlap graph, release history and a differential-privacy accounting policy before repeated public aggregates.",
         "Full LRF systematic-review technical report, inclusion criteria, study-level outcome tables and risk-of-bias assessments.",
-        "For Georgia, authorised aggregate event records linking hazard/exposure, forecast, warning, delivery, human receipt, comprehension, feasibility, action and outcomes with explicit denominators."
+        "For Georgia, authorised aggregate event records linking hazard/exposure, forecast, warning, delivery, human receipt, comprehension, feasibility, action and outcomes with explicit denominators.",
+        "Download the J-STAGE Data package for Kotani et al. (DOI 10.34474/data.jmsj.29019113) and the full LRF technical report/briefing; verify licence, hashes and study-level tables before reanalysis."
       ],
       "risks": [
         "ოფიციალურ უწყებებთან დუბლირება ან გაფრთხილების წყაროს ავტორიტეტის დაბნევა",
@@ -2780,7 +2800,8 @@
         "The UNDP page is undated and reports implementer outputs; the 2026 peer-reviewed global review is not a Georgia-specific effectiveness evaluation.",
         "The local ledger cannot detect overlap when a caller assigns different family IDs to overlapping cohorts; approval digests are references, not authenticated signatures. It is not differential privacy, distributed consensus or rollback-resistant storage.",
         "The LRF public release is not a pooled effect-size dataset; do not convert its qualitative summary into a universal warning-time threshold or quantitative lives-saved estimate.",
-        "The 2018 Japan false-alarm association is observational and event-specific; do not infer causality or transfer its magnitude to Georgia."
+        "The 2018 Japan false-alarm association is observational and event-specific; do not infer causality or transfer its magnitude to Georgia.",
+        "Do not treat the 127 municipalities in Kotani et al. as 127 independent municipality-specific FAR/MER measurements; the warning-performance values were assigned at prefecture level under three assumptions."
       ],
       "blockers": [
         "საქართველოს მოქმედი მუნიციპალური emergency plan-ების და 2026 ICT სისტემის საჯარო data dictionary-ის სრული ვერსიები ჯერ არ არის მოპოვებული",
@@ -2817,8 +2838,8 @@
         "Independent privacy/security review and a trusted population-family planner are required before any production publication integration."
       ],
       "status": "active",
-      "status_detail": "Run81 (2026-11-29): added a source-bounded synthesis of the LRF 111-study/54-country early-warning effectiveness review, the peer-reviewed 2018 Japan flood analysis (127 municipalities), Kuller et al. (2021) and Jaime et al. (2026). Existing WRP warning and action bases remain distinct; MHEWS counts remain country-level capability. No Georgian operational effect estimate is available.",
-      "next_step": "Retrieve the full LRF technical report and study-level tables; then obtain the approved MHDRIS data-sharing protocol and authorised aggregate Georgian warning/after-action records. Pre-register a hazard-specific evaluation with exposed-population, warning, receipt, comprehension, feasibility, action, false-alarm/missed-event and outcome denominators; obtain independent DRR, survey and privacy review.",
+      "status_detail": "Run81 (2026-11-29): added a source-bounded synthesis of the LRF 111-study/54-country early-warning effectiveness review, the peer-reviewed 2018 Japan flood analysis (127 municipalities), Kuller et al. (2021) and Jaime et al. (2026). Existing WRP warning and action bases remain distinct; MHEWS counts remain country-level capability. No Georgian operational effect estimate is available. Source-audit refinement: the published Kotani paper assigns prefecture-level FAR/MER values to municipalities under three assumptions and acknowledges possible omitted-variable bias; the association is not causal or municipality-specific. GSEC lists the full LRF technical report and briefing, but their bytes were not retrieved.",
+      "next_step": "Retrieve the full LRF technical report and J-STAGE Data package; verify licence, checksums and study-level evidence. Independently inspect the Kotani data/code and reanalyse at the actual prefecture-level exposure resolution. Then obtain the approved MHDRIS protocol and authorised Georgian warning/after-action aggregates.",
       "success_metrics": [
         "გაფრთხილების მიღწევის, სწორად გაგებისა და feasible action-ის წილი",
         "alert-to-acknowledgement და alert-to-action დრო",

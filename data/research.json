@@ -3053,7 +3053,7 @@
       "title": "NOEMA-007 — კატასტროფის ადრეული გაფრთხილების ეფექტიანობა: სისტემური მტკიცებულება შესაძლებლობიდან დაცულ შედეგამდე",
       "date": "2026-11-29",
       "category": "disaster early warning effectiveness",
-      "summary": "2026 წლის LRF systematic review-ის საჯარო შეჯამება (111 კვლევა, 54 ქვეყანა) და რეცენზირებული იაპონიის 2018 წლის წყალდიდობის ანალიზი აძლიერებს გაფრთხილებიდან რეალურ მოქმედებამდე ჯაჭვის შეფასების საჭიროებას. WRP-ის გაფრთხილების მიღებისა და მოქმედების შესაძლებლობის მაჩვენებლები სხვადასხვა მნიშვნელზეა; MHEWS ქვეყნების შესაძლებლობები ადამიანთა დაფარვას არ უდრის. სრული LRF ტექნიკური ანგარიში და საქართველოს ოპერაციული მონაცემები ჯერ არ არის მიღებული; მიზეზობრივი ეფექტი არ არის ნავარაუდევი.",
+      "summary": "2026 წლის LRF Global Safety Evidence Centre-ის ოფიციალური repository ადასტურებს სრულ სისტემურ მიმოხილვასა და companion briefing-ს (111 კვლევა, 54 ქვეყანა); ფაილის ბაიტები და study-level ცხრილები ჯერ არ ჩამოტვირთულა. რეცენზირებული იაპონიის 2018 წლის წყალდიდობის კვლევის სრული ტექსტის აუდიტმა გამოავლინა, რომ FAR/MER მაჩვენებლები prefecture-level იყო და მუნიციპალიტეტებს სამ დაშვებაზე დაყრდნობით მიენიჭა; ამიტომ შედეგები ასოციაციურია და არა მიზეზობრივი ან მუნიციპალიტეტის სპეციფიკური. WRP-ის receipt/action მნიშვნელები კვლავ განსხვავებულია; MHEWS რაოდენობები ქვეყნის შესაძლებლობებია და არა ადამიანთა დაფარვა.",
       "file": "research/preprints/NOEMA-2026-042-early-warning-effectiveness-evidence-2026-11-29.md",
       "status": "preliminary",
       "version": "1.0",
@@ -3088,9 +3088,9 @@
             "Kakuya Matsushima"
           ],
           "citation": "Kotani, H., Ogawa, W., & Matsushima, K. (2025). Journal of the Meteorological Society of Japan, 103(4), 481–496.",
-          "url": "https://doi.org/10.2151/jmsj.2025-025",
+          "url": "https://www.jstage.jst.go.jp/article/jmsj/103/4/103_2025-025/_html/-char/en",
           "type": "peer-reviewed",
-          "publication_date": "2025-05-21",
+          "publication_date": "2025-06-10",
           "accessed_at": "2026-11-29"
         },
         {
@@ -3153,6 +3153,30 @@
           "type": "official_global_survey_report",
           "publication_date": "2026-10-13",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Disaster early warning systems: What works and who gets left behind? (Briefing)",
+          "authors": [
+            "Lloyd's Register Foundation Global Safety Evidence Centre"
+          ],
+          "citation": "Lloyd's Register Foundation Global Safety Evidence Centre. (2026-11-09). Disaster early warning systems: What works and who gets left behind? (briefing metadata).",
+          "url": "https://repo.gsec.org.uk/",
+          "type": "institutional_evidence_review_briefing_metadata",
+          "publication_date": "2026-11-09",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Dataset and codes to analyze the effects of warning performance on flood damage in the 2018 Japan Floods",
+          "authors": [
+            "Hitomu Kotani",
+            "Wataru Ogawa",
+            "Kakuya Matsushima"
+          ],
+          "citation": "Kotani, H., Ogawa, W., & Matsushima, K. (2025). Dataset and codes to analyze the effects of warning performance on flood damage in the 2018 Japan Floods. J-STAGE Data.",
+          "url": "https://doi.org/10.34474/data.jmsj.29019113",
+          "type": "author_shared_data_and_code",
+          "publication_date": "2025-06-10",
+          "accessed_at": "2026-11-29"
         }
       ],
       "methodology": {
@@ -3167,7 +3191,8 @@
         "The World Risk Poll is retrospective and self-reported; warning receipt and ability to act use distinct question-specific bases and do not verify protective action or avoided loss.",
         "MHEWS pillar counts are country-level capability reports, not population coverage or individual warning receipt.",
         "Kotani et al. is observational evidence from one 2018 Japanese flood event and four prefectures; it is not causal or Georgia-specific.",
-        "No authorised Georgian event-level warning, delivery, comprehension, action or outcome dataset was obtained."
+        "No authorised Georgian event-level warning, delivery, comprehension, action or outcome dataset was obtained.",
+        "The published Japan study assigns prefecture-level FAR/MER values to municipalities under three assumptions; it does not provide independent municipality-specific warning-performance measurements or direct mediation data on trust/protective action."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-042-early-warning-effectiveness-evidence-2026-11-29.md"
     },

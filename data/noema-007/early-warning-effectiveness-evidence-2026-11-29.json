@@ -13,7 +13,7 @@
       "url": "https://repo.gsec.org.uk/",
       "type": "institutional_systematic_review_metadata",
       "accessed_at": "2026-11-29",
-      "role": "Review metadata; full technical report not retrieved."
+      "role": "Official GSEC repository metadata lists the full technical report and a companion briefing (both dated 2026-11-09); the report bytes and study-level tables were not retrieved in this run."
     },
     {
       "id": "LRF_PRESS_RELEASE",
@@ -29,11 +29,11 @@
       "id": "KOTANI_2025",
       "publisher": "Journal of the Meteorological Society of Japan",
       "title": "Does the Performance of a Flood Early Warning System Affect Casualties and Economic Losses? Empirical Analysis Using Open Data from the 2018 Japan Floods",
-      "publication_date": "2025-05-21",
-      "url": "https://doi.org/10.2151/jmsj.2025-025",
+      "publication_date": "2025-06-10",
+      "url": "https://www.jstage.jst.go.jp/article/jmsj/103/4/103_2025-025/_html/-char/en",
       "type": "peer_reviewed_empirical_article",
       "accessed_at": "2026-11-29",
-      "role": "Observational Bayesian regression across 127 municipalities in four prefectures."
+      "role": "Published peer-reviewed full text; online first 2025-05-21, released on J-STAGE 2025-06-10."
     },
     {
       "id": "KULLER_2021",
@@ -74,6 +74,26 @@
       "type": "official_global_survey_report",
       "accessed_at": "2026-11-29",
       "role": "Existing NOEMA-007 pinned 2025-wave aggregate reproduction; not new microdata analysis in this record."
+    },
+    {
+      "id": "LRF_BRIEFING",
+      "publisher": "Lloyd's Register Foundation Global Safety Evidence Centre",
+      "title": "Disaster early warning systems: What works and who gets left behind? (Briefing)",
+      "publication_date": "2026-11-09",
+      "url": "https://repo.gsec.org.uk/",
+      "type": "institutional_evidence_review_briefing_metadata",
+      "accessed_at": "2026-11-29",
+      "role": "Official repository listing; briefing bytes not retrieved in this run."
+    },
+    {
+      "id": "KOTANI_DATASET",
+      "publisher": "J-STAGE Data",
+      "title": "Dataset and codes to analyze the effects of warning performance on flood damage in the 2018 Japan Floods",
+      "publication_date": "2025-06-10",
+      "url": "https://doi.org/10.34474/data.jmsj.29019113",
+      "type": "author_shared_data_and_code",
+      "accessed_at": "2026-11-29",
+      "role": "Data Availability Statement in the published article; dataset and code were not downloaded or independently reanalysed in this run."
     }
   ],
   "findings": [
@@ -181,7 +201,7 @@
       "id": "KOTANI_FALSE_ALARM",
       "claim_class": "observational_association",
       "evidence_status": "FACT",
-      "statement": "Kotani et al. report that a higher pre-event false-alarm ratio was associated with increases in fatalities, injuries and general-asset economic losses in the 2018 Japan floods; no prominent positive effect of the missed-event ratio was found for the outcomes studied.",
+      "statement": "The published Bayesian regression models for the 2018 Japan Floods report that a higher false-alarm ratio (FAR) was associated with more fatalities, injuries and general-asset economic losses; the authors report no prominent positive effect of the missed-event ratio (MER) for the outcomes studied.",
       "source_ids": [
         "KOTANI_2025"
       ],
@@ -191,7 +211,10 @@
       },
       "causal_claim": false,
       "limitations": [
-        "Observational Bayesian regression for one event and four prefectures; not a causal estimate or Georgia-specific result."
+        "Observational cross-sectional analysis of one event and four prefectures; this is an association, not a causal estimate.",
+        "FAR and MER were derived from prefecture-level success-ratio/probability-of-detection data and assigned to municipalities within each prefecture under three assumptions; the 127 municipalities do not provide 127 independent municipality-specific FAR/MER measurements.",
+        "The authors acknowledge possible omitted-variable bias and that the study does not directly measure intervening trust, perception or protective actions.",
+        "Crop-loss effects were not clear; do not generalize the result to all loss types, hazards or countries."
       ]
     },
     {
@@ -224,6 +247,26 @@
       "limitations": [
         "Perspective synthesis, not a new effect-size estimate or local implementation evaluation."
       ]
+    },
+    {
+      "id": "KOTANI_DATA_GRANULARITY",
+      "claim_class": "observational_association",
+      "evidence_status": "FACT",
+      "statement": "The published study derives FAR/MER from prefecture-level warning success-ratio and probability-of-detection values, then assigns those values to municipalities within each prefecture using three explicit assumptions about warning level, temporal stability and within-prefecture similarity.",
+      "source_ids": [
+        "KOTANI_2025",
+        "KOTANI_DATASET"
+      ],
+      "denominator": {
+        "n": 127,
+        "population": "Municipalities in four Japanese prefectures included in the 2018 Japan Floods analysis."
+      },
+      "causal_claim": false,
+      "limitations": [
+        "The exposure metrics are prefecture-level values assigned to municipalities, not independent municipality-level measurements.",
+        "The article acknowledges possible omitted-variable bias and does not directly measure the mediating trust/perception/protective-action process.",
+        "The dataset and code are listed in the article's Data Availability Statement but were not independently downloaded or reanalysed in this run."
+      ]
     }
   ],
   "evidence_chain": [
@@ -238,9 +281,9 @@
     "outcome_assessed"
   ],
   "synthesis": {
-    "inference": "System capability and warning issuance are necessary but insufficient evidence of protective effectiveness; action feasibility, completed action and outcomes need their own denominators and sources.",
+    "inference": "System capability and warning issuance are necessary but insufficient evidence of protective effectiveness. The Japan study supports measuring false-alarm performance, but its prefecture-level FAR/MER assignment, three assumptions and cross-sectional design prevent a causal or municipality-specific interpretation.",
     "hypothesis": "A locally designed package of usable lead time, clear accessible instructions, trusted channels, pre-agreed plans and pre-arranged resources improves feasible and completed protective action compared with dissemination alone.",
-    "innovation": "A privacy-preserving event-level evidence contract with hazard-specific timing, denominator, false-alarm/missed-event, accessibility, feasibility, action and outcome fields.",
+    "innovation": "A privacy-preserving event-level evidence contract that stores the spatial/temporal resolution of every predictor, the denominator and provenance, and keeps warning-quality, human-action and outcome evidence separate.",
     "success_metrics": [
       "question- and event-specific denominator completeness",
       "warning receipt and comprehension with explicit bases",
@@ -253,7 +296,8 @@
       "authorised Georgian warning-event and after-action aggregates",
       "approved MHDRIS data-sharing protocol and public-safe data dictionary",
       "exposed-population denominators and hazard-specific event windows",
-      "independent warning-system, survey-methodology and privacy review"
+      "independent warning-system, survey-methodology and privacy review",
+      "J-STAGE Data dataset/code package for independent reanalysis after checking its licence, file integrity and variable definitions."
     ]
   },
   "privacy": {

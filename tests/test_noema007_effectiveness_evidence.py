@@ -57,6 +57,22 @@ class Noema007EffectivenessEvidenceTests(unittest.TestCase):
         self.assertFalse(finding["causal_claim"])
         self.assertIn("Observational", " ".join(finding["limitations"]))
 
+    def test_gsec_repository_lists_full_report_but_bytes_are_not_claimed_retrieved(self):
+        source = next(x for x in self.data["sources"] if x["id"] == "LRF_EVIDENCE_REVIEW")
+        self.assertIn("full technical report", source["role"])
+        self.assertIn("not retrieved", source["role"])
+        self.assertTrue(any(x["id"] == "LRF_BRIEFING" for x in self.data["sources"]))
+
+    def test_kotani_prefecture_level_exposure_and_assumptions_are_explicit(self):
+        finding = next(x for x in self.data["findings"] if x["id"] == "KOTANI_DATA_GRANULARITY")
+        self.assertFalse(finding["causal_claim"])
+        self.assertIn("prefecture-level", finding["statement"])
+        far = next(x for x in self.data["findings"] if x["id"] == "KOTANI_FALSE_ALARM")
+        self.assertTrue(any("prefecture-level" in limitation for limitation in far["limitations"]))
+        self.assertTrue(any("omitted-variable bias" in limitation for limitation in far["limitations"]))
+        self.assertIn("not independent municipality-level measurements", " ".join(finding["limitations"]))
+        self.assertTrue(any(x["id"] == "KOTANI_DATASET" for x in self.data["sources"]))
+
     def test_no_finding_claims_a_causal_effect_or_exposes_personal_data(self):
         self.assertTrue(all(x["causal_claim"] is False for x in self.data["findings"]))
         self.assertFalse(self.data["privacy"]["raw_microdata_copied"])
