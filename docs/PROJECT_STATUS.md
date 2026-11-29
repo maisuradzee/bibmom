@@ -1,4 +1,43 @@
-## Run102 — 2026-11-30
+## Run103 — 2026-11-30
+
+**Main before status-sync PR #485:** `b7733454a6bf963263e530b233206d780749c877`.
+**Merged research PRs:** #483 (NOEMA-2026-070) and #484 (INFRA-001 Run103 PR429 audit).
+**Portfolio:** five active streams; 60 Preliminary / 0 Published.
+**Quality CI on exact PR #484 head:** 1,501 tests passed, 1 skipped (optional MPFR); frozen-result reproductions, schema checks, site build and publication-boundary checks passed. AquaSignal WRP 2025 cross-format reproduction passed.
+**Pages:** post-merge deployment was not verified through the available workflow reader; the portal is not claimed updated.
+
+### NOEMA-2026-009 — Global WASH / NOEMA-2026-070
+- WHO/UNICEF JMP 2025 safely managed sanitation estimates: 2015 rural/urban/total 40/6/21%; 2024 50/71/63%. Source-rounded change +10/+65/+42 pp.
+- Urban-minus-rural estimate difference changes from -34 pp to +21 pp (+55 pp). This is a modelled estimate-order reversal, not causal proof of infrastructure or health impact.
+- WHO metadata describes household survey/census and administrative treatment inputs, regression/extrapolation and adjusted/predicted statistics.
+- Corrected printed source locators in NOEMA-2026-069: Annex 3 p.120 basic/population, p.121 safely managed water; Annex 4 p.138 basic sanitation, p.139 safely managed sanitation.
+
+### AquaSignal — NOEMA-2026-006
+- Retried the official NEA 2021–2025 groundwater RAR archive. The web reader rejected the archive content type and the container failed to resolve the FTP host. No bytes, SHA-256, contents or reuse licence were obtained.
+- Decree No.447/2026 deadline for the 2027 water-monitoring plan is 2026-12-01; it remains upcoming on this snapshot. No non-submission or breach finding is made.
+
+### NOEMA-005 — NOEMA-2026-005
+- No new physical CPU benchmark. Exact PR #484 Quality CI reproduced existing frozen artifacts; this is regression/reproduction, not a new benchmark or bare-metal speedup.
+
+### NOEMA-007 — NOEMA-2026-007
+- No new approved 11-basin plans, station commissioning/uptime/telemetry or warning-to-action outcome data. Operational readiness is not promoted.
+
+### INFRA-001 — NOEMA-INFRA-001
+- Current Main after PR #484: `b7733454a6bf963263e530b233206d780749c877`.
+- PR #429: 14 ahead / 406 behind, diverged, 8 changed files, `mergeable=false`, 0 submitted review objects.
+- Current owner-authorized protection read-back unavailable. Run102 `protected=false`/empty-rulesets is last-known only. PR #429 remains open and unmerged; no restore drill or production restore certification.
+
+### Evidence and next priorities
+- FACT: published JMP estimates and WHO methodology; exact Git comparison and PR metadata.
+- REPRODUCED RESULT: deterministic percentage-point arithmetic and 1,501-test repository CI/frozen-result suite.
+- INFERENCE: sanitation estimate-order reversal; mechanism not identified.
+- HYPOTHESIS: urban treatment/reporting inputs may explain part of the change; underlying series required.
+- UNTESTED IDEA: country-year input-provenance bridge and causal decomposition.
+- Next: verify NEA plan after 1 December; obtain groundwater RAR bytes and reuse terms; acquire JMP input/revision/uncertainty data; obtain 11-basin and warning-to-action data; continue NOEMA-005 on independent physical hosts; obtain owner-authorized Main protection and independent restore review.
+
+Full audit: `docs/run-audits/2026-11-30-run-103.md`.
+
+## Run102 archive — 2026-11-30
 
 **Main at status-sync start:** e8ba867d7c6309d87c547cb92730b0f23af286f3.
 **Merged research PRs:** #478 (AquaSignal denominator crosswalk), #480 (NOEMA-005 provenance hardening), #481 (Georgia JMP service ladder). PR #479 was superseded and closed; no merge.
