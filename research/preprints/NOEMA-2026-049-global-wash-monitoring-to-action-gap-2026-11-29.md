@@ -130,3 +130,8 @@ A metric can be joined only when geography, time period, population, indicator d
 
 
 Run89 component extraction note: the portal's World 2023 row also lists rivers 49.7, open water bodies 52.2 and groundwater 79.9. The same page reports that its 123-country/area reporting set covers 80% of world population, 88% of world economy and 81% of world land area. These are reporting coverage measures, not drinking-water service outcomes. The Georgia groundwater 92 and World groundwater 79.9 values are retained as descriptive-only because their denominators and monitored-site frames are not exposed in the rendered table.
+
+
+### FACT — official 6.3.2 classification rule
+
+UNEP identifies five Level 1 core parameter groups: oxygen, salinity, nitrogen, phosphorus and acidification. UN-Water states that an individual water body is classified as good when at least 80% of its monitoring values meet the applicable target values. The overall indicator is then the proportion of assessed water bodies classified good. Therefore Georgia's 92% portal row must not be described as 92% of water samples passing or 92% of households receiving safe drinking water. Level 2 may include additional national parameters and alternative monitoring approaches, so parameter coverage must be checked before country-to-country comparisons.
