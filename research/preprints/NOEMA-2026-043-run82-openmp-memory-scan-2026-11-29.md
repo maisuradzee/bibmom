@@ -9,7 +9,7 @@
 
 ## Research question
 
-When a deterministic cancellation-heavy binary64 input is larger than the reported last-level cache, how do naive, Kahan, and full-state Neumaier reductions compare for exact-result recovery and wall-time scan throughput on 1, 2 and 4 actual OpenMP workers?
+For a deterministic cancellation-heavy binary64 input occupying 256 MiB, how do naive, Kahan, and full-state Neumaier reductions compare for exact-result recovery and wall-time scan throughput on 1, 2 and 4 actual OpenMP workers? The run does not record a verified last-level-cache size, so no cache-residency comparison is claimed.
 
 ## Human benefit
 
