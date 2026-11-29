@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "audit_id": "NOEMA-INFRA-001-RUN104",
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "b4fda23c3b1f2e5e8448f70341ae25cec6a949c3",
+  "pull_request": {
+    "number": 429,
+    "title": "INFRA-001: port signed backup restore to current Main",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "comparison_status": "diverged",
+    "ahead_by": 14,
+    "behind_by": 446,
+    "changed_files": 8,
+    "mergeable": false,
+    "submitted_review_count": 0
+  },
+  "branch_protection": {
+    "current_owner_readback_available": false,
+    "last_recorded_readback": {
+      "source_run": "Run102",
+      "main_sha": "6b572915b9058c9b48818b17d3f8c39f25d26289",
+      "protected": false,
+      "rulesets_count": 0,
+      "detailed_classic_endpoint_http_status": 403
+    },
+    "interpretation": "The Run102 protection read-back is stale relative to Run104 Main. This integration run cannot obtain a current owner-authorized live branch-protection/ruleset read-back; HTTP 403 is an access limitation, not proof that settings are absent."
+  },
+  "restore_assurance": {
+    "independent_security_review_completed": false,
+    "conflict_safe_reconciliation_completed": false,
+    "clean_host_restore_drill_completed": false,
+    "external_trust_and_anti_rollback_verified": false,
+    "production_restore_performed": false
+  },
+  "decision": "keep_open_unmerged",
+  "limitations": [
+    "The commit comparison is exact for Main b4fda23c3b1f2e5e8448f70341ae25cec6a949c3 and PR head 0b2116c3c6109b398ac5ee450e8ae32dd79c5039.",
+    "Zero submitted reviews is a PR review-list observation, not evidence that no off-platform review occurred.",
+    "The live branch-protection/ruleset configuration was not re-read by a repository owner; the Run102 protected=false observation is last-known only.",
+    "The PR is 14 commits ahead and 446 behind, diverged, and mergeable=false; no rebase or merge was attempted.",
+    "A signed manifest and staged SQLite checks do not prove ciphertext decryption, provider retention, key revocation, rollback resistance or clean-host disaster recovery.",
+    "No production restore or private backup access was performed."
+  ],
+  "previous_comparisons": [
+    {
+      "main_sha": "476a81b533dd2aa7ca14bb6a3deba50f35d75076",
+      "comparison_status": "diverged",
+      "ahead_by": 14,
+      "behind_by": 422,
+      "observed_after_merge_of_pr": 485
+    },
+    {
+      "main_sha": "b7733454a6bf963263e530b233206d780749c877",
+      "comparison_status": "diverged",
+      "ahead_by": 14,
+      "behind_by": 406,
+      "observed_after_merge_of_pr": 484
+    }
+  ]
+}
