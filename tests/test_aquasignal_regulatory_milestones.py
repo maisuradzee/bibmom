@@ -34,7 +34,7 @@ class AquaSignalRegulatoryMilestoneTests(unittest.TestCase):
         future = [item for item in self.record["milestones"] if item["status"] == "future_due"]
         self.assertGreaterEqual(len(future), 5)
         self.assertTrue(all(item["deadline"] == "2027-09-01" for item in future))
-        self.assertTrue(all("not yet due" in item["status_evidence"] or "not verified" in item["status_evidence"] for item in future))
+        self.assertTrue(all("2027-09-01" in item["status_evidence"] or "not verified" in item["status_evidence"] for item in future))
 
     def test_new_well_registry_excludes_legacy_wells_and_does_not_guarantee_sampling(self):
         well = next(item for item in self.record["milestones"] if item["id"] == "GE-NEW-DRINKING-WELL-REGISTRY")
@@ -72,3 +72,23 @@ class AquaSignalRegulatoryMilestoneTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_past_due_grouped_acts_are_unverified_not_noncompliant(self):
+        grouped = next(
+            item for item in self.record["milestones"]
+            if item["id"] == "GE-2026-09-01-REMAINING-IMPLEMENTING-ACTS"
+        )
+        self.assertEqual(grouped["status"], "overdue_unverified")
+        self.assertEqual(grouped["deadline"], "2026-09-01")
+        self.assertIn("not a finding", grouped["status_evidence"])
+        self.assertIn("river_basin_boundary_act", grouped["verification_items"])
+
+    def test_validator_rejects_future_deadline_marked_overdue(self):
+        changed = copy.deepcopy(self.record)
+        grouped = next(
+            item for item in changed["milestones"]
+            if item["id"] == "GE-2026-09-01-REMAINING-IMPLEMENTING-ACTS"
+        )
+        grouped["deadline"] = "2027-09-01"
+        errors = validate_regulatory_milestones(changed, as_of="2026-11-29")
+        self.assertTrue(any("overdue_unverified" in error for error in errors))
