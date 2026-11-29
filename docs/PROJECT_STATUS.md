@@ -13,7 +13,7 @@
 - PR #429 is 14 commits ahead / 303 behind, diverged, `mergeable=false`, with zero submitted reviews. It remains open and unmerged.
 
 **NOEMA-005**
-- No new physical CPU benchmark was run in this cycle. Existing frozen-result status was not represented as a new experiment.
+- No new physical CPU benchmark was run in this cycle. A separate frozen-summary cross-run analysis (Run52/58/89; 2,304 measurements) reproduced Neumaier-state exactness at 576/576, while all overall run-level median speedups remained below 1.0. No robust wall-time gain is claimed. See NOEMA-2026-067.
 
 Full audit: [docs/run-audits/2026-11-30-run-101.md](run-audits/2026-11-30-run-101.md).
 
