@@ -1991,7 +1991,8 @@
         "Run79: GCF FP068 catalogue metadata lists estimated completion 2027-04-12; the page body returned HTTP 403 to the reader, so these values remain metadata-only. LORTA's 2,103-household baseline and July 2027 endline schedule are evaluation design/timeline facts, not impact results.",
         "Run80: local SQLite metadata-only release ledger using BEGIN IMMEDIATE, unique batch/family constraints, exact-retry idempotency and concurrent synthetic submissions; closed JSON Schema and six unit tests.",
         "Run81 (2026-11-29): add the LRF Global Safety Evidence Centre's 111-study/54-country systematic-review summary, peer-reviewed flood-warning evidence and a 127-municipality Japan observational study; keep review-level, survey, country-capability and event-outcome evidence separate.",
-        "Run81 source audit (2026-11-29): inspected the published J-STAGE full text and corrected the Kotani evidence boundary. FAR/MER values are prefecture-level and assigned to municipalities under three assumptions; the study acknowledges omitted-variable bias and does not directly measure trust/action mediation. The GSEC repository lists the full LRF report and briefing, but report bytes/study-level tables were not retrieved."
+        "Run81 source audit (2026-11-29): inspected the published J-STAGE full text and corrected the Kotani evidence boundary. FAR/MER values are prefecture-level and assigned to municipalities under three assumptions; the study acknowledges omitted-variable bias and does not directly measure trust/action mediation. The GSEC repository lists the full LRF report and briefing, but report bytes/study-level tables were not retrieved.",
+        "Run a fail-closed cross-level evidence bridge before joining country-level MHEWS capability snapshots to respondent-level warning-action survey aggregates; require country rows, ISO3 keys, identical country-set fingerprint, aligned reference period and hazard scope, explicit denominators, provenance and uncertainty metadata. Passing status is descriptive-only, never causal or individual-level."
       ],
       "sources": [
         {
@@ -2838,8 +2839,8 @@
         "Independent privacy/security review and a trusted population-family planner are required before any production publication integration."
       ],
       "status": "active",
-      "status_detail": "Run81 (2026-11-29): added a source-bounded synthesis of the LRF 111-study/54-country early-warning effectiveness review, the peer-reviewed 2018 Japan flood analysis (127 municipalities), Kuller et al. (2021) and Jaime et al. (2026). Existing WRP warning and action bases remain distinct; MHEWS counts remain country-level capability. No Georgian operational effect estimate is available. Source-audit refinement: the published Kotani paper assigns prefecture-level FAR/MER values to municipalities under three assumptions and acknowledges possible omitted-variable bias; the association is not causal or municipality-specific. GSEC lists the full LRF technical report and briefing, but their bytes were not retrieved.",
-      "next_step": "Retrieve the full LRF technical report and J-STAGE Data package; verify licence, checksums and study-level evidence. Independently inspect the Kotani data/code and reanalyse at the actual prefecture-level exposure resolution. Then obtain the approved MHDRIS protocol and authorised Georgian warning/after-action aggregates.",
+      "status_detail": "Run81/82 evidence now includes the official MHEWS 2026 capability snapshot and an arithmetic reproduction of LRF WRP 2026 action-enabler aggregates. Run83 adds a fail-closed bridge that blocks their direct join: the frozen MHEWS input is country-level global counts, while the WRP result is respondent-level global/income-group aggregates; periods, hazard scopes and country-row availability also differ. No cross-source correlation or causal claim is made.",
+      "next_step": "Retrieve the official MHEWS Appendix C country mapping or versioned SFM country export; derive country-level WRP action estimates with PROJWT and design-based uncertainty; harmonize ISO3 country sets, reference periods and hazard scopes before any descriptive country-level association.",
       "success_metrics": [
         "გაფრთხილების მიღწევის, სწორად გაგებისა და feasible action-ის წილი",
         "alert-to-acknowledgement და alert-to-action დრო",
@@ -2884,7 +2885,8 @@
         "No new field survey is launched in LORTA treatment/control communities without evaluation-team coordination, ethics approval and explicit authorization.",
         "Synthetic concurrency invariant: eight distinct concurrent batches for one family produce exactly one committed ledger row and seven blocked attempts.",
         "Every effectiveness claim has a hazard-specific event/population denominator and distinguishes system capability, delivery, human receipt, comprehension, feasible action, completed action and outcome.",
-        "False-alarm and missed-event measures are evaluated alongside usable lead time and protective action; no universal threshold is assumed."
+        "False-alarm and missed-event measures are evaluated alongside usable lead time and protective action; no universal threshold is assumed.",
+        "Cross-source join remains blocked unless both inputs provide country-level rows, verified ISO3 keys, identical country-set fingerprints, aligned reference periods and hazard scopes, explicit denominators, provenance and uncertainty methods."
       ],
       "last_reviewed": "2026-11-29"
     },
