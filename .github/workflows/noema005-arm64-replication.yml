@@ -12,6 +12,7 @@ on:
       - tests/test_benchmark_noema005_threaded_reduction.py
       - tests/test_validate_noema005_arm64_report.py
       - research/drafts/NOEMA-2026-005-arm64-replication-protocol.md
+      - research/drafts/NOEMA-2026-005-arm64-30-repeat-protocol.md
       - research/drafts/NOEMA-2026-005-fsum-scalar-partials-2026-11-28.md
   workflow_dispatch:
 
@@ -26,7 +27,7 @@ jobs:
   benchmark:
     name: ${{ matrix.runner_key }} / ${{ matrix.mode }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -124,7 +125,7 @@ jobs:
           --repeat-count 65536
           --workers 1,2,4,8
           --warmups 1
-          --repetitions 3
+          --repetitions 30
           --expected-gil ${{ matrix.expected_gil }}
           --output "$RUNNER_TEMP/noema005-arm64-${{ matrix.runner_key }}-${{ matrix.mode }}.json"
 
@@ -134,6 +135,7 @@ jobs:
           "$RUNNER_TEMP/noema005-arm64-${{ matrix.runner_key }}-${{ matrix.mode }}.json"
           --expected-gil ${{ matrix.expected_gil }}
           --expected-architecture arm64
+          --expected-repetitions 30
 
       - name: Sanitize report before public artifact upload
         run: >-
