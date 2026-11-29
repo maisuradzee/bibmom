@@ -174,40 +174,103 @@
             ]
           },
           "frame_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "invited_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "completed_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "receipt_assessed_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "received_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "comprehension_assessed_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "comprehension_correct_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "action_feasibility_assessed_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           },
           "action_feasible_n": {
-            "type": "integer",
-            "minimum": 0
+            "anyOf": [
+              {
+                "const": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 10
+              }
+            ]
           }
         }
       }

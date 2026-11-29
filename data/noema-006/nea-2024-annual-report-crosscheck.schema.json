@@ -91,7 +91,8 @@
         "nitrate_field_study_points",
         "confirmed_nitrate_positive_points",
         "automatic_stations_added_during_2024",
-        "total_automatic_station_count"
+        "total_automatic_station_count",
+        "regional_analysis_counts"
       ],
       "properties": {
         "monitoring_points": {
@@ -147,6 +148,64 @@
         },
         "total_automatic_station_count": {
           "type": "null"
+        },
+        "regional_analysis_counts": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "region",
+              "chemical",
+              "microbiological",
+              "heavy_metals",
+              "petroleum_products",
+              "reported_total",
+              "petroleum_products_reported_as_dash"
+            ],
+            "properties": {
+              "region": {
+                "enum": [
+                  "Adjara",
+                  "Guria",
+                  "Imereti",
+                  "Samegrelo-Zemo Svaneti",
+                  "Shida Kartli",
+                  "Kvemo Kartli",
+                  "Mtskheta-Mtianeti",
+                  "Kakheti"
+                ]
+              },
+              "chemical": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "microbiological": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "heavy_metals": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "petroleum_products": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "reported_total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "petroleum_products_reported_as_dash": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       }
     },

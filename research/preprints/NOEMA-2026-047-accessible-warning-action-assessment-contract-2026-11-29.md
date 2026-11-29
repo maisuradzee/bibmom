@@ -23,7 +23,7 @@ UNDRR, WMO, IFRC and ITU's 2026 operational guidance treats human mobility as a 
 
 - **FACT — UNDRR/WMO/IFRC/ITU 2026:** the operational guidance says mobile populations include people moving through routes, workplaces and transit hubs, as well as people who may be unable to move because of poverty, disability or insecurity. It frames inclusion as strengthening the existing multi-hazard warning system, not creating a separate system.
 - **FACT — peer-reviewed review (2025):** Villarreal, MacPherson-Krutsky and Painter's *Barriers and best practices for inclusive emergency alerts and warnings* (International Journal of Disaster Risk Reduction, 125, 105581; DOI 10.1016/j.ijdrr.2025.105581) synthesizes barriers involving agency capacity, delays or gaps in multiple languages, inaccessible channels, inaccurate translation, trust and hazard familiarity. Its recommendations include multiple channels, plain language, meaning-preserving translation, community partners and language-access plans.
-- **FACT — UNDRR 2023 Global Survey:** 6,342 responses from 132 countries; the published summary reports limited progress in disability inclusion over the preceding decade. This is a global inclusion signal, not a measurement of a specific Georgian warning event or causal warning effectiveness.
+- **FACT — UNDRR 2023 Global Survey:** 6,342 responses from 132 countries; the published summary reports limited progress in disability inclusion over the preceding decade. It reports 11% awareness of national DRR plans and 14% of subnational plans, only 8% saying local DRR plans addressed specific disability needs, and 86% reporting no participation in community-level DRR planning. These are survey-reported global inclusion signals, not Georgia-specific estimates or measurements of a specific warning event or causal warning effectiveness.
 - **FACT — scope limit:** the 2025 peer-reviewed review focuses on emergency alerting in the United States. Its barriers are relevant design hypotheses for Georgia, not direct estimates of Georgian prevalence or agency capability.
 
 ## Prototype and method
@@ -35,7 +35,7 @@ The new schema and validator represent an assessment cell by:
 - message format;
 - separate survey denominators for human receipt, comprehension and action feasibility.
 
-The prototype deliberately excludes direct identifiers, person-level disability/mobility/migration status, exact coordinates, raw message content and movement histories. Observed aggregate records require both data-controller and privacy-review approval. Cells below the configured minimum size are rejected. The minimum size of 10 is only an engineering suppression floor; it is not a legal safe harbor or a guarantee against re-identification.
+The prototype deliberately excludes direct identifiers, person-level disability/mobility/migration status, exact coordinates, raw message content and movement histories. Observed aggregate records require both data-controller and privacy-review approval. These approval booleans are caller-attested metadata; the prototype does not authenticate reviewers or approval evidence. Every non-zero count below the configured minimum is rejected, not only the completed-response total. The minimum size of 10 is only an engineering suppression floor; it is not a legal safe harbor or a guarantee against re-identification.
 
 ## REPRODUCED RESULT — software validation only
 
@@ -67,6 +67,7 @@ The prototype is a measurement layer, not an alert issuer. It must not delay off
 - The UNDRR 2023 survey measures disability inclusion broadly and does not by itself establish warning receipt or action outcomes.
 - Self-reported comprehension and feasibility are not independently verified protective behaviour.
 - Small-cell suppression alone does not eliminate re-identification risk; geography, repeated releases and auxiliary data must also be reviewed.
+- Approval booleans are caller-attested and are not cryptographically authenticated by this prototype.
 - The prototype does not establish causal effects or a national ranking.
 
 ## Next steps

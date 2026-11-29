@@ -37,6 +37,25 @@ class Nea2024AnnualReportCrosscheckTests(unittest.TestCase):
         self.assertEqual(sum(groundwater["analysis_or_sample_counts"].values()), 394)
         self.assertTrue(groundwater["category_sum_matches_reported_total"])
 
+    def test_regional_table_reconciles_to_reported_category_totals_without_unique_sample_claim(self):
+        rows = self.record["groundwater_2024"]["regional_analysis_counts"]
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(sum(row["reported_total"] for row in rows), 394)
+        self.assertEqual(sum(row["chemical"] for row in rows), 142)
+        self.assertEqual(sum(row["microbiological"] for row in rows), 137)
+        self.assertEqual(sum(row["heavy_metals"] for row in rows), 100)
+        self.assertEqual(sum(row["petroleum_products"] or 0 for row in rows), 15)
+        for row in rows:
+            if row["petroleum_products_reported_as_dash"]:
+                self.assertIsNone(row["petroleum_products"])
+            else:
+                self.assertIsInstance(row["petroleum_products"], int)
+            self.assertEqual(
+                row["chemical"] + row["microbiological"] + row["heavy_metals"] + (row["petroleum_products"] or 0),
+                row["reported_total"],
+            )
+        self.assertIn("regions absent from the table are not assumed", " ".join(self.record["guardrails"]))
+
     def test_arithmetic_does_not_authorize_category_percentages_or_unique_sample_claims(self):
         groundwater = self.record["groundwater_2024"]
         self.assertEqual(groundwater["categories_mutually_exclusive"], "not_stated")
@@ -59,6 +78,9 @@ class Nea2024AnnualReportCrosscheckTests(unittest.TestCase):
         self.assertEqual(matrices["black_sea_coastal_water"]["stations"], 12)
         self.assertEqual(matrices["black_sea_coastal_water"]["frequency"], "monthly")
         self.assertIsNone(matrices["black_sea_coastal_water"]["reported_samples"])
+
+    def test_surface_water_reporting_frames_are_not_treated_as_a_trend(self):
+        self.assertTrue(any("331 points on 137 water bodies" in item for item in self.record["guardrails"]))
 
     def test_cross_publication_match_is_not_independent_audit(self):
         check = self.record["cross_publication_check"]

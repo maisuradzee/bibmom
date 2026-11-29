@@ -1270,7 +1270,7 @@
             "National Environmental Agency of Georgia"
           ],
           "citation": "NEA announcement, 2026-11-26; report and nitrate field methodology stated as prepared.",
-          "url": "https://www.nea.gov.ge/Ge/News/3461",
+          "url": "https://nea.gov.ge/ajs/News/3461",
           "type": "primary_agency_announcement",
           "publication_date": "2026-11-26",
           "accessed_at": "2026-11-28"
@@ -3555,6 +3555,147 @@
         "China used an opt-in web panel in 2025 and requires the source methodology caveat.",
         "Only aggregate data are stored; CC BY-SA 4.0 attribution/share-alike terms apply."
       ]
+    },
+    {
+      "id": "NOEMA-2026-046",
+      "title": "AquaSignal — NEA 2024 annual-report groundwater cross-publication check",
+      "date": "2026-11-29",
+      "category": "water safety / groundwater monitoring evidence provenance",
+      "summary": "NEA-ს 2024 წლიური ანგარიში ასახელებს 72 მიწისქვეშა წყლის მონიტორინგის პუნქტსა და 394 ლაბორატორიულ სინჯს (142 ქიმიური, 137 მიკრობიოლოგიური, 100 მძიმე მეტალი, 15 ნავთობპროდუქტი); იგივე აგრეგატები ემთხვევა საქართველოს მე-6 ციკლის UNECE/WHO თვითანგარიშს. ეს არის ერთი სამთავრობო ანგარიშგების ჯაჭვის cross-publication consistency და არა დამოუკიდებელი ლაბორატორიული აუდიტი. 42 ნიტრატის რისკის საველე წერტილი დადებითი აღმოჩენა არ არის; ორი ახალი ავტომატური სადგური ქსელის სრული რაოდენობა არ არის. ზედაპირული და შავი ზღვის წყლის მნიშვნელი მიწისქვეშა წყლისგან განცალკევებულია.",
+      "file": "research/preprints/NOEMA-2026-046-aquasignal-nea-2024-annual-report-cross-publication-check-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "2024 Annual Report",
+          "authors": [
+            "LEPL National Environmental Agency of Georgia"
+          ],
+          "citation": "LEPL National Environmental Agency of Georgia. (undated). 2024 Annual Report, groundwater pp. 7–8 and surface-water monitoring p. 11. Accessed 2026-11-29.",
+          "url": "https://www.nea.gov.ge/Ge/Download/File/1354",
+          "type": "official_primary_annual_report",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle)",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government of Georgia. (2025-04-01). Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle).",
+          "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
+          "type": "official_government_self_report",
+          "publication_date": "2025-04-01",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "2021–2025 groundwater monitoring report and nitrate-risk field methodology announcement",
+          "authors": [
+            "LEPL National Environmental Agency of Georgia"
+          ],
+          "citation": "LEPL National Environmental Agency of Georgia. (2026-11-26). Announcement of the prepared 2021–2025 groundwater report and nitrate-risk field methodology.",
+          "url": "https://nea.gov.ge/ajs/News/3461",
+          "type": "official_announcement",
+          "publication_date": "2026-11-26",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "primary-source cross-publication check and deterministic aggregate arithmetic",
+        "snapshot": "data/noema-006/nea-2024-annual-report-crosscheck-2026-11-29.json",
+        "schema": "data/noema-006/nea-2024-annual-report-crosscheck.schema.json",
+        "test": "tests/test_noema006_nea_2024_annual_report_crosscheck.py",
+        "method": "Transcribe only official aggregate values, compare same-field government publications, keep matrix and denominator semantics explicit, and do not infer sample uniqueness, positive nitrate prevalence or current operating status."
+      },
+      "limitations": [
+        "Both publications may derive from the same NEA administrative reporting chain; matching figures are not independent measurement verification.",
+        "The report does not establish whether the four laboratory categories are mutually exclusive or whether counts represent unique physical samples.",
+        "The 42 nitrate-risk field-study points are not a confirmed-positive numerator.",
+        "Two automatic stations added during 2024 are not the total active station count.",
+        "The 72 groundwater point count remains unreconciled with the separate 66-well plus 8-spring figures because shared scope and disjointness are not stated.",
+        "No sample-level results, exact station coordinates, nitrate concentrations, exposure estimates or potability conclusions are available in the reviewed passages.",
+        "The NEA 2021–2025 RAR archive remains not retrieved, unhashed and uninspected; no reuse terms or row-level schema are verified."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-046-aquasignal-nea-2024-annual-report-cross-publication-check-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-047",
+      "title": "NOEMA-007 — accessible warning-to-action assessment contract",
+      "date": "2026-11-29",
+      "category": "disaster risk reduction / accessible early warning",
+      "summary": "UNDRR/WMO/IFRC/ITU-ის 2026 ოპერაციული სახელმძღვანელო და 2025 წლის რეცენზირებული მიმოხილვა მიუთითებს, რომ გაფრთხილებებში ენობრივი, არხისა და ხელმისაწვდომობის ბარიერები მნიშვნელოვანია, მათ შორის მობილური და დროებით ადგილზე მყოფი მოსახლეობისთვის. UNDRR-ის 2023 გლობალურ გამოკითხვაში (6,342 პასუხი, 132 ქვეყანა) მხოლოდ 11% ცნობდა ეროვნულ DRR გეგმებს, 14% — სუბნაციონალურ გეგმებს; 8% ამბობდა, რომ ადგილობრივი გეგმები შეზღუდული შესაძლებლობის საჭიროებებს ითვალისწინებდა, ხოლო 86% არ მონაწილეობდა ადგილობრივ გადაწყვეტილებებში. ეს გლობალური სიგნალებია და არა საქართველოს შეფასება. შეიქმნა სინთეზური, აგრეგირებული channel-language-format assessment contract, რომელიც ადამიანის მიღებას, გაგებასა და მოქმედების შესაძლებლობას ცალკე მნიშვნელებით ზომავს; უარყოფს პერსონალურ/მგრძნობიარე ველებსა და დაუმტკიცებელ observed aggregate-ს. საქართველოს საველე პილოტი ან მიზეზობრივი ეფექტი ჯერ არ არსებობს.",
+      "file": "research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Early Warning Systems for Mobile Populations: Operational Guidance",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction",
+            "World Meteorological Organization",
+            "International Federation of Red Cross and Red Crescent Societies",
+            "International Telecommunication Union"
+          ],
+          "citation": "UNDRR, WMO, IFRC and ITU. (2026). Early Warning Systems for Mobile Populations: Operational Guidance.",
+          "url": "https://www.undrr.org/publication/documents-and-publications/early-warning-systems-mobile-populations-operational",
+          "type": "official_operational_guidance",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Barriers and best practices for inclusive emergency alerts and warnings",
+          "authors": [
+            "M. Villarreal",
+            "C. MacPherson-Krutsky",
+            "M. A. Painter"
+          ],
+          "citation": "Villarreal, M., MacPherson-Krutsky, C., & Painter, M. A. (2025). Barriers and best practices for inclusive emergency alerts and warnings. International Journal of Disaster Risk Reduction, 125, 105581.",
+          "url": "https://doi.org/10.1016/j.ijdrr.2025.105581",
+          "type": "peer_reviewed",
+          "publication_date": "2025",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "2023 Global Survey Report on Persons with Disabilities and Disasters",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "UNDRR. (2023). 2023 Global Survey Report on Persons with Disabilities and Disasters.",
+          "url": "https://www.undrr.org/report/2023-gobal-survey-report-on-persons-with-disabilities-and-disasters",
+          "type": "official_global_survey_report",
+          "publication_date": "2023",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Inclusive early warning early action: checklist and implementation guide",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "UNDRR et al. (2023). Inclusive early warning early action: checklist and implementation guide.",
+          "url": "https://www.undrr.org/publication/documents-and-publications/inclusive-early-warning-early-action-checklist-and-0",
+          "type": "official_implementation_guidance",
+          "publication_date": "2023",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "structured documentary synthesis plus synthetic-only schema and validator prototype",
+        "schema": "data/noema-007/warning-accessibility-assessment.schema.json",
+        "fixture": "data/noema-007/warning-accessibility-assessment-synthetic.json",
+        "implementation": "noema_core/warning_accessibility.py",
+        "test": "tests/test_noema007_warning_accessibility.py",
+        "method": "Represent aggregate assessment cells by channel, language and format; retain distinct denominators for human receipt, comprehension and action feasibility; fail closed on person-level/sensitive fields, small cells and observed aggregates without approvals; do not pool unlike cells or estimate causal effects."
+      },
+      "limitations": [
+        "No Georgian operational warning event dataset or field pilot was obtained.",
+        "UNDRR operational guidance is implementation guidance, not an empirical effect-size study.",
+        "The 2025 peer-reviewed review is U.S.-focused; transferability to Georgia is a hypothesis, not a measured fact.",
+        "The 2023 UNDRR disability survey is a broad inclusion signal and does not directly measure warning receipt or action outcomes.",
+        "Self-reported comprehension and action feasibility do not independently verify protective behaviour.",
+        "The minimum cell size of 10 is an engineering suppression floor, not a legal safe harbor or a guarantee against re-identification.",
+        "No causal effect, national ranking or improvement in Georgian warning outcomes is claimed."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md"
     }
   ]
 }
