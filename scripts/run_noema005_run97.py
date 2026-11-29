@@ -61,7 +61,7 @@ def summarize(raw: dict) -> dict:
         raise ValueError("expected 42 layout/method/thread configurations")
     keys = [(x["layout"], x["method"], x["threads"]) for x in rows]
     if len(keys) != len(set(keys)):
-        raise Valuerror("duplicate configuration")
+        raise ValueError("duplicate configuration")
     by = {}
     for layout in LAYOUTS:
         for method in METHODS:
@@ -85,7 +85,7 @@ def summarize(raw: dict) -> dict:
             "The Kahan correction state is not a general exact expansion; merging sum and -correction did not recover all interleaved cases.",
             "Timings include OpenMP team creation/join and are affected by VM scheduling and a four-CPU-equivalent quota.",
             "No CPU affinity, frequency locking, NUMA controls, hardware counters or DRAM bandwidth measurement.",
-            "Effective input throughput is not hardware DRA] bandwidth; long double is ABI-dependent.",
+            "Effective input throughput is not hardware DRAM bandwidth; long double is ABI-dependent.",
             "Exact reference uses Python Fraction over the exact binary64 fixture values; MPFR was not available.",
         ],
     }
@@ -124,7 +124,7 @@ def run(root: Path, source_commit: str) -> dict:
         "summary_path": summary_path.name, "summary_sha256": sha(summary_bytes),
         "exact_reference_fraction": summary["exact_reference_fraction"],
         "exact_reference_method": "Python fractions.Fraction over exact binary64 fixture values",
-        "created_at_utc": subprocess.run(["date", "-u", "+%Y-%m-%dTHH%:%M:%SZ"], capture_output=True, text=True).stdout.strip(),
+        "created_at_utc": subprocess.run(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], capture_output=True, text=True).stdout.strip(),
         "configuration_count": summary["total_configurations"], "measured_reductions": summary["total_measurements"],
         "compiler": raw["compiler"], "compiler_flags": FLAGS,
         "environment": raw["environment"],
@@ -134,7 +134,7 @@ def run(root: Path, source_commit: str) -> dict:
     return {"raw": raw, "summary": summary, "manifest": manifest}
 
 if __name__ == "__main__":
-    ap = argpars.ArgumentParser()
+    ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
     ap.add_argument("--source-commit", required=True)
     args = ap.parse_args()
