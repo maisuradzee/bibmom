@@ -4,15 +4,15 @@
   "record_id": "wa_synthetic_20261129_01",
   "event": {
     "hazard": "flood",
-    "authority": "National Environmental Agency",
-    "warning_reference": "NEA-WARN-2026-001",
-    "source_url": "https://nea.gov.ge/",
+    "authority": "SYNTHETIC FIXTURE ONLY — no real issuing authority",
+    "warning_reference": "SYNTH-WARN-2026-001",
+    "source_url": "https://example.org/synthetic-warning",
     "issued_at_utc": "2026-11-25T08:00:00Z",
     "action_deadline_utc": "2026-11-25T10:00:00Z"
   },
   "scope": {
     "area_level": "municipality",
-    "area_code": "GE-TBILISI"
+    "area_code": "GE-TEST-AREA"
   },
   "assessment_window": {
     "start_utc": "2026-11-25T08:00:00Z",
