@@ -41,6 +41,12 @@ class BakurianiEiaEvidenceTests(unittest.TestCase):
 
     def test_missing_eia_payload_is_not_misreported_as_server_outage(self):
         self.assertEqual(self.record["access"]["active_eia_report_payload"], "not_extracted_from_portal_text_view")
+        self.assertEqual(self.record["access"]["reason_for_2024_termination"], "not_established_from_metadata")
+        self.assertEqual(self.record["access"]["linked_documents_content"], "not_extracted_from_portal_text_view")
+        deficiency = next(x for x in self.record["related_documents"] if x["document_number"] == "2939")
+        self.assertEqual(deficiency["category"], "Deficiency letter")
+        self.assertEqual(deficiency["registered_date"], "2024-09-30")
+        self.assertEqual(deficiency["causal_link_to_status_change"], "unverified_same_date_only")
         self.assertIn("No design capacity", self.record["non_findings"][1])
 
     def test_no_pollution_or_approval_claim_is_made(self):
