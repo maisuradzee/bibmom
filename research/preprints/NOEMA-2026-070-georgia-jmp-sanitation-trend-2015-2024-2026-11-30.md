@@ -18,7 +18,7 @@ Safely managed sanitation requires more than a toilet or sewer connection: excre
 
 ## FACT — source-reported values
 
-The WHO/UNICEF JMP 2025 report's Annex 4, p.138, reports safely managed sanitation coverage for Georgia as follows:
+The WHO/UNICEF JMP 2025 report's Annex 4, p.139, reports safely managed sanitation coverage for Georgia as follows:
 
 | Reference year | Rural | Urban | Total |
 |---|---:|---:|---:|
@@ -27,7 +27,7 @@ The WHO/UNICEF JMP 2025 report's Annex 4, p.138, reports safely managed sanitati
 
 The same report's Figure 59 lists Georgia among countries with at least a 10 percentage-point increase and shows a 42-point increase in total safely managed sanitation coverage from 2015 to 2024.
 
-The report's Annex 3, p.120, provides a comparator for safely managed drinking water:
+The report's Annex 3, p.121, provides a comparator for safely managed drinking water:
 
 | Reference year | Rural | Urban | Total |
 |---|---:|---:|---:|
