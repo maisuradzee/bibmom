@@ -11,8 +11,8 @@ class Run99StatusSyncTests(unittest.TestCase):
     def test_readme_and_project_status_identify_exact_run99_merges(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("# NOEMA Run100"))
-        self.assertTrue(status.startswith("# NOEMA Run100"))
+        self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run101 — 2026-11-30"))
         for text in (readme, status):
             self.assertIn("e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5", text)
             self.assertIn("d9a7603968c59cb4c98274527bc5ea9ab93de47d", text)
