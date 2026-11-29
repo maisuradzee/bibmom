@@ -41,7 +41,10 @@ def reproduce(root=ROOT):
     p=d/m["summary_path"];b=p.read_bytes()
     if sha(b)!=m["summary_sha256"]:raise ValueError("summary SHA mismatch")
     result=summarize(raw)
-    if json.loads(b)!=result:raise ValueError("frozen summary does not reproduce")
+    frozen=json.loads(b)
+    if frozen!=result:
+        differences={k:{"frozen":frozen.get(k),"reproduced":result.get(k)} for k in sorted(set(frozen)|set(result)) if frozen.get(k)!=result.get(k)}
+        raise ValueError("frozen summary does not reproduce: "+json.dumps(differences,sort_keys=True))
     return result
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--root",type=Path,default=ROOT);a=ap.parse_args();r=reproduce(a.root)
