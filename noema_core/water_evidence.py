@@ -105,10 +105,15 @@ def validate_water_evidence_claim(
             raise ValueError("denominator must be a positive integer")
         if numerator > denominator:
             raise ValueError("numerator cannot exceed denominator")
-        _positive_number(values["limit_value"], "limit_value")
+        limit_value = values["limit_value"]
+        if isinstance(limit_value, bool) or not isinstance(limit_value, Real):
+            raise ValueError("limit_value must be a finite non-negative number")
+        if not isfinite(float(limit_value)) or float(limit_value) < 0:
+            raise ValueError("limit_value must be a finite non-negative number")
         if not isinstance(values["limit_unit"], str) or not values["limit_unit"].strip():
             raise ValueError("limit_unit must be a non-empty string")
-        if values["comparison_operator"] not in {"<", "<=", ">", ">=", "="}:
+        operator = values["comparison_operator"]
+        if not isinstance(operator, str) or operator not in {"<", "<=", ">", ">=", "="}:
             raise ValueError("unsupported comparison_operator")
 
     return {
