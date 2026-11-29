@@ -7,12 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class Run100StatusSyncTests(unittest.TestCase):
-    def test_readme_and_project_status_identify_run100(self):
+class Run101StatusSyncTests(unittest.TestCase):
+    def test_readme_and_project_status_identify_run101(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("# NOEMA Run100"))
-        self.assertTrue(status.startswith("# NOEMA Run100"))
+        self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run101 — 2026-11-30"))
         self.assertIn("# NOEMA Run99", readme)
         self.assertIn("# NOEMA Run99", status)
         self.assertIn("b2c0a1a725badd7abfc9729c060879b4a8e99ef2", readme)
@@ -46,7 +46,7 @@ class Run100StatusSyncTests(unittest.TestCase):
             "NOEMA-INFRA-001", "NOEMA-2026-009"
         })
         self.assertTrue(any("Run96" in x for x in by_id["NOEMA-2026-005"]["methodology"]))
-        self.assertIn("14 ahead / 275 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
+        self.assertIn("14 ahead / 303 behind", by_id["NOEMA-INFRA-001"]["status_detail"])
         self.assertEqual(by_id["NOEMA-2026-007"]["status"], "active")
 
     def test_run98_audit_and_bakuriani_privacy_boundary(self):
