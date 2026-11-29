@@ -103,7 +103,8 @@
         "Run 69: add immutable NitrateConversionResult preserving source and converted measurements, rounded factor 0.226, multiply/divide operation and factor-source ID; synthetic tests only.",
         "Audit the Government of Georgia's 2024 UNECE/WHO groundwater counts with a typed denominator contract: preserve the reported 72 points, 66 wells and 8 springs, flag the unresolved 2-count difference, block category percentages where exclusivity is unstated, keep nitrate field-study sites separate from positive detections, and do not compare the 56-to-88 target with 72 points until scope is reconciled.",
         "Run72: review the Government of Georgia sixth-cycle UNECE/WHO report's drinking-water section (PDF pp.54-58). Preserve E. coli percentages with missing denominators, the blank table-specific sample-origin response, blank chemical-compliance percentages and the report's own sampling-frame-change explanation; keep this separate from NEA raw-groundwater evidence.",
-        "Run74: reviewed the peer-reviewed 2019 WRP anticipated-harm study (Miller et al., Nature Communications 2024) and the HWISE WASH intervention evaluation (Miller et al., PLOS Water 2025). Added a six-class evidence ontology and claim-scope validator; survey perception, self-reported harm, experiential insecurity, laboratory measurement, parameter-specific compliance and service access remain separate. No new survey or laboratory experiment was performed; the 2019 anticipated-harm and 2025 experienced-harm percentages are not a time series."
+        "Run74: reviewed the peer-reviewed 2019 WRP anticipated-harm study (Miller et al., Nature Communications 2024) and the HWISE WASH intervention evaluation (Miller et al., PLOS Water 2025). Added a six-class evidence ontology and claim-scope validator; survey perception, self-reported harm, experiential insecurity, laboratory measurement, parameter-specific compliance and service access remain separate. No new survey or laboratory experiment was performed; the 2019 anticipated-harm and 2025 experienced-harm percentages are not a time series.",
+        "Run74 follow-up source check: PLOS Water full text confirms that the Nepal/Sierra Leone study did not collect the water-quality data required for a safely-managed classification; the highest reported service class was at-least basic. The 83 Nepal baseline, 75 endline and 71 paired HWISE counts are kept distinct from the Sierra Leone final matched n=981."
       ],
       "sources": [
         {
@@ -729,7 +730,7 @@
           "url": "https://doi.org/10.1371/journal.pwat.0000395",
           "type": "peer_reviewed_article",
           "accessed_at": "2026-11-29",
-          "note": "Miller et al.; HWISE experiential measures complemented resource-based service indicators in two WASH case studies. Abstract reports Nepal n=83 and Sierra Leone n=981; the Nepal endline analysis includes 71 households. Sierra Leone participant-level data are not public because of re-identification risk."
+          "note": "Miller et al.; HWISE experiential measures complemented resource-based service indicators in two WASH case studies. The study did not collect water-quality data required for a safely-managed classification; its highest service class was at-least basic. Nepal HWISE: 83 baseline, 75 endline, 71 paired; Sierra Leone final matched sample 981. Sierra Leone participant-level data are not public because of re-identification risk."
         }
       ],
       "data_needs": [
@@ -860,7 +861,8 @@
         "Denominator mixing could create unsupported monitoring-coverage or nitrate-prevalence percentages; the 2024 government self-report is not an independent measurement audit.",
         "The Government of Georgia sixth-cycle report lists E. coli percentages without exact denominators and leaves the table-specific sample-origin response blank; a source-reported 2024 sampling-frame expansion means the 2005/2019/2024 sequence is not an unqualified trend.",
         "The same report leaves arsenic, fluoride, lead and nitrate compliance percentages blank; missing values must not be coerced to zero or treated as compliance.",
-        "Conflating perceived risk or self-reported experienced harm with measured contamination, parameter-specific compliance or an overall potability verdict."
+        "Conflating perceived risk or self-reported experienced harm with measured contamination, parameter-specific compliance or an overall potability verdict.",
+        "Treating an at-least-basic service-ladder classification as safely managed when water-quality data are absent."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",
