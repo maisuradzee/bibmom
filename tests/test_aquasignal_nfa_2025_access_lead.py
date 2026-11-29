@@ -39,6 +39,26 @@ class AquaSignalNfa2025AccessLeadTests(unittest.TestCase):
         self.assertIsNone(self.document["drinking_water_sample_denominator"])
         self.assertEqual(self.document["denominator_status"], "not_published_on_landing_page")
 
+    def test_run79_records_tool_access_failures_without_claiming_remote_outage(self):
+        source = self.document["source"]
+        self.assertEqual(source["accessed_at"], "2026-11-29")
+        attempts = source["retrieval_attempts"]
+        self.assertEqual([item["outcome"] for item in attempts], [
+            "link_resolved",
+            "unsupported_binary_content_type",
+            "local_dns_resolution_failed",
+        ])
+        self.assertEqual(attempts[1]["http_status"], 400)
+        self.assertEqual(
+            attempts[1]["content_type"],
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+        self.assertIsNone(attempts[2]["http_status"])
+        self.assertIn("not evidence", attempts[2]["detail"])
+        self.assertEqual(source["retrieval_status"], "not_retrieved")
+        self.assertIsNone(source["sha256"])
+        self.assertIn("authorised", self.document["next_safe_step"])
+
     def test_no_row_level_or_operator_data_is_committed(self):
         privacy = self.document["privacy"]
         self.assertFalse(privacy["raw_payload_committed"])
