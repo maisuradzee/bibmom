@@ -93,7 +93,7 @@ class AquaSignalSamplingExecutionTests(unittest.TestCase):
             "tested_count": 90,
             "evidence_ref": "opaque-nfa-execution-002",
         })
-        with self.assertRaisesRegex(SamplingExecutionError, "requires the preceding"):
+        with self.assertRaisesRegex(SamplingExecutionError, "missing valid_count"):
             validate_sampling_execution_record(value)
 
     def test_boolean_is_not_accepted_as_a_sample_count(self):

@@ -78,17 +78,16 @@ def validate_sampling_execution_record(record: Mapping[str, Any]) -> None:
         raise SamplingExecutionError("record_id is not the approved snapshot")
     if record["study_id"] != "NOEMA-2026-006" or record["evidence_status"] != "FACT":
         raise SamplingExecutionError("study_id or evidence_status is unsupported")
+    source = record["source"]
+    if not isinstance(source, Mapping) or set(source) != _SOURCE_FIELDS:
+        raise SamplingExecutionError("source has missing or unapproved fields")
     try:
         as_of = date.fromisoformat(record["as_of"])
-        accessed_at = date.fromisoformat(record["source"]["accessed_at"])
+        accessed_at = date.fromisoformat(source["accessed_at"])
     except (TypeError, ValueError, KeyError) as exc:
         raise SamplingExecutionError("as_of/accessed_at must be ISO calendar dates") from exc
     if as_of.isoformat() != record["as_of"] or accessed_at > as_of:
         raise SamplingExecutionError("source date must not be after the snapshot date")
-
-    source = record["source"]
-    if not isinstance(source, Mapping) or set(source) != _SOURCE_FIELDS:
-        raise SamplingExecutionError("source has missing or unapproved fields")
     for field in ("publisher", "title", "publication_date_status"):
         if not isinstance(source[field], str) or not source[field].strip():
             raise SamplingExecutionError(f"source.{field} must be non-empty text")
@@ -105,7 +104,10 @@ def validate_sampling_execution_record(record: Mapping[str, Any]) -> None:
             raise SamplingExecutionError("planned group has missing or unapproved fields")
         group_id = group["group_id"]
         matrix = group["matrix"]
-        if group_id not in _GROUP_MATRIX or matrix not in _MATRICES:
+        if (
+            not isinstance(group_id, str) or group_id not in _GROUP_MATRIX
+            or not isinstance(matrix, str) or matrix not in _MATRICES
+        ):
             raise SamplingExecutionError("unsupported group_id or water matrix")
         if _GROUP_MATRIX[group_id] != matrix:
             raise SamplingExecutionError("sample group and water matrix do not match")
@@ -116,7 +118,7 @@ def validate_sampling_execution_record(record: Mapping[str, Any]) -> None:
         planned = group["planned_count"]
         if type(planned) is not int or planned <= 0:
             raise SamplingExecutionError("planned_count must be a positive integer")
-        if group["planned_count_kind"] not in {"fixed", "estimate"}:
+        if not isinstance(group["planned_count_kind"], str) or group["planned_count_kind"] not in {"fixed", "estimate"}:
             raise SamplingExecutionError("planned_count_kind must be fixed or estimate")
         planned_total += planned
 
@@ -124,7 +126,7 @@ def validate_sampling_execution_record(record: Mapping[str, Any]) -> None:
         if not isinstance(execution, Mapping) or set(execution) != _EXECUTION_FIELDS:
             raise SamplingExecutionError("execution has missing or unapproved fields")
         status = execution["status"]
-        if status not in {"not_retrieved", "reported", "document_reviewed"}:
+        if not isinstance(status, str) or status not in {"not_retrieved", "reported", "document_reviewed"}:
             raise SamplingExecutionError("unsupported execution evidence status")
         counts = {field: _count(execution[field], field) for field in _COUNT_FIELDS}
         if status == "not_retrieved":
@@ -219,7 +221,7 @@ def calculate_noncompliance_percentage(
     """Calculate a descriptive sample share only from same-analyte/matrix valid tests."""
     if denominator_basis != "valid_tested_samples_for_same_analyte_and_matrix":
         raise SamplingExecutionError("denominator must be valid tested samples for the same analyte and matrix")
-    if matrix not in _MATRICES:
+    if not isinstance(matrix, str) or matrix not in _MATRICES:
         raise SamplingExecutionError("unsupported water matrix")
     if not isinstance(analyte, str) or not analyte.strip() or len(analyte) > 120:
         raise SamplingExecutionError("analyte must be bounded non-empty text")
