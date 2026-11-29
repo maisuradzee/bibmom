@@ -13,7 +13,8 @@
     "reported_counts",
     "related_new_primary_source",
     "guardrails",
-    "privacy_boundary"
+    "privacy_boundary",
+    "protocol_status"
   ],
   "properties": {
     "schema_version": {
@@ -362,6 +363,113 @@
     "privacy_boundary": {
       "type": "string",
       "minLength": 40
+    },
+    "protocol_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument",
+        "depositary_status_as_of",
+        "georgia",
+        "2025_submission",
+        "source",
+        "interpretation"
+      ],
+      "properties": {
+        "instrument": {
+          "type": "string",
+          "minLength": 40
+        },
+        "depositary_status_as_of": {
+          "const": "2026-10-19"
+        },
+        "georgia": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "signature_date",
+            "ratification_or_accession_recorded",
+            "status"
+          ],
+          "properties": {
+            "signature_date": {
+              "const": "1999-06-17"
+            },
+            "ratification_or_accession_recorded": {
+              "const": false
+            },
+            "status": {
+              "const": "signatory_not_party"
+            }
+          }
+        },
+        "2025_submission": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "submitted_date",
+            "report_label",
+            "basis",
+            "report_states_not_party",
+            "report_states_protocol_targets_not_set",
+            "formal_party_compliance_inferred"
+          ],
+          "properties": {
+            "submitted_date": {
+              "const": "2025-04-01"
+            },
+            "report_label": {
+              "const": "Georgia (6th cycle)"
+            },
+            "basis": {
+              "const": "voluntary_non_party_summary_submission"
+            },
+            "report_states_not_party": {
+              "const": true
+            },
+            "report_states_protocol_targets_not_set": {
+              "const": true
+            },
+            "formal_party_compliance_inferred": {
+              "const": false
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "publisher",
+            "title",
+            "url",
+            "accessed_at",
+            "locator"
+          ],
+          "properties": {
+            "publisher": {
+              "const": "United Nations Treaty Collection"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 20
+            },
+            "url": {
+              "const": "https://treaties.un.org/Pages/ShowMTDSGDetails.aspx?chapter=27&lang=en&mtdsg_no=XXVII-5-a&src=UNTSONLINE&tabid=3"
+            },
+            "accessed_at": {
+              "const": "2026-11-30"
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
     }
   }
 }
