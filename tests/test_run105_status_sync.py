@@ -1,0 +1,50 @@
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Run105StatusSyncTests(unittest.TestCase):
+    def test_readme_and_project_status_are_run105(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
+        self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
+        self.assertIn("**Run105**", readme[:500])
+        self.assertTrue(status.startswith("## Run105 — 2026-11-30"))
+        self.assertIn("fe14700adc022dcec0cedbc31ab5585c1ab1a978", status[:2500])
+        self.assertIn("Run104 archive", readme)
+        self.assertIn("Run104 archive", status)
+
+    def test_portfolio_and_catalogue_counts(self):
+        portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
+        catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(portfolio["streams"]), 5)
+        self.assertEqual(len(catalogue["research"]), 64)
+        self.assertEqual({x["id"] for x in catalogue["research"][-2:]}, {"NOEMA-2026-073", "NOEMA-2026-074"})
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 64)
+        self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
+
+    def test_infra_readback_and_exact_main_pages_deployment(self):
+        snapshot = json.loads((ROOT / "data/infra-001/run105-governance-readback-2026-11-30.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["main"]["sha"], "fe14700adc022dcec0cedbc31ab5585c1ab1a978")
+        self.assertFalse(snapshot["branch_protection"]["branch_api_protected"])
+        self.assertEqual(snapshot["branch_protection"]["repository_rulesets_count"], 0)
+        self.assertEqual(snapshot["pull_request"]["behind_by"], 478)
+        self.assertFalse(snapshot["pull_request"]["mergeable"])
+        self.assertTrue(snapshot["post_merge_ci"]["pages_deployment"]["verified"])
+        self.assertEqual(snapshot["post_merge_ci"]["pages_deployment"]["head_sha"], snapshot["main"]["sha"])
+
+    def test_run105_audit_and_governance_correction_are_recorded(self):
+        audit = (ROOT / "docs/run-audits/2026-11-30-run-105.md").read_text(encoding="utf-8")
+        self.assertIn("NOEMA-2026-073", audit)
+        self.assertIn("NOEMA-2026-074", audit)
+        self.assertIn("7fd822dfd968ca61784f116e5389b74187ee074d", audit)
+        self.assertIn("PR #492", audit)
+        self.assertIn("1,553 tests", audit)
+
+
+if __name__ == "__main__":
+    unittest.main()
