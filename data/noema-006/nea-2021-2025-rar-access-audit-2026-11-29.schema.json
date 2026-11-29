@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal NEA groundwater RAR source-access audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "snapshot_date",
+    "source_announcement",
+    "linked_archive_url",
+    "access_attempts",
+    "archive_bytes_retrieved",
+    "archive_sha256",
+    "archive_contents_inspected",
+    "data_dictionary_retrieved",
+    "reuse_terms_verified",
+    "numerical_findings_verified",
+    "evidence_boundary",
+    "next_step",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "AQUASIGNAL-NEA-RAR-ACCESS-2026-11-29-RUN90"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "snapshot_date": {
+      "const": "2026-11-29",
+      "format": "date"
+    },
+    "source_announcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "title",
+        "publication_date",
+        "url"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "National Environmental Agency of Georgia"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 10
+        },
+        "publication_date": {
+          "const": "2026-11-26",
+          "format": "date"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "linked_archive_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "access_attempts": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel",
+          "outcome",
+          "raw_bytes_retrieved"
+        ],
+        "properties": {
+          "channel": {
+            "enum": [
+              "public_web_reader",
+              "container_download"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "unsupported_content_type",
+              "download_failed"
+            ]
+          },
+          "observed_content_type": {
+            "type": "string"
+          },
+          "observed_error": {
+            "type": "string",
+            "minLength": 10
+          },
+          "raw_bytes_retrieved": {
+            "const": false
+          }
+        }
+      }
+    },
+    "archive_bytes_retrieved": {
+      "const": false
+    },
+    "archive_sha256": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "const": null
+    },
+    "archive_contents_inspected": {
+      "const": false
+    },
+    "data_dictionary_retrieved": {
+      "const": false
+    },
+    "reuse_terms_verified": {
+      "const": false
+    },
+    "numerical_findings_verified": {
+      "const": false
+    },
+    "evidence_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confirmed",
+        "not_established"
+      ],
+      "properties": {
+        "confirmed": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "not_established": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 30
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "precise_coordinates_included",
+        "raw_samples_included",
+        "private_agency_data_included",
+        "credentials_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "precise_coordinates_included": {
+          "const": false
+        },
+        "raw_samples_included": {
+          "const": false
+        },
+        "private_agency_data_included": {
+          "const": false
+        },
+        "credentials_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}

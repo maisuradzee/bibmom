@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "record_id": "AQUASIGNAL-NEA-RAR-ACCESS-2026-11-29-RUN90",
+  "study_id": "NOEMA-2026-006",
+  "snapshot_date": "2026-11-29",
+  "source_announcement": {
+    "publisher": "National Environmental Agency of Georgia",
+    "title": "2021–2025 groundwater monitoring report and nitrate-risk field methodology prepared",
+    "publication_date": "2026-11-26",
+    "url": "https://www.nea.gov.ge/Ge/News/3461"
+  },
+  "linked_archive_url": "https://ftp.mepa.gov.ge/Public/NEA/%E1%83%B0%E1%83%98%E1%83%93%E1%83%A0%E1%83%9D%E1%83%92%E1%83%94%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98%20-%202026%20-%20%E1%83%94%E1%83%9A-%E1%83%95%E1%83%94%E1%83%A0%E1%83%A1%E1%83%98%E1%83%94%E1%83%91%E1%83%98.rar",
+  "access_attempts": [
+    {
+      "channel": "public_web_reader",
+      "outcome": "unsupported_content_type",
+      "observed_content_type": "application/octet-stream",
+      "observed_error": "HTTP 400: unsupported content-type for archive response",
+      "raw_bytes_retrieved": false
+    },
+    {
+      "channel": "container_download",
+      "outcome": "download_failed",
+      "observed_error": "download utility returned failure; no local archive file was created",
+      "raw_bytes_retrieved": false
+    }
+  ],
+  "archive_bytes_retrieved": false,
+  "archive_sha256": null,
+  "archive_contents_inspected": false,
+  "data_dictionary_retrieved": false,
+  "reuse_terms_verified": false,
+  "numerical_findings_verified": false,
+  "evidence_boundary": {
+    "confirmed": [
+      "The official NEA announcement dated 2026-11-26 states that the 2021–2025 groundwater monitoring report and nitrate-risk field methodology were prepared.",
+      "The announcement links to a RAR archive at the recorded public FTP URL."
+    ],
+    "not_established": [
+      "The archive's internal file list or contents.",
+      "Any sample-level, station-level or numerical result contained in the archive.",
+      "A data dictionary, file version, byte size or SHA-256 digest.",
+      "A licence or permission for republication or reuse.",
+      "General public-server unavailability or agency non-disclosure."
+    ]
+  },
+  "next_step": "Request an alternate public download or an authorised transfer from NEA; preserve the original archive bytes privately, calculate SHA-256 before inspection, then review the file list, data dictionary, matrix/denominator definitions and reuse terms before extracting only safe aggregates.",
+  "privacy": {
+    "personal_data_included": false,
+    "precise_coordinates_included": false,
+    "raw_samples_included": false,
+    "private_agency_data_included": false,
+    "credentials_included": false
+  }
+}
