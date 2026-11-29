@@ -44,7 +44,16 @@ class Nea2024AnnualReportCrosscheckTests(unittest.TestCase):
         self.assertEqual(sum(row["chemical"] for row in rows), 142)
         self.assertEqual(sum(row["microbiological"] for row in rows), 137)
         self.assertEqual(sum(row["heavy_metals"] for row in rows), 100)
-        self.assertEqual(sum(row["petroleum_products"] for row in rows), 15)
+        self.assertEqual(sum(row["petroleum_products"] or 0 for row in rows), 15)
+        for row in rows:
+            if row["petroleum_products_reported_as_dash"]:
+                self.assertIsNone(row["petroleum_products"])
+            else:
+                self.assertIsInstance(row["petroleum_products"], int)
+            self.assertEqual(
+                row["chemical"] + row["microbiological"] + row["heavy_metals"] + (row["petroleum_products"] or 0),
+                row["reported_total"],
+            )
         self.assertIn("regions absent from the table are not assumed", " ".join(self.record["guardrails"]))
 
     def test_arithmetic_does_not_authorize_category_percentages_or_unique_sample_claims(self):
