@@ -20,7 +20,8 @@
     "raw_artifact",
     "source",
     "runner",
-    "limitations"
+    "limitations",
+    "execution_runner_sha256"
   ],
   "properties": {
     "schema_version": {
@@ -414,6 +415,10 @@
         "type": "string",
         "minLength": 15
       }
+    },
+    "execution_runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
     }
   }
 }
