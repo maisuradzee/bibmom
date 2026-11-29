@@ -86,7 +86,7 @@
           "const": "not_stated_in_announcement"
         },
         "accessed_at": {
-          "const": "2026-11-28"
+          "const": "2026-11-29"
         },
         "retrieval_observations": {
           "type": "array",
