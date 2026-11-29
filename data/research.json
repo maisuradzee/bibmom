@@ -3774,6 +3774,116 @@
         "Exact agreement is established only for the frozen input, not all binary64 arrays."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-048-run87-openmp-kvm-repeat-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-049",
+      "title": "Global WASH — safely managed drinking-water inequality and monitoring-to-action gap",
+      "date": "2026-11-29",
+      "category": "global WASH / drinking-water access / monitoring-to-action",
+      "summary": "WHO-ის 2026 წლის ფაქტშიტი მიუთითებს, რომ 2024 წელს გლობალური მოსახლეობის 74% იყენებდა უსაფრთხოდ მართულ სასმელი წყლის სერვისს, ხოლო 2.1 მილიარდ ადამიანს ასეთი სერვისი არ ჰქონდა; 2022 წელს მინიმუმ 1.7 მილიარდი იყენებდა ფეკალიებით დაბინძურებულ წყლის წყაროს. WHO-ის წლიური 505,000 დიარეით სიკვდილის შეფასება სასმელი წყლის მიკრობულ დაბინძურებას ეხება, ხოლო 1.4 მილიონი — მთლიანად WASH-ს და მათი შეკრება დაუშვებელია. WHO/UNICEF JMP აღწერს ურბანულ და დაბალშემოსავლიან ჯგუფებში უთანასწორობის შენარჩუნებას; UN SDG 6 მიუთითებს წყლის ხარისხის 6.3.2 მაჩვენებლის ანგარიშგების ზრდაზე 72 ქვეყნიდან (2017) 124-მდე (2023), რაც არც მოსახლეობის დაფარვაა და არც რეაგირების მტკიცებულება. ორი რეცენზირებული კვლევა განსხვავებულ პოპულაციასა და მეთოდს იყენებს. საქართველოსთვის შედეგი არ განზოგადებულა; კვლევა preliminary-ა და ქვეყნის დონის მონაცემთა გამეორება ჯერ არ ჩატარებულა.",
+      "file": "research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Drinking-water fact sheet",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "World Health Organization. (2026-11-19). Drinking-water.",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water/",
+          "type": "official_fact_sheet",
+          "publication_date": "2026-11-19",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Progress on household drinking-water, sanitation and hygiene 2000-2024: Special focus on inequalities",
+          "authors": [
+            "World Health Organization",
+            "United Nations Children's Fund"
+          ],
+          "citation": "WHO & UNICEF. (2025-08-26). Progress on household drinking-water, sanitation and hygiene 2000-2024: Special focus on inequalities.",
+          "url": "https://www.who.int/publications/i/item/9789240115149",
+          "type": "official_global_report",
+          "publication_date": "2025-08-26",
+          "publication_note": "CC BY-NC-SA 3.0 IGO; no tables or raw data copied.",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "SDG 6 — Clean water and sanitation",
+          "authors": [
+            "United Nations Statistics Division"
+          ],
+          "citation": "United Nations Statistics Division. (2026). SDG 6 — Clean water and sanitation.",
+          "url": "https://unstats.un.org/sdgs/report/2026/Goal-06",
+          "type": "official_indicator_report",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "WHO water, sanitation, hygiene and waste strategy 2026-2035",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "World Health Organization. (2026-02-20). WHO water, sanitation, hygiene and waste strategy 2026-2035.",
+          "url": "https://www.who.int/publications/i/item/B09661",
+          "type": "official_global_strategy",
+          "publication_date": "2026-02-20",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Safely managed drinking water service use and child diarrhoea based on evidence from 24 countries",
+          "authors": [
+            "Esther E. Greenwood",
+            "Mathilda Freymond",
+            "Andreas Scheidegger",
+            "Thomas Lauber",
+            "Kamshat Tussupova",
+            "Amy J. Pickering",
+            "Timothy R. Julian"
+          ],
+          "citation": "Greenwood, E. E., et al. (2026-06-02). Safely managed drinking water service use and child diarrhoea based on evidence from 24 countries. Nature Water, 4, 764-775. https://doi.org/10.1038/s44221-026-00647-4",
+          "url": "https://doi.org/10.1038/s44221-026-00647-4",
+          "type": "peer_reviewed_article",
+          "publication_date": "2026-06-02",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Mapping safe drinking water use in low- and middle-income countries",
+          "authors": [
+            "Esther E. Greenwood",
+            "Thomas Lauber",
+            "Johan van den Hoogen",
+            "Ayca Donmez",
+            "Robert E. S. Bain",
+            "Richard Johnston",
+            "Thomas W. Crowther",
+            "Timothy R. Julian"
+          ],
+          "citation": "Greenwood, E. E., et al. (2024-08-15). Mapping safe drinking water use in low- and middle-income countries. Science, 385(6710), 784-790. https://doi.org/10.1126/science.adh9578",
+          "url": "https://doi.org/10.1126/science.adh9578",
+          "type": "peer_reviewed_article",
+          "publication_date": "2024-08-15",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "primary-source documentary synthesis and metadata-only indicator comparability audit",
+        "snapshot": "data/noema-009/global-wash-evidence.json",
+        "schema": "data/noema-009/global-wash-evidence.schema.json",
+        "test": "tests/test_noema009_global_wash_evidence.py",
+        "method": "Keep service access, faecal contamination, mortality, country reporting and peer-reviewed associations separate by year, population, unit and method; no country-year dataset was re-analysed in this run."
+      },
+      "limitations": [
+        "No raw WHO/UNICEF JMP or SDG 6 country-year data were downloaded or independently reproduced.",
+        "WHO 2024 service coverage, 2022 faecal contamination and annual mortality estimates have different reference periods and denominators.",
+        "The 1.4 million annual mortality estimate covers unsafe WASH combined and is not additive to the drinking-water-specific 505,000 estimate.",
+        "The 24-country Nature Water study is observational and not a Georgia estimate or causal intervention trial.",
+        "The Science 2024 geospatial model covers 135 LMICs in 2020 and is not directly comparable with the WHO global 2024 estimate.",
+        "Country reporting counts do not measure population coverage, monitoring quality or corrective action.",
+        "No Georgia-specific prevalence, exposure, mortality or utility performance is inferred."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md"
     }
   ]
 }
