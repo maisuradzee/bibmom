@@ -8,11 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Run99StatusSyncTests(unittest.TestCase):
-    def test_readme_and_project_status_identify_exact_run99_merges(self):
+    def test_readme_and_project_status_preserve_run99_history_under_run104(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run103 — 2026-11-30"))
+        self.assertTrue(status.startswith("## Run104 — 2026-11-30"))
         for text in (readme, status):
             self.assertIn("Run103", text)
             self.assertIn("NOEMA-2026-068", text)

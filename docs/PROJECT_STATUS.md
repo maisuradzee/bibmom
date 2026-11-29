@@ -1,4 +1,57 @@
-## Run103 — 2026-11-30
+## Run104 — 2026-11-30
+
+**Main before status-sync PR #489:** `c4506de40cb33c8096549c49902b06bc9b1e2338`.  
+**Merged PRs:** #486 (AquaSignal / NOEMA-2026-071), #487 (NOEMA-005 / NOEMA-2026-072), #488 (INFRA-001 Run104 PR429 audit).  
+**Portfolio:** five active streams; 62 Preliminary / 0 Published.  
+**Exact-head Quality CI:** #486 — 1,518 passed, 1 optional MPFR skip; #487 — 1,525 passed, 1 skip; #488 — 1,530 passed, 1 skip. All three WRP 2025 cross-format runs passed. Site build and publication-boundary checks passed.  
+**Pages:** no post-merge deployment job was verified; the public portal is not claimed updated.
+
+### AquaSignal — NOEMA-2026-006 / NOEMA-2026-071
+- Government Decree №447/2026, Article 3(2)(a), requires NEA to submit the annual State Water Resources Monitoring Plan to the Minister for approval no later than 1 December. The 2027 plan deadline is 2026-12-01.
+- As of 2026-11-30, submission, ministerial approval, public release, implementation and data access are all separate **unverified** milestones. No plan receipt or plan copy was retrieved; this is not evidence of non-submission.
+- Articles 3(2)(b)-(c) address standardised data storage and access subject to applicable law; Article 4 requires representative, risk-based planning and standardised methods/indices for temporal comparability.
+- The NEA 2026-11-26 announcement says the 2021–2025 groundwater report and nitrate-risk field methodology were prepared. The RAR bytes, SHA-256 and reuse terms remain unavailable.
+- Decree Annex DOCX retrieval failed at the available reader; annex-specific parameter lists and sampling frequencies are not encoded.
+- The new evidence-state validator requires official-host metadata, dates, SHA-256 and a human review note for verified evidence. It does not authenticate source content or determine legal compliance.
+
+### NOEMA-005 — NOEMA-2026-005 / NOEMA-2026-072
+- Added a Python fixed-point integer accumulator that maps finite binary64 values to integer multiples of 2^-1074, accumulates in arbitrary precision and converts once at the end.
+- Reproduced 24/24 cancellation permutations with result 2.0 and 500/500 deterministic finite-float comparisons against an exact Fraction reference.
+- The prototype explicitly rejects non-finite and non-float inputs, surfaces overflow, and canonicalises exact zero to +0.0.
+- No C/OpenMP parallel kernel, MPFR independent oracle, runtime/RSS benchmark, hardware counters or bare-metal experiment was performed. This is a correctness prototype, not a performance claim.
+
+### INFRA-001 — NOEMA-INFRA-001
+- Exact Main before status sync: `c4506de40cb33c8096549c49902b06bc9b1e2338`.
+- PR #429 head `0b2116c3c6109b398ac5ee450e8ae32dd79c5039`; merge base `50aac5e905fcf09b13c433acd82824d56c5d9231`; 14 ahead / 453 behind; diverged; 8 changed files; `mergeable=false`; zero submitted review objects.
+- Run102 `protected=false`/zero-rulesets is last-known and stale. No owner-authorized live protection read-back is available in this run.
+- PR #429 remains open and unmerged. No rebase, merge, protection mutation, production restore or clean-host restore certification occurred.
+
+### NOEMA-007 — Georgia warning-to-action research
+- No new approved 11-basin plans, station commissioning/uptime/telemetry or warning receipt/comprehension/protective-action/outcome dataset was obtained. Operational effectiveness is not promoted.
+
+### NOEMA-009 — Global WASH and Georgia sanitation
+- Run104 did not obtain a new JMP input export, revision history, uncertainty series or compatible subnational service denominator. The Run103 sanitation trend remains an estimate comparison, not a causal infrastructure or health-effect result.
+
+### Evidence classes
+- **FACT:** Decree №447 Article 3(2)(a) deadline; official NEA 2026-11-26 report-prepared announcement; exact Git ancestry and PR metadata.
+- **REPRODUCED RESULT:** synthetic plan-evidence state tests; 24 cancellation permutations; 500/500 exact Fraction comparisons; PR exact-head CI and frozen-result reproduction.
+- **INFERENCE:** separate milestone evidence states reduce the risk of treating a missing public copy as proof of non-submission or treating submission as proof of implementation.
+- **HYPOTHESIS:** a versioned plan/data catalogue could improve transparency and later cross-year comparability.
+- **UNTESTED IDEA:** implement a bounded-bin C/OpenMP accumulator and connect the plan evidence ledger to public monitoring-point/parameter/method/frequency exports.
+
+### Next priorities
+1. On/after 2026-12-01, locate the official 2027 plan submission receipt or plan copy; separately verify ministerial approval, publication, implementation and data access.
+2. Obtain Decree 447 Annexes 1/2 in a retrievable format and inspect their actual parameters/frequencies before encoding them.
+3. Obtain NEA groundwater RAR bytes, calculate SHA-256 and confirm reuse terms before parsing.
+4. Implement a C/OpenMP bounded-bin accumulator and compare against the Python prototype and MPFR, then measure runtime/RSS/hardware counters on physical x86-64 and ARM64 hosts.
+5. Obtain approved 11-basin plans and privacy-approved warning-to-action outcome aggregates.
+6. Obtain an owner-authorized Main protection/ruleset read-back, independent PR #429 security review and clean-host restore drill.
+
+Full audit: `docs/run-audits/2026-11-30-run-104.md`.
+
+## Run103 archive — 2026-11-30
+
+### Run103 details — 2026-11-30
 
 **Main before status-sync PR #485:** `b7733454a6bf963263e530b233206d780749c877`.
 **Merged research PRs:** #483 (NOEMA-2026-070) and #484 (INFRA-001 Run103 PR429 audit).

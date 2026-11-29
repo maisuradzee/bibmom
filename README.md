@@ -1,5 +1,30 @@
 ## Latest research run — 2026-11-30
 
+**Run104** advanced AquaSignal, NOEMA-005 and INFRA-001 in three separate research branches and PRs.
+
+- **AquaSignal / NOEMA-2026-071:** Government Decree №447/2026 Article 3(2)(a) requires the annual State Water Resources Monitoring Plan to be submitted to the Minister by 1 December. The 2027 plan deadline is **2026-12-01**. At the 2026-11-30 snapshot, submission, ministerial approval, public release, implementation and data access are each **unverified**. Missing public evidence is not treated as non-submission. The decree Annex DOCX was not retrievable; annex-specific parameters and frequencies are not encoded.
+- **NOEMA-005 / NOEMA-2026-072:** a Python fixed-point integer accumulator on the binary64 2^-1074 lattice was prototyped. All 24 cancellation permutations returned 2.0; 500 deterministic finite-float cases matched an exact Fraction reference in 500/500. This is a correctness prototype only—no C/OpenMP kernel, MPFR cross-check, runtime/RSS benchmark or bare-metal speedup is claimed.
+- **INFRA-001:** exact Main is `c4506de40cb33c8096549c49902b06bc9b1e2338`. PR #429 remains diverged, 14 ahead / 453 behind, 8 changed files, `mergeable=false`, and zero submitted review objects. The Run102 `protected=false` read-back is stale; no current owner-authorized protection read-back is available.
+- **NOEMA-007 / NOEMA-009:** no new approved basin-plan, warning-to-action or new JMP input dataset was obtained in this run; their previous evidence boundaries remain unchanged.
+
+**Merged PRs:** [#486 — AquaSignal Decree 447 evidence gate](https://github.com/maisuradzee/bibmom/pull/486) (merge `aa858930528f5ef7582ad61b507aa724c76d7883`); [#487 — NOEMA-005 fixed-point accumulator](https://github.com/maisuradzee/bibmom/pull/487) (merge `b4fda23c3b1f2e5e8448f70341ae25cec6a949c3`); [#488 — INFRA-001 Run104 audit](https://github.com/maisuradzee/bibmom/pull/488) (merge `c4506de40cb33c8096549c49902b06bc9b1e2338`).
+
+**Portfolio:** five active streams; 62 Preliminary / 0 Published.
+
+**Exact Main before this status-sync PR:** `c4506de40cb33c8096549c49902b06bc9b1e2338`.
+
+**Exact-head Quality CI:** PR #486 — 1,518 tests passed / 1 optional MPFR skip; PR #487 — 1,525 passed / 1 skip; PR #488 — 1,530 passed / 1 skip. Their AquaSignal WRP 2025 cross-format reproduction runs also passed. Site build and publication-boundary checks passed on each exact PR head. **Post-merge GitHub Pages deployment was not verified**, so the portal is not claimed updated.
+
+Full audit: [Run104](docs/run-audits/2026-11-30-run-104.md).  
+AquaSignal: [NOEMA-2026-071](research/preprints/NOEMA-2026-071-decree447-2027-monitoring-plan-evidence.md).  
+Numerical research: [NOEMA-2026-072](research/preprints/NOEMA-2026-072-noema005-fixed-point-integer-accumulator-2026-11-30.md).  
+Governance: [INFRA-001 Run104](docs/run-audits/2026-11-30-run-104-infra001-pr429-readback.md).  
+Live portal: [NOEMA Research Portal](https://maisuradzee.github.io/bibmom/).
+
+## Run103 archive — 2026-11-30
+
+### Run103 details — 2026-11-30
+
 **Run103** completed a source-grounded Global WASH trend audit, a separate INFRA-001 current-Main audit, and an AquaSignal archive-access retry.
 
 - **NOEMA-2026-009 / NOEMA-2026-070:** WHO/UNICEF JMP 2025 reports Georgia safely managed sanitation at 40% rural / 6% urban / 21% total in 2015 and 50% / 71% / 63% in 2024. Source-rounded change is +10 / +65 / +42 percentage points. The urban-minus-rural difference shifts from -34 to +21 points (+55 pp), an estimate-order reversal, not a causal infrastructure or health effect. WHO metadata identifies survey/census and administrative treatment inputs with regression and adjusted/predicted estimates.

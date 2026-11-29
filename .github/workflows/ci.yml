@@ -77,6 +77,11 @@ jobs:
           test -f tests/test_infra001_run104_pr429_audit.py
           test -f docs/run-audits/2026-11-30-run-103.md
           test -f tests/test_run103_status_sync.py
+          test -f docs/run-audits/2026-11-30-run-104.md
+          test -f tests/test_run104_status_sync.py
+          test -f data/infra-001/run104-postmerge-pr429-audit.json
+          test -f data/infra-001/run104-postmerge-pr429-audit.schema.json
+          test -f docs/run-audits/2026-11-30-run-104-infra001-postmerge.md
           test -f docs/run-audits/2026-11-30-run-102.md
           test -f tests/test_run102_status_sync.py
           test -f tests/test_infra_artifact_cleanup_workflow.py
@@ -411,6 +416,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_infra001_run104_pr429_audit.py' -v
       - name: Validate INFRA-001 Run103 PR429 governance audit
         run: python -m unittest discover -s tests -p 'test_infra001_run103_pr429_audit.py' -v
+      - name: Validate Run104 final status synchronization
+        run: python -m unittest discover -s tests -p 'test_run104_status_sync.py' -v
       - name: Validate Run103 final status synchronization
         run: python -m unittest discover -s tests -p 'test_run103_status_sync.py' -v
       - name: Reproduce NOEMA-007 WMO roadmap aggregates
