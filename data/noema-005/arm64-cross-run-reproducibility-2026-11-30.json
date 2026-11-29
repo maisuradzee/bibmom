@@ -14,7 +14,8 @@
       "workflow_run_id": 46274612374,
       "workflow_run_conclusion": "success",
       "measured_runs": 768,
-      "runner_runtime_cells": 4
+      "runner_runtime_cells": 4,
+      "summary_git_blob_sha": "0212eaaed8cd98bb5fb06073730a3304efb4b5fd"
     },
     {
       "label": "run58",
@@ -25,7 +26,8 @@
       "workflow_run_id": 46275153969,
       "workflow_run_conclusion": "success",
       "measured_runs": 768,
-      "runner_runtime_cells": 4
+      "runner_runtime_cells": 4,
+      "summary_git_blob_sha": "34e7ed5ed8bf5e0f3aaa310a7ed81ba69bb224a7"
     },
     {
       "label": "run89",
@@ -36,7 +38,8 @@
       "workflow_run_id": 46254089134,
       "workflow_run_conclusion": "success",
       "measured_runs": 768,
-      "runner_runtime_cells": 4
+      "runner_runtime_cells": 4,
+      "summary_git_blob_sha": "df53cc94bea423196453b04ae0c3f783599209eb"
     }
   ],
   "protocol": {
