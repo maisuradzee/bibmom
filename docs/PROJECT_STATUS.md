@@ -1,4 +1,47 @@
-# NOEMA Run94 — five-batch ARM64 replication and AquaSignal evidence correction (2026-11-29)
+# NOEMA Run95 — Georgia MHEWS progress reconciliation and ARM64 artifact re-verification (2026-11-29)
+
+**Starting Main:** f881b7f2ef1f2c2e0cce5dd47e0f25a016713375  
+**Main after PR #450:** 86fabf40ce8d17161c476ed9183d23a770901bb5  
+**Research branch:** research/noema007-mhews-progress-reconciliation-main-reconciled-2026-11-29  
+**Proposed PR:** #452  
+**Portfolio:** five active streams; 52 Preliminary / 0 Published.
+
+## Run95 results
+
+- **NOEMA-007 — NOEMA-2026-061:** UNDP's dated 2025 story reports 143/154 stations (130 hydrometeorological + 13 agrometeorological). Undated project pages report 150/154 (94 meteorological + 43 hydrometeorological + 13 agrometeorological). The component sums reproduce, and 150/154 is 97.4%. The seven-station difference is not a verified commissioning increase because the dates and taxonomies differ.
+- **Community progress:** source pages describe 45 Western communities with local plans, 15 with ongoing risk-reduction measures, and prospective targets of 50 Western communities by end-May 2026 and 50 Eastern communities through end-2027. These are different milestones, not additive completion counts.
+- **Projected reach:** up to 1.7 million people / approximately 40% is a UNDP project-reported projection, not an observed beneficiary or protective-action outcome.
+- **NOEMA-005:** all twenty artifact ZIPs from Runs64,65,66,74,76 and their sanitized JSON reports were independently downloaded and rechecked against the manifest. Byte counts and SHA-256 values matched. The five-batch result remains 38,400 threaded / 3,600 serial measurements; compensation-state exactness 9,600/9,600; no general wall-time speedup.
+- **AquaSignal:** the NEA control-well terminology correction remains in force; the 2021–2025 groundwater RAR is still not retrieved or hashed.
+- **INFRA-001:** Main after PR #450 remains protected=false with zero rulesets. PR #429 is 14 commits ahead and 118 commits behind Main, mergeable=false; owner action and independent review remain required.
+
+## Evidence boundaries
+
+Official UNDP programme pages are primary source statements, not independent impact evaluations. Station presence does not establish commissioning, uptime, telemetry quality or forecast skill. Local plans and ongoing measures do not establish that a warning was received, understood or acted upon. The 1.7m/40% value is a projected reach figure.
+
+## Verification
+
+- PR #450 Run94 status update merged at 86fabf40ce8d17161c476ed9183d23a770901bb5.
+- Main Quality CI after PR #450: [46280745314](https://github.com/maisuradzee/bibmom/actions/runs/46280745314) — success.
+- Main WRP frozen reproduction: [46280745286](https://github.com/maisuradzee/bibmom/actions/runs/46280745286) — success.
+- Main Pages deployment: [46280745260](https://github.com/maisuradzee/bibmom/actions/runs/46280745260) — success.
+- The earlier PR #451 branch passed exact-head Quality CI [46280644082](https://github.com/maisuradzee/bibmom/actions/runs/46280644082) and WRP reproduction [46280644091](https://github.com/maisuradzee/bibmom/actions/runs/46280644091), but was based on pre-PR450 Main and contained a stale NOEMA-2026-060 catalogue record. This reconciled branch preserves its unique NOEMA-007 evidence and the current five-batch NOEMA-005 record.
+- PR #452 exact-head checks are pending until the PR is opened.
+
+## Records
+
+- [NOEMA-2026-061 preprint](research/preprints/NOEMA-2026-061-georgia-mhews-progress-reconciliation-2026-11-29.md)
+- [MHEWS source snapshot](data/noema-007/georgia-mhews-progress-reconciliation-2026-11-29.json)
+- [MHEWS reproducer](scripts/reproduce_noema007_mhews_progress.py)
+- [NOEMA-2026-060 five-batch result](research/preprints/NOEMA-2026-060-noema005-arm64-30-repeat-replication-2026-11-29.md)
+- [Run95 audit](docs/run-audits/2026-11-29-run-95.md)
+- [Research catalogue](data/research.json)
+- [Research portfolio](data/research-portfolio.json)
+
+No new research stream was added. NOEMA-2026-061 remains Preliminary; no independent external review has been performed.
+
+
+## NOEMA Run94 — archived snapshot
 
 **Initial Main observed:** a26fb7179cc4fc7a696701517cd1728ce65ff797  
 **Research Main after PR #449:** f881b7f2ef1f2c2e0cce5dd47e0f25a016713375  
