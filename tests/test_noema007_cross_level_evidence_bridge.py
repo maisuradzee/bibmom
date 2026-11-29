@@ -56,6 +56,7 @@ class Noema007CrossLevelEvidenceBridgeTests(unittest.TestCase):
                 "COUNTRY_LEVEL_ROWS_UNAVAILABLE",
                 "COUNTRY_KEY_UNVERIFIED",
                 "COUNTRY_SET_FINGERPRINT_UNVERIFIED",
+                "NON_COUNTRY_ANALYSIS_UNIT",
                 "UNIT_OF_ANALYSIS_MISMATCH",
                 "AGGREGATION_LEVEL_MISMATCH",
                 "REFERENCE_PERIOD_MISMATCH",
