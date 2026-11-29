@@ -557,3 +557,14 @@ See [NOEMA-2026-041](NOEMA-2026-041-run81-openmp-scheduling-tree-merge-2026-11-2
 **Artifact provenance:** all four downloaded artifact ZIP SHA-256 values matched the GitHub Actions artifact API digests; extracted sanitized JSON SHA-256 values and byte counts are pinned in [the Run89 frozen summary](../../data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run89.json). The downloadable artifacts expire on 2026-12-29. Raw native thread IDs and detailed host build strings were removed before public upload.
 
 **Conclusion:** the compensation-state method retained the tested accuracy invariant on all 192 hosted ARM64 runs, but the Python-thread implementation did not show a median wall-time advantage over serial execution. The next meaningful step is same-host physical ARM64 and x86-64 benchmarking with native kernels, affinity, memory-bandwidth counters and independent repetitions.
+
+
+## 2026-11-29 — Run52 independent hosted ARM64 repeat
+
+A second four-cell run was triggered by the result-freeze PR and completed successfully in [workflow 46274612374](https://github.com/maisuradzee/bibmom/actions/runs/46274612374). It used the same experiment-002 script, deterministic input hashes, four methods, 64 configurations per cell and three repetitions. The four new artifact ZIP digests and report hashes are frozen separately in [Run52 summary](../../data/noema-005/arm64-threaded-benchmark-summary-2026-11-29-run52.json); the Run51 and Run52 batches are not pooled as if they were one experiment.
+
+**Accuracy reproduced exactly:** Neumaier-state 192/192, scalar Neumaier 168/192, worker-local `math.fsum` partials 168/192, naive scalar 0/192. For Neumaier-state, CPU-time/wall-time exceeded 1.05 in 70/96 free-threaded samples and 0/96 GIL-enabled samples, matching Run51.
+
+**Timing was not stable.** In Run52, the macOS GIL-enabled Neumaier-state cell median was 1.1575x and the macOS free-threaded scalar/state medians were 1.1137x / 1.1057x. In Run51, those same cells were 0.7239x and 0.8950x / 0.8811x. The GIL-enabled macOS cell exceeded 1.0 despite zero Neumaier-state CPU/wall samples above 1.05, which is a warning that baseline and hosted-runner noise can dominate this small microbenchmark. Overall median speedups across the four Run52 cells remained below 1.0 for all methods (Neumaier-state 0.7626x). Isolated per-cell medians above 1.0 do not establish a repeatable speedup.
+
+**Updated inference:** the accuracy result is reproducible across two hosted ARM64 batches; the timing result is not. The next performance experiment must pin a same host, control affinity and frequency, increase repetitions substantially, and report confidence intervals plus RSS/native allocation and hardware counters. No general wall-time speedup is claimed.
