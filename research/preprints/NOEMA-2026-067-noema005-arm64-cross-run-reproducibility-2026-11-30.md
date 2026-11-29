@@ -13,7 +13,7 @@ Do the existing hosted ARM64 Run52, Run58 and Run89 batches reproduce the numeri
 
 The three source summaries each report four ARM64 runner/runtime cells, 768 measured runs, 65,536 repeats per fixture, worker counts 1/2/4/8, two deterministic cancellation layouts, contiguous and round-robin partitions, and the same four methods. Their workflow runs are recorded as successful.
 
-The protocol uses exact rational sums of the input binary64 values rounded once to binary64 as the reference. CPU activity is reported as `time.process_time_ns / time.perf_counter_ns`; memory is `tracemalloc) peak delta, not RSS or total native allocation.
+The protocol uses exact rational sums of the input binary64 values rounded once to binary64 as the reference. CPU activity is reported as `time.process_time_ns / time.perf_counter_ns`; memory is `tracemalloc` peak delta, not RSS or total native allocation.
 
 ## REPRODUCED RESULT
 
