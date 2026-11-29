@@ -33,7 +33,7 @@
     },
     "sources": {
       "type": "array",
-      "minItems": 9,
+      "minItems": 11,
       "items": {
         "type": "object",
         "additionalProperties": false,
