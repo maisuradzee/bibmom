@@ -41,3 +41,19 @@ def test_lorta_baseline_is_not_an_impact_result():
     assert m['treatment_group']+m['control_group']==m['baseline_households']
     assert m['endline_report_expected']=='2027-07'
     assert 'No household-level data' in c['limitations'][0]
+
+
+def test_seven_basin_consultation_is_not_final_adoption():
+    data=load(); c=next(x for x in data['components'] if x['component_id']=='basin_risk_management_plans')
+    m={x['name']:x['value'] for x in c['measures']}
+    assert m['seven_basin_consultation_date']=='2026-11-25'
+    assert m['basins_discussed_in_consultation']==7
+    assert 'nea_seven_basin_consultation_2026_11_25' in c['source_refs']
+    assert any('not final approval' in x for x in c['limitations'])
+
+def test_cop31_showcase_is_not_delivery_evidence():
+    data=load(); c=next(x for x in data['components'] if x['component_id']=='nea_ict_and_mobile_warning')
+    m={x['name']:x['value'] for x in c['measures']}
+    assert m['cop31_presentation_date']=='2026-11-16'
+    assert 'nea_cop31_2026' in c['source_refs']
+    assert any('do not quantify alert delivery' in x for x in c['limitations'])

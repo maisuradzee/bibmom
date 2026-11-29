@@ -99,3 +99,15 @@ The accompanying JSON snapshot and closed schema preserve each component's stage
 - LORTA baseline არ არის impact result; endline ჯერ მოსალოდნელია.
 - პირადი/ოჯახური მონაცემები ან მგრძნობიარე ლოკაციები არ დამატებულა.
 - დამოუკიდებელი გარე რეცენზია არ ჩატარებულა; სტატუსი რჩება Preliminary.
+
+
+## Latest primary-source update (accessed 2026-11-29)
+
+- **25 November 2026:** NEA reports a two-day consultative meeting on preparation of multi-hazard risk-management plans for seven basins: Alazani, Iori, Mtkvari, Khrami-Ktsia, Chorokhi-Acharistskali, Enguri and Rioni. This is a dated consultation event, not evidence that all seven plans were finally approved or implemented. It provides a more precise timeline than the undated UNDP project page's statement that seven plans were initiated and expected to be completed in 2026.
+- **16 November 2026:** NEA reports presenting Georgia's climate-adaptation and early-warning capabilities at COP31, including the meteo.gov.ge system. This is an agency-reported public presentation; it does not provide alert-delivery, receipt, comprehension or protective-action denominators.
+
+New sources:
+- NEA, 25 November 2026, seven-basin consultation: https://nea.gov.ge/En/News/3459
+- NEA, 16 November 2026, COP31 presentation: https://nea.gov.ge/En/News/3457
+
+The evidence ledger now records both events without upgrading any component to independently verified operational status.
