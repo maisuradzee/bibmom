@@ -72,6 +72,8 @@ jobs:
           test -f tests/test_noema005_experiment_002.py
           test -f data/noema-007/mhews-2026-source-snapshot.json
           test -f data/noema-007/mhews-2026-derived-results.json
+          test -f data/noema-007/mhews-2026-source-snapshot.schema.json
+          test -f data/noema-007/mhews-2026-derived-results.schema.json
           test -f scripts/reproduce_noema007_mhews_snapshot.py
           test -f tests/test_noema007_mhews_snapshot.py
           test -f data/noema-007/wmo-roadmaps-2026-source-snapshot.json
@@ -463,6 +465,8 @@ jobs:
         run: python scripts/verify_noema005_run51_local_openmp.py
       - name: Reproduce NOEMA-005 Run73 frozen native OpenMP algorithm artifact
         run: python scripts/run_noema005_run73.py --check
+      - name: Reproduce NOEMA-007 MHEWS 2026 reporting-gap snapshot
+        run: python -m unittest discover -s tests -p 'test_noema007_mhews_snapshot.py' -v
       - name: Reproduce NOEMA-005 sharded reduction simulation and compare frozen results
         run: |
           python --version

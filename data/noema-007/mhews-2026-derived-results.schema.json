@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-2026-007 reproduced MHEWS reporting-gap calculations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "source_url",
+    "source_accessed_at",
+    "denominator_countries",
+    "denominator_definition",
+    "pillar_percentages",
+    "countries_not_reporting_by_pillar",
+    "all_four_pillars",
+    "countries_not_reporting_all_four_pillars",
+    "countries_not_reporting_all_four_pillars_percent",
+    "all_four_share_below_half",
+    "weakest_reported_pillar",
+    "preparedness_average_score_change",
+    "interpretation_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-007"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_accessed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "denominator_countries": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "denominator_definition": {
+      "type": "string",
+      "minLength": 10
+    },
+    "pillar_percentages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disaster_risk_knowledge",
+        "detection_monitoring_forecasting",
+        "warning_dissemination_communication",
+        "preparedness_to_respond"
+      ],
+      "properties": {
+        "disaster_risk_knowledge": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "detection_monitoring_forecasting": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "warning_dissemination_communication": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "preparedness_to_respond": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "countries_not_reporting_by_pillar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disaster_risk_knowledge",
+        "detection_monitoring_forecasting",
+        "warning_dissemination_communication",
+        "preparedness_to_respond"
+      ],
+      "properties": {
+        "disaster_risk_knowledge": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "detection_monitoring_forecasting": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning_dissemination_communication": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preparedness_to_respond": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "all_four_pillars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "percent"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "countries_not_reporting_all_four_pillars": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "countries_not_reporting_all_four_pillars_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "all_four_share_below_half": {
+      "type": "boolean"
+    },
+    "weakest_reported_pillar": {
+      "enum": [
+        "disaster_risk_knowledge",
+        "detection_monitoring_forecasting",
+        "warning_dissemination_communication",
+        "preparedness_to_respond"
+      ]
+    },
+    "preparedness_average_score_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_year",
+        "to_year",
+        "from",
+        "to",
+        "absolute_change"
+      ],
+      "properties": {
+        "from_year": {
+          "type": "integer"
+        },
+        "to_year": {
+          "type": "integer"
+        },
+        "from": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "to": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "absolute_change": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "interpretation_boundary": {
+      "type": "string",
+      "minLength": 80
+    }
+  }
+}
