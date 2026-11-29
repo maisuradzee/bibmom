@@ -481,6 +481,36 @@
         "Do not infer that FP068 closed in 2025 or that an extension was formally approved solely from these page entries.",
         "The 2025 Annual Performance Report is listed as under GCF Secretariat review and its PDF body remains uninspected."
       ]
+    },
+    {
+      "component_id": "beneficiary_reach_targets",
+      "label": "Project beneficiary and resilience reach targets",
+      "status": "cross_source_target_definitions_not_comparable",
+      "evidence_basis": "cross_source_official_page_metadata",
+      "verification": "publisher_reported_not_independently_verified",
+      "measures": [
+        {
+          "name": "undp_direct_benefit_aim",
+          "value": 1700000,
+          "unit": "people",
+          "note": "UNDP says the project will directly benefit up to 1.7 million people (40% of Georgia's population) currently at risk from hydrometeorological hazards; this is an intended reach, not an observed outcome."
+        },
+        {
+          "name": "gcf_anticipated_people_with_increased_resilience",
+          "value": 3700000,
+          "unit": "people",
+          "note": "GCF project catalogue metadata lists 3.7 million as the anticipated number of people with increased resilience; the indicator definition and calculation basis were not retrieved in this run."
+        }
+      ],
+      "source_refs": [
+        "undp_fp068_project_page",
+        "gcf_fp068_project_page"
+      ],
+      "limitations": [
+        "The UNDP direct-benefit aim and GCF anticipated-increased-resilience figure use different publisher wording and indicator definitions; do not add, subtract, divide or treat them as a contradiction without the approved indicator framework and codebook.",
+        "Both values are target/anticipated figures, not observed counts of warnings delivered, people reached, protective actions taken or measured resilience outcomes.",
+        "The UNDP page is undated. The GCF project page body returned HTTP 403 to the web reader; its search-indexed metadata was not independently verified against the signed financing agreement or current indicator framework."
+      ]
     }
   ],
   "sources": [
@@ -491,7 +521,8 @@
       "publication_date": null,
       "accessed_at": "2026-11-29",
       "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
-      "source_type": "implementer_project_page"
+      "source_type": "implementer_project_page",
+      "note": "UNDP reports that the project aims to directly benefit up to 1.7 million people (40% of Georgia's population) currently at risk from hydrometeorological hazards. This is a project reach aim, not an observed count of people warned, protected or made more resilient."
     },
     {
       "source_id": "gcf_ieu_ciews_2026",
@@ -578,7 +609,7 @@
       "accessed_at": "2026-11-29",
       "url": "https://www.greenclimate.fund/portfolio/projects/fp068",
       "source_type": "gcf_project_page_metadata",
-      "note": "The GCF project page lists FP068 as Under implementation and gives an estimated completion date of 12 April 2027. No explicit page last-updated date is shown in the retrieved page text; direct page opening returned 403 to the web reader, so this is page/search-result metadata rather than a full page-body audit."
+      "note": "The GCF project catalogue lists FP068 as Under implementation, an estimated completion date of 12 April 2027 and 3.7 million as the anticipated number of people with increased resilience. The direct page returned HTTP 403 to the web reader in Run79; these are search-indexed catalogue metadata, not a full page-body audit."
     },
     {
       "source_id": "undp_adaptation_fp068_project_page",
@@ -608,6 +639,7 @@
     "Do not treat app presentation or availability as alert receipt, comprehension or protective action.",
     "Do not treat baseline/RCT design metadata as impact results; coordinate with the evaluation team before any field study in treatment/control communities.",
     "Keep every count tied to its source, date, scope and denominator; do not merge the 45-community project-page figure with the 50-community May 2026 target.",
-    "The GCF 2025 Annual Performance Report catalogue entry is metadata-only while its PDF body remains uninspected and under Secretariat review; do not treat the listing as independently evaluated project results."
+    "The GCF 2025 Annual Performance Report catalogue entry is metadata-only while its PDF body remains uninspected and under Secretariat review; do not treat the listing as independently evaluated project results.",
+    "Keep UNDP's up-to-1.7-million direct-benefit aim separate from GCF's 3.7-million anticipated people-with-increased-resilience metric; do not calculate a ratio or claim target disagreement without the approved indicator framework."
   ]
 }
