@@ -1,3 +1,27 @@
+# NOEMA Run99 — Bakuriani wastewater scope reconciliation and research-integrity hardening (2026-11-29)
+
+**Starting Main:** `8ccc8b66203861f1af8497e9191a76499abd9056`  
+**PR #464 exact head:** `e741023d7f3ff4c5c0b8be9ed5cd65f1b075f0f5` — merged as `5a2c1c156eb82e604ba8d98dc85ba867064dcec5`.  
+**PR #463 exact head:** `d9a7603968c59cb4c98274527bc5ea9ab93de47d` — merged as `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`.  
+**Research Main before this status sync:** `0ecb834b9f9e47c57729e1d3b8e187a7c90ce6e7`.  
+**Portfolio:** five active streams; 56 Preliminary / 0 Published.
+
+## Run99 results
+
+- **NOEMA-009 / NOEMA-2026-065:** primary-source reconciliation of the historical UWSCG/ADB design assignment, the 2023 EIEC scoping hearing, July 2026 first-zone construction progress and active 2026 EIA. Historical asset statements are not current-condition verification; construction progress is not as-built acceptance or commissioning.
+- **Construction:** UWSCG and the Ministry report 43% first-zone progress, 19.3 km water-supply and 17.3 km sewerage network arranged, and a budget above GEL 50.6 million. Exact equivalence to the active 2026 EIA boundary remains unestablished.
+- **Seasonal context:** a peer-reviewed Montafon (Austria) winter-tourism WWTP study reports 4–5x short-term COD/N peaks below 12°C. It is context only, not a Bakuriani measurement.
+- **Public hearing:** 29 December 2026, 14:00; written comments through 20 January 2027 inclusive.
+- **NOEMA-005:** Run97 Fraction oracle now rejects malformed fixture lengths; frozen reproduction passed. No new benchmark is claimed.
+- **INFRA-001:** Main `protected=false`, zero rulesets; PR #429 remains 14 ahead / 237 behind, unmergeable and without independent reviews.
+- **Portfolio:** five active streams; 56 Preliminary / 0 Published. No new stream or Published result.
+
+Full audit: [Run99 audit](docs/run-audits/2026-11-29-run-99.md).  
+Research record: [NOEMA-2026-065](research/preprints/NOEMA-2026-065-bakuriani-didi-mitarbi-wastewater-eia-2026-11-29.md).  
+Live portal: [NOEMA Research Portal](https://maisuradzee.github.io/bibmom/).
+
+---
+
 # NOEMA Run98 — Wastewater EIA evidence discovery and Run97 provenance correction (2026-11-29)
 
 **Starting Main:** b2c0a1a725badd7abfc9729c060879b4a8e99ef2  
