@@ -47,6 +47,16 @@ class GeorgiaSdg6WashSnapshotTests(unittest.TestCase):
         self.assertEqual(len(decisions), 5)
         self.assertTrue(all(item["status"] == "NOT_COMPARABLE" for item in decisions.values()))
 
+    def test_domestic_wastewater_flow_mix_keeps_source_rounding_and_is_not_a_treatment_rate(self):
+        mix = self.record["domestic_wastewater_flow_mix"]
+        components = {item["source_type"]: item["value"] for item in mix["components"]}
+        self.assertEqual(components, {"sewers": 68, "septic_tanks": 4.1, "other_sanitation_facilities": 28})
+        self.assertAlmostEqual(sum(components.values()), 100.1)
+        self.assertEqual(mix["displayed_sum"], 100.1)
+        self.assertIn("do not renormalise", mix["sum_tolerance_note"])
+        self.assertFalse(mix["treatment_performance_by_source_extracted"])
+        self.assertIn("not household population shares or treatment rates", mix["note"])
+
     def test_zero_transboundary_value_is_not_interpreted_as_no_agreements(self):
         item = self.indicators["6.5.2"]
         self.assertEqual(item["value"], 0)
