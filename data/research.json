@@ -3466,6 +3466,65 @@
         "The WRP Georgia warning-question base is 99, below the publisher's n>=100 country-ranking threshold; no Georgia national estimate is inferred.",
         "This is a metadata/software validation result, not a new empirical estimate or independent survey."
       ]
+    },
+    {
+      "id": "NOEMA-2026-045",
+      "title": "WRP 2025: გაფრთხილების მიღება და მოქმედების შესაძლებლობა ქვეყნების დონეზე",
+      "date": "2026-11-29",
+      "category": "disaster risk reduction / warning-to-action equity",
+      "summary": "World Risk Poll 2025 Wave 4-ის 143,459 რესპონდენტის საჯარო CSV ხელახლა დამუშავდა PROJWT წონებით. გლობალური გაფრთხილების მიღება 80.0115%-ია, გაფრთხილების მიმღებთაგან მოქმედების შესაძლებლობა 63.7792%; დაბალი და მაღალი შემოსავლის ჯგუფებს შორის აღწერითი სხვაობებია 19.4017 და 22.9394 პროცენტული პუნქტი. ქვეყნების მაჩვენებლები ქვეყნდება მხოლოდ n>=100 ბაზით; საქართველოს warning base 99-ია და გამორიცხულია.",
+      "file": "research/preprints/NOEMA-2026-045-wrp2025-country-warning-action-aggregates-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "From alert to agency: What turns warnings into action?",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. (2026-10-13). World Risk Poll 2026 report. DOI: 10.60743/yx1k-t541.",
+          "url": "https://doi.org/10.60743/yx1k-t541",
+          "type": "primary-survey-report",
+          "publication_date": "2026-10-13",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "World Risk Poll Data — 2025 Wave 4",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. World Risk Poll 2025 Wave 4 public data; CC BY-SA 4.0; file blob 9b28c00bb0677da58551d90453b67f447f77e39d.",
+          "url": "https://github.com/lrfoundation/world_risk_poll_data",
+          "type": "primary-data-repository",
+          "publication_date": "2026-08-31",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "World Risk Poll Reports 2026: Methodology",
+          "authors": [
+            "Lloyd's Register Foundation"
+          ],
+          "citation": "Lloyd's Register Foundation. World Risk Poll Reports 2026: Methodology. DOI: 10.60743/p021-zg62.",
+          "url": "https://doi.org/10.60743/p021-zg62",
+          "type": "primary-methodology-report",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "approach": "Deterministic aggregate-only reanalysis of the exact WRP_2025.csv Git blob using PROJWT; preserve publisher denominators and code definitions; suppress country warning bases below n=100 and action bases below n=100.",
+        "weight": "PROJWT for pooled/global/income estimates; within-country WGT is proportional to PROJWT.",
+        "reproduction": "Python standard-library script with source blob SHA-1/byte-size guard; synthetic tests and frozen-result assertions; no raw microdata committed.",
+        "evidence_boundary": "Retrospective self-report; no causal estimate, no operational warning-delivery log and no measured protective-action audit."
+      },
+      "limitations": [
+        "No design-based confidence intervals, sampling-variance estimates or multiple-comparison adjustment were computed.",
+        "The ability-to-act item is conditional on warning receipt and is self-reported.",
+        "Georgia warning-question base is 99, below the publisher's n>=100 country threshold; no national estimate is published.",
+        "Country-level WRP estimates do not yet permit a valid join to MHEWS 2026 capability data because Appendix C country rows and harmonized periods/scopes are missing.",
+        "China used an opt-in web panel in 2025 and requires the source methodology caveat.",
+        "Only aggregate data are stored; CC BY-SA 4.0 attribution/share-alike terms apply."
+      ]
     }
   ]
 }

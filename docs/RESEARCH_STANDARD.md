@@ -138,3 +138,12 @@ NOEMA-ს პირველი კვლევები ინახება `
 3. CPU/wall concurrency არ არის wall-time speedup; correlation არ არის causation; planned sample count არ არის collected sample count; historical aggregate არ არის current population exposure.
 4. უცნობი მნიშვნელი, თარიღი, ერთეული, detection limit ან reuse right მკაფიოდ აღინიშნოს როგორც უცნობი.
 5. preliminary მოითხოვს აღწერილ მეთოდს, წყაროებსა და შეზღუდვებს. published მოითხოვს დამოუკიდებელ რეცენზიას/სარედაქციო განხილვასა და publication checklist-ის ყველა პუნქტს.
+
+
+## Open survey data, derived aggregates and small-cell controls
+
+- Record the exact source repository, dataset wave/version, file path, Git blob SHA-1 or SHA-256, byte count, publication date, licence and required attribution before using an external dataset.
+- Do not copy raw respondent-level microdata into the public repository unless the licence, privacy basis and publication boundary have been explicitly reviewed. Prefer aggregate-only outputs and preserve share-alike/attribution obligations where the source licence requires them.
+- Preserve the publisher's question universe, skip logic, weights, missing-value treatment and denominator. A planned, non-asked or DK/refused response must not silently become a measured zero.
+- For public country-level survey tables, record the unweighted base and suppress low-base estimates. A minimum base is a disclosure/precision guard, not proof of statistical reliability; do not imply confidence intervals when they were not computed.
+- Self-reported harm is not a laboratory measurement, regulatory compliance result, clinical diagnosis or operational hazard signal. Keep these evidence types separate in schemas, reports and user-facing claims.
