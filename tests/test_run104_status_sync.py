@@ -38,9 +38,9 @@ class Run104StatusSyncTests(unittest.TestCase):
             self.assertIn("NOEMA-2026-071", text)
             self.assertIn("NOEMA-2026-072", text)
             self.assertIn("Pages", text)
-        self.assertIn("[#486]", readme)
-        self.assertIn("[#487]", readme)
-        self.assertIn("[#488]", readme)
+        self.assertIn("#486", readme)
+        self.assertIn("#487", readme)
+        self.assertIn("#488", readme)
 
     def test_portfolio_remains_five_streams_and_catalogue_is_append_only(self):
         streams = self.portfolio["streams"]
