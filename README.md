@@ -1,5 +1,15 @@
 ## NOEMA Run79 — NFA workbook provenance and FP068 beneficiary-target crosswalk
 
+## NOEMA Run80 — 2026-11-29
+
+- **Feature Main:** `312a21de3453cf194ca43e2b2cc27159f1f16ca5`
+- **NOEMA-005:** native OpenMP Run80; full Neumaier state exact in 40/40 measured cases. One managed KVM guest only; not bare-metal or independent-host replication.
+- **NOEMA-007:** metadata-only SQLite aggregate-release ledger prototype; six synthetic tests, including an eight-thread concurrent release gate. Not differential privacy or production-approved.
+- **Portfolio:** four active streams; 34 Preliminary records after the Run80 catalogue sync; 0 Published.
+- **Governance:** Main currently reports `protected=false`; owner action remains tracked in Issue #362.
+- Full audit: [Run80](docs/run-audits/2026-11-29-run-80.md).
+
+
 **Date:** 2026-11-29  
 **Main after feature PRs #391–#392:** 085ade96aea08f99ae0371689e1c63d0a9019f3c  
 **Portfolio:** 4 active streams; 32 catalogue entries; 32 Preliminary / 0 Published.
