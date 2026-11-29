@@ -13,7 +13,33 @@
     "byte_length": null,
     "sha256": null,
     "reuse_terms": "not_verified",
-    "accessed_at": "2026-11-27"
+    "accessed_at": "2026-11-29",
+    "retrieval_attempts": [
+      {
+        "date": "2026-11-29",
+        "method": "official_page_reopen",
+        "outcome": "link_resolved",
+        "http_status": null,
+        "content_type": null,
+        "detail": "The official NFA 2025 violations page was readable and its monitoring workbook link resolved to the published XLSX download endpoint."
+      },
+      {
+        "date": "2026-11-29",
+        "method": "browser_reader",
+        "outcome": "unsupported_binary_content_type",
+        "http_status": 400,
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "detail": "The reader rejected the XLSX content type and returned no workbook bytes; no worksheet or row was inspected."
+      },
+      {
+        "date": "2026-11-29",
+        "method": "container_https_download",
+        "outcome": "local_dns_resolution_failed",
+        "http_status": null,
+        "content_type": null,
+        "detail": "The execution container failed local DNS resolution before connecting to the NFA host; this is not evidence that the remote NFA server was unavailable."
+      }
+    ]
   },
   "reported_2025_context": {
     "inspections_total": 21874,
@@ -32,11 +58,14 @@
     "The linked file is described as violations in food and drinking-water monitoring samples; the landing page does not provide a drinking-water-only denominator or the full universe of tested samples.",
     "A violations-only file cannot establish the rate of non-compliance unless the complete eligible sample denominator and selection frame are documented.",
     "This 2025 file does not resolve the missing denominator for the separate 2024 E. coli statistic in the Georgia Protocol on Water and Health report.",
-    "The file's worksheets, columns, row count, geographic coverage, sample matrix definitions, laboratory methods and reuse terms have not been inspected."
+    "The file's worksheets, columns, row count, geographic coverage, sample matrix definitions, laboratory methods and reuse terms have not been inspected.",
+    "Run79 reopened the official page and resolved the workbook link, but the browser reader rejected the XLSX content type and the local container failed DNS resolution before connection; no file bytes, SHA-256, worksheet names or row counts were obtained.",
+    "The retrieval failures describe the tools/runtime used in this run and must not be interpreted as an NFA server outage or as evidence that the workbook is empty or corrupt."
   ],
   "privacy": {
     "raw_payload_committed": false,
     "row_level_data_extracted": false,
     "operator_or_personal_data_committed": false
-  }
+  },
+  "next_safe_step": "Request an authorised, privacy-reviewed aggregate export and data dictionary from NFA through an approved channel; inspect workbook bytes and reuse terms before extracting any rows."
 }
