@@ -35,9 +35,9 @@
 
 ---
 
-## Archived Run93 snapshot
+## Historical snapshots
 
-## Archived Run93 snapshot (original report)
+## NOEMA Run93 — archived snapshot (original report)
 
 **Starting Main:** `a26fb7179cc4fc7a696701517cd1728ce65ff797`  
 **Merged this run:** [PR #444](https://github.com/maisuradzee/bibmom/pull/444) — NOEMA-007 station-readiness contract; [PR #445](https://github.com/maisuradzee/bibmom/pull/445) — NOEMA-005 three-batch ARM64 experiment-002 evidence.  
