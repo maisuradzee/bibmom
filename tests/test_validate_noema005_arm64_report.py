@@ -12,8 +12,7 @@ from scripts.validate_noema005_arm64_report import (
 )
 
 
-def valid_report(gil_enabled: bool = True) -> dict:
-    repetitions = 3
+def valid_report(gil_enabled: bool = True, repetitions: int = 3) -> dict:
     report = {
         "study_id": "NOEMA-2026-005",
         "experiment_id": "NOEMA-2026-005-REAL-THREADS-002",
@@ -71,8 +70,8 @@ def valid_report(gil_enabled: bool = True) -> dict:
                             "runs": repetitions,
                             "native_thread_counts": [workers] * repetitions,
                             "native_thread_ids_by_run": ids_by_run,
-                            "wall_samples_ns": [1000, 1100, 900],
-                            "process_cpu_samples_ns": [1200, 1300, 1100],
+                            "wall_samples_ns": list(range(1000, 1000 + repetitions)),
+                            "process_cpu_samples_ns": list(range(1200, 1200 + repetitions)),
                             "median_cpu_wall_ratio": 1.2,
                             "speedup_vs_matching_serial_baseline": 0.9,
                             "correctly_rounded_runs": (
@@ -189,6 +188,16 @@ class Noema005Arm64ReportValidatorTests(unittest.TestCase):
         case["correctly_rounded_runs"] = True
         with self.assertRaisesRegex(ValueError, "invalid correctness count"):
             validate_report(report, "enabled")
+
+    def test_accepts_thirty_repetition_report(self):
+        report = valid_report(repetitions=30)
+        result = validate_report(report, "enabled", expected_repetitions=30)
+        self.assertEqual(result["neumaier_state_expected_runs"], 480)
+
+    def test_rejects_repetition_count_that_differs_from_requested_protocol(self):
+        report = valid_report(repetitions=30)
+        with self.assertRaisesRegex(ValueError, "unexpected repetition count"):
+            validate_report(report, "enabled", expected_repetitions=3)
 
     def test_does_not_mutate_the_report(self):
         report = valid_report()
