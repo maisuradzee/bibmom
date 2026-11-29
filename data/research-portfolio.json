@@ -113,7 +113,8 @@
         "Run78 source retrieval correction (2026-11-29): opened the official NFA 2026 programme PDF and inspected pp. 34–35. It explicitly computes 1.5 × 365 = 547.5, rounded to 550, and states approximately 200 additional packaged-water samples, for 750 planned. It says production-volume data for packaged drinking-water were unavailable; it does not establish that volume monitoring is generally unplanned or prohibited.",
         "Run79 (2026-11-29): the official NFA 2025 violations page and XLSX link were resolved, but the browser reader rejected the spreadsheet content type (HTTP 400) and the container failed local DNS before connection. No workbook bytes, SHA-256, worksheets, rows or drinking-water denominator were obtained. These are tool/runtime limitations, not evidence of an NFA server outage.",
         "Run79: retain the workbook as metadata-only and request an authorised, privacy-reviewed aggregate export, data dictionary and reuse terms before any row extraction or water-only rate calculation.",
-        "Run84: reproduce WP22443 codes 1+3 with PROJWT; include DK/refused in the asked denominator; use the publisher's separate-category half-up rounding; publish 140 country aggregates only, no respondent-level microdata or operational water-quality interpretation."
+        "Run84: reproduce WP22443 codes 1+3 with PROJWT; include DK/refused in the asked denominator; use the publisher's separate-category half-up rounding; publish 140 country aggregates only, no respondent-level microdata or operational water-quality interpretation.",
+        "Run84 cross-format check: aggregate WP22443 from the pinned CSV with PROJWT, compare global 6-decimal exact percentage and publisher-rounded sum to the already frozen Parquet reproduction; retain 140 country-level aggregates only and do not compute design-based confidence intervals."
       ],
       "sources": [
         {
@@ -319,7 +320,8 @@
           "publication_date": "2026-08-31",
           "url": "https://github.com/lrfoundation/world_risk_poll_data/tree/f2b810c3c4333de6347ad2c9eade3c48ae17be4c/WRP_2025",
           "type": "public_dataset_CC_BY_SA_4_0",
-          "accessed_at": "2026-11-27"
+          "accessed_at": "2026-11-27",
+          "note": " CSV companion file: WRP_2025/WRP_2025.csv, Git blob SHA-1 9b28c00bb0677da58551d90453b67f447f77e39d, 65,728,226 UTF-8 bytes; only country aggregates are stored."
         },
         {
           "title": "Household drinking water in developing countries: source-to-point-of-use systematic review",
@@ -750,30 +752,6 @@
           "type": "primary_legal_attachment",
           "accessed_at": "2026-11-29",
           "note": "The official Matsne HTML page lists the corrected 46,049-byte attachment. The web reader returned an unsupported-content-type error for application/msword and the container download attempt failed without exposing transport metadata. No attachment bytes, SHA-256, extracted text or reuse terms were obtained. The secondary Legali.ge transcription remains secondary_transcription_only; no Annex-derived sampling schedule is operationalized."
-        },
-        {
-          "title": "The Quiet Hazards: A review of serious harm experienced by adults from environmental hazards",
-          "publisher": "Lloyd's Register Foundation",
-          "publication_date": "2026-06-23",
-          "url": "https://doi.org/10.60743/9djc-t718",
-          "type": "primary_survey_report",
-          "accessed_at": "2026-11-29"
-        },
-        {
-          "title": "World Risk Poll 2025 Wave 4 public data",
-          "publisher": "Lloyd's Register Foundation",
-          "publication_date": "2026-08-31",
-          "url": "https://github.com/lrfoundation/world_risk_poll_data",
-          "type": "primary_dataset_CC_BY_SA_4_0",
-          "accessed_at": "2026-11-29"
-        },
-        {
-          "title": "World Risk Poll Reports 2026: Methodology",
-          "publisher": "Lloyd's Register Foundation",
-          "publication_date": "2026",
-          "url": "https://doi.org/10.60743/p021-zg62",
-          "type": "primary_methodology_report",
-          "accessed_at": "2026-11-29"
         }
       ],
       "data_needs": [
@@ -972,7 +950,7 @@
         "NEA RAR and NFA workbook payload bytes, hashes, reuse terms and data dictionaries remain unavailable to this run; WRP does not substitute for them."
       ],
       "status": "active",
-      "status_detail": "Run84: full WRP 2025 Wave 4 WP22443 aggregate reproduction completed from the exact public CSV blob. Global personally experienced serious harm is 12.9572% exact and 13% using LRF's separate-category rounding. Georgia is 2.7715% exact / 3% source-rounded on n=1,000. This is self-reported harm only and does not measure contamination, compliance or potability; NEA/NFA laboratory data remain blocked.",
+      "status_detail": "Run84: full WRP 2025 Wave 4 WP22443 aggregate reproduction completed from the exact public CSV blob. Global personally experienced serious harm is 12.9572% exact and 13% using LRF's separate-category rounding. Georgia is 2.7715% exact / 3% source-rounded on n=1,000. This is self-reported harm only and does not measure contamination, compliance or potability; NEA/NFA laboratory data remain blocked. Run84 cross-format extension: the pinned WRP 2025 CSV (Git blob 9b28c00bb0677da58551d90453b67f447f77e39d; 65,728,226 bytes) reproduces the existing Parquet global personal-harm estimate at 6 decimals (12.957198%) and LRF rounded sum (13%). Added 140 aggregate country rows; Georgia n=1,000, 2.771469% exact / 3% publisher-rounded. Self-report only; no contamination, compliance or potability claim. No raw microdata committed.",
       "next_step": "After 2026-12-01, verify NEA plan submission, ministerial approval and publication separately. Continue authorized requests for NEA RAR and NFA actual sample aggregates/data dictionary; keep WRP self-reported harm separate from laboratory and compliance evidence.",
       "success_metrics": [
         "საველე ტესტში წინასწარ განსაზღვრულ reference labels-თან შედარებული sensitivity და positive predictive value",
@@ -1033,7 +1011,8 @@
         "A disputed source-native basis remains unresolved and blocks downstream conversion/comparison; any explicit conversion retains source value/basis, target value/basis, factor, operation and factor-source ID.",
         "Every published count retains unit, scope, period, source page and exclusivity/comparability status; no unsupported 72/88 coverage or 42-point nitrate prevalence is emitted.",
         "Every AquaSignal observation is assigned an evidence class with its source, period, denominator and method; zero survey-only contamination/compliance/potability claims.",
-        "Run84 reproduced global WP22443 personal-harm share 12.9572% exact / 13% LRF-rounded across 143,459 respondents; Georgia 2.7715% exact / 3% rounded on n=1,000; no contamination inference."
+        "Run84 reproduced global WP22443 personal-harm share 12.9572% exact / 13% LRF-rounded across 143,459 respondents; Georgia 2.7715% exact / 3% rounded on n=1,000; no contamination inference.",
+        "Run84 CSV country extension matches the frozen Parquet personal-harm result at 6 decimal places (12.957198%) and publisher-rounded 13%; 140 country aggregates are recorded; Georgia n=1,000, 2.771469% exact / 3% rounded, with no contamination inference."
       ],
       "last_reviewed": "2026-11-29"
     },
