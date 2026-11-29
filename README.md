@@ -11,7 +11,7 @@
 - **NOEMA-005 concurrency:** free-threaded process-CPU/wall ratio above 1.05 occurred in 3,497/4,800 Neumaier-state repetitions; GIL-enabled in 5/4,800. This is evidence of concurrent CPU use for this workload, not wall-time benefit. Median tracemalloc peak was 25,375 bytes GIL-enabled and 287,315 bytes free-threaded; this is not RSS or total native memory.
 - **AquaSignal:** PR #448 corrected the NEA 2025 nitrate field table's source-native category from “household well” to “control well”. Aggregate remains 30 springs + 19 boreholes + 1 control well = 50 points. No nitrate detection or contamination prevalence is inferred. The 2021–2025 groundwater RAR remains linked but not retrieved or hashed; the 2026-12-01 annual-plan submission deadline was still upcoming in this 2026-11-29 snapshot.
 - **NOEMA-007 / NOEMA-009:** no new authorised event-level warning/after-action dataset or fourth SDG 6.5.2 country submission was obtained. Existing planning and transboundary evidence remains separately classified; no operational effectiveness or updated 6.5.2 percentage is claimed.
-- **INFRA-001:** Main metadata reports protected=false and the rulesets endpoint is empty. PR #429 remains 14 ahead / 105 behind Main, mergeable=false, with no independent security review. Issue #362 was updated; no protection setting was changed.
+- **INFRA-001:** Main metadata reports protected=false and the rulesets endpoint is empty. PR #429 remains 14 ahead / 118 behind Main, mergeable=false, with no independent security review. Issue #362 was updated; no protection setting was changed.
 
 ## Verification
 
