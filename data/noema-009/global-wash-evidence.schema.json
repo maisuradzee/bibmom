@@ -33,7 +33,7 @@
     },
     "sources": {
       "type": "array",
-      "minItems": 6,
+      "minItems": 11,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -149,7 +149,8 @@
               "attribution_estimate",
               "administrative_reporting_count",
               "peer_reviewed_association",
-              "geospatial_model"
+              "geospatial_model",
+              "official_country_reported_indicator"
             ]
           },
           "note": {

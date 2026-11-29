@@ -95,11 +95,15 @@ class GlobalWashEvidenceTests(unittest.TestCase):
         self.assertEqual((engagement["value"], engagement["value_end"]), (20, 30))
         self.assertIn("not proof", metrics["UNSD-WATER-QUALITY-REPORTING-2017-2023"]["note"])
 
-    def test_global_metrics_do_not_create_georgia_or_causal_claims(self):
+    def test_global_metrics_do_not_create_derived_georgia_or_causal_claims(self):
         self.assertTrue(self.record["no_georgia_specific_inference"])
         self.assertFalse(self.record["causal_inference_permitted"])
         self.assertFalse(self.record["cross_indicator_aggregation_permitted"])
-        self.assertFalse(any("Georgia" in item["population_scope"] for item in self.record["indicators"]))
+        georgia_rows = [item for item in self.record["indicators"] if "Georgia" in item["population_scope"]]
+        self.assertEqual(len(georgia_rows), 1)
+        self.assertEqual(georgia_rows[0]["id"], "UNWATER-GEO-632-OVERALL-2023")
+        self.assertEqual(georgia_rows[0]["estimate_type"], "official_country_reported_indicator")
+        self.assertIn("not drinking-water potability", georgia_rows[0]["note"])
 
     def test_no_raw_or_private_data_is_present(self):
         self.assertEqual(self.record["privacy"], {
@@ -129,3 +133,37 @@ class GlobalWashEvidenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_sdg632_portal_global_snapshots_and_country_row_are_not_conflated(self):
+        metrics = {item["id"]: item for item in self.record["indicators"]}
+        self.assertEqual(metrics["UNWATER-PORTAL-GOOD-AMBIENT-2023"]["value"], 56)
+        self.assertEqual(metrics["UNWATER-PORTAL-REPORTING-COUNTRIES-ROLLING-5Y"]["value"], 123)
+        self.assertEqual(metrics["UNWATER-WORLD-632-RIVERS-2023"]["value"], 49.7)
+        self.assertEqual(metrics["UNWATER-WORLD-632-OPEN-WATER-2023"]["value"], 52.2)
+        self.assertEqual(metrics["UNWATER-WORLD-632-GROUNDWATER-2023"]["value"], 79.9)
+        self.assertEqual(metrics["UNWATER-PORTAL-POPULATION-COVERAGE-ROLLING-5Y"]["value"], 80)
+        self.assertEqual(metrics["UNWATER-PORTAL-ECONOMY-COVERAGE-ROLLING-5Y"]["value"], 88)
+        self.assertEqual(metrics["UNWATER-PORTAL-LAND-COVERAGE-ROLLING-5Y"]["value"], 81)
+        georgia = metrics["UNWATER-GEO-632-OVERALL-2023"]
+        self.assertEqual((georgia["reference_period"], georgia["value"]), ("2023", 92))
+        self.assertIn("groundwater=92", georgia["note"])
+        self.assertIn("river and open-water-body cells are blank", georgia["note"])
+        self.assertIn("denominator", georgia["denominator_definition"].lower())
+        self.assertIn("at least 80%", georgia["note"])
+        self.assertIn("not a 92% sample pass rate", georgia["note"])
+        decisions = {
+            (item["left_indicator_id"], item["right_indicator_id"]): item
+            for item in self.record["comparability_decisions"]
+        }
+        self.assertEqual(
+            decisions[("UNSD-MONITORED-WATERBODIES-GOOD-QUALITY-2023", "UNWATER-PORTAL-GOOD-AMBIENT-2023")]["status"],
+            "DESCRIPTIVE_ONLY",
+        )
+        self.assertEqual(
+            decisions[("UNWATER-GEO-632-OVERALL-2023", "WHO-SMDWS-COVERAGE-2024")]["status"],
+            "NOT_COMPARABLE",
+        )
+        self.assertEqual(
+            decisions[("UNWATER-GEO-632-OVERALL-2023", "UNWATER-WORLD-632-GROUNDWATER-2023")]["status"],
+            "DESCRIPTIVE_ONLY",
+        )

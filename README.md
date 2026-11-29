@@ -1,3 +1,20 @@
+## NOEMA Run89 — SDG 6.3.2 country-row discovery and signed-restore CI audit (2026-11-29)
+
+- **Starting Main:** 50aac5e905fcf09b13c433acd82824d56c5d9231.
+- **Portfolio:** five active streams; 44 Preliminary / 0 Published before this update. No sixth stream added.
+- **NOEMA-2026-009 / Global WASH:** the UN-Water SDG 6.3.2 portal page reports 56% of monitored water bodies with good ambient quality in 2023 and 123 countries/areas reporting in the last five years. Its Georgia row shows overall 92 and groundwater 92; river/open-water cells are blank and the page does not expose numerator, denominator or site count. These are ambient-water indicators, not drinking-water potability, household exposure or utility compliance. The 6.3.2 method classifies each water body as good at >=80% measurement compliance with national targets, then reports the share of assessed water bodies classified good. The portal snapshot is kept separate from the UN SDG 6 report's approximate “around half” and fixed 2017-2023 reporting count of 124.
+- **API access audit:** WHO/UNICEF JMP documents free JSON/CSV country-year WASH API access; UN-Water documents JSON/XML indicator API with pagination. The live JMP/SDG6 requests timed out or could not resolve in this runtime. No API payload, raw file, byte count or SHA-256 is claimed.
+- **NOEMA-009 component detail:** World 2023 SDG 6.3.2 reports rivers 49.7%, open water bodies 52.2%, groundwater 79.9%; reporting-set coverage is 80% of population, 88% of economy and 81% of land. These are not household drinking-water coverage. The JMP OpenAPI document declares no auth scheme; actual authentication behavior was not verified.
+- **AquaSignal:** no new NEA RAR or NFA water-only sample payload was retrieved. The 2027 monitoring plan's submission, approval and publication states remain separate follow-up checks after the recorded 2026-12-01 deadline.
+- **NOEMA-005:** no new physical CPU benchmark. Existing frozen native/OpenMP results remain single-host or hosted evidence; bare-metal x86-64, physical ARM64, NUMA and DRAM counters remain outstanding.
+- **NOEMA-007:** no new Georgian field data or MHEWS Appendix C country-row join. Privacy-reviewed warning-to-action pilot remains a data/partner blocker.
+- **INFRA-001:** Main is at 50aac5e905fcf09b13c433acd82824d56c5d9231. PR #429's latest head is 0b2116c3c6109b398ac5ee450e8ae32dd79c5039. Exact-head Quality CI #46256441242 passed 1,313 tests (1 skipped) and WRP reproduction #46256441300 passed. Run89 code review found signed manifest fields queue_job_count, audit_event_count and audit_last_hash were not checked against the staged SQLite database; the branch now verifies all three plus supported database_schema_version before destination creation, with re-signed mismatch tests. The earlier status-history regression was fixed by restoring prior Run85/Run86/Run88 evidence. PR #429 remains open and has no independent external security review. The prototype still does not decrypt ciphertext or prove provider retention, freshness/anti-rollback, key revocation or clean-host recovery.
+- **Governance:** Issue #362 remains open. The last direct Main protection observation was Run88 (protected=false, zero repository rulesets); the connected integration did not re-read protection in Run89. Do not carry Run88's 39-open-PR count forward as current.
+- **Current Main artifact-cleanup workflow:** manual-only dispatch, explicit confirmation, fixed six run IDs, job-scoped actions:write; the cleanup itself was not executed. Full-SHA pinning and independent security review remain outstanding.
+- **Publication boundary:** no raw household/respondent microdata, private utility records, private water samples, exact vulnerable-site coordinates, credentials or private backups added. No Supabase project or other project's database used.
+
+
+
 ## NOEMA Run88 — global WASH discovery and Run87 CPU-thread repeat (2026-11-29)
 
 - **Feature Main after PRs #415 and #417:** `ee21637c1f79563592ee905498610f017ebffc44`; **final Main after status-sync PR #418:** `b77e1bbc596b4b75c27e464733486d9f5033db6e`.
