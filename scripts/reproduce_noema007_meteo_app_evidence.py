@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from noema_core.nea_meteo_app_evidence import derive_assessment
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SNAPSHOT = ROOT / "data/noema-007/nea-meteo-app-platform-evidence-2026-11-30.json"
 
 
