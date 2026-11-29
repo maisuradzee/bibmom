@@ -296,13 +296,27 @@
           "name": "endline_report_expected",
           "value": "2027-07",
           "unit": "month"
+        },
+        {
+          "name": "lorta_portfolio_phase_as_of_2025_11",
+          "value": "baseline",
+          "unit": "phase",
+          "note": "GCF IEU LORTA Synthesis Report 2025 Table 3 marks FP068 in the Baseline column using the LORTA database as of November 2025; this is the impact-evaluation phase at that historical snapshot, not an impact estimate."
+        },
+        {
+          "name": "annex_i_ie_milestone",
+          "value": "implementation",
+          "unit": "phase",
+          "note": "Annex I separately records the IE Milestone as Implementation and onboarding year 2018; this field is distinct from the Table 3 LORTA portfolio phase."
         }
       ],
       "source_refs": [
-        "gcf_ieu_fp068_lorta_page"
+        "gcf_ieu_fp068_lorta_page",
+        "gcf_ieu_lorta_synthesis_2025"
       ],
       "limitations": [
-        "Baseline sample and RCT design are not impact findings. The evaluation covers CBEWS and CBCRM components, not every element of the national MHEWS. No household-level data are included."
+        "Baseline sample and RCT design are not impact findings. The evaluation covers CBEWS and CBCRM components, not every element of the national MHEWS. No household-level data are included.",
+        "The LORTA Synthesis Report 2025 uses different fields: Table 3 marks FP068 at the Baseline evaluation phase as of November 2025, while Annex I lists the IE Milestone as Implementation. These are not contradictory and neither is an endline or impact result."
       ]
     },
     {
@@ -575,6 +589,16 @@
       "url": "https://www.adaptation-undp.org/projects/scaling-multi-hazard-early-warning-system-and-use-climate-information-georgia",
       "source_type": "undp_adaptation_project_page_metadata",
       "note": "The UNDP Climate Change Adaptation project page lists project dates as 2018–2025 and status as Under Implementation. No explicit page last-updated date is shown in the retrieved text; this may be stale page metadata and is not treated as proof that the project closed in 2025."
+    },
+    {
+      "source_id": "gcf_ieu_lorta_synthesis_2025",
+      "title": "LORTA Synthesis Report 2025",
+      "publisher": "Green Climate Fund Independent Evaluation Unit",
+      "publication_date": "2026-02",
+      "accessed_at": "2026-11-29",
+      "url": "https://ieu.greenclimate.fund/sites/default/files/document/lorta-synthesis-report-2025_0.pdf",
+      "source_type": "independent_evaluation_report",
+      "note": "The report's Table 3 (LORTA database as of November 2025) marks FP068 Georgia in the Baseline phase. Annex I separately lists the IE Milestone as Implementation and onboarding year 2018. These are different dimensions: evaluation phase versus project implementation milestone. This is historical evaluation metadata, not an impact result or current 2026 phase."
     }
   ],
   "guardrails": [
