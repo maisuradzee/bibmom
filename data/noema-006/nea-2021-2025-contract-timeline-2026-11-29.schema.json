@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal NEA groundwater report procurement timeline reconciliation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "record_id",
+    "snapshot_date",
+    "evidence_status",
+    "source_contract",
+    "contract_terms",
+    "nea_announcement",
+    "timeline_reconciliation",
+    "next_step",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "record_id": {
+      "const": "AQUASIGNAL-NEA-CONTRACT-TIMELINE-2026-11-29-RUN97"
+    },
+    "snapshot_date": {
+      "const": "2026-11-29",
+      "format": "date"
+    },
+    "evidence_status": {
+      "const": "FACT_WITH_EXPLICIT_INFERENCE_BOUNDARY"
+    },
+    "source_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "tender_id",
+        "procurement_record_id",
+        "contract_number",
+        "signed_date",
+        "official_tender_record_url",
+        "official_contract_pdf_url",
+        "pdf_page_count",
+        "inspected_pages",
+        "inspection_method",
+        "byte_sha256"
+      ],
+      "properties": {
+        "authority": {
+          "const": "National Environmental Agency of Georgia"
+        },
+        "tender_id": {
+          "const": "NAT260019441"
+        },
+        "procurement_record_id": {
+          "const": "704959"
+        },
+        "contract_number": {
+          "const": "T-100801"
+        },
+        "signed_date": {
+          "const": "2026-10-09",
+          "format": "date"
+        },
+        "official_tender_record_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "official_contract_pdf_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "pdf_page_count": {
+          "const": 9
+        },
+        "inspected_pages": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          }
+        },
+        "inspection_method": {
+          "type": "string",
+          "minLength": 40
+        },
+        "byte_sha256": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "const": null
+        }
+      }
+    },
+    "contract_terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delivery_window_calendar_days",
+        "computed_delivery_due_date",
+        "due_date_calculation",
+        "contract_valid_through",
+        "contract_value_gel_excluding_vat",
+        "report_print_copies",
+        "report_pages_min",
+        "report_pages_max",
+        "report_a3_maps",
+        "report_interactive_pdf_required",
+        "cd_copies",
+        "cd_content_description",
+        "methodology_print_copies",
+        "methodology_pages_min",
+        "methodology_pages_max"
+      ],
+      "properties": {
+        "delivery_window_calendar_days": {
+          "const": 20
+        },
+        "computed_delivery_due_date": {
+          "const": "2026-10-29",
+          "format": "date"
+        },
+        "due_date_calculation": {
+          "type": "string",
+          "minLength": 30
+        },
+        "contract_valid_through": {
+          "const": "2026-12-31",
+          "format": "date"
+        },
+        "contract_value_gel_excluding_vat": {
+          "const": 4200
+        },
+        "report_print_copies": {
+          "const": 50
+        },
+        "report_pages_min": {
+          "const": 285
+        },
+        "report_pages_max": {
+          "const": 295
+        },
+        "report_a3_maps": {
+          "const": 2
+        },
+        "report_interactive_pdf_required": {
+          "const": true
+        },
+        "cd_copies": {
+          "const": 50
+        },
+        "cd_content_description": {
+          "type": "string",
+          "minLength": 20
+        },
+        "methodology_print_copies": {
+          "const": 70
+        },
+        "methodology_pages_min": {
+          "const": 48
+        },
+        "methodology_pages_max": {
+          "const": 52
+        }
+      }
+    },
+    "nea_announcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "publication_date",
+        "report_and_methodology_prepared_statement",
+        "scope",
+        "sample_level_results_in_announcement",
+        "station_level_payload_in_announcement",
+        "url"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "National Environmental Agency of Georgia"
+        },
+        "publication_date": {
+          "const": "2026-11-26",
+          "format": "date"
+        },
+        "report_and_methodology_prepared_statement": {
+          "const": true
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "sample_level_results_in_announcement": {
+          "const": false
+        },
+        "station_level_payload_in_announcement": {
+          "const": false
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "timeline_reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "days_from_computed_delivery_due_date_to_announcement",
+        "acceptance_or_delivery_act_observed",
+        "contract_amendment_or_extension_observed",
+        "final_electronic_report_observed",
+        "cd_contents_inspected",
+        "reuse_terms_verified",
+        "interpretation"
+      ],
+      "properties": {
+        "days_from_computed_delivery_due_date_to_announcement": {
+          "const": 28
+        },
+        "acceptance_or_delivery_act_observed": {
+          "const": false
+        },
+        "contract_amendment_or_extension_observed": {
+          "const": false
+        },
+        "final_electronic_report_observed": {
+          "const": false
+        },
+        "cd_contents_inspected": {
+          "const": false
+        },
+        "reuse_terms_verified": {
+          "const": false
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 100
+        }
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 50
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_contact_data_copied",
+        "bank_data_copied",
+        "signatures_copied",
+        "supplier_identifiers_beyond_public_contract_scope_copied",
+        "precise_coordinates_copied",
+        "personal_fields_observed_but_not_reproduced"
+      ],
+      "properties": {
+        "personal_contact_data_copied": {
+          "const": false
+        },
+        "bank_data_copied": {
+          "const": false
+        },
+        "signatures_copied": {
+          "const": false
+        },
+        "supplier_identifiers_beyond_public_contract_scope_copied": {
+          "const": false
+        },
+        "precise_coordinates_copied": {
+          "const": false
+        },
+        "personal_fields_observed_but_not_reproduced": {
+          "const": true
+        }
+      }
+    }
+  }
+}

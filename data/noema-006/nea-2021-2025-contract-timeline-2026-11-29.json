@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-006",
+  "record_id": "AQUASIGNAL-NEA-CONTRACT-TIMELINE-2026-11-29-RUN97",
+  "snapshot_date": "2026-11-29",
+  "evidence_status": "FACT_WITH_EXPLICIT_INFERENCE_BOUNDARY",
+  "source_contract": {
+    "authority": "National Environmental Agency of Georgia",
+    "tender_id": "NAT260019441",
+    "procurement_record_id": "704959",
+    "contract_number": "T-100801",
+    "signed_date": "2026-10-09",
+    "official_tender_record_url": "https://tenders.procurement.gov.ge/public/?go=704959&lang=ge",
+    "official_contract_pdf_url": "https://tenders.procurement.gov.ge/public/library/files.php?file=677451&mode=contract",
+    "pdf_page_count": 9,
+    "inspected_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inspection_method": "Official procurement-portal PDF was parsed by the web document reader; the container did not retrieve raw PDF bytes.",
+    "byte_sha256": null
+  },
+  "contract_terms": {
+    "delivery_window_calendar_days": 20,
+    "computed_delivery_due_date": "2026-10-29",
+    "due_date_calculation": "2026-10-09 plus 20 calendar days; the legal counting convention was not independently adjudicated.",
+    "contract_valid_through": "2026-12-31",
+    "contract_value_gel_excluding_vat": 4200,
+    "report_print_copies": 50,
+    "report_pages_min": 285,
+    "report_pages_max": 295,
+    "report_a3_maps": 2,
+    "report_interactive_pdf_required": true,
+    "cd_copies": 50,
+    "cd_content_description": "Information supplied by the procuring authority; exact disc contents not inspected.",
+    "methodology_print_copies": 70,
+    "methodology_pages_min": 48,
+    "methodology_pages_max": 52
+  },
+  "nea_announcement": {
+    "publisher": "National Environmental Agency of Georgia",
+    "publication_date": "2026-11-26",
+    "report_and_methodology_prepared_statement": true,
+    "scope": [
+      "groundwater quantitative and qualitative characteristics",
+      "operation of the automatic monitoring system",
+      "processing and digitization of historical hydrogeological information",
+      "future development of the observation network"
+    ],
+    "sample_level_results_in_announcement": false,
+    "station_level_payload_in_announcement": false,
+    "url": "https://nea.gov.ge/ajs/News/3461"
+  },
+  "timeline_reconciliation": {
+    "days_from_computed_delivery_due_date_to_announcement": 28,
+    "acceptance_or_delivery_act_observed": false,
+    "contract_amendment_or_extension_observed": false,
+    "final_electronic_report_observed": false,
+    "cd_contents_inspected": false,
+    "reuse_terms_verified": false,
+    "interpretation": "The NEA notice was published 28 calendar days after the computed contractual delivery date and says the report and methodology were prepared. This is a chronology item requiring documentary reconciliation, not proof of late delivery or breach: the actual completion date, any amendment/extension, delivery record and acceptance act were not inspected."
+  },
+  "next_step": "Request from NEA the final interactive PDF or public inspection route, any contract amendment/extension, the signed acceptance/delivery act, exact CD inventory, file SHA-256, station/sample data dictionary and explicit reuse terms. Do not contact the supplier or ingest data automatically.",
+  "privacy": {
+    "personal_contact_data_copied": false,
+    "bank_data_copied": false,
+    "signatures_copied": false,
+    "supplier_identifiers_beyond_public_contract_scope_copied": false,
+    "precise_coordinates_copied": false,
+    "personal_fields_observed_but_not_reproduced": true
+  }
+}
