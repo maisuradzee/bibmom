@@ -114,3 +114,16 @@ A metric can be joined only when geography, time period, population, indicator d
 - Underlying country-year dataset reproduction: NOT RUN / data exports not yet acquired.
 - Georgia-specific inference and causal claims: NOT MADE.
 - Publication status: Preliminary; not Published.
+
+
+## Run89 supplement — SDG 6.3.2 Georgia portal row
+
+**FACT:** The UN-Water SDG 6.3.2 portal page, accessed 2026-11-29, reports 56% of monitored water bodies with good ambient quality globally in 2023 and 123 countries/areas reporting in the rolling last-five-years window. Its rendered Georgia row is 2023, overall 92, groundwater 92; river and open-water-body cells are blank. The page does not expose numerator, denominator, monitored-site count, sampling frame or a revision identifier.
+
+**FACT:** The WHO/UNICEF JMP API documentation describes free JSON/CSV country-year WASH estimates with country/year/service filters. The UN-Water API documentation describes JSON/XML indicator endpoints and pagination.
+
+**REPRODUCED RESULT:** No live JMP or SDG 6 API payload was retrieved or hashed in Run89. The page values are a metadata-only transcription, not an independent reanalysis of country rows. The web reader timed out and the execution environment could not resolve the external API host.
+
+**INFERENCE:** Georgia's 92% is a direct source-reported ambient-water indicator, not a NOEMA-derived estimate. It is not drinking-water potability, household service access, population exposure or utility compliance. The missing river/open-water cells and undisclosed denominator prevent extrapolation to all Georgian water bodies. The portal's 56%/123 rolling-window snapshot is kept separate from the UN SDG 6 report's approximate 'around half'/124 fixed 2017-2023 values.
+
+**Next:** obtain exact country-year API response bytes, parameters, pagination, source revision, numerator/denominator, component values and licence terms; compare with NEA only after water-matrix, station, period, threshold and denominator alignment. Study remains Preliminary.
