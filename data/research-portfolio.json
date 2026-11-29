@@ -1144,7 +1144,8 @@
         "Run80: native C/OpenMP cancellation benchmark with interleaved and grouped binary64 fixtures, 1/2/4/8 observed workers, one warmup and five measured repetitions; frozen gzip/raw SHA-256, input hashes, schema and compile smoke test are preserved.",
         "Run81 (2026-11-29): native C/OpenMP comparison of static/dynamic scheduling, chunk sizes 4096/65536 and serial/pairwise full-Neumaier-state merge on 1/2/4 actual worker threads; two 12,582,912-value synthetic cancellation layouts, one warm-up plus four measured repetitions per cell.",
         "Run51/Run52/Run58: four hosted ARM64 runner/runtime cells per batch, 64 configurations per cell, three repetitions, exact rational binary64 reference; verify ZIP and sanitized-report digests; keep timing batches separate.",
-        "Run94 added five-batch 30-repeat ARM64 reproduction, a SHA-256 artifact manifest, exact-rational accuracy comparison and an artifact-based frozen-result reproducer. Hosted runners only; no bare-metal or hardware-counter claim."
+        "Run94 added five-batch 30-repeat ARM64 reproduction, a SHA-256 artifact manifest, exact-rational accuracy comparison and an artifact-based frozen-result reproducer. Hosted runners only; no bare-metal or hardware-counter claim.",
+        "Run95 independently downloaded and rechecked all 20 public ARM64 artifact ZIPs and sanitized reports from Runs64,65,66,74,76 against the manifest; all byte counts and SHA-256 values matched."
       ],
       "sources": [
         {
@@ -2002,7 +2003,7 @@
         "No user-controlled bare-metal x86-64/ARM64 host, hardware counters or independent external replication; GitHub artifacts expire 2026-12-29."
       ],
       "status": "active",
-      "status_detail": "Five successful four-cell hosted ARM64 batches (#64, #65, #66, #74, #76), each with 30 repetitions per configuration, now total 38,400 threaded measurements. Neumaier compensation-state merge is exact in 9,600/9,600 runs. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0; no general wall-time speedup is supported. Free-threaded CPU/wall ratios indicate concurrency, not wall-time benefit. Run75 validator-interface failure was corrected before Run76. Physical bare-metal x86-64 and ARM64 access remains outstanding; hosted ARM64 measurements are not bare-metal evidence.",
+      "status_detail": "Five successful four-cell hosted ARM64 batches (#64, #65, #66, #74, #76), each with 30 repetitions per configuration, now total 38,400 threaded measurements. Neumaier compensation-state merge is exact in 9,600/9,600 runs. Only 25/320 configuration medians exceeded 1.0 and 19/20 run/cell medians were below 1.0; no general wall-time speedup is supported. Free-threaded CPU/wall ratios indicate concurrency, not wall-time benefit. Run75 validator-interface failure was corrected before Run76. Physical bare-metal x86-64 and ARM64 access remains outstanding; hosted ARM64 measurements are not bare-metal evidence. Run95 independently re-verified all 20 artifact ZIPs and sanitized report hashes against the manifest; all matched.",
       "next_step": "Run controlled bare-metal ARM64 and x86-64 repetitions; compare pairwise, binned/superaccumulator and native OpenMP reductions; collect cache/DRAM hardware counters; obtain independent external replication.",
       "success_metrics": [
         "exact-reference accuracy თითოეული მეთოდისა და runtime-ის მიხედვით",
