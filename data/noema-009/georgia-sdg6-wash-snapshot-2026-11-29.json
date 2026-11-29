@@ -215,5 +215,29 @@
     "household_identifiers_included": false,
     "exact_site_coordinates_included": false,
     "private_operational_data_included": false
+  },
+  "domestic_wastewater_flow_mix": {
+    "source_id": "SDG6-GEORGIA-PORTAL",
+    "reference_period": "2024",
+    "denominator_definition": "Total domestic wastewater flow generated in Georgia.",
+    "unit": "percent_of_generated_domestic_wastewater_flow",
+    "components": [
+      {
+        "source_type": "sewers",
+        "value": 68
+      },
+      {
+        "source_type": "septic_tanks",
+        "value": 4.1
+      },
+      {
+        "source_type": "other_sanitation_facilities",
+        "value": 28
+      }
+    ],
+    "displayed_sum": 100.1,
+    "sum_tolerance_note": "The displayed component values sum to 100.1% because of source rounding. Preserve the published values; do not renormalise them.",
+    "treatment_performance_by_source_extracted": false,
+    "note": "The portal states that these are shares of generated domestic wastewater flow by sanitation-facility source. A separate chart shows delivery-to-treatment and safely-treated amounts by source, but those chart values were not extracted in this run. These shares are not household population shares or treatment rates."
   }
 }
