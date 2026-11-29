@@ -89,7 +89,7 @@ class NOEMA005ARM6430RepeatTests(unittest.TestCase):
         errors = list(Draft202012Validator(self.manifest_schema, format_checker=FormatChecker()).iter_errors(self.manifest))
         self.assertEqual(errors, [])
 
-    def test_three_batches_have_complete_measurement_volume(self):
+    def test_five_batches_have_complete_measurement_volume(self):
         self.assertEqual(set(self.summary["runs"]), {"64", "65", "66", "74", "76"})
         self.assertEqual(self.summary["aggregate"]["threaded_measurements"], 38400)
         self.assertEqual(self.summary["aggregate"]["serial_baseline_measurements"], 3600)
@@ -107,7 +107,7 @@ class NOEMA005ARM6430RepeatTests(unittest.TestCase):
         self.assertEqual(accuracy["threaded_neumaier_state"], {"correct": 9600, "total": 9600})
         self.assertEqual(accuracy["threaded_naive_scalar"], {"correct": 0, "total": 9600})
         self.assertEqual(accuracy["threaded_neumaier_scalar"], {"correct": 8400, "total": 9600})
-        self.assertEqual(accuracy["threaded_fsum_partials"], {"correct": 5040, "total": 5760})
+        self.assertEqual(accuracy["threaded_fsum_partials"], {"correct": 8400, "total": 9600})
         self.assertEqual(self.summary["aggregate"]["neumaier_state_configuration_medians_above_1"], 25)
         self.assertEqual(self.summary["aggregate"]["neumaier_state_configuration_medians_total"], 320)
         run_cells = [cell for run in self.summary["runs"].values() for cell in run["cells"]]
@@ -123,7 +123,7 @@ class NOEMA005ARM6430RepeatTests(unittest.TestCase):
         self.assertEqual(memory["free_to_gil_ratio"], 11.323)
         self.assertTrue(any("not RSS" in limitation for limitation in self.summary["limitations"]))
 
-    def test_artifact_manifest_has_twelve_expiring_public_artifacts(self):
+    def test_artifact_manifest_has_twenty_expiring_public_artifacts(self):
         self.assertEqual(len(self.manifest["artifacts"]), 20)
         self.assertTrue(all(item["expires_at"] == "2026-12-29" for item in self.manifest["artifacts"]))
         self.assertTrue(all(len(item["artifact_zip_sha256"]) == 64 for item in self.manifest["artifacts"]))
