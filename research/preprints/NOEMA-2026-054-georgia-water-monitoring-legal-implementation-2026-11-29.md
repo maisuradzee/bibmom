@@ -36,7 +36,7 @@ The NEA is to maintain a hydrogeological database from borehole passport informa
 
 ## FACT — Water Resources Management Law, Article 37
 
-The consolidated law, including amendments through 16 September 2026, sets a group of Government and ministerial deliverables for **1 September 2027**. These include a technical regulation on water intended for human consumption, an order defining the content of the human-consumption water-status report, water-management methodologies, surface- and groundwater nitrate-vulnerable zones, good agricultural practice rules/action plans for those zones, urban-wastewater sensitive areas and agglomerations, and an inventory/improvement programme for urban and rural wastewater systems.
+The consolidated law, including amendments through 16 September 2026, sets a group of Government and ministerial deliverables for **1 September 2027**. These include the water-body identification/boundary procedure, a technical regulation on water intended for human consumption, water-protection strips, sanitary protection zones for drinking-water supply facilities, surface-water quality standards, special surface-water use permit rules, an order defining the content of the human-consumption water-status report, water-management methodologies, surface- and groundwater nitrate-vulnerable zones, good agricultural practice rules/action plans for those zones, urban-wastewater sensitive areas and agglomerations, and an inventory/improvement programme for urban and rural wastewater systems.
 
 These are future statutory deadlines as of 29 November 2026. No non-compliance finding is made.
 
