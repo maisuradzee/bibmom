@@ -3884,6 +3884,96 @@
         "No Georgia-specific prevalence, exposure, mortality or utility performance is inferred."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-049-global-wash-monitoring-to-action-gap-2026-11-29.md"
+    },
+    {
+      "id": "NOEMA-2026-050",
+      "title": "GLAAS 2024/2025 — monitoring, surveillance and accountability gaps",
+      "date": "2026-11-29",
+      "category": "global WASH / monitoring systems / drinking-water surveillance",
+      "summary": "WHO/UNICEF-ის GLAAS 2024/2025 ანგარიშში 105 ქვეყანა/ტერიტორია მონაწილეობს, მათ შორის საქართველო; მონაწილეები მსოფლიოს მოსახლეობის 62%-ს ფარავენ, მაგრამ ყველა ქვეყანა ყველა კითხვას არ პასუხობს. ანგარიშის მიხედვით, ეროვნული WASH ინდიკატორების განსაზღვრა 75%-შია დაფიქსირებული (76/101), რეგულარული მონიტორინგისა და მიმოხილვის პროცესი — 61%-ში (46/76), ხოლო ურბანული სასმელი წყლის დამოუკიდებელი ზედამხედველობის საჭირო სიხშირით შესრულება — 21%-ში (21/102). თითოეულ მაჩვენებელს განსხვავებული მნიშვნელი აქვს; ეს არ არის ერთი funnel, მოსახლეობის დაფარვა ან საქართველოს პასუხი. შეიქმნა denominator-aware snapshot და fail-closed validator; ნედლი GLAAS მონაცემები არ ჩამოტვირთულა და WHO მონაცემების ხელახალი გამოყენების პირობები ჯერ დადასტურებული არ არის.",
+      "file": "research/preprints/NOEMA-2026-050-glaas-2025-monitoring-to-action-readiness-2026-11-29.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "State of systems for drinking-water, sanitation and hygiene — Global update 2025",
+          "authors": [
+            "World Health Organization",
+            "UNICEF"
+          ],
+          "citation": "WHO & UNICEF. (2026-01-26). State of systems for drinking-water, sanitation and hygiene — Global update 2025. GLAAS 2024/2025 cycle.",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/glaas/glaas-2024-2025/en_who-unicef-state-of-systems-for-drinking-water--sanitation-and-hygiene---un-water-glaas-global-update-2025_final.pdf",
+          "type": "official_primary_report",
+          "publication_date": "2026-01-26",
+          "publication_note": "CC BY-NC-SA 3.0 IGO; paraphrased facts only, no tables or figures copied.",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "GLAAS 2024/2025 report key findings",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO. (2026). GLAAS 2024/2025 report key findings (dynamic portal).",
+          "url": "https://glaas.who.int/glaas/key-findings/glaas-2024-2025-report-key-findings",
+          "type": "official_dynamic_portal",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Guidelines for drinking-water quality: small supplies",
+          "authors": [
+            "World Health Organization"
+          ],
+          "citation": "WHO. (2024-02-15). Guidelines for drinking-water quality: small supplies.",
+          "url": "https://www.who.int/publications/i/item/9789240088740",
+          "type": "official_guideline",
+          "publication_date": "2024-02-15",
+          "publication_note": "CC BY-NC-SA 3.0 IGO.",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Assessing operational performance benefits of a Water Safety Plan implemented in Southwestern France",
+          "authors": [
+            "K. Setty et al."
+          ],
+          "citation": "Setty, K. et al. (2018). Assessing operational performance benefits of a Water Safety Plan implemented in Southwestern France. Environmental Health Review. https://doi.org/10.1177/1757913918787846.",
+          "url": "https://doi.org/10.1177/1757913918787846",
+          "type": "peer_reviewed_article",
+          "publication_date": "2018-07-11",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "openwashdata GLAAS R data package 0.3.0",
+          "authors": [
+            "openwashdata / Global Health Engineering, ETH Zurich"
+          ],
+          "citation": "openwashdata. (2026-11-13). glaas R data package 0.3.0, commit 02c53691894382141f4abeee2d45de0fbf0d5317.",
+          "url": "https://github.com/openwashdata/glaas",
+          "type": "third_party_data_package_metadata",
+          "publication_date": "2026-11-13",
+          "publication_note": "Package metadata only; underlying WHO data reuse terms were not independently confirmed and no raw data were copied.",
+          "accessed_at": "2026-11-29"
+        }
+      ],
+      "methodology": {
+        "type": "primary-source report extraction plus denominator-aware snapshot validation",
+        "snapshot": "data/noema-009/glaas-2025-system-readiness.json",
+        "schema": "data/noema-009/glaas-2025-system-readiness.schema.json",
+        "implementation": "noema_core/glaas_readiness.py",
+        "test": "tests/test_noema009_glaas_2025_system_readiness.py",
+        "method": "Transcribe published numerator/denominator/rounded-percent triplets and printed report pages from the pinned GLAAS 2025 PDF; recompute rounding and validate source references. Do not download or claim reproduction of the underlying survey data. Keep question denominators separate and fail closed on population interpretation, country ranking, cross-indicator aggregation, cross-cycle comparison and causal inference."
+      },
+      "limitations": [
+        "GLAAS is a country survey; values are country-reported and not a direct audit of every utility or service area.",
+        "Not every participating country answered every question; question denominators vary and missing answers are not zero.",
+        "The 105 participants represent 62% of world population, not complete global coverage.",
+        "Georgia is confirmed as a participant, but no Georgian response value was extracted or independently reproduced.",
+        "The live portal may differ from the pinned report after country data additions or modifications.",
+        "The raw WHO country dataset and codebook were not downloaded; its reuse terms were not independently confirmed.",
+        "The openwashdata package declares CC BY 4.0, but this is not treated as proof that the underlying WHO source data may be redistributed.",
+        "No population-level exposure, health outcome, causal effect, country ranking or composite WASH score is estimated."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-050-glaas-2025-monitoring-to-action-readiness-2026-11-29.md"
     }
   ]
 }

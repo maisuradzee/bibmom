@@ -36,6 +36,12 @@ jobs:
           test -f requirements-site.txt
           test -f requirements-test.txt
           test -f data/research.json
+          test -f data/noema-009/glaas-2025-system-readiness.json
+          test -f data/noema-009/glaas-2025-system-readiness.schema.json
+          test -f noema_core/glaas_readiness.py
+          test -f scripts/research/validate_glaas_2025_system_readiness.py
+          test -f tests/test_noema009_glaas_2025_system_readiness.py
+          test -f research/preprints/NOEMA-2026-050-glaas-2025-monitoring-to-action-readiness-2026-11-29.md
           test -f data/noema-005/real-cpu-thread-summary-2026-11-26.json
           test -f scripts/noema005_run51_openmp.c
           test -f scripts/verify_noema005_run51_local_openmp.py
