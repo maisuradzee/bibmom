@@ -69,6 +69,39 @@
       "accessed_at": "2026-11-29",
       "license_status": "citation_and_short_paraphrase_only",
       "note": "Greenwood et al.; geospatial model for 135 low- and middle-income countries in 2020; the population and method differ from WHO's 2024 global JMP estimate."
+    },
+    {
+      "id": "UNSD-SDG6-632-PORTAL-2026",
+      "title": "Progress on Ambient Water Quality (SDG target 6.3)",
+      "publisher": "UN-Water SDG 6 Data Portal / UNEP GEMS/Water",
+      "publication_date": "undated",
+      "url": "https://www.sdg6data.org/en/indicator/6.3.2",
+      "source_type": "official_indicator_portal",
+      "accessed_at": "2026-11-29",
+      "license_status": "link_and_paraphrase_only",
+      "note": "The live portal page reports 56% of monitored water bodies with good ambient quality for 2023 and 123 countries/areas reporting in the last five years. Its country table lists Georgia 2023 overall=92 and groundwater=92, with river and open-water-body cells blank. The rendered row does not expose numerator, denominator or site count."
+    },
+    {
+      "id": "WHO-UNICEF-JMP-API-2026",
+      "title": "JMP WASH data API documentation",
+      "publisher": "WHO/UNICEF Joint Monitoring Programme",
+      "publication_date": "undated",
+      "url": "https://washdata.org/data/api",
+      "source_type": "official_api_documentation",
+      "accessed_at": "2026-11-29",
+      "license_status": "API and dataset reuse terms must be checked per dataset",
+      "note": "Documents a free JSON/CSV API with country-year and service filters and no API key. Documentation does not establish that a live payload was retrieved or grant a blanket licence for redistribution."
+    },
+    {
+      "id": "UNWATER-SDG6-API-2026",
+      "title": "UN-Water Indicators API documentation",
+      "publisher": "UN-Water SDG 6 Data Portal",
+      "publication_date": "undated",
+      "url": "https://www.sdg6data.org/en/api",
+      "source_type": "official_api_documentation",
+      "accessed_at": "2026-11-29",
+      "license_status": "link_and_paraphrase_only",
+      "note": "Documents JSON/XML indicator endpoints, country/date filters and page/per_page pagination. The live 6.3.2 API query timed out in this run; no raw response or data hash was obtained."
     }
   ],
   "indicators": [
@@ -296,6 +329,42 @@
       "denominator_definition": "countries surveyed on community participation in water management",
       "estimate_type": "administrative_reporting_count",
       "note": "The report says only 20-30% of countries report high levels of community engagement."
+    },
+    {
+      "id": "UNWATER-PORTAL-GOOD-AMBIENT-2023",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "proportion_of_monitored_water_bodies_with_good_ambient_quality",
+      "reference_period": "2023",
+      "value": 56,
+      "unit": "percent_of_monitored_water_bodies",
+      "population_scope": "monitored_water_bodies_in_reporting_countries",
+      "denominator_definition": "Water bodies included in the SDG 6.3.2 portal's 2023 reporting snapshot; exact global count is not exposed on the rendered page.",
+      "estimate_type": "official_global_estimate",
+      "note": "The live UN-Water portal reports 56% for 2023. Keep this source-specific snapshot separate from the UN SDG 6 2026 report's narrative 'around half' value until the underlying country-year export, denominator and revision metadata are aligned."
+    },
+    {
+      "id": "UNWATER-PORTAL-REPORTING-COUNTRIES-ROLLING-5Y",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "countries_and_areas_reporting_sdg_6_3_2_in_last_five_years",
+      "reference_period": "rolling_last_five_years_as_displayed_2026-11-29",
+      "value": 123,
+      "unit": "countries_and_areas",
+      "population_scope": "countries_and_areas_reporting_indicator_6_3_2",
+      "denominator_definition": "Count of countries and areas that the portal says reported in the last five years; this is not a fixed 2017-2023 count.",
+      "estimate_type": "administrative_reporting_count",
+      "note": "The portal reports 123 countries/areas in the last five years. Do not compare this directly with the UN SDG 6 2026 report's 124-country 2017-2023 reporting count; the windows and snapshot definitions differ."
+    },
+    {
+      "id": "UNWATER-GEO-632-OVERALL-2023",
+      "source_id": "UNSD-SDG6-632-PORTAL-2026",
+      "indicator": "proportion_of_georgia_reported_monitored_water_bodies_with_good_ambient_quality",
+      "reference_period": "2023",
+      "value": 92,
+      "unit": "percent_of_reported_monitored_water_bodies",
+      "population_scope": "Georgia_reported_ambient_water_bodies",
+      "denominator_definition": "The rendered portal table does not expose the number of monitored water bodies, numerator, sampling frame or exact denominator underlying Georgia's 2023 percentage.",
+      "estimate_type": "official_country_reported_indicator",
+      "note": "The table row shows Georgia 2023 overall=92 and groundwater=92; river and open-water-body cells are blank. This is ambient-water quality under the indicator's national/subnational standards and five core parameter groups, not drinking-water potability, household service access, population exposure or utility compliance."
     }
   ],
   "comparability_decisions": [
@@ -355,6 +424,33 @@
         "One is a country reporting count; the other is a share of monitored water bodies in reporting countries.",
         "Neither metric establishes population exposure, drinking-water compliance or corrective action."
       ]
+    },
+    {
+      "left_indicator_id": "UNSD-MONITORED-WATERBODIES-GOOD-QUALITY-2023",
+      "right_indicator_id": "UNWATER-PORTAL-GOOD-AMBIENT-2023",
+      "status": "DESCRIPTIVE_ONLY",
+      "reasons": [
+        "The UN SDG 6 2026 report is recorded as saying 'around half', while the live portal displays 56% for 2023.",
+        "The rendered portal page does not expose the exact global denominator or a revision identifier; retain the two source snapshots separately and do not interpret the difference as a trend or contradiction until source exports and methods are aligned."
+      ]
+    },
+    {
+      "left_indicator_id": "UNSD-WATER-QUALITY-REPORTING-2017-2023",
+      "right_indicator_id": "UNWATER-PORTAL-REPORTING-COUNTRIES-ROLLING-5Y",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "The UN report's 72-to-124 count is tied to a stated 2017-2023 reporting interval; the portal's 123 is a rolling last-five-years count displayed on 2026-11-29.",
+        "The reporting windows and source snapshot are not identical; neither count measures monitoring quality, population coverage or corrective action."
+      ]
+    },
+    {
+      "left_indicator_id": "UNWATER-GEO-632-OVERALL-2023",
+      "right_indicator_id": "WHO-SMDWS-COVERAGE-2024",
+      "status": "NOT_COMPARABLE",
+      "reasons": [
+        "Georgia's 6.3.2 value is an ambient-water quality share among reported monitored water bodies; WHO safely managed drinking-water coverage is a household/service-level measure.",
+        "The 6.3.2 rendered table does not expose Georgia's denominator or water-body sampling frame, and the measures do not establish household tap-water potability or population exposure."
+      ]
     }
   ],
   "interpretation_limits": [
@@ -364,7 +460,11 @@
     "The peer-reviewed 24-country association and the 135-LMIC geospatial estimate are not Georgia estimates and are not directly comparable with the WHO global 2024 estimate.",
     "The UN indicator 6.3.2 country reporting count does not measure population coverage, monitoring quality, remediation, or safe water delivery.",
     "No Georgia-specific prevalence, exposure, mortality, utility performance or causal effect is inferred.",
-    "No household microdata, exact locations, private utility records or raw laboratory results are included."
+    "No household microdata, exact locations, private utility records or raw laboratory results are included.",
+    "The UN-Water portal's Georgia 2023 SDG 6.3.2 row is a direct source-reported ambient-water statistic (overall 92; groundwater 92; river/open-water fields blank), not a NOEMA-derived inference. The page does not expose its numerator, denominator or monitored-site count.",
+    "The Georgia 6.3.2 value must not be interpreted as 92% of all Georgian rivers, all water bodies, households, drinking-water samples or people having safe drinking water.",
+    "The portal's 56% global 2023 monitored-water-body value and 123 rolling-five-year reporting-country count are separate live-portal snapshots; do not silently substitute them for the UN report's approximate 'around half' and fixed 2017-2023 reporting count.",
+    "The JMP and SDG 6 API documentation describes programmatic access, but no live JMP/SDG6 country-year payload was retrieved or hashed in this run; API availability is not data acquisition."
   ],
   "privacy": {
     "raw_microdata_included": false,
