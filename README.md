@@ -1,3 +1,19 @@
+## NOEMA Run91 — transboundary cooperation and Georgia multi-hazard basin planning (2026-11-29)
+
+- **Starting Main:** `228e3b321eed7480f10b51edd42ec53638ea3e63`. **Final research Main:** `7ac2633da44beb51da30def5a1417809b313de83`.
+- **PR #438 merged:** NOEMA-2026-056 adds a temporal reconciliation of the 2023 Georgia SDG 6.5.2 baseline with the 2025 Khrami-Debed(a) MoU and 2026 UNECE implementation evidence. The 2023 zero is historical, not a current post-MoU value. All four operational criteria remain individually unverified; no new percentage is calculated.
+- **PR #439 merged:** NOEMA-2026-057 records the four previously prepared basins and the seven additional basins discussed in the 25 November 2026 consultation. Consultation is not plan approval or operational warning capability.
+- **Portfolio:** five active streams; 48 Preliminary / 0 Published. No sixth stream added.
+- **AquaSignal:** the 2026-12-01 NEA annual-plan submission deadline remains upcoming as of 2026-11-29. Submission and approval are not verified. The 2021–2025 RAR archive remains linked but not retrieved or hashed.
+- **NOEMA-005:** no new physical CPU run; existing frozen OpenMP evidence reproduced in CI. Bare-metal x86-64/ARM64 and hardware memory counters remain outstanding.
+- **INFRA-001:** Main branch API reports `protected=false`; rulesets endpoint is empty; detailed classic protection endpoint returns 403. PR #429 is 14 ahead / 52 behind, mergeable=false, with zero independent reviews. Its stale description was corrected and Issue #362 updated; no protection setting was changed.
+- **Exact-head PR CI:** #438 [#46266551492](https://github.com/maisuradzee/bibmom/actions/runs/46266551492) passed; #439 updated head [#46266690679](https://github.com/maisuradzee/bibmom/actions/runs/46266690679) passed. Post-merge Main CI/Pages deployment for the final status-sync commit is pending verification.
+- **Safety:** no personal/household data, exact vulnerable-community coordinates, non-public risk scores, raw private samples, credentials, keys or private backups were added. No new Supabase project or other project's database was used.
+
+[Run91 full audit](docs/run-audits/2026-11-29-run-91.md)
+
+---
+
 ## NOEMA Run90 — Georgia SDG 6 WASH evidence and AquaSignal archive-access audit (2026-11-29)
 
 - **Starting Main:** `6d924a70939d3ed804ff5d4e69623480389582df`. **Research-content Main after PR #433:** `801d0c636768f66fad0fa06a4a2604091b5bad6d`. **Run90 status-sync PR #434 merged as:** `4f68ece0ccf556f901545d694a21a044978eef9d`.
