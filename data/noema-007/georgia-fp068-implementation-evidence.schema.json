@@ -73,7 +73,8 @@
               "baseline_collected_endline_pending",
               "introduced_to_agencies_reported",
               "reported_partial_completion_with_unreported_sites",
-              "reported_outputs_no_outcome_evidence"
+              "reported_outputs_no_outcome_evidence",
+              "cross_source_timeline_mismatch_unresolved"
             ]
           },
           "evidence_basis": {
@@ -81,7 +82,8 @@
               "implementer_project_page",
               "independent_documentary_evaluation",
               "independent_evaluation_design",
-              "agency_announcement"
+              "agency_announcement",
+              "cross_source_official_page_metadata"
             ]
           },
           "verification": {
@@ -194,7 +196,9 @@
               "independent_evaluation_registry",
               "agency_announcement",
               "implementer_press_release",
-              "implementer_annual_performance_report_metadata"
+              "implementer_annual_performance_report_metadata",
+              "gcf_project_page_metadata",
+              "undp_adaptation_project_page_metadata"
             ]
           },
           "relevant_locations": {
