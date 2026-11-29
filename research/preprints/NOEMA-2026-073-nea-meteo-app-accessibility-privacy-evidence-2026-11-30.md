@@ -83,6 +83,10 @@ Do not pool these denominators. Do not collect precise location histories, devic
 
 The review used only public official agency pages and public app-store metadata. No app binary was installed, no user location was collected, no network traffic was intercepted and no private operational or user data was accessed. The derived assessment is deterministic and preserves the source-specific declarations without attempting to adjudicate them.
 
+## Reproducibility and validation boundary
+
+The repository CI validates the closed JSON Schema, recomputes the derived country-count arithmetic from the pinned source snapshot, and tests the privacy-disclosure and non-inference guards. Passing those checks establishes internal consistency of the captured public metadata only; it does not substitute for an independent app, privacy, accessibility or field-effectiveness audit.
+
 ## Limitations and blockers
 
 - No dynamic Android/iOS testing, source-code review, SDK inventory or network capture was performed.
