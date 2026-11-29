@@ -22,6 +22,8 @@ class Run99StatusSyncTests(unittest.TestCase):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
+        infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
+        self.assertIn("14 ahead / 237 behind", infra["status_detail"])
         self.assertEqual({x["id"] for x in portfolio["streams"]}, {
             "NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
             "NOEMA-INFRA-001", "NOEMA-2026-009"
