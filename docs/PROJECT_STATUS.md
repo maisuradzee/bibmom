@@ -16,7 +16,7 @@ Exact-head CI:
 - PR #367 [46208522241](https://github.com/maisuradzee/bibmom/actions/runs/46208522241) — success.
 - PR #366 [46208718435](https://github.com/maisuradzee/bibmom/actions/runs/46208718435) — 1,136 passed / 1 skipped; site build 0 Published, 29 Preliminary, 29 generated pages.
 
-Post-merge Main Quality CI and Pages for `211f6df` were still running when this section was written; no deployment claim is made until both exact-SHA runs finish.
+Post-merge Main Quality CI for `211f6dfaa336fb950985b70dc384ac0df3394700` succeeded ([46208840340](https://github.com/maisuradzee/bibmom/actions/runs/46208840340)); Pages deployment also succeeded ([46208840264](https://github.com/maisuradzee/bibmom/actions/runs/46208840264)).
 
 Full audit: [docs/run-audits/2026-11-29-run-74.md](docs/run-audits/2026-11-29-run-74.md).
 
