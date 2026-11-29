@@ -18,7 +18,8 @@
     "architecture_recommendations",
     "claims",
     "limitations",
-    "catalogue_id"
+    "catalogue_id",
+    "agency_notice_crosswalk"
   ],
   "properties": {
     "schema_version": {
@@ -73,7 +74,7 @@
           "const": "primary_legislation"
         },
         "accessed_at": {
-          "const": "2026-11-28"
+          "const": "2026-11-30"
         }
       }
     },
@@ -423,6 +424,50 @@
     },
     "catalogue_id": {
       "const": "NOEMA-2026-008"
+    },
+    "agency_notice_crosswalk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "publication_date",
+        "url",
+        "agency_statement",
+        "legal_text_scope",
+        "terminology_note",
+        "interpretation_status",
+        "prohibited_inference"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "National Environmental Agency of Georgia"
+        },
+        "publication_date": {
+          "const": "2026-09-01"
+        },
+        "url": {
+          "const": "https://nea.gov.ge/ge/News/2430"
+        },
+        "agency_statement": {
+          "type": "string",
+          "minLength": 40
+        },
+        "legal_text_scope": {
+          "type": "string",
+          "minLength": 60
+        },
+        "terminology_note": {
+          "type": "string",
+          "minLength": 60
+        },
+        "interpretation_status": {
+          "const": "clarification_required"
+        },
+        "prohibited_inference": {
+          "type": "string",
+          "minLength": 50
+        }
+      }
     }
   }
 }
