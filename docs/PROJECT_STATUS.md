@@ -1,3 +1,22 @@
+## NOEMA Run90 — Georgia SDG 6 WASH evidence and AquaSignal archive-access audit (2026-11-29)
+
+- **Starting Main:** `6d924a70939d3ed804ff5d4e69623480389582df`. **Final Main:** `801d0c636768f66fad0fa06a4a2604091b5bad6d`.
+- **Portfolio:** 5 active streams; 46 Preliminary / 0 Published. No sixth stream added.
+- **NOEMA-009 / NOEMA-2026-055:** the official SDG6 Georgia page displays 6.1.1=71% (2024), 6.2.1a=63% (2024), 6.3.1 domestic wastewater=50% (2024), 6.3.2 ambient-water bodies=92% (2023), 6.5.2 transboundary basin area with operational cooperation=0% (2023). These are different units, scopes, denominators and periods. No arithmetic gap, composite score, causal inference or subnational ranking is made. Raw source bytes, revision ID, exact denominators and uncertainty intervals were not retrieved.
+- **AquaSignal / NEA archive:** official 2026-11-26 announcement links a 2021–2025 groundwater RAR. The web reader rejected application/octet-stream and a container download failed; no bytes/hash/content/data dictionary/reuse terms are claimed. This is not proof of general server unavailability.
+- **AquaSignal / annual plan:** Decree 447's 2026-12-01 submission deadline is still upcoming as of 2026-11-29. Submission and ministerial approval remain unverified; no non-submission inference.
+- **NOEMA-005:** no new physical CPU experiment; existing frozen hosted/KVM evidence only. Bare-metal x86-64, physical ARM64, NUMA and DRAM counters remain outstanding.
+- **NOEMA-007:** no new authorised Georgian warning/after-action dataset or MHEWS Appendix C join; field pilot remains blocked.
+- **INFRA-001:** current Main branch API says `protected=false`; rulesets endpoint returns `[]`. Detailed protection endpoint returns 403 to this integration. PR #429 is 14 ahead / 46 behind Main, `mergeable=false`, with no submitted independent review. Issue #362 and PR #429 comments were updated. No merge, rebase or production restore occurred.
+- **PR #432** merged as `eade81870f959bc89746a02c7f28d8a2c3ac27fb`; exact-head Quality CI #46261670801 passed 1,315 tests with 1 MPFR skip; WRP reproduction #46261670751 passed.
+- **PR #433** merged as `801d0c636768f66fad0fa06a4a2604091b5bad6d`; the first test run caught one wording/assertion mismatch, corrected before merge. Final exact-head Quality CI #46262077002 passed 1,323 tests with 1 MPFR skip; WRP reproduction #46262076917 passed.
+- **Final Main:** Quality CI #46262140173 passed 1,323 tests with 1 MPFR skip; WRP reproduction #46262140190 passed; Pages build/deploy #46262140159 succeeded.
+- **Safety:** no private well-passport data, personal identifiers, exact coordinates, household microdata, raw private samples, credentials, private keys or backup bytes were added. No new Supabase project or other project's database was used.
+
+[Run90 full audit](run-audits/2026-11-29-run-90.md)
+
+---
+
 ## NOEMA Run89 — Global WASH evidence and Georgia water-law implementation (2026-11-29)
 
 - **Starting Main:** 50aac5e905fcf09b13c433acd82824d56c5d9231. **NOEMA-009 PR #430 merged:** 2f45cb1aeac5e083c308f69d613ca87779f66f78.
