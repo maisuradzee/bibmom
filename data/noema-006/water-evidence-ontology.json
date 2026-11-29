@@ -87,7 +87,8 @@
         "sampling_frame_id",
         "period_start",
         "period_end",
-        "detection_limit_status"
+        "detection_limit_status",
+        "sample_count"
       ]
     },
     {
@@ -109,7 +110,11 @@
         "period_start",
         "period_end",
         "numerator",
-        "denominator"
+        "denominator",
+        "analyte",
+        "limit_value",
+        "limit_unit",
+        "comparison_operator"
       ]
     },
     {
