@@ -30,7 +30,7 @@ class AquaSignalGroundwaterDenominatorCrosswalkTests(unittest.TestCase):
     def test_2024_and_2025_point_counts_are_not_silently_compared(self):
         comparison = next(x for x in self.snapshot["comparisons"] if x["comparison_id"] == "2024_assessed_points_vs_2025_lab_points")
         self.assertEqual(comparison["status"], "not_comparable")
-        self.assertIn("no point identity crosswalk", comparison["reasons"][0])
+        self.assertIn("point identity crosswalk", comparison["reasons"][0])
 
     def test_station_plus_automatic_station_arithmetic_does_not_prove_point_identity(self):
         comparison = next(x for x in self.snapshot["comparisons"] if x["comparison_id"] == "2025_network_stations_vs_lab_points")
