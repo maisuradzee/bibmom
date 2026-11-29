@@ -1,22 +1,38 @@
 name: NOEMA-005 legacy public artifact cleanup
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - .github/workflows/noema005-artifact-cleanup.yml
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type DELETE-LEGACY-ARTIFACTS to remove only the six listed legacy run artifacts"
+        required: true
+        type: string
 
 permissions:
-  actions: write
   contents: read
+
+concurrency:
+  group: noema005-legacy-artifact-cleanup
+  cancel-in-progress: false
 
 jobs:
   delete-legacy-unsanitized-artifacts:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      actions: write
+      contents: read
     steps:
-      - name: Delete known unsanitized experiment-002 artifacts
+      - name: Require explicit destructive-action confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [[ "$CONFIRM" != "DELETE-LEGACY-ARTIFACTS" ]]; then
+            echo "::error::Explicit confirmation is required; no artifacts were changed."
+            exit 1
+          fi
+
+      - name: Delete only the six listed legacy experiment artifacts
         uses: actions/github-script@v8
         with:
           script: |
