@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run81 native OpenMP scheduling and merge raw report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "run_date_utc",
+    "evidence_status",
+    "environment",
+    "protocol",
+    "inputs",
+    "observed_actual_worker_counts",
+    "rows",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-RUN81-SCHEDULE-TREE-001"
+    },
+    "run_date_utc": {
+      "type": "string",
+      "format": "date"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "machine",
+        "processor",
+        "cpu_model_guest_reported",
+        "visible_cpu_count",
+        "virtualization",
+        "cgroup_cpu_max",
+        "cgroup_memory_max",
+        "numa_nodes",
+        "compiler",
+        "compile_flags",
+        "openmp_macro"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "machine": {
+          "const": "x86_64"
+        },
+        "processor": {
+          "type": "string"
+        },
+        "cpu_model_guest_reported": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visible_cpu_count": {
+          "const": 5
+        },
+        "virtualization": {
+          "const": "KVM"
+        },
+        "cgroup_cpu_max": {
+          "const": "400000 100000"
+        },
+        "cgroup_memory_max": {
+          "const": "4294967296"
+        },
+        "numa_nodes": {
+          "const": "0"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "compile_flags": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "string"
+          }
+        },
+        "openmp_macro": {
+          "const": "201511"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groups_per_layout",
+        "elements_per_layout",
+        "bytes_per_layout",
+        "layouts",
+        "algorithms",
+        "schedules",
+        "chunk_sizes",
+        "requested_workers",
+        "repetitions_per_cell",
+        "warmup_runs_per_cell",
+        "timing"
+      ],
+      "properties": {
+        "groups_per_layout": {
+          "const": 4194304
+        },
+        "elements_per_layout": {
+          "const": 12582912
+        },
+        "bytes_per_layout": {
+          "const": 100663296
+        },
+        "layouts": {
+          "const": [
+            "interleaved",
+            "grouped"
+          ]
+        },
+        "algorithms": {
+          "const": [
+            "serial_state_merge",
+            "pairwise_tree_state_merge"
+          ]
+        },
+        "schedules": {
+          "const": [
+            "static",
+            "dynamic"
+          ]
+        },
+        "chunk_sizes": {
+          "const": [
+            4096,
+            65536
+          ]
+        },
+        "requested_workers": {
+          "const": [
+            1,
+            2,
+            4
+          ]
+        },
+        "repetitions_per_cell": {
+          "const": 4
+        },
+        "warmup_runs_per_cell": {
+          "const": 1
+        },
+        "timing": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layout",
+          "sha256",
+          "bytes",
+          "groups",
+          "elements",
+          "expected_exact_sum"
+        ],
+        "properties": {
+          "layout": {
+            "enum": [
+              "interleaved",
+              "grouped"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "const": 100663296
+          },
+          "groups": {
+            "const": 4194304
+          },
+          "elements": {
+            "const": 12582912
+          },
+          "expected_exact_sum": {
+            "const": 4194304
+          }
+        }
+      }
+    },
+    "observed_actual_worker_counts": {
+      "const": [
+        1,
+        2,
+        4
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 240,
+      "maxItems": 240,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layout",
+          "algorithm",
+          "schedule",
+          "chunk",
+          "requested_workers",
+          "actual_workers",
+          "repetition",
+          "phase",
+          "wall_seconds",
+          "process_cpu_seconds",
+          "result",
+          "exact_match",
+          "peak_rss_kib"
+        ],
+        "properties": {
+          "layout": {
+            "enum": [
+              "interleaved",
+              "grouped"
+            ]
+          },
+          "algorithm": {
+            "enum": [
+              "serial_state_merge",
+              "pairwise_tree_state_merge"
+            ]
+          },
+          "schedule": {
+            "enum": [
+              "static",
+              "dynamic"
+            ]
+          },
+          "chunk": {
+            "enum": [
+              4096,
+              65536
+            ]
+          },
+          "requested_workers": {
+            "enum": [
+              1,
+              2,
+              4
+            ]
+          },
+          "actual_workers": {
+            "enum": [
+              1,
+              2,
+              4
+            ]
+          },
+          "repetition": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "phase": {
+            "enum": [
+              "warmup",
+              "measured"
+            ]
+          },
+          "wall_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "process_cpu_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "result": {
+            "const": 4194304
+          },
+          "exact_match": {
+            "const": true
+          },
+          "peak_rss_kib": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    }
+  }
+}

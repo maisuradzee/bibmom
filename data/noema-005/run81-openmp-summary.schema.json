@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run81 compact summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "environment",
+    "input_sha256",
+    "measured_rows",
+    "warmup_rows",
+    "exact_matches",
+    "observed_actual_worker_counts",
+    "analysis",
+    "cells"
+  ],
+  "properties": {
+    "experiment_id": {
+      "const": "NOEMA-2026-005-RUN81-SCHEDULE-TREE-001"
+    },
+    "environment": {
+      "type": "object"
+    },
+    "input_sha256": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interleaved",
+        "grouped"
+      ],
+      "properties": {
+        "interleaved": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "grouped": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "measured_rows": {
+      "const": 192
+    },
+    "warmup_rows": {
+      "const": 48
+    },
+    "exact_matches": {
+      "const": 192
+    },
+    "observed_actual_worker_counts": {
+      "const": [
+        1,
+        2,
+        4
+      ]
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "four_vs_one_speedup",
+        "dynamic_vs_static_wall_ratio_at_four_workers",
+        "pairwise_tree_vs_serial_wall_ratio",
+        "peak_rss_kib_max"
+      ],
+      "properties": {
+        "four_vs_one_speedup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "comparisons",
+            "median",
+            "minimum",
+            "maximum"
+          ],
+          "properties": {
+            "comparisons": {
+              "const": 16
+            },
+            "median": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minimum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maximum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "dynamic_vs_static_wall_ratio_at_four_workers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "comparisons",
+            "dynamic_faster_comparisons",
+            "median",
+            "minimum",
+            "maximum"
+          ],
+          "properties": {
+            "comparisons": {
+              "const": 8
+            },
+            "dynamic_faster_comparisons": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "median": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minimum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maximum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "pairwise_tree_vs_serial_wall_ratio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "comparisons",
+            "median",
+            "minimum",
+            "maximum"
+          ],
+          "properties": {
+            "comparisons": {
+              "const": 24
+            },
+            "median": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minimum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maximum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "peak_rss_kib_max": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 48,
+      "maxItems": 48,
+      "items": {
+        "type": "object",
+        "required": [
+          "layout",
+          "schedule",
+          "chunk",
+          "workers",
+          "algorithm",
+          "measured_runs",
+          "exact_matches",
+          "median_wall_seconds",
+          "median_process_cpu_seconds",
+          "median_cpu_wall_ratio",
+          "peak_rss_kib_max"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "layout": {
+            "enum": [
+              "interleaved",
+              "grouped"
+            ]
+          },
+          "schedule": {
+            "enum": [
+              "static",
+              "dynamic"
+            ]
+          },
+          "chunk": {
+            "enum": [
+              4096,
+              65536
+            ]
+          },
+          "workers": {
+            "enum": [
+              1,
+              2,
+              4
+            ]
+          },
+          "algorithm": {
+            "enum": [
+              "serial_state_merge",
+              "pairwise_tree_state_merge"
+            ]
+          },
+          "measured_runs": {
+            "const": 4
+          },
+          "exact_matches": {
+            "const": 4
+          },
+          "median_wall_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "median_process_cpu_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "median_cpu_wall_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "peak_rss_kib_max": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

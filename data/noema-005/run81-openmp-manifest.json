@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment_id": "NOEMA-2026-005-RUN81-SCHEDULE-TREE-001",
+  "run_date_utc": "2026-11-29",
+  "raw_artifact": "run81-openmp-raw.json.gz",
+  "raw_artifact_sha256": "299dbcc263f6f845c1ca9fce321c71245f9c32a8c0235ab8bad08b90e50218b2",
+  "raw_report_sha256": "42fa8771b1785c2f039ec7f95ab54e16b8d9fd238e75634ae65b8fa40eee20e6",
+  "summary_artifact": "run81-openmp-summary.json.gz",
+  "summary_artifact_sha256": "fa5efa8e72614f2249ad853306615413b7a9d9081798709d64fe70ac74a71fd2",
+  "c_source": "scripts/noema005/run81_openmp.c",
+  "c_source_sha256": "e20d16773d65aa85b4c139d368117e5db3ceec4be0ac39fb33ae7788260fba6b",
+  "runner": "scripts/noema005/run81.py",
+  "runner_sha256": "5fe35d915f2a85a5b41b459c959ef0e39c3f99a47d7ca87d3c5107f6f77dddf1",
+  "input_sha256": {
+    "interleaved": "403c4370dbf41581f2df40a202cdac59e0cd10763fed94d4367cf32459e9e64c",
+    "grouped": "9b432668c57d94c0d2a3db41ed0beb0dbf173395dabd3019ce03a8652bbbd927"
+  },
+  "measured_rows": 192,
+  "warmup_rows": 48,
+  "measured_exact_matches": 192,
+  "observed_actual_worker_counts": [
+    1,
+    2,
+    4
+  ],
+  "cells": 48,
+  "analysis": {
+    "four_vs_one_speedup": {
+      "comparisons": 16,
+      "median": 3.411657,
+      "minimum": 2.923649,
+      "maximum": 3.952684
+    },
+    "dynamic_vs_static_wall_ratio_at_four_workers": {
+      "comparisons": 8,
+      "dynamic_faster_comparisons": 3,
+      "median": 1.072595,
+      "minimum": 0.871553,
+      "maximum": 1.208331
+    },
+    "pairwise_tree_vs_serial_wall_ratio": {
+      "comparisons": 24,
+      "median": 1.002065,
+      "minimum": 0.483383,
+      "maximum": 1.183129
+    },
+    "peak_rss_kib_max": 100240
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "virtualization": "KVM",
+    "cpu_model_guest_reported": "AMD EPYC 9V74",
+    "visible_cpus": 5,
+    "cpu_quota_equivalents": 4,
+    "memory_limit_bytes": 4294967296,
+    "numa_nodes": "0",
+    "compiler": "GCC 14.2.0",
+    "openmp": "4.5"
+  },
+  "limitations": [
+    "One managed KVM x86-64 guest only; no bare-metal or independent-host replication.",
+    "Synthetic cancellation fixtures; no representative production workload.",
+    "Four repetitions per cell; timing is descriptive and no confidence interval is claimed.",
+    "Process ru_maxrss is a high-water mark, not DRAM bandwidth or per-algorithm allocation.",
+    "No physical ARM64, NUMA scaling or hardware performance counters."
+  ]
+}
