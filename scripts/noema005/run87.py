@@ -225,7 +225,7 @@ def main() -> None:
     }
     manifest_path = args.output_dir / "run87-openmp-manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"manifest": str(manifest_path), "summary": manifest["summary"], "environment": manifest["environment"], "stderr": process.stderr}, ensure_ascki=False, indent=2))
+    print(json.dumps({"manifest": str(manifest_path), "summary": manifest["summary"], "environment": manifest["environment"], "stderr": process.stderr}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
