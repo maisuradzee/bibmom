@@ -111,7 +111,7 @@ The report is licensed CC BY-NC-SA 3.0 IGO. This record stores short aggregate f
 
 ## Sources
 
-1. WHO/UNICEF Joint Monitoring Programme. *Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities*. 2025-08-26. Annex 3 p.120; Annex 4 p.138; Figure 59 p.50. https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true
+1. WHO/UNICEF Joint Monitoring Programme. *Progress on household drinking-water, sanitation and hygiene 2000–2024: Special focus on inequalities*. 2025-08-26. Annex 3 p.121; Annex 4 p.139; Figure 59 p.50. https://cdn.who.int/media/docs/default-source/wash-documents/wash-coverage/jmp/jmp-2025-wash-households-lowres-launch.pdf?download=true
 2. World Health Organization. *WASH safely managed sanitation services, population using (%)*, Global Health Observatory Indicator Metadata Registry, IMRID 4820. Publication date not stated on page; accessed 2026-11-30. https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820
 
 ## Change history
