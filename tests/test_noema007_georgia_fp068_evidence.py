@@ -185,3 +185,24 @@ class GeorgiaFP068EvidenceTests(unittest.TestCase):
                 for item in component["limitations"]
             )
         )
+
+
+    def test_2025_apr_catalogue_metadata_is_not_treated_as_reviewed_evidence(self):
+        source = next(
+            item for item in self.data["sources"]
+            if item["source_id"] == "gcf_fp068_2025_apr_metadata"
+        )
+        self.assertEqual(source["publication_date"], "2026-07-30")
+        self.assertEqual(
+            source["source_type"],
+            "implementer_annual_performance_report_metadata",
+        )
+        self.assertIn("833 KB", source["note"])
+        self.assertIn("undergoing GCF Secretariat review", source["note"])
+        self.assertIn("not retrieved or inspected", source["note"])
+        self.assertFalse(
+            any(
+                "gcf_fp068_2025_apr_metadata" in component["source_refs"]
+                for component in self.data["components"]
+            )
+        )
