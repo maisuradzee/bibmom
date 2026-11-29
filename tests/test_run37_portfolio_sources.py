@@ -17,12 +17,12 @@ class Run37PortfolioSourceTests(unittest.TestCase):
         cls.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
         cls.streams = {stream["id"]: stream for stream in cls.portfolio["streams"]}
 
-    def test_portfolio_matches_schema_and_has_four_required_streams(self):
+    def test_portfolio_matches_schema_and_preserves_required_streams(self):
         Draft202012Validator(self.schema).validate(self.portfolio)
-        self.assertEqual(
-            set(self.streams),
-            {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001"},
-        )
+        required_streams = {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-2026-009", "NOEMA-INFRA-001"}
+        self.assertTrue(required_streams.issubset(set(self.streams)))
+        self.assertGreaterEqual(len(self.streams), 3)
+        self.assertLessEqual(len(self.streams), 5)
 
     def test_aquasignal_sources_keep_planned_and_observed_counts_distinct(self):
         aqua = self.streams["NOEMA-2026-006"]
