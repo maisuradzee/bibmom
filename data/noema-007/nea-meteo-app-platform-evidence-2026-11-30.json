@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-073-NEA-METEO-APP-2026-11-30",
+  "study_id": "NOEMA-2026-073",
+  "parent_stream": "NOEMA-2026-007",
+  "as_of": "2026-11-30",
+  "app_identity": {
+    "official_name": "meteo.gov.ge",
+    "provider": "LEPL National Environmental Agency of Georgia",
+    "other_project_names_reported_by_undp": [
+      "SartMet",
+      "SmartAlert"
+    ],
+    "relationship_to_undp_project_names": "unresolved",
+    "identity_note": "NEA's 2026-11-16 page names meteo.gov.ge; the undated UNDP project page describes SartMet and SmartAlert as nearing completion. No reviewed source establishes whether these are the same app, separate apps or related components."
+  },
+  "nea_announcement": {
+    "publication_date": "2026-11-16",
+    "statement": "NEA says the meteo.gov.ge mobile application developed by the Agency provides meteorological and hydrological information and early warnings to the public, agencies and decision-makers.",
+    "does_not_establish": [
+      "alert delivery rate",
+      "human receipt",
+      "comprehension",
+      "protective action",
+      "population coverage",
+      "accessibility conformance"
+    ]
+  },
+  "platform_listings": {
+    "google_play": {
+      "package_id": "ge.gov.nea.mobileweather",
+      "app_name": "meteo.gov.ge",
+      "developer": "National Environmental Agency, LEPL",
+      "last_updated": "2026-09-17",
+      "downloads_band": "1K+",
+      "declared_data_types": [
+        "location",
+        "device_or_other_ids"
+      ],
+      "declared_data_shared_with_third_parties": false,
+      "declared_data_encrypted": false,
+      "disclosure_origin": "developer-provided Google Play Data safety disclosure",
+      "platform_verification": false,
+      "warning_features_claimed": [
+        "official forecasts",
+        "interactive weather maps",
+        "official weather warnings"
+      ]
+    },
+    "apple_app_store": {
+      "app_id": "6760638680",
+      "app_name": "meteo.gov.ge",
+      "provider": "LEPL National Environmental Agency",
+      "current_listed_version": "1.1.1",
+      "current_version_date": "2026-09-21",
+      "languages": [
+        "English",
+        "Georgian"
+      ],
+      "rating_count": 4,
+      "developer_privacy_declaration": "data_not_collected",
+      "accessibility_features_status": "not_indicated",
+      "disclosure_origin": "developer-provided App Privacy disclosure",
+      "platform_verification": false,
+      "warning_features_claimed": [
+        "official forecasts",
+        "interactive weather maps",
+        "official weather warnings"
+      ]
+    }
+  },
+  "agency_privacy_notice": {
+    "url": "https://nea.gov.ge/En/weather-app-privacy-notice",
+    "publication_date": "undated",
+    "registration_required": false,
+    "data_may_be_used": [
+      "user_selected_location",
+      "current_location_if_permission_granted",
+      "device_ip_address",
+      "request_date_and_time",
+      "technical_logs"
+    ],
+    "current_location_requires_user_permission": true,
+    "explicitly_not_collected": [
+      "name",
+      "surname",
+      "personal_number",
+      "email_address",
+      "phone_number",
+      "password",
+      "profile_data"
+    ],
+    "data_shared_with_advertisers": false,
+    "access_limited_to_authorized_nea_staff": true,
+    "retention_statement": "kept only as long as necessary; no numeric retention period stated",
+    "encryption_specifics": "not_stated",
+    "third_party_processor_details": "not_stated",
+    "notice_limit": "The notice describes data the app may use and general security measures; it does not specify transport/storage encryption, device-ID handling, processor inventory or numeric retention periods."
+  },
+  "undp_project_page": {
+    "publication_date": "undated",
+    "statement": "The UNDP Georgia MHEWS project page says the SartMet and SmartAlert applications are nearing completion.",
+    "relationship_to_meteo_gov_ge": "unresolved",
+    "url": "https://www.undp.org/georgia/projects/early-warning-climate-information"
+  },
+  "global_context": {
+    "report_date": "2026-11-11",
+    "reporting_countries": 136,
+    "countries_reporting_all_four_pillars": 64,
+    "pillar_counts": {
+      "disaster_risk_knowledge": 72,
+      "detection_monitoring_forecasting": 102,
+      "warning_dissemination_communication": 123,
+      "preparedness_to_respond": 111
+    },
+    "source_method": "country-level capability reporting through the Sendai Framework Monitor, as described by UNDRR/WMO",
+    "mortality_association_ratio": 6.1,
+    "affected_people_association_ratio": 3.2,
+    "association_not_causal": true
+  },
+  "derived": {
+    "all_four_pillar_share_percent": 47.0588,
+    "countries_not_reporting_all_four": 72,
+    "platform_privacy_disclosure_requires_reconciliation": true,
+    "ios_data_not_collected_declaration_differs_from_privacy_notice_data_categories": true,
+    "android_device_identifier_category_not_explicit_in_privacy_notice": true,
+    "android_encryption_declaration_not_specified_in_privacy_notice": true,
+    "android_download_band_is_not_population_reach": true,
+    "apple_rating_count_is_not_representative_survey": true,
+    "accessibility_not_indicated_is_not_proof_of_absence": true,
+    "end_to_end_warning_effectiveness_measured": false,
+    "product_name_relationship": "unresolved",
+    "mortality_association_not_causal": true
+  },
+  "evidence_boundary": [
+    "A public app listing and an agency announcement establish public availability/official presentation, not that a particular warning was delivered to or received by a person.",
+    "Google Play's 1K+ download band is not a count of active users, unique people, people at risk or people protected.",
+    "The Apple rating count is not a representative user or accessibility survey.",
+    "Google Play and Apple privacy labels are developer-provided disclosures; the platform pages state that these declarations are not independently verified by the platform.",
+    "The platform disclosures and NEA privacy notice differ in scope and wording. The difference requires clarification; it is not proof of unlawful processing or an observed security incident.",
+    "The NEA notice says current location is used only if permission is granted. No user location, device identifier, network traffic or personal data was collected by NOEMA.",
+    "Accessibility features not indicated in an app-store listing does not establish that the app is inaccessible.",
+    "The UNDP page is undated; its SartMet/SmartAlert wording is not silently equated with the NEA meteo.gov.ge listing.",
+    "Global MHEWS country counts are not population coverage and are not Georgia-specific effectiveness measures.",
+    "The reported 6.1 and 3.2 outcome ratios are associations reported by WMO/UNDRR, not causal effects attributable to the app or to Georgia."
+  ],
+  "sources": [
+    {
+      "id": "NEA-2026-11-16",
+      "title": "The National Environmental Agency presented climate adaptation and early-warning results at COP31",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-11-16",
+      "url": "https://nea.gov.ge/En/News/3457",
+      "type": "official_primary_source",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "NEA-APP-PRIVACY",
+      "title": "Weather Application Privacy Notice",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "undated",
+      "url": "https://nea.gov.ge/En/weather-app-privacy-notice",
+      "type": "official_privacy_notice",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "GOOGLE-PLAY-METEO",
+      "title": "meteo.gov.ge — Google Play listing",
+      "publisher": "Google Play / developer National Environmental Agency",
+      "publication_date": "2026-09-17",
+      "url": "https://play.google.com/store/apps/details?id=ge.gov.nea.mobileweather",
+      "type": "developer_provided_store_listing",
+      "accessed_at": "2026-11-30",
+      "note": "Reports 1K+ downloads, location/device identifiers, and data not encrypted; data-safety declarations are developer-provided."
+    },
+    {
+      "id": "APPLE-APPSTORE-METEO",
+      "title": "meteo.gov.ge — Apple App Store listing",
+      "publisher": "Apple App Store / developer LEPL National Environmental Agency",
+      "publication_date": "2026-09-21",
+      "url": "https://apps.apple.com/ge/app/meteo-gov-ge/id6760638680",
+      "type": "developer_provided_store_listing",
+      "accessed_at": "2026-11-30",
+      "note": "Version 1.1.1, English and Georgian, four ratings; developer indicates data not collected and accessibility features are not indicated. Apple says privacy information is developer-provided and not verified by Apple."
+    },
+    {
+      "id": "UNDP-MHEWS-UNDATED",
+      "title": "Scaling-up Multi-Hazard Early Warning System and the Use of Climate Information in Georgia",
+      "publisher": "United Nations Development Programme",
+      "publication_date": "undated",
+      "url": "https://www.undp.org/georgia/projects/early-warning-climate-information",
+      "type": "official_project_progress_page",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "UNDRR-WMO-MHEWS-2026",
+      "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+      "publisher": "United Nations Office for Disaster Risk Reduction and World Meteorological Organization",
+      "publication_date": "2026-11-11",
+      "url": "https://www.undrr.org/reports/global-status-mhews-2026",
+      "type": "official_global_monitoring_report",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "VILLARREAL-2025-INCLUSIVE-ALERTS",
+      "title": "Barriers and best practices for inclusive emergency alerts and warnings",
+      "publisher": "International Journal of Disaster Risk Reduction",
+      "publication_date": "2025-07-01",
+      "url": "https://doi.org/10.1016/j.ijdrr.2025.105581",
+      "type": "peer_reviewed_review",
+      "accessed_at": "2026-11-30",
+      "note": "Formally refereed review; U.S.-focused evidence, used for design considerations only and not as a Georgia prevalence estimate."
+    }
+  ],
+  "limitations": [
+    "No app binary was downloaded, installed or dynamically tested in this run.",
+    "No push-notification delivery, receipt, comprehension, action-feasibility or protective-action dataset was available.",
+    "No accessibility audit was performed with assistive technologies or representative users.",
+    "No source-code, SDK inventory, network capture or cryptographic transport/storage test was performed.",
+    "Store disclosures may change and are platform-specific; the current snapshot records the visible developer declarations only.",
+    "No causal or population-level effectiveness claim is supported."
+  ],
+  "privacy": {
+    "personal_data_included": false,
+    "user_location_collected_by_noema": false,
+    "device_identifiers_collected_by_noema": false,
+    "raw_user_data_included": false,
+    "exact_vulnerable_site_coordinates_included": false
+  }
+}
