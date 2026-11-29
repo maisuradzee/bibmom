@@ -761,15 +761,6 @@
           "type": "official_primary_annual_report",
           "accessed_at": "2026-11-29",
           "note": "Groundwater pp. 7–8 and surface-water monitoring p. 11; 2024 aggregates only."
-        },
-        {
-          "title": "Summary reports in accordance with article 7 of the Protocol on Water and Health — Georgia (6th cycle)",
-          "publisher": "Government of Georgia",
-          "publication_date": "2025-04-01",
-          "url": "https://unece.org/sites/default/files/2025-10/Georgia_summary_report_6th_cycle_1Apr25_ENG.pdf",
-          "type": "official_government_self_report",
-          "accessed_at": "2026-11-29",
-          "note": "Comparison publication in the same government reporting chain; not an independent measurement audit."
         }
       ],
       "data_needs": [
@@ -2765,6 +2756,40 @@
           "publication_date": "2026",
           "url": "https://doi.org/10.60743/p021-zg62",
           "type": "primary_methodology_report",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Early Warning Systems for Mobile Populations: Operational Guidance",
+          "publisher": "UNDRR / WMO / IFRC / ITU",
+          "publication_date": "2026",
+          "url": "https://www.undrr.org/publication/documents-and-publications/early-warning-systems-mobile-populations-operational",
+          "type": "official_operational_guidance",
+          "accessed_at": "2026-11-29",
+          "note": "Mobile-population and inclusion guidance; implementation source, not an effect-size study."
+        },
+        {
+          "title": "Barriers and best practices for inclusive emergency alerts and warnings",
+          "publisher": "International Journal of Disaster Risk Reduction",
+          "publication_date": "2025",
+          "url": "https://doi.org/10.1016/j.ijdrr.2025.105581",
+          "type": "peer_reviewed_review",
+          "accessed_at": "2026-11-29",
+          "note": "U.S.-focused review; transferability to Georgia remains untested."
+        },
+        {
+          "title": "2023 Global Survey Report on Persons with Disabilities and Disasters",
+          "publisher": "UNDRR",
+          "publication_date": "2023",
+          "url": "https://www.undrr.org/report/2023-gobal-survey-report-on-persons-with-disabilities-and-disasters",
+          "type": "official_global_survey_report",
+          "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Inclusive early warning early action: checklist and implementation guide",
+          "publisher": "UNDRR",
+          "publication_date": "2023",
+          "url": "https://www.undrr.org/publication/documents-and-publications/inclusive-early-warning-early-action-checklist-and-0",
+          "type": "official_implementation_guidance",
           "accessed_at": "2026-11-29"
         }
       ],
