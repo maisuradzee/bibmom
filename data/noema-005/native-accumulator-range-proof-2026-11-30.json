@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-074",
+  "snapshot_date": "2026-11-30",
+  "status": "preliminary",
+  "source_code": {
+    "path": "scripts/noema005_native_accumulator_benchmark.c",
+    "blob_sha": "6273bf5651a8ba7df0ca70eb1848c296fe2811c3",
+    "constants": {
+      "exact_limbs": 40,
+      "limb_bits": 64,
+      "max_repeat_count": 1000000000000,
+      "values_per_repeat": 3,
+      "large_value": "2^53"
+    },
+    "implementation": {
+      "representation": "signed 2560-bit two's-complement integer in units of 2^-1074",
+      "finite_input_check": true,
+      "checked_accumulator_merge": true,
+      "checked_signed_overflow": true,
+      "rounding": "round-to-nearest, ties-to-even"
+    }
+  },
+  "arithmetic": {
+    "accumulator_bits": 2560,
+    "signed_positive_limit_exponent": 2559,
+    "max_finite_binary64_scaled_integer": "((2^53)-1)*2^2045",
+    "max_finite_binary64_scaled_bit_length": 2098,
+    "max_repeats": 1000000000000,
+    "max_elements": 3000000000000,
+    "max_elements_strict_power_bound": 42,
+    "general_finite_input_sum_strict_exponent_bound": 2140,
+    "general_finite_input_margin_bits": 419,
+    "current_fixture_max_abs_term": "2^53",
+    "current_fixture_sum_strict_exponent_bound": 95,
+    "current_fixture_margin_bits": 2464
+  },
+  "derived": {
+    "max_elements_less_than_2_pow_42": true,
+    "max_finite_scaled_integer_less_than_2_pow_2098": true,
+    "absolute_sum_less_than_2_pow_2140": true,
+    "absolute_sum_less_than_signed_positive_limit": true,
+    "general_margin_bits": 419,
+    "current_fixture_absolute_sum_less_than_2_pow_95": true,
+    "current_fixture_margin_bits": 2464,
+    "overflow_checks_still_required_for_unbounded_reuse": true,
+    "physical_benchmark_performed": false,
+    "independent_host_replication_performed": false
+  },
+  "evidence_boundary": [
+    "This is a static integer-range proof based on the pinned C source constants and input construction, not a benchmark execution.",
+    "The benchmark accepts repeat-count up to 10^12 and constructs exactly three values per repeat.",
+    "The generic exact-add function accepts finite binary64 inputs; the conservative bound uses the largest finite binary64 magnitude for every element.",
+    "The current benchmark fixture uses only +2^53, +1 and -2^53; its absolute-sum bound is much smaller than the generic finite-binary64 bound.",
+    "The proof applies to the current benchmark's count cap. Any future streaming API, larger count, or changed scale/limb width must re-derive the bound.",
+    "The existing checked-overflow branches remain necessary as fail-closed protection and must not be removed."
+  ],
+  "limitations": [
+    "No C compiler or OpenMP benchmark was executed in this audit.",
+    "No x86-64 or ARM64 bare-metal hardware measurement was performed.",
+    "No independent implementation or external review of the C arithmetic was performed.",
+    "The Python fixed-point prototype and the C 40-limb accumulator are separate implementations; bitwise cross-implementation equivalence remains untested."
+  ],
+  "next_step": "Add a deterministic differential harness feeding identical binary64 bit patterns and partition/merge trees into Python and C implementations, compare final binary64 bit patterns, then measure runtime/RSS on physical x86-64 and ARM64 hosts."
+}
