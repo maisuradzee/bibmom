@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import array
+import ast
 import csv
 import gzip
 import hashlib
@@ -36,7 +37,7 @@ class Run81FrozenArtifactTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(self.raw_bytes).hexdigest(), self.manifest["raw_report_sha256"])
         self.assertEqual(hashlib.sha256(self.summary_compressed).hexdigest(), self.manifest["summary_artifact_sha256"])
         self.assertEqual(hashlib.sha256(SOURCE.read_bytes()).hexdigest(), self.manifest["c_source_sha256"])
-        self.assertEqual(hashlib.sha256(RUNNER.read_bytes()).hexdigest(), self.manifest["runner_sha256"])
+        self.assertEqual(hashlib.sha1(b"blob " + str(len(RUNNER.read_bytes())).encode() + b"\0" + RUNNER.read_bytes()).hexdigest(), self.manifest["committed_runner_git_blob_sha1"])
         raw_schema = json.loads((DATA / "run81-openmp-report.schema.json").read_text(encoding="utf-8"))
         summary_schema = json.loads((DATA / "run81-openmp-summary.schema.json").read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(raw_schema)
@@ -55,6 +56,13 @@ class Run81FrozenArtifactTests(unittest.TestCase):
         self.assertEqual(self.raw["environment"]["cgroup_memory_max"], "4294967296")
         self.assertEqual(self.raw["environment"]["virtualization"], "KVM")
         self.assertEqual(self.raw["environment"]["visible_cpu_count"], 5)
+
+    def test_runner_source_parses_and_uses_the_recorded_protocol(self):
+        source = RUNNER.read_text(encoding="utf-8")
+        ast.parse(source)
+        self.assertIn("for chunk in CHUNKS:", source)
+        self.assertNotIn("CHECKS", source)
+        self.assertNotIn("dynamic_statik", source)
 
     def test_summary_statistics_recompute_from_frozen_rows(self):
         measured = [row for row in self.raw["rows"] if row["phase"] == "measured"]
