@@ -76,7 +76,7 @@ class AquaSignalWaterEvidenceTests(unittest.TestCase):
             "detection_limit_status": "reported",
         }
         self.assertTrue(validate_water_evidence_claim("laboratory_measurement", "measured_analyte_concentration", context)["validated"])
-        with self.assertRaisesRegex(ValueError, "cannot support claim"):
+        with self.assertRaisesRegex(ValueError, "authorised assessment"):
             validate_water_evidence_claim("laboratory_measurement", "potability_verdict", context)
 
     def test_regulatory_compliance_requires_standard_and_valid_denominator(self):
