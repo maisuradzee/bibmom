@@ -47,8 +47,10 @@ class Run99StatusSyncTests(unittest.TestCase):
         self.assertEqual(scope["construction_progress"]["scope_equivalence_to_2026_eia"], "not_established")
         self.assertEqual(scope["technical_assignment"]["publication_date_status"], "not_visible_in_inspected_text")
         self.assertEqual(scope["seasonal_load_context"]["transfer_to_bakuriani"], "not_established")
-        self.assertFalse(record["privacy"]["private_data_added"])
-        self.assertEqual(record["status"], "preliminary")
+        self.assertTrue(all(value is False for value in record["privacy"].values()))
+        catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
+        entry = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-065")
+        self.assertEqual(entry["status"], "preliminary")
 
 
 if __name__ == "__main__":
