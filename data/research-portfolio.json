@@ -3105,7 +3105,7 @@
         "Missing station-level commissioning/uptime/telemetry evidence, approved basin plans, public data-sharing protocol and warning-to-action outcome denominators."
       ],
       "status": "active",
-      "status_detail": "Active preliminary research. Run95 reconciled source-specific UNDP station/community progress snapshots and reproduced only their arithmetic; current commissioning, uptime, telemetry, forecast skill and post-May community completion remain unverified.",
+      "status_detail": "Active preliminary research. Run95 reconciled source-specific UNDP station/community progress snapshots and reproduced only their arithmetic; current commissioning, uptime, telemetry, forecast skill and post-May community completion remain unverified. The MHEWS Appendix C country-level data and dated post-deadline community completion evidence remain outstanding.",
       "next_step": "Obtain a dated, station-level inventory and formal commissioning/uptime/telemetry evidence; obtain a post-2026-05-31 community milestone update and the approved 11-basin plans; then measure warning delivery, human receipt, comprehension, feasible protective action and outcomes with explicit denominators.",
       "success_metrics": [
         "გაფრთხილების მიღწევის, სწორად გაგებისა და feasible action-ის წილი",
@@ -3660,7 +3660,7 @@
         "GitHub reports PR #429 mergeable=false, 14 ahead/81 behind, zero submitted reviews; detailed branch-protection endpoint remains inaccessible to this integration."
       ],
       "status": "active",
-      "status_detail": "Owner/review blocked. Main currently reports protected=false and no repository rulesets; PR #429 remains open, 14 ahead/118 behind and not mergeable against current Main. Detailed classic protection read returned HTTP 403.",
+      "status_detail": "Owner/review blocked. Main currently reports protected=false and no repository rulesets; PR #429 remains open, 14 commits ahead / 118 commits behind and not mergeable against current Main; PR #358 remains a stale Draft. No independent security review has been submitted. Detailed classic protection settings were not re-read (HTTP 403).",
       "next_step": "Reconcile PR #429's 14 unique commits against Main f881b7f2ef1f2c2e0cce5dd47e0f25a016713375 (118 commits behind), preserve only reviewed restore changes, rerun exact-head Quality CI/WRP, and obtain an independent security review. Main protection still requires owner action; no merge until mergeable=true.",
       "success_metrics": [
         "backup includes committed WAL data",
