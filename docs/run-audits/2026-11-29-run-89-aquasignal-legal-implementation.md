@@ -30,3 +30,8 @@ The legal framework can support better risk-based monitoring and public transpar
 ## Safety and privacy
 
 The borehole passport includes owner identity/contact fields and precise UTM coordinates. No such values were copied to the public repository. No raw water samples, private agency records, credentials or other project's database were used.
+
+
+## Additional Article 37(1)(a) verification gap
+
+The law also set 2026-09-01 deadlines for river-basin boundaries, basin-plan procedure, flood-risk area assessment, urban/industrial wastewater discharge conditions, sewerage-system discharge/acceptance and pollutant limits, and basin advisory-coordination councils. Run89 verified Decree 447, Decree 424 and Order 2-313, but did not individually verify the remaining acts. They are recorded as overdue_unverified to trigger source retrieval, not as a non-compliance finding.
