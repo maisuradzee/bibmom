@@ -10,7 +10,7 @@
 - **INFRA-001:** rulesets endpoint returned an empty array; classic branch-protection endpoint returned 403 to the integration, so classic protection cannot be verified. PR #358 remains Draft, 6 ahead / 51 behind Main, no reviews. Issue #362 received a new audit comment. Owner configuration/read-back and independent restore/security work remain blocked.
 - **Exact-head validation:** PR #382 head 92426d3ce761c84f59b436c88b7039f470acb13b and PR #383 head 4b44199c1da11ae294fb02c3b97907f4cff4c666 each passed 1,160 tests / 1 skipped and publication-boundary site build. Both were merged with exact-head checks and mergeable=true.
 
-Full record: [Run77 audit](run-audits/2026-11-29-run-77.md). The post-merge Main Quality CI and Pages deployment are not marked complete until their exact workflow runs finish successfully.
+Full record: [Run77 audit](run-audits/2026-11-29-run-77.md). Post-merge Main Quality CI and Pages deployment both succeeded for exact Main SHA 50bc41b439e31cb6af7886f28d08a3a1e70e7c7f (CI 46215062848; Pages 46215062891). This does not certify later commits.
 
 ---
 
