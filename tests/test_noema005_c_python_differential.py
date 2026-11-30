@@ -75,12 +75,24 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
             [minimum_subnormal, -minimum_subnormal, -minimum_subnormal],
         ]
         rng = random.Random(0x4E4F454D41313038)
-        for _ in range(64):
+        # Stratified coverage: every finite binary64 exponent field (0..2046)
+        # appears exactly once, in chunks that respect the C harness's 256-value cap.
+        exponent_values = []
+        for exponent in range(0x7FF):
+            sign = rng.getrandbits(1) << 63
+            fraction = rng.getrandbits(52)
+            raw = sign | (exponent << 52) | fraction
+            exponent_values.append(struct.unpack(">d", struct.pack(">Q", raw))[0])
+        for start in range(0, len(exponent_values), 256):
+            cases.append(exponent_values[start:start + 256])
+
+        # Additional seeded mixed-exponent arrays exercise varied partition shapes.
+        for _ in range(128):
             count = rng.randint(1, 96)
             values = []
             for _ in range(count):
                 sign = rng.getrandbits(1) << 63
-                exponent = rng.choice([0, 1, 2, 10, 500, 900, 1022, 1023, 1024, 1500, 2000, 2045, 2046])
+                exponent = rng.randint(0, 0x7FE)
                 fraction = rng.getrandbits(52)
                 raw = sign | (exponent << 52) | fraction
                 values.append(struct.unpack(">d", struct.pack(">Q", raw))[0])
@@ -89,6 +101,14 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
 
     def test_actual_openmp_static_and_cyclic_partitions_match_exact_reference(self):
         cases = self.cases()
+        self.assertEqual(len(cases), 146)
+        exponent_coverage = {
+            (bits_of(value) >> 52) & 0x7FF
+            for group in cases[10:18]
+            for value in group
+        }
+        self.assertEqual(exponent_coverage, set(range(0x7FF)))
+        self.assertTrue(all(math.isfinite(value) for group in cases for value in group))
         lines = []
         expectations = []
         for values in cases:
