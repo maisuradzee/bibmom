@@ -2728,3 +2728,18 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 - No physical-host benchmark, EIA report review, 112 service telemetry, NEA payload ingestion, private restore or independent peer review is claimed.
 
 Full audit: [Run113](run-audits/2026-11-30-run-113.md).
+
+## Run114 — 2026-11-30: current read-backs and portfolio review
+
+**Final Main:** `1d5df613e0c7bb510a2f2bb701cbd787d4058a79`. Quality CI: 1,701 passed / 1 optional skip; WRP reproduction and Pages deployment passed.
+
+- **AquaSignal / NOEMA-006:** Government Decree №447 (15 Sep 2026), effective from 1 Sep 2026, requires NEA to submit the annual state-water-monitoring plan by 1 Dec. As of 30 Nov the deadline has not passed. The decree also requires standardized formats and access subject to environmental-information, data-protection and confidentiality law. NEA GIS payload access remains blocked.
+- **NOEMA-005:** PR #521 reconciled two hosted x86-64 runs using the same pinned C source and 96 MiB synthetic cancellation fixture. Reported L3 metadata was 480 MiB vs 260 MiB; cache residency is possible, not proven. Naive OpenMP partials were 0/20 exact on this fixture; long-double and Neumaier were 20/20. No DRAM-bandwidth or physical-host claim. PR #525 pins PR #87 to Main `49c2ae`: 25 ahead / 1,629 behind, 31 commits, 22 files, 0 reviews, mergeable not computed; do not merge/rebase the stale branch.
+- **NOEMA-007:** UNDRR 2026 reports MHEWS in 136 countries, but only 64 report all four pillars; risk knowledge is weakest at 72/136. Country counts are not population coverage. Presence context and accessibility are now separate; receipt, comprehension and action-feasibility denominators are distinct.
+- **NOEMA-009:** EI portal chronology lists 2023 scoping terminated, 2023 scoping completed, 2024 EIA terminated, and 2026 EIA active. Document 2939 is listed on the 2024 termination date; causality is unverified. NEA lists a hearing on 29 Dec 2026 at 14:00 and comments through 20 Jan 2027. The UWSCG 22 Jul notice reports 43% progress, 19.3 km water, 17.3 km sewerage and budget above GEL 50.6m; progress is not commissioning/as-built evidence. EIA report and portal publication timestamp unavailable; legal timing not verifiable.
+- **INFRA-001:** PR #524 pins PR #429 to Main `49c2ae`: 14 ahead / 833 behind, diverged; 14 commits, 8 files, 0 reviews, mergeable not computed. Main protection false and rulesets 0 at the snapshot. Do not merge/rebase.
+- **Portfolio:** five active streams, required fields present, 68 Preliminary / 0 Published.
+
+PR #524 (INFRA-001) and #525 (NOEMA-005) merged after the Run113 snapshot. The PR #429 and PR #87 counts above are pinned to Main `49c2ae`; the final Main subsequently advanced to `1d5df61`. Re-read both comparisons before any future merge/rebase decision. No physical-host benchmark, EIA impact review, NEA raw-data ingest or clean-host restore was performed in this run.
+
+See [Run114 audit](run-audits/2026-11-30-run-114.md).
