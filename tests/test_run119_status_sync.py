@@ -43,7 +43,7 @@ class Run119StatusSyncTests(unittest.TestCase):
         audit = json.loads((ROOT / "data/noema-005/memory004-process-cpu-wall-audit-run118-2026-11-30.json").read_text(encoding="utf-8"))
         self.assertFalse(audit["host"]["per_thread_cpu_samples_recorded"])
         self.assertFalse(audit["host"]["effective_cpuset_recorded"])
-        self.assertIn("not proof", audit["interpretation"])
+        self.assertIn("rather than proof", audit["interpretation"])
 
     def test_infra_readback_blocks_unsafe_restore_merge(self):
         snapshot = json.loads((ROOT / "data/infra001/run119-live-governance-readback-2026-11-30.json").read_text(encoding="utf-8"))
