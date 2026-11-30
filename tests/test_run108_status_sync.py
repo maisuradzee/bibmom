@@ -30,6 +30,10 @@ class Run108StatusSyncTests(unittest.TestCase):
         matches = [x for x in catalogue["research"] if x["id"] == "NOEMA-2026-008"]
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["status"], "preliminary")
+        network = json.loads((ROOT / "data/noema-006/nea-groundwater-network-context-2026-11-30.json").read_text(encoding="utf-8"))
+        self.assertEqual(network["sources"][0]["source_reported_facts"]["automatic_stations"], 7)
+        self.assertEqual(network["sources"][1]["source_reported_facts"]["groundwater_monitoring_points"], 72)
+        self.assertFalse(network["interpretation"]["seven_automatic_stations_2021_equals_72_points_2025"])
 
 
 if __name__ == "__main__":
