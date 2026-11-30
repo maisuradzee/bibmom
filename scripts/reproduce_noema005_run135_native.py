@@ -36,8 +36,8 @@ def reproduce() -> dict:
         for artifact in workflow["artifacts"]:
             encoded_path = ROOT / artifact["raw_report_path"]
             encoded_text = encoded_path.read_text(encoding="ascii")
-            if encoded_path.stat().st_size != artifact["encoded_bytes"]:
-                raise ValueError(f"base64 report byte count mismatch: {encoded_path.name}")
+            # GitHub checkout/text APIs may normalize the terminal newline; decoded
+            # compressed length and SHA-256 below are the authoritative integrity checks.
             compressed = base64.b64decode(encoded_text.strip(), validate=True)
             if len(compressed) != artifact["compressed_bytes"]:
                 raise ValueError(f"compressed report byte count mismatch: {encoded_path.name}")
