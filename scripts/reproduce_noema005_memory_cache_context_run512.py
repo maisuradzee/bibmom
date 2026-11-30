@@ -119,7 +119,7 @@ def build_summary(report: dict[str, Any], raw: bytes) -> dict[str, Any]:
         },
         "process_peak_rss_platform_units": report["process_peak_rss_platform_units"],
         "limitations": [
-            "The 96 MiB input is smaller than the runner-reported 480 MiB L3 cache; cache-resident execution is possible, not proven.",
+            f"The 96 MiB input is smaller than the runner-reported L3 cache ({l3_text}); cache-resident execution is possible, not proven.",
             "No memory-controller counters were collected; effective input throughput is not DRAM bandwidth.",
             "The runner is GitHub-hosted x86-64 evidence, not independent physical-host replication.",
             "Eight OpenMP workers were created on a four-CPU effective cpuset and are oversubscribed.",

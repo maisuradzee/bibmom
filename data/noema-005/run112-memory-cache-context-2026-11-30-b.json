@@ -78,7 +78,7 @@
   },
   "process_peak_rss_platform_units": 100452,
   "limitations": [
-    "The 96 MiB input is smaller than the runner-reported 260 MiB L3 cache; cache-resident execution is possible, not proven.",
+    "The 96 MiB input is smaller than the runner-reported L3 cache (266240K); cache-resident execution is possible, not proven.",
     "No memory-controller counters were collected; effective input throughput is not DRAM bandwidth.",
     "The runner is GitHub-hosted x86-64 evidence, not independent physical-host replication.",
     "Eight OpenMP workers were created on a four-CPU effective cpuset and are oversubscribed.",

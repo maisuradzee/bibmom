@@ -44,9 +44,16 @@ class Noema005MemoryCacheContextTests(unittest.TestCase):
         self.assertIsNone(cpuset_count("bad"))
 
     def test_working_set_is_smaller_than_reported_l3(self):
+        cache_bytes = parse_cache_size(self.report["provenance"]["l3_cache_size"])
+        expected_ratio = self.report["input"]["bytes"] / cache_bytes
         self.assertEqual(self.expected["working_set_classification"], "smaller_than_reported_l3")
-        self.assertEqual(self.expected["working_set_to_reported_l3_ratio"], 0.2)
+        self.assertAlmostEqual(self.expected["working_set_to_reported_l3_ratio"], expected_ratio)
         self.assertTrue(self.expected["cache_resident_possible"])
+        self.assertIn(self.report["provenance"]["l3_cache_size"], self.expected["limitations"][0])
+
+    def test_cache_limit_is_not_copied_from_the_first_runner(self):
+        self.assertNotIn("480 MiB", self.expected["limitations"][0])
+        self.assertIn("266240K", self.expected["limitations"][0])
 
     def test_no_dram_bandwidth_claim_is_permitted(self):
         self.assertFalse(self.expected["hardware_dram_bandwidth_claim_permitted"])
