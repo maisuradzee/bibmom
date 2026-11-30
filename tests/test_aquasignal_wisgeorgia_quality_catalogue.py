@@ -36,6 +36,12 @@ class WiseGeorgiaQualityCatalogueTests(unittest.TestCase):
         with self.assertRaises(Exception):
             validate_snapshot(changed, schema)
 
+    def test_site_denominator_difference_keeps_methodology_but_requires_station_crosswalk(self):
+        snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["indicator_crosswalk"]["C10"]["scope_reconciliation_status"], "plausibly_explained_not_verified")
+        self.assertIn("same monitoring points", snapshot["indicator_methodology"]["C10"]["aggregate_series_filter"])
+        self.assertEqual(snapshot["indicator_methodology"]["C11"]["groundwater_points_used_in_indicator_analysis"], 34)
+
     def test_groundwater_nitrate_basis_conflict_cannot_be_silently_resolved(self):
         snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
