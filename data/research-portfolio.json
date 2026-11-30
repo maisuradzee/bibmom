@@ -128,7 +128,8 @@
         "Run102: add a fail-closed metadata comparability gate requiring matching metric definition, water matrix, unit, denominator definition, sampling frame, method version and category exclusivity before comparing annual groundwater metrics.",
         "Run104: parse Government Decree No.447/2026 Articles 3(2), 4, 5 and 6; create a metadata-only evidence ledger that separates annual plan submission, ministerial approval, public release, implementation and data access.",
         "Run104: validate the 2026-12-01 submission deadline with an explicit as_of date; an elapsed deadline without an official receipt or plan remains unverified and is never converted to a non-submission finding.",
-        "Run104: synthetic tests cover upcoming/due/elapsed deadline states, candidate versus verified evidence, official-host URL hygiene and independent milestone transitions."
+        "Run104: synthetic tests cover upcoming/due/elapsed deadline states, candidate versus verified evidence, official-host URL hygiene and independent milestone transitions.",
+        "Run107 (2026-11-30): rechecked the official MEPA GIS catalogue page 7 (records 91–96 of 96). NEA122 is a public/free point-geometry groundwater observation-point layer dated 2026-03-06; its row lists SQL SDE/personal-computer storage, server GISSQLFC01 and no portal-placement URL. Adjacent NEA123/124 are hydrological and meteorological station-location layers, not sample-result data. Added a closed metadata snapshot and a fail-closed gate: public/free metadata is not ingestion permission; payload, data dictionary, reuse terms and an authorised access reference must all be verified. Personal contact fields were excluded."
       ],
       "sources": [
         {
@@ -865,6 +866,33 @@
           "type": "primary_official_announcement",
           "accessed_at": "2026-11-30",
           "note": "Preparation announcement only; does not establish the 2027 annual plan submission or report acceptance/reuse."
+        },
+        {
+          "title": "MEPA GIS spatial-data catalogue, page 7 (records 91–96 of 96)",
+          "publisher": "Ministry of Environmental Protection and Agriculture of Georgia",
+          "publication_date": "undated",
+          "url": "https://portal.mepa.gov.ge/Ge/User/data?Links-page=7",
+          "type": "official_spatial_data_catalogue",
+          "accessed_at": "2026-11-30",
+          "note": "NEA122 is public/free point geometry but the row lists SQL SDE/personal-computer storage and no portal-placement URL; NEA123/124 are separate station-location layers. Metadata only; no payload, schema, CRS or reuse terms retrieved."
+        },
+        {
+          "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+          "publisher": "Scientific Data / Wilkinson et al.",
+          "publication_date": "2016-03-15",
+          "url": "https://doi.org/10.1038/sdata.2016.18",
+          "type": "peer_reviewed_data_stewardship_article",
+          "accessed_at": "2026-11-30",
+          "note": "Conceptual context for separating findability, accessibility, interoperability and reusability; not evidence about MEPA portal conformance."
+        },
+        {
+          "title": "Data Catalog Vocabulary (DCAT) — Version 3",
+          "publisher": "W3C",
+          "publication_date": "2024-08-22",
+          "url": "https://www.w3.org/TR/vocab-dcat/",
+          "type": "technical_standard",
+          "accessed_at": "2026-11-30",
+          "note": "Metadata interoperability design reference; no DCAT-conformance assessment was performed."
         }
       ],
       "data_needs": [
@@ -939,7 +967,8 @@
         "Official Matsne act numbers and publication/effective dates for the remaining Article 37(1)(a) 2026-09-01 acts: basin boundaries, basin-plan procedure, flood-risk assessment, wastewater discharge conditions/limits and basin advisory councils.",
         "Any contract amendment/extension, signed acceptance/delivery act, final interactive PDF or public inspection route, exact CD inventory, report SHA-256, station/sample data dictionary and explicit reuse terms for contract T-100801.",
         "A 2024–2025 crosswalk between assessment points, network stations, automatic stations, laboratory water points and nitrate field-study points, using stable pseudonymous IDs and explicit sample-event definitions.",
-        "Method/version, sampling-frame, category-exclusivity and QA/QC metadata for 2024 and 2025 groundwater sample totals."
+        "Method/version, sampling-frame, category-exclusivity and QA/QC metadata for 2024 and 2025 groundwater sample totals.",
+        "For NEA122, obtain an authorised download/service URL or documented transfer reference, field dictionary, stable station IDs, coordinate reference system, active/retired dates, update cadence, revision history and reuse terms; keep station geometry separate from groundwater sample/result records."
       ],
       "risks": [
         "ცრუ განგაში ან სენსორის drift-ის წყლის რეალურ ცვლილებად მიჩნევა",
@@ -1022,7 +1051,8 @@
         "The official NEA RAR link was retried in Run93 through a direct download path; no archive bytes were received, so no SHA-256 or internal data inspection is available.",
         "Misclassifying a voluntary non-Party Protocol summary as treaty compliance could create a false legal/performance claim; domestic Georgian statutory obligations must be tracked separately.",
         "Numerical equality between 72 stations + 2 automatic stations and 74 laboratory water points does not establish a one-to-one site mapping; cross-year growth claims could misdirect monitoring resources.",
-        "An elapsed 1 December deadline with no public copy can be misreported as non-submission; the evidence contract intentionally leaves that state unverified."
+        "An elapsed 1 December deadline with no public copy can be misreported as non-submission; the evidence contract intentionally leaves that state unverified.",
+        "A public/free catalogue label can be mistaken for an open downloadable dataset or reuse licence; do not ingest NEA122–124 until payload, schema, authorised access route and reuse terms are independently verified."
       ],
       "blockers": [
         "Authorized paired sensor/laboratory data, a site data dictionary and approved Water Safety Plan limits remain unavailable under explicit reuse permission.",
@@ -1083,8 +1113,8 @@
         "The 2027 plan submission receipt or official plan, ministerial approval, public release, implementation record and data-access endpoint have not been independently verified."
       ],
       "status": "active",
-      "status_detail": "The 2026-11-29 review inspected the nine-page official procurement contract T-100801. It requires 50 printed report copies, an interactive electronic PDF, 50 CDs and 70 methodology booklets. The 20-calendar-day delivery window computes to 2026-10-29; NEA's 2026-11-26 notice says the report and methodology were prepared. This 28-day chronology requires documentary reconciliation but is not proof of late delivery or breach. The final PDF, CD inventory, acceptance act, amendment and reuse terms remain unverified; the linked RAR archive is still not retrieved. Preserve earlier source frames: the NFA 2026 planned allocation of 750 is a target, not observed completion; 694 combined food/water samples are not 694 water samples; 129 facility inspections are regulatory-control events, not laboratory results; WRP 2025 harm is self-reported and is not a measured contamination prevalence. Run102 (2026-11-30): reconciled the 2024 government-submission aggregates with the 2025 MEPA Annual Report. 2024: 72 assessed points, 66 wells, 8 springs, 394 laboratory samples and 42 nitrate-risk field-study points. 2025: 72 network stations plus 2 new automatic stations, 681 laboratory samples from 74 water points and primary nitrate data from 50 points. Definitions and station/point/sample identity crosswalks remain incomplete; no growth percentage, unique-site delta or positive-detection count is inferred. The 2021–2025 NEA RAR is still linked but not retrieved. The 2027 plan submission deadline is 2026-12-01 and remains upcoming as of this snapshot. Run103 (2026-11-30): re-opened the official NEA notice for the 2021–2025 groundwater RAR and retried the linked archive through the web reader and container downloader. The web reader rejected the archive content type and the container could not resolve the FTP host; no archive bytes, SHA-256, internal contents or reuse licence were obtained. Decree No.447/2026's 2027-plan submission deadline remains 2026-12-01 and has not yet elapsed at this snapshot. Run104 (2026-11-30): reviewed the primary text of Decree No.447/2026. Article 3(2)(a) sets the annual submission deadline at 1 December; Article 3(2)(b)-(c) covers standardised data storage and access under applicable law; Article 4 requires representative, risk-based planning and temporal comparability. Built a metadata-only evidence-state validator with separate submission/approval/publication/implementation/data-access milestones. Snapshot remains unverified before the deadline; no non-submission or compliance finding is made. The Annex DOCX could not be retrieved, so no annex-specific sampling frequencies are encoded.",
-      "next_step": "On/after 2026-12-01, inspect an official submission receipt or plan copy and record its document date and SHA-256; separately verify ministerial approval, public release, implementation and data access. Obtain Decree 447 Annexes 1/2 in a retrievable format before encoding parameter lists or sampling frequencies.",
+      "status_detail": "The 2026-11-29 review inspected the nine-page official procurement contract T-100801. It requires 50 printed report copies, an interactive electronic PDF, 50 CDs and 70 methodology booklets. The 20-calendar-day delivery window computes to 2026-10-29; NEA's 2026-11-26 notice says the report and methodology were prepared. This 28-day chronology requires documentary reconciliation but is not proof of late delivery or breach. The final PDF, CD inventory, acceptance act, amendment and reuse terms remain unverified; the linked RAR archive is still not retrieved. Preserve earlier source frames: the NFA 2026 planned allocation of 750 is a target, not observed completion; 694 combined food/water samples are not 694 water samples; 129 facility inspections are regulatory-control events, not laboratory results; WRP 2025 harm is self-reported and is not a measured contamination prevalence. Run102 (2026-11-30): reconciled the 2024 government-submission aggregates with the 2025 MEPA Annual Report. 2024: 72 assessed points, 66 wells, 8 springs, 394 laboratory samples and 42 nitrate-risk field-study points. 2025: 72 network stations plus 2 new automatic stations, 681 laboratory samples from 74 water points and primary nitrate data from 50 points. Definitions and station/point/sample identity crosswalks remain incomplete; no growth percentage, unique-site delta or positive-detection count is inferred. The 2021–2025 NEA RAR is still linked but not retrieved. The 2027 plan submission deadline is 2026-12-01 and remains upcoming as of this snapshot. Run103 (2026-11-30): re-opened the official NEA notice for the 2021–2025 groundwater RAR and retried the linked archive through the web reader and container downloader. The web reader rejected the archive content type and the container could not resolve the FTP host; no archive bytes, SHA-256, internal contents or reuse licence were obtained. Decree No.447/2026's 2027-plan submission deadline remains 2026-12-01 and has not yet elapsed at this snapshot. Run104 (2026-11-30): reviewed the primary text of Decree No.447/2026. Article 3(2)(a) sets the annual submission deadline at 1 December; Article 3(2)(b)-(c) covers standardised data storage and access under applicable law; Article 4 requires representative, risk-based planning and temporal comparability. Built a metadata-only evidence-state validator with separate submission/approval/publication/implementation/data-access milestones. Snapshot remains unverified before the deadline; no non-submission or compliance finding is made. The Annex DOCX could not be retrieved, so no annex-specific sampling frequencies are encoded. Run107 (2026-11-30): direct review of MEPA GIS catalogue page 7 confirmed NEA122 public/free point metadata but SQL SDE/personal-computer storage and no portal-placement URL; NEA123/124 are separate hydrological/meteo station-location layers. Added a metadata-only snapshot and fail-closed ingest gate. No payload, data dictionary, CRS or reuse licence was obtained. This is an access-path gap in the catalogue row, not proof of global unavailability.",
+      "next_step": "On/after 2026-12-01, verify the 2027 plan submission from an official receipt or plan copy; separately verify approval, public release, implementation and data access. In parallel request the NEA122 authorised service/download route, field dictionary, stable station IDs, CRS, active/retired status, update cadence, revision history and reuse terms. Do not ingest station or sample data until the access and schema gates pass. Obtain the NEA 2021–2025 RAR bytes and checksum through an authorised route.",
       "success_metrics": [
         "საველე ტესტში წინასწარ განსაზღვრულ reference labels-თან შედარებული sensitivity და positive predictive value",
         "false-alert rate და detection delay წინასწარ განსაზღვრულ baseline-თან შედარებით",
@@ -1148,7 +1178,8 @@
         "Run84 CSV country extension matches the frozen Parquet personal-harm result at 6 decimal places (12.957198%) and publisher-rounded 13%; 140 country aggregates are recorded; Georgia n=1,000, 2.771469% exact / 3% rounded, with no contamination inference.",
         "Groundwater, surface-water and coastal-water point/sample denominators remain matrix-specific; reported sample totals are not treated as unique physical samples without identifiers and category-exclusivity definitions.",
         "Official report PDF or public inspection copy, delivery/acceptance record, any amendment, SHA-256, data dictionary and reuse terms are independently verified before any numerical extraction.",
-        "Every groundwater annual count is typed as assessed point, well, spring, network station, automatic station, laboratory water point, sample event, analysis category or nitrate fieldwork point; no cross-year rate is emitted without matching metric definition, matrix, unit, denominator, sampling frame, method version and category-exclusivity metadata."
+        "Every groundwater annual count is typed as assessed point, well, spring, network station, automatic station, laboratory water point, sample event, analysis category or nitrate fieldwork point; no cross-year rate is emitted without matching metric definition, matrix, unit, denominator, sampling frame, method version and category-exclusivity metadata.",
+        "Every station-layer source remains metadata-only until payload retrieval, data dictionary, authorised access reference and reuse terms are all independently verified; public/free catalogue labels alone never enable ingestion."
       ],
       "last_reviewed": "2026-11-30"
     },
