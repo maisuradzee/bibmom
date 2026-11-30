@@ -192,3 +192,12 @@ A portal record, a procedure-status row, a publication timestamp and the underly
 - A compare count is valid only for the exact Main/head pair recorded. Once Main advances, the previous ahead/behind numbers become historical; do not present them as current.
 - Record branch protection and repository rulesets separately from PR mergeability. A branch marked `protected=false` and an empty rulesets list must not be described as protected.
 - These snapshots are metadata evidence only. They do not validate backup integrity, signatures, restore safety, anti-rollback behavior, or private-data custody.
+
+
+## 13. Full research-catalogue schema enforcement
+
+- Every public update to `data/research.json` must pass `scripts/validate_research.py`, which validates the complete catalogue against `data/research.schema.json` using Draft 2020-12 JSON Schema and format checks.
+- Source annotations use the schema field `publication_note`; do not introduce unrecognised aliases such as `note`, `publisher` or other ad-hoc source keys. Preserve source organisations in the `authors` array when the contract requires it.
+- Catalogue records, source metadata and public file paths must all validate before a research PR is mergeable. A successful manual required-field scan is not a substitute for full schema validation.
+- The portfolio file `data/research-portfolio.json` must also validate against its closed schema and retain 3–5 active streams with the required question, human-benefit, hypothesis, methodology, source, data, risk, blocker, next-step and success fields.
+- Preliminary status is not upgraded to Published by schema validation or CI; independent review remains a separate requirement.
