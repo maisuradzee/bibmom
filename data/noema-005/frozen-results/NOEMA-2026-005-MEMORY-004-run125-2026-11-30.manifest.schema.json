@@ -1,0 +1,530 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run125 frozen sweep manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "result_id",
+    "captured_at_utc",
+    "repository",
+    "base_sha",
+    "tested_head_sha",
+    "merge_commit_sha",
+    "workflow_run_id",
+    "workflow_artifact_id",
+    "workflow_artifact_zip_sha256",
+    "workflow_artifact_size_bytes",
+    "archive_path",
+    "raw_json_bytes",
+    "raw_json_sha256",
+    "compressed_bytes",
+    "compressed_sha256",
+    "base64_characters",
+    "evidence_status",
+    "protocol_revision",
+    "protocol_sha256",
+    "order_protocol_sha256",
+    "schedule_sha256",
+    "source_hashes",
+    "runner",
+    "design",
+    "working_sets",
+    "correctness",
+    "cpu_attribution",
+    "openmp_wait_policy",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-004"
+    },
+    "result_id": {
+      "const": "NOEMA-2026-005-MEMORY-004-RUN125"
+    },
+    "captured_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "tested_head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "merge_commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "workflow_run_id": {
+      "const": 46420925247
+    },
+    "workflow_artifact_id": {
+      "const": 15379630715
+    },
+    "workflow_artifact_zip_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "workflow_artifact_size_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "archive_path": {
+      "type": "string"
+    },
+    "raw_json_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "raw_json_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "compressed_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "compressed_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "base64_characters": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "protocol_revision": {
+      "const": 2
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "order_protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schedule_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counterbalanced_c",
+        "algorithm_c",
+        "python_runner"
+      ],
+      "properties": {
+        "counterbalanced_c": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "algorithm_c": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "python_runner": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecture",
+        "platform",
+        "compiler",
+        "python",
+        "cpu_count",
+        "visible_cgroup_cpu_capacity_upper_bound",
+        "cpuset_effective_cpu_count",
+        "finite_cpu_quota_ancestor_count",
+        "outer_ancestors_may_be_hidden",
+        "l3_cache_bytes",
+        "host_context_consistent"
+      ],
+      "properties": {
+        "architecture": {
+          "const": "x86_64"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "cpu_count": {
+          "const": 4
+        },
+        "visible_cgroup_cpu_capacity_upper_bound": {
+          "const": 4
+        },
+        "cpuset_effective_cpu_count": {
+          "const": 4
+        },
+        "finite_cpu_quota_ancestor_count": {
+          "const": 0
+        },
+        "outer_ancestors_may_be_hidden": {
+          "const": true
+        },
+        "l3_cache_bytes": {
+          "const": 33554432
+        },
+        "host_context_consistent": {
+          "const": true
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "working_sets_bytes",
+        "cases_per_working_set",
+        "repetitions_per_case",
+        "total_measured_runs",
+        "round_offsets",
+        "process_cpu_window_relation"
+      ],
+      "properties": {
+        "working_sets_bytes": {
+          "const": [
+            25165824,
+            100663296,
+            402653184,
+            805306368
+          ]
+        },
+        "cases_per_working_set": {
+          "const": 15
+        },
+        "repetitions_per_case": {
+          "const": 5
+        },
+        "total_measured_runs": {
+          "const": 300
+        },
+        "round_offsets": {
+          "const": [
+            0,
+            4,
+            8,
+            12,
+            1
+          ]
+        },
+        "process_cpu_window_relation": {
+          "const": "nested_inside_wall_window"
+        }
+      }
+    },
+    "working_sets": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "input_bytes",
+          "reported_l3_cache_bytes",
+          "ratio_to_l3",
+          "report_sha256",
+          "four_worker_speedup",
+          "eight_worker_speedup"
+        ],
+        "properties": {
+          "label": {
+            "enum": [
+              "24MiB",
+              "96MiB",
+              "384MiB",
+              "768MiB"
+            ]
+          },
+          "input_bytes": {
+            "type": "integer"
+          },
+          "reported_l3_cache_bytes": {
+            "const": 33554432
+          },
+          "ratio_to_l3": {
+            "type": "number"
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "four_worker_speedup": {
+            "$ref": "#/$defs/speedups"
+          },
+          "eight_worker_speedup": {
+            "$ref": "#/$defs/speedups"
+          }
+        }
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serial_naive",
+        "serial_long_double",
+        "serial_neumaier",
+        "openmp_naive_partials",
+        "openmp_long_double",
+        "openmp_neumaier_state"
+      ],
+      "properties": {
+        "serial_naive": {
+          "$ref": "#/$defs/count0_20"
+        },
+        "serial_long_double": {
+          "$ref": "#/$defs/count20_20"
+        },
+        "serial_neumaier": {
+          "$ref": "#/$defs/count20_20"
+        },
+        "openmp_naive_partials": {
+          "$ref": "#/$defs/count0_80"
+        },
+        "openmp_long_double": {
+          "$ref": "#/$defs/count80_80"
+        },
+        "openmp_neumaier_state": {
+          "$ref": "#/$defs/count80_80"
+        }
+      }
+    },
+    "cpu_attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_samples",
+        "serial_samples",
+        "serial_process_to_thread_cpu_ratio_threshold",
+        "serial_process_to_thread_cpu_ratio_exceedances",
+        "median_serial_process_to_thread_cpu_ratio",
+        "max_serial_process_to_thread_cpu_ratio",
+        "process_cpu_to_wall_ratio_threshold",
+        "process_cpu_to_wall_exceedances",
+        "max_process_cpu_to_wall_ratio",
+        "worker_cpu_sum_to_wall_ratio_threshold",
+        "worker_cpu_sum_to_wall_exceedances",
+        "max_worker_cpu_sum_to_wall_ratio",
+        "serial_interpretation"
+      ],
+      "properties": {
+        "all_samples": {
+          "const": 300
+        },
+        "serial_samples": {
+          "const": 60
+        },
+        "serial_process_to_thread_cpu_ratio_threshold": {
+          "const": 1.05
+        },
+        "serial_process_to_thread_cpu_ratio_exceedances": {
+          "const": 36
+        },
+        "median_serial_process_to_thread_cpu_ratio": {
+          "type": "number"
+        },
+        "max_serial_process_to_thread_cpu_ratio": {
+          "type": "number"
+        },
+        "process_cpu_to_wall_ratio_threshold": {
+          "const": 4.05
+        },
+        "process_cpu_to_wall_exceedances": {
+          "const": 8
+        },
+        "max_process_cpu_to_wall_ratio": {
+          "type": "number"
+        },
+        "worker_cpu_sum_to_wall_ratio_threshold": {
+          "const": 4.05
+        },
+        "worker_cpu_sum_to_wall_exceedances": {
+          "const": 0
+        },
+        "max_worker_cpu_sum_to_wall_ratio": {
+          "type": "number"
+        },
+        "serial_interpretation": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "openmp_wait_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "explicitly_set",
+        "recorded",
+        "effective_value",
+        "note"
+      ],
+      "properties": {
+        "explicitly_set": {
+          "const": false
+        },
+        "recorded": {
+          "const": false
+        },
+        "effective_value": {
+          "const": "unknown"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 50
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_cpu_ids",
+        "raw_cgroup_paths",
+        "mountinfo",
+        "process_or_thread_ids",
+        "personal_data",
+        "secrets"
+      ],
+      "properties": {
+        "raw_cpu_ids": {
+          "const": false
+        },
+        "raw_cgroup_paths": {
+          "const": false
+        },
+        "mountinfo": {
+          "const": false
+        },
+        "process_or_thread_ids": {
+          "const": false
+        },
+        "personal_data": {
+          "const": false
+        },
+        "secrets": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "speedups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "long_double",
+        "neumaier_state"
+      ],
+      "properties": {
+        "long_double": {
+          "type": "number"
+        },
+        "neumaier_state": {
+          "type": "number"
+        }
+      }
+    },
+    "count0_20": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "total"
+      ],
+      "properties": {
+        "correct": {
+          "const": 0
+        },
+        "total": {
+          "const": 20
+        }
+      }
+    },
+    "count20_20": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "total"
+      ],
+      "properties": {
+        "correct": {
+          "const": 20
+        },
+        "total": {
+          "const": 20
+        }
+      }
+    },
+    "count0_80": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "total"
+      ],
+      "properties": {
+        "correct": {
+          "const": 0
+        },
+        "total": {
+          "const": 80
+        }
+      }
+    },
+    "count80_80": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "total"
+      ],
+      "properties": {
+        "correct": {
+          "const": 80
+        },
+        "total": {
+          "const": 80
+        }
+      }
+    }
+  }
+}
