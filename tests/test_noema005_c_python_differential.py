@@ -99,9 +99,10 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
             cases.append(values)
         return cases
 
-    def test_actual_openmp_static_and_cyclic_partitions_match_exact_reference(self):
+    def test_corpus_covers_every_finite_exponent_field(self):
         cases = self.cases()
         self.assertEqual(len(cases), 146)
+        self.assertEqual([len(group) for group in cases[10:18]], [256] * 7 + [255])
         exponent_coverage = {
             (bits_of(value) >> 52) & 0x7FF
             for group in cases[10:18]
@@ -109,6 +110,10 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
         }
         self.assertEqual(exponent_coverage, set(range(0x7FF)))
         self.assertTrue(all(math.isfinite(value) for group in cases for value in group))
+        self.assertTrue(all(len(group) <= 256 for group in cases))
+
+    def test_actual_openmp_static_and_cyclic_partitions_match_exact_reference(self):
+        cases = self.cases()
         lines = []
         expectations = []
         for values in cases:
