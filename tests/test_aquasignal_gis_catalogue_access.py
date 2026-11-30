@@ -36,6 +36,15 @@ class AquaSignalGisCatalogueAccessTests(unittest.TestCase):
             self.assertFalse(record["reuse_terms_verified"])
             self.assertIsNone(record["authorized_access_reference"])
 
+    def test_same_page_control_confirms_portal_url_column_is_populated_for_other_layers(self):
+        control = self.snapshot["column_control"]
+        nea_rows = self.snapshot["records"]
+        self.assertEqual(control["id"], "MEPA125")
+        self.assertEqual(control["portal_placement_url"], "https://portal.mepa.gov.ge/Ge/user/map/9")
+        self.assertTrue(all(row["portal_placement_url"] is None for row in nea_rows))
+        self.assertEqual(control["sharing_type"], "public")
+        self.assertEqual(control["price"], "free")
+
     def test_neA122_preserves_source_spelling_and_storage_boundary(self):
         record = next(r for r in self.snapshot["records"] if r["id"] == "NEA122")
         self.assertEqual(record["layer_name"], "Groundwtaer_Monitoring_Stations_NEA")
