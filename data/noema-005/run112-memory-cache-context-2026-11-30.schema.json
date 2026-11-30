@@ -73,10 +73,10 @@
       "const": "data/noema-005/run112-memory-report-2026-11-30.json"
     },
     "report_sha256": {
-      "const": "6828f25f63169401f6abc4a02162432c672c85f722792e55661495d4ada799f1"
+      "const": "7ea6d5c4e05b022e8c22b60a2213890e3bdc219e6badfb4a077c27cc377ad322"
     },
     "report_size_bytes": {
-      "const": 11673
+      "const": 7928
     },
     "tested_head_sha": {
       "const": "c726aadf0364a0172fca455a632c3886b411d3f4"
