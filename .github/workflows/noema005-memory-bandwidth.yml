@@ -13,6 +13,10 @@ on:
       - "data/noema-005/memory-working-set-sweep-result.schema.json"
       - "tests/test_noema005_memory_working_set_sweep.py"
       - "research/drafts/NOEMA-2026-005-memory-working-set-sweep-2026-11-30.md"
+      - "data/noema-005/memory-working-set-sweep-run114-2026-11-30.json.gz.b64"
+      - "data/noema-005/memory-working-set-sweep-run114-manifest-2026-11-30.json"
+      - "data/noema-005/memory-working-set-sweep-run114-manifest.schema.json"
+      - "tests/test_noema005_memory_working_set_sweep_frozen.py"
       - "data/noema-005/memory-bandwidth-local-kvm-protocol-2026-11-27.json"
       - ".github/workflows/noema005-memory-bandwidth.yml"
   workflow_dispatch:
