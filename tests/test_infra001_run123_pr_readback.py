@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from scripts.reproduce_infra001_run123_pr_readback import SCHEMA, SNAPSHOT, reproduce
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 
 class Infra001Run123ReadbackTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class Infra001Run123ReadbackTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "snapshot.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with self.assertRaises(ValueError):
+            with self.assertRaises(ValidationError):
                 reproduce(path)
 
     def test_schema_rejects_stale_or_missing_review_count(self):
