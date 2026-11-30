@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://noema.example/schemas/noema007-wmo-roadmaps-source-v1.json",
   "title": "NOEMA-007 WMO 35-roadmap source snapshot",
   "type": "object",
   "additionalProperties": false,
