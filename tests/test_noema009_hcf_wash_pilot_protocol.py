@@ -123,6 +123,11 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
 
         visit(self.protocol)
 
+    def test_pilot_sample_size_bibliography_matches_verified_source(self):
+        content = PREPRINT.read_text(encoding="utf-8")
+        self.assertIn("Hemming K, Taljaard M, Gkini E, Bishop J. (2023)", content)
+        self.assertNotIn("Avery KNL", content)
+
     def test_preprint_uses_repository_safe_markdown_citations(self):
         content = PREPRINT.read_text(encoding="utf-8")
         self.assertNotIn("<Cite", content)
