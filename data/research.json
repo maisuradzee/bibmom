@@ -5956,10 +5956,10 @@
       "title": "NOEMA-005 — დამოუკიდებელი ფიზიკური x86-64/ARM64 benchmark-ის წინასწარ რეგისტრირებული პროტოკოლი",
       "date": "2026-11-30",
       "category": "reproducible_parallel_floating_point_summation",
-      "summary": "შეიქმნა წინასწარ რეგისტრირებული, ჯერ შეუსრულებელი პროტოკოლი ხუთი არსებული native summation ალგორითმის correctness, reproducibility, runtime და memory შესადარებლად. განსაზღვრულია ორი დამოუკიდებლად ადმინისტრირებული bare-metal host თითო არქიტექტურაზე, ოთხი correctness fixture, სამი performance workload, OpenMP team/schedule მატრიცა, Fraction/MPFR oracle-ები, compiler/rounding კონტრაქტი და 32,000 მინიმალური გაზომვის კონფიგურაცია. Kahan, Gill-Møller, binned და FastAccSum დარჩა ლიტერატურულ კანდიდატებად და არ არის წარმოდგენილი როგორც უკვე იმპლემენტირებული.",
+      "summary": "Run111 audited the pinned native C source and found that the original preregistration overstated its performance workload: the executable has two generated-value layouts (triplet_order and grouped_cancellation), no resident input array, and one process-level peak RSS after all cases. Revision 2 removes resident_array from the active matrix, replaces memory-bandwidth claims with generated-input throughput, prohibits per-algorithm RSS comparison, records cache hierarchy only as context, and updates the frozen matrix to 320 configurations/host, 25,600 measured runs and 6,400 warm-ups across four hosts. The protocol remains preregistered and unexecuted.",
       "file": "research/preprints/NOEMA-2026-078-noema005-physical-host-preregistration-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "The Accuracy of Floating Point Summation",
@@ -6042,14 +6042,18 @@
         "baseline_source_sha256": "87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023",
         "protocol_status": "preregistered_not_executed",
         "reproduction": "python scripts/validate_noema005_physical_host_preregistration.py",
-        "validation": "Closed JSON Schema, deterministic configuration-count reproducer and negative tests for VM substitution, fast-math, unimplemented comparators and execution overclaims."
+        "validation": "Closed JSON Schema, deterministic configuration-count reproducer and negative tests for VM substitution, fast-math, unimplemented comparators and execution overclaims.",
+        "source_audit": "Run111 (2026-11-30): inspected the pinned scripts/noema005_native_accumulator_benchmark.c source. Verified two layouts, on-the-fly value_at() generation, pairwise_array() use for worker partial merging, and a single process-level getrusage peak after the full case matrix. Reconciled active workloads and memory claims to the source; resident-array/DRAM work is explicitly deferred.",
+        "innovation": "Revision 2 adds a source-contract validator, cache/LLC host metadata requirements, a generated-input throughput metric and strict process-level memory reporting. It rejects resident-array and DRAM-bandwidth claims until an actual input-array kernel and isolated per-method memory measurement exist."
       },
       "limitations": [
         "No independent physical-host benchmark was executed in this run.",
         "GitHub-hosted x86-64 and ARM64 runs are virtualized hosted-runner evidence, not bare-metal replication.",
         "Kahan, Gill-Møller, binned reproducible accumulation and FastAccSum are not yet implemented in the native primary matrix.",
         "The preregistration does not establish performance or memory superiority for any algorithm.",
-        "The study remains Preliminary and has not received independent peer review."
+        "The study remains Preliminary and has not received independent peer review.",
+        "The pinned C benchmark does not implement a resident input array or measure DRAM bandwidth; the original resident_array workload label was removed from the active matrix.",
+        "The executable's peak RSS is process-level after all cases; per-algorithm memory comparisons are not supported."
       ]
     }
   ]
