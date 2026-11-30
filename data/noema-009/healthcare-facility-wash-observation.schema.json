@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA WASH facility observation contract (privacy-preserving prototype)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_status",
+    "facility_ref",
+    "reference_period",
+    "facility_type",
+    "ownership",
+    "geography",
+    "service_domain",
+    "indicator_id",
+    "numerator",
+    "denominator",
+    "coverage_pct",
+    "measurement_date",
+    "source",
+    "review",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_status": {
+      "enum": [
+        "synthetic_example_only",
+        "observed"
+      ]
+    },
+    "facility_ref": {
+      "type": "string",
+      "pattern": "^hmac:v1:[a-f0-9]{32,64}$"
+    },
+    "reference_period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_date",
+        "end_date"
+      ],
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "facility_type": {
+      "enum": [
+        "hospital",
+        "non_hospital"
+      ]
+    },
+    "ownership": {
+      "enum": [
+        "government",
+        "non_government"
+      ]
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region_code",
+        "municipality_code",
+        "settlement_type"
+      ],
+      "properties": {
+        "region_code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]{3,24}$"
+        },
+        "municipality_code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]{3,24}$"
+        },
+        "settlement_type": {
+          "enum": [
+            "urban",
+            "rural"
+          ]
+        }
+      }
+    },
+    "service_domain": {
+      "enum": [
+        "water",
+        "sanitation",
+        "hygiene",
+        "environmental_cleaning",
+        "waste_management"
+      ]
+    },
+    "indicator_id": {
+      "type": "string",
+      "pattern": "^(wat|san|hyg|clean|wman)_[a-z0-9_]{2,24}$"
+    },
+    "numerator": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "denominator": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coverage_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "measurement_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_uri",
+        "source_sha256",
+        "rights_status",
+        "methodology_version",
+        "retrieved_at"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "HMIS",
+            "survey",
+            "census",
+            "inspection",
+            "assessment",
+            "synthetic_example"
+          ]
+        },
+        "source_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "source_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rights_status": {
+          "enum": [
+            "approved",
+            "pending",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "methodology_version": {
+          "type": "string",
+          "minLength": 3
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewer_role",
+        "reviewed_at"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "rejected"
+          ]
+        },
+        "reviewer_role": {
+          "type": "string",
+          "minLength": 3
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patient_level_data",
+        "direct_identifiers",
+        "exact_coordinates",
+        "facility_name_stored"
+      ],
+      "properties": {
+        "patient_level_data": {
+          "const": false
+        },
+        "direct_identifiers": {
+          "const": false
+        },
+        "exact_coordinates": {
+          "const": false
+        },
+        "facility_name_stored": {
+          "const": false
+        }
+      }
+    }
+  }
+}

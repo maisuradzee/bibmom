@@ -6357,6 +6357,103 @@
         "The pinned C benchmark does not implement a resident input array or measure DRAM bandwidth; the original resident_array workload label was removed from the active matrix.",
         "The executable's peak RSS is process-level after all cases; per-algorithm memory comparisons are not supported."
       ]
+    },
+    {
+      "id": "NOEMA-2026-079",
+      "title": "საქართველოს ჯანდაცვის დაწესებულებების WASH სერვისები — 2025 წლის JMP შეფასებები და სოფელ-ქალაქის სხვაობა",
+      "date": "2026-11-30",
+      "category": "healthcare_facility_wash_georgia",
+      "summary": "The WHO/UNICEF JMP 2026 report publishes Georgia 2025 health-care-facility estimates for five basic WASH services: water 85%, sanitation 23%, hygiene 80%, environmental cleaning 42% and waste management 44%. Rural estimates are 59%, 3%, 50%, 6% and 6%. These are modelled reference-year estimates, not a facility census or patient-outcome dataset. The Georgia country workbook and underlying national source inventory remain uninspected; this study is Preliminary.",
+      "file": "research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015–2025",
+          "authors": [
+            "World Health Organization",
+            "United Nations Children’s Fund"
+          ],
+          "citation": "Geneva: WHO/UNICEF, 2026. ISBN 978-92-4-012459-2 (electronic). Licence: CC BY-NC-SA 3.0 IGO.",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3",
+          "type": "primary-official-report",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Methodology for global monitoring of WASH in health care facilities",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP, 2025. Annex 1 describes country files, source inventories and estimation workflow.",
+          "url": "https://washdata.org/report/jmp-2025-methodology-wash-hcf",
+          "type": "primary-methodology-report",
+          "publication_date": "2025",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Interventions to improve water supply and quality, sanitation and handwashing facilities in healthcare facilities, and their effect on healthcare-associated infections in LMICs",
+          "authors": [
+            "Julie Watson",
+            "Lauren D’Mello-Guyett",
+            "Erin Flynn",
+            "Jane Falconer",
+            "Joanna Esteves-Mills",
+            "Alain Prual",
+            "Paul Hunter",
+            "Benedetta Allegranzi",
+            "Maggie Montgomery",
+            "Oliver Cumming"
+          ],
+          "citation": "BMJ Global Health. 2019;4(4):e001632. doi:10.1136/bmjgh-2019-001632.",
+          "url": "https://doi.org/10.1136/bmjgh-2019-001632",
+          "type": "peer-reviewed-journal-article",
+          "publication_date": "2019",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "JMP country files download index",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "Official download index; Georgia Healthcare Country file listed.",
+          "url": "https://washdata.org/data/downloads",
+          "type": "primary-dataset-catalogue",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Georgia health-care-facility WASH country file",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "Official Georgia Healthcare Country file download endpoint; workbook not retrieved in this run.",
+          "url": "https://washdata.org/data/country/GEO/healthcare/download",
+          "type": "primary-country-dataset",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "source_extract": "Transcribed the Georgia 2025 Total/Urban/Rural basic-service percentages from Annex 3 tables for water, sanitation, hygiene, environmental cleaning and waste management.",
+        "unit": "Percent of health-care facilities, not people or households.",
+        "estimation": "The JMP combines available sources using linear regression; the 2025 reference year does not prove 2025 data collection.",
+        "derived_gaps": "Urban basic-service percentage minus rural basic-service percentage; arithmetic is tested from source-rounded values.",
+        "country_file": "The official Georgia workbook is linked but not retrieved; underlying national sources and denominators are unverified.",
+        "prototype": "Closed facility-observation JSON Schema tested only with synthetic in-memory examples; no real facility records processed."
+      },
+      "limitations": [
+        "The 2025 reference year is an estimate year, not proof of 2025 field collection.",
+        "JMP estimates are not necessarily official national statistics.",
+        "The Georgia country workbook and source inventory were not retrieved; facility denominators, source years, missingness and uncertainty remain unknown.",
+        "The annex population context is not a facility denominator.",
+        "Basic sanitation, cleaning and waste service definitions are strict composites and must not be interpreted as simple infrastructure presence.",
+        "Global data coverage differs by service, limiting cross-service comparison.",
+        "No Georgian patient outcomes or healthcare-associated infection data were joined to the estimates.",
+        "The peer-reviewed intervention evidence remains limited and does not establish a causal Georgia-specific effect.",
+        "The report is CC BY-NC-SA 3.0 IGO; no PDF, image, figure, full table or workbook is copied into this repository."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md"
     }
   ]
 }
