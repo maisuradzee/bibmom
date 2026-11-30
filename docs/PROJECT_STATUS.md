@@ -10,7 +10,7 @@ AquaSignal: Decree No.447 annual-plan deadline is 2026-12-01; 2027 plan submissi
 
 Global WASH: JMP 2026 report Table 1 p.4 supports 54 countries/two regions/40% global population for environmental-cleaning source data; this is distinct from the 40% basic-sanitation service estimate. Georgia 2025 Annex 3 figures are in child study 079. The official country XLSX remains unretrieved.
 
-This correction is proposed in PR #596 (open, not merged); the initial Quality CI failed because historical tests still asserted old IDs; those assertions are now updated, but the latest head has no new workflow run yet. Do not merge until exact-head CI passes. Historical Run136 IDs remain unchanged in the historical audit.
+This correction is proposed in PR #596 (open, not merged); the initial Quality CI failed because historical tests still asserted old IDs; those assertions are now updated, but the latest head has no new workflow run yet. The reopened Quality CI run 46507900731 was cancelled by GitHub and the rerun endpoint refused it as non-retryable; a fresh run on the latest head is still required. Do not merge until exact-head CI passes. Historical Run136 IDs remain unchanged in the historical audit.
 
 Historical Run135 baseline: PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; exact-head Quality CI `46491196521` passed before Run136's PR #589/#591 merges.
 
