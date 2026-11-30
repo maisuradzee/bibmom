@@ -1,3 +1,38 @@
+## Run111 — 2026-11-30
+
+**Main at run start:** `9ba8de1f1714ef641c2d1bade91d9ce529fb130d`. **NOEMA-005 protocol revision 2 merged:** PR #506, merge commit `8ab1338b8599eea36db89869377199ac4dd1884c`. **Current EIA evidence update:** PR #507, head `e9785b39d8e1a7d5830d28efaca3f73b34b2127a` before this status-document update; PR checks were running and no merge was performed.
+
+### NOEMA-005 — source-aligned physical-host benchmark
+
+- A direct source audit found the pinned C executable generates values through `value_at()`, implements only `triplet_order` and `grouped_cancellation`, and does not allocate/scan a resident input array.
+- `pairwise_array()` merges worker partial sums; it is not a memory-backed input workload.
+- The executable emits one process peak RSS after all cases. It cannot support per-algorithm RSS comparisons or DRAM-bandwidth claims.
+- Protocol revision 2 removes `resident_array` from the active workload matrix, reports generated-input throughput, records cache/LLC metadata only as context, and explicitly defers resident-array/DRAM experiments until implemented and isolated.
+- Revised matrix: 160 correctness + 160 performance configurations = 320 per host; four qualifying physical hosts; 25,600 measured runs and 6,400 warm-ups.
+- PR #506 merged after exact-head Quality CI, native x86-64/ARM64 hosted-runner jobs and WRP reproduction succeeded. Quality CI ran 1,629 tests with one optional skip. Hosted runners remain VM evidence, not independent bare-metal replication. No physical-host benchmark was executed.
+
+### NOEMA-009 / NOEMA-2026-065 — Bakuriani and Didi Mitarbi wastewater EIA
+
+- The NEA notice lists a procedure start date of 2026-11-19, a public hearing on 2026-12-29 at 14:00 in the Bakuriani cinema building, and written comments through 2027-01-20 inclusive.
+- The Environmental Assessment Code consolidated version dated 2026-06-24 defines “day” as a working day (Article 3(1)(p)); Article 12(4) provides a 40-working-day comment period, Article 12(5) a 25–30-working-day hearing window and at least 20 working days' hearing notice.
+- The NEA “დაწყების თარიღი” is not assumed to be the EI portal publication date. Exact portal and hearing-notice timestamps and an authoritative working-day calendar were not obtained; legal timing is NOT VERIFIABLE, not a breach or compliance finding.
+- The EIA report and annexes remain unreviewed. Ten evidence-review topics are recorded as not_reviewed. The IFC Water and Sanitation EHS Guidelines are used only as non-binding technical context.
+- PR #507 carries the rebased evidence snapshot, closed schema, frozen summary, fail-closed validator, tests, catalogue/portfolio update and this status audit. It remains open pending CI.
+
+### Other portfolio checkpoints
+
+- **AquaSignal / NOEMA-2026-006:** the 2027 monitoring-plan deadline is 2026-12-01 and had not elapsed at this snapshot. Submission, approval, publication and implementation remain separate evidence milestones. NEA groundwater RAR payload and reuse terms remain unverified.
+- **NOEMA-2026-007:** 112 SMS/video contact is kept separate from authority-to-population mass warning; no new service telemetry or user-outcome data were obtained in this run.
+- **NOEMA-2026-009:** global WASH/JMP remains separate from local EIA case NOEMA-2026-065; the JMP raw country-year exports and compatible Georgian wastewater series remain blockers.
+- **NOEMA-INFRA-001:** owner-side Main PR-only protection and independent restore review remain blocked. The integration did not alter repository protection settings. PR #429 was not merged or rebased.
+
+### Verification and publication boundary
+
+- PR #506: Quality CI success (1,629 tests, one optional skip), native x86-64 and ARM64 hosted jobs success, WRP reproduction success; merged at the exact tested head.
+- PR #507: Quality CI, native hosted jobs and WRP reproduction were running at the time of this update; no merge claim is made.
+- GitHub Pages deployment after PR #506 was not independently verified in this run; the site is not declared updated from a PR or merge alone.
+- All new research remains Preliminary. No record was promoted to Published; no private data, raw EIA personal data, private keys or restricted environmental samples were added.
+
 ## Run110 — 2026-11-30
 
 **Main inspected at run start:** 59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3. **Research-integrated Main after PR #502:** e0ca76dec894113f426b6f99ef95f1e70dc9d605. **Post-status-sync Main snapshot after PR #503:** d70c7ee5d2f88b37ff6e16b195a70124ffd1570e.
