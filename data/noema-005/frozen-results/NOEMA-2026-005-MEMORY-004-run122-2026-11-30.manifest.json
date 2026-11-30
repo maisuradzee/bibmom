@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "experiment_id": "NOEMA-2026-005-MEMORY-004",
+  "result_id": "NOEMA-2026-005-MEMORY-004-RUN122",
+  "observed_at": "2026-11-30T15:08:18+04:00",
+  "repository": "maisuradzee/bibmom",
+  "tested_head_sha": "4208df8f593e243dc6935a2e0d01c9e3a82c53a4",
+  "workflow_run_id": 46406441258,
+  "workflow_run_url": "https://github.com/maisuradzee/bibmom/actions/runs/46406441258",
+  "workflow_artifact_id": 15372186013,
+  "workflow_artifact_url": "https://github.com/maisuradzee/bibmom/actions/runs/46406441258/artifacts/15372186013",
+  "workflow_artifact_name": "noema005-counterbalanced-working-set-sweep",
+  "workflow_artifact_zip_sha256": "5e9cd46f0cf2afede591c816a3a6f60201e039ad68f341d4d68465bf28bfe935",
+  "workflow_artifact_size_bytes": 21056,
+  "archive_path": "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run122-2026-11-30.json.xz.b64",
+  "compression": "xz+base64",
+  "raw_filename": "noema005-counterbalanced-working-set-sweep.json",
+  "raw_json_bytes": 147818,
+  "raw_json_sha256": "cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e",
+  "compressed_bytes": 11144,
+  "compressed_sha256": "9086692abccdd08e166c2ee5c0ae88606396ae79fe4946e273b515c3d43b6fa2",
+  "evidence_status": "REPRODUCED_RESULT",
+  "runner_context": {
+    "architecture": "x86_64",
+    "platform_family": "Linux Azure-hosted GitHub Actions runner",
+    "reported_cpu_count": 4,
+    "visible_cgroup_cpu_capacity_upper_bound": 4,
+    "finite_cpu_quota_ancestor_count": 0,
+    "outer_ancestors_may_be_hidden": true,
+    "reported_l3_cache_bytes": 33554432,
+    "worker_cpu_clock_available_all_cases": true,
+    "requested_and_actual_worker_counts": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "design": {
+    "working_set_bytes": [
+      25165824,
+      100663296,
+      402653184,
+      805306368
+    ],
+    "cases_per_working_set": 15,
+    "repetitions_per_case": 5,
+    "measured_runs_per_working_set": 75,
+    "total_measured_runs": 300,
+    "round_offsets": [
+      0,
+      4,
+      8,
+      12,
+      1
+    ],
+    "host_context_consistent": true
+  },
+  "working_sets": [
+    {
+      "label": "24MiB",
+      "input_bytes": 25165824,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 0.75,
+      "report_sha256": "648d4695ee40d66d7f6b2fe5dc51e2ee8f07ce78534cf3f1fd36387958ff8d51",
+      "four_worker_speedup": {
+        "long_double": 4.258228858866,
+        "neumaier_state": 2.249841635076
+      },
+      "eight_worker_speedup": {
+        "long_double": 2.35258521387,
+        "neumaier_state": 1.845395200073
+      }
+    },
+    {
+      "label": "96MiB",
+      "input_bytes": 100663296,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 3,
+      "report_sha256": "1f116a05195627a0e4a48e926c22430964df0982ded34ac1d9989ae47e9251b2",
+      "four_worker_speedup": {
+        "long_double": 4.290014954357,
+        "neumaier_state": 2.323591979814
+      },
+      "eight_worker_speedup": {
+        "long_double": 3.572728800637,
+        "neumaier_state": 2.003623918005
+      }
+    },
+    {
+      "label": "384MiB",
+      "input_bytes": 402653184,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 12,
+      "report_sha256": "4243a0c3446a2a52b92146c0ecd4e9e9e5aac90e6b873230f59750544fa60a04",
+      "four_worker_speedup": {
+        "long_double": 4.276319718997,
+        "neumaier_state": 2.391341793939
+      },
+      "eight_worker_speedup": {
+        "long_double": 4.002850768062,
+        "neumaier_state": 2.340320562176
+      }
+    },
+    {
+      "label": "768MiB",
+      "input_bytes": 805306368,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 24,
+      "report_sha256": "cd0b415cc752deb32e68e88931ac8820d4275bb0df820df08a15b1510a99ced4",
+      "four_worker_speedup": {
+        "long_double": 4.287925804692,
+        "neumaier_state": 2.401432784232
+      },
+      "eight_worker_speedup": {
+        "long_double": 4.192146250224,
+        "neumaier_state": 2.333414118856
+      }
+    }
+  ],
+  "correctness": {
+    "serial_naive": {
+      "correct": 0,
+      "total": 5
+    },
+    "serial_long_double": {
+      "correct": 5,
+      "total": 5
+    },
+    "serial_neumaier": {
+      "correct": 5,
+      "total": 5
+    },
+    "openmp_naive_partials": {
+      "correct": 0,
+      "total": 20
+    },
+    "openmp_long_double": {
+      "correct": 20,
+      "total": 20
+    },
+    "openmp_neumaier_state": {
+      "correct": 20,
+      "total": 20
+    }
+  },
+  "interpretation": [
+    "On this single hosted x86_64 runner, four-worker long-double median speedup ranged from 4.258x to 4.290x across the four working sets.",
+    "On this same runner, four-worker Neumaier-state median speedup ranged from 2.250x to 2.401x.",
+    "Eight workers were actually created against a visible four-CPU cgroup capacity upper bound; eight-worker results did not consistently improve on four workers.",
+    "The nominal working-set/L3 ratios are 0.75, 3, 12 and 24; these ratios do not prove cache residency or cache misses.",
+    "Effective input throughput is a composite workload metric, not hardware DRAM bandwidth; worker CPU clocks exclude team creation, end-barrier wait and serial merge."
+  ],
+  "limitations": [
+    "One GitHub-hosted Azure x86_64 runner context only; no independently administered physical-host replication.",
+    "ARM64 was checked only by the small native smoke workflow; no full four-size ARM64 performance sweep was performed.",
+    "The visible cgroup-v2 mount reported four effective CPUs and no visible finite quota ancestor, but outer ancestors may be hidden.",
+    "Eight-worker runs oversubscribed the visible four-CPU capacity bound; scheduler and virtualization effects remain possible confounders.",
+    "No memory-controller hardware counters, NUMA placement or independently isolated per-method RSS measurements were collected.",
+    "Worker CPU time covers only the serial reduction loop or each OpenMP worker loop body; it excludes team creation, end barrier and serial merge.",
+    "The cancellation workload is synthetic; no production scientific workload or external-validity claim is established."
+  ],
+  "privacy": {
+    "raw_cpu_ids_included": false,
+    "raw_cgroup_paths_included": false,
+    "mountinfo_included": false,
+    "process_or_thread_ids_included": false,
+    "personal_data_included": false,
+    "secrets_included": false
+  }
+}
