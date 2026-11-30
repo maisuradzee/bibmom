@@ -230,5 +230,82 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_status": {
+            "const": "observed"
+          }
+        },
+        "required": [
+          "record_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "source_type": {
+                "not": {
+                  "const": "synthetic_example"
+                }
+              },
+              "source_uri": {
+                "type": "string",
+                "format": "uri"
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "rights_status": {
+                "const": "approved"
+              },
+              "retrieved_at": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_status": {
+            "const": "synthetic_example_only"
+          }
+        },
+        "required": [
+          "record_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "source_type": {
+                "const": "synthetic_example"
+              },
+              "source_uri": {
+                "type": "null"
+              },
+              "source_sha256": {
+                "type": "null"
+              },
+              "rights_status": {
+                "const": "not_applicable"
+              },
+              "retrieved_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
