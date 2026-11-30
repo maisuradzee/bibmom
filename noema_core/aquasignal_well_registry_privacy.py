@@ -38,7 +38,9 @@ PUBLIC_AGGREGATE_CANDIDATES = frozenset({
 
 
 def classify_annex_field(field_id: str) -> str:
-    """Return the conservative disclosure class for a Decree 424 annex field."""
+    """Return the conservative disclosure class for a Decree 424 or aggregate field."""
+    if field_id in PUBLIC_AGGREGATE_CANDIDATES:
+        return "aggregate_candidate"
     return FIELD_CLASSIFICATION.get(field_id, "unknown_requires_review")
 
 
