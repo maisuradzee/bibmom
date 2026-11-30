@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-2026-077 deterministic channel-scope classification",
+  "type": "object",
+  "required": [
+    "record_id",
+    "service_id",
+    "classification",
+    "can_count_as_mass_warning_delivery",
+    "can_count_as_human_warning_receipt",
+    "requires_pre_registration",
+    "evidence_status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "record_id": {
+      "const": "NOEMA-2026-077"
+    },
+    "service_id": {
+      "const": "GE_112_SMS_VIDEO_EMERGENCY_CONTACT"
+    },
+    "classification": {
+      "const": "user_initiated_emergency_contact"
+    },
+    "can_count_as_mass_warning_delivery": {
+      "const": false
+    },
+    "can_count_as_human_warning_receipt": {
+      "const": false
+    },
+    "requires_pre_registration": {
+      "const": true
+    },
+    "evidence_status": {
+      "const": "official_source_described"
+    }
+  }
+}

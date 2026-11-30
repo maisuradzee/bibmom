@@ -5901,6 +5901,55 @@
         "The legal crosswalk maps the statutory roles in Articles 31(3) and 32(3); it does not establish that raw NFA laboratory microdata are publicly downloadable or that every NEA record must be released without restrictions.",
         "The 2027 plan status is a pre-deadline snapshot on 2026-11-30. No public submission receipt or approval instrument was located in the checked pages, but the deadline had not elapsed and no non-submission inference is made."
       ]
+    },
+    {
+      "id": "NOEMA-2026-077",
+      "title": "საქართველოს 112-ის SMS/ვიდეოზარის სერვისი — საგანგებო კონტაქტი და ადრეული გაფრთხილების არხის გამიჯვნა",
+      "date": "2026-11-30",
+      "category": "early_warning_accessibility_and_channel_scope",
+      "summary": "საქართველოს 112-ის ოფიციალური გვერდი აღწერს ყრუ და სმენადაქვეითებული პირებისთვის განკუთვნილ უფასო, 24/7 SMS/ვიდეოზარის საგანგებო კონტაქტს, რომლის გამოყენებაც წინასწარ რეგისტრაციას მოითხოვს. 2024 წლის წლიური ანგარიში აღწერს 112 Georgia აპის ფუნქციებსა და ჩამოტვირთვებს. ახალი დახურული კონტრაქტი განასხვავებს მოქალაქის მიერ ინიცირებულ საგანგებო კონტაქტს ხელისუფლების მიერ მოსახლეობისთვის გაფრთხილების გავრცელებისგან და არ ითვლის ჩამოტვირთვებს გაფრთხილების მიღებად ან დამცავ მოქმედებად.",
+      "file": "research/preprints/NOEMA-2026-077-georgia-112-emergency-contact-channel-scope-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "დაკავშირების არხები — SMS და ვიდეო ზარის სერვისი",
+          "authors": [
+            "Public Safety Command Center 112"
+          ],
+          "citation": "Public Safety Command Center 112. Communication Channels page; SMS and video call service. Undated official service description.",
+          "url": "https://112.gov.ge/?page_id=272",
+          "type": "primary-official-service-page",
+          "publication_date": "undated",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Public Safety Command Center 112 — Annual Report 2024",
+          "authors": [
+            "Public Safety Command Center 112"
+          ],
+          "citation": "Public Safety Command Center 112. Annual Report 2024, pp. 1–2; published April 2025.",
+          "url": "https://112.gov.ge/wp-content/uploads/2025/04/Annual-report-2024-2.pdf",
+          "type": "primary-official-annual-report",
+          "publication_date": "2025-04",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "evidence_snapshot": "data/noema-007/georgia-112-emergency-contact-scope-2026-11-30.json",
+        "method": "Primary-source extraction followed by a closed-schema and fail-closed service-role validator.",
+        "reproduction": "python scripts/reproduce_noema007_112_channel_scope.py",
+        "validation": "Synthetic contract tests verify purpose, direction, registration and non-warning-receipt semantics.",
+        "evidence_boundary": "Public service metadata only; no live service telemetry or user-level data."
+      },
+      "limitations": [
+        "The record covers the cited SMS/video emergency-contact service and app functions only; it does not claim that 112 has no other warning-related functions.",
+        "The communication-channel page is undated; the annual report describes the 2024 reporting year.",
+        "No registration counts, response-time logs, delivery telemetry, user research or personal records were accessed.",
+        "App downloads are not unique active users, warning receipts, comprehension or protective-action outcomes.",
+        "No production integration or live emergency-system test was attempted.",
+        "The study has not received independent peer review."
+      ]
     }
   ]
 }

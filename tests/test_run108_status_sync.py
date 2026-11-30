@@ -25,10 +25,12 @@ class Run109StatusSyncTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 66)
+        # Keep the historical Run109 records present without freezing the live catalogue count.
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), len(catalogue["research"]))
         ids = {x["id"] for x in catalogue["research"]}
         self.assertIn("NOEMA-2026-075", ids)
         self.assertIn("NOEMA-2026-076", ids)
+        self.assertIn("NOEMA-2026-077", ids)
         noema005 = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-075")
         aquasignal = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-076")
         self.assertIn("run109_openmp_differential", noema005["methodology"])

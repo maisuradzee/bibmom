@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-077",
+  "snapshot_date": "2026-11-30",
+  "service": {
+    "service_id": "GE_112_SMS_VIDEO_EMERGENCY_CONTACT",
+    "authority": "Public Safety Command Center 112, Ministry of Internal Affairs of Georgia",
+    "name": "SMS and video call service",
+    "purpose": "emergency_contact",
+    "direction": "individual_to_emergency_service",
+    "user_initiated": true,
+    "audience": "deaf_and_hard_of_hearing_people",
+    "mediums": [
+      "sms",
+      "video_call"
+    ],
+    "geographic_scope": "Georgia_nationwide",
+    "availability": "24_7",
+    "free": true,
+    "pre_registration_required": true,
+    "supports_mass_warning": false,
+    "warning_receipt_semantics": "not_applicable",
+    "evidence_status": "official_source_described"
+  },
+  "app": {
+    "name": "112 Georgia",
+    "functions": [
+      "silent_alarm",
+      "chat_with_call_taker",
+      "voice_call",
+      "video_call_for_deaf_and_hard_of_hearing_people"
+    ],
+    "gps_location_sharing": {
+      "conditional_on_gps_activation": true,
+      "initiator_may_share_coordinates_during_conversation": true
+    },
+    "download_metrics": {
+      "report_year": 2024,
+      "downloads_during_report_year": 13907,
+      "cumulative_downloads_lower_bound": 88500,
+      "cumulative_relation": "greater_than",
+      "interpretation": "downloads_are_not_unique_active_users_warning_receipts_comprehension_or_action_outcomes"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "GE_112_COMMUNICATION_CHANNELS",
+      "title": "დაკავშირების არხები — SMS და ვიდეო ზარის სერვისი",
+      "publisher": "Public Safety Command Center 112",
+      "publication_date": "undated",
+      "accessed_at": "2026-11-30",
+      "url": "https://112.gov.ge/?page_id=272",
+      "source_type": "primary_official_service_page",
+      "facts_supported": [
+        "The SMS/video service is intended for deaf and hard-of-hearing people.",
+        "The service is free, nationwide and available 24/7.",
+        "Prior registration is required."
+      ]
+    },
+    {
+      "source_id": "GE_112_ANNUAL_REPORT_2024",
+      "title": "Public Safety Command Center 112 — Annual Report 2024",
+      "publisher": "Public Safety Command Center 112",
+      "publication_date": "2025-04",
+      "accessed_at": "2026-11-30",
+      "url": "https://112.gov.ge/wp-content/uploads/2025/04/Annual-report-2024-2.pdf",
+      "source_type": "primary_official_annual_report",
+      "pages": "1-2",
+      "facts_supported": [
+        "112 receives emergency calls nationwide and routes them to medical emergency, police, and fire/rescue services.",
+        "SMS/video contact is available to deaf and hard-of-hearing people, free nationwide and 24/7.",
+        "The 112 Georgia app lists silent alarm, chat, voice call and video call; video call is limited to deaf and hard-of-hearing people.",
+        "GPS location coordinates may be shared during a conversation when GPS is activated.",
+        "The report records 13,907 app downloads during 2024 and more than 88,500 cumulative downloads since launch."
+      ]
+    }
+  ],
+  "limitations": [
+    "This record describes the specific 112 SMS/video emergency-contact service and app functions in the cited sources; it does not claim that 112 has no other public-warning functions.",
+    "A user-initiated emergency-contact service is not evidence of an authority-to-public mass-warning distribution channel.",
+    "App downloads are not unique active users, warning receipt, comprehension, protective action, or emergency-response outcomes.",
+    "The service page is undated; the annual report describes the 2024 reporting year and does not independently verify current service performance.",
+    "No registration counts, response-time logs, delivery telemetry, user research, or personal records were accessed."
+  ]
+}

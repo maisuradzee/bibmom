@@ -29,10 +29,13 @@ class Run105StatusSyncTests(unittest.TestCase):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
-        self.assertEqual(len(catalogue["research"]), 66)
-        self.assertEqual(catalogue["research"][-1]["id"], "NOEMA-2026-076")
-        self.assertEqual(catalogue["research"][-1]["status"], "preliminary")
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 66)
+        # Historical Run105 counts must not freeze the live catalogue length.
+        by_id = {item["id"]: item for item in catalogue["research"]}
+        self.assertIn("NOEMA-2026-076", by_id)
+        self.assertIn("NOEMA-2026-077", by_id)
+        self.assertEqual(by_id["NOEMA-2026-076"]["status"], "preliminary")
+        self.assertEqual(by_id["NOEMA-2026-077"]["status"], "preliminary")
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), len(catalogue["research"]))
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_infra_readback_and_exact_main_pages_deployment(self):
