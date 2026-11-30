@@ -37,6 +37,21 @@ class Noema007WmoRoadmapTests(unittest.TestCase):
         self.assertFalse(result["georgia_in_analyzed_sample"])
         self.assertIn("does not establish that Georgia has no national EW4All roadmap", " ".join(self.frozen["interpretation_boundary"]))
 
+    def test_country_list_matches_official_wmo_footnote_2_reconciliation(self):
+        verification = self.snapshot["source"]["country_list_verification"]
+        self.assertEqual(verification["status"], "exact_match")
+        self.assertEqual(verification["source_country_count"], 35)
+        self.assertEqual(verification["snapshot_country_count"], 35)
+        self.assertEqual(verification["matched_count"], 35)
+        self.assertEqual(verification["missing"], [])
+        self.assertEqual(verification["extra"], [])
+
+    def test_incomplete_official_country_reconciliation_fails_closed(self):
+        changed = json.loads(json.dumps(self.snapshot))
+        changed["source"]["country_list_verification"]["missing"] = ["Georgia"]
+        with self.assertRaisesRegex(ValueError, "source snapshot schema validation failed"):
+            reproduce(changed)
+
     def test_clear_budget_subset_is_not_treated_as_zero_budget_for_other_roadmaps(self):
         self.assertEqual(self.frozen["results"]["roadmaps_not_in_clear_budget_subset"], 15)
         self.assertIn("not evidence of zero budget", " ".join(self.frozen["interpretation_boundary"]))
