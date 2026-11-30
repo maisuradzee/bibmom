@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/noema-005/memory-working-set-order-protocol-2026-11-30.json"
 SCHEMA = ROOT / "data/noema-005/memory-working-set-order-protocol-2026-11-30.schema.json"
 CASE_IDS = [
-    "naive_serial@1", "long_double_serial@1", "neumaier_serial@1",
-    *[f"naive_openmp_partial@{w}" for w in (1, 2, 4, 8)],
-    *[f"long_double_openmp_partial@{w}" for w in (1, 2, 4, 8)],
-    *[f"neumaier_openmp_state@{w}" for w in (1, 2, 4, 8)],
+    "serial_naive@1", "serial_long_double@1", "serial_neumaier@1",
+    *[f"openmp_naive_partials@{w}" for w in (1, 2, 4, 8)],
+    *[f"openmp_long_double@{w}" for w in (1, 2, 4, 8)],
+    *[f"openmp_neumaier_state@{w}" for w in (1, 2, 4, 8)],
 ]
 OFFSETS = [0, 4, 8, 12, 1]
 DOMAIN = "NOEMA-005-ORDER-v1"
