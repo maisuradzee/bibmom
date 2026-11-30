@@ -1,7 +1,7 @@
 # NOEMA-2026-005 — Geometric memory working-set sweep
 
 - **თარიღი:** 2026-11-30
-- **სტატუსი:** Draft / Preliminary — preregistered, not independently reviewed
+- **სტატუსი:** Draft / Preliminary — hosted result reproduced, not independently reviewed
 
 ## საკვლევი კითხვა
 
@@ -46,14 +46,29 @@ The ratio is nominal working-set bytes divided by reported L3 capacity. It does 
 1. Linux kernel sysfs ABI, CPU cache attributes: https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-devices-system-cpu
 2. OpenMP API Specification 6.0, omp_set_dynamic: https://www.openmp.org/spec-html/6.0/openmpse149.html
 
+## REPRODUCED RESULT
+
+One exact-head GitHub-hosted Linux x86_64 run completed all four working sets and all embedded-report validation. The report is frozen at:
+
+- Compressed result: data/noema-005/memory-working-set-sweep-run114-2026-11-30.json.gz.b64
+- Manifest: data/noema-005/memory-working-set-sweep-run114-manifest-2026-11-30.json
+- Exact tested head: d1db3b753ff62a5d30aebd8de37a13a787f1a5a2
+- Workflow run: https://github.com/maisuradzee/bibmom/actions/runs/46359363565
+- Artifact digest: sha256:f0d49cce21ca60b92559b2fb795ba77c049db989638732306e248e6a93dac401
+- Raw JSON SHA-256: cdebbeb06532cbda27b51d1d810bb71196ed8c9a88a19c48f5e94626b585a1e7
+
+The runner identified one 32 MiB level-3 Unified cache shared by CPUs 0–3. The nominal working-set ratios were 0.75, 3, 12 and 24. Serial/OpenMP naive reductions were incorrect in 0/5 and 0/20 runs; long-double and Neumaier were correct in 5/5 and 20/20 runs. Effective input throughput for the correct methods was broadly similar across the four sizes in this single hosted run. Eight requested OpenMP workers were observed, while the CPU set was 0–3; the cgroup CPU quota value was unavailable.
+
+This is a REPRODUCED RESULT for one hosted environment and one synthetic cancellation fixture only. It does not prove cache residency, cache misses, DRAM traffic, DRAM bandwidth, NUMA behavior or general application performance. The first hosted execution validated its reports but failed to upload the artifact because the action input did not expand a shell variable; the upload path was corrected and the subsequent run preserved the artifact.
+
 ## შემოწმების სტატუსი
 
 - Protocol and result schemas: implemented.
 - Exact-head sweep runner and embedded-report validator: implemented.
 - Mutation tests and sysfs cache-topology tests: implemented.
-- First hosted execution: all four reports generated and the embedded-report validator passed; artifact upload failed because the action input used an unexpanded shell variable. No report artifact was preserved from that run.
-- The artifact path has been corrected to use the runner context; a new exact-head run is pending.
-- No performance outcome, cache-residency claim or DRAM-bandwidth claim is published.
+- First hosted execution: all four reports generated and the embedded-report validator passed; artifact upload failed because the action input used an unexpanded shell variable.
+- Second exact-head execution: all four reports and embedded validations passed; artifact upload succeeded. The result is frozen in the repository as base64-encoded gzip and is reproduced by a dedicated Quality CI test.
+- No cache-residency, cache-miss, DRAM-bandwidth or general performance claim is made.
 
 ## შემდეგი ნაბიჯები
 
