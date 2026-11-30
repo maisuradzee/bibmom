@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-065",
+  "snapshot_date": "2026-11-30",
+  "status": "documentary_snapshot_only",
+  "project": {
+    "portal_record_id": "c8b42fe7-7634-40d5-b428-aa58e2340f53",
+    "applicant": "United Water Supply Company of Georgia LLC",
+    "activity": "Construction and operation of a sewerage system and wastewater treatment plant",
+    "locations": [
+      "Bakuriani",
+      "Didi Mitarbi"
+    ],
+    "municipality": "Borjomi Municipality"
+  },
+  "notice": {
+    "source_url": "https://nea.gov.ge/GE/GZSH/7188",
+    "notice_start_date": "2026-11-19",
+    "notice_start_date_label": "დაწყების თარიღი",
+    "notice_publication_date": null,
+    "hearing_date": "2026-12-29",
+    "hearing_time_local": "14:00",
+    "venue": "Bakuriani cinema building, Borjomi Municipality",
+    "written_comment_deadline": "2027-01-20",
+    "written_comment_deadline_inclusive": true,
+    "submission_email": "eia@mepa.gov.ge",
+    "submission_address": "National Environmental Agency, 150 David Aghmashenebeli Avenue, Tbilisi, Georgia",
+    "portal_project_url": "https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53",
+    "portal_record_retrieval": "not_retrieved_by_this_run"
+  },
+  "legal_timing": {
+    "source_url": "https://matsne.gov.ge/ka/document/view/3691981",
+    "consolidated_version_date": "2026-06-24",
+    "article_3_day_definition": "working_day",
+    "article_12_4_public_comment_window_working_days": 40,
+    "article_12_5_hearing_window_working_days_min": 25,
+    "article_12_5_hearing_window_working_days_max": 30,
+    "article_12_5_minimum_hearing_notice_working_days": 20,
+    "article_12_6_notice_requirements": [
+      "matter and short description",
+      "hearing format, date, time, place and procedure",
+      "website where the notice, EIA report and other important information are available",
+      "information on obtaining printed copies"
+    ],
+    "article_10_3_review_requirements": [
+      "activity and site description with GIS coordinates and shapefile",
+      "existing environmental conditions",
+      "alternatives",
+      "direct and indirect effects on health, safety, biodiversity, water, air, soil, climate and landscape",
+      "mitigation and monitoring",
+      "accident and natural-disaster vulnerability",
+      "public scoping comments and their assessment",
+      "research methods and information sources",
+      "non-technical summary"
+    ],
+    "article_13_decision_requirements": [
+      "mandatory construction, operation and post-operation conditions",
+      "subsequent analysis purpose, scope and periodicity",
+      "reasoned account of public comments and expert conclusions"
+    ]
+  },
+  "verification": {
+    "portal_publication_date": null,
+    "hearing_notice_publication_timestamp": null,
+    "official_working_day_calendar_source": null,
+    "eia_report_retrieved": false,
+    "eia_report_sha256": null,
+    "timeline_assessment": "not_verifiable",
+    "legal_compliance_claim": false,
+    "reason": "The NEA page's 'დაწყების თარიღი' is recorded as a procedure start date, not assumed to be the environmental portal registration/publication date. The exact portal publication timestamp, hearing-notice publication timestamp and an authoritative Georgian working-day calendar were not obtained."
+  },
+  "review_matrix": [
+    {
+      "id": "scope_and_alternatives",
+      "topic": "Project boundary, alternatives and GIS",
+      "status": "not_reviewed",
+      "questions": [
+        "Are Bakuriani and Didi Mitarbi components clearly separated and mapped?",
+        "Are route, site, technology and no-project alternatives assessed?",
+        "Are GIS coordinates and required shapefiles supplied?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "design_basis",
+      "topic": "Flow, load and population-equivalent design basis",
+      "status": "not_reviewed",
+      "questions": [
+        "Are average, peak-day and peak-hour flows stated?",
+        "Are seasonal occupancy and population-equivalent assumptions traceable?",
+        "Are infiltration and inflow assumptions justified?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "collection_network",
+      "topic": "Collection coverage and network operation",
+      "status": "not_reviewed",
+      "questions": [
+        "Are served and unserved areas mapped?",
+        "Are pumping stations, overflow and bypass pathways identified?",
+        "Are construction and commissioning boundaries distinguished?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "treatment_process",
+      "topic": "Treatment process and cold-weather resilience",
+      "status": "not_reviewed",
+      "questions": [
+        "Is the treatment train and redundancy described?",
+        "Are low-temperature performance and nitrification assumptions supported by local data?",
+        "Are power backup and maintenance arrangements described?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "receiving_water",
+      "topic": "Receiving-water baseline and discharge",
+      "status": "not_reviewed",
+      "questions": [
+        "Is the receiving-water body and discharge point explicit?",
+        "Are upstream/downstream baseline measurements and low-flow assumptions provided?",
+        "Are applicable Georgian discharge requirements identified by source and effective date?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "effluent_monitoring",
+      "topic": "Effluent limits, monitoring and public reporting",
+      "status": "not_reviewed",
+      "questions": [
+        "Are parameters, sampling points, frequency, laboratory methods and QA/QC specified?",
+        "Are exceedance notification and corrective-action procedures defined?",
+        "Are monitoring records intended for public reporting?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "sludge_residuals",
+      "topic": "Sludge, screenings and residuals",
+      "status": "not_reviewed",
+      "questions": [
+        "Are quantities and composition estimated?",
+        "Are stabilisation, dewatering, transport and authorised final routes identified?",
+        "Are emergency storage and off-specification routes described?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "overflows_and_stormwater",
+      "topic": "Leaks, overflows, stormwater and bypass",
+      "status": "not_reviewed",
+      "questions": [
+        "Are sanitary and stormwater flows separated or their interaction modelled?",
+        "Are rainfall, snowmelt, infiltration, power loss and equipment failure scenarios addressed?",
+        "Are overflow events logged and reported?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "construction_and_community",
+      "topic": "Construction, worker and community risks",
+      "status": "not_reviewed",
+      "questions": [
+        "Are sediment, erosion, noise, traffic, odour and worker hazards assessed?",
+        "Are sensitive receptors and emergency response arrangements mapped?",
+        "Are construction-stage mitigation and supervision measurable?"
+      ],
+      "evidence_ref": null
+    },
+    {
+      "id": "public_participation",
+      "topic": "Public participation and response-to-comments",
+      "status": "not_reviewed",
+      "questions": [
+        "Is the full EIA report and non-technical summary available?",
+        "Are oral and written comments recorded and answered with reasons?",
+        "Will the final decision and participation outcome be published?"
+      ],
+      "evidence_ref": null
+    }
+  ],
+  "technical_reference": {
+    "title": "World Bank Group / IFC Environmental, Health, and Safety Guidelines for Water and Sanitation",
+    "publication_date": "2007-12-10",
+    "url": "https://www.ifc.org/content/dam/ifc/doc/2000/2007-water-and-sanitation-ehs-guidelines-en.pdf",
+    "use": "Good International Industry Practice context for sewerage collection, leaks and overflows, wastewater treatment, sludge, worker safety and monitoring; not a substitute for Georgian law or site-specific expert judgement."
+  },
+  "limitations": [
+    "The current EIA report, non-technical summary, maps and annexes were not retrieved or reviewed.",
+    "The EI portal link could not be retrieved by this run's web reader; this is not evidence that the portal is inaccessible to the public.",
+    "The NEA procedure start date is not treated as the legal portal publication date.",
+    "The working-day definition in the Environmental Assessment Code means calendar-day arithmetic must not be substituted for statutory timing.",
+    "No official working-day/holiday calendar or exact publication timestamps were obtained; no legal deadline compliance conclusion is made.",
+    "No local flow, load, receiving-water, effluent, sludge or health-outcome measurements were obtained.",
+    "IFC EHS guidance is technical context, not Georgian law and not a finding about this project."
+  ]
+}
