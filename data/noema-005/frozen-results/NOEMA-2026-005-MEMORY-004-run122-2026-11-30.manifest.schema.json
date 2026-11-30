@@ -31,7 +31,8 @@
     "raw_filename",
     "workflow_artifact_url",
     "workflow_artifact_zip_sha256",
-    "workflow_artifact_size_bytes"
+    "workflow_artifact_size_bytes",
+    "counterbalanced_schedule_sha256"
   ],
   "properties": {
     "schema_version": {
@@ -427,6 +428,9 @@
     },
     "workflow_artifact_size_bytes": {
       "const": 21056
+    },
+    "counterbalanced_schedule_sha256": {
+      "const": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac"
     }
   }
 }
