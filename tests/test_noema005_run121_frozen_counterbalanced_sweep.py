@@ -18,9 +18,14 @@ class Noema005Run121FrozenCounterbalancedSweepTests(unittest.TestCase):
             self.assertEqual(cases[("serial_naive", 1)]["correct_runs"], 0)
             self.assertEqual(cases[("serial_long_double", 1)]["correct_runs"], 5)
             self.assertEqual(cases[("serial_neumaier", 1)]["correct_runs"], 5)
-            self.assertEqual(cases[("openmp_naive_partials", 4)]["correct_runs"], 0)
-            self.assertEqual(cases[("openmp_long_double", 4)]["correct_runs"], 20)
-            self.assertEqual(cases[("openmp_neumaier_state", 4)]["correct_runs"], 20)
+            self.assertEqual(cases[("openmp_naive_partials", 4)]["correct_runs"], 5)
+            self.assertEqual(cases[("openmp_long_double", 4)]["correct_runs"], 5)
+            self.assertEqual(cases[("openmp_neumaier_state", 4)]["correct_runs"], 5)
+            for method, expected_correct in (("openmp_naive_partials", 0), ("openmp_long_double", 20), ("openmp_neumaier_state", 20)):
+                total_correct = sum(cases[(method, workers)]["correct_runs"] for workers in (1, 2, 4, 8))
+                total_runs = sum(cases[(method, workers)]["runs"] for workers in (1, 2, 4, 8))
+                self.assertEqual(total_correct, expected_correct)
+                self.assertEqual(total_runs, 20)
 
     def test_worker_clock_and_visible_capacity_are_reported_without_raw_ids(self):
         report, _ = load_frozen_report()
