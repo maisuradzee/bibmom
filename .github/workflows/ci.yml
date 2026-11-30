@@ -47,6 +47,8 @@ jobs:
           test -f requirements-site.txt
           test -f requirements-test.txt
           test -f data/research.json
+          test -f docs/run-audits/2026-11-30-run-117.md
+          test -f tests/test_run117_status_sync.py
           test -f data/infra-001/run110-governance-readback-2026-11-30.json
           test -f data/infra-001/run110-governance-readback-2026-11-30.schema.json
           test -f docs/run-audits/2026-11-30-run-110.md
@@ -671,6 +673,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_aquasignal_well_registry_privacy.py' -v
       - name: Validate Run109 status synchronization
         run: python -m unittest discover -s tests -p 'test_run108_status_sync.py' -v
+      - name: Validate Run117 status synchronization
+        run: python -m unittest discover -s tests -p 'test_run117_status_sync.py' -v
       - name: Validate AquaSignal statutory authority scope and data-access boundary
         run: python -m unittest discover -s tests -p 'test_aquasignal_authority_scope.py' -v
       - name: Reproduce NOEMA-005 Run112 hosted memory/cache context
