@@ -83,10 +83,55 @@ class WarningAccessibilityAssessmentTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(WarningAccessibilityValidationError, message):
                 validate_warning_accessibility_record(record)
 
-    def test_duplicate_channel_language_format_cells_are_rejected(self):
+    def test_duplicate_channel_language_format_presence_context_cells_are_rejected(self):
         record = copy.deepcopy(self.record)
         record["cells"].append(copy.deepcopy(record["cells"][0]))
-        with self.assertRaisesRegex(WarningAccessibilityValidationError, "duplicate channel-language-format"):
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "duplicate channel-language-format-presence-context"):
+            validate_warning_accessibility_record(record)
+
+    def test_same_channel_language_format_can_be_assessed_in_distinct_presence_contexts(self):
+        record = copy.deepcopy(self.record)
+        cell = copy.deepcopy(record["cells"][0])
+        cell["presence_context"] = "temporary_presence"
+        cell["presence_context_source_ref"] = "SYNTH-PRES-009"
+        record["cells"].append(cell)
+        validate_warning_accessibility_record(record)
+        self.assertFalse(compute_warning_accessibility_metrics(record)["pooled_across_cells"])
+
+    def test_presence_context_is_aggregate_and_source_attributed(self):
+        result = compute_warning_accessibility_metrics(self.record)
+        contexts = {cell["presence_context"] for cell in result["cell_metrics"]}
+        self.assertTrue({"usual_resident_presence", "movement_constraint_accessibility", "temporary_presence", "transit_or_service_hub_presence"}.issubset(contexts))
+        self.assertTrue(all(cell["presence_context_basis"] == "synthetic" for cell in result["cell_metrics"]))
+        self.assertTrue(all(cell["presence_context_source_ref"].startswith("SYNTH-") for cell in result["cell_metrics"]))
+
+    def test_synthetic_presence_context_cannot_claim_observed_source(self):
+        record = copy.deepcopy(self.record)
+        record["cells"][0]["presence_context_basis"] = "official_aggregate"
+        record["cells"][0]["presence_context_source_ref"] = "SRC-NEA-001"
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "synthetic fixture presence context"):
+            validate_warning_accessibility_record(record)
+
+    def test_observed_presence_context_cannot_use_synthetic_source(self):
+        record = copy.deepcopy(self.record)
+        record["record_type"] = "observed_aggregate"
+        record["privacy"]["data_controller_approved"] = True
+        record["privacy"]["privacy_reviewer_approved"] = True
+        record["privacy"]["approval_date_utc"] = "2026-11-30T08:00:00Z"
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "observed aggregate presence context"):
+            validate_warning_accessibility_record(record)
+
+    def test_device_ids_and_raw_device_logs_are_rejected(self):
+        for field in ("device_ids_included", "raw_device_logs_included"):
+            record = copy.deepcopy(self.record)
+            record["privacy"][field] = True
+            with self.subTest(field=field), self.assertRaisesRegex(WarningAccessibilityValidationError, "must be false"):
+                validate_warning_accessibility_record(record)
+
+    def test_personal_mobility_status_field_is_rejected(self):
+        record = copy.deepcopy(self.record)
+        record["cells"][0]["mobility_status"] = "displaced"
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "unapproved"):
             validate_warning_accessibility_record(record)
 
     def test_observed_aggregates_require_real_privacy_approvals(self):
