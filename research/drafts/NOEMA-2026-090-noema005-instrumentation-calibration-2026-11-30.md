@@ -75,7 +75,7 @@ The exact C source and a privacy-redacted public capture runner are preserved un
 
 This command verifies the compressed and raw hashes, the exact C/runner source hashes, validates the closed JSON Schema and recomputes all four summary rows from the 48 raw pairs. It reproduces the frozen analysis; it does not re-run the benchmark.
 
-To execute a new local capture, compile the preserved C source twice with the flags recorded in the result (INSTRUMENTED=0 and INSTRUMENTED=1), place the binaries at the paths expected by the frozen capture runner, and run that runner. A new capture must receive a new experiment ID, source hashes and frozen artifact; it must not overwrite this result.
+The frozen capture runner is preserved as provenance for this one container capture; its environment metadata is intentionally specific to this run and it is not a general-purpose cross-host runner. For a new local capture, create a new runner that collects the current environment without publishing CPU identifiers, compile the preserved C source twice with the recorded flags (INSTRUMENTED=0 and INSTRUMENTED=1), and issue a new experiment ID, source hashes and frozen artifact. Never overwrite this result.
 
 ## Next steps
 
