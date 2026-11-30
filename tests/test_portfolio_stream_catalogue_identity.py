@@ -49,6 +49,10 @@ class PortfolioStreamCatalogueIdentityTests(unittest.TestCase):
         self.assertEqual(record["status"], "preliminary")
         self.assertFalse(record["methodology"]["country_xlsx_retrieved"])
         self.assertEqual(record["methodology"]["environmental_cleaning_source_coverage"]["represented_global_population_pct"], 40)
+        coverage = record["methodology"]["environmental_cleaning_source_coverage"]
+        self.assertEqual(coverage["sdg_regions_with_regional_estimates"], 2)
+        self.assertEqual(coverage["sdg_regions_with_any_country_data"], 7)
+        self.assertEqual(sum(row["countries"] for row in coverage["regional_coverage_by_sdg_region"]), 54)
         self.assertEqual(record["methodology"]["global_2025_basic_service_pct"]["sanitation"], 40)
         self.assertEqual(record["methodology"]["global_2025_basic_service_pct"]["environmental_cleaning"], 59)
 
