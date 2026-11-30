@@ -2340,7 +2340,10 @@
           "title": "OpenMP API Specification 5.2 — OMP_WAIT_POLICY",
           "url": "https://www.openmp.org/spec-html/5.2/openmpsu285.html",
           "accessed_at": "2026-11-30",
-          "use": "Defines ACTIVE/PASSIVE waiting as a hint with implementation-defined behavior."
+          "publisher": "OpenMP Architecture Review Board",
+          "publication_date": "undated",
+          "type": "official_technical_specification",
+          "note": "Defines OMP_WAIT_POLICY ACTIVE/PASSIVE as a runtime waiting hint with implementation-defined behavior; the variable does not guarantee that a runtime honors the requested policy."
         },
         {
           "title": "Linux man-pages clock_gettime(2)",
