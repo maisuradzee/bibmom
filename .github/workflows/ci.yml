@@ -54,6 +54,8 @@ jobs:
           test -f tests/test_run135_status_sync.py
           test -f research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md
           test -f docs/run-audits/2026-11-30-run-135.md
+          test -f docs/run-audits/2026-11-30-run-136.md
+          test -f tests/test_run136_status_sync.py
           test -f docs/run-audits/2026-11-30-run-132.md
           test -f data/noema-007/wmo-roadmaps-2026-source-snapshot.json
           test -f data/noema-007/wmo-roadmaps-2026-source-snapshot.schema.json
