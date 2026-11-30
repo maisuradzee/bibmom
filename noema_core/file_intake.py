@@ -695,7 +695,7 @@ def _append_finding(
         })
 
 
-_HTTPS_URL_RE = re.compile(r"https://[^\s<>'""`]+", re.IGNORECASE)
+_HTTPS_URL_RE = re.compile(r"""https://[^\s<>"\']+""", re.IGNORECASE)
 _URL_TRAILING_PUNCTUATION = ".,;:!?)]}>"
 
 
