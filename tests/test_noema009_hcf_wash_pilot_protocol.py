@@ -41,6 +41,12 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
         self.assertFalse(impact["patient_level_data_collected"])
         self.assertFalse(impact["healthcare_associated_infection_rates_collected"])
 
+    def test_intervention_and_implementation_strategy_are_separate(self):
+        design = self.protocol["design"]
+        self.assertNotEqual(design["intervention"], design["implementation_strategy"])
+        self.assertIn("facilitation", design["implementation_strategy"])
+        self.assertIn("adaptations", design["fidelity_and_adaptation"])
+
     def test_five_primary_domains_remain_separate(self):
         domains = self.protocol["domains"]["primary"]
         self.assertEqual(
