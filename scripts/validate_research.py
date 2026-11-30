@@ -69,7 +69,8 @@ def validate_index(root: Path = ROOT) -> int:
     if schema_errors:
         first = schema_errors[0]
         location = ".".join(str(part) for part in first.absolute_path) or "<root>"
-        raise ValueError(f"research.json: JSON Schema validation failed at {location}: {first.message}")
+        prefix = "public status validation failed" if location.endswith(".status") else "JSON Schema validation failed"
+        raise ValueError(f"research.json: {prefix} at {location}: {first.message}")
     if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         raise ValueError("research.schema.json: unsupported JSON Schema dialect")
     if schema.get("properties", {}).get("schema_version", {}).get("const") != 2:
