@@ -94,15 +94,15 @@ jobs:
         env:
           NOEMA_TESTED_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          python scripts/run_noema005_memory_working_set_counterbalanced_sweep.py \\
-            --tested-head-sha "$NOEMA_TESTED_HEAD_SHA" \\
+          python scripts/run_noema005_memory_working_set_counterbalanced_sweep.py \
+            --tested-head-sha "$NOEMA_TESTED_HEAD_SHA" \
             --output "$RUNNER_TEMP/noema005-counterbalanced-working-set-sweep.json"
       - name: Validate exact-head counterbalanced sweep and embedded reports
         run: |
-          python scripts/validate_noema005_memory_working_set_counterbalanced_sweep.py \\
-            --protocol data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json \\
-            --protocol-schema data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json \\
-            --result-schema data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json \\
+          python scripts/validate_noema005_memory_working_set_counterbalanced_sweep.py \
+            --protocol data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json \
+            --protocol-schema data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json \
+            --result-schema data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json \
             --report "$RUNNER_TEMP/noema005-counterbalanced-working-set-sweep.json"
       - uses: actions/upload-artifact@v4
         with:
