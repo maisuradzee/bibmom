@@ -9,7 +9,7 @@ def median(values:list[float])->float:
     ordered=sorted(values);mid=len(ordered)//2
     return ordered[mid] if len(ordered)%2 else (ordered[mid-1]+ordered[mid])/2.0
 def validate_report(report:dict[str,Any])->None:
-    if report.get("study_id")!="NOEMA-2026-005" or report.get("experiment_id")!="NOEMA-2026-005-MEMORY-001": raise ValueError("unexpected study or experiment ID")
+    if report.get("study_id")!="NOEMA-2026-005" or report.get("experiment_id") not in ("NOEMA-2026-005-MEMORY-001","NOEMA-2026-005-MEMORY-003"): raise ValueError("unexpected study or experiment ID")
     if report.get("status")!="synthetic_memory_backed_reduction": raise ValueError("unexpected report status")
     source=report.get("input",{});repeat=source.get("repeat_count")
     if type(repeat)is not int or repeat<8 or repeat%8: raise ValueError("repeat_count must be a positive multiple of 8")
@@ -23,6 +23,7 @@ def validate_report(report:dict[str,Any])->None:
     cases=report.get("cases")
     if not isinstance(cases,list) or len(cases)!=15 or report.get("cases_expected")!=15: raise ValueError("case matrix must contain 15 entries")
     indexed={}
+    reproduced_medians={}
     for item in cases:
         key=(item.get("method"),item.get("requested_workers"))
         if key in indexed or key[0] not in METHODS: raise ValueError("unknown or duplicate case")
@@ -38,6 +39,7 @@ def validate_report(report:dict[str,Any])->None:
         if not isinstance(wall,list) or not isinstance(cpu,list) or len(wall)!=reps or len(cpu)!=reps: raise ValueError("raw timing samples incomplete")
         if any(not isinstance(x,(int,float)) or not math.isfinite(x) or x<=0 for x in wall+cpu): raise ValueError("timing samples must be finite and positive")
         mw,mc=median(wall),median(cpu)
+        reproduced_medians[key]=mw
         if not math.isclose(item.get("median_wall_ns",0),mw,rel_tol=0,abs_tol=1): raise ValueError("wall median does not reproduce")
         if not math.isclose(item.get("median_process_cpu_ns",0),mc,rel_tol=0,abs_tol=1): raise ValueError("CPU median does not reproduce")
         if not math.isclose(item.get("effective_read_gb_s",0),size/mw,rel_tol=1e-6): raise ValueError("effective throughput does not reproduce")
@@ -48,8 +50,9 @@ def validate_report(report:dict[str,Any])->None:
         for m,b in (("openmp_naive_partials","serial_naive"),("openmp_long_double","serial_long_double"),("openmp_neumaier_state","serial_neumaier")):
             case=indexed.get((m,w))
             if case is None: raise ValueError("missing OpenMP case")
-            expected=indexed[(b,1)]["median_wall_ns"]/case["median_wall_ns"]
-            if not math.isclose(case.get("speedup_vs_matching_serial",0),expected,rel_tol=1e-6): raise ValueError("speedup does not reproduce")
+            expected=reproduced_medians[(b,1)]/reproduced_medians[(m,w)]
+            if not math.isclose(case.get("speedup_vs_matching_serial",0),expected,rel_tol=1e-6):
+                raise ValueError(f"speedup does not reproduce from raw samples for {m}@{w}: reported={case.get('speedup_vs_matching_serial')} expected={expected}")
     provenance=report.get("provenance",{})
     head=provenance.get("tested_head_sha")
     if not isinstance(head,str) or len(head)!=40 or any(ch not in "0123456789abcdef" for ch in head): raise ValueError("exact tested head SHA provenance missing")

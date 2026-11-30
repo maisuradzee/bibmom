@@ -50,9 +50,10 @@ class Run116StatusSyncTests(unittest.TestCase):
         self.assertEqual(plan["publication_status"],"not_verified")
         self.assertEqual(plan["implementation_status"],"not_verified")
 
-    def test_noema005_scheduler_is_not_misrepresented_as_executed(self):
-        self.assertEqual(self.order["implementation_status"]["native_c_runner_integration"],"not_yet_implemented")
-        self.assertEqual(self.order["implementation_status"]["benchmark_execution"],"not_executed")
+    def test_noema005_scheduler_is_integrated_but_not_performance_benchmarked(self):
+        implementation=self.order["implementation_status"]
+        self.assertEqual(implementation["native_c_runner_integration"],"implemented_and_smoke_tested")
+        self.assertEqual(implementation["benchmark_execution"],"native_smoke_test_only")
         self.assertFalse(self.order["interpretation"]["causal_or_performance_claim_permitted"])
 
     def test_wash_fit_evidence_boundary_is_preserved(self):

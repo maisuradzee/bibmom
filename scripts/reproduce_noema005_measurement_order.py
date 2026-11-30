@@ -70,6 +70,38 @@ def _schedule_digest(schedule: dict[str, Any]) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def schedule_sha256(schedule: dict[str, Any]) -> str:
+    """Return the canonical digest used to pin the complete measured schedule."""
+    return _schedule_digest(schedule)
+
+
+def validate_report_order(report: dict[str, Any], schedule: dict[str, Any], expected_sha256: str) -> None:
+    """Require the native report to emit the exact frozen warm-up and round order."""
+    metadata = report.get("measurement_order")
+    if not isinstance(metadata, dict):
+        raise ValueError("native report is missing measurement_order metadata")
+    expected_rounds = [
+        {"round": item["round"], "offset": item["offset"], "order": item["order"]}
+        for item in schedule["rounds"]
+    ]
+    expected = {
+        "mode": "counterbalanced",
+        "warmup_order": "reverse_base_order",
+        "warmup_case_ids": list(reversed(schedule["base_order"])),
+        "base_order": schedule["base_order"],
+        "round_offsets": schedule["round_offsets"],
+        "rounds": expected_rounds,
+        "schedule_sha256": expected_sha256,
+    }
+    if metadata != expected:
+        raise ValueError("native measurement-order trace differs from the frozen schedule")
+    if expected_sha256 != _schedule_digest(schedule):
+        raise ValueError("expected schedule SHA-256 does not match generated schedule")
+    for round_item in metadata["rounds"]:
+        if len(round_item["order"]) != len(CASE_IDS) or set(round_item["order"]) != set(CASE_IDS):
+            raise ValueError("native round does not contain every case exactly once")
+
+
 def reproduce(data_path: Path = DATA, schema_path: Path = SCHEMA) -> dict[str, Any]:
     protocol = json.loads(data_path.read_text(encoding="utf-8"))
     schema = json.loads(schema_path.read_text(encoding="utf-8"))

@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maisuradzee.github.io/bibmom/data/noema-005/memory-working-set-order-smoke-2026-11-30.schema.json",
+  "title": "NOEMA-005 counterbalanced native smoke result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "evidence_status",
+    "status",
+    "scope",
+    "execution",
+    "input",
+    "schedule",
+    "correctness",
+    "observed_workers",
+    "provenance",
+    "interpretation",
+    "limits",
+    "reproduction",
+    "performance_claim"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-003"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED RESULT"
+    },
+    "status": {
+      "const": "smoke_test_passed_not_performance_benchmark"
+    },
+    "scope": {
+      "const": "native_C_OpenMP_order_and_correctness_smoke_only"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_run_id",
+        "artifact_id",
+        "artifact_zip_sha256",
+        "report_sha256",
+        "tested_head_sha",
+        "github_sha",
+        "captured_at_utc",
+        "runner",
+        "machine",
+        "platform",
+        "cpu_count",
+        "cpuset",
+        "compiler",
+        "openmp_version",
+        "double_mant_dig",
+        "long_double_mant_dig"
+      ],
+      "properties": {
+        "workflow_run_id": {
+          "type": "integer"
+        },
+        "artifact_id": {
+          "type": "integer"
+        },
+        "artifact_zip_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tested_head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "github_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "captured_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runner": {
+          "const": "GitHub-hosted Actions"
+        },
+        "machine": {
+          "const": "x86_64"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "cpu_count": {
+          "const": 4
+        },
+        "cpuset": {
+          "const": "0-3"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "openmp_version": {
+          "type": "integer"
+        },
+        "double_mant_dig": {
+          "const": 53
+        },
+        "long_double_mant_dig": {
+          "type": "integer"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repeat_count",
+        "elements",
+        "bytes",
+        "pattern",
+        "exact_sum"
+      ],
+      "properties": {
+        "repeat_count": {
+          "const": 64
+        },
+        "elements": {
+          "const": 192
+        },
+        "bytes": {
+          "const": 1536
+        },
+        "pattern": {
+          "const": [
+            "2^53",
+            "1",
+            "-2^53"
+          ]
+        },
+        "exact_sum": {
+          "const": 64
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_count",
+        "warmup_count",
+        "rounds",
+        "measured_runs",
+        "round_offsets",
+        "sha256",
+        "positions_per_case",
+        "every_case_once_per_round",
+        "warmup_order"
+      ],
+      "properties": {
+        "case_count": {
+          "const": 15
+        },
+        "warmup_count": {
+          "const": 15
+        },
+        "rounds": {
+          "const": 5
+        },
+        "measured_runs": {
+          "const": 75
+        },
+        "round_offsets": {
+          "const": [
+            0,
+            4,
+            8,
+            12,
+            1
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "positions_per_case": {
+          "const": 5
+        },
+        "every_case_once_per_round": {
+          "const": true
+        },
+        "warmup_order": {
+          "const": "reverse_base_order"
+        }
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serial_naive",
+        "serial_long_double",
+        "serial_neumaier",
+        "openmp_naive_partials",
+        "openmp_long_double",
+        "openmp_neumaier_state"
+      ],
+      "properties": {
+        "serial_naive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "serial_long_double": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "serial_neumaier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "openmp_naive_partials": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "openmp_long_double": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "openmp_neumaier_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "observed_workers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "properties": {
+        "1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "const": 1
+            },
+            "max": {
+              "const": 1
+            }
+          }
+        },
+        "2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "const": 2
+            },
+            "max": {
+              "const": 2
+            }
+          }
+        },
+        "4": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "const": 4
+            },
+            "max": {
+              "const": 4
+            }
+          }
+        },
+        "8": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "const": 8
+            },
+            "max": {
+              "const": 8
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_sha256",
+        "algorithm_source_sha256",
+        "runner_sha256",
+        "order_protocol_sha256",
+        "order_schedule_sha256"
+      ],
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "algorithm_source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "runner_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "order_protocol_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "order_schedule_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FACT",
+        "REPRODUCED RESULT",
+        "INFERENCE",
+        "HYPOTHESIS",
+        "UNTESTED IDEA"
+      ],
+      "properties": {
+        "FACT": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "REPRODUCED RESULT": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "INFERENCE": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "HYPOTHESIS": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "UNTESTED IDEA": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "reproduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "validator"
+      ],
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "validator": {
+          "type": "string"
+        }
+      }
+    },
+    "performance_claim": {
+      "const": false
+    }
+  }
+}
