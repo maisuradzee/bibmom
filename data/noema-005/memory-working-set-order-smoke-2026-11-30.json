@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-MEMORY-003",
+  "evidence_status": "REPRODUCED RESULT",
+  "status": "smoke_test_passed_not_performance_benchmark",
+  "scope": "native_C_OpenMP_order_and_correctness_smoke_only",
+  "execution": {
+    "workflow_run_id": 46374917882,
+    "artifact_id": 15355329812,
+    "artifact_zip_sha256": "c18871b205b93d353612dfc0b7077e559b0aa7c8d8e8073e793ba1223cec8c6d",
+    "report_sha256": "e696830084049fb3dda88c8300d6feba91a0583e6daeefbc738bac6fd39a0de4",
+    "tested_head_sha": "976b967e1479676b5f59acb1a267efac2e534805",
+    "github_sha": "e0a95aaf5c8d84d5281a1869e2c35edc45c892c8",
+    "captured_at_utc": "2026-11-30T07:35:56.270235+00:00",
+    "runner": "GitHub-hosted Actions",
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "cpuset": "0-3",
+    "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "openmp_version": 201511,
+    "double_mant_dig": 53,
+    "long_double_mant_dig": 64
+  },
+  "input": {
+    "repeat_count": 64,
+    "elements": 192,
+    "bytes": 1536,
+    "pattern": [
+      "2^53",
+      "1",
+      "-2^53"
+    ],
+    "exact_sum": 64
+  },
+  "schedule": {
+    "case_count": 15,
+    "warmup_count": 15,
+    "rounds": 5,
+    "measured_runs": 75,
+    "round_offsets": [
+      0,
+      4,
+      8,
+      12,
+      1
+    ],
+    "sha256": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac",
+    "positions_per_case": 5,
+    "every_case_once_per_round": true,
+    "warmup_order": "reverse_base_order"
+  },
+  "correctness": {
+    "serial_naive": {
+      "correct": 0,
+      "total": 5
+    },
+    "serial_long_double": {
+      "correct": 5,
+      "total": 5
+    },
+    "serial_neumaier": {
+      "correct": 5,
+      "total": 5
+    },
+    "openmp_naive_partials": {
+      "correct": 0,
+      "total": 20
+    },
+    "openmp_long_double": {
+      "correct": 20,
+      "total": 20
+    },
+    "openmp_neumaier_state": {
+      "correct": 20,
+      "total": 20
+    }
+  },
+  "observed_workers": {
+    "1": {
+      "min": 1,
+      "max": 1
+    },
+    "2": {
+      "min": 2,
+      "max": 2
+    },
+    "4": {
+      "min": 4,
+      "max": 4
+    },
+    "8": {
+      "min": 8,
+      "max": 8
+    }
+  },
+  "provenance": {
+    "source_sha256": "0559e4bc7ea6846bb3ee1616fe7537a7b12d3d69ccd2ac1aa9cab72a7880a1cd",
+    "algorithm_source_sha256": "dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac",
+    "runner_sha256": "6ebdb51bb2aa38b9bd6d9d1523c18ba3dcbc625b60f89bee59deb56b63b4ae12",
+    "order_protocol_sha256": "c3a48349ba385190d0ccdaa878c31db3578829c8df0f596511dd95f140a48c34",
+    "order_schedule_sha256": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac"
+  },
+  "interpretation": {
+    "FACT": [
+      "The smoke run used a GitHub-hosted Linux x86_64 Actions runner with four available logical CPUs and cpuset 0-3.",
+      "The native runner executed 15 cases, one reverse-order warm-up per case, and five rounds with 15 measured cases in each round.",
+      "Observed OpenMP team sizes were exactly 1, 2, 4 and 8 for the requested worker counts."
+    ],
+    "REPRODUCED RESULT": [
+      "The native report emitted the exact frozen schedule digest and passed validation of its warm-up and five-round order trace.",
+      "On the 64-triplet cancellation fixture, serial long double and Neumaier passed 5/5 runs each; OpenMP long double and Neumaier passed 20/20 each; naive serial and OpenMP partial reductions failed 5/5 and 20/20 respectively."
+    ],
+    "INFERENCE": [
+      "The counterbalanced native execution path and order trace are operational on this hosted x86_64 environment; this does not establish reduced timing bias or improved performance."
+    ],
+    "HYPOTHESIS": [
+      "Interleaving cases across rounds may reduce sensitivity to fixed within-process execution order."
+    ],
+    "UNTESTED IDEA": [
+      "Whether counterbalancing reduces variance or changes algorithm rankings on representative working sets remains untested."
+    ]
+  },
+  "limits": [
+    "The input is only 1,536 bytes and is cache-resident; no DRAM bandwidth or memory-system performance inference is justified.",
+    "This is a GitHub-hosted runner, not an independently administered physical host.",
+    "Timing fields are deliberately omitted from this frozen summary and were not interpreted.",
+    "The counterbalanced runner has not yet been independently replicated on ARM64 physical hardware.",
+    "The parent four-size sweep still uses the legacy fixed working-set order; only the within-process 15-case order is counterbalanced."
+  ],
+  "reproduction": {
+    "command": "python scripts/run_noema005_memory_bandwidth_counterbalanced.py --repeat-count 64 --tested-head-sha <exact-head>",
+    "validator": "python scripts/validate_noema005_memory_bandwidth_report.py --report <report>"
+  },
+  "performance_claim": false
+}
