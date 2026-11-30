@@ -42,7 +42,7 @@ class Run114PostMergeInfraReadbackTests(unittest.TestCase):
         self.assertIn("Do not interpret the 403", audit)
         self.assertIn("14 ahead / 1,487 behind", infra["status_detail"])
         self.assertIn("mergeable=false", infra["status_detail"])
-        self.assertIn("no bare-metal", numeric["status_detail"])
+        self.assertIn("no bare-metal", numeric["status_detail"].casefold())
 
 
     def test_post_merge_audit_preserves_evidence_boundary(self):
