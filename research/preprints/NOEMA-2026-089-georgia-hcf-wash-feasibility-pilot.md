@@ -118,7 +118,7 @@ Stepped-wedge cluster-randomized დიზაინი არ არის ა�
 1. Lineberger H, Cronk R, Kpodzro S, Salzberg A, Anderson DM. (2025). *Does WASH FIT Improve Water, Sanitation, and Hygiene and Related Health Impacts in Healthcare Facilities? A Systematic Review.* IJERPH 22(5):708. DOI: 10.3390/ijerph22050708.
 2. WHO/UNICEF. (2022). *WASH FIT: A practical guide for improving quality of care through water, sanitation and hygiene in health care facilities*, second edition.
 3. Hemming K, Haines TP, Chilton PJ, Girling AJ, Lilford RJ. (2015). *The stepped wedge cluster randomised trial: rationale, design, analysis, and reporting.* BMJ 350:h391. DOI: 10.1136/bmj.h391.
-4. Avery KNL et al. (2023). *Sample size determination for external pilot cluster randomised trials with binary feasibility outcomes: a tutorial.* Trials. DOI: 10.1186/s40814-023-01384-1.
+4. Hemming K, Taljaard M, Gkini E, Bishop J. (2023). *Sample size determination for external pilot cluster randomised trials with binary feasibility outcomes: a tutorial.* Pilot and Feasibility Studies 9:163. DOI: 10.1186/s40814-023-01384-1.
 5. Pinnock H et al. (2017). *Standards for Reporting Implementation Studies (StaRI) Statement.* BMJ 356:i6795. DOI: 10.1136/bmj.i6795.
 6. Lancaster GA, Thabane L. (2019). *Guidelines for reporting non-randomised pilot and feasibility studies.* Pilot and Feasibility Studies 5:114. DOI: 10.1186/s40814-019-0499-1.
 7. Eldridge SM et al. (2016). *CONSORT 2010 statement: extension to randomised pilot and feasibility trials.* Pilot and Feasibility Studies. DOI: 10.1186/s40814-016-0105-8. The extension is designed for randomised trials; relevant items may be adapted as discussed by Lancaster & Thabane (2019).
