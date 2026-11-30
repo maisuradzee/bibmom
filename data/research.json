@@ -3826,12 +3826,12 @@
     {
       "id": "NOEMA-2026-047",
       "title": "NOEMA-007 — accessible warning-to-action assessment contract",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "category": "disaster risk reduction / accessible early warning",
-      "summary": "UNDRR/WMO/IFRC/ITU-ის 2026 ოპერაციული სახელმძღვანელო და 2025 წლის რეცენზირებული მიმოხილვა მიუთითებს, რომ გაფრთხილებებში ენობრივი, არხისა და ხელმისაწვდომობის ბარიერები მნიშვნელოვანია, მათ შორის მობილური და დროებით ადგილზე მყოფი მოსახლეობისთვის. UNDRR-ის 2023 გლობალურ გამოკითხვაში (6,342 პასუხი, 132 ქვეყანა) მხოლოდ 11% ცნობდა ეროვნულ DRR გეგმებს, 14% — სუბნაციონალურ გეგმებს; 8% ამბობდა, რომ ადგილობრივი გეგმები შეზღუდული შესაძლებლობის საჭიროებებს ითვალისწინებდა, ხოლო 86% არ მონაწილეობდა ადგილობრივ გადაწყვეტილებებში. ეს გლობალური სიგნალებია და არა საქართველოს შეფასება. შეიქმნა სინთეზური, აგრეგირებული channel-language-format assessment contract, რომელიც ადამიანის მიღებას, გაგებასა და მოქმედების შესაძლებლობას ცალკე მნიშვნელებით ზომავს; უარყოფს პერსონალურ/მგრძნობიარე ველებსა და დაუმტკიცებელ observed aggregate-ს. საქართველოს საველე პილოტი ან მიზეზობრივი ეფექტი ჯერ არ არსებობს.",
+      "summary": "UNDRR/WMO/IFRC/ITU-ის 2026 ოპერაციული სახელმძღვანელო და 2025 წლის რეცენზირებული მიმოხილვა მიუთითებს, რომ გაფრთხილებებში ენობრივი, არხისა და ხელმისაწვდომობის ბარიერები მნიშვნელოვანია, მათ შორის მობილური და დროებით ადგილზე მყოფი მოსახლეობისთვის. UNDRR-ის 2023 გლობალურ გამოკითხვაში (6,342 პასუხი, 132 ქვეყანა) მხოლოდ 11% ცნობდა ეროვნულ DRR გეგმებს, 14% — სუბნაციონალურ გეგმებს; 8% ამბობდა, რომ ადგილობრივი გეგმები შეზღუდული შესაძლებლობის საჭიროებებს ითვალისწინებდა, ხოლო 86% არ მონაწილეობდა ადგილობრივ გადაწყვეტილებებში. ეს გლობალური სიგნალებია და არა საქართველოს შეფასება. შეიქმნა სინთეზური, აგრეგირებული channel-language-format assessment contract, რომელიც ადამიანის მიღებას, გაგებასა და მოქმედების შესაძლებლობას ცალკე მნიშვნელებით ზომავს; უარყოფს პერსონალურ/მგრძნობიარე ველებსა და დაუმტკიცებელ observed aggregate-ს. საქართველოს საველე პილოტი ან მიზეზობრივი ეფექტი ჯერ არ არსებობს. Run112 adds a coarse, source-attributed area-time presence-context dimension (usual resident, temporary presence, transit/service hub, work/school, movement-constraint accessibility, not assessed) without person-level mobility/disability/migration status, device IDs, raw device logs or exact coordinates. UNDRR's 2026 MHEWS report records 136 reporting countries and 64 with all four pillars (47.1% by arithmetic); this is country-level capability reporting, not population coverage. Updated four-cell fixture is synthetic only; no Georgian mobility/warning data or impact estimate.",
       "file": "research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "Early Warning Systems for Mobile Populations: Operational Guidance",
@@ -3881,6 +3881,17 @@
           "type": "official_implementation_guidance",
           "publication_date": "2023",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "2026 Global Status of Multi-Hazard Early Warning Systems",
+          "authors": [
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "UNDRR. (2026). 2026 Global Status of Multi-Hazard Early Warning Systems. The official summary reports 136 countries with MHEWS reporting and 64 with all four pillars.",
+          "url": "https://www.undrr.org/early-warnings-for-all/2026-global-status-of-multi-hazard-early-warning-systems",
+          "type": "official_global_status_report",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -3889,7 +3900,28 @@
         "fixture": "data/noema-007/warning-accessibility-assessment-synthetic.json",
         "implementation": "noema_core/warning_accessibility.py",
         "test": "tests/test_noema007_warning_accessibility.py",
-        "method": "Represent aggregate assessment cells by channel, language and format; retain distinct denominators for human receipt, comprehension and action feasibility; fail closed on person-level/sensitive fields, small cells and observed aggregates without approvals; do not pool unlike cells or estimate causal effects."
+        "method": "Represent aggregate assessment cells by channel, language, format and coarse area-time presence context; require context basis/source reference; retain distinct denominators for human receipt, comprehension and action feasibility; fail closed on person-level/sensitive fields, device IDs, raw device logs, small cells and observed aggregates without approvals; do not pool unlike cells or estimate causal effects.",
+        "presence_context_dimension": {
+          "schema": "data/noema-007/warning-accessibility-assessment.schema.json",
+          "field": "presence_context",
+          "basis_field": "presence_context_basis",
+          "source_reference_field": "presence_context_source_ref",
+          "categories": [
+            "usual_resident_presence",
+            "temporary_presence",
+            "transit_or_service_hub_presence",
+            "work_or_school_presence",
+            "movement_constraint_accessibility",
+            "not_assessed"
+          ],
+          "aggregation_level": "coarse area-time context",
+          "person_level_mobility_disability_migration_status_collected": false,
+          "device_ids_collected": false,
+          "raw_device_logs_collected": false,
+          "synthetic_fixture": "data/noema-007/warning-accessibility-assessment-synthetic.json",
+          "frozen_derived_result": "data/noema-007/warning-accessibility-assessment-derived-2026-11-30.json",
+          "reproduction": "python scripts/reproduce_noema007_warning_accessibility.py"
+        }
       },
       "limitations": [
         "No Georgian operational warning event dataset or field pilot was obtained.",
@@ -3898,7 +3930,9 @@
         "The 2023 UNDRR disability survey is a broad inclusion signal and does not directly measure warning receipt or action outcomes.",
         "Self-reported comprehension and action feasibility do not independently verify protective behaviour.",
         "The minimum cell size of 10 is an engineering suppression floor, not a legal safe harbor or a guarantee against re-identification.",
-        "No causal effect, national ranking or improvement in Georgian warning outcomes is claimed."
+        "No causal effect, national ranking or improvement in Georgian warning outcomes is claimed.",
+        "The new presence-context cells are synthetic only; no Georgian mobility, transport, facility or community aggregates were accessed.",
+        "The 2026 MHEWS 136/64 counts describe country-level reported capability, not population reach or mobile-population warning coverage."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md"
     },
