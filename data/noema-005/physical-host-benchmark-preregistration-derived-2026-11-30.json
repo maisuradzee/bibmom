@@ -1,14 +1,21 @@
 {
-  "protocol_id": "NOEMA005-PHYSICAL-HOST-2026-11-30",
+  "protocol_id": "NOEMA005-PHYSICAL-HOST-2026-11-30-R2",
   "status": "preregistered_not_executed",
   "primary_algorithm_count": 5,
   "candidate_algorithm_count": 4,
   "correctness_configurations_per_host": 160,
-  "performance_configurations_per_host": 240,
-  "total_configurations_per_host": 400,
+  "performance_configurations_per_host": 160,
+  "total_configurations_per_host": 320,
   "minimum_physical_hosts": 4,
   "measured_runs_per_configuration": 20,
   "warmup_runs_per_configuration": 5,
-  "minimum_measured_runs_across_all_hosts": 32000,
+  "minimum_measured_runs_across_all_hosts": 25600,
+  "minimum_warmup_runs_across_all_hosts": 6400,
+  "element_counts": [
+    1048575,
+    16777215
+  ],
+  "memory_bandwidth_measured": false,
+  "per_algorithm_memory_comparison_permitted": false,
   "execution_observed": false
 }

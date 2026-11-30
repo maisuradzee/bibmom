@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "protocol_id": "NOEMA005-PHYSICAL-HOST-2026-11-30",
+  "protocol_id": "NOEMA005-PHYSICAL-HOST-2026-11-30-R2",
   "record_id": "NOEMA-2026-078",
   "snapshot_date": "2026-11-30",
   "status": "preregistered_not_executed",
-  "baseline_main_sha": "aab5286e44234d2152b9e02e14f9cb41910e9d49",
+  "baseline_main_sha": "9ba8de1f1714ef641c2d1bade91d9ce529fb130d",
   "baseline_source_path": "scripts/noema005_native_accumulator_benchmark.c",
   "baseline_source_blob_sha": "50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1",
   "baseline_source_sha256": "87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023",
-  "research_question": "How do the repository's exact 40-limb, Neumaier, pairwise, long-double and naive OpenMP reductions compare for correctness, reproducibility, runtime and memory on independently administered bare-metal x86-64 and ARM64 hosts?",
+  "research_question": "How do the exact 40-limb, Neumaier, pairwise, long-double and naive OpenMP reductions compare for correctness, reproducibility, runtime and whole-process memory on independently administered bare-metal x86-64 and ARM64 hosts, using only workloads implemented by the pinned native source?",
   "primary_algorithms": [
     {
       "id": "naive",
@@ -65,13 +65,8 @@
     "overflow_rejection"
   ],
   "performance_workloads": [
-    "cancellation",
-    "mixed_exponent",
-    "resident_array"
-  ],
-  "input_sizes": [
-    1048576,
-    16777216
+    "triplet_order",
+    "grouped_cancellation"
   ],
   "requested_team_sizes": [
     1,
@@ -109,7 +104,14 @@
       "openmp_runtime",
       "cpu_affinity",
       "ldbl_mant_dig",
-      "flt_eval_method"
+      "flt_eval_method",
+      "cache_hierarchy_sizes_bytes",
+      "last_level_cache_size_bytes",
+      "cache_line_bytes",
+      "memory_speed_mt_s_if_known",
+      "transparent_hugepages",
+      "cpu_frequency_policy",
+      "virtualization_and_container_status"
     ]
   },
   "measurement": {
@@ -125,12 +127,19 @@
       "iqr_wall_time_ns",
       "median_process_cpu_time_ns",
       "cpu_to_wall_ratio",
-      "peak_rss_bytes",
-      "per_thread_accumulator_bytes",
-      "speedup_vs_same_host_serial_baseline",
-      "effective_memory_bandwidth_bytes_per_s"
+      "speedup_vs_matching_serial_baseline",
+      "generated_input_elements_per_s",
+      "process_peak_rss_bytes",
+      "actual_openmp_team_size"
     ],
-    "uncertainty": "Report host-specific medians and IQR; do not pool hosts. Any cross-host interval must use a predeclared bootstrap procedure and retain host as the resampling unit."
+    "uncertainty": "Report host-specific medians and IQR; do not pool hosts. Any cross-host interval must use a predeclared bootstrap procedure and retain host as the resampling unit.",
+    "memory_scope": {
+      "process_peak_rss_scope": "whole_benchmark_process_across_all_cases",
+      "per_algorithm_peak_rss_available": false,
+      "per_algorithm_memory_comparison_permitted": false,
+      "dram_bandwidth_measured": false,
+      "explanation": "The current executable reports one getrusage(RUSAGE_SELF) peak after all cases. It does not isolate each algorithm in a separate process or scan a resident input array. Cache metadata is contextual only; no DRAM-bandwidth claim is permitted."
+    }
   },
   "correctness": {
     "exact_oracles": [
@@ -156,16 +165,52 @@
   "acceptance_rules": [
     "Do not claim bare-metal replication unless all required physical hosts are identified and their host metadata is recorded.",
     "Do not pool results from different hosts into one performance number.",
-    "Do not declare an algorithm superior unless correctness, runtime and memory are reported together.",
-    "A run with unavailable requested team sizes is marked not_applicable rather than silently oversubscribed.",
-    "All input generators, seeds, source hashes, compiler flags and raw reports must be retained."
+    "Do not declare an algorithm superior unless correctness, runtime and memory scope are reported together.",
+    "A run with unavailable requested team sizes is marked not applicable rather than silently oversubscribed.",
+    "All input generators, seeds, source hashes, compiler flags and raw reports must be retained.",
+    "Only the two layouts present in the pinned C source may be counted as active performance workloads.",
+    "The pinned source generates values through value_at(); report generated-input throughput, not DRAM or effective memory bandwidth.",
+    "resident_array remains deferred until an actual input-array workload, correctness tests and source-bound protocol are implemented.",
+    "Process peak RSS is a whole-process, across-case value; per-algorithm memory comparison is prohibited until each method is isolated in its own process.",
+    "Record cache hierarchy and LLC size for context, but do not use them to imply that a nonexistent resident-array workload is DRAM-resident."
   ],
   "execution_observed": false,
   "limitations": [
     "This is a preregistered protocol only; no physical-host benchmark was executed in this run.",
     "Current GitHub-hosted x86-64 and ARM64 OpenMP runs are hosted virtual-machine evidence, not independent bare-metal replication.",
     "Kahan, Gill-Moller, binned reproducible accumulation and FastAccSum are literature comparators only until separately implemented and validated in the repository.",
+    "The current pinned C source synthesizes values in value_at() and implements only triplet_order and grouped_cancellation layouts; it does not implement a resident-array workload.",
+    "The current executable emits one process-level peak RSS after all benchmark cases; no per-algorithm peak RSS or DRAM bandwidth is measured.",
     "The protocol does not guarantee that two available hosts per architecture represent the full hardware population.",
-    "Peak RSS is process-level and must not be presented as per-algorithm memory without a dedicated isolated measurement."
+    "The protocol does not replace independent physical-host execution, independent algorithm review or peer review."
+  ],
+  "protocol_revision": 2,
+  "repeat_counts": [
+    349525,
+    5592405
+  ],
+  "values_per_repeat": 3,
+  "element_counts": [
+    1048575,
+    16777215
+  ],
+  "source_contract": {
+    "input_generation": "value_at_on_the_fly",
+    "layout_names": [
+      "triplet_order",
+      "grouped_cancellation"
+    ],
+    "values_per_repeat": 3,
+    "resident_array_workload_implemented": false,
+    "pairwise_array_role": "worker_partial_merge_only",
+    "memory_bandwidth_claim_permitted": false,
+    "process_peak_rss_scope": "whole_benchmark_process_across_all_cases"
+  },
+  "deferred_workloads": [
+    {
+      "id": "resident_array",
+      "implementation_status": "not_implemented_in_pinned_source",
+      "reason": "The pinned C benchmark generates each value inside value_at() and does not allocate or scan a resident input array. pairwise_array() only merges per-worker partial sums."
+    }
   ]
 }
