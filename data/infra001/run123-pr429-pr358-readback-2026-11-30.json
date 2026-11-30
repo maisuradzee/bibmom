@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "audit_id": "NOEMA-INFRA-001-RUN123-PR-DIVERGENCE",
+  "evidence_status": "REPRODUCED_RESULT",
+  "observed_at_utc": "2026-11-30T12:38:57Z",
+  "main_sha": "eef9b6c8bbe2606af7b02241f356b469603a84fb",
+  "repository_visibility": "public",
+  "pull_requests": [
+    {
+      "number": 429,
+      "title": "INFRA-001: port signed backup restore to current Main",
+      "url": "https://github.com/maisuradzee/bibmom/pull/429",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": false,
+      "head_branch": "research/infra001-signed-restore-run89-rebased-2026-11-29",
+      "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "declared_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+      "current_main_sha": "eef9b6c8bbe2606af7b02241f356b469603a84fb",
+      "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+      "ahead_by": 14,
+      "behind_by": 1266,
+      "compare_status": "diverged",
+      "changed_files": 8,
+      "submitted_review_count": 0,
+      "decision": "hold_unmerged"
+    },
+    {
+      "number": 358,
+      "title": "INFRA-001: compose signed manifest verification with safe restore",
+      "url": "https://github.com/maisuradzee/bibmom/pull/358",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "head_branch": "research/infra001-signed-restore-run71-2026-11-29",
+      "head_sha": "a06f0088190c903878cb890f2db835ad480d86eb",
+      "declared_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+      "current_main_sha": "eef9b6c8bbe2606af7b02241f356b469603a84fb",
+      "merge_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+      "ahead_by": 6,
+      "behind_by": 1487,
+      "compare_status": "diverged",
+      "changed_files": 4,
+      "submitted_review_count": 0,
+      "decision": "hold_unmerged"
+    }
+  ],
+  "repository_governance": {
+    "main_branch_protection_status": "not_observed",
+    "repository_rulesets_status": "not_observed",
+    "reason": "The connected GitHub metadata actions used in this run expose repository metadata and commit comparisons but do not expose the branch-protection or repository-ruleset read endpoints. No current enabled/disabled value is inferred.",
+    "owner_action_required": true
+  },
+  "interpretation": [
+    "The ahead/behind values are GitHub compare results against the exact Main SHA recorded above.",
+    "The mergeable boolean is preserved as returned by GitHub; it is not treated as evidence that a diverged branch is up to date or safe to merge.",
+    "PR #358 is a draft even though GitHub currently reports mergeable=true.",
+    "Neither PR has a submitted review object in the review-list read-back.",
+    "No rebase, force-push, restore, merge or branch-protection mutation was performed."
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/maisuradzee/bibmom/commit/eef9b6c8bbe2606af7b02241f356b469603a84fb",
+      "role": "Exact Main commit"
+    },
+    {
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "role": "PR #429 current-Main comparison"
+    },
+    {
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...a06f0088190c903878cb890f2db835ad480d86eb",
+      "role": "PR #358 current-Main comparison"
+    },
+    {
+      "url": "https://github.com/maisuradzee/bibmom/issues/362",
+      "role": "Owner-action tracking"
+    }
+  ],
+  "limitations": [
+    "This is a point-in-time metadata snapshot, not a continuous monitor.",
+    "Branch-protection and ruleset settings were not observable through the connected metadata actions; do not infer they are disabled or enabled.",
+    "A review-list result with zero submitted reviews does not prove no informal review occurred outside GitHub.",
+    "No backup payload, signing key, database or restore target was accessed.",
+    "This audit does not certify backup authenticity, freshness, anti-rollback or clean-host recoverability."
+  ]
+}
