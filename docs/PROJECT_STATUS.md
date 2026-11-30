@@ -23,9 +23,10 @@
 - Merge: succeeded at `e6e7ad25f74daa86d1e22f842f1e80d177ca32c4`.
 - Pages deploy for the merge SHA: not verified; do not claim the portal is updated for this SHA.
 
-**Citation correction:** the PR merge audit found that the NOEMA-2026-089 preprint bibliography still named Avery et al. for DOI `10.1186/s40814-023-01384-1), although the protocol JSON and catalogue correctly identify Hemming, Taljaard, Gkini and Bishop. A separate documentation/test correction branch fixes this metadata and adds a regression assertion; no research conclusion changes.
+**Citation correction:** the PR merge audit found that the NOEMA-2026-089 preprint bibliography still named Avery et al. for DOI `10.1186/s40814-023-01384-1`, although the protocol JSON and catalogue correctly identify Hemming, Taljaard, Gkini and Bishop. A separate documentation/test correction branch fixes this metadata and adds a regression assertion; no research conclusion changes.
 
 - [PR #570 — merged NOEMA-009 protocol](https://github.com/maisuradzee/bibmom/pull/570)
+- [PR #571 — citation correction and Run127 status finalization](https://github.com/maisuradzee/bibmom/pull/571)
 - [PR #558 — NOEMA-005 worker CPU diagnostics](https://github.com/maisuradzee/bibmom/pull/558)
 - [PR #429 — signed backup restore](https://github.com/maisuradzee/bibmom/pull/429)
 - [PR #358 — restore verification composition](https://github.com/maisuradzee/bibmom/pull/358)
