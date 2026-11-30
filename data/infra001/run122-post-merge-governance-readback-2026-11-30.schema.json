@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INFRA-001 Run122 post-merge live PR and governance read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "snapshot_date",
+    "repository",
+    "main",
+    "protection_readback",
+    "pull_requests",
+    "evidence_boundary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "const": "INFRA-001-RUN122-POST-MERGE-2026-11-30"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha",
+        "comparison_base_sha"
+      ],
+      "properties": {
+        "sha": {
+          "const": "428284e2eaa08ce5c0a07e236822927d7876eb2a"
+        },
+        "comparison_base_sha": {
+          "const": "428284e2eaa08ce5c0a07e236822927d7876eb2a"
+        }
+      }
+    },
+    "protection_readback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "owner_authorized_readback_available",
+        "repository_metadata_exposes_protection",
+        "rulesets_readback_available",
+        "reason"
+      ],
+      "properties": {
+        "state": {
+          "const": "unknown"
+        },
+        "owner_authorized_readback_available": {
+          "const": false
+        },
+        "repository_metadata_exposes_protection": {
+          "const": false
+        },
+        "rulesets_readback_available": {
+          "const": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "pull_requests": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "title",
+          "state",
+          "draft",
+          "merged",
+          "head_sha",
+          "pr_reported_base_sha",
+          "merge_base_sha",
+          "comparison_base_sha",
+          "ahead_by",
+          "behind_by",
+          "compare_status",
+          "mergeable",
+          "changed_files",
+          "submitted_reviews",
+          "merge_decision"
+        ],
+        "properties": {
+          "number": {
+            "enum": [
+              358,
+              429
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 10
+          },
+          "state": {
+            "const": "open"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "merged": {
+            "const": false
+          },
+          "head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "pr_reported_base_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "merge_base_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "comparison_base_sha": {
+            "const": "428284e2eaa08ce5c0a07e236822927d7876eb2a"
+          },
+          "ahead_by": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "behind_by": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "compare_status": {
+            "const": "diverged"
+          },
+          "mergeable": {
+            "type": "boolean"
+          },
+          "changed_files": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "submitted_reviews": {
+            "const": 0
+          },
+          "merge_decision": {
+            "enum": [
+              "keep_open_unmerged_do_not_auto_rebase",
+              "keep_draft_open_unmerged_no_auto_rebase"
+            ]
+          }
+        }
+      }
+    },
+    "evidence_boundary": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    }
+  }
+}
