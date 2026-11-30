@@ -28,6 +28,8 @@ def reproduce(run_native: bool = False):
         raise ValueError("; ".join(error.message for error in errors))
     if record["protocol_id"] != protocol["protocol_id"]:
         raise ValueError("protocol identifier mismatch")
+    if record["base_main_sha"] != protocol["base_main_sha"]:
+        raise ValueError("protocol base Main SHA mismatch")
     for item in record["source_files"]:
         path = ROOT / item["path"]
         if not path.is_file() or git_blob_sha(path) != item["git_blob_sha"]:
