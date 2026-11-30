@@ -1,0 +1,15 @@
+{
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-INSTRUMENTATION-CAL-LOCAL-001",
+  "evidence_label": "REPRODUCED RESULT",
+  "artifact_path": "data/noema-005/instrumentation-calibration-run128-2026-11-30.json.gz.b64",
+  "gzip_sha256": "9b724cb17fb8ce52182417db717f3cdd751701defc7c7b1958e7a9dda473c961",
+  "raw_report_sha256": "6fad622ac34f576eb39fcd9cbf3836f9c204b41f405a629aa54c365712f78c24",
+  "source_path": "data/noema-005/frozen-sources/run128/noema005_instrumentation_calibration.c",
+  "source_sha256": "c56e22c425289ca8aa56937c745a107222e831f104eb32da8d8801cb211300c2",
+  "runner_path": "data/noema-005/frozen-sources/run128/run_noema005_instrumentation_calibration.py",
+  "runner_sha256": "6081802222d5f2ed8e77d1bec37eb0ff4937fcda4ccfd93debec9d6c48e12501",
+  "schema_path": "data/noema-005/instrumentation-calibration-run128-2026-11-30.schema.json",
+  "capture_scope": "One containerized x86-64 Linux environment; not physical bare metal; no cross-host replication.",
+  "reuse": "Synthetic numerical workload and runtime diagnostics only; no personal, private, or third-party data."
+}
