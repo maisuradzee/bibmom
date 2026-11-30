@@ -1,6 +1,6 @@
 # NOEMA-2026-078 — Preregistered independent physical-host benchmark for parallel summation
 
-- **Date:** 2026-11-30
+- **Date:** 2026-11-30 · **Version:** 1.1
 - **Status:** Preliminary; preregistered protocol only, not executed or independently peer-reviewed
 - **Research stream:** NOEMA-2026-005
 - **Pillars:** RESEARCH / INNOVATION
@@ -82,3 +82,37 @@ Implement a binned reproducible accumulator and add Kahan/Gill-Møller as separa
 ## Publication decision
 
 Preliminary only. Independent physical-host execution, candidate algorithm implementations, per-method memory measurements and independent peer review remain outstanding.
+
+
+## Run111 source-contract audit and protocol revision 2 — 2026-11-30
+
+A direct inspection of the exact C source blob pinned by the preregistration found a mismatch between the original protocol and the executable:
+
+- The C benchmark implements two layouts: `triplet_order` and `grouped_cancellation`.
+- Each value is generated on demand by `value_at()`; the benchmark does not allocate or scan a resident input array.
+- `pairwise_array()` merges the small per-worker partial-sum array; it is not a memory-backed input workload.
+- The executable reports one `getrusage(RUSAGE_SELF)` peak RSS after all cases. It does not isolate each algorithm in its own process and cannot support per-algorithm peak-RSS comparisons.
+- Consequently, the previous `resident_array` workload and `effective_memory_bandwidth_bytes_per_s` metric were not supported by the pinned source.
+
+The protocol is corrected rather than treating those capabilities as implemented. The active performance matrix now contains only the two source-backed layouts, with repeat counts mapped exactly to 1,048,575 and 16,777,215 generated elements. The revised deterministic matrix is 160 correctness plus 160 performance configurations per host: **320 configurations per host**, **25,600 measured runs** and **6,400 warm-ups** across the minimum four physical hosts.
+
+The protocol now reports generated-input throughput and whole-process peak RSS only. It explicitly prohibits DRAM-bandwidth claims and per-algorithm memory comparisons. Cache hierarchy and LLC metadata are collected for context, not as proof of memory traffic. A true resident-array/DRAM experiment is deferred until an input-array kernel, per-method process isolation, memory accounting and source-bound tests are implemented.
+
+The new source-contract validator checks the C layout names and `VALUES_PER_REPEAT` constant against the preregistration. The frozen summary and tests reproduce the revised configuration arithmetic. **No physical-host benchmark was executed in this run.**
+
+Reproduce:
+
+```bash
+python scripts/validate_noema005_physical_host_preregistration.py
+python -m unittest discover -s tests -p 'test_noema005_physical_host_preregistration.py' -v
+```
+
+### Evidence classification
+
+- **FACT:** the pinned C source contains two layouts and computes samples through `value_at()`; its single peak-RSS output is emitted after the full case matrix.
+- **REPRODUCED RESULT:** the source-contract validator and frozen count summary reproduce the corrected 320-case/host matrix and reject resident-array or memory-bandwidth overclaims.
+- **INFERENCE:** runtime results from this executable describe its generated-input reduction workload, not a DRAM streaming benchmark.
+- **HYPOTHESIS:** exact accumulation may have different runtime and state costs across architectures and layouts; this remains untested on independent physical hosts.
+- **UNTESTED IDEA:** implement a dedicated resident-array benchmark with per-algorithm process isolation and validated memory-traffic measurement before reporting DRAM bandwidth.
+
+**Status remains Preliminary and preregistered-not-executed.** Independent physical hosts and independent peer review remain outstanding.
