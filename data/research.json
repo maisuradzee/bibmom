@@ -6942,10 +6942,10 @@
       "title": "NOEMA-005 worker CPU clocks, cgroup-v2 capacity and counterbalanced four-size sweep",
       "date": "2026-11-30",
       "category": "რიცხვითი სიზუსტე, გამეორებადობა და პარალელური გამოთვლები",
-      "summary": "Run122 completed a four-size counterbalanced MEMORY-004 sweep (24/96/384/768 MiB; 15 cases per size; 5 repetitions; 300 measured runs) on one Azure-hosted x86-64 runner. Four-worker median speedup versus the matching serial baseline was long-double 4.258–4.290× and Neumaier-state 2.250–2.401×. Run123 independently recomputed 48 speedup values and checked all 300 worker/process clock samples: 7/300 process-CPU/wall ratios exceeded the visible 4.05 diagnostic threshold; source inspection found that the process-CPU timing interval extends outside the wall interval (all in 24 MiB; max 7.545751), while worker-loop CPU-sum/wall stayed <=3.989681. The 8-worker median was below the 4-worker median in all 8 method/working-set comparisons. These are descriptive, single-runner results, not physical-host replication, DRAM bandwidth or portable recommendations. Run123 implemented a separate protocol-revision-2 timing-window correction; its new four-size benchmark is pending and no post-correction result is claimed.",
+      "summary": "Run125 completed the four-size counterbalanced MEMORY-004 sweep with the process-CPU interval correctly nested inside the wall interval. However, 36/60 serial samples still show process-wide CPU time >1.05× the calling-thread loop clock; 8/300 process-CPU/wall ratios exceed 4.05, while worker-loop CPU-sum/wall remains <=3.9893. The workflow did not set or record OMP_WAIT_POLICY, so the exact hosted-runner wait policy is unknown. A separate 10-pair local GCC/libgomp probe reproduced process-clock inflation under ACTIVE waiting (median 3.689×) and near-1.0× under PASSIVE (median 1.000×). This supports a mechanism on one container but does not prove the Run125 runner's cause. Run125 speedups remain descriptive and are not portable recommendations, DRAM bandwidth or physical-host replication.",
       "file": "research/preprints/NOEMA-2026-087-noema005-worker-cpu-clock-and-cgroup-capacity-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.2",
+      "version": "1.3",
       "sources": [
         {
           "title": "NOEMA-005 MEMORY-004 Run121 counterbalanced sweep artifact",
@@ -7045,6 +7045,18 @@
           "publication_date": "2026-11-30",
           "publication_note": "Derived only from the frozen Run122 artifact; no new benchmark or independent physical-host replication.",
           "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 MEMORY-004 Run125 exact-head counterbalanced sweep artifact",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "GitHub Actions workflow run 46420925247, artifact 15379630715; tested head 648e268d51d47e0221c7ed5afc17bf29d8a5f63e; raw JSON SHA-256 04d938ee23c50be07a70351ca2afd0d126b36e8bdabba07b2adb0b40feeea365.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46420925247",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-30",
+          "publication_note": "One Azure-hosted x86-64 runner; four working sets and 300 measured runs; nested timing window; process CPU attribution remains contaminated; no physical-host replication.",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -7072,17 +7084,19 @@
         "reproduction": "scripts/reproduce_noema005_run121_counterbalanced_sweep.py",
         "validation": "Closed manifest schema, compressed and raw SHA-256 verification, embedded result-schema validation, exact protocol/schedule reproduction and privacy checks.",
         "latest_run": {
-          "workflow_run_id": 46406441258,
-          "workflow_artifact_id": 15372186013,
-          "tested_head_sha": "4208df8f593e243dc6935a2e0d01c9e3a82c53a4",
-          "raw_json_sha256": "cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e",
-          "compressed_xz_sha256": "9086692abccdd08e166c2ee5c0ae88606396ae79fe4946e273b515c3d43b6fa2",
-          "artifact_zip_sha256": "5e9cd46f0cf2afede591c816a3a6f60201e039ad68f341d4d68465bf28bfe935",
+          "workflow_run_id": 46420925247,
+          "workflow_artifact_id": 15379630715,
+          "tested_head_sha": "648e268d51d47e0221c7ed5afc17bf29d8a5f63e",
+          "raw_json_sha256": "04d938ee23c50be07a70351ca2afd0d126b36e8bdabba07b2adb0b40feeea365",
+          "compressed_xz_sha256": "3f44cc49c0a0b866d3606f03757564739fd3bf723ba0338fbafceb179f1994be",
+          "artifact_zip_sha256": "19dadbae36c79d22099bc19a910b156e8e3312cdf7dcf17ae7da894620eeb817",
           "reported_l3_cache_bytes": 33554432,
           "visible_cgroup_cpu_capacity_upper_bound": 4,
           "counterbalanced_schedule_sha256": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac",
           "total_measured_runs": 300,
-          "reproduction": "scripts/reproduce_noema005_run122_counterbalanced_sweep.py"
+          "process_cpu_window_relation": "nested_inside_wall_window",
+          "openmp_wait_policy_recorded": false,
+          "reproduction": "scripts/reproduce_noema005_run125_counterbalanced_sweep.py"
         },
         "run123_cpu_attribution": {
           "script": "scripts/analyze_noema005_run122_cpu_attribution.py",
@@ -7108,7 +7122,46 @@
           "required_relation": "nested_inside_wall_window",
           "frozen_run122_source": "data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c",
           "validation": "scripts/validate_noema005_memory_bandwidth_report.py and scripts/validate_noema005_memory_working_set_counterbalanced_sweep.py",
-          "status": "implementation_pending_full_sweep"
+          "status": "full_sweep_completed_run125",
+          "full_sweep_workflow_run_id": 46420925247,
+          "full_sweep_tested_head_sha": "648e268d51d47e0221c7ed5afc17bf29d8a5f63e"
+        },
+        "run122": {
+          "workflow_run_id": 46406441258,
+          "workflow_artifact_id": 15372186013,
+          "tested_head_sha": "4208df8f593e243dc6935a2e0d01c9e3a82c53a4",
+          "raw_json_sha256": "cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e",
+          "compressed_xz_sha256": "9086692abccdd08e166c2ee5c0ae88606396ae79fe4946e273b515c3d43b6fa2",
+          "artifact_zip_sha256": "5e9cd46f0cf2afede591c816a3a6f60201e039ad68f341d4d68465bf28bfe935",
+          "reported_l3_cache_bytes": 33554432,
+          "visible_cgroup_cpu_capacity_upper_bound": 4,
+          "counterbalanced_schedule_sha256": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac",
+          "total_measured_runs": 300,
+          "reproduction": "scripts/reproduce_noema005_run122_counterbalanced_sweep.py"
+        },
+        "run125_cpu_attribution": {
+          "raw_samples_checked": 300,
+          "serial_samples": 60,
+          "serial_process_to_thread_ratio_gt_1_05": 36,
+          "median_serial_process_to_thread_ratio": 1.2945290128885119,
+          "max_serial_process_to_thread_ratio": 3.6962134034958356,
+          "process_cpu_wall_ratio_gt_4_05": 8,
+          "max_process_cpu_wall_ratio": 7.053004820900443,
+          "worker_cpu_sum_wall_ratio_gt_4_05": 0,
+          "max_worker_cpu_sum_wall_ratio": 3.9892833335040327,
+          "openmp_wait_policy": "not_recorded",
+          "reproduction": "scripts/reproduce_noema005_run125_counterbalanced_sweep.py"
+        },
+        "run125_local_wait_policy_probe": {
+          "samples": 20,
+          "paired_runs": 10,
+          "actual_team_size": 4,
+          "compiler": "GCC 14.2.0 / GNU libgomp",
+          "active_process_wall_median": 3.68918225,
+          "passive_process_wall_median": 0.99991827,
+          "source_sha256": "1286d583e44967d6e7321db64fa49dca75c3ca19cd2104dba305a90d924d3ae7",
+          "frozen_result": "data/noema-005/openmp-wait-policy-probe-local-2026-11-30.json",
+          "reproduction": "scripts/reproduce_noema005_openmp_wait_policy_local.py"
         }
       },
       "limitations": [
@@ -7121,7 +7174,178 @@
         "The cancellation fixture is synthetic; no external validity for a production scientific workload is established.",
         "The report remains preliminary pending independent review and physical-host replication.",
         "Run123 sample-level audit found 7/300 process-wide CPU/wall ratios above the visible 4.05 diagnostic threshold, all in the 24 MiB cases; the cause is not identified and these ratios are not attributed to worker-loop utilization.",
-        "The Run122 source starts the process CPU clock before wall timing and ends it after wall timing; process CPU/wall ratios are therefore confounded by a non-nested measurement window. The timing skew is a plausible contributor to outliers but is not quantitatively attributed."
+        "The Run122 source starts the process CPU clock before wall timing and ends it after wall timing; process CPU/wall ratios are therefore confounded by a non-nested measurement window. The timing skew is a plausible contributor to outliers but is not quantitatively attributed.",
+        "Run125 fixed the process-CPU/wall timing-window order but still shows process-wide CPU activity during serial cases: 36/60 serial process/thread clock ratios exceed 1.05. The effective OpenMP wait policy was not recorded.",
+        "A local GCC/libgomp ACTIVE/PASSIVE probe demonstrates one plausible background-worker mechanism; it does not establish the effective wait policy or exact cause on the hosted Run125 runner."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-088",
+      "title": "NOEMA-005 OpenMP wait policy and process CPU-clock attribution",
+      "date": "2026-11-30",
+      "category": "რიცხვითი სიზუსტე, გამეორებადობა და პარალელური გამოთვლები",
+      "summary": "Run125's corrected nested timing window still shows process-wide CPU activity outside serial loop clocks: 36/60 serial samples exceed a 1.05 process/thread ratio and 8/300 process-CPU/wall ratios exceed 4.05. A separate 10-pair local GCC 14.2/libgomp probe measured ACTIVE median process-CPU/wall 3.689× versus PASSIVE 1.000× while the main-thread clock remained near 1.000×. This reproduces a plausible persistent-worker waiting mechanism in one container; Run125's effective wait policy was not recorded, so its cause is not proven. Preliminary only; no physical-host replication.",
+      "file": "research/preprints/NOEMA-2026-088-noema005-openmp-wait-policy-cpu-attribution-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "NOEMA-005 Run125 counterbalanced sweep artifact",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "Workflow run 46420925247, artifact 15379630715; exact tested head 648e268d51d47e0221c7ed5afc17bf29d8a5f63e; raw JSON SHA-256 04d938ee23c50be07a70351ca2afd0d126b36e8bdabba07b2adb0b40feeea365.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46420925247",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-30",
+          "publication_note": "One Azure-hosted x86-64 runner; 300 measurements; no physical-host replication.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "OpenMP API Specification 5.2 — OMP_WAIT_POLICY",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "Section 21.2.3; ACTIVE waiting may consume processor cycles; PASSIVE should mostly not consume cycles, but implementation may not abide and behavior is implementation-defined.",
+          "url": "https://www.openmp.org/spec-html/5.2/openmpsu285.html",
+          "type": "primary_technical_specification",
+          "publication_date": "2021-11",
+          "publication_note": "OMP_WAIT_POLICY is a hint, not a portable guarantee.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "clock_gettime(2)",
+          "authors": [
+            "Linux man-pages project"
+          ],
+          "citation": "CLOCK_PROCESS_CPUTIME_ID measures all process threads; CLOCK_THREAD_CPUTIME_ID measures the calling thread.",
+          "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+          "type": "primary_technical_reference",
+          "publication_date": "undated",
+          "publication_note": "Used to distinguish process-wide from calling-thread CPU time.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "GNU libgomp — OMP_WAIT_POLICY",
+          "authors": [
+            "GNU Project"
+          ],
+          "citation": "GCC 15.2 libgomp documentation for ACTIVE/PASSIVE waiting and GOMP_SPINCOUNT.",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc-15.2.0/libgomp/OMP_005fWAIT_005fPOLICY.html",
+          "type": "primary_technical_documentation",
+          "publication_date": "2025",
+          "publication_note": "Supports interpretation of the local GCC/libgomp probe, not the hosted runner's unknown policy.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Local OpenMP ACTIVE/PASSIVE probe",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "10 alternating pairs; 4 actual threads; GCC 14.2.0/libgomp; source SHA-256 1286d583e44967d6e7321db64fa49dca75c3ca19cd2104dba305a90d924d3ae7.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-005/openmp-wait-policy-probe-local-2026-11-30.json",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-30",
+          "publication_note": "One container only; synthetic serial loop; no physical-host replication.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Statistically Rigorous Java Performance Evaluation",
+          "authors": [
+            "Georges, A.",
+            "Buytaert, D.",
+            "Eeckhout, L."
+          ],
+          "citation": "OOPSLA 2007, 57–76.",
+          "url": "https://doi.org/10.1145/1297027.1297033",
+          "type": "peer_reviewed_conference_paper",
+          "publication_date": "2007",
+          "publication_note": "Benchmark variability methodology; does not validate this workload externally.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Rigorous Benchmarking in Reasonable Time",
+          "authors": [
+            "Kalibera, T.",
+            "Jones, R."
+          ],
+          "citation": "ISMM 2013, 63–74.",
+          "url": "https://doi.org/10.1145/2464157.2464160",
+          "type": "peer_reviewed_conference_paper",
+          "publication_date": "2013",
+          "publication_note": "Repeated-measurement and uncertainty methodology; no physical-host generality claim.",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "research_question": "Can persistent OpenMP worker activity contaminate process-wide CPU time during a later serial case, and does an explicit PASSIVE wait-policy request reduce the effect on the tested runtime?",
+        "run125": {
+          "workflow_run_id": 46420925247,
+          "tested_head_sha": "648e268d51d47e0221c7ed5afc17bf29d8a5f63e",
+          "working_sets_mib": [
+            24,
+            96,
+            384,
+            768
+          ],
+          "cases_per_working_set": 15,
+          "repetitions_per_case": 5,
+          "total_measured_runs": 300,
+          "serial_process_thread_exceedances": 36,
+          "process_cpu_wall_exceedances": 8,
+          "worker_cpu_wall_exceedances": 0,
+          "reproduction": "scripts/reproduce_noema005_run125_counterbalanced_sweep.py"
+        },
+        "local_probe": {
+          "pairs": 10,
+          "order": [
+            "ACTIVE",
+            "PASSIVE"
+          ],
+          "actual_threads": 4,
+          "parallel_iterations_per_thread": 1000000,
+          "serial_iterations": 50000000,
+          "active_process_wall_median": 3.68918225,
+          "passive_process_wall_median": 0.99991827,
+          "main_thread_wall_median_active": 0.999795865,
+          "main_thread_wall_median_passive": 0.99981303,
+          "reproduction": "scripts/reproduce_noema005_openmp_wait_policy_local.py"
+        },
+        "method": "Analyze every raw Run125 process, worker and wall clock sample; then run 10 alternating ACTIVE/PASSIVE child-process pairs on one local GCC/libgomp container using a four-thread parallel region followed by a serial loop.",
+        "evidence_classification": {
+          "fact": [
+            "Linux process CPU clock includes all process threads; thread CPU clock measures the calling thread.",
+            "OpenMP OMP_WAIT_POLICY is a hint with implementation-defined behavior."
+          ],
+          "reproduced_result": [
+            "Run125 300-sample process/thread-clock audit.",
+            "Local 10-pair ACTIVE/PASSIVE probe on one GCC/libgomp container."
+          ],
+          "inference": [
+            "Persistent OpenMP worker activity plausibly explains some process-wide CPU excess, but the hosted runner's effective policy is unknown."
+          ],
+          "hypothesis": [
+            "Explicit PASSIVE may reduce contamination on runtimes that honor the hint."
+          ],
+          "untested_idea": [
+            "Full sweep under protocol revision 3 with recorded PASSIVE policy and physical-host replication."
+          ]
+        },
+        "reproduction_commands": [
+          "python scripts/reproduce_noema005_run125_counterbalanced_sweep.py --check",
+          "python scripts/reproduce_noema005_openmp_wait_policy_local.py --check",
+          "python scripts/run_noema005_openmp_wait_policy_probe.py --pairs 10"
+        ]
+      },
+      "limitations": [
+        "One Azure-hosted x86-64 runner for Run125; no physical-host replication.",
+        "The local probe is one container and one GCC/libgomp runtime only.",
+        "OMP_WAIT_POLICY is a hint; other runtimes may ignore it or behave differently.",
+        "Run125 did not record the effective OMP_WAIT_POLICY value; the local probe does not prove the hosted runner's cause.",
+        "The serial loop and cancellation fixture are synthetic; no production-workload external validity.",
+        "Five repetitions per Run125 case are insufficient for strong uncertainty estimates.",
+        "No memory-controller counters, cache-miss counters, NUMA placement or isolated per-method RSS were collected.",
+        "No hardware DRAM bandwidth or cache-residency claim is supported."
       ]
     }
   ]
