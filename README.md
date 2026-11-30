@@ -1,4 +1,6 @@
-## Latest research run — Run107 (2026-11-30; separate PRs in review)
+## Latest research run — 2026-11-30
+
+### Run107 — 2026-11-30 (AquaSignal and NOEMA-005 follow-up)
 
 **Main inspected at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. This run adds a new AquaSignal catalogue-access evidence record and repairs missing frozen reports on the separate NOEMA-005 PR branch. It does not claim either branch has merged.
 
@@ -10,8 +12,6 @@
 Full audit: [Run107](docs/run-audits/2026-11-30-run-107.md). New research: [NOEMA-2026-076](research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md).
 
 ---
-
-## Latest research run — 2026-11-30
 
 **Run105** advanced NOEMA through three independent research/engineering cycles and a final live governance/deployment read-back.
 
