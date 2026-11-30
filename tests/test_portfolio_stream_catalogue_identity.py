@@ -34,6 +34,24 @@ class PortfolioStreamCatalogueIdentityTests(unittest.TestCase):
         self.assertIn("WRP", self.records["NOEMA-2026-006"]["title"])
         self.assertIn("nitrate", self.records["NOEMA-2026-009"]["title"].lower())
 
+    def test_aquasignal_regulatory_evidence_is_preliminary_and_bounded(self):
+        record = self.records["NOEMA-2026-094"]
+        self.assertEqual(record["status"], "preliminary")
+        self.assertFalse(record["methodology"]["nea_rar_retrieved"])
+        self.assertFalse(record["methodology"]["monitoring_plan_submission_verified"])
+        self.assertEqual(record["methodology"]["decree447_article3_deadline"], "2026-12-01")
+        urls = {source["url"] for source in record["sources"]}
+        self.assertIn("https://www.matsne.gov.ge/ka/document/view/7000572", urls)
+        self.assertIn("https://www.matsne.gov.ge/document/view/6991245?publication=0", urls)
+
+    def test_global_wash_keeps_service_and_source_coverage_separate(self):
+        record = self.records["NOEMA-2026-095"]
+        self.assertEqual(record["status"], "preliminary")
+        self.assertFalse(record["methodology"]["country_xlsx_retrieved"])
+        self.assertEqual(record["methodology"]["environmental_cleaning_source_coverage"]["represented_global_population_pct"], 40)
+        self.assertEqual(record["methodology"]["global_2025_basic_service_pct"]["sanitation"], 40)
+        self.assertEqual(record["methodology"]["global_2025_basic_service_pct"]["environmental_cleaning"], 59)
+
     def test_portfolio_ids_do_not_collide_with_unrelated_catalogue_records(self):
         self.assertEqual(self.streams["NOEMA-2026-094"]["problem"], "AquaSignal")
         self.assertIn("global WASH", self.streams["NOEMA-2026-095"]["problem"].lower())
