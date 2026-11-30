@@ -134,7 +134,7 @@ def main() -> int:
     args = parser.parse_args()
     raw = args.report.read_bytes()
     result = build_summary(json.loads(raw), raw)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=False) + "\n", encoding="utf-8")
     print("PASS: exact-head memory/cache context reproduced; no DRAM-bandwidth claim emitted")
     return 0
 
