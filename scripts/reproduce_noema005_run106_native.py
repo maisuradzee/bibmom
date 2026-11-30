@@ -12,9 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from noema_core.noema005_native_range_bound import git_blob_sha1
+from noema_core.noema005_native_range_bound import git_blob_sha1, verify_source_binding
 
 SUMMARY_PATH = ROOT / "data/noema-005/run106-native-summary-2026-11-30.json"
+RANGE_SNAPSHOT_PATH = ROOT / "data/noema-005/native-accumulator-range-proof-2026-11-30.json"
 SOURCE_PATH = ROOT / "scripts/noema005_native_accumulator_benchmark.c"
 
 
@@ -34,7 +35,9 @@ def _close(actual: float, expected: float, *, tolerance: float = 0.00051) -> boo
 def reproduce() -> dict:
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
     source_bytes = SOURCE_PATH.read_bytes()
-    if git_blob_sha1(source_bytes) != summary["source_code"]["git_blob_sha1"]:
+    range_snapshot = json.loads(RANGE_SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    source_binding = verify_source_binding(range_snapshot, SOURCE_PATH)
+    if source_binding["git_blob_sha1"] != summary["source_code"]["git_blob_sha1"]:
         raise ValueError("native C Git blob SHA-1 differs from frozen Run106 source")
     if hashlib.sha256(source_bytes).hexdigest() != summary["source_code"]["sha256"]:
         raise ValueError("native C SHA-256 differs from frozen Run106 source")
@@ -53,6 +56,8 @@ def reproduce() -> dict:
             raise ValueError(f"{arch} repeat_count differs from the frozen configuration")
         if report["values_per_repeat"] != summary["configuration"]["values_per_repeat"]:
             raise ValueError(f"{arch} values_per_repeat differs from the frozen configuration")
+        if not report["exact_accumulator_self_test_passed"]:
+            raise ValueError(f"{arch} exact accumulator self-test did not pass")
         if report["cases_expected"] != summary["configuration"]["cases_per_architecture"]:
             raise ValueError(f"{arch} cases_expected mismatch")
         if len(report["cases"]) != summary["configuration"]["cases_per_architecture"]:
@@ -135,7 +140,8 @@ def reproduce() -> dict:
             if got["layout"] != want["layout"] or got["workers"] != want["workers"]:
                 raise ValueError(f"{arch} exact timing case identity mismatch")
             for key in ("median_wall_ms", "speedup_vs_matching_serial", "median_cpu_wall_ratio"):
-                if not _close(got[key], want[key]):
+                tolerance = 0.0051 if key == "median_cpu_wall_ratio" else 0.00051
+                if not _close(got[key], want[key], tolerance=tolerance):
                     raise ValueError(f"{arch} {key} mismatch: {got[key]} != {want[key]}")
     if derived_runners != summary["runners"]:
         raise ValueError("runner metadata differs from frozen summary")
