@@ -56,8 +56,8 @@ All 20 child runs created four actual OpenMP threads and produced the same check
 
 ## Evidence classification
 
-- **FACT:** Linux CLOCK_PROCESS_CPUTIME_ID accounts for CPU time consumed by all process threads; CLOCK_THREAD_CPUTIME_ID measures the calling thread. See the Linux man-pages reference below.
-- **FACT:** OpenMP 5.2 defines OMP_WAIT_POLICY values ACTIVE and PASSIVE. ACTIVE waiting threads may consume processor cycles; PASSIVE threads should mostly not consume cycles. The specification explicitly leaves implementation behavior partly implementation-defined and says an implementation may not abide by the hint.
+- **FACT:** Linux CLOCK_PROCESS_CPUTIME_ID accounts for CPU time consumed by all process threads; CLOCK_THREAD_CPUTIME_ID measures the calling thread. See the Linux man-pages reference below. The current OpenMP 6.1 primary specification is also listed in the portfolio source metadata: https://www.openmp.org/spec-html/6.1/openmpsu20.html.
+- **FACT:** The current OpenMP 6.1 specification (November 2026), §4.3.3, defines OMP_WAIT_POLICY as a hint that a compliant implementation may or may not follow. ACTIVE waiting native threads may consume processor cycles; PASSIVE threads should mostly not consume them; the details remain implementation-defined. OpenMP 5.2 §21.2.3 documented the same core limitation.
 - **REPRODUCED RESULT:** Run125's frozen 300-sample result contains 36/60 serial process/thread-clock excesses and 8/300 process-CPU/wall threshold exceedances despite the corrected nested timing window.
 - **REPRODUCED RESULT:** On one GCC/libgomp container, ten alternating ACTIVE/PASSIVE pairs yielded a 3.689× versus 1.000× median process-CPU/wall ratio while the main-thread clock remained near 1.000×.
 - **INFERENCE:** Persistent OpenMP workers spinning or otherwise consuming CPU after a parallel region are a plausible explanation for the Run125 serial-case process-clock excess. The exact GitHub runner wait policy was not recorded, so this cause is not proven for Run125.
