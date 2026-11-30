@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "NOEMA-007 aggregate accessible-warning assessment contract",
-  "description": "Synthetic or privacy-approved aggregate assessment by channel, language and format. It is not a live warning system and must not contain person-level disability, mobility or migration status.",
+  "description": "Synthetic or privacy-approved aggregate assessment by channel, language, format and coarse area-time presence context. Presence context is not an individual mobility, disability, migration or health status.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -141,7 +141,10 @@
           "comprehension_assessed_n",
           "comprehension_correct_n",
           "action_feasibility_assessed_n",
-          "action_feasible_n"
+          "action_feasible_n",
+          "presence_context",
+          "presence_context_basis",
+          "presence_context_source_ref"
         ],
         "properties": {
           "channel": {
@@ -271,8 +274,77 @@
                 "minimum": 10
               }
             ]
+          },
+          "presence_context": {
+            "enum": [
+              "usual_resident_presence",
+              "temporary_presence",
+              "transit_or_service_hub_presence",
+              "work_or_school_presence",
+              "movement_constraint_accessibility",
+              "not_assessed"
+            ]
+          },
+          "presence_context_basis": {
+            "enum": [
+              "official_aggregate",
+              "transport_aggregate",
+              "facility_occupancy_aggregate",
+              "community_partner_aggregate",
+              "synthetic",
+              "not_assessed"
+            ]
+          },
+          "presence_context_source_ref": {
+            "type": "string",
+            "pattern": "^(SYNTH|SRC|NOT)-[A-Za-z0-9_-]{3,48}$"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "presence_context": {
+                  "const": "not_assessed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "presence_context_basis": {
+                  "const": "not_assessed"
+                },
+                "presence_context_source_ref": {
+                  "pattern": "^NOT-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "presence_context": {
+                  "enum": [
+                    "usual_resident_presence",
+                    "temporary_presence",
+                    "transit_or_service_hub_presence",
+                    "work_or_school_presence",
+                    "movement_constraint_accessibility"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "presence_context_basis": {
+                  "not": {
+                    "const": "not_assessed"
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "privacy": {
@@ -289,7 +361,9 @@
         "minimum_cell_size",
         "data_controller_approved",
         "privacy_reviewer_approved",
-        "approval_date_utc"
+        "approval_date_utc",
+        "device_ids_included",
+        "raw_device_logs_included"
       ],
       "properties": {
         "aggregation_only": {
@@ -329,8 +403,15 @@
             "null"
           ],
           "format": "date-time"
+        },
+        "device_ids_included": {
+          "const": false
+        },
+        "raw_device_logs_included": {
+          "const": false
         }
-      }
+      },
+      "description": "All flags describe aggregate handling. Presence context is area-time aggregate metadata; no person-level mobility, disability, migration, device or movement record is permitted."
     },
     "limitations": {
       "type": "array",
@@ -389,6 +470,58 @@
               },
               "approval_date_utc": {
                 "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "synthetic_fixture"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cells": {
+            "items": {
+              "properties": {
+                "presence_context_basis": {
+                  "const": "synthetic"
+                },
+                "presence_context_source_ref": {
+                  "pattern": "^SYNTH-"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "observed_aggregate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cells": {
+            "items": {
+              "properties": {
+                "presence_context_basis": {
+                  "not": {
+                    "const": "synthetic"
+                  }
+                },
+                "presence_context_source_ref": {
+                  "pattern": "^(SRC|NOT)-"
+                }
               }
             }
           }
