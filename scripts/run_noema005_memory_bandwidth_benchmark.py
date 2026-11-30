@@ -11,13 +11,17 @@ import platform
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
-from noema_core.linux_cpu_capacity import inspect_linux_cpu_capacity
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from noema_core.linux_cpu_capacity import inspect_linux_cpu_capacity
 SOURCE = ROOT / "scripts" / "noema005_memory_bandwidth_benchmark.c"
 CACHE_ROOT = Path("/sys/devices/system/cpu")
 
