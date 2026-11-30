@@ -46,7 +46,10 @@ def validate_frozen_report(raw: bytes, manifest: dict[str, Any]) -> dict[str, An
         raise ValueError("current frozen MEMORY-004 protocol bytes differ from manifest")
     if sha256_bytes(ORDER_PROTOCOL.read_bytes()) != manifest["order_protocol_sha256"]:
         raise ValueError("current frozen measurement-order protocol bytes differ from manifest")
-    from scripts.validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_sweep
+    try:
+        from .validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_sweep
+    except ImportError:
+        from validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_sweep
     with tempfile.NamedTemporaryFile(mode="wb", suffix=".json", delete=False) as handle:
         handle.write(raw)
         temp_path = Path(handle.name)
