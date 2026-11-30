@@ -38,7 +38,9 @@ The system does not ask for blanket credentials or admin/write access. It does n
 
 ## 3. Continuous execution
 
-The existing `noema.service` worker and scheduler process the upload job independently of the browser session. The job is durable, idempotently enqueued and retried within a bounded attempt count. The API and worker share the same SQLite database on one Linux host.
+The existing `noema.service` worker and scheduler process the upload job independently of the browser session. The job is durable, idempotently enqueued and retried within a bounded attempt count. The API and worker share the same SQLite database and the same private intake directory on one Linux host.
+
+**Deployment invariant:** both `noema.service` and `noema-upload-api.service` must pass the same `--db /var/lib/noema/noema-jobs.sqlite3` and `--intake-dir /var/lib/noema/intake` arguments. The worker unit in this branch explicitly sets `--intake-dir`; without that argument the worker may resolve the default home-directory path and fail to find the API's file metadata and object bytes. The regression suite checks both systemd units for exact path equality.
 
 This is a **single-host** design. It is not a distributed multi-machine queue, and continuous operation requires a managed Linux host with systemd and persistent storage. GitHub Pages alone only serves the static website; it cannot run this backend.
 
@@ -73,16 +75,22 @@ Replace the token and website origin before starting the service. The browser UI
 
 On a Linux host where the repository is at `/opt/noema` and the existing `noema.service` worker is already installed:
 
+1. Review the current local worker unit and ensure its `ExecStart` includes `--db /var/lib/noema/noema-jobs.sqlite3 --intake-dir /var/lib/noema/intake`. Do not overwrite host-specific settings blindly.
+2. Install the API unit and environment file.
+3. Reload systemd and restart both services only after the owner has reviewed the host-specific diff.
+
+Example API unit installation:
+
 ```bash
-sudo install -o root -g root -m 0644 \\
-  /opt/noema/deploy/systemd/noema-upload-api.service \\
+sudo install -o root -g root -m 0644 \
+  /opt/noema/deploy/systemd/noema-upload-api.service \
   /etc/systemd/system/noema-upload-api.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now noema-upload-api.service
 sudo systemctl status noema.service noema-upload-api.service
 ```
 
-The worker and API must use the **same** `/var/lib/noema/noema-jobs.sqlite3` database and the same `/var/lib/noema/intake` directory.
+The worker and API must use the **same** `/var/lib/noema/noema-jobs.sqlite3` database and `/var/lib/noema/intake` directory.
 
 Example Nginx reverse-proxy location (configure a real DNS name and TLS certificates):
 
@@ -102,35 +110,14 @@ server {
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto https;
-        proxy_request_buffering off;
-        proxy_read_timeout 180s;
     }
 }
 ```
 
-Do not expose port 8766 directly to the public internet. Configure `NOEMA_CORS_ORIGINS` to match the exact origin (scheme + host + optional port) used by the NOEMA website.
+## 6. Security and limitations
 
-## 6. HTTP endpoints
-
-All `/api/v1/*` routes require `Authorization: Bearer <token>`.
-
-- `GET /health` — non-sensitive service health and supported formats.
-- `POST /api/v1/files` — raw upload bytes; `X-Filename` carries the URL-encoded original name; returns file and job IDs.
-- `GET /api/v1/files` — recent uploads.
-- `GET /api/v1/files/{file_id}` — file and job status.
-- `GET /api/v1/files/{file_id}/report` — hash-verified audit report.
-- `GET /api/v1/permissions` — permission requests and audit-chain health.
-- `POST /api/v1/permissions` — create a pending permission request.
-- `POST /api/v1/permissions/{request_id}/decision` — owner decision (`approve` or `deny`).
-
-## 7. Local verification
-
-```bash
-python -m unittest discover -s tests -p 'test_noema_file_intake.py' -v
-python -m unittest discover -s tests -p 'test_noema_upload_api.py' -v
-python -m unittest discover -s tests -p 'test_noema_service.py' -v
-python -m noema_core.service --check
-```
-
-Before public deployment, verify the exact PR head's CI results, deploy both services on a persistent Linux host, configure TLS/CORS/token secrets, and test one non-sensitive sample file end-to-end.
+- The token is a single-owner bearer credential in this first release. Do not distribute it to untrusted users; anyone holding it can read the intake inventory and approve/deny access requests. Per-user identities and file-level ownership are a separate phase.
+- The public `/health` route is a liveness response, not a full readiness or storage-integrity certificate.
+- The permission audit chain is hash-linked; it is not a signed external timestamp or protection against an administrator who can rewrite the database and recompute the chain.
+- No live external source connector is enabled. Approval records are not a credential vault and do not trigger network access.
+- No production service was restarted or configured as part of this PR.
