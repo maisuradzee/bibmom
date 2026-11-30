@@ -185,5 +185,11 @@
     "process_or_thread_ids": false,
     "personal_data": false,
     "secrets": false
+  },
+  "source_commit_sha": "648e268d51d47e0221c7ed5afc17bf29d8a5f63e",
+  "source_paths": {
+    "counterbalanced_c": "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_counterbalanced.c",
+    "algorithm_c": "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_benchmark.c",
+    "python_runner": "data/noema-005/frozen-sources/run125/run_noema005_memory_bandwidth_counterbalanced.py"
   }
 }
