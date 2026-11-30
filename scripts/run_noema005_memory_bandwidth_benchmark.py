@@ -11,11 +11,17 @@ import platform
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from noema_core.linux_cpu_capacity import inspect_linux_cpu_capacity
 SOURCE = ROOT / "scripts" / "noema005_memory_bandwidth_benchmark.c"
 CACHE_ROOT = Path("/sys/devices/system/cpu")
 
@@ -75,6 +81,35 @@ def discover_cache_hierarchy(root: Path = CACHE_ROOT) -> list[dict[str, Any]]:
                 }
     return list(grouped.values())
 
+
+def sanitize_cache_entry(entry: dict[str, Any]) -> dict[str, Any]:
+    """Keep cache capacity context while removing raw CPU identifiers and topology lists."""
+    views = entry.get("cpu_views", [])
+    return {
+        "level": entry.get("level"),
+        "type": entry.get("type"),
+        "size": entry.get("size"),
+        "view_count": len(views) if isinstance(views, list) else 0,
+    }
+
+
+def sanitize_cache_hierarchy(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [sanitize_cache_entry(entry) for entry in entries]
+
+
+def sanitize_l3_cache(entry: dict[str, Any]) -> dict[str, Any]:
+    status = entry.get("status")
+    if status == "single_instance":
+        return {"status": status, **sanitize_cache_entry(entry)}
+    if status == "multiple_instances":
+        return {
+            "status": status,
+            "level": entry.get("level"),
+            "type": entry.get("type"),
+            "entries": [sanitize_cache_entry(item) for item in entry.get("entries", [])],
+        }
+    return {"status": "not_found", "entries": [sanitize_cache_entry(item) for item in entry.get("entries", [])]}
+
 def select_l3_cache(entries: list[dict[str, Any]]) -> dict[str, Any]:
     """Return one unambiguous L3 Unified cache, or preserve ambiguity explicitly."""
     candidates = [
@@ -113,9 +148,11 @@ def run(repeat_count: int) -> dict:
             [str(binary), str(repeat_count)], check=True, capture_output=True, text=True
         )
 
-    cache_hierarchy = discover_cache_hierarchy()
-    reported_l3 = select_l3_cache(cache_hierarchy)
-    l3_size = reported_l3.get("size") if reported_l3["status"] == "single_instance" else None
+    raw_cache_hierarchy = discover_cache_hierarchy()
+    raw_reported_l3 = select_l3_cache(raw_cache_hierarchy)
+    l3_size = raw_reported_l3.get("size") if raw_reported_l3["status"] == "single_instance" else None
+    cache_hierarchy = sanitize_cache_hierarchy(raw_cache_hierarchy)
+    reported_l3 = sanitize_l3_cache(raw_reported_l3)
     report = json.loads(completed.stdout)
     report["provenance"] = {
         "captured_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -134,12 +171,10 @@ def run(repeat_count: int) -> dict:
         "machine": platform.machine(),
         "python_version": platform.python_version(),
         "cpu_count": os.cpu_count(),
+        "cpu_capacity": inspect_linux_cpu_capacity(),
         "l3_cache_size": l3_size,
         "cache_hierarchy": cache_hierarchy,
         "reported_l3_cache": reported_l3,
-        "cache_topology_root": str(CACHE_ROOT / "cpu*/cache/index*"),
-        "cgroup_cpu_max": optional_text("/sys/fs/cgroup/cpu.max"),
-        "cgroup_cpuset_cpus": optional_text("/sys/fs/cgroup/cpuset.cpus.effective"),
         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "github_sha": os.environ.get("GITHUB_SHA"),

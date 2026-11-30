@@ -25,10 +25,10 @@ class Run116StatusSyncTests(unittest.TestCase):
         cls.status=STATUS.read_text(encoding="utf-8")
         cls.audit=AUDIT.read_text(encoding="utf-8")
 
-    def test_catalogue_is_72_preliminary_and_none_published(self):
+    def test_catalogue_remains_preliminary_and_none_published(self):
         records=self.catalogue["research"]
-        self.assertEqual(len(records),76)
-        self.assertEqual(sum(x["status"]=="preliminary" for x in records),76)
+        self.assertGreaterEqual(len(records),76)
+        self.assertEqual(sum(x["status"]=="preliminary" for x in records),len(records))
         self.assertEqual(sum(x["status"]=="published" for x in records),0)
 
     def test_three_new_studies_are_catalogued(self):

@@ -13,11 +13,14 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from noema_core.linux_cpu_capacity import inspect_linux_cpu_capacity
 
 from scripts.reproduce_noema005_measurement_order import (
     DATA as DEFAULT_PROTOCOL,
@@ -28,10 +31,10 @@ from scripts.reproduce_noema005_measurement_order import (
     validate_report_order,
 )
 from scripts.run_noema005_memory_bandwidth_benchmark import (
-    CACHE_ROOT,
     discover_cache_hierarchy,
-    optional_text,
     select_l3_cache,
+    sanitize_cache_hierarchy,
+    sanitize_l3_cache,
 )
 from scripts.validate_noema005_memory_bandwidth_report import validate_report
 
@@ -121,9 +124,11 @@ def run(
     report = json.loads(completed.stdout)
     report["measurement_order"]["schedule_sha256"] = digest
 
-    cache_hierarchy = discover_cache_hierarchy()
-    reported_l3 = select_l3_cache(cache_hierarchy)
-    l3_size = reported_l3.get("size") if reported_l3["status"] == "single_instance" else None
+    raw_cache_hierarchy = discover_cache_hierarchy()
+    raw_reported_l3 = select_l3_cache(raw_cache_hierarchy)
+    l3_size = raw_reported_l3.get("size") if raw_reported_l3["status"] == "single_instance" else None
+    cache_hierarchy = sanitize_cache_hierarchy(raw_cache_hierarchy)
+    reported_l3 = sanitize_l3_cache(raw_reported_l3)
     report["provenance"] = {
         "captured_at_utc": datetime.now(timezone.utc).isoformat(),
         "source_path": "scripts/noema005_memory_bandwidth_counterbalanced.c",
@@ -151,12 +156,10 @@ def run(
         "machine": platform.machine(),
         "python_version": platform.python_version(),
         "cpu_count": os.cpu_count(),
+        "cpu_capacity": inspect_linux_cpu_capacity(),
         "l3_cache_size": l3_size,
         "cache_hierarchy": cache_hierarchy,
         "reported_l3_cache": reported_l3,
-        "cache_topology_root": str(CACHE_ROOT / "cpu*/cache/index*"),
-        "cgroup_cpu_max": optional_text("/sys/fs/cgroup/cpu.max"),
-        "cgroup_cpuset_cpus": optional_text("/sys/fs/cgroup/cpuset.cpus.effective"),
         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "github_sha": os.environ.get("GITHUB_SHA"),

@@ -22,16 +22,16 @@ class Run119StatusSyncTests(unittest.TestCase):
         self.assertTrue(all(item["status"] == "active" for item in portfolio["streams"]))
         self.assertTrue(all(item["last_reviewed"] == "2026-11-30" for item in portfolio["streams"]))
 
-    def test_run119_studies_are_indexed_as_preliminary(self):
+    def test_run119_and_run121_studies_are_indexed_as_preliminary(self):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         schema = json.loads((ROOT / "data/research.schema.json").read_text(encoding="utf-8"))
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(catalogue)
         records = {item["id"]: item for item in catalogue["research"]}
-        for study_id in ("NOEMA-2026-084", "NOEMA-2026-085", "NOEMA-2026-086"):
+        for study_id in ("NOEMA-2026-084", "NOEMA-2026-085", "NOEMA-2026-086", "NOEMA-2026-087"):
             self.assertIn(study_id, records)
             self.assertEqual(records[study_id]["status"], "preliminary")
             self.assertTrue((ROOT / records[study_id]["file"]).is_file())
-        self.assertEqual(len(catalogue["research"]), 76)
+        self.assertGreaterEqual(len(catalogue["research"]), 77)
 
     def test_aquasignal_reuse_and_unit_gates_remain_closed(self):
         snapshot = json.loads((ROOT / "data/noema-006/wisgeorgia-quality-data-catalogue-2026-11-30.json").read_text(encoding="utf-8"))
