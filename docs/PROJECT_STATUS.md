@@ -1,3 +1,18 @@
+## Run135 — final status (2026-11-30)
+
+- **NOEMA-009:** added service-specific country/SDG-region/represented-population coverage from the official UNICEF Data topic page. Corrected the unsupported environmental-cleaning `54/40%` notation: the page reports 54 countries and two SDG regions, but no global-population coverage percentage. New closed-schema record, deterministic reproducer and 7 focused tests are in [PR #589](https://github.com/maisuradzee/bibmom/pull/589). XLSX remains unretrieved; no workbook-derived result or composite score is claimed. Status remains Preliminary.
+- **NOEMA-005:** corrective [PR #588](https://github.com/maisuradzee/bibmom/pull/588) merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`. The Run134 bit-decode draft now uses unique ID `NOEMA-2026-134`; the existing `NOEMA-2026-073` NEA privacy study remains unchanged. Exact-head Quality CI run [46491196521](https://github.com/maisuradzee/bibmom/actions/runs/46491196521) succeeded. No new CPU-thread, MPFR or performance experiment was executed in Run135.
+- **AquaSignal / NOEMA-2026-006:** Government Decree No. 447 sets the annual monitoring-plan submission deadline at 2026-12-01. The deadline is imminent; submission, ministerial approval, publication and implementation remain unverified. Do not infer non-submission from the absence of a verified public receipt; NEA RAR bytes remain unavailable.
+- **NOEMA-007:** WMO 35-country reconciliation remains 35/35; Georgia's absence from that sample does not establish roadmap absence. No new country-level claim.
+- **INFRA-001:** Issue #362 remains open. PR #429, #358 and #558 remain open and stale/diverged from current Main; no rebase or merge. Branch-protection settings were not independently re-read at Main `7cb7ef3`; owner-level read-back remains required.
+- **Portfolio:** five active streams; catalogue 81 Preliminary / 0 Published. No new stream and no Published study.
+- **Deployment:** no post-merge workflow run or Pages deployment for Main `7cb7ef3` was surfaced by the available workflow read-back. Do not call Pages current at this SHA.
+- **QULUP:** separate K1 task-submission candidate and audit are in [QULUP PR #8](https://github.com/maisuradzee/qulani-/pull/8); it remains draft pending authenticated browser E2E, mobile/desktop visual acceptance and staging approval/rejection checks.
+
+Run audit: `docs/run-audits/2026-11-30-run-135.md`.
+
+---
+
 ## Run134 — final status (2026-11-30)
 
 - NOEMA-005: added a structurally separate bit-field decoder for the exact 2^-1074 integer lattice. Run134 passed 16,376 selected singleton cases across all 2,047 finite exponent fields; 500 seeded Fraction-reference arrays / 4,375 values; 2,000 sequential partition/merge simulations; 24 cancellation permutations; four ties-to-even fixtures; and the subnormal-to-normal boundary. Zero bitwise/state mismatches. This is a managed CPython 3.13.5 x86-64 correctness cross-check, not actual CPU-thread execution, a C/OpenMP kernel, MPFR verification, performance measurement or bare-metal replication. Research ID NOEMA-2026-134 remains in research/drafts, not the catalogue.
