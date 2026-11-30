@@ -234,20 +234,16 @@
     {
       "title": "Sample size determination for external pilot cluster randomised trials with binary feasibility outcomes: a tutorial",
       "authors": [
-        "Avery KNL",
-        "Williamson PR",
-        "Gamble C",
-        "O'Connell Francischetto E",
-        "Metcalfe C",
-        "Davidson P",
-        "Williams H",
-        "Blazeby JM"
+        "Hemming K",
+        "Taljaard M",
+        "Gkini E",
+        "Bishop J"
       ],
       "year": 2023,
       "doi": "10.1186/s40814-023-01384-1",
       "url": "https://doi.org/10.1186/s40814-023-01384-1",
       "type": "peer_reviewed_methods_article",
-      "use": "Pilot sample-size precision depends on cluster count, cluster sizes, outcome prevalence and intracluster correlation; illustrative 15-cluster guidance is not universal."
+      "use": "Pilot sample-size precision depends on cluster count, cluster sizes, outcome prevalence and intracluster correlation; the paper's 15-cluster example applies only to stated assumptions and is not universal."
     },
     {
       "title": "CONSORT 2010 statement: extension to randomised pilot and feasibility trials",
