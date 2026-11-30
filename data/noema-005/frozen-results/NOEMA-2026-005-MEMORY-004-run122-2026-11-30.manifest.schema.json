@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run122 frozen counterbalanced sweep manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "result_id",
+    "observed_at",
+    "repository",
+    "tested_head_sha",
+    "workflow_run_id",
+    "workflow_run_url",
+    "workflow_artifact_id",
+    "archive_path",
+    "compression",
+    "raw_json_bytes",
+    "raw_json_sha256",
+    "compressed_bytes",
+    "compressed_sha256",
+    "evidence_status",
+    "runner_context",
+    "design",
+    "working_sets",
+    "correctness",
+    "interpretation",
+    "limitations",
+    "privacy",
+    "workflow_artifact_name",
+    "raw_filename",
+    "workflow_artifact_url",
+    "workflow_artifact_zip_sha256",
+    "workflow_artifact_size_bytes",
+    "counterbalanced_schedule_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-004"
+    },
+    "result_id": {
+      "const": "NOEMA-2026-005-MEMORY-004-RUN122"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "tested_head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "workflow_run_id": {
+      "const": 46406441258
+    },
+    "workflow_run_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "workflow_artifact_id": {
+      "const": 15372186013
+    },
+    "archive_path": {
+      "type": "string"
+    },
+    "compression": {
+      "const": "xz+base64"
+    },
+    "raw_json_bytes": {
+      "const": 147818
+    },
+    "raw_json_sha256": {
+      "const": "cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e"
+    },
+    "compressed_bytes": {
+      "const": 11144
+    },
+    "compressed_sha256": {
+      "const": "9086692abccdd08e166c2ee5c0ae88606396ae79fe4946e273b515c3d43b6fa2"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "runner_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecture",
+        "platform_family",
+        "reported_cpu_count",
+        "visible_cgroup_cpu_capacity_upper_bound",
+        "finite_cpu_quota_ancestor_count",
+        "outer_ancestors_may_be_hidden",
+        "reported_l3_cache_bytes",
+        "worker_cpu_clock_available_all_cases",
+        "requested_and_actual_worker_counts"
+      ],
+      "properties": {
+        "architecture": {
+          "const": "x86_64"
+        },
+        "platform_family": {
+          "type": "string"
+        },
+        "reported_cpu_count": {
+          "const": 4
+        },
+        "visible_cgroup_cpu_capacity_upper_bound": {
+          "const": 4
+        },
+        "finite_cpu_quota_ancestor_count": {
+          "const": 0
+        },
+        "outer_ancestors_may_be_hidden": {
+          "const": true
+        },
+        "reported_l3_cache_bytes": {
+          "const": 33554432
+        },
+        "worker_cpu_clock_available_all_cases": {
+          "const": true
+        },
+        "requested_and_actual_worker_counts": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "working_set_bytes",
+        "cases_per_working_set",
+        "repetitions_per_case",
+        "measured_runs_per_working_set",
+        "total_measured_runs",
+        "round_offsets",
+        "host_context_consistent"
+      ],
+      "properties": {
+        "working_set_bytes": {
+          "const": [
+            25165824,
+            100663296,
+            402653184,
+            805306368
+          ]
+        },
+        "cases_per_working_set": {
+          "const": 15
+        },
+        "repetitions_per_case": {
+          "const": 5
+        },
+        "measured_runs_per_working_set": {
+          "const": 75
+        },
+        "total_measured_runs": {
+          "const": 300
+        },
+        "round_offsets": {
+          "const": [
+            0,
+            4,
+            8,
+            12,
+            1
+          ]
+        },
+        "host_context_consistent": {
+          "const": true
+        }
+      }
+    },
+    "working_sets": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "input_bytes",
+          "reported_l3_cache_bytes",
+          "ratio_to_l3",
+          "report_sha256",
+          "four_worker_speedup",
+          "eight_worker_speedup"
+        ],
+        "properties": {
+          "label": {
+            "enum": [
+              "24MiB",
+              "96MiB",
+              "384MiB",
+              "768MiB"
+            ]
+          },
+          "input_bytes": {
+            "type": "integer"
+          },
+          "reported_l3_cache_bytes": {
+            "const": 33554432
+          },
+          "ratio_to_l3": {
+            "type": "number"
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "four_worker_speedup": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "long_double",
+              "neumaier_state"
+            ],
+            "properties": {
+              "long_double": {
+                "type": "number"
+              },
+              "neumaier_state": {
+                "type": "number"
+              }
+            }
+          },
+          "eight_worker_speedup": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "long_double",
+              "neumaier_state"
+            ],
+            "properties": {
+              "long_double": {
+                "type": "number"
+              },
+              "neumaier_state": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serial_naive",
+        "serial_long_double",
+        "serial_neumaier",
+        "openmp_naive_partials",
+        "openmp_long_double",
+        "openmp_neumaier_state"
+      ],
+      "properties": {
+        "serial_naive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "const": 0
+            },
+            "total": {
+              "const": 5
+            }
+          }
+        },
+        "serial_long_double": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "const": 5
+            },
+            "total": {
+              "const": 5
+            }
+          }
+        },
+        "serial_neumaier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "const": 5
+            },
+            "total": {
+              "const": 5
+            }
+          }
+        },
+        "openmp_naive_partials": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "const": 0
+            },
+            "total": {
+              "const": 20
+            }
+          }
+        },
+        "openmp_long_double": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "const": 20
+            },
+            "total": {
+              "const": 20
+            }
+          }
+        },
+        "openmp_neumaier_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "correct",
+            "total"
+          ],
+          "properties": {
+            "correct": {
+              "const": 20
+            },
+            "total": {
+              "const": 20
+            }
+          }
+        }
+      }
+    },
+    "interpretation": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string"
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_cpu_ids_included",
+        "raw_cgroup_paths_included",
+        "mountinfo_included",
+        "process_or_thread_ids_included",
+        "personal_data_included",
+        "secrets_included"
+      ],
+      "properties": {
+        "raw_cpu_ids_included": {
+          "const": false
+        },
+        "raw_cgroup_paths_included": {
+          "const": false
+        },
+        "mountinfo_included": {
+          "const": false
+        },
+        "process_or_thread_ids_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "secrets_included": {
+          "const": false
+        }
+      }
+    },
+    "workflow_artifact_name": {
+      "const": "noema005-counterbalanced-working-set-sweep"
+    },
+    "raw_filename": {
+      "const": "noema005-counterbalanced-working-set-sweep.json"
+    },
+    "workflow_artifact_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "workflow_artifact_zip_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "const": "5e9cd46f0cf2afede591c816a3a6f60201e039ad68f341d4d68465bf28bfe935"
+    },
+    "workflow_artifact_size_bytes": {
+      "const": 21056
+    },
+    "counterbalanced_schedule_sha256": {
+      "const": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac"
+    }
+  }
+}

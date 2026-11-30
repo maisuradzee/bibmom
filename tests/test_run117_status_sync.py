@@ -44,7 +44,7 @@ class Run117StatusSyncTests(unittest.TestCase):
             {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-009"},
         )
 
-    def test_catalogue_preserves_run118_run119_and_adds_run121_preliminary_only(self):
+    def test_catalogue_preserves_run118_run119_and_run121_run122_preliminary_only(self):
         records = self.catalogue["research"]
         self.assertEqual(len(records), 77)
         self.assertTrue(all(item["status"] == "preliminary" for item in records))
@@ -61,9 +61,10 @@ class Run117StatusSyncTests(unittest.TestCase):
         self.assertTrue(all(next(item for item in records if item["id"] == study_id)["status"] == "preliminary" for study_id in run119_ids))
         run121 = next(item for item in records if item["id"] == "NOEMA-2026-087")
         self.assertEqual(run121["status"], "preliminary")
-        self.assertEqual(run121["version"], "1.0")
-        self.assertIn("300 გაზომვა", run121["summary"])
-        self.assertIn("2.787–3.039×", run121["summary"])
+        self.assertEqual(run121["version"], "1.1")
+        self.assertIn("300 measured runs", run121["summary"])
+        self.assertIn("4.258–4.290×", run121["summary"])
+        self.assertEqual(run121["methodology"]["latest_run"]["workflow_run_id"], 46406441258)
 
 
     def test_aquasignal_annex_access_is_fail_closed(self):
@@ -83,8 +84,8 @@ class Run117StatusSyncTests(unittest.TestCase):
 
     def test_infra001_preserves_current_divergence_and_owner_blocker(self):
         infra = next(item for item in self.portfolio["streams"] if item["id"] == "NOEMA-INFRA-001")
-        self.assertIn("1,055 behind", infra["status_detail"])
-        self.assertIn("1,037 behind", infra["status_detail"])
+        self.assertIn("1,236 behind", infra["status_detail"])
+        self.assertIn("1,457 behind", infra["status_detail"])
         self.assertIn("mergeable=false", infra["status_detail"])
         self.assertIn("owner/admin", infra["next_step"].lower())
 
