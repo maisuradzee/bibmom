@@ -15,6 +15,14 @@ class Noema005OpenMPWaitPolicyTests(unittest.TestCase):
         self.assertEqual(study["status"], "preliminary")
         self.assertEqual(study["version"], "1.0")
 
+    def test_portfolio_pins_current_openmp_61_specification(self):
+        root = Path(__file__).resolve().parents[1]
+        portfolio = json.loads((root / "data/research-portfolio.json").read_text(encoding="utf-8"))
+        stream = next(item for item in portfolio["streams"] if item["id"] == "NOEMA-2026-005")
+        source = next(item for item in stream["sources"] if item["url"] == "https://www.openmp.org/spec-html/6.1/openmpsu20.html")
+        self.assertEqual(source["publication_date"], "2026-11")
+        self.assertIn("may or may not abide", source["note"])
+
     def test_frozen_local_probe_reproduces(self):
         result = reproduce()
         self.assertEqual(result["ACTIVE"]["n"], 10)
