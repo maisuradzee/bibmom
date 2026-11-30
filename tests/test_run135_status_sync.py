@@ -26,7 +26,7 @@ class Run135StatusSyncTests(unittest.TestCase):
         self.assertIn("pull/589", self.status)
         self.assertIn("NOEMA-2026-134", self.audit)
 
-    def test_catalogue_remains_preliminary_and_unchanged_in_count(self):
+    def test_catalogue_remains_preliminary_after_run137_identity_additions(self):
         records = self.catalogue["research"]
         self.assertEqual(len(records), 81)
         self.assertEqual(sum(item["status"] == "preliminary" for item in records), 83)
