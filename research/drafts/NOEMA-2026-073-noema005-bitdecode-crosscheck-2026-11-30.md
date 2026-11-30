@@ -101,7 +101,7 @@ The accumulator-state decoder is structurally different from the as_integer_rati
 
 ## წყაროები
 
-- IEEE Std 754-2019: https://standards.ieee.org/standard/754-2019.html
+- IEEE Std 754-2019: https://standards.ieee.org/ieee/754/6210/
 - Python 3.13 struct module: https://docs.python.org/3.13/library/struct.html
 - Python 3.13 fractions module: https://docs.python.org/3.13/library/fractions.html
 - N. J. Higham (1993), “The Accuracy of Floating Point Summation”, SIAM Journal on Scientific Computing 14(4), 783–799, DOI: https://doi.org/10.1137/0914050
