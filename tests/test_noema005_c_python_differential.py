@@ -114,6 +114,7 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
         width = 40 * 16
         observed_threads = set()
         observed_schedules = set()
+        observed_by_request: dict[tuple[int, int], set[int]] = {}
         for output, (expected_units, expected_bits, requested, cyclic, count) in zip(outputs, expectations):
             fields = output.split("\t")
             self.assertEqual(int(fields[0]), cyclic)
@@ -124,6 +125,7 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
             self.assertEqual(int(fields[3]), count)
             observed_threads.add(actual)
             observed_schedules.add(cyclic)
+            observed_by_request.setdefault((cyclic, requested), set()).add(actual)
             states = [signed_accumulator(value) for value in fields[4:8]]
             self.assertEqual(states, [expected_units] * 4)
             result_bits = [int(value, 16) for value in fields[8:12]]
@@ -132,6 +134,10 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
 
         self.assertEqual(observed_schedules, {0, 1})
         self.assertGreater(max(observed_threads), 1, "OpenMP runtime did not create a multi-thread team")
+        print("Observed OpenMP team sizes by schedule/requested team:", sorted(
+            (schedule, requested, sorted(actual_sizes))
+            for (schedule, requested), actual_sizes in observed_by_request.items()
+        ))
 
     def test_nonfinite_inputs_are_rejected(self):
         nan_bits = bits_of(float("nan"))
