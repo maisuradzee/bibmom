@@ -6506,6 +6506,57 @@
         "No study directly measured impact or used a rigorous control group; no pooled causal effect is available.",
         "The new facility contract is synthetic-only and does not authorize data collection or production deployment."
       ]
+    },
+    {
+      "id": "NOEMA-2026-081",
+      "title": "NOEMA-005 — memory-working-set benchmark-ის counterbalanced შესრულების რიგი",
+      "date": "2026-11-30",
+      "category": "reproducible_parallel_floating_point_summation",
+      "summary": "წყაროს აუდიტმა აჩვენა, რომ native C benchmark ჯერ serial შემთხვევებს, შემდეგ OpenMP worker-ებს 1/2/4/8 რიგითობით ასრულებს და თითო შემთხვევაზე ხუთ გაზომვას ზედიზედ აკეთებს. დაემატა SHA-256 seed-ით გამეორებადი counterbalanced scheduler: 15 შემთხვევა, 5 interleaved round, 75 გაზომვა თითო working set-ზე და თითო შემთხვევისთვის ხუთი განსხვავებული პოზიცია. პროტოტიპი ჯერ არ არის ინტეგრირებული C runner-ში და benchmark არ შესრულებულა; არსებული შედეგების მიკერძოება არ დასტურდება.",
+      "file": "research/preprints/NOEMA-2026-081-memory-working-set-counterbalanced-order.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Statistically Rigorous Java Performance Evaluation",
+          "authors": [
+            "Andy Georges",
+            "Dries Buytaert",
+            "Lieven Eeckhout"
+          ],
+          "citation": "Georges, A., Buytaert, D. & Eeckhout, L. (2007). OOPSLA '07, pp. 57–76. doi:10.1145/1297027.1297033.",
+          "url": "https://doi.org/10.1145/1297027.1297033",
+          "type": "peer_reviewed_conference_paper",
+          "publication_date": "2007-10-21",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Rigorous Benchmarking in Reasonable Time",
+          "authors": [
+            "Tomas Kalibera",
+            "Richard Jones"
+          ],
+          "citation": "Kalibera, T. & Jones, R. (2013). ISMM 2013, pp. 63–74. doi:10.1145/2464157.2464160.",
+          "url": "https://doi.org/10.1145/2464157.2464160",
+          "type": "peer_reviewed_conference_paper",
+          "publication_date": "2013-06-20",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "protocol": "data/noema-005/memory-working-set-order-protocol-2026-11-30.json",
+        "reproduction": "python scripts/reproduce_noema005_measurement_order.py",
+        "validation": "Closed JSON Schema; deterministic SHA-256 Fisher–Yates schedule reproduction; 15-case coverage, 5-round position uniqueness and 75-run count tests.",
+        "source_audit": "Pinned current C benchmark and Python sweep on Main e844753; serial cases run first, OpenMP cases in fixed worker order, and each case's five samples are consecutive.",
+        "implementation_status": "Scheduler prototype only; native C runner integration and benchmark execution not yet performed."
+      },
+      "limitations": [
+        "The scheduler is not integrated into the native C benchmark runner and no timing data were generated.",
+        "Fixed order is a potential confound, not proof that existing results are biased.",
+        "Counterbalancing does not control VM host migration, CPU contention, thermal/power state, NUMA placement or memory-controller behavior.",
+        "Working-set sizes remain in fixed order in the parent sweep and require a separate design.",
+        "No independent physical x86-64/ARM64 replication or external numerical-method review was performed."
+      ]
     }
   ]
 }
