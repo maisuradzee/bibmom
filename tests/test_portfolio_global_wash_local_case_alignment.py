@@ -15,7 +15,7 @@ class PortfolioGlobalWashLocalCaseAlignmentTests(unittest.TestCase):
         global_wash = streams["NOEMA-2026-095"]
         self.assertIn("JMP", global_wash["next_step"])
         self.assertIn("GLAAS", global_wash["next_step"])
-        self.assertIn("NOEMA-2026-065", global_wash["next_step"])
+        self.assertIn("NOEMA-2026-079", global_wash["next_step"])
         self.assertIn("global WASH", global_wash["status_detail"])
         local = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-065")
         self.assertIn("Bakuriani", local["title"])
