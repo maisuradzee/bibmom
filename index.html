@@ -118,7 +118,7 @@
 
     <section class="discussion-section section-wrap" id="discussion">
       <div class="section-heading">
-        <div><div class="section-kicker">03 / ღია განხილვა</div><h2>განხილვის რეჟიმი</h2></div>
+        <div><div class="section-kicker">04 / ღია განხილვა</div><h2>განხილვის რეჟიმი</h2></div>
         <span class="section-note">კითხვა · არგუმენტი · მტკიცებულება</span>
       </div>
       <div class="discussion-intro">
@@ -137,7 +137,7 @@
 
     <section class="method-section" id="method">
       <div class="section-wrap">
-        <div class="section-kicker">04 / მეთოდი</div><h2>იდეიდან<br><em>მტკიცებულებამდე.</em></h2>
+        <div class="section-kicker">05 / მეთოდი</div><h2>იდეიდან<br><em>მტკიცებულებამდე.</em></h2>
         <div class="method-grid">
           <article><span>01</span><h3>კითხვა</h3><p>ვაყალიბებთ მნიშვნელოვან, კონკრეტულ და შემოწმებად საკვლევ კითხვას.</p></article>
           <article><span>02</span><h3>მტკიცებულება</h3><p>ვაგროვებთ წყაროებს, ვამოწმებთ მათ სანდოობას და ვადარებთ განსხვავებულ ახსნებს.</p></article>
@@ -148,7 +148,7 @@
     </section>
 
     <section class="about-section section-wrap" id="about">
-      <div class="section-kicker">05 / NOEMA</div><div><h2>კვლევა — არა საბოლოო პასუხი,<br><em>არამედ უკეთესი კითხვა.</em></h2><p>პლატფორმა ვითარდება ეტაპობრივად. ამ საწყის ვერსიაში კვლევები ინახება GitHub-ში, ხოლო მათი საჯარო ინდექსი წარმოდგენილია JSON ფორმატით. ავტომატური კვლევა და ვებსაიტის გამოქვეყნება ცალკე, შემოწმებადი პროცესებია.</p><a class="text-link" href="https://github.com/maisuradzee/bibmom" target="_blank" rel="noreferrer">იხილე პროექტის კოდი ↗</a></div>
+      <div class="section-kicker">06 / NOEMA</div><div><h2>კვლევა — არა საბოლოო პასუხი,<br><em>არამედ უკეთესი კითხვა.</em></h2><p>პლატფორმა ვითარდება ეტაპობრივად. ამ საწყის ვერსიაში კვლევები ინახება GitHub-ში, ხოლო მათი საჯარო ინდექსი წარმოდგენილია JSON ფორმატით. ავტომატური კვლევა და ვებსაიტის გამოქვეყნება ცალკე, შემოწმებადი პროცესებია.</p><a class="text-link" href="https://github.com/maisuradzee/bibmom" target="_blank" rel="noreferrer">იხილე პროექტის კოდი ↗</a></div>
     </section>
   </main>
 
@@ -456,11 +456,7 @@
       async function decidePermission(requestId, decision) {
         try {
           const body = { decision, expires_in_days: 30 };
-          if (decision === 'approve') {
-            body.approved_scopes = Array.from(permissionList.querySelectorAll('article'))
-              .map(() => null).filter(Boolean);
-          }
-          // Approve only requested scopes; the owner may narrow them in a future control.
+          // Approve only the requested read-only scopes shown in the permission card.
           const current = (await api('/api/v1/permissions', { headers: authHeaders() })).requests
             .find(item => item.request_id === requestId);
           if (decision === 'approve') body.approved_scopes = current.requested_scopes;
