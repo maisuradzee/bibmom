@@ -1,3 +1,36 @@
+## Run108 — 2026-11-30
+
+**Inspected Main at run start:** bd0d6d056bff4689b324bad852d610b00124f183. This is a branch/PR update only; no direct-Main write or merge is claimed.
+
+### AquaSignal — existing Decree 424 study, privacy boundary extension
+
+- Primary source: Government Decree No.424, adopted 2026-08-31 and effective 2026-09-01. Article 2 covers fresh-drinking-water boreholes deeper than 20 m, including successful, insufficient-quality/quantity and dry outcomes; Article 2(2) lists mineral/thermal/medicinal waters and pre-effective-date boreholes as exclusions.
+- Article 6(1)(a): driller submission within 15 working days after drilling completion. Article 5(1)(a): NEA notification within 10 working days after receipt that the information was placed in the hydrogeological database.
+- NEA's 2026-09-01 notice states that household wells on citizens' homestead plots are excluded before and after the effective date. Article 2 does not separately name this category; the relationship remains a legal-clarification blocker.
+- Added field-level disclosure classification to the existing NOEMA-2026-008 record. Direct identifiers, contacts, exact address/cadastral/UTM coordinates and controlled technical/sample data are not public. Aggregate candidates require independent disclosure review; no numeric threshold is invented.
+- No registry payload, real well record, owner/driller value, exact coordinate or laboratory result was accessed or added. Registration is not potability evidence.
+
+### AquaSignal GIS access gate hardening
+
+- A URL plus caller-supplied metadata flags cannot authorize ingestion.
+- A trusted authorization-verifier callback is required; absent, rejecting or raising verifiers fail closed.
+- Public HTTPS reference hygiene rejects user-info, control characters and credential-like query/fragment parameter names.
+- The verifier remains an external trust boundary; no verifier is configured for NEA122–124, which remain metadata-only.
+
+### NOEMA-005 / PR #497 read-back
+
+- Run106 reports two hosted runs per architecture from the same GitHub-hosted provider, not independent physical hosts.
+- On the frozen two-layout fixture, exact superaccumulator and Neumaier methods matched 200/200 runs each across both runs; long double matched 150/200; naive and pairwise matched 0/200.
+- x86-64 speedup variability was high; 8 requested workers exceeded the reported four CPUs. Whole-process RSS is not per-method memory.
+- No representative scientific workload, bare-metal replication or external peer review is claimed.
+
+### Portfolio and publication
+
+- Five active streams remain: AquaSignal, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
+- No study was promoted to Published.
+- Main branch protection is still reported false by the available repository metadata; PR #429 remains owner-blocked and unmerged.
+- This PR branch is not merged. CI and Pages for the new head are pending until the final commit is checked.
+
 ## Run105 — 2026-11-30
 
 **Main before status-sync PR #496:** `fe14700adc022dcec0cedbc31ab5585c1ab1a978`.  
