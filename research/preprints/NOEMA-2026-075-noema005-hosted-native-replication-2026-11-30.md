@@ -22,7 +22,7 @@ Each architecture ran two synthetic layouts, five methods, requested teams of 1/
 
 Both jobs compiled with GCC 13.3.0. Both installed MPFR/GMP development libraries, verified MPFR 4.2.1, and passed the MPFR rounding and integer/Decimal oracle test suites. The C exact-accumulator self-test passed on both architectures.
 
-The raw JSON reports are preserved as gzip files:
+The raw JSON reports are preserved as gzip files after public-boundary sanitization (raw timing and correctness samples are unchanged):
 - `data/noema-005/run106-native-linux-x86_64.json.gz`
 - `data/noema-005/run106-native-linux-arm64.json.gz`
 
@@ -37,13 +37,14 @@ python -m unittest discover -s tests -p 'test_noema005_run106_native_replication
 
 | Field | Linux x86-64 | Linux ARM64 |
 |---|---:|---:|
+| Runner image | ubuntu-24.04 | ubuntu-24.04-arm |
 | Reported CPU count | 4 | 4 |
 | OpenMP version macro | 201511 | 201511 |
 | `LDBL_MANT_DIG` | 64 | 113 |
 | `sizeof(long double)` | 16 | 16 |
 | Whole-process peak RSS | 17,356 KiB | 16,628 KiB |
 
-The process RSS is one whole-process peak after all methods; it is not a per-method memory measurement.
+The public raw reports retain coarse runner/architecture/compiler/runtime metadata and all timing/correctness samples, but omit ephemeral paths and detailed kernel/cloud-provider build strings. The process RSS is one whole-process peak after all methods; it is not a per-method memory measurement.
 
 ## REPRODUCED RESULT — accuracy on this fixture
 
