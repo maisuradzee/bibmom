@@ -1232,7 +1232,8 @@
         "Run104: reproduce 24 permutations of a cancellation fixture and 500 deterministic finite-float cases against an exact Fraction reference; no performance benchmark or MPFR cross-check is claimed.",
         "Run106: bind NOEMA-2026-074 to the exact C Git blob SHA-1; parse native limb/repeat/value macros and verify the repeat-cap, element-count and triplet-index expressions before reproducing the frozen bound. Add fail-closed drift tests.",
         "Run106: run the exact same pinned C source on one GitHub-hosted Linux x86-64 and one Linux ARM64 runner; 250,000 repeats, two cancellation layouts, five algorithms, requested 1/2/4/8 OpenMP workers, one warm-up and five measured repetitions. Reproduce raw report SHA-256, source SHA, accuracy counts and exact-method median timing from compressed reports.",
-        "Run106 repeatability: repeat the full two-architecture matrix in a second GitHub-hosted workflow run with identical source SHA; preserve four sanitized raw reports and compare paired worker/layout speedups. Treat run-to-run differences as exploratory hosted-runner variability."
+        "Run106 repeatability: repeat the full two-architecture matrix in a second GitHub-hosted workflow run with identical source SHA; preserve four sanitized raw reports and compare paired worker/layout speedups. Treat run-to-run differences as exploratory hosted-runner variability.",
+        "Run108: add a C/Python differential harness over 74 deterministic finite-binary64 vectors and 1/2/4/8 partition counts; compare the signed 2,560-bit state and final binary64 bits for serial, forward, reverse and balanced merges against Python Fraction on hosted x86-64 and ARM64. The harness is serial and tests merge trees, not OpenMP execution."
       ],
       "sources": [
         {
@@ -2255,7 +2256,8 @@
         "Cross-run accuracy check: Neumaier-state 576/576 exact across Run52/58/89; wall-time speedup not established.",
         "Every frozen cross-run input summary is pinned by its exact Git blob SHA-1; all four expected runner/runtime cells are unique and per-cell accuracy, CPU/wall denominators, aggregate counts and median flags reconcile.",
         "Run106 hosted native replication across two runs: exact superaccumulator 200/200 and Neumaier state 200/200 on the two frozen cancellation layouts across x86-64 and ARM64; long-double precision and exact-method timing are reported per architecture, with four sanitized raw reports hash-verified.",
-        "Run106 repeatability: same exact/Neumaier correctness counts across two hosted runs; paired exact-method speedup ratios vary up to 2.653× x86-64 and 1.147× ARM64, with no causal attribution."
+        "Run106 repeatability: same exact/Neumaier correctness counts across two hosted runs; paired exact-method speedup ratios vary up to 2.653× x86-64 and 1.147× ARM64, with no causal attribution.",
+        "C/Python exact accumulator state and final binary64 bits agree for every deterministic vector and partition merge tree on hosted x86-64 and ARM64."
       ],
       "last_reviewed": "2026-11-30"
     },
