@@ -5080,12 +5080,12 @@
     {
       "id": "NOEMA-2026-065",
       "title": "Georgia — Bakuriani and Didi Mitarbi wastewater EIA process chronology and public-review evidence",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "category": "Global WASH / Georgia wastewater governance / EIA evidence",
-      "summary": "The NEA and Environmental Assessment Portal show an active 2026 EIA process for the Bakuriani/Didi Mitarbi sewerage and wastewater-treatment project, with a public hearing on 29 December 2026 and written comments through 20 January 2027. Run99 adds an official UWSCG/ADB technical assignment describing a historical 21 km Bakuriani sewer network, a nonfunctional 1970s treatment plant and no centralized sewerage in Didi Mitarbi (issue date not visible; not current asset verification); UWSCG's 22 July 2026 notice reports 43% first-zone progress, while the Ministry of Infrastructure reports 17.3 km sewerage and 19.3 km water-supply network arranged, but equivalence to the active EIA scope and as-built acceptance are unverified. A 2024 peer-reviewed Montafon study reports 4–5x short-term COD/N peaks below 12°C; this is context only, not a Bakuriani measurement. No pollution, permit, approval or health-impact conclusion is made.",
+      "summary": "Run111 adds a legal-timeline audit against the 24 June 2026 consolidated Environmental Assessment Code. The Code defines 'day' as a working day; Article 12 uses 40 working days for comments, a 25–30 working-day hearing window and at least 20 working days' hearing notice. The NEA page's 19 November 'start date' is not assumed to be the portal publication date. Exact portal/hearing-notice timestamps and the official working-day calendar remain unavailable, so timeline compliance is NOT VERIFIABLE. The 29 December 2026 hearing and 20 January 2027 inclusive comment deadline remain as stated by NEA. No EIA report or project-specific impact data were reviewed.",
       "file": "research/preprints/NOEMA-2026-065-bakuriani-didi-mitarbi-wastewater-eia-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "Public-hearing notice: Bakuriani and Didi Mitarbi sewerage system and wastewater treatment plant",
@@ -5121,6 +5121,29 @@
           "type": "peer_reviewed_journal_article",
           "publication_date": "2023-03-10",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "Environmental Assessment Code — consolidated version 24 June 2026",
+          "authors": [
+            "Parliament of Georgia"
+          ],
+          "citation": "Law of Georgia, Environmental Assessment Code, consolidated publication dated 24 June 2026; Articles 3(1)(p), 10, 12 and 13.",
+          "url": "https://matsne.gov.ge/ka/document/view/3691981",
+          "type": "official_legislation",
+          "publication_date": "2026-06-24",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "World Bank Group EHS Guidelines for Water and Sanitation",
+          "authors": [
+            "World Bank Group / International Finance Corporation"
+          ],
+          "citation": "World Bank Group, Environmental, Health, and Safety Guidelines for Water and Sanitation, 10 December 2007.",
+          "url": "https://www.ifc.org/content/dam/ifc/doc/2000/2007-water-and-sanitation-ehs-guidelines-en.pdf",
+          "type": "technical_good_industry_practice",
+          "publication_date": "2007-12-10",
+          "accessed_at": "2026-11-30",
+          "note": "Used as non-binding technical context only; not Georgian law or a finding about the project."
         }
       ],
       "methodology": {
@@ -5128,8 +5151,9 @@
         "chronology": "Preserve each procedure row and its status date as a separate event; do not infer the reason for the 2024 termination or treat the 2026 active procedure as an approval.",
         "public_participation": "Record the notice's 2026-12-29 14:00 hearing and 2027-01-20 inclusive written-comment deadline with the stated official submission route.",
         "peer_review_context": "Use the Italian tourist-area WWTP LCA only to justify checking seasonal flow/load assumptions; do not transfer its measurements or conclusions to Georgia.",
-        "innovation": "Prototype a metadata-only EIA-to-operations evidence ladder. Require dated source evidence for each promotion from not_assessed through documented, approved, implemented and operationally_verified.",
-        "related_documents": "Transcribed five related-document metadata rows (registration dates, document numbers and categories); none of the linked document bodies was extracted."
+        "innovation": "A closed JSON evidence snapshot and fail-closed validator keep legal-timeline status NOT_VERIFIABLE until the required timestamps/calendar exist, and prevent EIA review items from being marked reviewed without a hashed source and page/section reference.",
+        "related_documents": "Transcribed five related-document metadata rows (registration dates, document numbers and categories); none of the linked document bodies was extracted.",
+        "legal_timing": "Cross-check the NEA notice against the 24 June 2026 consolidated Environmental Assessment Code. Preserve the NEA 'დაწყების თარიღი' as a procedure start date, not as a portal publication timestamp. Article 3(1)(p) defines a day as a working day; do not compute statutory windows without exact portal/hearing-notice timestamps and an authoritative working-day calendar."
       },
       "limitations": [
         "No current EIA report, non-technical summary, maps or technical annexes were extracted.",
@@ -5137,7 +5161,9 @@
         "The portal lists deficiency letter no. 2939 on the 2024-09-30 termination date, but its contents and causal relationship are unverified.",
         "No local wastewater flow/load or seasonal occupancy series was obtained.",
         "The peer-reviewed seasonal-loading study concerns Italian plants and is contextual only; it does not establish a local effect in Bakuriani or Didi Mitarbi.",
-        "No environmental approval, construction completion, current discharge or public-health impact is established."
+        "No environmental approval, construction completion, current discharge or public-health impact is established.",
+        "The exact environmental-portal publication timestamp, hearing-notice publication timestamp and authoritative Georgian working-day calendar were not obtained; statutory timeline compliance is not assessed.",
+        "The portal retrieval failure is specific to this run's reader and does not establish public inaccessibility."
       ]
     },
     {
