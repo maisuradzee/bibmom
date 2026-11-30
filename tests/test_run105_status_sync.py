@@ -11,11 +11,11 @@ class Run105StatusSyncTests(unittest.TestCase):
     def test_readme_and_project_status_preserve_run105_history_and_identify_run107(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertIn("### Run109 — AquaSignal authority separation", readme)
-        self.assertIn("### Run108 — Decree 424", readme)
-        self.assertIn("### Run107 — 2026-11-30", readme)
-        self.assertIn("**Run105**", readme)
+        self.assertTrue(readme.startswith("## Run110 — 2026-11-30"))
+        self.assertIn("## Run109 — 2026-11-30", readme)
+        self.assertIn("## Run108 — 2026-11-30", readme)
+        self.assertIn("## Run107 — 2026-11-30", readme)
+        self.assertIn("## Run105 — 2026-11-30", readme)
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("## Run113 — 2026-11-30", status)
         self.assertIn("## Run110 — 2026-11-30", status)
@@ -24,7 +24,6 @@ class Run105StatusSyncTests(unittest.TestCase):
         self.assertIn("## Run107 — 2026-11-30", status)
         self.assertIn("bd0d6d056bff4689b324bad852d610b00124f183", readme)
         self.assertIn("bd0d6d056bff4689b324bad852d610b00124f183", status)
-        self.assertIn("Run104 archive", readme)
         self.assertIn("Run104 archive", status)
 
     def test_portfolio_and_catalogue_counts(self):

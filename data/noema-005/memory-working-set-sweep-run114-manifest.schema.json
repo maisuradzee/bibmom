@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run114 frozen working-set result manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "status",
+    "artifact",
+    "result_file",
+    "provenance",
+    "results",
+    "interpretation",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-002"
+    },
+    "status": {
+      "const": "validated_frozen_result"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_run_id",
+        "artifact_id",
+        "name",
+        "url",
+        "digest",
+        "size_bytes",
+        "created_at",
+        "expires_at",
+        "retention_days"
+      ],
+      "properties": {
+        "workflow_run_id": {
+          "type": "integer"
+        },
+        "artifact_id": {
+          "type": "integer"
+        },
+        "name": {
+          "const": "noema005-memory-working-set-sweep"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "retention_days": {
+          "const": 30
+        }
+      }
+    },
+    "result_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "encoding",
+        "raw_json_size_bytes",
+        "compressed_gzip_size_bytes",
+        "base64_text_size_bytes",
+        "raw_json_sha256",
+        "compressed_gzip_sha256"
+      ],
+      "properties": {
+        "path": {
+          "const": "data/noema-005/memory-working-set-sweep-run114-2026-11-30.json.gz.b64"
+        },
+        "encoding": {
+          "const": "base64(gzip(JSON))"
+        },
+        "raw_json_size_bytes": {
+          "const": 81627
+        },
+        "compressed_gzip_size_bytes": {
+          "const": 8829
+        },
+        "base64_text_size_bytes": {
+          "const": 11773
+        },
+        "raw_json_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compressed_gzip_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captured_at_utc",
+        "tested_head_sha",
+        "protocol_sha256",
+        "source_sha256",
+        "runner_sha256",
+        "machine",
+        "platform",
+        "cpu_count",
+        "cpuset",
+        "cgroup_cpu_max",
+        "host_context_consistent",
+        "reported_l3_cache"
+      ],
+      "properties": {
+        "captured_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tested_head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "protocol_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "runner_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "machine": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "cpu_count": {
+          "type": "integer"
+        },
+        "cpuset": {
+          "type": "string"
+        },
+        "cgroup_cpu_max": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host_context_consistent": {
+          "const": true
+        },
+        "reported_l3_cache": {
+          "type": "object"
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "l3_cache_bytes",
+        "actual_openmp_team_sizes_match_requested",
+        "overall_correctness",
+        "working_sets"
+      ],
+      "properties": {
+        "l3_cache_bytes": {
+          "const": 33554432
+        },
+        "actual_openmp_team_sizes_match_requested": {
+          "const": true
+        },
+        "overall_correctness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "serial_naive",
+            "serial_long_double",
+            "serial_neumaier",
+            "openmp_naive_partials",
+            "openmp_long_double",
+            "openmp_neumaier_state"
+          ],
+          "properties": {
+            "serial_naive": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "correct_runs",
+                "total_runs"
+              ],
+              "properties": {
+                "correct_runs": {
+                  "const": 0
+                },
+                "total_runs": {
+                  "const": 5
+                }
+              }
+            },
+            "serial_long_double": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "correct_runs",
+                "total_runs"
+              ],
+              "properties": {
+                "correct_runs": {
+                  "const": 5
+                },
+                "total_runs": {
+                  "const": 5
+                }
+              }
+            },
+            "serial_neumaier": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "correct_runs",
+                "total_runs"
+              ],
+              "properties": {
+                "correct_runs": {
+                  "const": 5
+                },
+                "total_runs": {
+                  "const": 5
+                }
+              }
+            },
+            "openmp_naive_partials": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "correct_runs",
+                "total_runs"
+              ],
+              "properties": {
+                "correct_runs": {
+                  "const": 0
+                },
+                "total_runs": {
+                  "const": 20
+                }
+              }
+            },
+            "openmp_long_double": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "correct_runs",
+                "total_runs"
+              ],
+              "properties": {
+                "correct_runs": {
+                  "const": 20
+                },
+                "total_runs": {
+                  "const": 20
+                }
+              }
+            },
+            "openmp_neumaier_state": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "correct_runs",
+                "total_runs"
+              ],
+              "properties": {
+                "correct_runs": {
+                  "const": 20
+                },
+                "total_runs": {
+                  "const": 20
+                }
+              }
+            }
+          }
+        },
+        "working_sets": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "input_bytes",
+              "working_set_to_l3_ratio",
+              "capacity_relation",
+              "report_sha256",
+              "process_peak_rss_platform_units",
+              "effective_input_throughput_gb_s"
+            ],
+            "properties": {
+              "label": {
+                "enum": [
+                  "24MiB",
+                  "96MiB",
+                  "384MiB",
+                  "768MiB"
+                ]
+              },
+              "input_bytes": {
+                "type": "integer"
+              },
+              "working_set_to_l3_ratio": {
+                "type": "number"
+              },
+              "capacity_relation": {
+                "enum": [
+                  "below_or_equal_reported_l3",
+                  "above_reported_l3"
+                ]
+              },
+              "report_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "process_peak_rss_platform_units": {
+                "type": "integer"
+              },
+              "effective_input_throughput_gb_s": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 100
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    }
+  }
+}

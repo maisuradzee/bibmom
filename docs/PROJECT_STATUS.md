@@ -2728,3 +2728,37 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 - No physical-host benchmark, EIA report review, 112 service telemetry, NEA payload ingestion, private restore or independent peer review is claimed.
 
 Full audit: [Run113](run-audits/2026-11-30-run-113.md).
+
+
+## Run114 — 2026-11-30: current read-backs and three-run NOEMA-005 result
+
+**Final Main:** `1d5df613e0c7bb510a2f2bb701cbd787d4058a79`. Main Quality CI: 1,701 passed / 1 optional skip; WRP reproduction and Pages deployment passed.
+
+### NOEMA-005 — three hosted working-set sweeps
+
+- Experiment NOEMA-2026-005-MEMORY-002 ran 24, 96, 384 and 768 MiB aligned resident arrays; 15 serial/OpenMP cases per size; one warm-up and five measured repetitions (300 measured runs per hosted sweep).
+- Three runs used the same C-source, Python-runner and protocol SHA-256 values:
+  - Azure-labelled, 32 MiB L3, ratios 0.75/3/12/24; workflow 46359363565; tested head `d1db3b753ff62a5d30aebd8de37a13a787f1a5a2`.
+  - AWS-labelled, 480 MiB L3, ratios 0.05/0.2/0.8/1.6; workflow 46360265853; tested head `dd040191784dbaea7973a9e2886e1b25364123b6`.
+  - Azure-labelled repeat, 32 MiB L3, ratios 0.75/3/12/24; workflow 46360803405; tested head `6febfb45c72a2e262f83efaf8b6232447facd6b1`.
+- All three reproduced the same accuracy: serial naive 0/5, long double/Neumaier 5/5; OpenMP naive partials 0/20, long double/Neumaier-state 20/20.
+- Four-worker effective input throughput differed substantially across runner contexts and repeated Azure-labelled runs. Do not pool timings or claim portable speedups. Eight requested workers were oversubscribed on four visible CPUs. Effective input throughput is not DRAM bandwidth.
+- The first raw result is frozen in-repository as base64-gzip with manifest and Quality CI reproduction. Second/third raw reports remain in Actions artifacts; compact summaries, digests and a no-pooling comparison file are committed.
+- Cache discovery uses Linux sysfs level/type/size/shared_cpu_list/id across every CPU. Only one level-3 Unified instance yields a nominal capacity ratio; multiple instances are not summed. No cache-residency, DRAM or NUMA claim.
+
+### Methodological limitation
+
+The C source reuses one initialized input array across a fixed serial-then-OpenMP case order; there is no cache flush, randomized order or per-method process isolation, and OpenMP state allocation/free is inside the timed call. This confounds cache state and means timings are exploratory composite measurements, not a method ranking or DRAM-bandwidth result. Protocol v2 with counterbalanced order, explicit cold/warm phases and hardware counters remains an UNTESTED IDEA.
+
+### Other active streams
+
+- **AquaSignal / NOEMA-006:** Decree №447 annual monitoring-plan deadline is 2026-12-01; it had not elapsed at this snapshot. NEA data payload and submission/approval/publication evidence remain blocked.
+- **NOEMA-007:** UNDRR 2026 reports 136 countries with MHEWS, 64 with all four pillars and 72/136 reporting risk knowledge. Country counts are not population coverage. Georgian warning-event telemetry remains unavailable.
+- **NOEMA-009:** NEA public hearing is listed for 2026-12-29; written comments through 2027-01-20. EIA report and exact portal timestamp unavailable; no legal-compliance or environmental-impact conclusion.
+- **INFRA-001:** PR #429 is 14 ahead / 843 behind; Main protection metadata reports protected=false and zero rulesets. PR #429 remains unmerged pending owner action and independent restore review.
+
+### Portfolio and limits
+
+Five active streams remain. Catalogue: 68 Preliminary / 0 Published. No Published promotion. No physical-host or ARM64 experiment, memory-controller counters, private restore, live NEA telemetry, Georgian warning-event outcome data or EIA report review is claimed.
+
+Full audit: `docs/run-audits/2026-11-30-run-114.md`.

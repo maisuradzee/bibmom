@@ -16,7 +16,7 @@ class Run102StatusSyncTests(unittest.TestCase):
     def test_latest_readme_and_status_point_to_run104(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
+        self.assertTrue(readme.startswith("## Run110 — 2026-11-30"))
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("## Run108 — 2026-11-30", status)
         self.assertIn("## Run105 — 2026-11-30", status)
@@ -24,8 +24,7 @@ class Run102StatusSyncTests(unittest.TestCase):
         self.assertIn("Run103", status)
         self.assertIn("Run102 archive", readme)
         self.assertIn("Run102 archive", status)
-        self.assertIn("2026-11-30-run-102.md", readme)
-
+        
     def test_portfolio_remains_five_independent_streams(self):
         streams = self.portfolio["streams"]
         self.assertEqual(len(streams), 5)

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Azure repeat working-set sweep summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "status",
+    "snapshot_date",
+    "tested_head_sha",
+    "workflow_run_id",
+    "artifact_id",
+    "artifact_zip_size_bytes",
+    "artifact_zip_sha256",
+    "result_json_size_bytes",
+    "result_json_sha256",
+    "protocol_sha256",
+    "source_sha256",
+    "runner_sha256",
+    "host",
+    "design",
+    "working_sets",
+    "interpretation",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-002"
+    },
+    "status": {
+      "const": "preliminary_result"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30"
+    },
+    "tested_head_sha": {
+      "const": "6febfb45c72a2e262f83efaf8b6232447facd6b1"
+    },
+    "workflow_run_id": {
+      "const": 46360803405
+    },
+    "artifact_id": {
+      "const": 15349474395
+    },
+    "artifact_zip_size_bytes": {
+      "const": 8926
+    },
+    "artifact_zip_sha256": {
+      "const": "28566788441c6d30be1d273f806d6fcfb5a73cce892760b1a2260c7629ff4689"
+    },
+    "result_json_size_bytes": {
+      "const": 81514
+    },
+    "result_json_sha256": {
+      "const": "4928d23ea428c06b4d4b5608cf2b9c2c1237ceba451ad174f52dc49708ba89cc"
+    },
+    "protocol_sha256": {
+      "const": "230549b3bbdf4e000cc49c7f741432cc23ff14003f91a1fc7e2e9d9ab12f42cc"
+    },
+    "source_sha256": {
+      "const": "dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac"
+    },
+    "runner_sha256": {
+      "const": "58034078b99afc89802ed789c9e76b5de9ba5bf1224172a66be202b3ba85ef05"
+    },
+    "host": {
+      "type": "object",
+      "required": [
+        "machine",
+        "platform",
+        "cpu_count",
+        "cpuset_cpus",
+        "l3_cache_bytes",
+        "l3_cache_shared_cpu_list",
+        "l3_cache_instances",
+        "compiler_version",
+        "long_double_mant_dig"
+      ],
+      "properties": {
+        "machine": {
+          "const": "x86_64"
+        },
+        "platform": {
+          "const": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+        },
+        "cpu_count": {
+          "const": 4
+        },
+        "cpuset_cpus": {
+          "const": "0-3"
+        },
+        "l3_cache_bytes": {
+          "const": 33554432
+        },
+        "l3_cache_shared_cpu_list": {
+          "const": "0-3"
+        },
+        "l3_cache_instances": {
+          "const": 1
+        },
+        "compiler_version": {
+          "const": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+        },
+        "long_double_mant_dig": {
+          "const": 64
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "required": [
+        "total_measured_runs",
+        "requested_workers"
+      ],
+      "properties": {
+        "total_measured_runs": {
+          "const": 300
+        },
+        "requested_workers": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        }
+      }
+    },
+    "working_sets": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "input_bytes",
+          "working_set_to_l3_ratio",
+          "report_sha256",
+          "correctness",
+          "serial",
+          "openmp_4",
+          "openmp_8"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "input_bytes": {
+            "type": "integer"
+          },
+          "working_set_to_l3_ratio": {
+            "type": "number"
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "correctness": {
+            "type": "object"
+          },
+          "serial": {
+            "type": "object"
+          },
+          "openmp_4": {
+            "type": "object"
+          },
+          "openmp_8": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "interpretation": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
