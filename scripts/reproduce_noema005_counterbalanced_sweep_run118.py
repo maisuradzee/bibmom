@@ -34,7 +34,7 @@ def validate_frozen_report(raw: bytes, manifest: dict[str, Any]) -> dict[str, An
         if report.get(key) != manifest[key]:
             raise ValueError(f"frozen report {key} differs from manifest")
     provenance = report.get("provenance", {})
-    for key in ("tested_head_sha", "source_sha256", "runner_sha256"):
+    for key in ("tested_head_sha", "source_sha256", "runner_sha256", "captured_at_utc"):
         if provenance.get(key) != manifest[key]:
             raise ValueError(f"frozen report provenance {key} differs from manifest")
     embedded = report.get("working_sets", [{}])[0].get("report", {})
