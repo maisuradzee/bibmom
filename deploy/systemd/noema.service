@@ -12,7 +12,7 @@ StateDirectory=noema
 StateDirectoryMode=0750
 UMask=0077
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/opt/noema/.venv/bin/python -m noema_core.service --db /var/lib/noema/noema-jobs.sqlite3 --poll-interval 1 --self-check-interval 300
+ExecStart=/opt/noema/.venv/bin/python -m noema_core.service --db /var/lib/noema/noema-jobs.sqlite3 --intake-dir /var/lib/noema/intake --poll-interval 1 --self-check-interval 300
 Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM
