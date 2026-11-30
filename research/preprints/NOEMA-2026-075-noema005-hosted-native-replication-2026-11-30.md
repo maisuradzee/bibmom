@@ -145,3 +145,24 @@ Preliminary only. The hosted runs and raw samples are reproducible and both MPFR
 The new harness tests deterministic partition/merge-tree correctness in a serial test process; it does not itself create OpenMP threads. Actual OpenMP team-size/timing measurements remain in the Run106 native benchmark. Both workflow jobs are GitHub-hosted runners from the same provider, not independent physical machines.
 
 **Exact tested head:** f8cc00a94bdd67f7b36a718ae8cd820a34068a2f.
+
+
+## Run109 — actual OpenMP partition execution with exact Python reference
+
+**REPRODUCED RESULT:** the differential harness was extended to execute real OpenMP parallel regions rather than constructing shards serially. Each thread accumulates into a private 2,560-bit exact state. Two OpenMP schedules are exercised: `schedule(static)` and `schedule(static, 1)`. The harness records the runtime-reported team size and requires at least one multi-thread team on each hosted architecture.
+
+- 74 deterministic finite-binary64 vectors: 10 explicit edge fixtures plus 64 seeded random vectors.
+- Requested team sizes: 1, 2, 4 and 8.
+- Two schedules per requested team size: contiguous static and cyclic static-chunk-1.
+- 592 schedule/team/vector cases per architecture (74 × 4 × 2), on hosted Linux x86-64 and ARM64.
+- For every case, each thread updates its own exact accumulator concurrently. After the parallel region, serial, forward, reverse and balanced merges are compared with the exact Python `Fraction` sum in 2^-1074 integer units; all four final binary64 bit patterns must match.
+- The test rejects non-finite inputs and verifies that the OpenMP runtime actually created a team larger than one thread on each architecture.
+- Native workflow [46339498599](https://github.com/maisuradzee/bibmom/actions/runs/46339498599) passed on both hosted architectures. The new OpenMP differential test passed on both; the quality workflow [46339498602](https://github.com/maisuradzee/bibmom/actions/runs/46339498602) and WRP reproduction [46339498814](https://github.com/maisuradzee/bibmom/actions/runs/46339498814) also passed.
+
+This is a real concurrent OpenMP correctness test, not a new performance benchmark. The merge permutations occur after the parallel accumulation region. The exact thread counts are runtime-reported and are not frozen as a portability invariant; only a multi-thread team and `actual <= requested` are required. Hosted runners are supplied by the same CI provider, not independently administered physical machines.
+
+## Run109 limitations and next experiment
+
+The new test still uses synthetic finite-binary64 vectors, not representative scientific or water-quality workloads. It does not measure per-thread memory, NUMA locality, cache traffic, CPU affinity, or algorithm-specific runtime. The next experiment should compare exact, Neumaier and pairwise reductions on independently provisioned physical x86-64 and ARM64 systems, pin CPU affinity, report actual team size and NUMA topology, measure per-method memory, and include a direct MPFR-based result oracle for boundary-focused vectors.
+
+**Exact tested head:** `18b006f698c6e2b7c1ca0a3aac0822e2bfca20cb`.
