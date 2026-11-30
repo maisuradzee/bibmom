@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-092",
+  "snapshot_date": "2026-11-30",
+  "status": "reproduced_result",
+  "base_main_sha": "5ca70e6b39417aec4deece29211ac49be7f317c5",
+  "tested_head_sha": "2e4e408470f50c7d849261133cb7079b22e0738b",
+  "merge_commit_sha": "6fdd35f78dfc14ea040d916d9b47e5ab204679f8",
+  "protocol_id": "NOEMA-005-MANTISSA-TIE-ADVERSARIAL-RUN130",
+  "source_files": [
+    {
+      "path": "data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.json",
+      "git_blob_sha": "b39065cc4391ab31b2899b2162f85f80e7fa59dc",
+      "role": "frozen_protocol"
+    },
+    {
+      "path": "data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.schema.json",
+      "git_blob_sha": "16b7e057b18395c8df9168c7ec1b8c5cb5d83531",
+      "role": "protocol_schema"
+    },
+    {
+      "path": "tests/test_noema005_mantissa_tie_adversarial.py",
+      "git_blob_sha": "1bfd0cbb8471bae88074d836db63ff76fb3748d6",
+      "role": "native_differential_test"
+    },
+    {
+      "path": "tests/test_noema005_mantissa_tie_protocol_schema.py",
+      "git_blob_sha": "d3c2a3e1a4040664aafe744f75c7e349760380cb",
+      "role": "schema_validation_test"
+    },
+    {
+      "path": "tests/noema005_c_python_differential_harness.c",
+      "git_blob_sha": "7d9f2e399d1ddd367fd3980b916c619714e44c18",
+      "role": "native_c_openmp_harness"
+    },
+    {
+      "path": "noema_core/exact_binary64_sum.py",
+      "git_blob_sha": "74787b387ffe9d088eab8e24d0bb6cc9c3e39e12",
+      "role": "python_exact_reference"
+    }
+  ],
+  "corpus": {
+    "finite_exponent_fields": 2047,
+    "mantissa_patterns_per_exponent": 4,
+    "mantissa_patterns_hex": [
+      "0000000000000",
+      "0000000000001",
+      "8000000000000",
+      "fffffffffffff"
+    ],
+    "sign_bits": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "stratified_values": 8188,
+    "stratified_group_count": 32,
+    "stratified_group_sizes": [
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      252
+    ],
+    "rounding_boundary_arrays": 23,
+    "total_arrays": 55,
+    "requested_workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "schedules": [
+      "static",
+      "static_chunk_1"
+    ],
+    "merge_orders": [
+      "forward",
+      "reverse",
+      "balanced"
+    ],
+    "partition_executions_per_architecture": 440
+  },
+  "execution": {
+    "quality_ci": {
+      "run_id": 46460798577,
+      "job_id": 141996162376,
+      "conclusion": "success",
+      "tests_passed": 1980,
+      "tests_skipped": 1
+    },
+    "native_replication": {
+      "run_id": 46460798603,
+      "conclusion": "success",
+      "mpfr_version": "4.2.1",
+      "mpfr_crosscheck": "passed",
+      "integer_decimal_crosscheck": "passed",
+      "jobs": [
+        {
+          "architecture": "linux-x86_64",
+          "runner": "ubuntu-24.04",
+          "job_id": 141996155712,
+          "conclusion": "success",
+          "adversarial_tests": 2
+        },
+        {
+          "architecture": "linux-arm64",
+          "runner": "ubuntu-24.04-arm",
+          "job_id": 141996156342,
+          "conclusion": "success",
+          "adversarial_tests": 2
+        }
+      ]
+    },
+    "existing_openmp_reference_test_actual_team_sizes": {
+      "linux_x86_64": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "linux_arm64": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "schedules": [
+        "static",
+        "static_chunk_1"
+      ]
+    }
+  },
+  "result": {
+    "exact_accumulator_state_mismatches": 0,
+    "final_binary64_bit_mismatches": 0,
+    "x86_64": "passed",
+    "arm64": "passed",
+    "new_adversarial_corpus_multithread_team_observed": true
+  },
+  "claims": {
+    "hosted_correctness_reproduced": true,
+    "exhaustive_mantissa_proof": false,
+    "formal_proof": false,
+    "physical_bare_metal_replication": false,
+    "alternate_compiler_runtime_replication": false,
+    "performance_speedup_claimed": false,
+    "dram_bandwidth_claimed": false,
+    "production_workload_claimed": false,
+    "independent_external_review_completed": false
+  },
+  "limitations": [
+    "Four selected fraction patterns per exponent field do not exhaust all 2^52 mantissas.",
+    "The 23 explicit boundary arrays do not prove correct rounding for every possible finite binary64 sequence.",
+    "The x86-64 and ARM64 runners are GitHub-hosted environments, not independently administered bare-metal machines.",
+    "The native workflow used the runner-provided GCC/OpenMP toolchain; no alternate compiler or runtime was tested.",
+    "The experiment is correctness-only and does not establish runtime speedup, RSS, cache residency or DRAM bandwidth.",
+    "Independent external numerical-method review remains outstanding."
+  ],
+  "next_step": "Repeat the frozen corpus on independently administered physical x86-64 and ARM64 hosts with distinct CPU models; add an alternate compiler/OpenMP runtime; then expand directed and randomized mantissa sampling. Keep correctness separate from runtime, RSS and DRAM experiments."
+}
