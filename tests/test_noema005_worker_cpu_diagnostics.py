@@ -105,7 +105,7 @@ class Noema005WorkerCpuDiagnosticsTests(unittest.TestCase):
         Draft202012Validator.check_schema(schema)
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(protocol)
         self.assertEqual(protocol["measurement_scope"]["worker_cpu_clock"], "CLOCK_THREAD_CPUTIME_ID")
-        self.assertIn("reduction loop body", protocol["measurement_scope"]["worker_cpu_scope"])
+        self.assertIn("per-thread OpenMP loop body", protocol["measurement_scope"]["worker_cpu_scope"])
 
     def test_protocol_does_not_claim_global_cpu_capacity(self):
         protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
