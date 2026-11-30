@@ -34,8 +34,10 @@ class Infra001Run111PR429ReadbackTests(unittest.TestCase):
     def test_portfolio_does_not_reuse_historical_behind_count_as_current(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
-        self.assertIn("ahead/behind counts were not returned", infra["next_step"])
-        self.assertNotIn("675 commits behind", infra["next_step"])
+        historical_audit = (ROOT / "docs/run-audits/2026-11-30-run-111.md").read_text(encoding="utf-8")
+        self.assertIn("did not return ahead/behind counts", historical_audit)
+        self.assertNotIn("675 commits behind", historical_audit)
+        self.assertIn("14 ahead / 964 behind", infra["next_step"])
         self.assertIn("PR-only", infra["next_step"])
 
     def test_project_status_records_current_readback_without_claiming_protection_changed(self):

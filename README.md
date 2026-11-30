@@ -2768,3 +2768,9 @@ PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh r
 - PR #87: 25 ahead / 1,747 behind, 31 commits, 22 files, 0 submitted reviews, diverged. GitHub returned `mergeable=null` / `mergeable_state=unknown`; mergeability was not computed. Snapshot: `data/noema005/pr87-readback-post-merge-main-2026-11-30.json`.
 - Main metadata still reports `protected=false`, zero repository rulesets; classic branch-protection endpoint returns HTTP 403 to this integration.
 - These are Git metadata snapshots only. Neither PR is merged or rebased. PR #429 still needs owner-controlled Main protection, independent restore/security review and clean-host restore/anti-rollback evidence. PR #87 remains a legacy divergent branch and must not be merged or rebased as-is.
+
+
+## Run115 — 2026-11-30
+
+- [Run115 audit](docs/run-audits/2026-11-30-run-115.md): NOEMA-005 hosted working-set sweep, INFRA-001 live PR read-back, AquaSignal archive/plan deadline recheck, and no-update evidence boundaries for NOEMA-007/NOEMA-009.
+- Current portfolio: five active streams; 68 Preliminary / 0 Published. No new publication promotion.

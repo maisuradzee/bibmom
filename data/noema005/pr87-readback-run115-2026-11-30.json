@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "035a0b16be2631e5bd32f9a01dc673ccf7fbb496",
+  "pull_request": {
+    "number": 87,
+    "url": "https://github.com/maisuradzee/bibmom/pull/87",
+    "title": "NOEMA-005: add memory-backed native reduction benchmark",
+    "state": "open",
+    "merged": false,
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "head_sha": "87b4253bac196714e1637226df427a9afafc9fd3",
+    "base_sha": "b97b30de2c4a25127c81f3ca601203104f9421fd",
+    "commits": 31,
+    "changed_files": 22,
+    "submitted_reviews": 0
+  },
+  "compare": {
+    "base_sha": "035a0b16be2631e5bd32f9a01dc673ccf7fbb496",
+    "head_sha": "87b4253bac196714e1637226df427a9afafc9fd3",
+    "ahead_by": 25,
+    "behind_by": 1760,
+    "status": "diverged",
+    "merge_base_sha": "8a69e6d91a6151f61ace784e1d3161833ce4c94b"
+  },
+  "branch_protection": {
+    "main_protected": false,
+    "repository_rulesets": 0,
+    "classic_protection_endpoint_status": 403
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Read-only current-Main snapshot against 035a0b16be2631e5bd32f9a01dc673ccf7fbb496. PR #87 is open/Draft, 31 commits, 22 changed files, zero submitted reviews; compare is 25 ahead / 1,760 behind and diverged. The direct GitHub GET /pulls response returned mergeable=null and mergeable_state=unknown at the snapshot; this is not a false or true mergeability assertion. Main metadata reports protected=false and the rulesets collection is empty; the detailed classic protection endpoint returned HTTP 403 to this integration. The binary ZIP was not downloaded or inspected.",
+  "next_actions": [
+    "Keep PR #87 open and unmerged; do not rebase its diverged history automatically.",
+    "Review its 22-file diff against the working-set implementation already merged through PR #527.",
+    "Exclude the uninspected binary ZIP from re-publication until provenance, contents and licence are reviewed.",
+    "Port only independently reviewed unique changes to a clean branch based on current Main."
+  ]
+}
