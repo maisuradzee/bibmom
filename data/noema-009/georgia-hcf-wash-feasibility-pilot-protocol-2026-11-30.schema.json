@@ -125,7 +125,9 @@
         "randomization",
         "comparison",
         "assessment_unit",
-        "causal_effect_claim_permitted"
+        "causal_effect_claim_permitted",
+        "implementation_strategy",
+        "fidelity_and_adaptation"
       ],
       "properties": {
         "type": {
@@ -147,6 +149,14 @@
         },
         "causal_effect_claim_permitted": {
           "const": false
+        },
+        "implementation_strategy": {
+          "type": "string",
+          "minLength": 80
+        },
+        "fidelity_and_adaptation": {
+          "type": "string",
+          "minLength": 80
         }
       }
     },
