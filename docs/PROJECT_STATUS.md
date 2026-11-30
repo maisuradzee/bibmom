@@ -27,7 +27,7 @@
 ### INFRA-001 — governance read-back
 
 - Main reports protected=false; repository rulesets count is zero. The detailed classic protection endpoint returned HTTP 403, so the exact required-check configuration could not be enumerated.
-- PR #429 remains open and diverged, 14 ahead / 651 behind current Main, 8 changed files; current mergeable state is unknown. Keep it unmerged.
+- PR #429 remains open and diverged, 14 ahead / 675 behind current Main, 8 changed files; current mergeable state is unknown. Keep it unmerged.
 - PR #501 and #502 were merged through the GitHub PR merge endpoint with exact expected head SHAs. PR #499's earlier closed/merged=false state despite its head appearing as a second parent of Main commit 59ebef is recorded as a prior provenance anomaly.
 - No protection setting, private backup, signing key, production database or restore target was accessed or changed.
 
@@ -36,8 +36,8 @@
 - Five active streams: AquaSignal / 006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
 - Catalogue: 68 Preliminary / 0 Published. No new stream added; no Published promotion.
 - PR #501 exact head 7da0aca: Quality 1,613 passed / 1 optional skip; WRP and native x86-64/ARM64 passed.
-- PR #502 exact head fa6491: Quality 1,621 passed / 1 optional skip; WRP and native x86-64/ARM64 passed.
-- Final Main e0ca76: Quality 1,621 passed / 1 optional skip; WRP passed; Pages build and deploy both passed.
+- PR #502 exact head fa6491: Quality 1,621 passed / 1 optional skip; WRP and native x86-64/ARM64 passed. PR #503 exact head 895fca: Quality 1,626 passed / 1 optional skip; WRP and native x86-64/ARM64 passed; merged as d70c7ee.
+- Post-status-sync Main snapshot d70c7ee: Quality 1,626 passed / 1 optional skip; WRP passed; Pages build and deploy both passed.
 
 Full audit: docs/run-audits/2026-11-30-run-110.md.
 
