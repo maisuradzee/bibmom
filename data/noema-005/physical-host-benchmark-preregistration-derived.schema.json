@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NOEMA-005 physical-host protocol deterministic summary",
+  "title": "NOEMA-005 source-aligned protocol deterministic summary",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "protocol_id",
     "status",
@@ -14,12 +15,15 @@
     "measured_runs_per_configuration",
     "warmup_runs_per_configuration",
     "minimum_measured_runs_across_all_hosts",
+    "minimum_warmup_runs_across_all_hosts",
+    "element_counts",
+    "memory_bandwidth_measured",
+    "per_algorithm_memory_comparison_permitted",
     "execution_observed"
   ],
-  "additionalProperties": false,
   "properties": {
     "protocol_id": {
-      "const": "NOEMA005-PHYSICAL-HOST-2026-11-30"
+      "const": "NOEMA005-PHYSICAL-HOST-2026-11-30-R2"
     },
     "status": {
       "const": "preregistered_not_executed"
@@ -34,10 +38,10 @@
       "const": 160
     },
     "performance_configurations_per_host": {
-      "const": 240
+      "const": 160
     },
     "total_configurations_per_host": {
-      "const": 400
+      "const": 320
     },
     "minimum_physical_hosts": {
       "const": 4
@@ -49,7 +53,22 @@
       "const": 5
     },
     "minimum_measured_runs_across_all_hosts": {
-      "const": 32000
+      "const": 25600
+    },
+    "minimum_warmup_runs_across_all_hosts": {
+      "const": 6400
+    },
+    "element_counts": {
+      "const": [
+        1048575,
+        16777215
+      ]
+    },
+    "memory_bandwidth_measured": {
+      "const": false
+    },
+    "per_algorithm_memory_comparison_permitted": {
+      "const": false
     },
     "execution_observed": {
       "const": false
