@@ -14,12 +14,13 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from noema_core.linux_cpu_capacity import inspect_linux_cpu_capacity
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from noema_core.linux_cpu_capacity import inspect_linux_cpu_capacity
 
 from scripts.reproduce_noema005_measurement_order import (
     DATA as DEFAULT_PROTOCOL,
