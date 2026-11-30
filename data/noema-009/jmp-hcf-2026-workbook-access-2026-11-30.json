@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-2026-009-JMP-HCF-WORKBOOK-ACCESS-2026-11-30",
+  "study_id": "NOEMA-2026-009",
+  "snapshot_date": "2026-11-30",
+  "source": {
+    "publisher": "WHO/UNICEF Joint Monitoring Programme via UNICEF Data",
+    "report_title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015-2025",
+    "report_page_url": "https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/",
+    "dataset_catalogue_url": "https://data.unicef.org/resources/dataset/drinking-water-sanitation-hygiene-database/",
+    "catalogue_date": "2026-09",
+    "country_dataset_title": "Drinking water, sanitation and hygiene in health care facilities by country, 2000-2025",
+    "country_dataset_date": "2026-08-18",
+    "download_url": "https://data.unicef.org/wp-content/uploads/2017/07/JMP-WASH-in-health-care-facilities-2026-data-by-country.xlsx",
+    "file_format": "xlsx",
+    "dataset_license": "CC BY 3.0 IGO",
+    "license_notice_url": "https://data.unicef.org/resources/dataset/drinking-water-sanitation-hygiene-database/",
+    "accessed_at": "2026-11-30"
+  },
+  "retrieval": {
+    "status": "not_retrieved",
+    "web_reader_status": "unsupported_content_type",
+    "web_reader_content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "container_status": "dns_resolution_failed",
+    "raw_bytes_retrieved": false,
+    "bytes_received": 0,
+    "sha256": null,
+    "workbook_sheet_inventory_verified": false,
+    "workbook_row_count": null,
+    "georgia_country_rows_verified": false,
+    "underlying_observation_years_verified": false,
+    "country_consultation_verified": false
+  },
+  "global_summary": {
+    "reference_year": 2025,
+    "unit": "percent_of_healthcare_facilities",
+    "basic_service_pct": {
+      "water": 85,
+      "sanitation": 40,
+      "hygiene": 72,
+      "environmental_cleaning": 59,
+      "waste_management": 71
+    },
+    "no_service_pct": {
+      "water": 11,
+      "sanitation": 11,
+      "hygiene": 8,
+      "environmental_cleaning": 18,
+      "waste_management": 7
+    },
+    "population_covered_by_no_service_estimate_millions": {
+      "water": 907,
+      "sanitation": 936,
+      "hygiene": 652,
+      "environmental_cleaning": 1500,
+      "waste_management": 571
+    },
+    "countries_with_estimates": {
+      "water": 84,
+      "sanitation": 70,
+      "hygiene": 67,
+      "environmental_cleaning": 54,
+      "waste_management": 79
+    },
+    "coverage_note": "The report gives different country/region coverage for each service. These are separate indicators and denominators; do not combine them into one composite score."
+  },
+  "interpretation": {
+    "FACT": "The official report page publishes the 2025 global basic-service and no-service estimates above. The official dataset catalogue lists a country-level 2000-2025 XLSX and states CC BY 3.0 IGO for the dataset download.",
+    "REPRODUCED_RESULT": "Not claimed. The country workbook bytes were not retrieved, so no workbook-derived rows, checksums or recalculated values are available.",
+    "INFERENCE": "The listed country workbook may support a reproducible country-level extraction after retrieval, but the catalogue entry alone does not verify Georgia's row or underlying observations.",
+    "HYPOTHESIS": "Country-level facility service gaps may help prioritize privacy-preserving WASH FIT feasibility assessments; no facility-level or clinical effect is established here.",
+    "UNTESTED_IDEA": "A metadata-first ingestion adapter can pin the workbook hash, sheet inventory, source vintage and country rows before allowing any country estimate into the research catalogue."
+  },
+  "limitations": [
+    "The direct XLSX payload was rejected by the web reader as an unsupported spreadsheet content type and could not be downloaded by the current runtime because data.unicef.org DNS resolution failed.",
+    "No workbook bytes, SHA-256, sheet inventory, row count, raw data or Georgia country row were obtained.",
+    "The report page warns that country estimates use the latest available data and may not reflect subsequent changes; the 2025 estimate reference year is not proof that observations were collected in 2025.",
+    "Service-specific country coverage differs (84 water, 70 sanitation, 67 hygiene, 54 environmental cleaning and 79 waste-management estimates); missing estimates must not be interpreted as zero service.",
+    "The global population figures associated with no-service percentages are report-reported coverage context, not facility counts or Georgia estimates.",
+    "No facility names, exact coordinates, patient data, respondent records or private administrative data are included."
+  ],
+  "privacy_boundary": "Public source metadata and aggregate report-page estimates only. Do not ingest patient-level data, named facilities, exact facility coordinates or restricted national records without a separate lawful, privacy-reviewed data-use basis.",
+  "research_status": "preliminary"
+}
