@@ -17,7 +17,7 @@ _SOURCE_CONTRACT = {
 
 def git_blob_sha1(content: bytes) -> str:
     """Return the SHA-1 Git uses for a blob containing these exact bytes."""
-    header = f"blob {len(content)}\\0".encode("ascii")
+    header = f"blob {len(content)}\0".encode("ascii")
     return hashlib.sha1(header + content).hexdigest()
 
 
@@ -36,9 +36,9 @@ def verify_source_binding(snapshot: dict, source_path: Path) -> dict:
     source_text = source_bytes.decode("utf-8")
     constants = source_record["constants"]
     patterns = {
-        "exact_limbs": r"^#define\\s+EXACT_LIMBS\\s+(\\d+)\\s*$",
-        "max_repeat_count": r"^#define\\s+MAX_REPEAT_COUNT\\s+(\\d+)LL\\s*$",
-        "values_per_repeat": r"^#define\\s+VALUES_PER_REPEAT\\s+(\\d+)LL\\s*$",
+        "exact_limbs": r"^#define\s+EXACT_LIMBS\s+(\d+)\s*$",
+        "max_repeat_count": r"^#define\s+MAX_REPEAT_COUNT\s+(\d+)LL\s*$",
+        "values_per_repeat": r"^#define\s+VALUES_PER_REPEAT\s+(\d+)LL\s*$",
     }
     parsed = {}
     for key, pattern in patterns.items():
@@ -55,12 +55,12 @@ def verify_source_binding(snapshot: dict, source_path: Path) -> dict:
     if source_record.get("source_contract") != _SOURCE_CONTRACT:
         raise ValueError("frozen source_contract does not match the verified C contract")
     required_expressions = {
-        "repeat_cap_guard": r"repeats\\s*>\\s*MAX_REPEAT_COUNT",
+        "repeat_cap_guard": r"repeats\s*>\s*MAX_REPEAT_COUNT",
         "count_expression": (
-            r"long long\\s+count\\s*=\\s*VALUES_PER_REPEAT\\s*\\*\\s*repeats\\s*;"
+            r"long long\s+count\s*=\s*VALUES_PER_REPEAT\s*\*\s*repeats\s*;"
         ),
         "triplet_index_expression": (
-            r"switch\\s*\\(\\s*i\\s*%\\s*VALUES_PER_REPEAT\\s*\\)"
+            r"switch\s*\(\s*i\s*%\s*VALUES_PER_REPEAT\s*\)"
         ),
     }
     for label, pattern in required_expressions.items():
