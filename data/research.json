@@ -1310,7 +1310,7 @@
           "type": "official_primary_report_page",
           "publication_date": "2026-11-11",
           "accessed_at": "2026-11-30",
-          "note": "Reports 136 countries (70%) with some MHEWS capability as of August 2026; fewer than half of reporting countries demonstrate all four pillars. Full report link opened; annex not extracted."
+          "publication_note": "Reports 136 countries (70%) with some MHEWS capability as of August 2026; fewer than half of reporting countries demonstrate all four pillars. Full report link opened; annex not extracted."
         },
         {
           "title": "Early warning protection expands worldwide",
@@ -1323,7 +1323,7 @@
           "type": "official_joint_press_release",
           "publication_date": "2026-11-11",
           "accessed_at": "2026-11-30",
-          "note": "Reports 6.1× lower disaster-related mortality and 3.2× fewer people affected for more comprehensive systems; associations only, not causal estimates."
+          "publication_note": "Reports 6.1× lower disaster-related mortality and 3.2× fewer people affected for more comprehensive systems; associations only, not causal estimates."
         }
       ],
       "methodology": {
