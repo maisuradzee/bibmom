@@ -2,7 +2,6 @@
   "study_id": "NOEMA-2026-005",
   "experiment_id": "NOEMA-2026-005-INSTRUMENTATION-CAL-LOCAL-001",
   "evidence_label": "REPRODUCED RESULT",
-  "artifact_path": "data/noema-005/instrumentation-calibration-run128-2026-11-30.json.gz.b64",
   "gzip_sha256": "e704692b0f56637fef5f6a4a455422308864462ee8a23f05b58f70373b7580e3",
   "raw_report_sha256": "6fad622ac34f576eb39fcd9cbf3836f9c204b41f405a629aa54c365712f78c24",
   "source_path": "data/noema-005/frozen-sources/run128/noema005_instrumentation_calibration.c",
@@ -14,5 +13,10 @@
   "capture_runner_sha256": "6081802222d5f2ed8e77d1bec37eb0ff4937fcda4ccfd93debec9d6c48e12501",
   "public_runner_path": "data/noema-005/frozen-sources/run128/run_noema005_instrumentation_calibration.py",
   "public_runner_sha256": "caed9b97131ce7999eecb8c67392ced926743184fa81efa6fe1d2221d64e1c1b",
-  "redacted_report_sha256": "864358579b148b05e65e0721c78655620c16dc3a318960d3c1dcc45559dade57"
+  "redacted_report_sha256": "864358579b148b05e65e0721c78655620c16dc3a318960d3c1dcc45559dade57",
+  "artifact_parts": [
+    "data/noema-005/instrumentation-calibration-run128-2026-11-30.part-1.b64",
+    "data/noema-005/instrumentation-calibration-run128-2026-11-30.part-2.b64",
+    "data/noema-005/instrumentation-calibration-run128-2026-11-30.part-3.b64"
+  ]
 }
