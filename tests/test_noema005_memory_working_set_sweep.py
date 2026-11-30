@@ -143,25 +143,32 @@ class MemoryWorkingSetSweepTests(unittest.TestCase):
         self.assertEqual(parse_cache_size_bytes("1G"), 1073741824)
         self.assertIsNone(parse_cache_size_bytes("unknown"))
 
-    def test_sysfs_discovery_uses_level_and_type_not_index_number(self):
+    def test_sysfs_discovery_uses_level_type_and_shared_cpu_list(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for index, level, kind, size in (
-                ("index0", "1", "Data", "32K"), ("index1", "1", "Instruction", "32K"),
-                ("index2", "2", "Unified", "512K"), ("index7", "3", "Unified", "491520K"),
-            ):
-                entry = root / index
-                entry.mkdir()
-                (entry / "level").write_text(level, encoding="utf-8")
-                (entry / "type").write_text(kind, encoding="utf-8")
-                (entry / "size").write_text(size, encoding="utf-8")
-                (entry / "shared_cpu_list").write_text("0-3", encoding="utf-8")
+
+            def add_cache(cpu, index, level, kind, size, shared, cache_id):
+                entry = root / cpu / "cache" / index
+                entry.mkdir(parents=True)
+                for name, value in (
+                    ("level", level), ("type", kind), ("size", size),
+                    ("shared_cpu_list", shared), ("id", cache_id),
+                ):
+                    (entry / name).write_text(value, encoding="utf-8")
+
+            add_cache("cpu0", "index0", "1", "Data", "32K", "0", "0")
+            add_cache("cpu0", "index1", "1", "Instruction", "32K", "0", "0")
+            add_cache("cpu0", "index2", "2", "Unified", "512K", "0", "0")
+            add_cache("cpu0", "index7", "3", "Unified", "491520K", "0-3", "0")
+            # A second CPU view with the same explicit sharing set is one cache.
+            add_cache("cpu1", "index7", "3", "Unified", "491520K", "0-3", "0")
             caches = discover_cache_hierarchy(root)
             l3 = select_l3_cache(caches)
             self.assertEqual(len(caches), 4)
             self.assertEqual(l3["status"], "single_instance")
             self.assertEqual(l3["size"], "491520K")
             self.assertEqual(l3["level"], 3)
+            self.assertEqual(len(l3["cpu_views"]), 2)
 
     def test_ambiguous_l3_instances_are_not_collapsed(self):
         entries = [
