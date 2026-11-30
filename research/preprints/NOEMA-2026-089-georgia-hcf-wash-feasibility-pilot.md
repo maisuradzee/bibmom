@@ -54,6 +54,12 @@ WHO/UNICEF-ის მეორე გამოცემა WASH FIT-ს აღ�
 
 პაციენტის ინფექციები, სიკვდილიანობა და morbidity ამ feasibility პროტოკოლის შედეგები არ არის. მათი შეფასება მოითხოვს ცალკე კლინიკურ პროტოკოლს, განსაზღვრულ case definitions-ს, სწორ denominator-ს, ეთიკურ და კლინიკურ ზედამხედველობას და risk adjustment-ს.
 
+## ანგარიშგების სტანდარტების ფარგლები
+
+StaRI (Standards for Reporting Implementation Studies) უფრო შესაფერისი ძირითადი ანგარიშგების ჩარჩოა ამ implementation-feasibility დიზაინისთვის: იგი მოიცავს implementation კვლევების ფართო მეთოდოლოგიურ სპექტრს და მოითხოვს implementation strategy-სა და თავად ჩარევის/ინტერვენციის გამიჯვნას, კონტექსტის, fidelity/adaptation-ისა და implementation outcomes-ის აღწერას. [Pinnock et al. (2017)](https://doi.org/10.1136/bmj.i6795).
+
+CONSORT-ის randomised pilot/feasibility extension ამ პროტოკოლს პირდაპირ არ ეხება, რადგან იგი არარანდომიზებული feasibility ფაზაა. მისი ზოგადი გამჭვირვალობის პრინციპები შეიძლება სასარგებლო იყოს, მაგრამ ამ დოკუმენტში CONSORT compliance არ არის ნავარაუდევი. [Eldridge et al. (2016)](https://doi.org/10.1186/s40814-016-0105-8).
+
 ## შერჩევა და სტატისტიკური გეგმა
 
 ფიქსირებული დაწესებულებების რაოდენობა განზრახ არ დამიდგენია. ჯერ არ არსებობს მიღებული facility sampling frame, დაწესებულებების რაოდენობა, cluster size-ები, მოსალოდნელი feasibility outcome-ის სიხშირე ან intracluster correlation (ICC).
@@ -105,6 +111,7 @@ Stepped-wedge cluster-randomized დიზაინი არ არის ა�
 2. WHO/UNICEF. (2022). *WASH FIT: A practical guide for improving quality of care through water, sanitation and hygiene in health care facilities*, second edition.
 3. Hemming K, Haines TP, Chilton PJ, Girling AJ, Lilford RJ. (2015). *The stepped wedge cluster randomised trial: rationale, design, analysis, and reporting.* BMJ 350:h391. DOI: 10.1136/bmj.h391.
 4. Avery KNL et al. (2023). *Sample size determination for external pilot cluster randomised trials with binary feasibility outcomes: a tutorial.* Trials. DOI: 10.1186/s40814-023-01384-1.
-5. Eldridge SM et al. (2016). *CONSORT 2010 statement: extension to randomised pilot and feasibility trials.* Pilot and Feasibility Studies. DOI: 10.1186/s40814-016-0105-8.
+5. Pinnock H et al. (2017). *Standards for Reporting Implementation Studies (StaRI) Statement.* BMJ 356:i6795. DOI: 10.1136/bmj.i6795.
+6. Eldridge SM et al. (2016). *CONSORT 2010 statement: extension to randomised pilot and feasibility trials.* Pilot and Feasibility Studies. DOI: 10.1186/s40814-016-0105-8. This extension is not directly applicable to the non-randomised protocol.
 
 No patient, facility, clinical or private data are included.
