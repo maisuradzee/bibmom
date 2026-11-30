@@ -266,11 +266,12 @@
         "wall_start_line",
         "wall_end_line",
         "process_cpu_end_line",
-        "process_cpu_window_relation"
+        "process_cpu_window_relation",
+        "original_source_path"
       ],
       "properties": {
         "source_path": {
-          "const": "scripts/noema005_memory_bandwidth_counterbalanced.c"
+          "const": "data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c"
         },
         "source_sha256": {
           "const": "3b9554ba3c2a43544ee7a758291f350500b4a921e6885f8fd6c147eae1f681a3"
@@ -289,6 +290,9 @@
         },
         "process_cpu_window_relation": {
           "const": "extends_outside_wall_window"
+        },
+        "original_source_path": {
+          "const": "scripts/noema005_memory_bandwidth_counterbalanced.c"
         }
       }
     }

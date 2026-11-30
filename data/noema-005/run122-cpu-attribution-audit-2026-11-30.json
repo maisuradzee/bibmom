@@ -196,12 +196,13 @@
     "The frozen Run122 C source starts CLOCK_PROCESS_CPUTIME_ID before CLOCK_MONOTONIC and ends the process clock after the wall clock; the process CPU interval therefore extends outside the wall interval. This measurement-window mismatch is a confounder for process-CPU/wall ratios and may contribute to the seven outliers, but it does not identify their full cause."
   ],
   "source_timing_window_audit": {
-    "source_path": "scripts/noema005_memory_bandwidth_counterbalanced.c",
+    "source_path": "data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c",
     "source_sha256": "3b9554ba3c2a43544ee7a758291f350500b4a921e6885f8fd6c147eae1f681a3",
     "process_cpu_start_line": 169,
     "wall_start_line": 170,
     "wall_end_line": 173,
     "process_cpu_end_line": 174,
-    "process_cpu_window_relation": "extends_outside_wall_window"
+    "process_cpu_window_relation": "extends_outside_wall_window",
+    "original_source_path": "scripts/noema005_memory_bandwidth_counterbalanced.c"
   }
 }

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 counterbalanced memory working-set sweep preregistration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "status",
+    "research_question",
+    "input_pattern",
+    "working_sets",
+    "workers",
+    "warmups",
+    "measured_repetitions",
+    "cases_per_working_set",
+    "measured_runs_per_working_set",
+    "total_measured_runs",
+    "cache_metadata_rule",
+    "interpretation_rule",
+    "acceptance",
+    "limitations",
+    "sources",
+    "protocol_revision",
+    "timing_window"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-004"
+    },
+    "status": {
+      "const": "preregistered"
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 40
+    },
+    "input_pattern": {
+      "const": [
+        "2^53",
+        "1",
+        "-2^53"
+      ]
+    },
+    "working_sets": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "repeat_count",
+          "expected_bytes"
+        ],
+        "properties": {
+          "label": {
+            "enum": [
+              "24MiB",
+              "96MiB",
+              "384MiB",
+              "768MiB"
+            ]
+          },
+          "repeat_count": {
+            "type": "integer",
+            "minimum": 8,
+            "multipleOf": 8
+          },
+          "expected_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "workers": {
+      "const": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "warmups": {
+      "const": 1
+    },
+    "measured_repetitions": {
+      "const": 5
+    },
+    "cases_per_working_set": {
+      "const": 15
+    },
+    "measured_runs_per_working_set": {
+      "const": 75
+    },
+    "total_measured_runs": {
+      "const": 300
+    },
+    "cache_metadata_rule": {
+      "type": "string",
+      "minLength": 80
+    },
+    "interpretation_rule": {
+      "type": "string",
+      "minLength": 80
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url",
+          "accessed_at",
+          "use"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 8
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "use": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "protocol_revision": {
+      "const": 2
+    },
+    "timing_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_clock",
+        "process_cpu_clock",
+        "start_order",
+        "end_order",
+        "relation",
+        "interpretation"
+      ],
+      "properties": {
+        "wall_clock": {
+          "const": "CLOCK_MONOTONIC"
+        },
+        "process_cpu_clock": {
+          "const": "CLOCK_PROCESS_CPUTIME_ID"
+        },
+        "start_order": {
+          "const": [
+            "wall_start",
+            "process_cpu_start"
+          ]
+        },
+        "end_order": {
+          "const": [
+            "process_cpu_end",
+            "wall_end"
+          ]
+        },
+        "relation": {
+          "const": "process_cpu_interval_nested_inside_wall_interval"
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-MEMORY-004",
+  "status": "preregistered",
+  "research_question": "How do the same serial and OpenMP reduction methods behave across a fixed synthetic binary64 working-set sweep when the 15 within-size cases use the preregistered counterbalanced order and the process CPU clock interval is nested within wall timing?",
+  "input_pattern": [
+    "2^53",
+    "1",
+    "-2^53"
+  ],
+  "working_sets": [
+    {
+      "label": "24MiB",
+      "repeat_count": 1048576,
+      "expected_bytes": 25165824
+    },
+    {
+      "label": "96MiB",
+      "repeat_count": 4194304,
+      "expected_bytes": 100663296
+    },
+    {
+      "label": "384MiB",
+      "repeat_count": 16777216,
+      "expected_bytes": 402653184
+    },
+    {
+      "label": "768MiB",
+      "repeat_count": 33554432,
+      "expected_bytes": 805306368
+    }
+  ],
+  "workers": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "warmups": 1,
+  "measured_repetitions": 5,
+  "cases_per_working_set": 15,
+  "measured_runs_per_working_set": 75,
+  "total_measured_runs": 300,
+  "cache_metadata_rule": "Only a uniquely identified level-3 Unified cache from Linux sysfs level/type/size attributes may be used for a capacity ratio. Multiple L3 instances or missing metadata produce an unknown ratio; capacities are not summed.",
+  "interpretation_rule": "The working-set/L3 ratio is a nominal capacity comparison only. It does not measure cache residency, cache misses, memory-controller traffic, DRAM bandwidth, or NUMA placement.",
+  "acceptance": [
+    "Every embedded report passes the existing strict 15-case memory-backed report validator.",
+    "Each report has the exact tested PR head SHA and the same C-source and Python-runner SHA-256 across the sweep.",
+    "All four working-set byte counts match repeat_count × 3 × sizeof(binary64).",
+    "Actual OpenMP team sizes match requested 1/2/4/8 workers for every parallel case.",
+    "Raw wall and process-CPU samples, medians, correctness counts and effective input throughput reproduce from each embedded report.",
+    "The validator records host-context changes rather than pooling results across inconsistent runner metadata.",
+    "Every embedded report must identify the native MEMORY-003 runner while the outer sweep is uniquely identified as MEMORY-004.",
+    "Every report must carry the exact frozen counterbalanced schedule trace, schedule digest and order-protocol digest.",
+    "The full sweep must use purpose=working_set_sweep; the smoke-test role must not be reused for full-size measurements.",
+    "No speedup, cache-residency or DRAM-bandwidth conclusion may be inferred from a single hosted sweep.",
+    "Protocol revision 2 requires wall_start before process_cpu_start and process_cpu_end before wall_end; the process CPU interval must be nested inside the wall-clock interval."
+  ],
+  "limitations": [
+    "The cancellation fixture is synthetic and adversarial, not a representative scientific application workload.",
+    "A larger working set than reported L3 does not prove every access reaches DRAM.",
+    "The Linux sysfs cache attributes describe cache topology and nominal size, not per-run residency or eviction.",
+    "No memory-controller counters, cache-miss counters, NUMA placement trace or physical-device replication are included.",
+    "Effective input throughput includes arithmetic, allocation, OpenMP runtime and scheduling overhead; it is not hardware DRAM bandwidth.",
+    "The 8-worker case may be oversubscribed when the runner CPU quota or affinity is below eight.",
+    "Process peak RSS is whole-process and cannot be attributed to an individual algorithm.",
+    "The five-round case schedule is counterbalanced within each working set only; the four working-set sizes still run in the fixed order 24, 96, 384, 768 MiB.",
+    "The hosted workflow is one virtualized x86-64 environment per run, not independent physical-host replication.",
+    "The cancellation sequence is synthetic and does not represent a production scientific workload.",
+    "Effective input throughput is a composite metric and must not be called DRAM bandwidth.",
+    "The 8-worker cases may be oversubscribed on a runner with fewer than eight available CPUs.",
+    "Process CPU time remains process-wide and includes runtime/team/merge overhead; nesting its sampling interval inside wall time does not make it a worker-loop utilization measure."
+  ],
+  "sources": [
+    {
+      "title": "Linux kernel sysfs ABI: CPU cache attributes",
+      "url": "https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-devices-system-cpu",
+      "accessed_at": "2026-11-30",
+      "use": "Defines level, type, size and shared_cpu_list attributes for CPU cache topology; the implementation must discover L3 by attributes, not assume index3 is L3."
+    },
+    {
+      "title": "OpenMP API Specification 6.0 — omp_set_dynamic",
+      "url": "https://www.openmp.org/spec-html/6.0/openmpse149.html",
+      "accessed_at": "2026-11-30",
+      "use": "Documents dynamic team-size adjustment control; observed team size is recorded independently of requested workers."
+    },
+    {
+      "title": "Statistically Rigorous Java Performance Evaluation",
+      "url": "https://doi.org/10.1145/1297027.1297033",
+      "accessed_at": "2026-11-30",
+      "use": "Supports interleaved rather than purely back-to-back benchmark case order and explicit treatment of systematic and random measurement error; it does not prove bias in NOEMA's earlier results."
+    },
+    {
+      "title": "Rigorous Benchmarking in Reasonable Time",
+      "url": "https://doi.org/10.1145/2464157.2464160",
+      "accessed_at": "2026-11-30",
+      "use": "Supports repeated measurement and explicit uncertainty treatment in systems benchmarking; it does not validate this synthetic workload's external validity."
+    },
+    {
+      "title": "Linux man-pages clock_gettime(2)",
+      "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+      "accessed_at": "2026-11-30",
+      "use": "Defines CLOCK_PROCESS_CPUTIME_ID as CPU time consumed by all process threads and CLOCK_THREAD_CPUTIME_ID as CPU time consumed by the calling thread; used to distinguish process-wide from worker-local clock scope."
+    }
+  ],
+  "protocol_revision": 2,
+  "timing_window": {
+    "wall_clock": "CLOCK_MONOTONIC",
+    "process_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "start_order": [
+      "wall_start",
+      "process_cpu_start"
+    ],
+    "end_order": [
+      "process_cpu_end",
+      "wall_end"
+    ],
+    "relation": "process_cpu_interval_nested_inside_wall_interval",
+    "interpretation": "The process CPU clock includes all process threads during the timed run_once call; it is not a worker-loop-only metric."
+  }
+}

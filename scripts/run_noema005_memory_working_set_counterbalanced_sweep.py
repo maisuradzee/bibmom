@@ -30,8 +30,8 @@ from scripts.validate_noema005_memory_working_set_sweep import (
 )
 from scripts.validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_report
 
-DEFAULT_PROTOCOL = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json"
-PROTOCOL_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json"
+DEFAULT_PROTOCOL = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.json"
+PROTOCOL_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.schema.json"
 RESULT_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json"
 
 
@@ -66,7 +66,7 @@ def run_sweep(
             purpose="working_set_sweep",
         )
         validate_report(report)
-        validate_counterbalanced_report(report, schedule, schedule_sha256, order_protocol_sha256)
+        validate_counterbalanced_report(report, schedule, schedule_sha256, order_protocol_sha256, require_process_cpu_window=protocol.get("protocol_revision", 1) >= 2)
         reports.append(report)
 
     protocol_digest = sha256_bytes(protocol_bytes)

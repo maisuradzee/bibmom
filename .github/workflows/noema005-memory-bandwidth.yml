@@ -26,6 +26,8 @@ on:
       - "data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.schema.json"
       - "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json"
       - "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json"
+      - "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.json"
+      - "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.schema.json"
       - "data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json"
   workflow_dispatch:
 permissions:
@@ -105,8 +107,8 @@ jobs:
       - name: Validate exact-head counterbalanced sweep and embedded reports
         run: |
           python scripts/validate_noema005_memory_working_set_counterbalanced_sweep.py \
-            --protocol data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json \
-            --protocol-schema data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json \
+            --protocol data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.json \
+            --protocol-schema data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.schema.json \
             --result-schema data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json \
             --report "$RUNNER_TEMP/noema005-counterbalanced-working-set-sweep.json"
       - uses: actions/upload-artifact@v4

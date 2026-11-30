@@ -6942,7 +6942,7 @@
       "title": "NOEMA-005 worker CPU clocks, cgroup-v2 capacity and counterbalanced four-size sweep",
       "date": "2026-11-30",
       "category": "რიცხვითი სიზუსტე, გამეორებადობა და პარალელური გამოთვლები",
-      "summary": "Run122 completed a four-size counterbalanced MEMORY-004 sweep (24/96/384/768 MiB; 15 cases per size; 5 repetitions; 300 measured runs) on one Azure-hosted x86-64 runner. Four-worker median speedup versus the matching serial baseline was long-double 4.258–4.290× and Neumaier-state 2.250–2.401×. Run123 independently recomputed 48 speedup values and checked all 300 worker/process clock samples: 7/300 process-CPU/wall ratios exceeded the visible 4.05 diagnostic threshold; source inspection found that the process-CPU timing interval extends outside the wall interval (all in 24 MiB; max 7.545751), while worker-loop CPU-sum/wall stayed <=3.989681. The 8-worker median was below the 4-worker median in all 8 method/working-set comparisons. These are descriptive, single-runner results, not physical-host replication, DRAM bandwidth or portable recommendations.",
+      "summary": "Run122 completed a four-size counterbalanced MEMORY-004 sweep (24/96/384/768 MiB; 15 cases per size; 5 repetitions; 300 measured runs) on one Azure-hosted x86-64 runner. Four-worker median speedup versus the matching serial baseline was long-double 4.258–4.290× and Neumaier-state 2.250–2.401×. Run123 independently recomputed 48 speedup values and checked all 300 worker/process clock samples: 7/300 process-CPU/wall ratios exceeded the visible 4.05 diagnostic threshold; source inspection found that the process-CPU timing interval extends outside the wall interval (all in 24 MiB; max 7.545751), while worker-loop CPU-sum/wall stayed <=3.989681. The 8-worker median was below the 4-worker median in all 8 method/working-set comparisons. These are descriptive, single-runner results, not physical-host replication, DRAM bandwidth or portable recommendations. Run123 implemented a separate protocol-revision-2 timing-window correction; its new four-size benchmark is pending and no post-correction result is claimed.",
       "file": "research/preprints/NOEMA-2026-087-noema005-worker-cpu-clock-and-cgroup-capacity-2026-11-30.md",
       "status": "preliminary",
       "version": "1.2",
@@ -7101,6 +7101,14 @@
           "wall_start_line": 170,
           "wall_end_line": 173,
           "process_cpu_end_line": 174
+        },
+        "run123_timing_window_correction": {
+          "protocol": "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.json",
+          "native_runner": "scripts/noema005_memory_bandwidth_counterbalanced.c",
+          "required_relation": "nested_inside_wall_window",
+          "frozen_run122_source": "data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c",
+          "validation": "scripts/validate_noema005_memory_bandwidth_report.py and scripts/validate_noema005_memory_working_set_counterbalanced_sweep.py",
+          "status": "implementation_pending_full_sweep"
         }
       },
       "limitations": [

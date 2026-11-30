@@ -112,6 +112,10 @@ def median(values:list[float])->float:
     ordered=sorted(values);mid=len(ordered)//2
     return ordered[mid] if len(ordered)%2 else (ordered[mid-1]+ordered[mid])/2.0
 def validate_report(report:dict[str,Any])->None:
+    window_relation=report.get("process_cpu_window_relation")
+    if window_relation is not None:
+        if window_relation!="nested_inside_wall_window" or report.get("process_cpu_clock")!="CLOCK_PROCESS_CPUTIME_ID":
+            raise ValueError("process CPU clock window must be nested inside wall timing and use CLOCK_PROCESS_CPUTIME_ID")
     if report.get("study_id")!="NOEMA-2026-005" or report.get("experiment_id") not in ("NOEMA-2026-005-MEMORY-001","NOEMA-2026-005-MEMORY-003"): raise ValueError("unexpected study or experiment ID")
     if report.get("status")!="synthetic_memory_backed_reduction": raise ValueError("unexpected report status")
     source=report.get("input",{});repeat=source.get("repeat_count")

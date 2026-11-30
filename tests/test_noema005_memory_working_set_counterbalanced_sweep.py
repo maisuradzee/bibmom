@@ -6,6 +6,7 @@ import unittest
 from scripts.reproduce_noema005_measurement_order import DATA, SCHEMA, generate_schedule, reproduce
 from scripts.run_noema005_memory_bandwidth_counterbalanced import purpose_metadata
 from scripts.validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_report
+from jsonschema import Draft202012Validator, FormatChecker
 
 
 class CounterbalancedWorkingSetSweepTests(unittest.TestCase):
@@ -38,8 +39,25 @@ class CounterbalancedWorkingSetSweepTests(unittest.TestCase):
                 **purpose_metadata("working_set_sweep"),
                 "order_protocol_sha256": self.order_protocol_sha256,
                 "order_schedule_sha256": self.schedule_sha256,
+                "process_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+                "process_cpu_window_relation": "nested_inside_wall_window",
             },
         }
+
+    def test_revision_two_sweep_protocol_requires_nested_process_clock(self):
+        from scripts.run_noema005_memory_working_set_counterbalanced_sweep import DEFAULT_PROTOCOL, PROTOCOL_SCHEMA
+        protocol = json.loads(DEFAULT_PROTOCOL.read_text(encoding="utf-8"))
+        schema = json.loads(PROTOCOL_SCHEMA.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(protocol)
+        self.assertEqual(protocol["protocol_revision"], 2)
+        self.assertEqual(protocol["timing_window"]["relation"], "process_cpu_interval_nested_inside_wall_interval")
+
+    def test_wrong_process_cpu_window_relation_is_rejected(self):
+        report = self.report()
+        report["process_cpu_window_relation"] = "extends_outside_wall_window"
+        with self.assertRaisesRegex(ValueError, "process CPU window"):
+            validate_counterbalanced_report(report, self.schedule, self.schedule_sha256, self.order_protocol_sha256)
 
     def test_full_sweep_purpose_is_not_labelled_as_smoke(self):
         self.assertEqual(

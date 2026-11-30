@@ -37,6 +37,7 @@ def validate_counterbalanced_report(
     schedule: dict[str, Any],
     schedule_sha256: str,
     order_protocol_sha256: str,
+    require_process_cpu_window: bool = False,
 ) -> None:
     if report.get("experiment_id") != RUNNER_EXPERIMENT_ID:
         raise ValueError("embedded report must identify the versioned MEMORY-003 native runner")
@@ -52,6 +53,11 @@ def validate_counterbalanced_report(
         if provenance.get(key) != value:
             raise ValueError(f"counterbalanced report provenance mismatch: {key}")
     validate_report_order(report, schedule, schedule_sha256)
+    relation = report.get("process_cpu_window_relation")
+    if relation is not None and relation != "nested_inside_wall_window":
+        raise ValueError("process CPU window is not nested inside wall timing")
+    if require_process_cpu_window and (relation != "nested_inside_wall_window" or report.get("process_cpu_clock") != "CLOCK_PROCESS_CPUTIME_ID"):
+        raise ValueError("protocol revision 2 requires a nested process CPU clock window")
 
 
 def validate_counterbalanced_sweep(
@@ -82,7 +88,7 @@ def validate_counterbalanced_sweep(
     for item in sweep["working_sets"]:
         report = item["report"]
         validate_report(report)
-        validate_counterbalanced_report(report, schedule, schedule_sha256, order_protocol_sha256)
+        validate_counterbalanced_report(report, schedule, schedule_sha256, order_protocol_sha256, require_process_cpu_window=protocol.get("protocol_revision", 1) >= 2)
     return {
         "experiment_id": SWEEP_EXPERIMENT_ID,
         "working_sets": len(sweep["working_sets"]),
