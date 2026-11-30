@@ -112,7 +112,10 @@
             "const": "diverged"
           },
           "merge_decision": {
-            "const": "blocked"
+            "enum": [
+              "blocked",
+              "eligible_for_review"
+            ]
           }
         }
       }
