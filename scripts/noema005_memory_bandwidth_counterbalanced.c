@@ -187,7 +187,7 @@ int main(int argc, char **argv) {
     if (getrusage(RUSAGE_SELF, &usage) == 0) rss = usage.ru_maxrss;
 
     printf("{\"study_id\":\"NOEMA-2026-005\",\"experiment_id\":\"NOEMA-2026-005-MEMORY-003\",\"status\":\"synthetic_memory_backed_reduction\",");
-    printf("\"methodology\":\"One aligned binary64 array is allocated once and reused. This tiny counterbalanced-runner smoke test validates execution order and exactness only; its timing values are not a performance result.\",");
+    printf("\"methodology\":\"One aligned binary64 array is allocated once and reused. A reverse-order warm-up and five interleaved rounds follow the pinned schedule. The outer experiment protocol defines how timing samples may be interpreted; effective throughput is not hardware DRAM bandwidth.\",");
     printf("\"environment\":{\"openmp_version\":%d,\"processors\":%d,\"double_mant_dig\":%d,\"long_double_mant_dig\":%d,\"sizeof_double\":%zu,\"sizeof_long_double\":%zu},",
 #ifdef _OPENMP
         _OPENMP,
