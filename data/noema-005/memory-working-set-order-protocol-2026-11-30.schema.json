@@ -39,7 +39,7 @@
       "format": "date"
     },
     "status": {
-      "const": "preregistered_not_executed"
+      "const": "preregistered_smoke_tested_not_performance_benchmarked"
     },
     "research_question": {
       "type": "string",
@@ -216,10 +216,10 @@
           "const": "implemented_and_tested"
         },
         "native_c_runner_integration": {
-          "const": "not_yet_implemented"
+          "const": "implemented_and_smoke_tested"
         },
         "benchmark_execution": {
-          "const": "not_executed"
+          "const": "native_smoke_test_only"
         }
       }
     },

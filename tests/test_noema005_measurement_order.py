@@ -27,8 +27,8 @@ class Noema005MeasurementOrderTests(unittest.TestCase):
         self.assertEqual(result["measured_runs_per_working_set"], 75)
         self.assertTrue(result["all_cases_once_per_round"])
         self.assertTrue(result["all_case_positions_distinct"])
-        self.assertEqual(result["native_c_runner_integration"], "not_yet_implemented")
-        self.assertEqual(result["benchmark_execution"], "not_executed")
+        self.assertEqual(result["native_c_runner_integration"], "implemented_and_smoke_tested")
+        self.assertEqual(result["benchmark_execution"], "native_smoke_test_only")
 
     def test_protocol_matches_closed_schema(self):
         Draft202012Validator.check_schema(self.schema)
@@ -66,10 +66,10 @@ class Noema005MeasurementOrderTests(unittest.TestCase):
             Draft202012Validator(self.schema, format_checker=FormatChecker()).validate(mutated)
 
     def test_protocol_does_not_overstate_execution(self):
-        self.assertEqual(self.protocol["status"], "preregistered_not_executed")
+        self.assertEqual(self.protocol["status"], "preregistered_smoke_tested_not_performance_benchmarked")
         self.assertFalse(self.protocol["interpretation"]["causal_or_performance_claim_permitted"])
-        self.assertEqual(self.protocol["implementation_status"]["native_c_runner_integration"], "not_yet_implemented")
-        self.assertEqual(self.protocol["implementation_status"]["benchmark_execution"], "not_executed")
+        self.assertEqual(self.protocol["implementation_status"]["native_c_runner_integration"], "implemented_and_smoke_tested")
+        self.assertEqual(self.protocol["implementation_status"]["benchmark_execution"], "native_smoke_test_only")
 
 
 if __name__ == "__main__":
