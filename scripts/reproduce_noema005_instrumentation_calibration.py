@@ -26,8 +26,8 @@ def load_report() -> dict:
         raise ValueError("raw report SHA-256 mismatch")
     if sha256(SOURCE.read_bytes()) != manifest["source_sha256"]:
         raise ValueError("C source SHA-256 mismatch")
-    if sha256(RUNNER.read_bytes()) != manifest["runner_sha256"]:
-        raise ValueError("capture runner SHA-256 mismatch")
+    if sha256(RUNNER.read_bytes()) != manifest["public_runner_sha256"]:
+        raise ValueError("public redacted runner SHA-256 mismatch")
     report = json.loads(raw)
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
