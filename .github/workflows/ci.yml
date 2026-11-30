@@ -50,6 +50,11 @@ jobs:
           test -f docs/run-audits/2026-11-30-run-117.md
           test -f tests/test_run117_status_sync.py
           test -f data/infra001/pr429-readback-run117-post-status-sync-2026-11-30.json
+          test -f data/infra001/pr429-pr358-live-divergence-run120-2026-11-30.json
+          test -f data/infra001/pr429-pr358-live-divergence-run120-2026-11-30.schema.json
+          test -f scripts/reproduce_infra001_run120_pr_divergence.py
+          test -f tests/test_infra001_run120_pr_divergence.py
+          test -f research/drafts/NOEMA-2026-088-infra001-live-pr-divergence-readback-2026-11-30.md
           test -f data/infra001/pr429-readback-run117-post-status-sync-2026-11-30.schema.json
           test -f scripts/reproduce_infra001_run117_post_status_sync_readback.py
           test -f tests/test_infra001_run117_post_status_sync_readback.py
