@@ -121,3 +121,16 @@ server {
 - The permission audit chain is hash-linked; it is not a signed external timestamp or protection against an administrator who can rewrite the database and recompute the chain.
 - No live external source connector is enabled. Approval records are not a credential vault and do not trigger network access.
 - No production service was restarted or configured as part of this PR.
+
+
+## 7. NOEMA AI chat
+
+The first-screen website includes a site-wide section search and a NOEMA chat form. Chat requests are sent to the same authenticated API origin at `POST /api/v1/chat`; the browser sends only the current message and up to 12 prior user/assistant messages. The API validates message roles and size, caps context, applies an in-memory per-client rate limit, and returns a real provider reply or a clear error. It does not return a fabricated fallback answer.
+
+The server-side client uses the OpenAI Responses API over HTTPS. Default model: `gpt-6.2-sol`; override with `OPENAI_MODEL`. Required server-only environment variable: `OPENAI_API_KEY`. Optional `OPENAI_TIMEOUT_SECONDS` defaults to 45 seconds. The request sets `store: false`; NOEMA does not keep provider-side conversation state in this integration. Short conversation history is supplied by the browser while the page remains open.
+
+Configure the environment file on the Linux host with a restricted API key. **Never put the OpenAI key in the HTML, Netlify build settings exposed to the client, a public GitHub repository, or the browser.** The example file contains a placeholder only. Restart the API service after updating its environment file.
+
+The existing bearer token is a single-owner credential. This release is intended for owner-controlled use, not anonymous public chat. Do not publish or share the NOEMA upload/chat bearer token. A public multi-user chat requires a separate authentication/session layer, per-user quotas, abuse controls and server-side usage accounting before enabling it.
+
+The chat is a general model-backed assistant; it does not yet have automatic access to private uploads, repository contents, Supabase data, or a live web-search tool. Do not treat a model answer as independently researched evidence. Source retrieval, permissions and evidence-backed citation workflows remain separate implementation phases.
