@@ -91,5 +91,14 @@ class Noema005BitDecodeCrosscheckTests(unittest.TestCase):
             bitdecode_sum((sys.float_info.max, sys.float_info.max))
 
 
+
+    def test_research_id_is_unique_from_catalogue_and_drafts(self):
+        catalogue = json.loads((ROOT / "data" / "research.json").read_text(encoding="utf-8"))
+        research_id = self.snapshot["research_id"]
+        self.assertFalse(any(item.get("id") == research_id for item in catalogue["research"]))
+        matching_drafts = list((ROOT / "research" / "drafts").glob(f"{research_id}-*.md"))
+        self.assertEqual(len(matching_drafts), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
