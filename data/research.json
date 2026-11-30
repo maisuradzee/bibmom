@@ -3463,12 +3463,12 @@
     {
       "id": "NOEMA-2026-042",
       "title": "NOEMA-007 — კატასტროფის ადრეული გაფრთხილების ეფექტიანობა: სისტემური მტკიცებულება შესაძლებლობიდან დაცულ შედეგამდე",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "category": "disaster early warning effectiveness",
-      "summary": "2026 წლის LRF Global Safety Evidence Centre-ის ოფიციალური repository ადასტურებს სრულ სისტემურ მიმოხილვასა და companion briefing-ს (111 კვლევა, 54 ქვეყანა); ფაილის ბაიტები და study-level ცხრილები ჯერ არ ჩამოტვირთულა. რეცენზირებული იაპონიის 2018 წლის წყალდიდობის კვლევის სრული ტექსტის აუდიტმა გამოავლინა, რომ FAR/MER მაჩვენებლები prefecture-level იყო და მუნიციპალიტეტებს სამ დაშვებაზე დაყრდნობით მიენიჭა; ამიტომ შედეგები ასოციაციურია და არა მიზეზობრივი ან მუნიციპალიტეტის სპეციფიკური. WRP-ის receipt/action მნიშვნელები კვლავ განსხვავებულია; MHEWS რაოდენობები ქვეყნის შესაძლებლობებია და არა ადამიანთა დაფარვა.",
+      "summary": "2026 წლის LRF Global Safety Evidence Centre-ის ოფიციალური repository ადასტურებს სრულ სისტემურ მიმოხილვასა და companion briefing-ს (111 კვლევა, 54 ქვეყანა); ფაილის ბაიტები და study-level ცხრილები ჯერ არ ჩამოტვირთულა. რეცენზირებული იაპონიის 2018 წლის წყალდიდობის კვლევის სრული ტექსტის აუდიტმა დაადასტურა, რომ FAR/MER prefecture-level მაჩვენებლები მუნიციპალიტეტებს დაშვებებით მიენიჭა; შედეგი ასოციაციურია და არა მიზეზობრივი ან მუნიციპალიტეტის სპეციფიკური. WRP-ის receipt/action მნიშვნელები განსხვავებულია; MHEWS რაოდენობები ქვეყნის შესაძლებლობებია და არა ადამიანთა დაფარვა. Run131-მა WMO-ს 35 government-validated EW4All roadmap-ის წყარო და ქვეყნების სია გადაამოწმა: ხუთ რეგიონში დაახლოებით 960 მილიონი მოსახლეობა წარმოდგენილია; 20 roadmap-ს აქვს მკაფიო ბიუჯეტის განაწილება, ჯამურად დაახლოებით USD 1.38 მილიარდი; 16 hazard type არის პრიორიტეტად დასახელებული. 35-ქვეყნის სიაში საქართველო არ არის, რაც არ ამტკიცებს, რომ საქართველოს ეროვნული roadmap არ აქვს. შესრულებულია მხოლოდ გამოქვეყნებული აგრეგატების არითმეტიკული გამეორება; ეფექტიანობა ან საქართველოს ხარჯი არ შეფასებულა.",
       "file": "research/preprints/NOEMA-2026-042-early-warning-effectiveness-evidence-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "Effectiveness of disaster early warning systems in reducing the impact of extreme weather- and climate-related events: a systematic review",
@@ -3553,7 +3553,7 @@
           "url": "https://www.undrr.org/reports/global-status-mhews-2026",
           "type": "official_global_assessment",
           "publication_date": "2026-11-11",
-          "accessed_at": "2026-11-29"
+          "accessed_at": "2026-11-30"
         },
         {
           "title": "From alert to agency: What turns warnings into action?",
@@ -3589,6 +3589,18 @@
           "type": "author_shared_data_and_code",
           "publication_date": "2025-06-10",
           "accessed_at": "2026-11-29"
+        },
+        {
+          "title": "From Global Ambition into National Action: Take Aways from 35 EW4All Roadmaps",
+          "authors": [
+            "World Meteorological Organization"
+          ],
+          "citation": "World Meteorological Organization. (2026-10-29). From Global Ambition into National Action: Take Aways from 35 EW4All Roadmaps.",
+          "url": "https://public.wmo.int/media/update/from-global-ambition-national-action-take-aways-from-35-ew4all-roadmaps",
+          "type": "official_global_roadmap_analysis",
+          "publication_date": "2026-10-29",
+          "publication_note": "Official WMO analysis of 35 government-validated national MHEWS roadmaps; the article names the 35 countries and publishes aggregate population and financing values.",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -3596,7 +3608,11 @@
         "snapshot": "data/noema-007/early-warning-effectiveness-evidence-2026-11-29.json",
         "schema": "data/noema-007/early-warning-effectiveness-evidence.schema.json",
         "test": "tests/test_noema007_effectiveness_evidence.py",
-        "method": "preserve hazard, outcome, denominator, survey weighting and study design; no pooling across unlike bases; no causal inference from descriptive or observational findings"
+        "method": "preserve hazard, outcome, denominator, survey weighting and study design; no pooling across unlike bases; no causal inference from descriptive or observational findings",
+        "wmo_roadmap_snapshot": "data/noema-007/wmo-roadmaps-2026-source-snapshot.json",
+        "wmo_roadmap_derived": "data/noema-007/wmo-roadmaps-2026-derived-results.json",
+        "wmo_roadmap_schema": "data/noema-007/wmo-roadmaps-2026-source-snapshot.schema.json",
+        "wmo_roadmap_method": "Closed source snapshot of the 35 named government-validated roadmaps; Decimal arithmetic over rounded published aggregates only; no country-level or causal join."
       },
       "limitations": [
         "The full LRF systematic-review technical report and study-level evidence tables were not retrieved; the November 2026 public release does not provide pooled effect sizes.",
@@ -3604,7 +3620,11 @@
         "MHEWS pillar counts are country-level capability reports, not population coverage or individual warning receipt.",
         "Kotani et al. is observational evidence from one 2018 Japanese flood event and four prefectures; it is not causal or Georgia-specific.",
         "No authorised Georgian event-level warning, delivery, comprehension, action or outcome dataset was obtained.",
-        "The published Japan study assigns prefecture-level FAR/MER values to municipalities under three assumptions; it does not provide independent municipality-specific warning-performance measurements or direct mediation data on trust/protective action."
+        "The published Japan study assigns prefecture-level FAR/MER values to municipalities under three assumptions; it does not provide independent municipality-specific warning-performance measurements or direct mediation data on trust/protective action.",
+        "WMO's 35-roadmap analysis is a named, non-representative set that does not include Georgia; this does not establish absence of a Georgian national roadmap.",
+        "Only 20 of 35 roadmaps are in the clear-budget subset; the other 15 are not evidence of zero budget.",
+        "The USD 69 million arithmetic mean is not a representative cost benchmark or a Georgia estimate.",
+        "The underlying roadmap documents and country-level extraction table were not independently re-analysed."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-042-early-warning-effectiveness-evidence-2026-11-29.md"
     },
