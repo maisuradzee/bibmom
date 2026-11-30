@@ -31,7 +31,10 @@
       "comprehension_assessed_n": 70,
       "comprehension_correct_n": 60,
       "action_feasibility_assessed_n": 90,
-      "action_feasible_n": 70
+      "action_feasible_n": 70,
+      "presence_context": "usual_resident_presence",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-001"
     },
     {
       "channel": "community_relay",
@@ -45,7 +48,44 @@
       "comprehension_assessed_n": 18,
       "comprehension_correct_n": 16,
       "action_feasibility_assessed_n": 25,
-      "action_feasible_n": 19
+      "action_feasible_n": 19,
+      "presence_context": "movement_constraint_accessibility",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-002"
+    },
+    {
+      "channel": "sms",
+      "language_code": "en",
+      "format": "plain_text",
+      "presence_context": "temporary_presence",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-003",
+      "frame_n": 80,
+      "invited_n": 60,
+      "completed_n": 40,
+      "receipt_assessed_n": 35,
+      "received_n": 30,
+      "comprehension_assessed_n": 28,
+      "comprehension_correct_n": 25,
+      "action_feasibility_assessed_n": 35,
+      "action_feasible_n": 20
+    },
+    {
+      "channel": "radio",
+      "language_code": "ka",
+      "format": "audio",
+      "presence_context": "transit_or_service_hub_presence",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-004",
+      "frame_n": 120,
+      "invited_n": 90,
+      "completed_n": 70,
+      "receipt_assessed_n": 60,
+      "received_n": 50,
+      "comprehension_assessed_n": 45,
+      "comprehension_correct_n": 40,
+      "action_feasibility_assessed_n": 60,
+      "action_feasible_n": 35
     }
   ],
   "privacy": {
@@ -59,12 +99,16 @@
     "minimum_cell_size": 10,
     "data_controller_approved": false,
     "privacy_reviewer_approved": false,
-    "approval_date_utc": null
+    "approval_date_utc": null,
+    "device_ids_included": false,
+    "raw_device_logs_included": false
   },
   "limitations": [
     "Synthetic software fixture only; it is not an observed warning event or pilot dataset.",
     "Receipt, comprehension and action-feasibility denominators are separate and must not be pooled across cells.",
     "A channel-language-format test result does not establish population-wide warning effectiveness or a causal protective effect.",
-    "The minimum cell size is an engineering suppression floor, not a legal safe harbor or a guarantee against re-identification."
+    "The minimum cell size is an engineering suppression floor, not a legal safe harbor or a guarantee against re-identification.",
+    "Presence-context values are coarse area-time categories, not individual mobility, disability, migration or health attributes.",
+    "Synthetic presence-context source references are placeholders; no observed population, transport, facility or community data were accessed."
   ]
 }
