@@ -1,67 +1,165 @@
 {
   "accuracy_by_method": {
     "openmp_exact_superaccumulator": {
-      "aggregate": {"correct": 80, "total": 80},
-      "linux_arm64": {"correct": 40, "total": 40},
-      "linux_x86_64": {"correct": 40, "total": 40}
+      "aggregate": {
+        "correct": 80,
+        "total": 80
+      },
+      "linux_arm64": {
+        "correct": 40,
+        "total": 40
+      },
+      "linux_x86_64": {
+        "correct": 40,
+        "total": 40
+      }
     },
     "openmp_long_double": {
-      "aggregate": {"correct": 60, "total": 80},
-      "linux_arm64": {"correct": 40, "total": 40},
-      "linux_x86_64": {"correct": 20, "total": 40}
+      "aggregate": {
+        "correct": 60,
+        "total": 80
+      },
+      "linux_arm64": {
+        "correct": 40,
+        "total": 40
+      },
+      "linux_x86_64": {
+        "correct": 20,
+        "total": 40
+      }
     },
     "openmp_naive_partials": {
-      "aggregate": {"correct": 0, "total": 80},
-      "linux_arm64": {"correct": 0, "total": 40},
-      "linux_x86_64": {"correct": 0, "total": 40}
+      "aggregate": {
+        "correct": 0,
+        "total": 80
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 40
+      },
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 40
+      }
     },
     "openmp_neumaier_state": {
-      "aggregate": {"correct": 80, "total": 80},
-      "linux_arm64": {"correct": 40, "total": 40},
-      "linux_x86_64": {"correct": 40, "total": 40}
+      "aggregate": {
+        "correct": 80,
+        "total": 80
+      },
+      "linux_arm64": {
+        "correct": 40,
+        "total": 40
+      },
+      "linux_x86_64": {
+        "correct": 40,
+        "total": 40
+      }
     },
     "openmp_pairwise_tree": {
-      "aggregate": {"correct": 0, "total": 80},
-      "linux_arm64": {"correct": 0, "total": 40},
-      "linux_x86_64": {"correct": 0, "total": 40}
+      "aggregate": {
+        "correct": 0,
+        "total": 80
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 40
+      },
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 40
+      }
     },
     "serial_exact_superaccumulator": {
-      "aggregate": {"correct": 20, "total": 20},
-      "linux_arm64": {"correct": 10, "total": 10},
-      "linux_x86_64": {"correct": 10, "total": 10}
+      "aggregate": {
+        "correct": 20,
+        "total": 20
+      },
+      "linux_arm64": {
+        "correct": 10,
+        "total": 10
+      },
+      "linux_x86_64": {
+        "correct": 10,
+        "total": 10
+      }
     },
     "serial_long_double": {
-      "aggregate": {"correct": 15, "total": 20},
-      "linux_arm64": {"correct": 10, "total": 10},
-      "linux_x86_64": {"correct": 5, "total": 10}
+      "aggregate": {
+        "correct": 15,
+        "total": 20
+      },
+      "linux_arm64": {
+        "correct": 10,
+        "total": 10
+      },
+      "linux_x86_64": {
+        "correct": 5,
+        "total": 10
+      }
     },
     "serial_naive": {
-      "aggregate": {"correct": 0, "total": 20},
-      "linux_arm64": {"correct": 0, "total": 10},
-      "linux_x86_64": {"correct": 0, "total": 10}
+      "aggregate": {
+        "correct": 0,
+        "total": 20
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 10
+      },
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 10
+      }
     },
     "serial_neumaier": {
-      "aggregate": {"correct": 20, "total": 20},
-      "linux_arm64": {"correct": 10, "total": 10},
-      "linux_x86_64": {"correct": 10, "total": 10}
+      "aggregate": {
+        "correct": 20,
+        "total": 20
+      },
+      "linux_arm64": {
+        "correct": 10,
+        "total": 10
+      },
+      "linux_x86_64": {
+        "correct": 10,
+        "total": 10
+      }
     },
     "serial_pairwise": {
-      "aggregate": {"correct": 0, "total": 20},
-      "linux_arm64": {"correct": 0, "total": 10},
-      "linux_x86_64": {"correct": 0, "total": 10}
+      "aggregate": {
+        "correct": 0,
+        "total": 20
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 10
+      },
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 10
+      }
     }
   },
   "configuration": {
     "cases_per_architecture": 50,
     "correctness_rule": "A run is counted correct only when the algorithm's result matches the exact integer sum expected for the fixed synthetic input layout.",
-    "layouts": ["triplet_order", "grouped_cancellation"],
+    "layouts": [
+      "triplet_order",
+      "grouped_cancellation"
+    ],
     "max_repeat_count": 1000000000000,
     "repeat_count": 250000,
     "repetitions": 5,
     "reported_cpu_count_per_architecture": 4,
     "values_per_repeat": 3,
     "warmups": 1,
-    "workers": [1, 2, 4, 8]
+    "workers": [
+      1,
+      2,
+      4,
+      8
+    ]
   },
   "cross_checks": {
     "exact_accumulator_self_test": "passed_on_both_architectures",
@@ -97,43 +195,197 @@
   },
   "exact_openmp_timing": {
     "linux_arm64": [
-      {"layout":"triplet_order","median_cpu_wall_ratio":1.0,"median_wall_ms":41.351,"speedup_vs_matching_serial":1.003,"workers":1},
-      {"layout":"triplet_order","median_cpu_wall_ratio":1.98,"median_wall_ms":22.286,"speedup_vs_matching_serial":1.86,"workers":2},
-      {"layout":"triplet_order","median_cpu_wall_ratio":3.88,"median_wall_ms":12.104,"speedup_vs_matching_serial":3.425,"workers":4},
-      {"layout":"triplet_order","median_cpu_wall_ratio":3.31,"median_wall_ms":13.327,"speedup_vs_matching_serial":3.111,"workers":8},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":1.0,"median_wall_ms":40.819,"speedup_vs_matching_serial":1.002,"workers":1},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":1.71,"median_wall_ms":25.319,"speedup_vs_matching_serial":1.615,"workers":2},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":2.92,"median_wall_ms":15.203,"speedup_vs_matching_serial":2.69,"workers":4},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":3.47,"median_wall_ms":12.597,"speedup_vs_matching_serial":3.246,"workers":8}
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 1,
+        "median_wall_ms": 41.351,
+        "speedup_vs_matching_serial": 1.003,
+        "workers": 1
+      },
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 1.98,
+        "median_wall_ms": 22.286,
+        "speedup_vs_matching_serial": 1.86,
+        "workers": 2
+      },
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 3.88,
+        "median_wall_ms": 12.104,
+        "speedup_vs_matching_serial": 3.425,
+        "workers": 4
+      },
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 3.31,
+        "median_wall_ms": 13.327,
+        "speedup_vs_matching_serial": 3.111,
+        "workers": 8
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 1,
+        "median_wall_ms": 40.819,
+        "speedup_vs_matching_serial": 1.002,
+        "workers": 1
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 1.71,
+        "median_wall_ms": 25.319,
+        "speedup_vs_matching_serial": 1.615,
+        "workers": 2
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 2.92,
+        "median_wall_ms": 15.203,
+        "speedup_vs_matching_serial": 2.69,
+        "workers": 4
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 3.47,
+        "median_wall_ms": 12.597,
+        "speedup_vs_matching_serial": 3.246,
+        "workers": 8
+      }
     ],
     "linux_x86_64": [
-      {"layout":"triplet_order","median_cpu_wall_ratio":1.0,"median_wall_ms":51.844,"speedup_vs_matching_serial":1.037,"workers":1},
-      {"layout":"triplet_order","median_cpu_wall_ratio":2.0,"median_wall_ms":26.094,"speedup_vs_matching_serial":2.061,"workers":2},
-      {"layout":"triplet_order","median_cpu_wall_ratio":3.97,"median_wall_ms":21.201,"speedup_vs_matching_serial":2.536,"workers":4},
-      {"layout":"triplet_order","median_cpu_wall_ratio":3.98,"median_wall_ms":21.213,"speedup_vs_matching_serial":2.535,"workers":8},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":1.0,"median_wall_ms":51.616,"speedup_vs_matching_serial":1.031,"workers":1},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":1.95,"median_wall_ms":34.144,"speedup_vs_matching_serial":1.558,"workers":2},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":3.99,"median_wall_ms":26.01,"speedup_vs_matching_serial":2.046,"workers":4},
-      {"layout":"grouped_cancellation","median_cpu_wall_ratio":3.67,"median_wall_ms":23.063,"speedup_vs_matching_serial":2.307,"workers":8}
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 1,
+        "median_wall_ms": 51.844,
+        "speedup_vs_matching_serial": 1.037,
+        "workers": 1
+      },
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 2,
+        "median_wall_ms": 26.094,
+        "speedup_vs_matching_serial": 2.061,
+        "workers": 2
+      },
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 3.97,
+        "median_wall_ms": 21.201,
+        "speedup_vs_matching_serial": 2.536,
+        "workers": 4
+      },
+      {
+        "layout": "triplet_order",
+        "median_cpu_wall_ratio": 3.98,
+        "median_wall_ms": 21.213,
+        "speedup_vs_matching_serial": 2.535,
+        "workers": 8
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 1,
+        "median_wall_ms": 51.616,
+        "speedup_vs_matching_serial": 1.031,
+        "workers": 1
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 1.95,
+        "median_wall_ms": 34.144,
+        "speedup_vs_matching_serial": 1.558,
+        "workers": 2
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 3.99,
+        "median_wall_ms": 26.01,
+        "speedup_vs_matching_serial": 2.046,
+        "workers": 4
+      },
+      {
+        "layout": "grouped_cancellation",
+        "median_cpu_wall_ratio": 3.67,
+        "median_wall_ms": 23.063,
+        "speedup_vs_matching_serial": 2.307,
+        "workers": 8
+      }
     ]
   },
   "experiment_id": "NOEMA-2026-005-NATIVE-ACCUMULATORS-001",
   "four_thread_performance": {
     "linux_arm64": {
-      "openmp_exact_superaccumulator":{"correct":10,"median_speedup_vs_matching_serial":3.057,"median_wall_ms":13.654,"total":10},
-      "openmp_long_double":{"correct":10,"median_speedup_vs_matching_serial":3.244,"median_wall_ms":2.079,"total":10},
-      "openmp_naive_partials":{"correct":0,"median_speedup_vs_matching_serial":0.725,"median_wall_ms":0.769,"total":10},
-      "openmp_neumaier_state":{"correct":10,"median_speedup_vs_matching_serial":1.646,"median_wall_ms":0.817,"total":10},
-      "openmp_pairwise_tree":{"correct":0,"median_speedup_vs_matching_serial":3.944,"median_wall_ms":0.638,"total":10},
-      "serial_neumaier":{"correct":10,"median_wall_ms":1.278,"total":10}
+      "openmp_exact_superaccumulator": {
+        "correct": 10,
+        "median_speedup_vs_matching_serial": 3.057,
+        "median_wall_ms": 13.654,
+        "total": 10
+      },
+      "openmp_long_double": {
+        "correct": 10,
+        "median_speedup_vs_matching_serial": 3.244,
+        "median_wall_ms": 2.079,
+        "total": 10
+      },
+      "openmp_naive_partials": {
+        "correct": 0,
+        "median_speedup_vs_matching_serial": 0.725,
+        "median_wall_ms": 0.769,
+        "total": 10
+      },
+      "openmp_neumaier_state": {
+        "correct": 10,
+        "median_speedup_vs_matching_serial": 1.646,
+        "median_wall_ms": 0.817,
+        "total": 10
+      },
+      "openmp_pairwise_tree": {
+        "correct": 0,
+        "median_speedup_vs_matching_serial": 3.944,
+        "median_wall_ms": 0.638,
+        "total": 10
+      },
+      "serial_neumaier": {
+        "correct": 10,
+        "median_wall_ms": 1.278,
+        "total": 10
+      }
     },
     "linux_x86_64": {
-      "openmp_exact_superaccumulator":{"correct":10,"median_speedup_vs_matching_serial":2.291,"median_wall_ms":23.605,"total":10},
-      "openmp_long_double":{"correct":5,"median_speedup_vs_matching_serial":0.237,"median_wall_ms":5.87,"total":10},
-      "openmp_naive_partials":{"correct":0,"median_speedup_vs_matching_serial":0.177,"median_wall_ms":3.486,"total":10},
-      "openmp_neumaier_state":{"correct":10,"median_speedup_vs_matching_serial":0.104,"median_wall_ms":9.515,"total":10},
-      "openmp_pairwise_tree":{"correct":0,"median_speedup_vs_matching_serial":1.994,"median_wall_ms":1.275,"total":10},
-      "serial_neumaier":{"correct":10,"median_wall_ms":0.989,"total":10}
+      "openmp_exact_superaccumulator": {
+        "correct": 10,
+        "median_speedup_vs_matching_serial": 2.291,
+        "median_wall_ms": 23.605,
+        "total": 10
+      },
+      "openmp_long_double": {
+        "correct": 5,
+        "median_speedup_vs_matching_serial": 0.237,
+        "median_wall_ms": 5.87,
+        "total": 10
+      },
+      "openmp_naive_partials": {
+        "correct": 0,
+        "median_speedup_vs_matching_serial": 0.177,
+        "median_wall_ms": 3.486,
+        "total": 10
+      },
+      "openmp_neumaier_state": {
+        "correct": 10,
+        "median_speedup_vs_matching_serial": 0.104,
+        "median_wall_ms": 9.515,
+        "total": 10
+      },
+      "openmp_pairwise_tree": {
+        "correct": 0,
+        "median_speedup_vs_matching_serial": 1.994,
+        "median_wall_ms": 1.275,
+        "total": 10
+      },
+      "serial_neumaier": {
+        "correct": 10,
+        "median_wall_ms": 0.989,
+        "total": 10
+      }
     }
   },
   "limitations": [
@@ -150,38 +402,103 @@
   "research_status": "preliminary",
   "runners": {
     "linux_arm64": {
-      "architecture":"aarch64","compiler_family":"GCC","compiler_version":"13.3.0","cpu_count":4,
-      "long_double_mant_dig":113,"openmp_version":201511,"os":"Linux 24.04","process_peak_rss":16456,
-      "process_peak_rss_unit":"KiB","python_implementation":"CPython","python_version":"3.13.18",
-      "runner_image":"ubuntu-24.04-arm","sizeof_long_double":16
+      "architecture": "aarch64",
+      "compiler_family": "GCC",
+      "compiler_version": "13.3.0",
+      "cpu_count": 4,
+      "long_double_mant_dig": 113,
+      "openmp_version": 201511,
+      "os": "Linux 24.04",
+      "process_peak_rss": 16456,
+      "process_peak_rss_unit": "KiB",
+      "python_implementation": "CPython",
+      "python_version": "3.13.18",
+      "runner_image": "ubuntu-24.04-arm",
+      "sizeof_long_double": 16
     },
     "linux_x86_64": {
-      "architecture":"x86_64","compiler_family":"GCC","compiler_version":"13.3.0","cpu_count":4,
-      "long_double_mant_dig":64,"openmp_version":201511,"os":"Linux 24.04","process_peak_rss":17812,
-      "process_peak_rss_unit":"KiB","python_implementation":"CPython","python_version":"3.13.18",
-      "runner_image":"ubuntu-24.04","sizeof_long_double":16
+      "architecture": "x86_64",
+      "compiler_family": "GCC",
+      "compiler_version": "13.3.0",
+      "cpu_count": 4,
+      "long_double_mant_dig": 64,
+      "openmp_version": 201511,
+      "os": "Linux 24.04",
+      "process_peak_rss": 17812,
+      "process_peak_rss_unit": "KiB",
+      "python_implementation": "CPython",
+      "python_version": "3.13.18",
+      "runner_image": "ubuntu-24.04",
+      "sizeof_long_double": 16
     }
   },
   "sanitization": {
-    "applied":true,
-    "fields_removed":["captured_at_utc","compile_command","run_command","platform","machine","compiler"],
-    "fields_retained":["captured_date_utc","architecture","runner_image","os","compiler_family","compiler_version","python_implementation","python_version","cpu_count","source_path","source_sha256","all raw timing and correctness samples"],
-    "purpose":"Remove ephemeral runner paths and exact host/kernel build strings while preserving coarse architecture/runtime metadata, source provenance and every measured sample."
-  },
-  "schema_version":1,
-  "snapshot_date":"2026-11-30",
-  "study_id":"NOEMA-2026-005",
-  "workflow": {
-    "artifacts":[
-      {"architecture":"linux-x86_64","artifact_id":15414236377,"artifact_name":"noema005-native-accumulator-linux-x86_64","compressed_bytes":4919,"compressed_sha256":"97775b10af5885e25a2c04b9fc1befbbb42823771ed82db18635d63487005731","encoded_bytes":6561,"raw_report_bytes":33520,"raw_report_path":"data/noema-005/run135-native-x86_64.json.gz.b64","raw_report_sha256":"954583b6772f6c21d1cfff1de8b93f3ac1112c2eacfec66b9fb9a918b202a86a","source_artifact_report_sha256":"e4fee56185c9cd6d3c2b400c4adff9337a4b56a5c230f6685c6349bbd3c8d67b","zip_sha256":"c5d6a4e521a76c3b78374d54f26eac522df7b786c0b6a3fdbbe9e6493cf4931b"},
-      {"architecture":"linux-arm64","artifact_id":15413238595,"artifact_name":"noema005-native-accumulator-linux-arm64","compressed_bytes":4721,"compressed_sha256":"20408baf175f37c29a75c4feefe9a71dee3a39e8a081ea2bd9bda1697e36082f","encoded_bytes":6297,"raw_report_bytes":33358,"raw_report_path":"data/noema-005/run135-native-aarch64.json.gz.b64","raw_report_sha256":"5011814a460ed1fecff952674f4d4b39e2eb26745ccd373e34cd161a30f178fb","source_artifact_report_sha256":"4f68f202fe0f5058890f893e2d7979c8331e900b397accd7dccc468903005b5e","zip_sha256":"0685aaf89042e6d3052e6a5762e44ae537d934d42bdee8a26895aae2386f864f"}
+    "applied": true,
+    "fields_removed": [
+      "captured_at_utc",
+      "compile_command",
+      "run_command",
+      "platform",
+      "machine",
+      "compiler"
     ],
-    "conclusion":"success",
-    "experiment_head_sha":"cb8193b03fd24f7a93e6ce1d3eb96f9954f7b79e",
-    "jobs":{"linux_arm64":"success","linux_x86_64":"success"},
-    "quality_ci_run_id":46495574407,
-    "run_id":46495574403,
-    "source_sha256":"87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023",
-    "url":"https://github.com/maisuradzee/bibmom/actions/runs/46495574403"
+    "fields_retained": [
+      "captured_date_utc",
+      "architecture",
+      "runner_image",
+      "os",
+      "compiler_family",
+      "compiler_version",
+      "python_implementation",
+      "python_version",
+      "cpu_count",
+      "source_path",
+      "source_sha256",
+      "all raw timing and correctness samples"
+    ],
+    "purpose": "Remove ephemeral runner paths and exact host/kernel build strings while preserving coarse architecture/runtime metadata, source provenance and every measured sample."
+  },
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "study_id": "NOEMA-2026-005",
+  "workflow": {
+    "artifacts": [
+      {
+        "architecture": "linux-x86_64",
+        "artifact_id": 15414236377,
+        "artifact_name": "noema005-native-accumulator-linux-x86_64",
+        "compressed_bytes": 4919,
+        "compressed_sha256": "97775b10af5885e25a2c04b9fc1befbbb42823771ed82db18635d63487005731",
+        "encoded_bytes": 6561,
+        "raw_report_bytes": 33520,
+        "raw_report_path": "data/noema-005/run135-native-x86_64.json.gz.b64",
+        "raw_report_sha256": "954583b6772f6c21d1cfff1de8b93f3ac1112c2eacfec66b9fb9a918b202a86a",
+        "source_artifact_report_sha256": "e4fee56185c9cd6d3c2b400c4adff9337a4b56a5c230f6685c6349bbd3c8d67b",
+        "zip_sha256": "c5d6a4e521a76c3b78374d54f26eac522df7b786c0b6a3fdbbe9e6493cf4931b"
+      },
+      {
+        "architecture": "linux-arm64",
+        "artifact_id": 15413238595,
+        "artifact_name": "noema005-native-accumulator-linux-arm64",
+        "compressed_bytes": 4721,
+        "compressed_sha256": "20408baf175f37c29a75c4feefe9a71dee3a39e8a081ea2bd9bda1697e36082f",
+        "encoded_bytes": 6297,
+        "raw_report_bytes": 33358,
+        "raw_report_path": "data/noema-005/run135-native-aarch64.json.gz.b64",
+        "raw_report_sha256": "5011814a460ed1fecff952674f4d4b39e2eb26745ccd373e34cd161a30f178fb",
+        "source_artifact_report_sha256": "4f68f202fe0f5058890f893e2d7979c8331e900b397accd7dccc468903005b5e",
+        "zip_sha256": "0685aaf89042e6d3052e6a5762e44ae537d934d42bdee8a26895aae2386f864f"
+      }
+    ],
+    "conclusion": "success",
+    "experiment_head_sha": "cb8193b03fd24f7a93e6ce1d3eb96f9954f7b79e",
+    "jobs": {
+      "linux_arm64": "success",
+      "linux_x86_64": "success"
+    },
+    "quality_ci_run_id": 46495574407,
+    "run_id": 46495574403,
+    "source_sha256": "87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023",
+    "url": "https://github.com/maisuradzee/bibmom/actions/runs/46495574403"
   }
 }
