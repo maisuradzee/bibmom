@@ -166,3 +166,10 @@ This is a real concurrent OpenMP correctness test, not a new performance benchma
 The new test still uses synthetic finite-binary64 vectors, not representative scientific or water-quality workloads. It does not measure per-thread memory, NUMA locality, cache traffic, CPU affinity, or algorithm-specific runtime. The next experiment should compare exact, Neumaier and pairwise reductions on independently provisioned physical x86-64 and ARM64 systems, pin CPU affinity, report actual team size and NUMA topology, measure per-method memory, and include a direct MPFR-based result oracle for boundary-focused vectors.
 
 **Exact tested head:** `18b006f698c6e2b7c1ca0a3aac0822e2bfca20cb`.
+
+
+## Run109 exact-head repeat — observed OpenMP team sizes
+
+The final code head `7abb9cd869f2fefefc3cb3217f735d75aaed54aa` was revalidated after adding CI log output for runtime-reported team sizes. On both hosted Linux x86-64 and ARM64, the native workflow observed exactly 1, 2, 4 and 8 actual threads for each of `schedule(static)` and `schedule(static, 1)`. All 592 schedule/team/vector cases per architecture passed; Quality CI (1,572 tests, one optional skip) and the AquaSignal WRP reproduction also passed at this exact head. Sources: [native workflow 46339833690](https://github.com/maisuradzee/bibmom/actions/runs/46339833690), [Quality CI 46339833599](https://github.com/maisuradzee/bibmom/actions/runs/46339833599), [WRP reproduction 46339833563](https://github.com/maisuradzee/bibmom/actions/runs/46339833563).
+
+This remains a hosted correctness result, not a performance benchmark or independent bare-metal replication. Merge operations are serial after the parallel accumulation region.

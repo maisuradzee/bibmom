@@ -4,9 +4,9 @@
 
 - **AquaSignal / NOEMA-2026-076:** primary Georgian law distinguishes NEA state water-resource monitoring and request-based quantitative/qualitative observation data (Water Resources Management Law Art.32(3)) from NFA drinking-water quality state control and consumer information (Art.31(3)). Decree No.447 Art.3(2)(c) subjects monitoring-data access to environmental-information, data-protection and confidentiality law. Added a closed-schema crosswalk and fail-closed routing tests; a role match never authorizes data release.
 - **2027 monitoring plan:** the 1 December 2026 deadline had not elapsed at the 30 November snapshot. No public receipt/approved plan was located in checked pages; submission, approval and publication remain unverified. No non-submission finding is made.
-- **NOEMA-005 / PR #497:** the C/Python differential harness now performs real OpenMP parallel accumulation with `schedule(static)` and `schedule(static, 1)`, then checks forward/reverse/balanced merges against Python Fraction. 74 vectors × 4 requested team sizes × 2 schedules = 592 cases per hosted architecture; x86-64 and ARM64 jobs passed at head 18b006f. Subsequent metadata/status commits require exact-head CI before merge.
+- **NOEMA-005 / PR #497:** the C/Python differential harness now performs real OpenMP parallel accumulation with `schedule(static)` and `schedule(static, 1)`, then checks forward/reverse/balanced merges against Python Fraction. 74 vectors × 4 requested team sizes × 2 schedules = 592 cases per hosted architecture; x86-64 and ARM64 jobs passed at exact code head 7abb9cd; both runners observed actual OpenMP teams 1/2/4/8 under both schedules. PR #497 was merged at Main commit db0e339 after exact-head Quality, native and WRP checks succeeded.
 - **INFRA-001:** Main remains unprotected; PR #429 remains diverged (14 ahead / 541 behind) and mergeable=false. No restore or protection change was performed.
-- **Portfolio:** five active streams; all new records remain Preliminary; no Published promotion.
+- **Portfolio:** five active streams; 66 Preliminary records and 0 Published; no Published promotion.
 
 PR #499 is now based on current Main through a two-parent integration commit preserving both histories; exact-head CI is required before merge.
 

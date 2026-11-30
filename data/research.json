@@ -5678,10 +5678,10 @@
       "title": "NOEMA-005 — hosted x86-64/ARM64 native exact accumulator replication",
       "date": "2026-11-30",
       "category": "numerical_accuracy_parallel_reduction",
-      "summary": "ორი GitHub-hosted x86-64 და ARM64 workflow run-ით შესრულდა ერთი და იმავე pinned C/OpenMP source-ის 1,000 measured reductions. Exact 40-limb accumulator-მა და Neumaier state-მა ამ ფიქსირებულ cancellation fixture-ზე 200/200 სწორ შედეგს მიაღწიეს; long double-მა 150/200, naive და pairwise კი 0/200. LDBL_MANT_DIG განსხვავდებოდა (x86-64: 64; ARM64: 113). Accuracy განმეორდა უცვლელად, მაგრამ exact-method timing x86-64-ზე run-to-run 2.65×-მდე იცვლებოდა; ARM64-ზე მაქსიმალური თანაფარდობა 1.15× იყო. ეს hosted-VM შედეგებია და არა bare-metal replication. Run108 added a deterministic C/Python exact-accumulator differential suite: 74 vectors × 4 partition counts (296 configurations per hosted architecture) matched exact Fraction accumulator units and final binary64 bits on x86-64 and ARM64; Run109 superseded the serial partition-only harness with actual OpenMP schedule(static) and schedule(static,1) tests.",
+      "summary": "ორი GitHub-hosted x86-64 და ARM64 workflow run-ით შესრულდა ერთი და იმავე pinned C/OpenMP source-ის 1,000 measured reductions. Exact 40-limb accumulator-მა და Neumaier state-მა ამ ფიქსირებულ cancellation fixture-ზე 200/200 სწორ შედეგს მიაღწიეს; long double-მა 150/200, naive და pairwise კი 0/200. LDBL_MANT_DIG განსხვავდებოდა (x86-64: 64; ARM64: 113). Accuracy განმეორდა უცვლელად, მაგრამ exact-method timing x86-64-ზე run-to-run 2.65×-მდე იცვლებოდა; ARM64-ზე მაქსიმალური თანაფარდობა 1.15× იყო. ეს hosted-VM შედეგებია და არა bare-metal replication. Run108 added a deterministic C/Python exact-accumulator differential suite: 74 vectors × 4 partition counts (296 configurations per hosted architecture) matched exact Fraction accumulator units and final binary64 bits on x86-64 and ARM64; Run109 superseded the serial partition-only harness with actual OpenMP schedule(static) and schedule(static,1) tests. Run109 actual OpenMP replication: 74 vectors × 4 requested team sizes × 2 schedules = 592 cases per architecture. Both hosted x86-64 and ARM64 runners observed actual team sizes 1, 2, 4 and 8 under both schedule(static) and schedule(static,1); all per-thread exact states and forward/reverse/balanced post-region merges matched the Fraction reference and final binary64 bits.",
       "file": "research/preprints/NOEMA-2026-075-noema005-hosted-native-replication-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.2",
+      "version": "1.3",
       "sources": [
         {
           "title": "NOEMA native accumulator benchmark C source",
@@ -5737,6 +5737,17 @@
           "type": "reproducible_benchmark_artifact",
           "publication_date": "2026-11-30",
           "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 actual OpenMP differential — exact-head native workflow 46339833690",
+          "authors": [
+            "NOEMA Research"
+          ],
+          "citation": "Run109 exact code head 7abb9cd869f2fefefc3cb3217f735d75aaed54aa. Hosted x86-64 and ARM64 each observed actual OpenMP teams 1,2,4,8 under schedule(static) and schedule(static,1); all 592 cases per architecture passed.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46339833690",
+          "type": "reproducible_openmp_correctness_artifact",
+          "publication_date": "2026-11-30",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -5747,7 +5758,8 @@
         "timing_summary": "Median wall-time, matching serial speedup and CPU/wall ratio are retained per layout and worker count for both runs; timing repeatability is computed from paired worker/layout speedups. No confidence interval is inferred.",
         "raw_artifacts": "Compressed raw JSON reports are stored in data/noema-005/run106-native-linux-x86_64.json.gz and run106-native-linux-arm64.json.gz; SHA-256 and artifact ZIP digests are frozen in the summary.",
         "output": "Machine-readable accuracy/timing summary plus a reproducer that checks source hash, raw report hashes, per-method counts and timing aggregates.",
-        "run108_c_python_differential": "Run108 initial harness: serial partition/merge-tree comparison for 74 deterministic vectors at 1/2/4/8 shards against Python Fraction. This serial-only stage was superseded by Run109's actual OpenMP parallel-region test."
+        "run108_c_python_differential": "Run108 initial harness: serial partition/merge-tree comparison for 74 deterministic vectors at 1/2/4/8 shards against Python Fraction. This serial-only stage was superseded by Run109's actual OpenMP parallel-region test.",
+        "run109_openmp_differential": "Actual OpenMP parallel regions, not a serial partition simulator: each thread updates a private exact accumulator under schedule(static) and schedule(static,1). Requested teams 1,2,4,8; runtime-reported actual team sizes were exactly 1,2,4,8 for both schedules on hosted x86-64 and ARM64. For 74 deterministic vectors, serial and forward/reverse/balanced merges were compared with Python Fraction exact units and final binary64 bits. Native workflow 46339833690 passed on both architectures."
       },
       "limitations": [
         "Two GitHub-hosted virtual runs per architecture from the same provider; no bare-metal or independently administered host replication.",
@@ -5758,7 +5770,9 @@
         "The correctness result applies only to the two frozen layouts and known expected sum.",
         "No independent peer review has been completed; the record remains Preliminary.",
         "Run-to-run speedup variation was substantial on x86-64; shared-host contention, CPU frequency and scheduling are plausible confounders but were not measured.",
-        "The Run108 C/Python harness tests serial partition and merge-tree order; it does not execute concurrent OpenMP threads. Hosted x86-64 and ARM64 jobs are from the same CI provider, not independent physical hosts."
+        "Run109 tests actual concurrent OpenMP accumulation under schedule(static) and schedule(static,1), but merges partial states serially after the parallel region; it does not test concurrent merge operations.",
+        "Hosted x86-64 and ARM64 runners are from the same CI provider; they are not independently administered physical hosts.",
+        "The Run109 vectors are synthetic; no representative scientific workload, NUMA/affinity study or per-method memory measurement was performed."
       ]
     },
     {
