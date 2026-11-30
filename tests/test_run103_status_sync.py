@@ -24,11 +24,11 @@ class Run103StatusSyncTests(unittest.TestCase):
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("## Run108 — 2026-11-30", status)
         self.assertIn("## Run105 — 2026-11-30", status)
-        self.assertIn("[#483]", readme)
-        self.assertIn("[#484]", readme)
         self.assertIn("Run103", status)
-        self.assertIn("Run102 archive", readme)
         self.assertIn("Run102 archive", status)
+        audit = (ROOT / "docs/run-audits/2026-11-30-run-103.md").read_text(encoding="utf-8")
+        self.assertIn("#483", audit)
+        self.assertIn("#484", audit)
 
     def test_five_streams_and_append_only_preliminary_catalogue(self):
         self.assertEqual(len(self.portfolio["streams"]), 5)
