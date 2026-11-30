@@ -1,4 +1,4 @@
-# AquaSignal — official groundwater-report archive access boundary
+# NOEMA-2026-071 — AquaSignal groundwater-report archive access boundary
 
 - **კვლევის ID:** NOEMA-2026-071
 - **ქვეკვლევა:** NEA 2021–2025 groundwater report archive access
@@ -20,7 +20,7 @@ Does the official NEA announcement expose a reusable, retrievable and integrity-
 
 A public link is evidence that an archive is listed, not proof that its bytes were retrieved, integrity-checked, licensed for reuse or safe for redistribution.
 
-## მეთოდოლოგია
+## მეთოდი ან ექსპერიმენტის გეგმა
 
 1. Read the official NEA announcement page.
 2. Follow the exact linked FTP archive URL.
@@ -43,7 +43,7 @@ A verified groundwater-monitoring report could support more transparent water-qu
 
 The AquaSignal evidence record now stores the exact archive URL, listing source, retrieval status, null byte count and digest, unestablished reuse licence, and a fail-closed `ingestion_decision=blocked`. The JSON Schema and tests prevent the public record from claiming successful ingestion without new evidence.
 
-## შემდეგი ნაბიჯი
+## შემდეგი ნაბიჯები
 
 Retrieve the archive through an authorized and technically compatible path, inspect its internal file list and licence, classify personal/geospatial fields, compute SHA-256 on the exact bytes, and only then decide whether any sanitized public derivative is permissible.
 
@@ -52,3 +52,11 @@ Retrieve the archive through an authorized and technically compatible path, insp
 - https://nea.gov.ge/ajs/News/3461
 - https://ftp.mepa.gov.ge/Public/NEA/
 
+
+
+## შემოწმების სტატუსი
+
+- Official listing page verified; archive payload not retrieved.
+- Archive byte length and SHA-256 remain null; reuse licence is not established.
+- Ingestion and redistribution remain blocked.
+- This is a preliminary evidence note, not a water-quality assessment or independent legal review.
