@@ -97,7 +97,7 @@ static void print_case_precise(const result_t *r, int first) {
 #else
     const char *worker_clock_name="unavailable";
 #endif
-    printf("],\"worker_cpu_clock\":\"%s\",\"worker_cpu_clock_available\":%s,\"worker_cpu_scope\":\"serial reduction loop or per-thread OpenMP loop; excludes team creation and serial merge\",\"worker_cpu_sum_samples_ns\":[",worker_clock_name,worker_clock_all?"true":"false");
+    printf("],\"worker_cpu_clock\":\"%s\",\"worker_cpu_clock_available\":%s,\"worker_cpu_scope\":\"serial reduction loop or per-thread OpenMP loop body; excludes team creation, end barrier and serial merge\",\"worker_cpu_sum_samples_ns\":[",worker_clock_name,worker_clock_all?"true":"false");
     for (int i = 0; i < REP; ++i) { if (i) printf(","); if (worker_clock_all) printf("%.9f", r->worker_cpu_sum[i]); else printf("null"); }
     printf("],\"worker_cpu_min_samples_ns\":[");
     for (int i = 0; i < REP; ++i) { if (i) printf(","); if (worker_clock_all) printf("%.9f", r->worker_cpu_min[i]); else printf("null"); }
