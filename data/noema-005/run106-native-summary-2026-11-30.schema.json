@@ -17,7 +17,8 @@
     "cross_checks",
     "evidence_classification",
     "limitations",
-    "next_step"
+    "next_step",
+    "sanitization"
   ],
   "properties": {
     "schema_version": {
@@ -345,6 +346,39 @@
     "next_step": {
       "type": "string",
       "minLength": 20
+    },
+    "sanitization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied",
+        "fields_removed",
+        "fields_retained",
+        "purpose"
+      ],
+      "properties": {
+        "applied": {
+          "const": true
+        },
+        "fields_removed": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "fields_retained": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "string"
+          }
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
     }
   },
   "$defs": {
@@ -352,10 +386,13 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "machine",
-        "platform",
-        "compiler",
-        "python",
+        "architecture",
+        "runner_image",
+        "os",
+        "compiler_family",
+        "compiler_version",
+        "python_implementation",
+        "python_version",
         "cpu_count",
         "openmp_version",
         "long_double_mant_dig",
@@ -364,17 +401,32 @@
         "process_peak_rss_unit"
       ],
       "properties": {
-        "machine": {
-          "type": "string"
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "aarch64"
+          ]
         },
-        "platform": {
-          "type": "string"
+        "runner_image": {
+          "enum": [
+            "ubuntu-24.04",
+            "ubuntu-24.04-arm"
+          ]
         },
-        "compiler": {
-          "type": "string"
+        "os": {
+          "const": "Linux 24.04"
         },
-        "python": {
-          "type": "string"
+        "compiler_family": {
+          "const": "GCC"
+        },
+        "compiler_version": {
+          "const": "13.3.0"
+        },
+        "python_implementation": {
+          "const": "CPython"
+        },
+        "python_version": {
+          "const": "3.13.18"
         },
         "cpu_count": {
           "const": 4
