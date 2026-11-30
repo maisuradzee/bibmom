@@ -2,14 +2,33 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 
 AuthorizationVerifier = Callable[[Mapping[str, Any]], bool]
 
 
+def _contains_credential_parameter(component: str) -> bool:
+    forbidden = (
+        "token", "secret", "password", "signature", "apikey",
+        "authorization", "credential", "privatekey",
+    )
+    for key, _ in parse_qsl(component, keep_blank_values=True):
+        decoded = key
+        for _ in range(2):
+            decoded = unquote(decoded)
+        normalized = "".join(char for char in decoded.casefold() if char.isalnum())
+        if any(term in normalized for term in forbidden):
+            return True
+    return False
+
+
 def _is_public_https_reference(value: Any) -> bool:
-    """Validate URL shape only; this never authenticates its issuer or contents."""
+    """Validate URL shape and reject common bearer-secret parameter names.
+
+    This is metadata hygiene only; it never authenticates the URL, issuer or
+    contents and does not establish a data-use permission.
+    """
     if not isinstance(value, str) or len(value) > 2048:
         return False
     try:
@@ -20,6 +39,8 @@ def _is_public_https_reference(value: Any) -> bool:
             and parsed.username is None
             and parsed.password is None
             and not any(ord(char) < 0x20 or char.isspace() for char in value)
+            and not _contains_credential_parameter(parsed.query)
+            and not _contains_credential_parameter(parsed.fragment)
         )
     except ValueError:
         return False
