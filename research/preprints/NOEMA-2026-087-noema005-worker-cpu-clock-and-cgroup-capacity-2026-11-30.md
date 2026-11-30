@@ -22,7 +22,7 @@ Can worker-local CPU-time samples and privacy-safe, visible cgroup-v2 capacity m
 
 ## მოკლე შეჯამება
 
-Run118's frozen MEMORY-004 report contains process-wide CPU-time and wall-time samples but no worker-local CPU clocks, effective cgroup ancestry or per-thread affinity data. The new prototype adds CLOCK_THREAD_CPUTIME_ID measurements around each OpenMP worker's reduction loop and a Python collector for visible cgroup-v2 quota/cpuset constraints. It intentionally keeps launcher-thread affinity separate from OpenMP worker capacity and discloses that a cgroup mount can hide outer ancestors. No new full sweep result is claimed in this draft.
+Run118's frozen MEMORY-004 report contains process-wide CPU-time and wall-time samples but no worker-local CPU clocks, effective cgroup ancestry or per-thread affinity data. The new prototype adds CLOCK_THREAD_CPUTIME_ID measurements around each OpenMP worker's reduction loop and a Python collector for visible cgroup-v2 quota/cpuset constraints. It intentionally keeps launcher-thread affinity separate from OpenMP worker capacity and discloses that a cgroup mount can hide outer ancestors. Run122 subsequently completed the exact-head four-size hosted sweep; see the Run122 result section below.
 
 ## მტკიცებულების ეტიკეტები
 
@@ -144,6 +144,17 @@ A code-level review found that the first worker-diagnostics port still serialize
 - The original 147,887-byte JSON was frozen as xz (11,268 bytes); raw JSON SHA-256 `a441f91592c1d2f9d0a71c942603b9e3b8f3c41e634bb033d665d2cb00cd4619`, compressed SHA-256 `4548ae61df33ad5fd66a18eacc8f221322fcdca8b93dddedc55c0388d91d1bbd`. Quality CI now decompresses, verifies both hashes, validates all embedded reports and reproduces the counterbalanced schedule.
 - **Limitations:** one hosted x86-64 runner only; no independent physical-host replication, no full ARM64 sweep, no memory-controller counters and no isolated per-method RSS. No DRAM-bandwidth or cache-residency claim is made.
 
+
+## Run122 — exact-head counterbalanced four-size working-set result (2026-11-30)
+
+- **REPRODUCED RESULT:** workflow [46406441258](https://github.com/maisuradzee/bibmom/actions/runs/46406441258), artifact 15372186013, completed at exact source head `4208df8f593e243dc6935a2e0d01c9e3a82c53a4`. Four working sets (24/96/384/768 MiB), 15 cases per size and five timed repetitions per case produced 75 measured runs per size and 300 total. Counterbalanced schedule SHA-256: `37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac`.
+- Runner context: one Azure-hosted x86-64 Linux runner, four reported CPUs, 32 MiB reported L3, visible cgroup-v2 CPU-capacity upper bound four; no finite quota ancestor was visible, but outer ancestors may be hidden. Worker-local `CLOCK_THREAD_CPUTIME_ID` was available for every case. Worker clock scope excludes team creation, end-barrier wait and serial merge.
+- Correctness controls per working set: serial naive 0/5; serial long-double and Neumaier 5/5 each; OpenMP naive partials 0/20; OpenMP long-double and Neumaier-state 20/20 each.
+- Four-worker median speedup versus matching serial baseline: long-double 4.258–4.290×; Neumaier-state 2.250–2.401×. Eight-worker results ranged 2.353–4.192× and 1.845–2.340× respectively. Eight workers were actually created against the visible four-CPU upper bound and did not consistently outperform four.
+- Working-set/L3 ratios were 0.75, 3, 12 and 24. These ratios do not prove cache residency. Effective input throughput is not hardware DRAM bandwidth.
+- Raw JSON: 147,818 bytes, SHA-256 `cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e`; xz payload: 11,144 bytes, SHA-256 `9086692abccdd08e166c2ee5c0ae88606396ae79fe4946e273b515c3d43b6fa2`; source artifact ZIP SHA-256 `5e9cd46f0cf2afede591c816a3a6f60201e039ad68f341d4d68465bf28bfe935`. The committed reproducer validates the strict manifest, decompresses the base64-wrapped xz payload, verifies hashes, validates embedded reports and reproduces the schedule.
+- Run121 and Run122 used different hosted runner contexts (Run121 reported a much larger L3 cache; Run122 reports 32 MiB). Their speedups are not a controlled cross-run comparison.
+- **Limitations:** one hosted x86-64 runner only; no independent physical-host replication, no full four-size ARM64 sweep, no memory-controller counters, no NUMA data and no isolated per-method RSS. The visible cgroup mount may hide outer constraints. No portable performance recommendation or production-workload external validity is established.
 
 ## დამოუკიდებელი რეცენზიის სტატუსი
 
