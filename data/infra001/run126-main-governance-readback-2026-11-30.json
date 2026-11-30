@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "audit_id": "NOEMA-INFRA-001-RUN126",
+  "observed_at": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "51a15957b1a5bf8b2821945bfd913c2173d09014",
+  "main_branch": {
+    "protected": false,
+    "protection_enabled": false,
+    "required_status_checks_enforcement": "off",
+    "required_status_checks": [],
+    "rulesets_count": 0,
+    "detailed_classic_protection_endpoint_http_status": 403
+  },
+  "pull_requests": [
+    {
+      "number": 429,
+      "title": "INFRA-001: port signed backup restore to current Main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "declared_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+      "mergeable": false,
+      "commits": 14,
+      "changed_files": 8,
+      "submitted_reviews": 0,
+      "compare": {
+        "status": "diverged",
+        "ahead_by": 14,
+        "behind_by": 1318,
+        "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231"
+      },
+      "decision": "hold_unmerged"
+    },
+    {
+      "number": 358,
+      "title": "INFRA-001: compose signed manifest verification with safe restore",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "a06f0088190c903878cb890f2db835ad480d86eb",
+      "declared_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+      "mergeable": false,
+      "commits": 6,
+      "changed_files": 4,
+      "submitted_reviews": 0,
+      "compare": {
+        "status": "diverged",
+        "ahead_by": 6,
+        "behind_by": 1539,
+        "merge_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51"
+      },
+      "decision": "hold_unmerged"
+    },
+    {
+      "number": 558,
+      "title": "NOEMA-005: add worker-local CPU clocks and visible cgroup capacity diagnostics",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "head_sha": "50778b1ea34131baec690ad25b15e6b1ba3f4ee5",
+      "declared_base_sha": "d33519eb03f1fd8a27d169709ae1172bfd3b9974",
+      "mergeable": false,
+      "commits": 30,
+      "changed_files": 19,
+      "submitted_reviews": 0,
+      "compare": {
+        "status": "diverged",
+        "ahead_by": 30,
+        "behind_by": 116,
+        "merge_base_sha": "d33519eb03f1fd8a27d169709ae1172bfd3b9974"
+      },
+      "decision": "hold_unmerged"
+    }
+  ],
+  "evidence_status": "REPRODUCED_RESULT",
+  "decision": "hold_all",
+  "limitations": [
+    "The snapshot is a point-in-time GitHub metadata read-back and is not a backup or restore test.",
+    "HTTP 403 on the detailed classic protection endpoint is an integration access limitation; only the branch metadata summary and empty rulesets response are asserted.",
+    "Mergeability and ahead/behind counts can change immediately when Main or PR heads move.",
+    "Zero submitted review objects does not prove no informal review occurred outside GitHub.",
+    "No rebase, force-push, merge, branch-protection change, restore, signing-key operation or security certification was performed."
+  ],
+  "sources": [
+    {
+      "title": "GitHub main branch metadata",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/branches/main",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "Branch metadata reports protected=false, protection.enabled=false and required-check enforcement off; detailed classic protection settings remain inaccessible through the connected integration."
+    },
+    {
+      "title": "GitHub repository rulesets collection",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/rulesets",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "The current rulesets collection returned an empty array."
+    },
+    {
+      "title": "GitHub PR #429 comparison against Main",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "Exact comparison at Main 51a15957b1a5b8: 14 ahead / 1,318 behind, diverged."
+    },
+    {
+      "title": "GitHub PR #358 comparison against Main",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...a06f0088190c903878cb890f2db835ad480d86eb",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "Exact comparison at Main 51a15957b1a5b8: 6 ahead / 1,539 behind, diverged; PR remains Draft."
+    },
+    {
+      "title": "GitHub PR #558 comparison against Main",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...50778b1ea34131baec690ad25b15e6b1ba3f4ee5",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "Exact comparison at Main 51a15957b1a5b8: 30 ahead / 116 behind, diverged."
+    },
+    {
+      "title": "GitHub PR #429 submitted reviews",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/pulls/429/reviews",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "The submitted review list returned zero review objects."
+    },
+    {
+      "title": "GitHub PR #358 submitted reviews",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/pulls/358/reviews",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "The submitted review list returned zero review objects."
+    }
+  ]
+}

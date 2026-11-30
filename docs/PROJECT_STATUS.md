@@ -1,3 +1,15 @@
+## Run126 — 2026-11-30
+
+**Main at read-back:** `51a15957b1a5bf8b2821945bfd913c2173d09014` (PR #568 merged).  
+**Portfolio:** 5 active streams; 78 Preliminary / 0 Published.  
+**NOEMA-005:** Run125's four-size sweep contains 300 measurements. The frozen audit reproduces 36/60 serial process/thread CPU-ratio exceedances and 8/300 process-CPU/wall ratios above 4.05. A separate 10-pair GCC 14.2/libgomp container probe measured ACTIVE median process-CPU/wall 3.689× versus PASSIVE 1.000×. The hosted Run125 did not record its effective OMP_WAIT_POLICY, so this is a plausible mechanism, not a proven cause. Exact protocol revision 2 and three source snapshots are now SHA-256 verified; OpenMP 6.1 §4.3.3 is pinned as the current primary source. Preliminary only; no physical-host replication.
+**INFRA-001:** Main reports `protected=false`, required-check enforcement off and zero rulesets. PR #429 is 14 ahead / 1,318 behind; PR #358 is 6 ahead / 1,539 behind (Draft); both diverged, mergeable=false and have zero submitted reviews. PR #558 is 30 ahead / 116 behind and also diverged. No rebase, merge or restore was attempted for these held branches.
+**CI on PR #568 exact head `7eae3778cdf6174e95cd5e741a12a59887710aa4`:** Quality CI passed 1,914 tests with one optional skip; native x86-64 and ARM64 replication passed; WRP reproduction, schema checks, frozen-result reproduction, site build and publication-boundary checks passed. Main Quality CI and Pages deployment were still running at the Run126 read-back. Post-read-back confirmation: Quality CI 46428553208, WRP reproduction 46428553131 and Pages deployment 46428553136 all succeeded on the same Main SHA 51a15957b1a5bf8b2821945bfd913c2173d09014; Pages is deployed for that SHA.
+
+- [PR #568 — NOEMA-005 Run125](https://github.com/maisuradzee/bibmom/pull/568)
+- [Run126 governance snapshot](data/infra001/run126-main-governance-readback-2026-11-30.json)
+- [Run126 full audit](docs/run-audits/2026-11-30-run-126.md)
+
 ## Run122 — 2026-11-30
 
 **Main at run start:** `ad2484d28d1081623148245b67142863b5035537` (PR #560 merged).  
