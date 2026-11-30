@@ -39,12 +39,13 @@ class NOEMA079JMPPdfCoverageTests(unittest.TestCase):
         self.assertIn("country workbook", self.note)
 
     def test_portfolio_preserves_machine_readable_workbook_gate(self):
-        self.assertIn("54/40%", self.stream["next_step"])
+        self.assertIn("54 countries", self.stream["next_step"])
+        self.assertIn("40% of the global population", self.stream["next_step"])
         self.assertIn("seven of eight SDG regions", self.stream["next_step"])
         self.assertIn("two SDG regions with regional estimates", self.stream["next_step"])
         self.assertIn("XLSX remains unretrieved", self.stream["next_step"])
         self.assertIn("GLAAS", self.stream["next_step"])
-        self.assertIn("Run135", self.stream["next_step"])
+        self.assertIn("Run137", self.stream["next_step"])
         self.assertIn("without creating a composite score", self.stream["next_step"])
 
 
