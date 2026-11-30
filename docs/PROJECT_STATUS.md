@@ -1,14 +1,17 @@
 ## Run122 — 2026-11-30
 
 **Main at run start:** `ad2484d28d1081623148245b67142863b5035537` (PR #560 merged).  
+**Final Main after PR #563:** `428284e2eaa08ce5c0a07e236822927d7876eb2a`.  
 **NOEMA-005 result:** exact-head Run122 counterbalanced four-size sweep; 300 measured runs on one Azure-hosted x86-64 runner.  
 **Portfolio:** 5 active streams; 77 Preliminary / 0 Published.
 
 - Four-worker median speedup: long-double 4.258–4.290×; Neumaier-state 2.250–2.401× on this runner only. Eight workers did not consistently outperform four against a visible four-CPU cgroup upper bound.
 - Worker-local CPU clocks were available for every case. The visible cgroup mount may hide outer ancestors; L3 ratios do not prove cache residency; effective input throughput is not DRAM bandwidth.
-- Frozen Run122 result, manifest, schema and reproducer are proposed in PR #563. Physical-host x86-64/ARM64 replication remains outstanding.
-- INFRA-001: PR #429 is 14 ahead / 1,236 behind and PR #358 is 6 ahead / 1,457 behind; both diverged, unmergeable and have no submitted reviews. Issue #362 has the exact current read-back. Live branch-protection settings were not available through the connected metadata endpoint.
+- Frozen Run122 result, manifest, schema and reproducer were merged via PR #563 (exact head `4930bd01ffe47a7448edfb5b0658b8bb3a465a18`). Exact-head Quality CI passed 1,894 tests with one optional skip; frozen Run122 reproduction, site build/publication boundary, WRP and native x86-64/ARM64 workflows passed. Physical-host x86-64/ARM64 replication remains outstanding.
+- INFRA-001: against final Main, PR #429 is 14 ahead / 1,258 behind, diverged, mergeable=false, 0 reviews; PR #358 is 6 ahead / 1,479 behind, diverged and Draft, GitHub currently reports mergeable=true, 0 reviews. `mergeable=true` is not a safety approval. Issue #362 has the exact read-back. Current branch-protection/ruleset state is unknown through the connected metadata endpoint.
 - AquaSignal, NOEMA-007 and NOEMA-009 remain data/permission blocked; no new non-submission, operational-warning, causal or environmental-compliance claim is made.
+
+Post-merge Main Quality CI and Pages deployment were not verified, so Pages is not claimed updated. A separate status-sync PR carries the final post-merge INFRA snapshot.
 
 Full audit: `docs/run-audits/2026-11-30-run-122.md`.
 
