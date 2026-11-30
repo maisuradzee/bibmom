@@ -6,7 +6,7 @@
   "research_question": "Can per-thread CPU clocks and privacy-safe, visible cgroup-v2 capacity metadata improve attribution of CPU/wall ratios in the existing counterbalanced OpenMP reduction benchmark without treating process-wide CPU time as kernel-only time?",
   "measurement_scope": {
     "process_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID around the full run_once call; includes process threads and runtime overhead",
-    "worker_cpu_clock": "CLOCK_THREAD_CPUTIME_ID on each worker around the reduction loop body",
+    "worker_cpu_clock": "CLOCK_THREAD_CPUTIME_ID",
     "worker_cpu_exclusions": [
       "OpenMP team creation",
       "end-of-loop barrier wait",
@@ -14,7 +14,8 @@
     ],
     "launcher_affinity": "Python runner thread sched_getaffinity count; context only, not assumed to represent every OpenMP worker",
     "cgroup_capacity": "minimum of effective cpuset count and all visible finite cgroup-v2 cpu.max ancestor quota ratios",
-    "visibility_limit": "The cgroup mount may be a delegated or namespaced subtree; outer ancestors may be hidden. The value is a visible-mount diagnostic upper bound, not guaranteed host-wide capacity."
+    "visibility_limit": "The cgroup mount may be a delegated or namespaced subtree; outer ancestors may be hidden. The value is a visible-mount diagnostic upper bound, not guaranteed host-wide capacity.",
+    "worker_cpu_scope": "Each OpenMP worker records CLOCK_THREAD_CPUTIME_ID around the reduction loop body; team creation, end barrier and serial merge are excluded."
   },
   "output_privacy": {
     "include_cpu_ids": false,

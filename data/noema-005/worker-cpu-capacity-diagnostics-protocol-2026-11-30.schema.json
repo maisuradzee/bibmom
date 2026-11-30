@@ -41,7 +41,8 @@
         "worker_cpu_exclusions",
         "launcher_affinity",
         "cgroup_capacity",
-        "visibility_limit"
+        "visibility_limit",
+        "worker_cpu_scope"
       ],
       "properties": {
         "process_cpu_clock": {
@@ -70,6 +71,10 @@
         "visibility_limit": {
           "type": "string",
           "minLength": 50
+        },
+        "worker_cpu_scope": {
+          "type": "string",
+          "minLength": 40
         }
       }
     },

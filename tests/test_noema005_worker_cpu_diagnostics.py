@@ -84,6 +84,12 @@ class Noema005WorkerCpuDiagnosticsTests(unittest.TestCase):
         Draft202012Validator.check_schema(schema)
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(protocol)
 
+    def test_worker_clock_scope_is_explicit_and_separate_from_clock_id(self):
+        protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
+        self.assertEqual(protocol["measurement_scope"]["worker_cpu_clock"], "CLOCK_THREAD_CPUTIME_ID")
+        self.assertIn("loop body", protocol["measurement_scope"]["worker_cpu_scope"])
+        self.assertIn("end barrier", protocol["measurement_scope"]["worker_cpu_scope"])
+
     def test_protocol_does_not_claim_global_cpu_capacity(self):
         protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
         self.assertIn("outer ancestors may be hidden", protocol["measurement_scope"]["visibility_limit"])
