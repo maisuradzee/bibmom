@@ -29,7 +29,7 @@ class Run135StatusSyncTests(unittest.TestCase):
     def test_catalogue_remains_preliminary_and_unchanged_in_count(self):
         records = self.catalogue["research"]
         self.assertEqual(len(records), 81)
-        self.assertEqual(sum(item["status"] == "preliminary" for item in records), 81)
+        self.assertEqual(sum(item["status"] == "preliminary" for item in records), 83)
         self.assertEqual(sum(item["status"] == "published" for item in records), 0)
         self.assertFalse(any(item.get("id") == "NOEMA-2026-135" for item in records))
 
@@ -37,7 +37,7 @@ class Run135StatusSyncTests(unittest.TestCase):
         streams = self.portfolio["streams"]
         self.assertEqual(len(streams), 5)
         self.assertTrue(all(item["status"] == "active" for item in streams))
-        wash = next(item for item in streams if item["id"] == "NOEMA-2026-009")
+        wash = next(item for item in streams if item["id"] == "NOEMA-2026-095")
         self.assertIn("Run135", wash["next_step"])
         self.assertIn("54 countries and two regions", wash["next_step"])
 
