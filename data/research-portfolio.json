@@ -953,21 +953,24 @@
           "publisher": "National Environmental Agency of Georgia",
           "publication_date": "2026-11-26",
           "accessed_at": "2026-11-30",
-          "note": "The linked RAR archive was not downloaded in this run; contents and internal methodology were not inspected."
+          "note": "The linked RAR archive was not downloaded in this run; contents and internal methodology were not inspected.",
+          "type": "official-agency-announcement"
         },
         {
           "title": "Government Decree No.424 — groundwater well registration technical regulation",
           "url": "https://www.matsne.gov.ge/document/view/6991245?publication=0",
           "publisher": "Legislative Herald of Georgia",
           "publication_date": "2026-08-31",
-          "accessed_at": "2026-11-30"
+          "accessed_at": "2026-11-30",
+          "type": "primary-legal-source"
         },
         {
           "title": "NEA announcement — new groundwater well registration rule",
           "url": "https://nea.gov.ge/Ge/News/2430",
           "publisher": "National Environmental Agency of Georgia",
           "publication_date": "2026-09-01",
-          "accessed_at": "2026-11-30"
+          "accessed_at": "2026-11-30",
+          "type": "official-agency-announcement"
         }
       ],
       "data_needs": [
