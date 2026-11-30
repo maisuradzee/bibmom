@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from noema_core.noema005_native_range_bound import git_blob_sha1
+
+SUMMARY_PATH = ROOT / "data/noema-005/run106-native-summary-2026-11-30.json"
+SOURCE_PATH = ROOT / "scripts/noema005_native_accumulator_benchmark.c"
+
+
+def _load_report(artifact: dict) -> tuple[dict, bytes]:
+    path = ROOT / artifact["raw_report_path"]
+    raw = gzip.decompress(path.read_bytes())
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != artifact["raw_report_sha256"]:
+        raise ValueError(f"raw report SHA-256 mismatch for {path.name}")
+    return json.loads(raw.decode("utf-8")), raw
+
+
+def _close(actual: float, expected: float, *, tolerance: float = 0.00051) -> bool:
+    return math.isclose(actual, expected, rel_tol=0.0, abs_tol=tolerance)
+
+
+def reproduce() -> dict:
+    summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    source_bytes = SOURCE_PATH.read_bytes()
+    if git_blob_sha1(source_bytes) != summary["source_code"]["git_blob_sha1"]:
+        raise ValueError("native C Git blob SHA-1 differs from frozen Run106 source")
+    if hashlib.sha256(source_bytes).hexdigest() != summary["source_code"]["sha256"]:
+        raise ValueError("native C SHA-256 differs from frozen Run106 source")
+
+    derived_accuracy: dict[str, dict] = {}
+    derived_timing: dict[str, list] = {}
+    derived_runners: dict[str, dict] = {}
+
+    for artifact in summary["workflow"]["artifacts"]:
+        report, _ = _load_report(artifact)
+        arch = artifact["architecture"].replace("-", "_")
+        provenance = report["provenance"]
+        if provenance["source_sha256"] != summary["source_code"]["sha256"]:
+            raise ValueError(f"{arch} report was not produced from the pinned C source")
+        if report["repeat_count"] != summary["configuration"]["repeat_count"]:
+            raise ValueError(f"{arch} repeat_count differs from the frozen configuration")
+        if report["values_per_repeat"] != summary["configuration"]["values_per_repeat"]:
+            raise ValueError(f"{arch} values_per_repeat differs from the frozen configuration")
+        if report["cases_expected"] != summary["configuration"]["cases_per_architecture"]:
+            raise ValueError(f"{arch} cases_expected mismatch")
+        if len(report["cases"]) != summary["configuration"]["cases_per_architecture"]:
+            raise ValueError(f"{arch} raw case count mismatch")
+        if report["repetitions"] != summary["configuration"]["repetitions"]:
+            raise ValueError(f"{arch} repetition count mismatch")
+        if report["warmups"] != summary["configuration"]["warmups"]:
+            raise ValueError(f"{arch} warm-up count mismatch")
+        if report["workers"] != summary["configuration"]["workers"]:
+            raise ValueError(f"{arch} worker list mismatch")
+        if report["cpu_count"] != summary["configuration"]["reported_cpu_count_per_architecture"]:
+            raise ValueError(f"{arch} reported CPU count mismatch")
+
+        derived_runners[arch] = {
+            "machine": provenance["machine"],
+            "platform": provenance["platform"],
+            "compiler": provenance["compiler_version"],
+            "python": f"{provenance['python_implementation']} {provenance['python_version']}",
+            "cpu_count": report["cpu_count"],
+            "openmp_version": report["openmp_version"],
+            "long_double_mant_dig": report["long_double_mant_dig"],
+            "sizeof_long_double": report["sizeof_long_double"],
+            "process_peak_rss": report["process_peak_rss"],
+            "process_peak_rss_unit": report["process_peak_rss_unit"],
+        }
+
+        methods: dict[str, dict[str, int]] = {}
+        for case in report["cases"]:
+            method = case["method"]
+            counts = methods.setdefault(method, {"correct": 0, "total": 0})
+            counts["correct"] += case["correct_runs"]
+            counts["total"] += case["repetitions"]
+            if case["actual_threads_min"] != case["requested_workers"]:
+                raise ValueError(f"{arch} actual minimum thread count differs from request")
+            if case["actual_threads_max"] != case["requested_workers"]:
+                raise ValueError(f"{arch} actual maximum thread count differs from request")
+        derived_accuracy[arch] = methods
+
+        exact_cases = [
+            case for case in report["cases"]
+            if case["method"] == "openmp_exact_superaccumulator"
+        ]
+        exact_cases.sort(key=lambda case: (
+            0 if case["layout"] == "triplet_order" else 1,
+            case["requested_workers"],
+        ))
+        derived_timing[arch] = [
+            {
+                "layout": case["layout"],
+                "workers": case["requested_workers"],
+                "median_wall_ms": round(case["median_wall_ns"] / 1_000_000, 3),
+                "speedup_vs_matching_serial": round(case["speedup_vs_matching_serial"], 3),
+                "median_cpu_wall_ratio": round(case["median_cpu_wall_ratio"], 2),
+            }
+            for case in exact_cases
+        ]
+
+    aggregate_accuracy = {}
+    method_names = sorted(set().union(*(set(methods) for methods in derived_accuracy.values())))
+    for method in method_names:
+        x86 = derived_accuracy["linux_x86_64"][method]
+        arm = derived_accuracy["linux_arm64"][method]
+        aggregate_accuracy[method] = {
+            "linux_x86_64": x86,
+            "linux_arm64": arm,
+            "aggregate": {
+                "correct": x86["correct"] + arm["correct"],
+                "total": x86["total"] + arm["total"],
+            },
+        }
+
+    if aggregate_accuracy != summary["accuracy_by_method"]:
+        raise ValueError("derived per-method accuracy differs from frozen summary")
+    for arch in ("linux_x86_64", "linux_arm64"):
+        expected = summary["exact_openmp_timing"][arch]
+        actual = derived_timing[arch]
+        if len(actual) != len(expected):
+            raise ValueError(f"{arch} exact timing case count mismatch")
+        for got, want in zip(actual, expected, strict=True):
+            if got["layout"] != want["layout"] or got["workers"] != want["workers"]:
+                raise ValueError(f"{arch} exact timing case identity mismatch")
+            for key in ("median_wall_ms", "speedup_vs_matching_serial", "median_cpu_wall_ratio"):
+                if not _close(got[key], want[key]):
+                    raise ValueError(f"{arch} {key} mismatch: {got[key]} != {want[key]}")
+    if derived_runners != summary["runners"]:
+        raise ValueError("runner metadata differs from frozen summary")
+
+    return {
+        "study_id": summary["study_id"],
+        "workflow_run_id": summary["workflow"]["run_id"],
+        "source_git_blob_sha1": summary["source_code"]["git_blob_sha1"],
+        "accuracy_by_method": aggregate_accuracy,
+        "exact_openmp_timing": derived_timing,
+        "runners": derived_runners,
+        "reproduced": True,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Reproduce the frozen NOEMA-005 Run106 native reports.")
+    parser.add_argument("--check", action="store_true", help="verify all raw reports and frozen summary")
+    args = parser.parse_args()
+    result = reproduce()
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
