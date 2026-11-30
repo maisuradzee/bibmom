@@ -25,6 +25,27 @@ MANIFEST_SCHEMA = ROOT / "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-00
 PROTOCOL = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json"
 PROTOCOL_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json"
 RESULT_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json"
+SOURCE_PATHS = {
+    "counterbalanced_c": ROOT / "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_counterbalanced.c",
+    "algorithm_c": ROOT / "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_benchmark.c",
+    "python_runner": ROOT / "data/noema-005/frozen-sources/run125/run_noema005_memory_bandwidth_counterbalanced.py",
+}
+
+
+def verify_frozen_sources(manifest: dict[str, Any]) -> dict[str, str]:
+    if manifest["source_commit_sha"] != manifest["tested_head_sha"]:
+        raise ValueError("source snapshot commit does not match the tested head")
+    observed = {}
+    for name, path in SOURCE_PATHS.items():
+        if manifest["source_paths"].get(name) != str(path.relative_to(ROOT)).replace("\\\\", "/"):
+            raise ValueError(f"source path differs for {name}")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != manifest["source_hashes"][name]:
+            raise ValueError(f"frozen source SHA-256 mismatch for {name}")
+        observed[name] = digest
+    if set(manifest["source_paths"]) != set(manifest["source_hashes"]):
+        raise ValueError("source path/hash keys differ")
+    return observed
 
 
 def _close(actual: float, expected: float, tolerance: float = 1e-12) -> bool:
@@ -36,6 +57,7 @@ def load_frozen_report() -> tuple[dict[str, Any], dict[str, Any]]:
     schema = json.loads(MANIFEST_SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(manifest)
+    verify_frozen_sources(manifest)
 
     encoded = ARCHIVE.read_text(encoding="ascii").strip()
     compressed = base64.b64decode(encoded, validate=True)
@@ -132,6 +154,7 @@ def reproduce() -> dict[str, Any]:
         "compressed_sha256": manifest["compressed_sha256"],
         "workflow_run_id": manifest["workflow_run_id"],
         "workflow_artifact_id": manifest["workflow_artifact_id"],
+        "source_snapshot_status": "verified",
         "cpu_attribution": observed,
         "evidence_status": manifest["evidence_status"],
         "result": "PASS: Run125 frozen sweep, timing-window checks and CPU-attribution diagnostics reproduced",
