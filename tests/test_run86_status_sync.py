@@ -25,7 +25,7 @@ class Run86StatusSyncTests(unittest.TestCase):
         record_ids = {item["id"] for item in records}
         self.assertTrue({"NOEMA-2026-046", "NOEMA-2026-047", "NOEMA-2026-048", "NOEMA-2026-049"}.issubset(record_ids))
         stream_ids = {item["id"] for item in self.portfolio["streams"]}
-        self.assertTrue({"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-2026-009", "NOEMA-INFRA-001"}.issubset(stream_ids))
+        self.assertTrue({"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-2026-095", "NOEMA-INFRA-001"}.issubset(stream_ids))
         self.assertIn("35b52584a35eeb146b26f032446b8e017fcf8a5e", self.readme)
         self.assertIn("46248547619", self.readme)
 
