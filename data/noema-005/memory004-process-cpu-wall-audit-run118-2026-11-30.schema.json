@@ -1,0 +1,47 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"NOEMA-005 MEMORY-004 process CPU/wall attribution audit",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","audit_id","study_id","experiment_id","audited_at","repository_main_sha","evidence_status","source","host","methodology","results","interpretation","limitations","privacy"],
+  "properties":{
+    "schema_version":{"const":1},
+    "audit_id":{"const":"NOEMA-2026-005-MEMORY-004-CPU-WALL-AUDIT"},
+    "study_id":{"const":"NOEMA-2026-005"},
+    "experiment_id":{"const":"NOEMA-2026-005-MEMORY-004"},
+    "audited_at":{"type":"string","format":"date"},
+    "repository_main_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "evidence_status":{"const":"REPRODUCED_RESULT"},
+    "source":{"type":"object","additionalProperties":false,"required":["workflow_run_id","workflow_run_url","artifact_id","artifact_zip_sha256","raw_report_sha256","manifest_git_blob_sha1","tested_head_sha","benchmark_source_git_blob_sha1","counterbalanced_source_git_blob_sha1","runner_script_git_blob_sha1","frozen_reproducer_git_blob_sha1"],"properties":{
+      "workflow_run_id":{"type":"integer","minimum":1},"workflow_run_url":{"type":"string","format":"uri"},"artifact_id":{"type":"integer","minimum":1},
+      "artifact_zip_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"raw_report_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+      "manifest_git_blob_sha1":{"type":"string","pattern":"^[0-9a-f]{40}$"},"tested_head_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+      "benchmark_source_git_blob_sha1":{"type":"string","pattern":"^[0-9a-f]{40}$"},"counterbalanced_source_git_blob_sha1":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+      "runner_script_git_blob_sha1":{"type":"string","pattern":"^[0-9a-f]{40}$"},"frozen_reproducer_git_blob_sha1":{"type":"string","pattern":"^[0-9a-f]{40}$"}
+    }},
+    "host":{"type":"object","additionalProperties":false,"required":["machine","platform_family","reported_cpu_count","effective_cpuset_recorded","cgroup_cpu_quota_recorded","per_thread_cpu_samples_recorded","process_cpu_clock","wall_clock"],"properties":{
+      "machine":{"const":"x86_64"},"platform_family":{"type":"string","minLength":10},"reported_cpu_count":{"type":"integer","minimum":1},
+      "effective_cpuset_recorded":{"const":false},"cgroup_cpu_quota_recorded":{"const":false},"per_thread_cpu_samples_recorded":{"const":false},
+      "process_cpu_clock":{"const":"CLOCK_PROCESS_CPUTIME_ID"},"wall_clock":{"const":"CLOCK_MONOTONIC"}
+    }},
+    "methodology":{"type":"object","additionalProperties":false,"required":["sample_pairs","working_set_count","cases_per_working_set","repetitions_per_case","diagnostic_ratio_threshold","threshold_basis","aggregation"],"properties":{
+      "sample_pairs":{"const":300},"working_set_count":{"const":4},"cases_per_working_set":{"const":15},"repetitions_per_case":{"const":5},
+      "diagnostic_ratio_threshold":{"const":4.05},"threshold_basis":{"type":"string","minLength":30},"aggregation":{"type":"string","minLength":30}
+    }},
+    "results":{"type":"object","additionalProperties":false,"required":["process_cpu_gt_wall_count","ratio_above_reported_cpu_count_plus_0_05_count","serial_sample_pairs","serial_process_cpu_gt_wall_count","serial_ratio_above_reported_cpu_count_plus_0_05_count","max_process_cpu_to_wall_ratio","max_ratio_working_set","max_ratio_case","max_ratio_round","flagged_working_sets","per_working_set"],"properties":{
+      "process_cpu_gt_wall_count":{"const":288},"ratio_above_reported_cpu_count_plus_0_05_count":{"const":19},
+      "serial_sample_pairs":{"const":60},"serial_process_cpu_gt_wall_count":{"const":49},"serial_ratio_above_reported_cpu_count_plus_0_05_count":{"const":5},
+      "max_process_cpu_to_wall_ratio":{"type":"number","minimum":7.5929,"maximum":7.59293},"max_ratio_working_set":{"const":"24MiB"},
+      "max_ratio_case":{"const":"openmp_naive_partials@4"},"max_ratio_round":{"const":3},"flagged_working_sets":{"const":["24MiB"]},
+      "per_working_set":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"object","additionalProperties":false,"required":["working_set","sample_pairs","process_cpu_gt_wall_count","ratio_above_reported_cpu_count_plus_0_05","max_process_cpu_to_wall_ratio"],"properties":{
+        "working_set":{"enum":["24MiB","96MiB","384MiB","768MiB"]},"sample_pairs":{"const":75},"process_cpu_gt_wall_count":{"type":"integer","minimum":0,"maximum":75},
+        "ratio_above_reported_cpu_count_plus_0_05":{"type":"integer","minimum":0,"maximum":75},"max_process_cpu_to_wall_ratio":{"type":"number","minimum":0}
+      }}}
+    }},
+    "interpretation":{"type":"string","minLength":150},"limitations":{"type":"array","minItems":5,"items":{"type":"string","minLength":20}},
+    "privacy":{"type":"object","additionalProperties":false,"required":["raw_host_instance_id_included","process_or_thread_ids_included","exact_affinity_or_cgroup_paths_included","personal_data_included","raw_timing_samples_duplicated"],"properties":{
+      "raw_host_instance_id_included":{"const":false},"process_or_thread_ids_included":{"const":false},"exact_affinity_or_cgroup_paths_included":{"const":false},
+      "personal_data_included":{"const":false},"raw_timing_samples_duplicated":{"const":false}
+    }}
+  }
+}
