@@ -8,7 +8,7 @@
 - Article 6(1)(a): driller submission within 15 working days after drilling completion. Article 5(1)(a): NEA notification within 10 working days after receipt that the information was placed in the hydrogeological database.
 - NEA's 2026-09-01 notice states that household wells on citizens' homestead plots are excluded before and after the effective date. Article 2 does not separately name this category; the relationship remains a legal-clarification blocker.
 - Added field-level disclosure classification to the existing NOEMA-2026-008 record. Direct identifiers, contacts, exact address/cadastral/UTM coordinates and controlled technical/sample data are not public. Aggregate candidates require independent disclosure review; no numeric threshold is invented.
-- No registry payload, real well record, owner/driller value, exact coordinate or laboratory result was accessed or added. Registration is not potability evidence.
+- No registry payload, real well record, owner/driller value, exact coordinate or laboratory result was accessed or added. Registration is not potability evidence. NEA's 2021 seven Alazani automatic stations, 2025 72 groundwater water-points and 2026 Tianeti training are separate source-reported evidence; no station continuity or public telemetry is inferred.
 
 ### AquaSignal GIS access gate hardening
 
