@@ -2839,3 +2839,23 @@ PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh r
 - Catalogue remains 68 Preliminary / 0 Published. Main build, reproduction, Quality validate and Pages deploy succeeded for the exact SHA above.
 
 Full audit: `docs/run-audits/2026-11-30-run-115.md`.
+
+
+## Run118 — 2026-11-30
+
+- **NOEMA-005:** PR #548 merged; exact-head MEMORY-004 full counterbalanced sweep passed with 300 measured case-runs on one GitHub-hosted AWS x86-64 context. Frozen raw artifact and deterministic reproducer added. Correctness counts were consistent across all four sizes; eight-worker cases were oversubscribed on a four-CPU runner. No portable performance or DRAM-bandwidth conclusion.
+- **AquaSignal / NOEMA-006:** PR #550 merged; official WIS Georgia landing-page access boundary recorded. No underlying freshwater view/API retrieved. Submission, ministerial approval, public release, implementation and data access remain unverified; 2026-12-01 deadline is upcoming at this snapshot.
+- **NOEMA-007:** reviewed; no new warning receipt/action outcome dataset.
+- **NOEMA-009:** reviewed; no new JMP/GLAAS or Georgian wastewater input data.
+- **INFRA-001:** Main protection remains owner-blocked: branch metadata `protected=false`, rulesets empty, protection endpoint 403. PR #358 is 6 ahead / 1,312 behind; PR #429 is 14 ahead / 1,091 behind. Both have 0 submitted reviews and mergeability currently unknown. Neither was merged or rebased.
+- Catalogue: 73 Preliminary / 0 Published. GitHub Pages deployment succeeded for Main 598d460ef537cfa3d972a5151c7613874ecf6e53 (deployment workflow 46381218413). A new deployment for the post-PR551 Main will be checked separately.
+
+Full audit: `docs/run-audits/2026-11-30-run-118.md`.
+
+
+## Run118 follow-up — 2026-11-30
+
+- Main advanced to `beeddcf1842fc2979aca4f99c25eb4d3996f1a8c` through PR #552, which records a schema-validated INFRA-001 live governance snapshot. Main metadata reports `protected=false`, 0 repository rulesets; classic protection details remain inaccessible to the integration (HTTP 403).
+- PR #551 incorporated that Main commit without rewriting history. Its corrected frozen Run118 payload now matches the manifest gzip SHA-256; its catalogue regression test now expects 73 Preliminary records and checks NOEMA-2026-083.
+- The first post-correction CI attempts exposed these issues; both were fixed. A fresh exact-head Quality CI, frozen-result reproduction, WRP reproduction, native smoke, site build and publication-boundary run is required before PR #551 can merge.
+- PR #429 and #358 remain open/unmerged and require owner-controlled protection and independent restore review.

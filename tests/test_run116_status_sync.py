@@ -27,13 +27,13 @@ class Run116StatusSyncTests(unittest.TestCase):
 
     def test_catalogue_is_72_preliminary_and_none_published(self):
         records=self.catalogue["research"]
-        self.assertEqual(len(records),72)
-        self.assertEqual(sum(x["status"]=="preliminary" for x in records),72)
+        self.assertEqual(len(records),73)
+        self.assertEqual(sum(x["status"]=="preliminary" for x in records),73)
         self.assertEqual(sum(x["status"]=="published" for x in records),0)
 
     def test_three_new_studies_are_catalogued(self):
         ids={x["id"] for x in self.catalogue["research"]}
-        self.assertTrue({"NOEMA-2026-080","NOEMA-2026-081","NOEMA-2026-082"}.issubset(ids))
+        self.assertTrue({"NOEMA-2026-080","NOEMA-2026-081","NOEMA-2026-082","NOEMA-2026-083"}.issubset(ids))
 
     def test_five_active_portfolio_streams(self):
         streams=self.portfolio["streams"]

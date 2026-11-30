@@ -6615,6 +6615,99 @@
         "The legal text does not establish actual station operation, water quality or warning effectiveness.",
         "No private well-owner, household, personal or restricted laboratory data are included."
       ]
+    },
+    {
+      "id": "NOEMA-2026-083",
+      "title": "Counterbalanced four-size memory working-set sweep",
+      "date": "2026-11-30",
+      "category": "რიცხვითი სიზუსტე, გამეორებადობა და პარალელური გამოთვლები",
+      "summary": "Run118-ში exact-head MEMORY-004 ექსპერიმენტმა ერთ GitHub-hosted AWS x86-64 გარემოში 24/96/384/768 MiB ოთხი working set, 15 case თითო ზომაზე და ხუთი counterbalanced round წარმატებით გაიარა (300 გაზომვა). ოთხივე ზომაზე naive მეთოდი cancellation fixture-ზე არაზუსტია (0/5 serial, 0/20 OpenMP), ხოლო long double და Neumaier სწორია (5/5 და 20/20). ეს არის ერთი hosted run და არა დამოუკიდებელი ფიზიკური გამეორება ან ზოგადი წარმადობის დასკვნა.",
+      "file": "research/preprints/NOEMA-2026-083-noema005-counterbalanced-working-set-sweep-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Statistically Rigorous Java Performance Evaluation",
+          "authors": [
+            "Georges, A.",
+            "Buytaert, D.",
+            "Eeckhout, L."
+          ],
+          "citation": "Georges, A., Buytaert, D. & Eeckhout, L. (2007). Statistically Rigorous Java Performance Evaluation. OOPSLA '07, 57–76.",
+          "url": "https://doi.org/10.1145/1297027.1297033",
+          "type": "peer-reviewed-conference-paper",
+          "publication_date": "2007",
+          "publication_note": "Supports rigorous treatment of benchmark measurement variability and systematic error; it does not prove bias in this NOEMA run.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Rigorous Benchmarking in Reasonable Time",
+          "authors": [
+            "Kalibera, T.",
+            "Jones, R."
+          ],
+          "citation": "Kalibera, T. & Jones, R. (2013). Rigorous Benchmarking in Reasonable Time. ISMM 2013, 63–74.",
+          "url": "https://doi.org/10.1145/2464157.2464160",
+          "type": "peer-reviewed-conference-paper",
+          "publication_date": "2013",
+          "publication_note": "Supports repeated measurement and explicit uncertainty treatment; it does not establish external validity for the synthetic cancellation workload.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Linux kernel sysfs CPU cache ABI",
+          "authors": [
+            "Linux kernel contributors"
+          ],
+          "citation": "Linux kernel documentation, sysfs devices/system/cpu cache ABI.",
+          "url": "https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-devices-system-cpu",
+          "type": "primary-technical-documentation",
+          "publication_date": "undated",
+          "publication_note": "Defines the sysfs cache attributes used to identify level/type/size/shared CPU views; nominal capacity does not prove residency.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "OpenMP API Specification 6.0 — omp_set_dynamic",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP API Specification 6.0, omp_set_dynamic.",
+          "url": "https://www.openmp.org/spec-html/6.0/openmpse149.html",
+          "type": "primary-technical-specification",
+          "publication_date": "2025",
+          "publication_note": "Documents dynamic team-size control; this run records observed team sizes rather than assuming requested sizes.",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "experiment_id": "NOEMA-2026-005-MEMORY-004",
+        "workflow_run_id": 46380616429,
+        "tested_head_sha": "29b85aeb07b01a9089e9683cb4dece8e9975ddb5",
+        "protocol_sha256": "dc1cb1c317da08c023226bf543121389c1b7a72f902a25d7d828c128afb7e9d6",
+        "order_protocol_sha256": "c3a48349ba385190d0ccdaa878c31db3578829c8df0f596511dd95f140a48c34",
+        "schedule_sha256": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac",
+        "repetitions": 5,
+        "cases_per_size": 15,
+        "working_set_mib": [
+          24,
+          96,
+          384,
+          768
+        ],
+        "total_measured_runs": 300,
+        "environment": "GitHub-hosted AWS Linux x86-64, 4 CPUs, one reported 480 MiB L3 Unified cache",
+        "frozen_raw_report_sha256": "32baf1cd6c0a5d92d45d2b64eaa028997770a4330fa9dfc72b21e9a9329b57b5",
+        "frozen_payload_gzip_sha256": "7fe129753edc2353637a0c73561315a37765a1dffb8345d47bdb7b763368d7f5",
+        "reproduction": "scripts/reproduce_noema005_counterbalanced_sweep_run118.py"
+      },
+      "limitations": [
+        "Only one hosted AWS x86-64 full sweep was executed; no independently administered physical-host replication.",
+        "Eight-worker cases are oversubscribed on a four-CPU runner.",
+        "Working-set sizes remain in fixed order; only the 15 cases within each size are counterbalanced.",
+        "Five measurements per case are descriptive and do not support a general performance ranking.",
+        "Nominal working-set/L3 ratios do not prove cache residency, cache misses or DRAM traffic.",
+        "Effective input throughput is not DRAM bandwidth; it includes reduction and runtime overhead.",
+        "The cancellation fixture is synthetic and does not establish external validity for a production scientific workload."
+      ]
     }
   ]
 }

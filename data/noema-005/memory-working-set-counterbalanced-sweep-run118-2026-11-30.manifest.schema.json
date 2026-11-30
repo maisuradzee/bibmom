@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run118 MEMORY-004 frozen report manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "run_id",
+    "run_url",
+    "artifact_id",
+    "artifact_name",
+    "artifact_zip_sha256",
+    "raw_report_sha256",
+    "gzip_sha256",
+    "protocol_sha256",
+    "source_sha256",
+    "runner_sha256",
+    "order_protocol_sha256",
+    "schedule_sha256",
+    "tested_head_sha",
+    "captured_at_utc",
+    "payload_path",
+    "protocol_path",
+    "protocol_schema_path",
+    "result_schema_path",
+    "order_protocol_path",
+    "order_schema_path"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-004"
+    },
+    "run_id": {
+      "const": 46380616429
+    },
+    "run_url": {
+      "const": "https://github.com/maisuradzee/bibmom/actions/runs/46380616429",
+      "format": "uri"
+    },
+    "artifact_id": {
+      "const": 15357993542
+    },
+    "artifact_name": {
+      "const": "noema005-counterbalanced-working-set-sweep"
+    },
+    "artifact_zip_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gzip_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runner_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "order_protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schedule_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tested_head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "captured_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload_path": {
+      "const": "data/noema-005/raw/memory-working-set-counterbalanced-sweep-run118-2026-11-30.json.gz.b64"
+    },
+    "protocol_path": {
+      "const": "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json"
+    },
+    "protocol_schema_path": {
+      "const": "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json"
+    },
+    "result_schema_path": {
+      "const": "data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json"
+    },
+    "order_protocol_path": {
+      "const": "data/noema-005/memory-working-set-order-protocol-2026-11-30.json"
+    },
+    "order_schema_path": {
+      "const": "data/noema-005/memory-working-set-order-protocol-2026-11-30.schema.json"
+    }
+  }
+}
