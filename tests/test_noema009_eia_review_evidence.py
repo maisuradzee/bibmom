@@ -43,9 +43,11 @@ class Noema009EIAReviewEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(EIAEvidenceError, "working day"):
             validate_eia_review_record(candidate)
 
-    def test_no_publication_timestamp_means_timeline_is_not_verifiable(self):
+    def test_complete_clock_inputs_require_independent_legal_review_not_auto_compliance(self):
         candidate = copy.deepcopy(self.record)
         candidate["verification"]["portal_publication_date"] = "2026-11-19"
+        candidate["verification"]["hearing_notice_publication_timestamp"] = "2026-12-09T12:00:00+04:00"
+        candidate["verification"]["official_working_day_calendar_source"] = "https://example.org/official-working-day-calendar"
         with self.assertRaisesRegex(EIAEvidenceError, "timeline status"):
             validate_eia_review_record(candidate)
 
