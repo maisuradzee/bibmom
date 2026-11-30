@@ -12,7 +12,7 @@ AquaSignal: Decree No.447 requires the 2027 annual monitoring plan to be submitt
 
 Global WASH: JMP 2026 Table 1 p.4 confirms environmental-cleaning source coverage of 54 countries/two regions/40% population; this is source-data representation, not the separate 40% sanitation service estimate. Georgia 2025 Annex 3 values remain in child study 079; country XLSX remains unretrieved.
 
-This ID-integrity change is proposed in PR #596 (open, not merged); the initial Quality CI failed because historical tests still asserted old IDs; those assertions are now updated, but the latest head has no new workflow run yet. Do not merge until exact-head CI passes. Historical Run136 IDs are retained in the Run136 audit as historical context.
+This ID-integrity change is proposed in PR #596 (open, not merged); the initial Quality CI failed because historical tests still asserted old IDs; those assertions are now updated, but the latest head has no new workflow run yet. The reopened Quality CI run 46507900731 was cancelled by GitHub and the rerun endpoint refused it as non-retryable; a fresh run on the latest head is still required. Do not merge until exact-head CI passes. Historical Run136 IDs are retained in the Run136 audit as historical context.
 
 Run135 historical baseline: corrective PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; exact-head Quality CI run `46491196521` passed. Run136 advances from that baseline through PRs #589 and #591.
 
