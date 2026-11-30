@@ -2,6 +2,13 @@ from __future__ import annotations
 
 import copy
 import unittest
+import json
+from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL = ROOT / "data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.json"
+SCHEMA = ROOT / "data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.schema.json"
 
 from scripts.validate_noema005_memory_bandwidth_report import (
     validate_cpu_capacity_metadata,
@@ -69,6 +76,18 @@ class Noema005WorkerCpuDiagnosticsTests(unittest.TestCase):
         case["worker_cpu_max_samples_ns"].pop()
         with self.assertRaisesRegex(ValueError, "match measured repetitions"):
             validate_worker_cpu_metrics(case, 3)
+
+
+    def test_preregistered_diagnostics_protocol_matches_closed_schema(self):
+        protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(protocol)
+
+    def test_protocol_does_not_claim_global_cpu_capacity(self):
+        protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
+        self.assertIn("outer ancestors may be hidden", protocol["measurement_scope"]["visibility_limit"])
+        self.assertIn("not assumed to represent every OpenMP worker", protocol["measurement_scope"]["launcher_affinity"])
 
     def test_cpu_capacity_fixture_validates(self):
         validate_cpu_capacity_metadata(capacity_fixture())
