@@ -53,6 +53,12 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
         self.assertIn("as zero", self.protocol["analysis"]["missingness"])
         self.assertIn("not-observed", self.protocol["analysis"]["missingness"])
 
+    def test_stari_is_primary_reporting_guidance_and_consort_scope_is_limited(self):
+        stari = next(item for item in self.protocol["sources"] if item["doi"] == "10.1136/bmj.i6795")
+        consort = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-016-0105-8")
+        self.assertIn("broad range", stari["use"])
+        self.assertIn("does not directly apply", consort["use"])
+
     def test_pilot_cluster_sample_size_source_metadata_is_correct(self):
         source = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-023-01384-1")
         self.assertEqual(source["authors"], ["Hemming K", "Taljaard M", "Gkini E", "Bishop J"])
