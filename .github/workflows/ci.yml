@@ -422,10 +422,17 @@ jobs:
           test -f data/noema-005/run73-native-openmp-algorithms-derived.schema.json
           test -f tests/test_noema005_run73.py
           test -f research/preprints/NOEMA-2026-033-noema005-openmp-algorithm-comparison-2026-11-29.md
+          test -f data/noema-006/nea-gis-catalogue-access-2026-11-30.json
+          test -f data/noema-006/nea-gis-catalogue-access-2026-11-30.schema.json
+          test -f noema_core/aquasignal_gis_access.py
+          test -f tests/test_aquasignal_gis_catalogue_access.py
+          test -f research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md
       - name: Validate draft completeness
         run: python scripts/validate_drafts.py
       - name: Validate research index
         run: python scripts/validate_research.py
+      - name: Validate AquaSignal MEPA GIS catalogue access boundary
+        run: python -m unittest discover -s tests -p 'test_aquasignal_gis_catalogue_access.py' -v
       - name: Validate NOEMA-009 Georgia sanitation trend and attribution guard
         run: python -m unittest discover -s tests -p 'test_noema009_georgia_sanitation_trend.py' -v
       - name: Validate Georgia JMP printed source-page locators
