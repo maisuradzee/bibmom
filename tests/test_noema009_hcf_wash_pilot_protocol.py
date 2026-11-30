@@ -12,6 +12,9 @@ from scripts.validate_noema009_hcf_wash_pilot_protocol import (
 )
 
 
+PREPRINT = PROTOCOL.parents[2] / "research/preprints/NOEMA-2026-089-georgia-hcf-wash-feasibility-pilot.md"
+
+
 class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
     def setUp(self):
         self.protocol = load_and_validate()
@@ -98,6 +101,12 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
                     visit(child)
 
         visit(self.protocol)
+
+    def test_preprint_uses_repository_safe_markdown_citations(self):
+        content = PREPRINT.read_text(encoding="utf-8")
+        self.assertNotIn("<Cite", content)
+        self.assertIn("https://doi.org/10.3390/ijerph22050708", content)
+        self.assertIn("https://doi.org/10.1136/bmj.h391", content)
 
     def test_progression_thresholds_are_not_invented(self):
         self.assertEqual(self.protocol["progression_criteria"]["status"], "thresholds_not_yet_set")
