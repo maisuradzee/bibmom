@@ -20,7 +20,7 @@ INTERPRETATION = (
     "throughput remains a composite metric including reduction and runtime overhead."
 )
 CACHE_TOPOLOGY_SOURCE = (
-    "Linux sysfs /sys/devices/system/cpu/cpu0/cache/index*/{level,type,size,shared_cpu_list}"
+    "Linux sysfs /sys/devices/system/cpu*/cache/index*/{level,type,size,shared_cpu_list,id}"
 )
 
 
