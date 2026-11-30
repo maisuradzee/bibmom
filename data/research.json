@@ -7886,7 +7886,7 @@
       "title": "Global WASH in health-care facilities — service coverage and monitoring gaps",
       "date": "2026-11-30",
       "category": "healthcare-wash",
-      "summary": "WHO/UNICEF JMP 2026 reports 2025 basic-service coverage across health-care facilities of 85% water, 40% sanitation, 72% hygiene, 59% environmental cleaning and 71% health-care waste management. Environmental-cleaning source estimates cover 54 countries and two SDG regions representing 40% of the global population; this is data-source population coverage, not the 40% basic-sanitation service estimate. Georgia's 2025 country rows are transcribed in child study NOEMA-2026-079 (water 85%, sanitation 23%, hygiene 80%, environmental cleaning 42%, waste 44%). The official country XLSX remains unretrieved, so machine-readable reproduction, source-year inventory and unrounded denominators remain outstanding.",
+      "summary": "WHO/UNICEF JMP 2026 reports 2025 basic-service coverage across health-care facilities of 85% water, 40% sanitation, 72% hygiene, 59% environmental cleaning and 71% health-care waste management. UNICEF reports 54 countries and two SDG regions with regional estimates for basic environmental cleaning; the full JMP report Table 1 p.4 states these 54 country sources represent 40% of the global population. Table 1 also shows country-level estimates in 7 of 8 SDG regions; the two-region count refers to regional estimates meeting the JMP 30% relevant-population threshold, not any country-level presence. The 40% source-data coverage is distinct from the 40% basic-sanitation service estimate. Georgia's 2025 rows remain in child study NOEMA-2026-079. The official country XLSX remains unretrieved.",
       "status": "preliminary",
       "file": "research/preprints/NOEMA-2026-095-global-hcf-wash-monitoring.md",
       "sources": [
@@ -7948,9 +7948,57 @@
         },
         "environmental_cleaning_source_coverage": {
           "countries": 54,
-          "sdg_regions": 2,
+          "sdg_regions_with_regional_estimates": 2,
+          "sdg_regions_with_any_country_data": 7,
+          "sdg_regions_total": 8,
+          "regional_estimate_regions": [
+            "Central and Southern Asia",
+            "Northern Africa and Western Asia"
+          ],
           "represented_global_population_pct": 40,
-          "source": "JMP 2026 report Table 1 p.4"
+          "regional_coverage_by_sdg_region": [
+            {
+              "region": "Australia and New Zealand",
+              "population_covered_pct": 0,
+              "countries": 0
+            },
+            {
+              "region": "Central and Southern Asia",
+              "population_covered_pct": 97,
+              "countries": 9
+            },
+            {
+              "region": "Eastern and South-Eastern Asia",
+              "population_covered_pct": 20,
+              "countries": 6
+            },
+            {
+              "region": "Europe and Northern America",
+              "population_covered_pct": 4,
+              "countries": 6
+            },
+            {
+              "region": "Latin America and the Caribbean",
+              "population_covered_pct": 1,
+              "countries": 2
+            },
+            {
+              "region": "Northern Africa and Western Asia",
+              "population_covered_pct": 71,
+              "countries": 16
+            },
+            {
+              "region": "Oceania",
+              "population_covered_pct": 7,
+              "countries": 2
+            },
+            {
+              "region": "Sub-Saharan Africa",
+              "population_covered_pct": 23,
+              "countries": 13
+            }
+          ],
+          "definition": "Two SDG regions have regional estimates at the JMP 30% relevant-population threshold; seven of eight SDG regions have at least one country-level environmental-cleaning estimate in Table 1."
         },
         "georgia_2025_basic_service_pct": {
           "water": 85,
@@ -7967,9 +8015,9 @@
       "limitations": [
         "The country XLSX download failed in the current environment; its bytes, checksum, sheets and country-year source inventory were not inspected.",
         "Georgia estimates are transcribed from the published PDF Annex 3, not independently reproduced from workbook bytes.",
-        "Country and SDG-region availability differs by service; environmental-cleaning source coverage is 54 countries, two regions and 40% of global population.",
         "Service coverage, data-source coverage, facility counts and population represented are different denominators; no composite score is justified.",
-        "The child Georgia study NOEMA-2026-079 remains Preliminary."
+        "The child Georgia study NOEMA-2026-079 remains Preliminary.",
+        "The two-SDG-region figure refers to regions with regional estimates under the JMP 30% relevant-population threshold; Table 1 shows country-level estimates in seven of eight SDG regions. These are different coverage measures."
       ]
     }
   ]
