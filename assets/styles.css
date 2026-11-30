@@ -99,3 +99,50 @@
 .source-reference a{font-size:10px;line-height:1.6;overflow-wrap:anywhere;color:#586c36;text-decoration:underline;text-underline-offset:3px}
 .source-reference .button{flex:0 0 auto;padding:8px 10px;font-size:9px}
 @media(max-width:760px){.source-reference{align-items:flex-start;flex-direction:column}.source-reference .button{align-self:flex-start}}
+
+/* Homepage search and NOEMA AI assistant */
+.noema-home-tools{padding-top:54px;padding-bottom:62px;display:grid;gap:16px}
+.noema-search-panel,.noema-chat-panel{background:var(--ink);color:var(--paper);padding:30px 34px;border:1px solid #34413d}
+.assistant-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.11em;color:#a6b19f}
+.noema-search-panel h2,.assistant-heading h2{font-size:clamp(25px,3.2vw,38px);letter-spacing:-.055em;margin:12px 0 20px;font-weight:600}
+.noema-search-form{display:grid;grid-template-columns:1fr auto;gap:10px}
+.noema-search-form input,.noema-chat-form input{min-width:0;width:100%;padding:15px 16px;border:1px solid #4b5751;background:#17232b;color:#f2f0e9;font:inherit;font-size:13px;border-radius:0;outline-offset:3px}
+.noema-search-form input::placeholder,.noema-chat-form input::placeholder{color:#96a19a}
+.noema-search-form .button,.noema-chat-form .button{border:0;cursor:pointer;white-space:nowrap}
+.noema-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.search-result{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 14px;background:#1a2930;border:1px solid #34413d;min-width:0}
+.search-result:hover{border-color:var(--lime)}
+.search-result strong{font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.search-result span,.search-result-count{font-family:var(--mono);font-size:9px;color:#a6b19f}
+.search-result-count,.search-empty{grid-column:1/-1;margin:2px 0 5px;font-size:11px;color:#a6b19f}
+.assistant-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.assistant-heading h2{margin-bottom:16px}
+.assistant-live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:#b5c0b7}
+.assistant-live span{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.noema-chat-log{min-height:105px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px;background:#131e25;border:1px solid #34413d}
+.noema-chat-bubble{max-width:88%;padding:12px 15px;font-size:12px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-bubble{align-self:flex-start;background:#26343a;color:#e3e8df}
+.user-bubble{align-self:flex-end;background:var(--lime);color:var(--ink)}
+.noema-chat-form{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px}
+.noema-chat-form .button:disabled{opacity:.55;cursor:wait}
+.noema-chat-status{margin:10px 0 0;font-size:10px;line-height:1.7;color:#a6b19f}
+.noema-chat-status.success{color:var(--lime)}
+.noema-chat-status.error{color:#ffb4a9}
+.noema-chat-status.pending{color:#e5d49d}
+.assistant-settings{margin-top:18px;padding-top:14px;border-top:1px solid #3b4944}
+.assistant-settings summary{cursor:pointer;font-size:11px;font-weight:700;color:#d1d9d0}
+.assistant-settings .intake-connect{margin-top:14px;background:#f2f0e9;border-color:#56635c}
+.assistant-settings .intake-message{font-size:10px}
+.assistant-settings-note{font-size:10px;line-height:1.8;color:#a6b19f;margin:10px 0 0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){
+ .noema-home-tools{padding-top:28px;padding-bottom:36px;gap:12px}
+ .noema-search-panel,.noema-chat-panel{padding:22px 18px}
+ .noema-search-form,.noema-chat-form{grid-template-columns:1fr}
+ .noema-search-form .button,.noema-chat-form .button{justify-self:stretch;justify-content:space-between}
+ .noema-search-results{grid-template-columns:1fr}
+ .assistant-heading{align-items:flex-start}
+ .noema-chat-bubble{max-width:96%}
+ .assistant-live{padding-top:6px}
+}
+
