@@ -51,7 +51,7 @@ MEMORY-004 completed on exact tested PR head `29b85aeb07b01a9089e9683cb4dece8e99
 
 ### Host context
 
-The workflow ran on one GitHub-hosted AWS Linux x86-64 environment: `Linux-7.0.0-1018-aws-x86_64-with-glibc2.43`, 4 reported CPUs and one uniquely identified L3 Unified cache of 491520 KiB (480 MiB). The working-set/L3 ratios were 0.05, 0.20, 0.80 and 1.60. Host context was internally consistent across the four size reports.
+The workflow ran on one GitHub-hosted AWS Linux x86-64 environment: `Linux-7.0.0-1018-aws-x86_64-with-glibc2.43`, 4 reported CPUs and one uniquely identified L3 Unified cache of 491520 KiB (480 MiB). The report records `double_mant_dig=53`, `long_double_mant_dig=64`, `sizeof_long_double=16` and OpenMP version `201511` (OpenMP 4.5). Thus this host's `long double` uses a 64-bit significand in a 16-byte storage object; that ABI detail must be recorded when comparing with ARM64 or other toolchains. The working-set/L3 ratios were 0.05, 0.20, 0.80 and 1.60. Host context was internally consistent across the four size reports.
 
 ### Correctness — same counts at all four sizes
 
@@ -93,6 +93,7 @@ Nominal L3 ratios do not prove cache residency, cache misses or DRAM traffic. Ef
 ## შეზღუდვები და გაურკვევლობები
 
 - Only one hosted AWS x86-64 full sweep was executed; no independently administered physical-host replication.
+- The observed 64-bit `long double` significand and 16-byte storage are toolchain/ABI-specific; do not assume identical `long double` precision on ARM64 or other compilers. Record `LDBL_MANT_DIG`, `sizeof(long double)` and compiler identity in every cross-host comparison.
 - Eight-worker cases are oversubscribed on a four-CPU runner.
 - Working-set sizes remain in fixed order; only case order within each size is counterbalanced.
 - Five measurements per case are descriptive and do not support a general performance ranking.
