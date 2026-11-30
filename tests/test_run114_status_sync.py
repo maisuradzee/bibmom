@@ -26,10 +26,11 @@ class Run114StatusSyncTests(unittest.TestCase):
             for field in required:
                 self.assertIn(field, stream)
                 self.assertIsNotNone(stream[field])
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 71)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 72)
         self.assertIn("NOEMA-2026-079", {x["id"] for x in catalogue["research"]})
         self.assertIn("NOEMA-2026-080", {x["id"] for x in catalogue["research"]})
         self.assertIn("NOEMA-2026-081", {x["id"] for x in catalogue["research"]})
+        self.assertIn("NOEMA-2026-082", {x["id"] for x in catalogue["research"]})
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_readbacks_are_pinned_and_cross_runner_comparison_has_three_runs(self):
