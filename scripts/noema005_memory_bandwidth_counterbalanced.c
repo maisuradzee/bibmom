@@ -166,12 +166,12 @@ int main(int argc, char **argv) {
         for (int position = 0; position < CASE_COUNT; ++position) {
             int index = base_order[(position + offsets[round]) % CASE_COUNT];
             int actual = 1;
-            double cpu_start = now_ns(CLOCK_PROCESS_CPUTIME_ID);
             double wall_start = now_ns(CLOCK_MONOTONIC);
+            double cpu_start = now_ns(CLOCK_PROCESS_CPUTIME_ID);
             thread_cpu_metrics_t worker_cpu = {0};
             double value = run_once(values, n, methods[index], requested[index], &actual, &worker_cpu);
-            double wall = now_ns(CLOCK_MONOTONIC) - wall_start;
             double cpu = now_ns(CLOCK_PROCESS_CPUTIME_ID) - cpu_start;
+            double wall = now_ns(CLOCK_MONOTONIC) - wall_start;
 
             result_t *result = &results[index];
             result->worker_cpu_available[round] = worker_cpu.available;
@@ -204,7 +204,8 @@ int main(int argc, char **argv) {
     if (getrusage(RUSAGE_SELF, &usage) == 0) rss = usage.ru_maxrss;
 
     printf("{\"study_id\":\"NOEMA-2026-005\",\"experiment_id\":\"NOEMA-2026-005-MEMORY-003\",\"status\":\"synthetic_memory_backed_reduction\",");
-    printf("\"methodology\":\"One aligned binary64 array is allocated once and reused. A reverse-order warm-up and five interleaved rounds follow the pinned schedule. The outer experiment protocol defines how timing samples may be interpreted; effective throughput is not hardware DRAM bandwidth.\",");
+    printf("\"process_cpu_clock\":\"CLOCK_PROCESS_CPUTIME_ID\",\"process_cpu_window_relation\":\"nested_inside_wall_window\",");
+    printf("\"methodology\":\"One aligned binary64 array is allocated once and reused. A reverse-order warm-up and five interleaved rounds follow the pinned schedule. The process CPU interval is sampled inside the wall interval and remains process-wide, not worker-loop-only. Effective throughput is not hardware DRAM bandwidth.\",");
     printf("\"environment\":{\"openmp_version\":%d,\"processors\":%d,\"double_mant_dig\":%d,\"long_double_mant_dig\":%d,\"sizeof_double\":%zu,\"sizeof_long_double\":%zu},",
 #ifdef _OPENMP
         _OPENMP,

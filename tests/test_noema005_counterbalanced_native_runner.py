@@ -36,6 +36,14 @@ class Noema005CounterbalancedNativeRunnerTests(unittest.TestCase):
         self.assertEqual(self.report["experiment_id"], "NOEMA-2026-005-MEMORY-003")
         self.assertEqual(self.report["input"]["repeat_count"], 64)
         self.assertEqual(self.report["input"]["exact_sum"], 64)
+        self.assertEqual(self.report["process_cpu_clock"], "CLOCK_PROCESS_CPUTIME_ID")
+        self.assertEqual(self.report["process_cpu_window_relation"], "nested_inside_wall_window")
+
+    def test_native_report_rejects_non_nested_process_cpu_window(self):
+        mutated = copy.deepcopy(self.report)
+        mutated["process_cpu_window_relation"] = "extends_outside_wall_window"
+        with self.assertRaisesRegex(ValueError, "process CPU clock window must be nested"):
+            validate_report(mutated)
 
     def test_native_report_emits_the_exact_frozen_schedule(self):
         validate_report_order(self.report, self.schedule, self.schedule_digest)

@@ -38,7 +38,7 @@ class Run122StatusSyncTests(unittest.TestCase):
         stream = next(item for item in portfolio["streams"] if item["id"] == "NOEMA-2026-005")
         self.assertIn("Run122", stream["next_step"])
         self.assertIn("physical x86-64", stream["next_step"])
-        self.assertIn("physical ARM64", stream["next_step"])
+        self.assertIn("physical x86-64 and ARM64 hosts", stream["next_step"])
 
 
 if __name__ == "__main__":

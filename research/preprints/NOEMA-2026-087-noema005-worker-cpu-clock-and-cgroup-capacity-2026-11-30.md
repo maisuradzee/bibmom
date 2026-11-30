@@ -209,3 +209,8 @@ Therefore the process CPU measurement interval **extends outside** the wall-cloc
 **UNTESTED IDEA:** reverse the sampling order so wall timing begins before process CPU timing and process CPU timing ends before wall timing; then rerun the same counterbalanced sweep and verify that the process/worker clock discrepancy is reduced. This is a protocol correction to test, not a claim that it will explain every outlier.
 
 The Run122 source and frozen artifact remain immutable. The correction is reserved for a separate PR and a new exact-head run.
+
+
+### Run123 timing-window correction protocol (implementation pending new full sweep)
+
+The Run122 source was preserved byte-for-byte at `data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c` so its sample-level audit remains reproducible after the live runner changes. A new protocol revision 2 requires the wall clock to start before the process CPU clock and the process CPU clock to end before the wall clock. The native runner now emits `process_cpu_window_relation=nested_inside_wall_window`; the report validator and the full-sweep validator enforce this for new revision-2 runs while the Run121/Run122 frozen readers continue to accept their original protocol. The full four-size run is still pending; no corrected performance result is claimed yet.

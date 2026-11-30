@@ -27,6 +27,7 @@ PARALLEL_METHODS = tuple(BASELINES)
 EXPECTED_WORKERS = (1, 2, 4, 8)
 EXPECTED_LABELS = ("24MiB", "96MiB", "384MiB", "768MiB")
 CAPACITY_MARGIN = 0.05
+FROZEN_RUN122_SOURCE = ROOT / "data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c"
 ANALYSIS_SCHEMA = ROOT / "data/noema-005/run122-cpu-attribution-audit-2026-11-30.schema.json"
 FROZEN_AUDIT = ROOT / "data/noema-005/run122-cpu-attribution-audit-2026-11-30.json"
 
@@ -51,16 +52,17 @@ def analyze(report: dict[str, Any], manifest: dict[str, Any], source_text: str |
         raise ValueError("working-set labels or order differ from the preregistered set")
 
     first_provenance = working_sets[0]["report"].get("provenance", {})
-    source_path = first_provenance.get("source_path")
+    original_source_path = first_provenance.get("source_path")
     source_sha256 = first_provenance.get("source_sha256")
-    if not isinstance(source_path, str) or not isinstance(source_sha256, str):
+    source_path = "data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c"
+    if not isinstance(original_source_path, str) or not isinstance(source_sha256, str):
         raise ValueError("frozen report must identify the exact C source path and SHA-256")
     for ws in working_sets:
         provenance = ws["report"].get("provenance", {})
-        if provenance.get("source_path") != source_path or provenance.get("source_sha256") != source_sha256:
+        if provenance.get("source_path") != original_source_path or provenance.get("source_sha256") != source_sha256:
             raise ValueError("source path or SHA-256 changed across working sets")
     if source_text is None:
-        source_bytes = (ROOT / source_path).read_bytes()
+        source_bytes = FROZEN_RUN122_SOURCE.read_bytes()
         source_text = source_bytes.decode("utf-8")
     else:
         source_bytes = source_text.encode("utf-8")
@@ -231,6 +233,7 @@ def analyze(report: dict[str, Any], manifest: dict[str, Any], source_text: str |
         "worker_clock_sample_checks": worker_checks,
         "source_timing_window_audit": {
             "source_path": source_path,
+            "original_source_path": original_source_path,
             "source_sha256": source_sha256,
             "process_cpu_start_line": process_start_line,
             "wall_start_line": wall_start_line,
