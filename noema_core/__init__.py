@@ -11,6 +11,12 @@ from .jobs import (
     JobQueueError,
     LeaseLost,
 )
+from .file_intake import (
+    FileIntakeError,
+    FileIntakeStore,
+    UploadedFile,
+    audit_uploaded_file,
+)
 from .worker import (
     HandlerRegistry,
     JobContext,
@@ -54,6 +60,10 @@ from .mission import (
 )
 
 __all__ = [
+    "FileIntakeError",
+    "FileIntakeStore",
+    "UploadedFile",
+    "audit_uploaded_file",
     "AquaSignalError",
     "SignalAssessment",
     "WaterControlLimits",
