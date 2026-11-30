@@ -1,7 +1,7 @@
 ## Run119 — 2026-11-30
 
 **Research-integrated Main before status synchronization:** `a07ac6befb9388ffabc0cf2f0de5a2c568809f41`.  
-**Status-sync PR:** #556, exact head `b278932114a93a5560f56d475b7e5a69e30cee25`, based on Main `a07ac6befb9388ffabc0cf2f0de5a2c568809f41`.  
+**Status-sync PR:** #556 (Run119 portfolio, catalogue, CI and status synchronization), based on Main `a07ac6befb9388ffabc0cf2f0de5a2c568809f41`.  
 **Merged research PRs:** #553 (NOEMA-005 CPU/wall audit), #554 (AquaSignal WiseGeorgia catalogue), #555 (INFRA-001 live governance read-back).  
 **Portfolio:** 5 active streams; catalogue 76 Preliminary / 0 Published.
 
