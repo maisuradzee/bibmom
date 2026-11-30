@@ -30,8 +30,11 @@ class Run104StatusSyncTests(unittest.TestCase):
     def test_readme_and_project_status_identify_run104_and_exact_main(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("## Run110 — 2026-11-30"))
-        self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
+        # This test protects the historical Run104 record. Newer run reports
+        # are intentionally prepended, so the historical entry must be found
+        # rather than required to remain the first document heading.
+        self.assertIn("## Run104 archive — 2026-11-30", readme)
+        self.assertIn("## Run104 archive — 2026-11-30", status)
         self.assertIn("## Run108 — 2026-11-30", status)
         self.assertIn("## Run105 — 2026-11-30", status)
         for text in (readme, status):
