@@ -13,7 +13,8 @@
     "evidence_status",
     "records",
     "interpretation",
-    "method"
+    "method",
+    "column_control"
   ],
   "properties": {
     "schema_version": {
@@ -155,6 +156,39 @@
     "method": {
       "type": "string",
       "minLength": 80
+    },
+    "column_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "portal_placement_url",
+        "record_date",
+        "sharing_type",
+        "price",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "const": "MEPA125"
+        },
+        "portal_placement_url": {
+          "const": "https://portal.mepa.gov.ge/Ge/user/map/9"
+        },
+        "record_date": {
+          "const": "2026-04-06"
+        },
+        "sharing_type": {
+          "const": "public"
+        },
+        "price": {
+          "const": "free"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
     }
   }
 }
