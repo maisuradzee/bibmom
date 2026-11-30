@@ -73,11 +73,14 @@
             ]
           },
           "presence_context_basis": {
-            "const": "synthetic"
+            "enum": [
+              "synthetic",
+              "not_assessed"
+            ]
           },
           "presence_context_source_ref": {
             "type": "string",
-            "pattern": "^SYNTH-"
+            "pattern": "^(SYNTH|NOT)-"
           },
           "human_receipt": {
             "$ref": "#/$defs/rate"
@@ -88,7 +91,58 @@
           "action_feasibility": {
             "$ref": "#/$defs/rate"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "presence_context": {
+                  "const": "not_assessed"
+                }
+              },
+              "required": [
+                "presence_context"
+              ]
+            },
+            "then": {
+              "properties": {
+                "presence_context_basis": {
+                  "const": "not_assessed"
+                },
+                "presence_context_source_ref": {
+                  "pattern": "^NOT-"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "presence_context": {
+                  "enum": [
+                    "usual_resident_presence",
+                    "temporary_presence",
+                    "transit_or_service_hub_presence",
+                    "work_or_school_presence"
+                  ]
+                }
+              },
+              "required": [
+                "presence_context"
+              ]
+            },
+            "then": {
+              "properties": {
+                "presence_context_basis": {
+                  "const": "synthetic"
+                },
+                "presence_context_source_ref": {
+                  "pattern": "^SYNTH-"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "pooled_across_cells": {
