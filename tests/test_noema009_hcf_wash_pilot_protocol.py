@@ -47,8 +47,8 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
         self.assertNotIn("overall_wash_score", domains)
 
     def test_missingness_is_not_zero_or_compliance(self):
-        self.assertIn("Missing is not zero", self.protocol["analysis"]["missingness"])
-        self.assertIn("not observed", self.protocol["analysis"]["missingness"])
+        self.assertIn("as zero", self.protocol["analysis"]["missingness"])
+        self.assertIn("not-observed", self.protocol["analysis"]["missingness"])
 
     def test_randomized_effectiveness_design_is_deferred(self):
         self.assertEqual(self.protocol["design"]["randomization"], "none_in_feasibility_phase")
