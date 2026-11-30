@@ -160,6 +160,55 @@ def build_handler(
             if not self._require_auth():
                 return
             try:
+                if route == "/api/v1/files":
+                    self._send_json(200, {"files": store.list_files()})
+                    return
+                if route == "/api/v1/permissions":
+                    self._send_json(200, {
+                        "requests": store.list_access_requests(),
+                        "audit": store.verify_permission_audit(),
+                    })
+                    return
+                parts = [unquote(part) for part in route.split("/") if part]
+                if len(parts) == 4 and parts[:2] == ["api", "v1"] and parts[2] == "files":
+                    file_id = parts[3]
+                    record = store.get_file(file_id)
+                    payload = {
+                        "file": record.__dict__,
+                        "job": None,
+                    }
+                    if record.job_id:
+                        try:
+                            job = queue.get(record.job_id)
+                            payload["job"] = {
+                                "status": job.status,
+                                "attempts": job.attempts,
+                                "max_attempts": job.max_attempts,
+                                "last_error": job.last_error,
+                            }
+                        except JobNotFound:
+                            payload["job"] = {"status": "missing"}
+                    self._send_json(200, payload)
+                    return
+                if (
+                    len(parts) == 5 and parts[:2] == ["api", "v1"]
+                    and parts[2] == "files" and parts[4] == "report"
+                ):
+                    self._send_json(200, {"report": store.get_report(parts[3])})
+                    return
+                self._send_json(404, {"error": "not_found"})
+            except FileIntakeError as exc:
+                self._send_json(404, {"error": "not_found_or_not_ready", "message": str(exc)[:300]})
+            except Exception:
+                LOGGER.exception("File intake GET failed")
+                self._send_json(500, {"error": "internal_error"})
+
+        def do_POST(self) -> None:
+            parsed = urlsplit(self.path)
+            route = parsed.path.rstrip("/")
+            if not self._require_auth():
+                return
+            try:
                 if route == "/api/v1/chat":
                     body = self._read_json(max_bytes=MAX_CHAT_BODY)
                     message = body.get("message")
@@ -217,55 +266,6 @@ def build_handler(
                     })
                     return
 
-                if route == "/api/v1/files":
-                    self._send_json(200, {"files": store.list_files()})
-                    return
-                if route == "/api/v1/permissions":
-                    self._send_json(200, {
-                        "requests": store.list_access_requests(),
-                        "audit": store.verify_permission_audit(),
-                    })
-                    return
-                parts = [unquote(part) for part in route.split("/") if part]
-                if len(parts) == 4 and parts[:2] == ["api", "v1"] and parts[2] == "files":
-                    file_id = parts[3]
-                    record = store.get_file(file_id)
-                    payload = {
-                        "file": record.__dict__,
-                        "job": None,
-                    }
-                    if record.job_id:
-                        try:
-                            job = queue.get(record.job_id)
-                            payload["job"] = {
-                                "status": job.status,
-                                "attempts": job.attempts,
-                                "max_attempts": job.max_attempts,
-                                "last_error": job.last_error,
-                            }
-                        except JobNotFound:
-                            payload["job"] = {"status": "missing"}
-                    self._send_json(200, payload)
-                    return
-                if (
-                    len(parts) == 5 and parts[:2] == ["api", "v1"]
-                    and parts[2] == "files" and parts[4] == "report"
-                ):
-                    self._send_json(200, {"report": store.get_report(parts[3])})
-                    return
-                self._send_json(404, {"error": "not_found"})
-            except FileIntakeError as exc:
-                self._send_json(404, {"error": "not_found_or_not_ready", "message": str(exc)[:300]})
-            except Exception:
-                LOGGER.exception("File intake GET failed")
-                self._send_json(500, {"error": "internal_error"})
-
-        def do_POST(self) -> None:
-            parsed = urlsplit(self.path)
-            route = parsed.path.rstrip("/")
-            if not self._require_auth():
-                return
-            try:
                 if route == "/api/v1/files":
                     raw_length = self.headers.get("Content-Length")
                     if not raw_length or not raw_length.isdigit():
