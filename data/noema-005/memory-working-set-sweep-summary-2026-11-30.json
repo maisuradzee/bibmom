@@ -22,7 +22,7 @@
     "l3_cache_bytes": 33554432,
     "l3_cache_shared_cpu_list": "0-3",
     "l3_cache_instances": 1,
-    "compiler_version": "gcc 15.2.0",
+    "compiler_version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
     "long_double_mant_dig": 64
   },
   "design": {
