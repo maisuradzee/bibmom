@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-MEMORY-005",
+  "status": "preregistered",
+  "research_question": "Can per-thread CPU clocks and privacy-safe, visible cgroup-v2 capacity metadata improve attribution of CPU/wall ratios in the existing counterbalanced OpenMP reduction benchmark without treating process-wide CPU time as kernel-only time?",
+  "measurement_scope": {
+    "process_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID around the full run_once call; includes process threads and runtime overhead",
+    "worker_cpu_clock": "CLOCK_THREAD_CPUTIME_ID on each worker around the reduction loop body",
+    "worker_cpu_exclusions": [
+      "OpenMP team creation",
+      "end-of-loop barrier wait",
+      "serial partial-result merge"
+    ],
+    "launcher_affinity": "Python runner thread sched_getaffinity count; context only, not assumed to represent every OpenMP worker",
+    "cgroup_capacity": "minimum of effective cpuset count and all visible finite cgroup-v2 cpu.max ancestor quota ratios",
+    "visibility_limit": "The cgroup mount may be a delegated or namespaced subtree; outer ancestors may be hidden. The value is a visible-mount diagnostic upper bound, not guaranteed host-wide capacity."
+  },
+  "output_privacy": {
+    "include_cpu_ids": false,
+    "include_cgroup_paths": false,
+    "include_mountinfo": false,
+    "include_process_ids": false,
+    "include_thread_ids": false
+  },
+  "acceptance": [
+    "Every measured case emits worker_cpu_clock, worker_cpu_clock_available, worker_cpu_scope and three per-run worker CPU arrays.",
+    "When CLOCK_THREAD_CPUTIME_ID is unavailable for any worker in a case, all worker CPU arrays for that case are null and the report does not invent values.",
+    "For available samples, worker CPU minimum <= maximum <= sum across workers.",
+    "The report keeps process CPU/wall samples separate from worker-local CPU samples.",
+    "The runner records launcher-thread affinity separately from cgroup cpuset and quota; it does not use main-thread affinity as a proxy for all OpenMP workers.",
+    "Every visible finite cpu.max ancestor is included in the quota minimum; missing or unreadable files remain unknown rather than zero.",
+    "The report discloses that outer cgroup ancestors may be hidden and does not claim a global effective CPU count.",
+    "No CPU IDs, cgroup paths, mountinfo, process IDs or thread IDs are serialized."
+  ],
+  "limitations": [
+    "CLOCK_THREAD_CPUTIME_ID measures CPU time consumed by each calling thread; the measured region excludes OpenMP team creation, the end barrier and serial merge.",
+    "The sum of worker-local CPU times is not identical to process-wide CPU time because their scopes differ.",
+    "The Python affinity snapshot describes the launcher thread, not necessarily every OpenMP worker if the runtime applies per-thread binding.",
+    "cgroup v1 is not parsed by this prototype; absence of v2 metadata is represented as unavailable/partial.",
+    "A visible cgroup-v2 mount can hide outer quota ancestors through namespaces or delegation.",
+    "cpu.max quota ratios are long-run bandwidth limits, not instantaneous CPU availability and do not capture scheduler contention or burst history.",
+    "The current hosted smoke and sweep workflows are not independent physical-host replications.",
+    "No hardware performance counters, frequency telemetry or worker CPU-ID traces are collected."
+  ],
+  "sources": [
+    {
+      "title": "Linux kernel Control Group v2 documentation",
+      "url": "https://www.kernel.org/doc/html/v6.6/admin-guide/cgroup-v2.html",
+      "accessed_at": "2026-11-30",
+      "use": "Defines hierarchical controller behavior, cpuset.cpus.effective and cpu.max quota/period semantics."
+    },
+    {
+      "title": "sched_getaffinity(2) Linux manual page",
+      "url": "https://man7.org/linux/man-pages/man2/sched_getaffinity.2.html",
+      "accessed_at": "2026-11-30",
+      "use": "Defines the calling thread's CPU affinity mask; the benchmark reports it as launcher-thread context only."
+    },
+    {
+      "title": "pthread_getcpuclockid(3) Linux manual page",
+      "url": "https://www.man7.org/linux/man-pages/man3/pthread_getcpuclockid.3.html",
+      "accessed_at": "2026-11-30",
+      "use": "Documents per-thread CPU-time clocks and the calling thread clock corresponding to CLOCK_THREAD_CPUTIME_ID."
+    }
+  ]
+}
