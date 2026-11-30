@@ -2728,3 +2728,36 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 - No physical-host benchmark, EIA report review, 112 service telemetry, NEA payload ingestion, private restore or independent peer review is claimed.
 
 Full audit: [Run113](run-audits/2026-11-30-run-113.md).
+
+
+## Run114 — 2026-11-30: NOEMA-005 working-set preregistration and current-state audit
+
+**Main at run start:** `1d5df613e0c7bb510a2f2bb701cbd787d4058a79`.
+
+### NOEMA-005 — memory working-set sweep
+
+- Added NOEMA-2026-005-MEMORY-002 as a preregistered, not-yet-executed four-size resident-array sweep: 24 MiB, 96 MiB, 384 MiB and 768 MiB.
+- Each size uses the existing 15-case serial/OpenMP matrix, one warm-up and five measured repetitions (75 measured runs per size; 300 total).
+- Added a strict protocol schema, result schema, exact-head sweep runner, embedded-report validator, mutation tests and a separate GitHub Actions workflow.
+- Corrected cache discovery: enumerate all CPU cache sysfs views and read level/type/size/shared_cpu_list/id. Deduplicate views only by explicit shared_cpu_list; accept a nominal L3 capacity only for exactly one level-3 Unified instance. Multiple instances or missing metadata produce an unknown ratio.
+- The nominal working-set/L3 ratio does not prove cache residency, cache misses, DRAM traffic, DRAM bandwidth or NUMA placement. No performance result is claimed until the exact-head workflow artifact validates.
+
+### NOEMA-007 — historical status contract
+
+- Fixed the Run110 README regression assertion on the Run112/113 status branch: current run summaries remain first, while Run110 evidence is checked across the complete README history.
+- PR #523 merged at `49c2aeacd518e6bc1cfc632655bf07e9e7e5b6c1`; exact-head Quality CI and native accumulator workflow passed.
+
+### PR and infrastructure read-back
+
+- PR #87 remains open/unmerged: 31 commits, 22 changed files, zero submitted reviews, 25 commits ahead / 1,639 behind current Main, diverged and mergeable=false. No rebase or merge was attempted.
+- PR #524 and PR #525 were merged through their own pull requests. PR #429 remains open/unmerged, 14 commits and 8 files; comparison with current Main is 14 ahead / 843 behind, diverged and mergeable=false.
+- The last recorded Main-protection snapshot (Main 49c2) reported protected=false and zero repository rulesets. No settings were changed; no private backup, signing key or production data was accessed.
+
+### Portfolio, validation and limitations
+
+- Five active streams remain: AquaSignal / NOEMA-2026-006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
+- Catalogue remains 68 Preliminary / 0 Published.
+- The new working-set branch has protocol/schema/test/workflow changes and status documentation. Exact-head Quality CI, native workflow and the four-size sweep are pending. Main post-merge CI and Pages deployment are not yet verified at the final Main SHA.
+- No physical-host experiment, real water telemetry, Georgian warning-event telemetry, EIA report review or clean-host private restore is claimed.
+
+Full audit: `docs/run-audits/2026-11-30-run-114.md`.
