@@ -12,7 +12,7 @@
   "reuse": "Synthetic numerical workload and runtime diagnostics only; no personal, private, or third-party data.",
   "capture_runner_sha256": "6081802222d5f2ed8e77d1bec37eb0ff4937fcda4ccfd93debec9d6c48e12501",
   "public_runner_path": "data/noema-005/frozen-sources/run128/run_noema005_instrumentation_calibration.py",
-  "public_runner_sha256": "62ed755330c4535e9806605e7e106ed06b0750dbe374f457e1fee35efebf0311",
+  "public_runner_sha256": "1be9a9b25804bbca1d4521539769cd540998a035de449463f5c6a1a053570fba",
   "redacted_report_sha256": "1eaab36257399a5035908eacf7a1262a4eb6f2962dfe0c02edb34ae880b36acb",
   "artifact_path": "data/noema-005/instrumentation-calibration-run128-2026-11-30.compact.json.gz.b64"
 }
