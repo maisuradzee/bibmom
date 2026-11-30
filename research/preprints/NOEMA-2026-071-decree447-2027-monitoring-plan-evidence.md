@@ -87,3 +87,36 @@ NEA-ის 2026-11-26 განცხადება ამბობს, რო�
 4. განხორციელება შეფასდეს შემდგომი ანგარიშითა და რეალური მონიტორინგის ჩანაწერებით.
 5. მონაცემებზე წვდომა შემოწმდეს რეალური endpoint/ფაილითა და მონაცემთა ლექსიკონით.
 6. Matsne-ის დანართები მიიღოს დამუშავებად ფორმატში, დაითვალოს SHA-256 და მხოლოდ ამის შემდეგ განისაზღვროს პარამეტრები და სიხშირეები.
+
+
+## Run118 — WIS Georgia public-portal access boundary (2026-11-30 12:09 +04)
+
+### FACT
+
+The official [WIS Georgia landing page](https://wis.mepa.gov.ge/Home/Welcome) describes the system as a gateway to data and information on freshwater and marine resources. It identifies the Ministry of Environmental Protection and Agriculture of Georgia as responsible for the contents and records European Environment Agency technical support under the EU-funded SEIS East project.
+
+### REPRODUCED OBSERVATION — reader navigation only
+
+The content reader's click on the landing-page **Freshwater** link resolved back to the Welcome landing page. The underlying freshwater data view, API response and downloadable dataset were not retrieved. This is an observation about the access path available in this run, not a finding that the public portal itself is broken.
+
+### Evidence boundary
+
+The WIS landing page does not establish:
+- submission of the 2027 State Water Resources Monitoring Plan;
+- ministerial approval or public release;
+- availability of a machine-readable monitoring-data endpoint;
+- the licence or reuse conditions for a particular dataset.
+
+Accordingly, all five milestones remain **unverified**. The 2026-12-01 submission deadline is still upcoming as of this snapshot. Absence of a public plan copy is not evidence of non-submission.
+
+### Methodology and limitations
+
+- Source: official WIS Georgia landing page, accessed 2026-11-30 12:09 +04.
+- Navigation check: the reader opened the landing page and followed its Freshwater link; the returned content remained the Welcome landing page.
+- No API endpoint was guessed, no hidden endpoint was probed, and no data were downloaded.
+- No water-quality value, monitoring-station status, sampling frequency or licence is inferred.
+- A portal owner or documented public API/catalogue is needed to verify the underlying dataset route.
+
+### Next step
+
+Use the portal's documented catalogue/API or request the official dataset/export from the responsible authority. Record the exact endpoint/file, access date, licence, data dictionary and SHA-256 before integrating any observations into AquaSignal.
