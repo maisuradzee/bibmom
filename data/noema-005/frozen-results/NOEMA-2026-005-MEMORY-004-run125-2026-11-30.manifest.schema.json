@@ -35,7 +35,9 @@
     "cpu_attribution",
     "openmp_wait_policy",
     "limitations",
-    "privacy"
+    "privacy",
+    "source_commit_sha",
+    "source_paths"
   ],
   "properties": {
     "schema_version": {
@@ -441,6 +443,29 @@
         },
         "secrets": {
           "const": false
+        }
+      }
+    },
+    "source_commit_sha": {
+      "const": "648e268d51d47e0221c7ed5afc17bf29d8a5f63e"
+    },
+    "source_paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counterbalanced_c",
+        "algorithm_c",
+        "python_runner"
+      ],
+      "properties": {
+        "counterbalanced_c": {
+          "const": "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_counterbalanced.c"
+        },
+        "algorithm_c": {
+          "const": "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_benchmark.c"
+        },
+        "python_runner": {
+          "const": "data/noema-005/frozen-sources/run125/run_noema005_memory_bandwidth_counterbalanced.py"
         }
       }
     }
