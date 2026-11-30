@@ -47,7 +47,7 @@ class NoemaHomepageUiTests(unittest.TestCase):
     def test_search_matches_all_words_and_uses_dom_text(self) -> None:
         self.assertIn("query.split(/\\s+/)", self.html)
         self.assertIn("entry.title + ' ' + entry.text", self.html)
-        self.assertIn("link.textContent", self.html)
+        self.assertIn("name.textContent", self.html)
 
 
 if __name__ == "__main__":
