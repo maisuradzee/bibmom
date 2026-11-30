@@ -115,7 +115,7 @@
     "PR #429 is diverged and 675 commits behind the post-status-sync Main snapshot; mergeability is reported unknown by the current PR endpoint. Keep it open and unmerged.",
     "The detailed classic branch-protection endpoint returned 403; do not infer the hidden required-check list. The branch endpoint directly reports protected=false and the repository rulesets list is empty.",
     "PR #499's closed/unmerged flag conflicts with its head appearing as a second parent of Main commit 59ebef; the Run110 PRs were merged using the GitHub PR merge endpoint.",
-    "Successful Quality CI and Pages deployment apply only to the exact Main SHA e0ca76...; they do not certify repository protection, restore safety or research correctness.",
+    "Successful Quality CI and Pages deployment apply only to the exact post-status-sync Main snapshot SHA d70c7ee...; they do not certify repository protection, restore safety or research correctness.",
     "No private backup, production database, signing key, user data or repository protection setting was accessed or mutated."
   ],
   "status_sync_pr": {
