@@ -58,7 +58,7 @@ class PortfolioStreamCatalogueIdentityTests(unittest.TestCase):
 
     def test_portfolio_ids_do_not_collide_with_unrelated_catalogue_records(self):
         self.assertIn("წყლის ხარისხის", self.streams["NOEMA-2026-094"]["problem"])
-        self.assertIn("global WASH", self.streams["NOEMA-2026-095"]["problem"].lower())
+        self.assertIn("drinking-water access", self.streams["NOEMA-2026-095"]["problem"].lower())
 
 
 if __name__ == "__main__":
