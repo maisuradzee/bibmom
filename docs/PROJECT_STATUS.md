@@ -1,3 +1,37 @@
+## Run131 — final status (2026-11-30)
+
+### NOEMA-007 — global roadmap financing and sample boundary
+
+WMO's 2026-10-29 official analysis lists 35 government-validated national EW4All roadmaps across five geographical regions, representing approximately 960 million people (including 339 million children aged 0–14 and 128 million youth aged 18–24). Twenty roadmaps provided clear budget allocations, with approximately USD 1.38 billion identified; 16 hazard types were prioritized. The published list of 35 countries does not include Georgia. This is a boundary of the analysed set, not evidence that Georgia lacks a national roadmap.
+
+Run131 extended the existing WMO roadmap source snapshot with the full named country list and a closed Draft 2020-12 schema. A Decimal reproducer now verifies the 35-country denominator, Georgia's non-inclusion, the 20/35 clear-budget share (57.1429%), the 15 roadmaps outside that subset, and the USD 69 million arithmetic mean across the 20 clear-budget roadmaps. The 15 outside the subset are not treated as zero-budget cases. The mean is not a representative cost benchmark or a Georgian estimate. The WMO 35-roadmap aggregates are not joined to the separate 136-country MHEWS pillar counts or WRP survey denominators.
+
+NOEMA-2026-042 was updated to version 1.1 and remains Preliminary. The underlying roadmap documents and country-level extraction table were not retrieved or independently re-analysed. The UNDRR Appendix C country mapping PDF is linked from the official report page, but its bytes were not obtained; no country-level ISO3 join was attempted.
+
+### INFRA-001 — live governance read-back
+
+Pinned to pre-Run130 Main SHA 6fdd35f78dfc14ea040d916d9b47e5ab204679f8, GitHub branch metadata reports `protected=false`; the repository rulesets collection returns an empty list; the classic branch-protection endpoint returns HTTP 403 for this integration. These are separate observations: the 403 is not evidence of protection. The exact Main comparisons were PR #429 14 ahead / 1,487 behind, #358 6 ahead / 1,708 behind, and #558 31 ahead / 285 behind. PR mergeability was null/unknown at read time, not true. All remain held pending exact-current-Main reconciliation and owner/admin protection plus independent review. No rebase, force-push, restore or protection change was performed. Counts must be refreshed after Run130/Run131 merges.
+
+### Run130 PR #581 — CI regression repair
+
+The first Run130 Quality CI attempt exposed six legacy tests that read mutable current portfolio fields as if they were immutable historical snapshots. Tests were corrected to verify historical Run101/111/113/114/129 audit evidence separately from Run130's current portfolio state. Two remaining assertion mismatches were corrected without changing historical evidence. Corrected-head native x86-64/ARM64 replication and WRP reproduction passed; Quality CI revalidation is pending at this snapshot. Pages are not claimed updated by Run131.
+
+### Portfolio
+
+- AquaSignal / NOEMA-006: official NEA groundwater-report RAR link remains verified, but archive payload, SHA-256 and reuse terms are not retrieved.
+- NOEMA-005: Run130's hosted x86-64/ARM64 exact-accumulator corpus remains the latest result; physical-host and alternate-compiler replication are outstanding.
+- NOEMA-007: Run131 WMO roadmap sample/financing boundary added; Georgian warning-to-action operational data remain unavailable.
+- INFRA-001: owner/admin action remains required for Main protection and independent restore review.
+- NOEMA-009: JMP/GLAAS and compatible Georgian wastewater series remain unavailable.
+
+Five streams remain active. Catalogue: 81 Preliminary / 0 Published. No research is promoted to Published without independent review.
+
+### Safety and next steps
+
+No private backup, signing key, credentials, respondent-level records, personal water data, station coordinates or restricted report payload was added. No new Supabase project was created and no other project's database was used.
+
+Next: retrieve UNDRR Appendix C country rows through an authorised route; obtain approved Georgian roadmap/costed-action and warning-to-action evidence; re-read INFRA-001 comparisons against final Main and obtain owner/admin protection; repeat NOEMA-005 on independently administered physical x86-64/ARM64 hosts and an alternate compiler/runtime.
+
 ## Run130 — final status (2026-11-30)
 
 Research-integrated Main before this status-sync PR: 6fdd35f78dfc14ea040d916d9b47e5ab204679f8.  
