@@ -22,7 +22,7 @@
     "l3_cache_bytes": 503316480,
     "l3_cache_shared_cpu_list": "0-3",
     "l3_cache_instances": 1,
-    "compiler_version": "gcc 15.2.0",
+    "compiler_version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
     "long_double_mant_dig": 64
   },
   "design": {
@@ -62,7 +62,7 @@
       "working_set_to_l3_ratio": 0.05,
       "case_count": 15,
       "measured_runs": 75,
-      "report_sha256": "7026a1d10a1a2a6f4f2c5d0f7b8e9a0c1d2e3f4a5b6c7d8e9f00112233445566",
+      "report_sha256": "7026a1ea1f7c792beeaa661d11358eade4eeca9f15c9614c630bc1579475909c",
       "process_peak_rss_platform_units": 26568,
       "correctness": {
         "serial_naive": "0/5",
@@ -119,7 +119,7 @@
       "working_set_to_l3_ratio": 0.2,
       "case_count": 15,
       "measured_runs": 75,
-      "report_sha256": "d10e3f4a5b6c7d8e9f00112233445566778899aabbccddeeff00112233445566",
+      "report_sha256": "d10e3fe1e00120a61864952b138e5162a56de77c56143458f3b5eeb941858752",
       "process_peak_rss_platform_units": 100392,
       "correctness": {
         "serial_naive": "0/5",
@@ -176,7 +176,7 @@
       "working_set_to_l3_ratio": 0.8,
       "case_count": 15,
       "measured_runs": 75,
-      "report_sha256": "c6af1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab",
+      "report_sha256": "c6af06ca24be18d6e1c4dea6a9c67bb4990b8476dfdd4d347a40e3d3cb40eaaa",
       "process_peak_rss_platform_units": 395320,
       "correctness": {
         "serial_naive": "0/5",
@@ -233,7 +233,7 @@
       "working_set_to_l3_ratio": 1.6,
       "case_count": 15,
       "measured_runs": 75,
-      "report_sha256": "ac1029384756abcdef0123456789abcdef0123456789abcdef0123456789abcd",
+      "report_sha256": "ac1028167cb26c3654dd63ac2d06143e92ba628ae4bdbee7f76a41f8d1a654c5",
       "process_peak_rss_platform_units": 788572,
       "correctness": {
         "serial_naive": "0/5",
