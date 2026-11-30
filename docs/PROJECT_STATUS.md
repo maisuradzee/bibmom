@@ -1,7 +1,7 @@
 ## Run129 — final status (2026-11-30)
 
 Research-integrated Main before this status-sync PR: 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  
-Merged PRs: #575 AquaSignal at fef8393f17c2e62c2580281ffadb75d0843b2d07; #576 NOEMA-005 at 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  
+Merged PRs: PR #575 AquaSignal at fef8393f17c2e62c2580281ffadb75d0843b2d07; PR #576 NOEMA-005 at 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  
 Portfolio/catalogue: 5 active streams; 80 Preliminary / 0 Published. NOEMA-2026-091 is Preliminary, not Published.
 
 ### AquaSignal / NOEMA-006
