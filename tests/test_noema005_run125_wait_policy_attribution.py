@@ -15,6 +15,7 @@ class Noema005Run125AttributionTests(unittest.TestCase):
         self.assertEqual(result["cpu_attribution"]["serial_process_to_thread_cpu_ratio_exceedances"], 36)
         self.assertEqual(result["cpu_attribution"]["process_cpu_to_wall_exceedances"], 8)
         self.assertEqual(result["cpu_attribution"]["worker_cpu_sum_to_wall_exceedances"], 0)
+        self.assertEqual(result["source_snapshot_status"], "verified")
 
 
 if __name__ == "__main__":
