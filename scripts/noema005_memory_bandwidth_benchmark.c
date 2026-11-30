@@ -54,15 +54,15 @@ static double parallel_sum(const double *v,long long n,method_t m,int requested,
     long double *longs=calloc((size_t)requested,sizeof(long double));
     double *worker_cpu=metrics?calloc((size_t)requested,sizeof(double)):NULL;
     int *worker_clock_ok=metrics?calloc((size_t)requested,sizeof(int)):NULL;
-    if(!sums||!corr||!longs||(metrics&&(!worker_cpu||!worker_clock_ok))){fprintf(stderr,"state allocation failed\\n");exit(2);}
+    if(!sums||!corr||!longs||(metrics&&(!worker_cpu||!worker_clock_ok))){fprintf(stderr,"state allocation failed\n");exit(2);}
 #pragma omp parallel num_threads(requested) shared(actual,sums,corr,longs,worker_cpu,worker_clock_ok,metrics)
     {
         int tid=omp_get_thread_num();double s=0.0,c=0.0;long double ls=0.0L;
         double thread_start=0.0,thread_end=0.0;
-        int thread_start_ok=metrics?thread_cpu_now_ns(&thread_start):0;
 #pragma omp single
         *actual=omp_get_num_threads();
-#pragma omp for schedule(static)
+        int thread_start_ok=metrics?thread_cpu_now_ns(&thread_start):0;
+#pragma omp for schedule(static) nowait
         for(long long i=0;i<n;++i){if(m==P_NEUMAIER)add_neumaier(v[i],&s,&c);else if(m==P_LONG)ls+=(long double)v[i];else s+=v[i];}
         int thread_end_ok=metrics?thread_cpu_now_ns(&thread_end):0;
         if(metrics){worker_clock_ok[tid]=thread_start_ok&&thread_end_ok&&thread_end>=thread_start;worker_cpu[tid]=worker_clock_ok[tid]?thread_end-thread_start:0.0;}
@@ -115,7 +115,7 @@ static void print_case(const result_t *r,int first){
 #else
     const char *worker_clock_name="unavailable";
 #endif
-    printf("],\"worker_cpu_clock\":\"%s\",\"worker_cpu_clock_available\":%s,\"worker_cpu_scope\":\"serial reduction loop or per-thread OpenMP loop; excludes team creation and serial merge\",\"worker_cpu_sum_samples_ns\":[",worker_clock_name,worker_clock_all?"true":"false");
+    printf("],\"worker_cpu_clock\":\"%s\",\"worker_cpu_clock_available\":%s,\"worker_cpu_scope\":\"serial reduction loop or per-thread OpenMP loop body; excludes team creation, end barrier and serial merge\",\"worker_cpu_sum_samples_ns\":[",worker_clock_name,worker_clock_all?"true":"false");
     for(int i=0;i<REP;++i){if(i)printf(",");if(worker_clock_all)printf("%.0f",r->worker_cpu_sum[i]);else printf("null");}
     printf("],\"worker_cpu_min_samples_ns\":[");
     for(int i=0;i<REP;++i){if(i)printf(",");if(worker_clock_all)printf("%.0f",r->worker_cpu_min[i]);else printf("null");}
