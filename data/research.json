@@ -6403,7 +6403,7 @@
       "title": "საქართველოს ჯანდაცვის დაწესებულებების WASH სერვისები — 2025 წლის JMP შეფასებები და სოფელ-ქალაქის სხვაობა",
       "date": "2026-11-30",
       "category": "healthcare_facility_wash_georgia",
-      "summary": "The WHO/UNICEF JMP 2026 report publishes Georgia 2025 health-care-facility estimates for five basic WASH services: water 85%, sanitation 23%, hygiene 80%, environmental cleaning 42% and waste management 44%. Rural estimates are 59%, 3%, 50%, 6% and 6%. These are modelled reference-year estimates, not a facility census or patient-outcome dataset. The Georgia country workbook and underlying national source inventory remain uninspected; this study is Preliminary.",
+      "summary": "The WHO/UNICEF JMP 2026 report publishes Georgia 2025 health-care-facility estimates for five basic WASH services: water 85%, sanitation 23%, hygiene 80%, environmental cleaning 42% and waste management 44%. Rural estimates are 59%, 3%, 50%, 6% and 6%. These are modelled reference-year estimates, not a facility census or patient-outcome dataset. The Georgia country workbook and underlying national source inventory remain uninspected; this study is Preliminary. The same report's Table 1 (p.4) states that environmental-cleaning source estimates cover 54 countries representing 40% of the global population. This 40% is source-data population coverage, not the separate 40% global basic-sanitation service estimate.",
       "file": "research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md",
       "status": "preliminary",
       "version": "1.0",
@@ -6414,7 +6414,7 @@
             "World Health Organization",
             "United Nations Children’s Fund"
           ],
-          "citation": "Geneva: WHO/UNICEF, 2026. ISBN 978-92-4-012459-2 (electronic). Licence: CC BY-NC-SA 3.0 IGO.",
+          "citation": "Geneva: WHO/UNICEF, 2026. ISBN 978-92-4-012459-2 (electronic). Licence: CC BY-NC-SA 3.0 IGO. Tables referenced: Table 1 p.4 (global source-data coverage) and Annex 3 pp.65, 75, 83, 89, 97 (Georgia service ladders).",
           "url": "https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3",
           "type": "primary-official-report",
           "publication_date": "2026",
@@ -6491,7 +6491,8 @@
         "Global data coverage differs by service, limiting cross-service comparison.",
         "No Georgian patient outcomes or healthcare-associated infection data were joined to the estimates.",
         "The peer-reviewed intervention evidence remains limited and does not establish a causal Georgia-specific effect.",
-        "The report is CC BY-NC-SA 3.0 IGO; no PDF, image, figure, full table or workbook is copied into this repository."
+        "The report is CC BY-NC-SA 3.0 IGO; no PDF, image, figure, full table or workbook is copied into this repository.",
+        "The UNICEF topic page omits the environmental-cleaning represented-population field; the full JMP 2026 report Table 1 p.4 supplies 54 countries and 40% of global population. This is source-data coverage, not service coverage."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md"
     },
