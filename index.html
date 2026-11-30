@@ -312,6 +312,40 @@
         fileReport.append(stats);
         addText(fileReport, 'p', 'report-hash', 'SHA-256: ' + (report.source_integrity?.sha256 || ''));
         addText(fileReport, 'p', 'report-scope', 'შემოწმების მასშტაბი: სტრუქტურა და ფაილის მთლიანობა. ფაქტების გარე წყაროებთან გადამოწმება: ' + (report.external_fact_verification?.status || 'უცნობია') + '.');
+        const references = report.source_references?.items || [];
+        if (references.length) {
+          addText(fileReport, 'h4', '', 'ფაილში აღმოჩენილი გარე წყაროები');
+          addText(fileReport, 'p', 'report-scope', 'NOEMA-მ აღმოაჩინა ბმულები, მაგრამ ჯერ არ დაუკავშირდა მათ. წყაროს ტიპი და წვდომის საჭიროება მფლობელმა უნდა დაადასტუროს.');
+          const sourceList = document.createElement('div');
+          sourceList.className = 'source-reference-list';
+          references.forEach(reference => {
+            const row = document.createElement('div');
+            row.className = 'source-reference';
+            const link = document.createElement('a');
+            link.href = reference.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = reference.url;
+            const request = document.createElement('button');
+            request.type = 'button';
+            request.className = 'button button-secondary';
+            request.textContent = 'წვდომის მოთხოვნა';
+            request.addEventListener('click', () => {
+              $('noema-permission-url').value = reference.url;
+              const details = document.querySelector('.permission-create');
+              details.open = true;
+              details.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              $('noema-permission-purpose').focus();
+              setMessage(apiMessage, 'მიუთითე წყაროს ტიპი და საჭირო წაკითხვის უფლებები, შემდეგ გაგზავნე მოთხოვნა.', 'pending');
+            });
+            row.append(link, request);
+            sourceList.append(row);
+          });
+          fileReport.append(sourceList);
+          if ((report.source_references?.truncated || 0) > 0) {
+            addText(fileReport, 'p', 'report-scope', 'სია შეზღუდულია. დამატებითი ბმულები: ' + report.source_references.truncated);
+          }
+        }
         const findings = report.findings || [];
         if (findings.length) {
           addText(fileReport, 'h4', '', 'აღმოჩენილი საკითხები');
