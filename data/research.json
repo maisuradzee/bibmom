@@ -7512,6 +7512,101 @@
         "The feasibility schedule, implementation strategy and progression metrics are proposals; they have not yet been co-designed or approved by the competent health authority and frontline facility teams."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-089-georgia-hcf-wash-feasibility-pilot.md"
+    },
+    {
+      "id": "NOEMA-2026-091",
+      "title": "სრული finite-exponent C/Python differential ტესტი exact binary64 accumulator-ისთვის",
+      "date": "2026-11-30",
+      "category": "რიცხვითი სიზუსტე, გამეორებადობა და პარალელური გამოთვლები",
+      "summary": "Run129-ის deterministic corpus-მა მოიცვა ყველა 2,047 finite binary64 exponent field (თითო field-ზე ერთი sign/mantissa pattern), 128 seeded mixed-exponent array და 10 edge fixture. თითო hosted architecture-ზე 1,168 OpenMP partition execution-მა შეადარა Python Fraction reference და native C/OpenMP 40-limb accumulator-ის serial/forward/reverse/balanced merge states; x86-64 და ARM64-ზე exact-state და final binary64 bit mismatch არ დაფიქსირდა. ეს არის hosted correctness reproduction და არა bare-metal replication, exhaustive mantissa coverage ან performance claim.",
+      "file": "research/preprints/NOEMA-2026-091-noema005-full-exponent-c-python-differential-coverage-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "IEEE Std 754-2019 — IEEE Standard for Floating-Point Arithmetic",
+          "authors": [
+            "IEEE Standards Association"
+          ],
+          "citation": "IEEE Std 754-2019, published 2019-07-22; specifies floating-point formats, arithmetic and exception handling.",
+          "url": "https://standards.ieee.org/ieee/754/6210/",
+          "type": "official_primary_standard",
+          "publication_date": "2019-07-22",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). SIAM Journal on Scientific Computing, 14(4), 783–799. DOI: 10.1137/0914050.",
+          "url": "https://epubs.siam.org/doi/abs/10.1137/0914050",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 C/Python differential test source at tested head",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "Tested head d6f4573747bffb418bf5113985650d96496ed6a5; test Git blob SHA-1 d6b4940b5bca28a49a6f1f10f853324f9d75b00c.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/d6f4573747bffb418bf5113985650d96496ed6a5/tests/test_noema005_c_python_differential.py",
+          "type": "reproducible_test_source",
+          "publication_date": "2026-11-30",
+          "publication_note": "Deterministic corpus and exact bitwise differential test; not an exhaustive proof over all binary64 values.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 native C/OpenMP differential harness at tested head",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "C harness Git blob SHA-1 7d9f2e399d1ddd367fd3980b916c619714e44c18.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/d6f4573747bffb418bf5113985650d96496ed6a5/tests/noema005_c_python_differential_harness.c",
+          "type": "reproducible_native_test_harness",
+          "publication_date": "2026-11-30",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "record": "data/noema-005/c-python-all-exponent-differential-run129-2026-11-30.json",
+        "schema": "data/noema-005/c-python-all-exponent-differential-run129-2026-11-30.schema.json",
+        "reproducer": "scripts/reproduce_noema005_run129_differential_coverage.py",
+        "test": "tests/test_noema005_run129_differential_coverage.py",
+        "tested_head_sha": "d6f4573747bffb418bf5113985650d96496ed6a5",
+        "quality_ci_run_id": 46448171667,
+        "native_replication_run_id": 46448171669,
+        "corpus_arrays": 146,
+        "finite_exponent_fields": 2047,
+        "partition_executions_per_architecture": 1168,
+        "requested_workers": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "schedules": [
+          "static",
+          "static_chunk_1"
+        ],
+        "merge_orders": [
+          "forward",
+          "reverse",
+          "balanced"
+        ],
+        "result": "0 exact-state mismatches and 0 final binary64 bit mismatches on hosted x86-64 and ARM64.",
+        "compiler": "GCC 13.3.0",
+        "validation": "Closed JSON Schema, exact source Git blob SHA verification, corpus arithmetic reproduction, Quality CI and native x86-64/ARM64 replication."
+      },
+      "limitations": [
+        "One sign/mantissa pattern per exponent field is not exhaustive over the 52-bit fraction space.",
+        "The 128 mixed-exponent arrays are deterministic synthetic cases, not production scientific workloads.",
+        "GitHub-hosted runners are not independently administered bare-metal hardware.",
+        "Only GCC 13.3.0 was used; no alternate compiler or OpenMP runtime was tested.",
+        "The test does not establish runtime speedup, DRAM bandwidth, cache residency or isolated per-method peak RSS.",
+        "Independent external numerical-method review remains outstanding."
+      ]
     }
   ]
 }
