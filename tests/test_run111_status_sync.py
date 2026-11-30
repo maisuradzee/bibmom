@@ -13,7 +13,8 @@ class Run111StatusSyncTests(unittest.TestCase):
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("## Run111 — 2026-11-30", status)
         self.assertIn("8ab1338b8599eea36db89869377199ac4dd1884c", status)
-        self.assertIn("PR #507", status)
+        self.assertIn("PR #507 merged at `14cade5ca34eb0f0cedf294779c34b4f3aa73016`", status)
+        self.assertIn("26797b64d88f933e54649f031068d97b105a1799", status)
         self.assertIn("NOT VERIFIABLE", status)
         self.assertIn("No record was promoted to Published", status)
 
@@ -23,7 +24,8 @@ class Run111StatusSyncTests(unittest.TestCase):
         self.assertIn("NOEMA-009 local EIA evidence boundary", audit)
         self.assertIn("no physical-host benchmark was executed", audit)
         self.assertIn("NOT VERIFIABLE", audit)
-        self.assertIn("PR #507", audit)
+        self.assertIn("PR #507 merged at exact checked head", audit)
+        self.assertIn("14cade5ca34eb0f0cedf294779c34b4f3aa73016", audit)
 
     def test_catalogue_and_portfolio_remain_five_streams_and_preliminary(self):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
