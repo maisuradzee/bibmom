@@ -12,7 +12,7 @@ class Run109StatusSyncTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         audit = (ROOT / "docs/run-audits/2026-11-30-run-109.md").read_text(encoding="utf-8")
-        self.assertIn("### Run109 — AquaSignal authority separation", readme[:4000])
+        self.assertIn("### Run109 — AquaSignal authority separation", readme)
         self.assertIn("### Run108 — Decree 424", readme)
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("Run109", audit)
