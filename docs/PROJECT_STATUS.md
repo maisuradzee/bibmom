@@ -1,3 +1,33 @@
+## Run116 — 2026-11-30
+
+**Research-integrated Main:** `e8d71d73a3f6277460085822e250e74f8306fb41`.  
+**Merged research PRs:** #535 (NOEMA-009 WASH FIT evidence), #538 (NOEMA-005 counterbalanced-order prototype), #539 (AquaSignal Decree 447 readiness baseline).  
+**Portfolio:** 5 active streams; catalogue 72 Preliminary, 0 Published.
+
+### New research and engineering
+
+- **NOEMA-2026-080:** 2025 WASH FIT systematic review — 31 studies/20 countries; 23 quantitative service outputs, 9 longitudinal output changes, 6 quantitative outcomes, no direct impact measurements and no rigorous control groups. Added a privacy-safe aggregate logic-model schema; no causal or Georgia-specific effect is claimed.
+- **NOEMA-2026-081:** source audit found fixed benchmark case order; added a deterministic 15-case, 5-round counterbalanced schedule prototype (75 measurements per working set). Not yet integrated into the native C runner; no new timing result.
+- **NOEMA-2026-082:** Decree 447 requires NEA to submit the 2027 state water monitoring plan by 1 December 2026. On the 30 November snapshot the deadline is not yet due; submission, approval, publication and implementation remain unverified.
+
+### Portfolio and governance
+
+- AquaSignal: after 1 December, verify the 2027 plan milestones separately.
+- NOEMA-005: integrate the scheduler into native C and run independent physical x86-64/ARM64 replications.
+- NOEMA-007: 112 aggregate service and warning-to-action denominators remain blocked by data access.
+- NOEMA-009: JMP/GLAAS and Georgian wastewater data remain needed; WASH FIT review does not establish health impact.
+- INFRA-001: Main protection remains disabled, rulesets empty; PR #429 is open and mergeable=false. Issue #362 updated with current read-back. PR #87 closed as superseded; uninspected ZIP not imported.
+
+### Verification
+
+- PR #535: 1,751 tests passed, 1 skipped; Quality/native/WRP all passed.
+- PR #538: 1,759 tests passed, 1 skipped; Quality/native/WRP all passed.
+- PR #539: 1,766 tests passed, 1 skipped; Quality/native/WRP all passed.
+- Main after PR #539: Quality 1,766 passed, 1 skipped; WRP passed; Pages build and deploy succeeded (run 46370803560).
+
+No private data, private backups, signing keys, patient-level data or restricted raw records were added. No new Supabase project or other project's database was used.
+
+
 ## Run110 — 2026-11-30
 
 **Main inspected at run start:** 59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3. **Research-integrated Main after PR #502:** e0ca76dec894113f426b6f99ef95f1e70dc9d605. **Post-status-sync Main snapshot after PR #503:** d70c7ee5d2f88b37ff6e16b195a70124ffd1570e.
