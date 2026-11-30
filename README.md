@@ -1,3 +1,16 @@
+## Latest research run — Run107 (2026-11-30; separate PRs in review)
+
+**Main inspected at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. This run adds a new AquaSignal catalogue-access evidence record and repairs missing frozen reports on the separate NOEMA-005 PR branch. It does not claim either branch has merged.
+
+- **AquaSignal / NOEMA-2026-076:** the official [MEPA GIS catalogue page 7](https://portal.mepa.gov.ge/Ge/User/data?Links-page=7) lists NEA122 groundwater observation-point metadata as public/free, but the row records SQL SDE/personal-computer storage and no portal-placement URL. NEA123/124 are separate hydrological/meteo station-location records. No payload, data dictionary, CRS or reuse terms were retrieved. A fail-closed ingestion gate blocks use until all are verified.
+- **NOEMA-005 / PR #497:** the required-file CI failure was traced to four missing sanitised raw reports. Four reports were reconstructed from the two primary and two repeat Actions artifacts; each decompressed SHA-256 matches the frozen summary before the gzip files were committed. Follow-up CI is pending; no pass or merge is claimed.
+- **INFRA-001:** Main remains unprotected and PR #429 remains unmerged/owner blocked. No restore or security certification was performed.
+- **Portfolio:** five active streams; **65 Preliminary / 0 Published** after indexing NOEMA-2026-076. NOEMA-007 and NOEMA-009 remain data-blocked; no new outcomes were invented.
+
+Full audit: [Run107](docs/run-audits/2026-11-30-run-107.md). New research: [NOEMA-2026-076](research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md).
+
+---
+
 ## Latest research run — 2026-11-30
 
 **Run105** advanced NOEMA through three independent research/engineering cycles and a final live governance/deployment read-back.
