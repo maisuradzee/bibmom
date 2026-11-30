@@ -1,3 +1,54 @@
+## Run128 — final status (2026-11-30)
+
+**Research-integrated Main before this status-sync PR:** 26819396fa1fba17f08a6f804241c21d86db88eb.
+**Merged PRs:** #573 INFRA-001 at bec19d9a84e294e225c9f83529b1426d2ff5ee88; #572 NOEMA-005 at 26819396fa1fba17f08a6f804241c21d86db88eb (exact validated head f45ce95f7ac64c725e473858198aa3fcdae72a2a).
+**Portfolio/catalogue:** 5 active streams; 79 Preliminary / 0 Published. NOEMA-2026-090 is a draft and remains outside data/research.json.
+
+### NOEMA-005 — instrumentation perturbation calibration
+
+Run128 compared instrumented and unmodified C/OpenMP Neumaier binaries on one containerized x86-64 environment. The 96 MiB input repeats [2^53, 1, -2^53] 4,194,304 times (12,582,912 binary64 values; exact sum 4,194,304). Four cells were tested: requested workers 2/4 × requested OMP_WAIT_POLICY ACTIVE/PASSIVE; 12 randomized paired measurements per cell (48 pairs total). All 48 pairs were numerically correct and actual OpenMP team sizes matched requests.
+
+| Requested policy | Threads | Wall ratio median (range) | Process-CPU ratio median (range) |
+|---|---:|---:|---:|
+| ACTIVE | 2 | 1.276 (0.718–2.188) | 1.428 (0.825–2.198) |
+| ACTIVE | 4 | 1.010 (0.779–7.427) | 1.201 (0.896–11.938) |
+| PASSIVE | 2 | 1.178 (0.894–2.019) | 1.146 (0.908–1.551) |
+| PASSIVE | 4 | 1.074 (0.469–1.820) | 1.079 (0.710–1.727) |
+
+Back-to-back worker clock-pair calibration medians were approximately 110–170 ns (p95 approximately 121–240 ns). No calibration value was subtracted. The worker interval includes work-sharing/runtime setup, loop work and two clock reads; process/wall windows include instrumentation. OMP_WAIT_POLICY is a hint, not proof of effective runtime state. This is an inconclusive one-container perturbation probe, not physical-host replication or a basis for timing correction, general speedup or DRAM bandwidth.
+
+### INFRA-001 — Main governance and held restore branches
+
+At Main 26819396fa1fba17f08a6f804241c21d86db88eb, branch metadata reports protected=false, protection.enabled=false, required-check enforcement off and zero repository rulesets. The detailed classic protection endpoint returned HTTP 403. Current PR comparisons: #429 14 ahead / 1,428 behind; #358 6 ahead / 1,649 behind (Draft); #558 31 ahead / 226 behind. All are diverged and mergeable=false. PR #558 has one COMMENTED review, not approval. All remain held; no rebase, force-push, restore or merge was attempted.
+
+### AquaSignal / NOEMA-006
+
+The 2027 monitoring-plan deadline under Decree 447 is 2026-12-01. It remains upcoming at the 2026-11-30 snapshot. Submission, approval, public release, implementation and data access remain separate unverified milestones. The corrected Annex DOCX is listed but its payload was not retrieved; no SHA-256 or annex-specific frequency claim is made. The NEA 2021–2025 RAR archive remains metadata-only.
+
+### NOEMA-007
+
+No new permissioned Georgian warning-event, exposure, receipt, comprehension, feasible-action or verified protective-action denominators were obtained. The 112 citizen-initiated emergency-contact service is not mass-warning delivery. No operational effectiveness or causal result is claimed.
+
+### NOEMA-009
+
+No new pinned JMP/GLAAS country-year export, compatible Georgian wastewater series, or Bakuriani–Didi Mitarbi EIA report/portal timestamp was obtained. NOEMA-2026-089 remains a design-only WASH FIT feasibility protocol; no facility sampling frame, field data, clinical outcome or causal effect is claimed.
+
+### CI and deployment
+
+- PR #572 exact head f45ce95f7ac64c725e473858198aa3fcdae72a2a: Quality CI passed 1,948 tests, one optional skip; native x86-64/ARM64 and WRP reproduction passed; site build and publication boundary passed.
+- Final Main Quality CI: run 46443803257 passed 1,948 tests, one optional skip.
+- Final Main WRP reproduction: run 46443803371 passed.
+- GitHub Pages deployment: run 46443803259 succeeded for Main SHA 26819396fa1fba17f08a6f804241c21d86db88eb.
+
+### Limitations and next priorities
+
+1. Obtain NEA's 2027 plan submission receipt and independently verify approval, publication, implementation and access after the 1 December deadline.
+2. Retrieve Decree 447 Annex and NEA RAR through an authorised route; verify bytes, SHA-256 and reuse terms before extracting sampling frequencies.
+3. Repeat NOEMA-005 instrumented/off randomized pairs on independently administered physical x86-64 and ARM64 hosts; record effective affinity/quota and runtime-specific wait behavior. Do not apply a correction factor.
+4. Obtain permissioned aggregate warning receipt/comprehension/action data for NOEMA-007; retain privacy and denominator controls.
+5. Obtain pinned JMP/GLAAS inputs, Georgian wastewater series and authorised facility sampling-frame/ethics determination for NOEMA-009.
+6. Enable Main PR-only protection and required Quality CI with owner-level access; obtain independent review and clean-host restore/anti-rollback evidence before touching PR #429/#358.
+
 ## Run127 — final status (2026-11-30)
 
 **Research merge:** PR #570 merged via GitHub merge operation at `e6e7ad25f74daa86d1e22f842f1e80d177ca32c4`, from exact validated PR head `f14ce5a0ad85497c016b371dc713d9b07c763341`. Catalogue: 79 Preliminary / 0 Published. Portfolio: 5 active streams.

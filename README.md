@@ -1,3 +1,25 @@
+## Run128 — 2026-11-30
+
+**Research-integrated Main before this status-sync PR:** 26819396fa1fba17f08a6f804241c21d86db88eb.
+**Research merges:** PR #573 (INFRA-001 Run128 governance read-back) merged at bec19d9a84e294e225c9f83529b1426d2ff5ee88; PR #572 (NOEMA-005 Run128 instrumentation calibration) merged at 26819396fa1fba17f08a6f804241c21d86db88eb from exact head f45ce95f7ac64c725e473858198aa3fcdae72a2a.
+**Portfolio/catalogue:** 5 active streams; 79 Preliminary / 0 Published. NOEMA-2026-090 remains in research/drafts and is not in the public research catalogue.
+
+**NOEMA-005:** One containerized x86-64 capture compared instrumented/unmodified C/OpenMP Neumaier reductions in 48 randomized pairs (2/4 workers × requested ACTIVE/PASSIVE × 12 pairs/cell) on a 96 MiB cancellation input. All pairs were numerically correct and actual team sizes matched. Timing ratios were highly variable; no correction factor, general speedup or DRAM-bandwidth claim is made. This is not physical-host replication.
+
+**INFRA-001:** Current Main metadata reports protected=false, protection.enabled=false, required-check enforcement off and zero repository rulesets. Detailed classic protection endpoint returned HTTP 403. Current held PR comparisons: #429 14 ahead / 1,428 behind; #358 6 ahead / 1,649 behind (Draft); #558 31 ahead / 226 behind. All are diverged and mergeable=false; #558 has one COMMENTED review, not approval. No rebase, force-push, restore or merge of these held branches.
+
+**AquaSignal:** The 2027 water-monitoring plan submission deadline is 2026-12-01. At the 2026-11-30 snapshot it remains upcoming; no non-submission inference is made. Decree 447 Annex DOCX and the NEA 2021–2025 RAR remain metadata-only; no payload bytes, SHA-256 or annex-specific sampling frequencies are claimed.
+
+**NOEMA-007:** No new permissioned Georgian warning-event, receipt, comprehension or protective-action denominators were obtained. The 112 user-initiated emergency-contact vs authority-to-public mass-warning distinction remains.
+
+**NOEMA-009:** No new pinned JMP/GLAAS exports, compatible Georgian wastewater series or local EIA report/timestamp evidence were obtained. The WASH FIT second-edition protocol remains design-only; no facility field data or causal effect is claimed.
+
+**Validation:** PR #572 exact head: Quality CI passed 1,948 tests with one optional skip; native x86-64 and ARM64 and WRP reproduction passed; site build and publication-boundary checks passed. Final Main Quality CI passed 1,948 tests with one optional skip; WRP reproduction passed; GitHub Pages deploy succeeded for Main SHA 26819396fa1fba17f08a6f804241c21d86db88eb.
+
+- [PR #572 — NOEMA-005 Run128](https://github.com/maisuradzee/bibmom/pull/572)
+- [PR #573 — INFRA-001 Run128 governance audit](https://github.com/maisuradzee/bibmom/pull/573)
+- [Run128 full audit](docs/run-audits/2026-11-30-run-128.md)
+
 ## Run127 — 2026-11-30
 
 **Run127 research merge:** PR #570 merged at `e6e7ad25f74daa86d1e22f842f1e80d177ca32c4`. Main now contains 79 Preliminary records / 0 Published records across 5 active research streams.
