@@ -27,7 +27,7 @@
 ### INFRA-001 — governance read-back
 
 - Main reports protected=false; repository rulesets count is zero. The detailed classic protection endpoint returned HTTP 403, so the exact required-check configuration could not be enumerated.
-- PR #429 remains open and diverged, 14 ahead / 637 behind current Main, 8 changed files; current mergeable state is unknown. Keep it unmerged.
+- PR #429 remains open and diverged, 14 ahead / 651 behind current Main, 8 changed files; current mergeable state is unknown. Keep it unmerged.
 - PR #501 and #502 were merged through the GitHub PR merge endpoint with exact expected head SHAs. PR #499's earlier closed/merged=false state despite its head appearing as a second parent of Main commit 59ebef is recorded as a prior provenance anomaly.
 - No protection setting, private backup, signing key, production database or restore target was accessed or changed.
 
