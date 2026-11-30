@@ -74,3 +74,17 @@ Do not infer nitrate concentrations, potability, sample frequency or legal compl
 ## Publication decision
 
 Preliminary only. The catalogue metadata and software contract are reproducible, but the underlying dataset, licence, schema, independent review and operational utility remain unverified.
+
+
+## Implementation safety review — 2026-11-30
+
+A code review found that the first version treated the presence of an HTTPS string plus caller-supplied metadata booleans as sufficient for `ingestion_eligible`. A URL is a locator, not proof that the issuer is authorised or that the transfer/reuse permission is authentic.
+
+The gate was hardened before merge:
+
+- HTTPS URL shape validation rejects non-HTTPS, missing-host, user-info and control-character references; it does not authenticate the URL.
+- A complete metadata record now returns `authorization_review_required` unless an explicit trusted authorization-verifier callback is supplied.
+- A verifier that rejects or raises an exception fails closed as `authorization_not_verified`.
+- Synthetic tests prove that an arbitrary `https://example.org/...` URL and true metadata flags alone cannot authorise ingestion.
+
+The callback is an explicit integration trust boundary, not an authorization service implemented by this module. No trusted verifier is configured for NEA122–124, so their current classification remains `public_catalog_metadata_only` and ingestion remains blocked. Any future verifier must validate a separately authenticated authorization record, its scope/purpose, payload digest, data dictionary and reuse conditions; it must not trust a caller-created boolean or public URL alone.
