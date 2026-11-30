@@ -22,6 +22,23 @@ class AquaSignalDecree447PlanEvidenceTests(unittest.TestCase):
     def test_snapshot_matches_closed_schema(self):
         jsonschema.validate(self.snapshot, self.schema)
 
+
+    def test_official_groundwater_archive_is_not_ingested_without_bytes_hash_and_reuse_terms(self):
+        archive = self.snapshot["source_access"]["groundwater_report_archive"]
+        self.assertEqual(archive["listed_on"], "2026-11-26")
+        self.assertEqual(archive["retrieval_status"], "not_retrieved")
+        self.assertIsNone(archive["archive_bytes"])
+        self.assertIsNone(archive["sha256"])
+        self.assertEqual(archive["reuse_licence_status"], "not_established")
+        self.assertEqual(archive["ingestion_decision"], "blocked")
+        self.assertEqual(archive["evidence_status"], "FACT")
+
+    def test_archive_gate_rejects_unverified_ingestion_claim(self):
+        candidate = json.loads(json.dumps(self.snapshot))
+        candidate["source_access"]["groundwater_report_archive"]["ingestion_decision"] = "allowed"
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(candidate, self.schema)
+
     def test_deadline_is_upcoming_on_2026_11_30(self):
         result = evaluate_plan_evidence(self.snapshot, "2026-11-30")
         self.assertEqual(result["deadline_state"], "upcoming")
