@@ -142,6 +142,20 @@ class WarningAccessibilityAssessmentTests(unittest.TestCase):
         with self.assertRaisesRegex(WarningAccessibilityValidationError, "synthetic fixture presence context"):
             validate_warning_accessibility_record(record)
 
+    def test_observed_not_assessed_presence_context_is_valid(self):
+        record = copy.deepcopy(self.record)
+        record["record_type"] = "observed_aggregate"
+        record["privacy"]["data_controller_approved"] = True
+        record["privacy"]["privacy_reviewer_approved"] = True
+        record["privacy"]["approval_date_utc"] = "2026-11-30T08:00:00Z"
+        cell = copy.deepcopy(record["cells"][1])
+        cell["presence_context"] = "not_assessed"
+        cell["presence_context_basis"] = "not_assessed"
+        cell["presence_context_source_ref"] = "NOT-PRES-002"
+        record["cells"] = [cell]
+        validate_warning_accessibility_record(record)
+        self.assertEqual(compute_warning_accessibility_metrics(record)["cell_metrics"][0]["presence_context"], "not_assessed")
+
     def test_observed_presence_context_cannot_use_synthetic_source(self):
         record = copy.deepcopy(self.record)
         record["record_type"] = "observed_aggregate"

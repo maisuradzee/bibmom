@@ -486,12 +486,26 @@
         "properties": {
           "cells": {
             "items": {
-              "properties": {
-                "presence_context_basis": {
-                  "const": "synthetic"
+              "if": {
+                "properties": {
+                  "presence_context": {
+                    "not": {
+                      "const": "not_assessed"
+                    }
+                  }
                 },
-                "presence_context_source_ref": {
-                  "pattern": "^SYNTH-"
+                "required": [
+                  "presence_context"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "presence_context_basis": {
+                    "const": "synthetic"
+                  },
+                  "presence_context_source_ref": {
+                    "pattern": "^SYNTH-"
+                  }
                 }
               }
             }
