@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "INFRA-001-RUN129",
+  "snapshot_date": "2026-11-30",
+  "main_sha": "046d2b8a90246a26ddb7accf7d6b61cc400395ef",
+  "main_branch": {
+    "protected": false,
+    "protection_enabled": false,
+    "required_checks_enforcement": "off",
+    "repository_rulesets_count": 0,
+    "classic_protection_endpoint_access": "forbidden_403",
+    "interpretation": "Branch metadata directly reports protected=false and protection.enabled=false. The detailed classic protection endpoint returned 403; inaccessible detail is not inferred."
+  },
+  "pull_requests": [
+    {
+      "number": 429,
+      "title": "INFRA-001: port signed backup restore to current Main",
+      "state": "open",
+      "draft": false,
+      "base_ref": "main",
+      "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+      "ahead_by": 14,
+      "behind_by": 1460,
+      "merge_status": "diverged",
+      "mergeable": false,
+      "commits": 14,
+      "changed_files": 8,
+      "reviews": []
+    },
+    {
+      "number": 358,
+      "title": "INFRA-001: compose signed manifest verification with safe restore",
+      "state": "open",
+      "draft": true,
+      "base_ref": "main",
+      "head_sha": "a06f0088190c903878cb890f2db835ad480d86eb",
+      "merge_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+      "ahead_by": 6,
+      "behind_by": 1681,
+      "merge_status": "diverged",
+      "mergeable": false,
+      "commits": 6,
+      "changed_files": 4,
+      "reviews": []
+    },
+    {
+      "number": 558,
+      "title": "NOEMA-005: add worker-local CPU clocks and visible cgroup capacity diagnostics",
+      "state": "open",
+      "draft": false,
+      "base_ref": "main",
+      "head_sha": "a294c8189e83bd95177dbf9cd8db74a73ea051c1",
+      "merge_base_sha": "d33519eb03f1fd8a27d169709ae1172bfd3b9974",
+      "ahead_by": 31,
+      "behind_by": 258,
+      "merge_status": "diverged",
+      "mergeable": false,
+      "commits": 31,
+      "changed_files": 20,
+      "reviews": [
+        {
+          "state": "COMMENTED",
+          "submitted_at": "2026-11-30T13:47:07Z",
+          "commit_sha": "a294c8189e83bd95177dbf9cd8db74a73ea051c1"
+        }
+      ]
+    }
+  ],
+  "actions_taken": {
+    "rebased": false,
+    "force_pushed": false,
+    "merged_any_held_pr": false,
+    "backup_restore_executed": false,
+    "branch_protection_changed": false
+  },
+  "conclusion": "owner_action_required",
+  "next_step": "An owner/admin should enable Main PR-only branch protection or a repository ruleset, require successful Quality CI, block force-push and branch deletion, then commission an independent review and clean-host restore/anti-rollback test before any held restore branch is refreshed."
+}

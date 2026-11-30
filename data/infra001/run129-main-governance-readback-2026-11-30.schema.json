@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INFRA-001 Run129 current Main governance read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "snapshot_date",
+    "main_sha",
+    "main_branch",
+    "pull_requests",
+    "actions_taken",
+    "conclusion",
+    "next_step"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "const": "INFRA-001-RUN129"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "main_sha": {
+      "const": "046d2b8a90246a26ddb7accf7d6b61cc400395ef",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "main_branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protected",
+        "protection_enabled",
+        "required_checks_enforcement",
+        "repository_rulesets_count",
+        "classic_protection_endpoint_access",
+        "interpretation"
+      ],
+      "properties": {
+        "protected": {
+          "const": false
+        },
+        "protection_enabled": {
+          "const": false
+        },
+        "required_checks_enforcement": {
+          "const": "off"
+        },
+        "repository_rulesets_count": {
+          "const": 0
+        },
+        "classic_protection_endpoint_access": {
+          "const": "forbidden_403"
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "pull_requests": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "title",
+          "state",
+          "draft",
+          "base_ref",
+          "head_sha",
+          "merge_base_sha",
+          "ahead_by",
+          "behind_by",
+          "merge_status",
+          "mergeable",
+          "commits",
+          "changed_files",
+          "reviews"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 10
+          },
+          "state": {
+            "const": "open"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "base_ref": {
+            "const": "main"
+          },
+          "head_sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "merge_base_sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "ahead_by": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "behind_by": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "merge_status": {
+            "const": "diverged"
+          },
+          "mergeable": {
+            "const": false
+          },
+          "commits": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changed_files": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "submitted_at",
+                "commit_sha"
+              ],
+              "properties": {
+                "state": {
+                  "enum": [
+                    "COMMENTED",
+                    "APPROVED",
+                    "CHANGES_REQUESTED"
+                  ]
+                },
+                "submitted_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "commit_sha": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "actions_taken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rebased",
+        "force_pushed",
+        "merged_any_held_pr",
+        "backup_restore_executed",
+        "branch_protection_changed"
+      ],
+      "properties": {
+        "rebased": {
+          "const": false
+        },
+        "force_pushed": {
+          "const": false
+        },
+        "merged_any_held_pr": {
+          "const": false
+        },
+        "backup_restore_executed": {
+          "const": false
+        },
+        "branch_protection_changed": {
+          "const": false
+        }
+      }
+    },
+    "conclusion": {
+      "const": "owner_action_required"
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 100
+    }
+  }
+}

@@ -1,3 +1,21 @@
+## Run129 — 2026-11-30
+
+Research-integrated Main before this status-sync PR: 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  
+Merged PRs: #575 AquaSignal (exact head 18340d9a7e698f5f7dada6f5e8a9d557f6d6bfee); #576 NOEMA-005 (exact head 08bc6ec73fa6b6490942e83482ef79eacc6e8e5, merge commit 046d2b8a90246a26ddb7accf7d6b61cc400395ef).  
+Portfolio/catalogue: 5 active streams; 80 Preliminary / 0 Published. NOEMA-2026-091 is Preliminary; independent review remains outstanding.
+
+AquaSignal: NEA's 2026-11-26 official announcement links a RAR archive for the 2021–2025 groundwater report and nitrate field methodology. The link-follow attempt timed out at the reader layer; no archive bytes, SHA-256, sample data or reuse terms were obtained. See data/noema-006/nea-2021-2025-report-publication-access-2026-11-30.json.
+
+NOEMA-005: Added a deterministic C/Python differential corpus covering all 2,047 finite binary64 exponent fields (one pattern per field), 128 seeded mixed arrays and 10 edge fixtures: 146 arrays, 1,168 partition executions per architecture. Hosted x86-64 and ARM64 jobs observed 1/2/4/8 OpenMP teams under static and cyclic schedules; exact accumulator state and final binary64 bits matched with zero mismatches. This is hosted correctness evidence, not bare-metal or performance evidence. See research/preprints/NOEMA-2026-091-noema005-full-exponent-c-python-differential-coverage-2026-11-30.md.
+
+INFRA-001: Main remains unprotected (protected=false, zero rulesets, required-check enforcement off). PR #429 (14 ahead / 1,460 behind), #358 (6 / 1,681) and #558 (31 / 258) remain diverged and mergeable=false. No rebase, force-push, restore or merge was attempted; owner/admin action is required.
+
+Validation: PR #576 Quality CI passed 1,957 tests with one optional skip; native x86-64/ARM64 and WRP reproduction passed. Final Main Quality CI passed 1,957 tests with one skip; final Main WRP reproduction and Pages build/deploy passed. Pages deployed for Main 046d2b8a90246a26ddb7accf7d6b61cc400395ef; 80 Preliminary pages, 0 Published.
+
+- PR #575 — AquaSignal NEA report access boundary: https://github.com/maisuradzee/bibmom/pull/575
+- PR #576 — NOEMA-005 full-exponent differential coverage: https://github.com/maisuradzee/bibmom/pull/576
+- Run129 full audit: docs/run-audits/2026-11-30-run-129.md
+
 ## Run128 — 2026-11-30
 
 **Research-integrated Main before this status-sync PR:** 26819396fa1fba17f08a6f804241c21d86db88eb.

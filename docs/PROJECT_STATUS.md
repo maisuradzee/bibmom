@@ -1,3 +1,41 @@
+## Run129 — final status (2026-11-30)
+
+Research-integrated Main before this status-sync PR: 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  
+Merged PRs: PR #575 AquaSignal at fef8393f17c2e62c2580281ffadb75d0843b2d07; PR #576 NOEMA-005 at 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  
+Portfolio/catalogue: 5 active streams; 80 Preliminary / 0 Published. NOEMA-2026-091 is Preliminary, not Published.
+
+### AquaSignal / NOEMA-006
+
+NEA's 2026-11-26 official announcement states that its 2021–2025 groundwater report covers quantity/quality characteristics, automatic monitoring, historical-data processing/digitisation and network development, and that a nitrate-pollution/risk field methodology was prepared. The official page links a RAR archive. Link-follow retrieval timed out at the reader layer; no origin HTTP status, payload bytes, SHA-256, internal file inventory, sample measurements or reuse terms are claimed. The 2027 monitoring-plan deadline is 2026-12-01 and remains upcoming at this snapshot.
+
+### NOEMA-005 / NOEMA-2026-091
+
+The differential corpus includes 10 edge fixtures, one deterministic pattern for each of 2,047 finite exponent fields, eight stratified groups, 128 seeded mixed-exponent arrays and 146 arrays total. Each hosted architecture ran 1,168 partition executions across requested 1/2/4/8 workers and static/cyclic schedules. Exact C/Python accumulator states and final binary64 bits matched on hosted x86-64 and ARM64; no mismatches. This does not exhaust all mantissas or establish physical-host, application-level or performance generality.
+
+### INFRA-001
+
+Main branch metadata: protected=false, protection.enabled=false, required-check enforcement off, zero repository rulesets; detailed classic protection endpoint returned 403. Current held PR comparisons: #429 14 ahead / 1,460 behind; #358 6 ahead / 1,681 behind (Draft); #558 31 ahead / 258 behind. All diverged and mergeable=false. PR #558 has one COMMENTED review, not approval. No rebase, force-push, restore or merge was attempted. Owner/admin action is required.
+
+### Other active streams
+
+- NOEMA-007: no new permissioned warning receipt/comprehension/protective-action denominators; warning-to-action effectiveness remains unmeasured.
+- NOEMA-009: no new pinned JMP/GLAAS or compatible Georgian wastewater series; WASH FIT remains design-only pending authority, sampling frame and ethics/data-use decisions.
+
+### CI and deployment
+
+- PR #576 exact head 08bc6ec73fa6b6490942e83482ef79eacc6e8e5: Quality CI run 46449437543 passed 1,957 tests with one optional skip; native x86-64/ARM64 run 46449437540 passed; WRP run 46449437588 passed.
+- Final Main Quality CI run 46449681633 passed 1,957 tests with one optional skip.
+- Final Main WRP reproduction run 46449681638 passed.
+- GitHub Pages run 46449681579: build and deploy jobs succeeded for Main 046d2b8a90246a26ddb7accf7d6b61cc400395ef; site generated 80 Preliminary pages and 0 Published pages.
+
+### Safety and next priorities
+
+No direct Main commit was made. No private backup, credentials, personal water data or restricted report payload was added. No new Supabase project was created and no other project's database was used.
+
+Next: retrieve the NEA archive through an authorised route; after 1 December verify the 2027 plan milestones separately; expand NOEMA-005 mantissa/tie coverage and alternate compiler/physical-host replication; obtain privacy-preserving NOEMA-007 aggregates and pinned NOEMA-009 inputs; have an owner/admin enable Main protection and commission independent restore/anti-rollback review.
+
+---
+
 ## Run128 — final status (2026-11-30)
 
 **Research-integrated Main before this status-sync PR:** 26819396fa1fba17f08a6f804241c21d86db88eb.
