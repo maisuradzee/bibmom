@@ -29,9 +29,10 @@ class Run113StatusSyncTests(unittest.TestCase):
         numeric = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-005")
         warning = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-047")
         eia = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-065")
-        self.assertEqual((numeric["status"], numeric["version"]), ("preliminary", "1.2"))
+        self.assertEqual((numeric["status"], numeric["version"]), ("preliminary", "1.5"))
         self.assertIn("0/20", numeric["summary"])
         self.assertIn("260 MiB", numeric["summary"])
+        self.assertIn("three exact-source/protocol hosted sweeps", numeric["summary"])
         self.assertEqual((warning["status"], warning["version"]), ("preliminary", "1.2"))
         self.assertNotIn("movement_constraint_accessibility", warning["summary"])
         self.assertEqual((eia["status"], eia["version"]), ("preliminary", "1.2"))
@@ -40,8 +41,8 @@ class Run113StatusSyncTests(unittest.TestCase):
     def test_infra_owner_blocker_is_explicit(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
-        self.assertIn("813 behind", infra["status_detail"])
-        self.assertIn("1,609 behind", next(x for x in portfolio["streams"] if x["id"] == "NOEMA-2026-005")["status_detail"])
+        self.assertIn("843 behind", infra["status_detail"])
+        self.assertIn("1,639 behind", next(x for x in portfolio["streams"] if x["id"] == "NOEMA-2026-005")["status_detail"])
         self.assertIn("owner", infra["next_step"].lower())
 
 
