@@ -17,7 +17,7 @@ class NOEMA079JMPPdfCoverageTests(unittest.TestCase):
         cls.portfolio = json.loads(PORTFOLIO.read_text(encoding="utf-8"))
         cls.note = NOTE.read_text(encoding="utf-8")
         cls.record = next(r for r in cls.catalogue["research"] if r["id"] == "NOEMA-2026-079")
-        cls.stream = next(s for s in cls.portfolio["streams"] if s["id"] == "NOEMA-2026-009")
+        cls.stream = next(s for s in cls.portfolio["streams"] if s["id"] == "NOEMA-2026-095")
 
     def test_pdf_source_and_annex_pages_are_cited(self):
         source = next(s for s in self.record["sources"] if "jmp-2026-wash-hcf-launch-version.pdf" in s["url"])
