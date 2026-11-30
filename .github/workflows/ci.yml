@@ -187,6 +187,10 @@ jobs:
           test -f tests/test_noema005_native_range_bound.py
           test -f tests/noema005_c_python_differential_harness.c
           test -f tests/test_noema005_c_python_differential.py
+          test -f data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.json
+          test -f data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.schema.json
+          test -f tests/test_noema005_mantissa_tie_adversarial.py
+          test -f tests/test_noema005_mantissa_tie_protocol_schema.py
           test -f data/noema-006/water-monitoring-plan-milestones-2027-run130-2026-11-30.json
           test -f data/noema-006/water-monitoring-plan-milestones-2027-run130-2026-11-30.schema.json
           test -f scripts/reproduce_noema006_2027_plan_milestones.py
