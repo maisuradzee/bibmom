@@ -1,6 +1,6 @@
 ## Run128 — 2026-11-30
 
-**Final Main:** 26819396fa1fba17f08a6f804241c21d86db88eb.
+**Research-integrated Main before this status-sync PR:** 26819396fa1fba17f08a6f804241c21d86db88eb.
 **Research merges:** PR #573 (INFRA-001 Run128 governance read-back) merged at bec19d9a84e294e225c9f83529b1426d2ff5ee88; PR #572 (NOEMA-005 Run128 instrumentation calibration) merged at 26819396fa1fba17f08a6f804241c21d86db88eb from exact head f45ce95f7ac64c725e473858198aa3fcdae72a2a.
 **Portfolio/catalogue:** 5 active streams; 79 Preliminary / 0 Published. NOEMA-2026-090 remains in research/drafts and is not in the public research catalogue.
 
