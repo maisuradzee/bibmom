@@ -16,9 +16,10 @@ class Run115StatusSyncTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         self.assertTrue(all(x["status"] == "active" for x in portfolio["streams"]))
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 70)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 71)
         self.assertIn("NOEMA-2026-079", {x["id"] for x in catalogue["research"]})
         self.assertIn("NOEMA-2026-080", {x["id"] for x in catalogue["research"]})
+        self.assertIn("NOEMA-2026-081", {x["id"] for x in catalogue["research"]})
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_current_legacy_pr_readbacks_validate_and_fail_closed(self):
