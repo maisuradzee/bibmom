@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run114 current PR87 read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_date",
+    "repository",
+    "main_sha",
+    "pull_request",
+    "decision",
+    "evidence_boundary",
+    "next_actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main_sha": {
+      "const": "49c2aeacd518e6bc1cfc632655bf07e9e7e5b6c1"
+    },
+    "pull_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "url",
+        "title",
+        "state",
+        "merged",
+        "mergeable",
+        "mergeability_status",
+        "head_sha",
+        "base_sha",
+        "commits",
+        "changed_files",
+        "submitted_reviews",
+        "ahead_by",
+        "behind_by",
+        "compare_status"
+      ],
+      "properties": {
+        "number": {
+          "const": 87
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "const": "NOEMA-005: add memory-backed native reduction benchmark"
+        },
+        "state": {
+          "const": "open"
+        },
+        "merged": {
+          "const": false
+        },
+        "mergeable": {
+          "const": null
+        },
+        "mergeability_status": {
+          "const": "not_computed"
+        },
+        "head_sha": {
+          "const": "87b4253bac196714e1637226df427a9afafc9fd3"
+        },
+        "base_sha": {
+          "const": "b97b30de2c4a25127c81f3ca601203104f9421fd"
+        },
+        "commits": {
+          "const": 31
+        },
+        "changed_files": {
+          "const": 22
+        },
+        "submitted_reviews": {
+          "const": 0
+        },
+        "ahead_by": {
+          "const": 25
+        },
+        "behind_by": {
+          "const": 1629
+        },
+        "compare_status": {
+          "const": "diverged"
+        }
+      }
+    },
+    "decision": {
+      "const": "do_not_merge_or_rebase"
+    },
+    "evidence_boundary": {
+      "type": "string",
+      "minLength": 180
+    },
+    "next_actions": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 35
+      }
+    }
+  }
+}
