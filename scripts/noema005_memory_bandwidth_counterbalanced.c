@@ -91,6 +91,18 @@ static void print_case_precise(const result_t *r, int first) {
     for (int i = 0; i < REP; ++i) printf("%s%.9f", i ? "," : "", r->wall[i]);
     printf("],\"process_cpu_samples_ns\":[");
     for (int i = 0; i < REP; ++i) printf("%s%.9f", i ? "," : "", r->cpu[i]);
+    int worker_clock_all=1;for(int i=0;i<REP;++i)if(!r->worker_cpu_available[i])worker_clock_all=0;
+#if defined(CLOCK_THREAD_CPUTIME_ID)
+    const char *worker_clock_name="CLOCK_THREAD_CPUTIME_ID";
+#else
+    const char *worker_clock_name="unavailable";
+#endif
+    printf("],\"worker_cpu_clock\":\"%s\",\"worker_cpu_clock_available\":%s,\"worker_cpu_scope\":\"serial reduction loop or per-thread OpenMP loop; excludes team creation and serial merge\",\"worker_cpu_sum_samples_ns\":[",worker_clock_name,worker_clock_all?"true":"false");
+    for (int i = 0; i < REP; ++i) { if (i) printf(","); if (worker_clock_all) printf("%.9f", r->worker_cpu_sum[i]); else printf("null"); }
+    printf("],\"worker_cpu_min_samples_ns\":[");
+    for (int i = 0; i < REP; ++i) { if (i) printf(","); if (worker_clock_all) printf("%.9f", r->worker_cpu_min[i]); else printf("null"); }
+    printf("],\"worker_cpu_max_samples_ns\":[");
+    for (int i = 0; i < REP; ++i) { if (i) printf(","); if (worker_clock_all) printf("%.9f", r->worker_cpu_max[i]); else printf("null"); }
     printf("]}");
 }
 
@@ -145,7 +157,7 @@ int main(int argc, char **argv) {
     for (int position = CASE_COUNT - 1; position >= 0; --position) {
         int index = base_order[position];
         int actual = 1;
-        double ignored = run_once(values, n, methods[index], requested[index], &actual);
+        double ignored = run_once(values, n, methods[index], requested[index], &actual, NULL);
         (void)ignored;
     }
 
@@ -156,11 +168,16 @@ int main(int argc, char **argv) {
             int actual = 1;
             double cpu_start = now_ns(CLOCK_PROCESS_CPUTIME_ID);
             double wall_start = now_ns(CLOCK_MONOTONIC);
-            double value = run_once(values, n, methods[index], requested[index], &actual);
+            thread_cpu_metrics_t worker_cpu = {0};
+            double value = run_once(values, n, methods[index], requested[index], &actual, &worker_cpu);
             double wall = now_ns(CLOCK_MONOTONIC) - wall_start;
             double cpu = now_ns(CLOCK_PROCESS_CPUTIME_ID) - cpu_start;
 
             result_t *result = &results[index];
+            result->worker_cpu_available[round] = worker_cpu.available;
+            result->worker_cpu_sum[round] = worker_cpu.sum_ns;
+            result->worker_cpu_min[round] = worker_cpu.min_ns;
+            result->worker_cpu_max[round] = worker_cpu.max_ns;
             result->wall[round] = wall;
             result->cpu[round] = cpu;
             result->correct += (value == (double)repeat);
