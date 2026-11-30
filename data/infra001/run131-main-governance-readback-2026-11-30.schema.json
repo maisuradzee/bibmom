@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INFRA-001 Run131 exact Main governance read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_date",
+    "repository",
+    "main_branch",
+    "repository_rulesets",
+    "classic_branch_protection_endpoint",
+    "pull_requests",
+    "decision",
+    "actions_taken",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_date": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main_branch": {
+      "const": {
+        "name": "main",
+        "sha": "b5462c1f844bae25d174ee458503dae2b1479284",
+        "protected": false
+      }
+    },
+    "repository_rulesets": {
+      "const": {
+        "count": 0,
+        "ids": []
+      }
+    },
+    "classic_branch_protection_endpoint": {
+      "const": {
+        "http_status": 403,
+        "interpretation": "The integration could not read this endpoint; HTTP 403 is not evidence that branch protection exists."
+      }
+    },
+    "pull_requests": {
+      "const": [
+        {
+          "number": 429,
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+          "declared_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+          "commits": 14,
+          "changed_files": 8,
+          "compare": {
+            "base_sha": "b5462c1f844bae25d174ee458503dae2b1479284",
+            "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+            "status": "diverged",
+            "ahead_by": 14,
+            "behind_by": 1548
+          },
+          "mergeability": {
+            "mergeable": null,
+            "state": "unknown"
+          },
+          "reviews": {
+            "submitted_count": 0,
+            "approval_count": 0,
+            "states": []
+          }
+        },
+        {
+          "number": 358,
+          "state": "open",
+          "merged": false,
+          "draft": true,
+          "head_sha": "a06f0088190c903878cb890f2db835ad480d86eb",
+          "declared_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+          "commits": 6,
+          "changed_files": 4,
+          "compare": {
+            "base_sha": "b5462c1f844bae25d174ee458503dae2b1479284",
+            "head_sha": "a06f0088190c903878cb890f2db835ad480d86eb",
+            "status": "diverged",
+            "ahead_by": 6,
+            "behind_by": 1769
+          },
+          "mergeability": {
+            "mergeable": null,
+            "state": "unknown"
+          },
+          "reviews": {
+            "submitted_count": 0,
+            "approval_count": 0,
+            "states": []
+          }
+        },
+        {
+          "number": 558,
+          "state": "open",
+          "merged": false,
+          "draft": false,
+          "head_sha": "a294c8189e83bd95177dbf9cd8db74a73ea051c1",
+          "declared_base_sha": "d33519eb03f1fd8a27d169709ae1172bfd3b9974",
+          "commits": 31,
+          "changed_files": 20,
+          "compare": {
+            "base_sha": "b5462c1f844bae25d174ee458503dae2b1479284",
+            "head_sha": "a294c8189e83bd95177dbf9cd8db74a73ea051c1",
+            "status": "diverged",
+            "ahead_by": 31,
+            "behind_by": 346
+          },
+          "mergeability": {
+            "mergeable": null,
+            "state": "unknown"
+          },
+          "reviews": {
+            "submitted_count": 1,
+            "approval_count": 0,
+            "states": [
+              "COMMENTED"
+            ]
+          }
+        }
+      ]
+    },
+    "decision": {
+      "const": "hold_all"
+    },
+    "actions_taken": {
+      "const": [
+        "No rebase, force-push, merge, restore or protection-setting change was performed on PRs #429, #358 or #558."
+      ]
+    },
+    "limitations": {
+      "const": [
+        "Behind counts are relative to the exact Main SHA above and change after any further Main commit.",
+        "mergeable=null and mergeability state unknown are neither approval nor proof of conflict; none of the three PRs was confirmed mergeable=true.",
+        "The classic branch-protection endpoint HTTP 403 is not evidence of protection; branch metadata and the empty rulesets collection are separate observations.",
+        "A COMMENTED review on PR #558 is not an approval.",
+        "This is a frozen read-back, not a security certification or independent restore test."
+      ]
+    }
+  }
+}
