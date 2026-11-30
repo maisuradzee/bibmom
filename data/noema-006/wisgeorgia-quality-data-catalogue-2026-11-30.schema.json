@@ -216,7 +216,7 @@
               "type": "string"
             },
             "scope_reconciliation_status": {
-              "const": "unresolved",
+              "type": "string",
               "enum": [
                 "unresolved",
                 "plausibly_explained_not_verified"
