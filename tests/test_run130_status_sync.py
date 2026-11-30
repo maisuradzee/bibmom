@@ -28,7 +28,7 @@ class Run130StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(active), 5)
         self.assertEqual(
             {item["id"] for item in active},
-            {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-009"},
+            {"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-095"},
         )
 
     def test_catalogue_has_81_preliminary_and_no_published_records(self):
