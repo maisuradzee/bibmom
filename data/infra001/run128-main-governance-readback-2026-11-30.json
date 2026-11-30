@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "audit_id": "NOEMA-INFRA-001-RUN128",
+  "observed_at": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "625274fd0b38765f8aced22ae1a300ae59a27010",
+  "main_branch": {
+    "protected": false,
+    "protection_enabled": false,
+    "required_status_checks_enforcement": "off",
+    "required_status_checks": [],
+    "rulesets_count": 0,
+    "detailed_classic_protection_endpoint_http_status": 403
+  },
+  "pull_requests": [
+    {
+      "number": 429,
+      "title": "INFRA-001: port signed backup restore to current Main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "declared_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+      "mergeable": false,
+      "commits": 14,
+      "changed_files": 8,
+      "submitted_reviews": [],
+      "compare": {
+        "status": "diverged",
+        "ahead_by": 14,
+        "behind_by": 1380,
+        "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231"
+      },
+      "decision": "hold_unmerged",
+      "reason": "Diverged and GitHub reports mergeable=false; no submitted review objects were returned. Do not rebase or merge automatically."
+    },
+    {
+      "number": 358,
+      "title": "INFRA-001: compose signed manifest verification with safe restore",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "a06f0088190c903878cb890f2db835ad480d86eb",
+      "declared_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+      "mergeable": true,
+      "commits": 6,
+      "changed_files": 4,
+      "submitted_reviews": [],
+      "compare": {
+        "status": "diverged",
+        "ahead_by": 6,
+        "behind_by": 1601,
+        "merge_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51"
+      },
+      "decision": "hold_unmerged",
+      "reason": "Although GitHub currently reports mergeable=true, the branch is 1,601 commits behind Main, remains Draft and has no submitted review objects. Do not merge this stale draft."
+    },
+    {
+      "number": 558,
+      "title": "NOEMA-005: add worker-local CPU clocks and visible cgroup capacity diagnostics",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "head_sha": "a294c8189e83bd95177dbf9cd8db74a73ea051c1",
+      "declared_base_sha": "d33519eb03f1fd8a27d169709ae1172bfd3b9974",
+      "mergeable": false,
+      "commits": 31,
+      "changed_files": 20,
+      "submitted_reviews": [
+        {
+          "state": "COMMENTED",
+          "submitted_at": "2026-11-30T13:47:07Z"
+        }
+      ],
+      "compare": {
+        "status": "diverged",
+        "ahead_by": 31,
+        "behind_by": 178,
+        "merge_base_sha": "d33519eb03f1fd8a27d169709ae1172bfd3b9974"
+      },
+      "decision": "hold_unmerged",
+      "reason": "Diverged and GitHub reports mergeable=false. One COMMENTED review is not an approval; keep held pending reconciliation, exact-head CI and independent review."
+    }
+  ],
+  "evidence_status": "FACT",
+  "reproduction_status": "REPRODUCED_RESULT",
+  "decision": "hold_all",
+  "limitations": [
+    "This is a point-in-time GitHub API read-back at Main SHA 625274fd0b38765f8aced22ae1a300ae59a27010; ahead/behind counts and mergeability can change as refs move.",
+    "The detailed classic branch-protection endpoint returned HTTP 403 to the connected integration. Only branch metadata summary and the empty repository-rulesets response are asserted.",
+    "The single COMMENTED review on PR #558 is not an approval or security sign-off; zero review objects on other PRs do not prove that no informal review occurred elsewhere.",
+    "A mergeable=true response for PR #358 does not override its Draft state, 1,601-commit divergence, lack of submitted review and exact-head validation requirements.",
+    "No branch protection setting was changed; no rebase, force-push, merge, backup restore, key operation or production recovery test was performed."
+  ],
+  "sources": [
+    {
+      "title": "GitHub main branch metadata",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/branches/main",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "Reports protected=false, protection.enabled=false and required-check enforcement off at the captured Main SHA."
+    },
+    {
+      "title": "GitHub repository rulesets collection",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/rulesets",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "Returned an empty array at read-back time."
+    },
+    {
+      "title": "GitHub PR #429 comparison against Main",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "At Main 625274fd: 14 ahead / 1,380 behind, diverged."
+    },
+    {
+      "title": "GitHub PR #358 comparison against Main",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...a06f0088190c903878cb890f2db835ad480d86eb",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "At Main 625274fd: 6 ahead / 1,601 behind, diverged; PR is Draft although GitHub mergeable is true."
+    },
+    {
+      "title": "GitHub PR #558 comparison against Main",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/compare/main...a294c8189e83bd95177dbf9cd8db74a73ea051c1",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "At Main 625274fd: 31 ahead / 178 behind, diverged."
+    },
+    {
+      "title": "GitHub PR #558 submitted reviews",
+      "publisher": "GitHub",
+      "publication_date": "undated",
+      "url": "https://api.github.com/repos/maisuradzee/bibmom/pulls/558/reviews",
+      "type": "official_api_response",
+      "accessed_at": "2026-11-30",
+      "note": "One COMMENTED review object was returned; it is not an approval."
+    }
+  ]
+}

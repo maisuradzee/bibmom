@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maisuradzee.github.io/bibmom/schemas/infra001-run128-governance-readback.schema.json",
+  "title": "NOEMA INFRA-001 Run128 live governance read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "observed_at",
+    "repository",
+    "main_sha",
+    "main_branch",
+    "pull_requests",
+    "evidence_status",
+    "reproduction_status",
+    "decision",
+    "limitations",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "audit_id": {
+      "const": "NOEMA-INFRA-001-RUN128"
+    },
+    "observed_at": {
+      "const": "2026-11-30"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "main_branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protected",
+        "protection_enabled",
+        "required_status_checks_enforcement",
+        "required_status_checks",
+        "rulesets_count",
+        "detailed_classic_protection_endpoint_http_status"
+      ],
+      "properties": {
+        "protected": {
+          "const": false
+        },
+        "protection_enabled": {
+          "const": false
+        },
+        "required_status_checks_enforcement": {
+          "const": "off"
+        },
+        "required_status_checks": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "rulesets_count": {
+          "const": 0
+        },
+        "detailed_classic_protection_endpoint_http_status": {
+          "const": 403
+        }
+      }
+    },
+    "pull_requests": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "title",
+          "state",
+          "draft",
+          "merged",
+          "head_sha",
+          "declared_base_sha",
+          "mergeable",
+          "commits",
+          "changed_files",
+          "submitted_reviews",
+          "compare",
+          "decision",
+          "reason"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "enum": [
+              429,
+              358,
+              558
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "const": "open"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "merged": {
+            "const": false
+          },
+          "head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "declared_base_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "mergeable": {
+            "type": "boolean"
+          },
+          "commits": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changed_files": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "submitted_reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "submitted_at"
+              ],
+              "properties": {
+                "state": {
+                  "enum": [
+                    "APPROVED",
+                    "CHANGES_REQUESTED",
+                    "COMMENTED",
+                    "DISMISSED",
+                    "PENDING"
+                  ]
+                },
+                "submitted_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "compare": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "ahead_by",
+              "behind_by",
+              "merge_base_sha"
+            ],
+            "properties": {
+              "status": {
+                "const": "diverged"
+              },
+              "ahead_by": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "behind_by": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "merge_base_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
+          },
+          "decision": {
+            "const": "hold_unmerged"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "evidence_status": {
+      "const": "FACT"
+    },
+    "reproduction_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "decision": {
+      "const": "hold_all"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "publisher",
+          "publication_date",
+          "url",
+          "type",
+          "accessed_at",
+          "note"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "const": "official_api_response"
+          },
+          "accessed_at": {
+            "const": "2026-11-30"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
