@@ -7437,7 +7437,7 @@
             "L. Thabane",
             "G. A. Lancaster"
           ],
-          "citation": "Pilot Feasibility Stud. 2016. DOI: 10.1186/s40814-016-0105-8.",
+          "citation": "Pilot Feasibility Stud. 2016. DOI: 10.1186/s40814-016-0105-8. Scope note: the extension addresses randomised pilot/feasibility trials and does not directly apply to this non-randomised protocol.",
           "url": "https://doi.org/10.1186/s40814-016-0105-8",
           "type": "peer_reviewed_reporting_guideline",
           "publication_date": "2016",
@@ -7452,6 +7452,28 @@
           "url": "https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3",
           "type": "primary_official_report",
           "publication_date": "2026",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Standards for Reporting Implementation Studies (StaRI) Statement",
+          "authors": [
+            "Hilary Pinnock",
+            "Melanie Barwick",
+            "Christopher R. Carpenter",
+            "Sandra Eldridge",
+            "Gonzalo Grandes",
+            "Chris J. Griffiths",
+            "Joanne Rycroft-Malone",
+            "Paul Meissner",
+            "Elizabeth Murray",
+            "Anita Patel",
+            "Aziz Sheikh",
+            "Stephanie J. C. Taylor"
+          ],
+          "citation": "BMJ. 2017;356:i6795. DOI: 10.1136/bmj.i6795.",
+          "url": "https://doi.org/10.1136/bmj.i6795",
+          "type": "peer_reviewed_reporting_guideline",
+          "publication_date": "2017-03-06",
           "accessed_at": "2026-11-30"
         }
       ],
