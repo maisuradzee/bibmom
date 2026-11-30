@@ -54,7 +54,8 @@ class Run117StatusSyncTests(unittest.TestCase):
         run118 = next(item for item in records if item["id"] == "NOEMA-2026-083")
         self.assertEqual(run118["status"], "preliminary")
         self.assertEqual(run118["version"], "1.0")
-        self.assertIn("one hosted", run118["summary"])
+        self.assertIn("GitHub-hosted AWS x86-64", run118["summary"])
+        self.assertIn("300 გაზომვა", run118["summary"])
 
     def test_aquasignal_annex_access_is_fail_closed(self):
         attempt = self.aqua["retrieval_attempt"]
