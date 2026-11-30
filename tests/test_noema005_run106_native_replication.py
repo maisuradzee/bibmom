@@ -32,29 +32,36 @@ class Noema005Run106NativeReplicationTests(unittest.TestCase):
 
     def test_raw_reports_reproduce_frozen_summary(self):
         self.assertTrue(self.reproduced["reproduced"])
-        self.assertEqual(self.reproduced["workflow_run_id"], 46327602977)
+        self.assertEqual(self.reproduced["primary_run"]["run_id"], 46327602977)
+        self.assertEqual(self.reproduced["repeat_run"]["run_id"], 46328581751)
         self.assertEqual(self.reproduced["source_git_blob_sha1"], self.summary["source_code"]["git_blob_sha1"])
+        self.assertTrue(self.reproduced["reproduced"])
 
     def test_exact_and_neumaier_are_correct_on_all_frozen_runs(self):
-        accuracy = self.reproduced["accuracy_by_method"]
+        accuracy = self.reproduced["primary_run"]["accuracy_by_method"]
         for method in ("serial_exact_superaccumulator", "openmp_exact_superaccumulator",
                        "serial_neumaier", "openmp_neumaier_state"):
             self.assertEqual(accuracy[method]["aggregate"]["correct"], accuracy[method]["aggregate"]["total"])
         self.assertEqual(accuracy["serial_exact_superaccumulator"]["aggregate"], {"correct": 20, "total": 20})
         self.assertEqual(accuracy["openmp_exact_superaccumulator"]["aggregate"], {"correct": 80, "total": 80})
+        self.assertEqual(self.reproduced["repeat_run"]["accuracy_by_method"], accuracy)
+        self.assertEqual(self.reproduced["timing_repeatability"]["linux_x86_64"]["max_worker_speedup_ratio_across_runs"], 2.653)
+        self.assertEqual(self.reproduced["timing_repeatability"]["linux_arm64"]["max_worker_speedup_ratio_across_runs"], 1.147)
 
     def test_long_double_result_is_architecture_specific(self):
-        accuracy = self.reproduced["accuracy_by_method"]
+        accuracy = self.reproduced["primary_run"]["accuracy_by_method"]
         self.assertEqual(accuracy["serial_long_double"]["linux_x86_64"], {"correct": 5, "total": 10})
         self.assertEqual(accuracy["serial_long_double"]["linux_arm64"], {"correct": 10, "total": 10})
         self.assertEqual(accuracy["openmp_long_double"]["linux_x86_64"], {"correct": 20, "total": 40})
         self.assertEqual(accuracy["openmp_long_double"]["linux_arm64"], {"correct": 40, "total": 40})
-        runners = self.reproduced["runners"]
+        runners = self.reproduced["primary_run"]["runners"]
         self.assertEqual(runners["linux_x86_64"]["long_double_mant_dig"], 64)
         self.assertEqual(runners["linux_arm64"]["long_double_mant_dig"], 113)
+        self.assertEqual(self.reproduced["repeat_run"]["runners"]["linux_x86_64"]["long_double_mant_dig"], 64)
+        self.assertEqual(self.reproduced["repeat_run"]["runners"]["linux_arm64"]["long_double_mant_dig"], 113)
 
     def test_naive_and_pairwise_do_not_match_this_cancellation_fixture(self):
-        accuracy = self.reproduced["accuracy_by_method"]
+        accuracy = self.reproduced["primary_run"]["accuracy_by_method"]
         for method in ("serial_naive", "serial_pairwise", "openmp_naive_partials", "openmp_pairwise_tree"):
             self.assertEqual(accuracy[method]["aggregate"]["correct"], 0)
 
