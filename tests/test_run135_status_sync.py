@@ -28,7 +28,7 @@ class Run135StatusSyncTests(unittest.TestCase):
 
     def test_catalogue_remains_preliminary_after_run137_identity_additions(self):
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 81)
+        self.assertEqual(len(records), 83)
         self.assertEqual(sum(item["status"] == "preliminary" for item in records), 83)
         self.assertEqual(sum(item["status"] == "published" for item in records), 0)
         self.assertFalse(any(item.get("id") == "NOEMA-2026-135" for item in records))
