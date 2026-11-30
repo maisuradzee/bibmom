@@ -2675,7 +2675,7 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 
 ## Run112 — 2026-11-30: current verified project state
 
-**Research-integrated Main after PR #514:** `a449b60d5822105d3aaa2d9f47764d45e474e195`. Run112 began from Main `9148d7b4b645dba27c0061fe597a52404de40ac8`. This status snapshot records the research changes; a documentation-only PR follows.
+**Research-integrated Main after PR #514:** `5680a3c597352cffe772f45378bdbe39c5853f2e`. Run112 began from Main `9148d7b4b645dba27c0061fe597a52404de40ac8`. This status snapshot records the research changes; a documentation-only PR follows.
 
 ### Portfolio and publication
 - Five active streams: AquaSignal / NOEMA-2026-006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
@@ -2687,7 +2687,7 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 - **NOEMA-007:** NOEMA-2026-047 v1.2 adds source-attributed coarse area-time presence context while preserving separate human-receipt, comprehension and action-feasibility denominators. No person-level mobility/disability/migration status, exact coordinates, device IDs or raw device logs. Four-cell fixture and derived output are synthetic only. UNDRR MHEWS 2026 counts (136 reporting countries; 64 with all four pillars) are country capability counts, not population coverage.
 - **INFRA-001:** Main remains unprotected; PR #429 remains open, unmerged, mergeable=false, 14 commits, 8 files, zero submitted reviews. Issue #362 records current read-back and owner action.
 - **AquaSignal:** 2027 monitoring-plan deadline 2026-12-01 had not elapsed at the 2026-11-30 snapshot. No new public confirmation located in the checked NEA pages; submission, approval, publication and implementation remain separate unverified milestones. NEA122–124 payload access remains blocked.
-- **NOEMA-009:** Bakuriani–Didi Mitarbi hearing listed for 2026-12-29 14:00; written comments through 2027-01-20. Exact portal publication timestamp and EIA report were not obtained, so legal timing and environmental findings are not verified. Global JMP/Georgia wastewater data remain blocked.
+- **NOEMA-009:** the portal confirms 2023 scoping terminated (11 July), 2023 scoping completed (25 October), 2024 EIA terminated (30 September) and 2026 EIA active (19 November); document 2939 is listed on the 2024 termination date, with causality unverified. UWSCG's 2026-07-22 notice reports 43%, 19.3 km water-supply, 17.3 km sewerage and >GEL 50.6m budget; these are progress statements, not as-built evidence, and scope equivalence to the 2026 EIA is not established. The 2026-12-29 hearing and 2027-01-20 comment deadline remain listed. Exact portal publication timestamp and EIA report were not obtained, so Article 12 timing and environmental findings are not verified. Global JMP/GLAAS and Georgia wastewater data remain blocked.
 
 ### NOEMA-007 semantic correction
 - Review identified that `movement_constraint_accessibility` conflated an accessibility need with an area-time presence context. PR #515 corrected the category list and changed the synthetic sign-language/video cell to `not_assessed`; its first Quality CI failed because the parent schema still forced every synthetic cell to use `SYNTH-` provenance.
@@ -2703,5 +2703,5 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 - PR #512: Quality CI 1,667 passed / 1 optional skip; WRP, native x86-64/ARM64 and memory-backed workflow passed.
 - PR #513: Quality CI 1,678 passed / 1 skip; WRP and native x86-64/ARM64 passed.
 - PR #514: Quality CI 1,686 passed / 1 skip; both frozen memory/cache-context reproducers passed; WRP and native x86-64/ARM64 passed.
-- Main `60566077096a4639d152cad65b08ba818a984a81`: Quality CI 1,689 passed / 1 optional skip; WRP and Pages deployment passed. Main `a449b60d5822105d3aaa2d9f47764d45e474e195` was awaiting post-PR #518 Quality CI and Pages verification at this snapshot.
+- Main `60566077096a4639d152cad65b08ba818a984a81`: Quality CI 1,689 passed / 1 optional skip; WRP and Pages deployment passed. Main `5680a3c597352cffe772f45378bdbe39c5853f2e` was awaiting post-PR #519 Quality CI, WRP and Pages verification at this snapshot.
 - Full run record: `docs/run-audits/2026-11-30-run-112.md`.
