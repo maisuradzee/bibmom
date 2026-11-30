@@ -82,6 +82,32 @@ def validate_cpu_capacity_metadata(value:dict[str,Any])->None:
             raise ValueError("visible cgroup capacity cannot be inferred without cpuset or quota metadata")
     elif actual is None or not math.isclose(float(actual),float(expected),rel_tol=0,abs_tol=1e-9):
         raise ValueError("visible cgroup capacity does not reproduce from cpuset and quota bounds")
+
+def validate_privacy_safe_provenance(provenance:dict[str,Any])->None:
+    forbidden={"cgroup_cpuset_cpus","cgroup_cpu_max","shared_cpu_list","cpu_views","cache_id","cache_topology_root","mountinfo","cgroup_path","raw_cgroup_path","process_id","thread_id","pid","tid"}
+    def walk(value:Any)->None:
+        if isinstance(value,dict):
+            for key,child in value.items():
+                if key in forbidden:
+                    raise ValueError(f"privacy-sensitive provenance field must not be serialized: {key}")
+                walk(child)
+        elif isinstance(value,list):
+            for child in value: walk(child)
+    walk(provenance)
+    entries=provenance.get("cache_hierarchy")
+    if entries is not None:
+        if not isinstance(entries,list): raise ValueError("sanitized cache hierarchy must be a list")
+        for entry in entries:
+            if not isinstance(entry,dict) or set(entry)!={"level","type","size","view_count"}:
+                raise ValueError("cache hierarchy must contain only aggregate, identifier-free fields")
+    reported=provenance.get("reported_l3_cache")
+    if isinstance(reported,dict):
+        allowed={"status","level","type","size","view_count","entries"}
+        if not set(reported).issubset(allowed): raise ValueError("reported L3 cache contains unexpected topology fields")
+        for entry in reported.get("entries",[]):
+            if not isinstance(entry,dict) or set(entry)!={"level","type","size","view_count"}:
+                raise ValueError("reported L3 cache entries must be aggregate-only")
+
 def median(values:list[float])->float:
     ordered=sorted(values);mid=len(ordered)//2
     return ordered[mid] if len(ordered)%2 else (ordered[mid-1]+ordered[mid])/2.0
@@ -135,6 +161,7 @@ def validate_report(report:dict[str,Any])->None:
     provenance=report.get("provenance",{})
     if "cpu_capacity" in provenance:
         validate_cpu_capacity_metadata(provenance["cpu_capacity"])
+        validate_privacy_safe_provenance(provenance)
     head=provenance.get("tested_head_sha")
     if not isinstance(head,str) or len(head)!=40 or any(ch not in "0123456789abcdef" for ch in head): raise ValueError("exact tested head SHA provenance missing")
     digest=provenance.get("source_sha256")

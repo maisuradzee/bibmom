@@ -126,3 +126,8 @@ The prototype does not parse cgroup v1, does not capture per-worker affinity mas
 - The same CI run found that the historical local-KVM provenance test hashed the mutable current benchmark source. This PR intentionally instruments that source, so the old Run75 source pin must instead be checked against the immutable Run118 frozen-source copy. The test now targets `data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_benchmark.c`.
 - The fixes are carried on a fresh branch based on current Main `d553c9e0fa367bc7b15f9db2322ce08e81137cee`; exact-head Quality CI and reproduction remain pending.
 - No full new four-size sweep, portable speedup, DRAM-bandwidth result or physical-host replication is claimed by these corrections.
+
+
+## Run121 privacy and scope review
+
+A code-level review found that the first worker-diagnostics port still serialized raw cache topology fields (`shared_cpu_list`, CPU-view names and cache IDs) and a raw cgroup cpuset list in benchmark provenance, despite the protocol's privacy boundary. These fields are now aggregated to cache level/type/size/view-count; raw cgroup CPU lists, raw quota strings and the topology-root field are omitted. The report validator rejects reintroduction of those fields. The serial reduction path measures the calling thread CPU clock around the serial loop; OpenMP paths measure each worker around its own loop body. The protocol scope is aligned with the native report contract. This correction was made before merge; fresh exact-head CI is required.

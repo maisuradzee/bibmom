@@ -12,7 +12,12 @@ SCHEMA = ROOT / "data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11
 
 from scripts.validate_noema005_memory_bandwidth_report import (
     validate_cpu_capacity_metadata,
+    validate_privacy_safe_provenance,
     validate_worker_cpu_metrics,
+)
+from scripts.run_noema005_memory_bandwidth_benchmark import (
+    sanitize_cache_hierarchy,
+    sanitize_l3_cache,
 )
 
 
@@ -77,6 +82,22 @@ class Noema005WorkerCpuDiagnosticsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "match measured repetitions"):
             validate_worker_cpu_metrics(case, 3)
 
+
+
+    def test_cache_topology_is_aggregated_before_serialization(self):
+        raw = [{"level": 3, "type": "Unified", "size": "32M", "cache_id": "0", "shared_cpu_list": "0-3", "cpu_views": [{"cpu": "cpu0", "index": "index3"}, {"cpu": "cpu1", "index": "index3"}]}]
+        sanitized = sanitize_cache_hierarchy(raw)
+        self.assertEqual(sanitized, [{"level": 3, "type": "Unified", "size": "32M", "view_count": 2}])
+        l3 = sanitize_l3_cache({"status": "single_instance", **raw[0]})
+        self.assertEqual(set(l3), {"status", "level", "type", "size", "view_count"})
+        self.assertNotIn("shared_cpu_list", str(sanitized))
+        self.assertNotIn("cpu0", str(sanitized))
+
+    def test_raw_cpu_lists_and_cgroup_metadata_are_rejected_from_report_provenance(self):
+        with self.assertRaisesRegex(ValueError, "cgroup_cpuset_cpus"):
+            validate_privacy_safe_provenance({"cgroup_cpuset_cpus": "0-3"})
+        with self.assertRaisesRegex(ValueError, "shared_cpu_list"):
+            validate_privacy_safe_provenance({"cache_hierarchy": [{"shared_cpu_list": "0-3"}]})
 
     def test_preregistered_diagnostics_protocol_matches_closed_schema(self):
         protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))

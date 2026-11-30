@@ -15,7 +15,7 @@
     "launcher_affinity": "Python runner thread sched_getaffinity count; context only, not assumed to represent every OpenMP worker",
     "cgroup_capacity": "minimum of effective cpuset count and all visible finite cgroup-v2 cpu.max ancestor quota ratios",
     "visibility_limit": "The cgroup mount may be a delegated or namespaced subtree; outer ancestors may be hidden. The value is a visible-mount diagnostic upper bound, not guaranteed host-wide capacity.",
-    "worker_cpu_scope": "Sample each OpenMP worker's thread CPU clock immediately before and after its reduction loop body; exclude team creation, end-barrier wait and serial partial-result merge."
+    "worker_cpu_scope": "serial reduction loop or per-thread OpenMP loop body; excludes team creation, end barrier and serial merge"
   },
   "output_privacy": {
     "include_cpu_ids": false,
@@ -32,7 +32,8 @@
     "The runner records launcher-thread affinity separately from cgroup cpuset and quota; it does not use main-thread affinity as a proxy for all OpenMP workers.",
     "Every visible finite cpu.max ancestor is included in the quota minimum; missing or unreadable files remain unknown rather than zero.",
     "The report discloses that outer cgroup ancestors may be hidden and does not claim a global effective CPU count.",
-    "No CPU IDs, cgroup paths, mountinfo, process IDs or thread IDs are serialized."
+    "No CPU IDs, cgroup paths, mountinfo, process IDs or thread IDs are serialized.",
+    "Serial methods record the calling thread CPU clock around the serial reduction loop; OpenMP methods record each worker around its own loop body."
   ],
   "limitations": [
     "CLOCK_THREAD_CPUTIME_ID measures CPU time consumed by each calling thread; the measured region excludes OpenMP team creation, the end barrier and serial merge.",
@@ -42,7 +43,8 @@
     "A visible cgroup-v2 mount can hide outer quota ancestors through namespaces or delegation.",
     "cpu.max quota ratios are long-run bandwidth limits, not instantaneous CPU availability and do not capture scheduler contention or burst history.",
     "The current hosted smoke and sweep workflows are not independent physical-host replications.",
-    "No hardware performance counters, frequency telemetry or worker CPU-ID traces are collected."
+    "No hardware performance counters, frequency telemetry or worker CPU-ID traces are collected.",
+    "The serial CPU sample covers the serial reduction loop on the calling thread; OpenMP worker samples cover only each worker loop body and exclude team creation, barriers and serial merge."
   ],
   "sources": [
     {
