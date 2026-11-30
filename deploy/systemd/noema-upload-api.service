@@ -1,0 +1,31 @@
+[Unit]
+Description=NOEMA authenticated file-intake API
+After=network-online.target noema.service
+Wants=network-online.target
+Requires=noema.service
+
+[Service]
+Type=simple
+User=noema
+Group=noema
+WorkingDirectory=/opt/noema
+StateDirectory=noema
+StateDirectoryMode=0750
+UMask=0077
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/noema/noema-upload.env
+ExecStart=/opt/noema/.venv/bin/python -m noema_core.upload_api --host 127.0.0.1 --port 8766 --db /var/lib/noema/noema-jobs.sqlite3 --intake-dir /var/lib/noema/intake --max-upload-bytes 52428800
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/noema
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
