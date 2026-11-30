@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import json
 import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -32,47 +33,36 @@ def _close(actual: float, expected: float, *, tolerance: float = 0.00051) -> boo
     return math.isclose(actual, expected, rel_tol=0.0, abs_tol=tolerance)
 
 
-def reproduce() -> dict:
-    summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
-    if not summary["sanitization"]["applied"]:
-        raise ValueError("public report sanitization flag is not set")
-
-    source_bytes = SOURCE_PATH.read_bytes()
-    range_snapshot = json.loads(RANGE_SNAPSHOT_PATH.read_text(encoding="utf-8"))
-    source_binding = verify_source_binding(range_snapshot, SOURCE_PATH)
-    if source_binding["git_blob_sha1"] != summary["source_code"]["git_blob_sha1"]:
-        raise ValueError("native C Git blob SHA-1 differs from frozen Run106 source")
-    if hashlib.sha256(source_bytes).hexdigest() != summary["source_code"]["sha256"]:
-        raise ValueError("native C SHA-256 differs from frozen Run106 source")
-
+def _reproduce_workflow(workflow: dict, runner_summary: dict, accuracy_summary: dict,
+                        timing_summary: dict, configuration: dict, source_sha256: str) -> dict:
     derived_accuracy: dict[str, dict] = {}
     derived_timing: dict[str, list] = {}
     derived_runners: dict[str, dict] = {}
 
-    for artifact in summary["workflow"]["artifacts"]:
+    for artifact in workflow["artifacts"]:
         report = _load_report(artifact)
         arch = artifact["architecture"].replace("-", "_")
         provenance = report["provenance"]
         forbidden = {"captured_at_utc", "compile_command", "run_command", "platform"}
         if forbidden.intersection(provenance):
             raise ValueError(f"{arch} public raw report contains disallowed host/path metadata")
-        if provenance["source_sha256"] != summary["source_code"]["sha256"]:
+        if provenance["source_sha256"] != source_sha256:
             raise ValueError(f"{arch} report was not produced from the pinned C source")
-        if report["repeat_count"] != summary["configuration"]["repeat_count"]:
+        if report["repeat_count"] != configuration["repeat_count"]:
             raise ValueError(f"{arch} repeat_count differs from the frozen configuration")
-        if report["values_per_repeat"] != summary["configuration"]["values_per_repeat"]:
+        if report["values_per_repeat"] != configuration["values_per_repeat"]:
             raise ValueError(f"{arch} values_per_repeat differs from the frozen configuration")
-        if report["cases_expected"] != summary["configuration"]["cases_per_architecture"]:
+        if report["cases_expected"] != configuration["cases_per_architecture"]:
             raise ValueError(f"{arch} cases_expected mismatch")
-        if len(report["cases"]) != summary["configuration"]["cases_per_architecture"]:
+        if len(report["cases"]) != configuration["cases_per_architecture"]:
             raise ValueError(f"{arch} raw case count mismatch")
-        if report["repetitions"] != summary["configuration"]["repetitions"]:
+        if report["repetitions"] != configuration["repetitions"]:
             raise ValueError(f"{arch} repetition count mismatch")
-        if report["warmups"] != summary["configuration"]["warmups"]:
+        if report["warmups"] != configuration["warmups"]:
             raise ValueError(f"{arch} warm-up count mismatch")
-        if report["workers"] != summary["configuration"]["workers"]:
+        if report["workers"] != configuration["workers"]:
             raise ValueError(f"{arch} worker list mismatch")
-        if report["cpu_count"] != summary["configuration"]["reported_cpu_count_per_architecture"]:
+        if report["cpu_count"] != configuration["reported_cpu_count_per_architecture"]:
             raise ValueError(f"{arch} reported CPU count mismatch")
         if not report["exact_accumulator_self_test_passed"]:
             raise ValueError(f"{arch} exact accumulator self-test did not pass")
@@ -138,10 +128,10 @@ def reproduce() -> dict:
             },
         }
 
-    if aggregate_accuracy != summary["accuracy_by_method"]:
-        raise ValueError("derived per-method accuracy differs from frozen summary")
+    if aggregate_accuracy != accuracy_summary:
+        raise ValueError(f"per-method accuracy differs from frozen summary for run {workflow['run_id']}")
     for arch in ("linux_x86_64", "linux_arm64"):
-        expected = summary["exact_openmp_timing"][arch]
+        expected = timing_summary[arch]
         actual = derived_timing[arch]
         if len(actual) != len(expected):
             raise ValueError(f"{arch} exact timing case count mismatch")
@@ -152,16 +142,71 @@ def reproduce() -> dict:
                 tolerance = 0.0051 if key == "median_cpu_wall_ratio" else 0.00051
                 if not _close(got[key], want[key], tolerance=tolerance):
                     raise ValueError(f"{arch} {key} mismatch: {got[key]} != {want[key]}")
-    if derived_runners != summary["runners"]:
-        raise ValueError("sanitized runner metadata differs from frozen summary")
+    if derived_runners != runner_summary:
+        raise ValueError(f"sanitized runner metadata differs from frozen summary for run {workflow['run_id']}")
 
     return {
-        "study_id": summary["study_id"],
-        "workflow_run_id": summary["workflow"]["run_id"],
-        "source_git_blob_sha1": summary["source_code"]["git_blob_sha1"],
+        "run_id": workflow["run_id"],
+        "head_sha": workflow["experiment_head_sha"],
         "accuracy_by_method": aggregate_accuracy,
         "exact_openmp_timing": derived_timing,
         "runners": derived_runners,
+    }
+
+
+def reproduce() -> dict:
+    summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    if not summary["sanitization"]["applied"]:
+        raise ValueError("public report sanitization flag is not set")
+
+    source_bytes = SOURCE_PATH.read_bytes()
+    range_snapshot = json.loads(RANGE_SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    source_binding = verify_source_binding(range_snapshot, SOURCE_PATH)
+    if source_binding["git_blob_sha1"] != summary["source_code"]["git_blob_sha1"]:
+        raise ValueError("native C Git blob SHA-1 differs from frozen Run106 source")
+    if hashlib.sha256(source_bytes).hexdigest() != summary["source_code"]["sha256"]:
+        raise ValueError("native C SHA-256 differs from frozen Run106 source")
+
+    primary = _reproduce_workflow(
+        summary["workflow"], summary["runners"], summary["accuracy_by_method"],
+        summary["exact_openmp_timing"], summary["configuration"], summary["source_code"]["sha256"]
+    )
+    repeat = _reproduce_workflow(
+        summary["repeat_workflow"], summary["repeat_runners"], summary["repeat_accuracy_by_method"],
+        summary["repeat_exact_openmp_timing"], summary["configuration"], summary["source_code"]["sha256"]
+    )
+    if primary["accuracy_by_method"] != repeat["accuracy_by_method"]:
+        raise ValueError("accuracy results differ between the two hosted runs")
+
+    repeatability = {}
+    for arch in ("linux_x86_64", "linux_arm64"):
+        first = {
+            (row["layout"], row["workers"]): row["speedup_vs_matching_serial"]
+            for row in primary["exact_openmp_timing"][arch] if row["workers"] > 1
+        }
+        second = {
+            (row["layout"], row["workers"]): row["speedup_vs_matching_serial"]
+            for row in repeat["exact_openmp_timing"][arch] if row["workers"] > 1
+        }
+        ratios = [max(first[key], second[key]) / min(first[key], second[key]) for key in first]
+        deltas = [abs(first[key] - second[key]) for key in first]
+        repeatability[arch] = {
+            "max_worker_speedup_ratio_across_runs": round(max(ratios), 3),
+            "median_absolute_speedup_delta": round(statistics.median(deltas), 3),
+        }
+        expected = summary["timing_repeatability"][arch]
+        if repeatability[arch] != {
+            "max_worker_speedup_ratio_across_runs": expected["max_worker_speedup_ratio_across_runs"],
+            "median_absolute_speedup_delta": expected["median_absolute_speedup_delta"],
+        }:
+            raise ValueError(f"{arch} timing repeatability differs from frozen summary")
+
+    return {
+        "study_id": summary["study_id"],
+        "source_git_blob_sha1": summary["source_code"]["git_blob_sha1"],
+        "primary_run": primary,
+        "repeat_run": repeat,
+        "timing_repeatability": repeatability,
         "public_report_sanitization_verified": True,
         "reproduced": True,
     }
