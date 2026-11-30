@@ -1,58 +1,541 @@
 {
-  "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "title":"AquaSignal WiseGeorgia public quality-data catalogue access snapshot",
-  "type":"object",
-  "additionalProperties":false,
-  "required":["schema_version","snapshot_id","accessed_at","stream_id","source","visible_coverage","indicator_crosswalk","unresolved_reconciliation","freshness_assessment","legal_context","evidence_boundary","privacy"],
-  "properties":{
-    "schema_version":{"const":1},
-    "snapshot_id":{"const":"AQUASIGNAL-WISGEORGIA-QUALITY-CATALOGUE-2026-11-30"},
-    "accessed_at":{"type":"string","format":"date"},
-    "stream_id":{"const":"NOEMA-2026-006"},
-    "source":{"type":"object","additionalProperties":false,"required":["publisher","page_title","url","access_status","reuse_notice","reuse_permission_status","visible_columns","raw_observations_copied","exact_site_coordinates_copied","downloaded_spreadsheet_copied"],"properties":{
-      "publisher":{"type":"string","minLength":10},"page_title":{"type":"string","minLength":5},"url":{"type":"string","format":"uri"},
-      "access_status":{"const":"html_table_visible"},"reuse_notice":{"const":"ALL RIGHTS RESERVED"},"reuse_permission_status":{"const":"not_verified"},
-      "visible_columns":{"type":"array","minItems":7,"uniqueItems":true,"items":{"type":"string"}},
-      "raw_observations_copied":{"const":false},"exact_site_coordinates_copied":{"const":false},"downloaded_spreadsheet_copied":{"const":false}
-    }},
-    "visible_coverage":{"type":"object","additionalProperties":false,"required":["river_quality_table","groundwater_nitrate_table"],"properties":{
-      "river_quality_table":{"type":"object","additionalProperties":false,"required":["period_start_year","period_end_year","site_count_shown","parameters","aggregation"],"properties":{
-        "period_start_year":{"const":2004},"period_end_year":{"const":2018},"site_count_shown":{"const":32},
-        "parameters":{"const":["Phosphate","Nitrate","Ammonium","BOD5"]},"aggregation":{"type":"string","minLength":30}
-      }},
-      "groundwater_nitrate_table":{"type":"object","additionalProperties":false,"required":["period_start_year","period_end_year","site_count_shown","parameter","unit_as_displayed","aggregation"],"properties":{
-        "period_start_year":{"const":2016},"period_end_year":{"const":2017},"site_count_shown":{"const":34},
-        "parameter":{"const":"Nitrate"},"unit_as_displayed":{"const":"mg{N}/L"},"aggregation":{"type":"string","minLength":20}
-      }}
-    }},
-    "indicator_crosswalk":{"type":"object","additionalProperties":false,"required":["C10","C11","C2","quantity_data_page"],"properties":{
-      "C10":{"type":"object","additionalProperties":false,"required":["url","publication_month","last_updated_month","declared_update_frequency","data_period","page_rivers","page_monitoring_points","sampling_note","scope_reconciliation_status"],"properties":{
-        "url":{"type":"string","format":"uri"},"publication_month":{"const":"2020-06"},"last_updated_month":{"const":"2020-06"},"declared_update_frequency":{"const":"annual"},
-        "data_period":{"const":"2004-2018"},"page_rivers":{"const":17},"page_monitoring_points":{"const":48},"sampling_note":{"type":"string"},"scope_reconciliation_status":{"const":"unresolved"}
-      }},
-      "C11":{"type":"object","additionalProperties":false,"required":["url","publication_month","last_updated_month","declared_update_frequency","surface_water_period","groundwater_period","groundwater_points_listed","groundwater_points_used_in_indicator_analysis","groundwater_sampling_per_year","groundwater_nitrate_basis_status"],"properties":{
-        "url":{"type":"string","format":"uri"},"publication_month":{"const":"2020-06"},"last_updated_month":{"const":"2020-06"},"declared_update_frequency":{"const":"annual"},
-        "surface_water_period":{"const":"2004-2018"},"groundwater_period":{"const":"2016-2017"},"groundwater_points_listed":{"const":45},
-        "groundwater_points_used_in_indicator_analysis":{"const":34},"groundwater_sampling_per_year":{"const":2},"groundwater_nitrate_basis_status":{"const":"unresolved_conflict"}
-      }},
-      "C2":{"type":"object","additionalProperties":false,"required":["url","data_period","source_data_online_statement"],"properties":{"url":{"type":"string","format":"uri"},"data_period":{"const":"1990-2015"},"source_data_online_statement":{"type":"string","minLength":30}}},
-      "quantity_data_page":{"type":"object","additionalProperties":false,"required":["url","visible_content","interpretation"],"properties":{"url":{"type":"string","format":"uri"},"visible_content":{"type":"string","minLength":20},"interpretation":{"type":"string","minLength":30}}}
-    }},
-    "unresolved_reconciliation":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"object","additionalProperties":false,"required":["id","observation","status","safe_interpretation"],"properties":{
-      "id":{"enum":["C10_C11_SITE_DENOMINATOR","C11_GROUNDWATER_NITRATE_BASIS"]},"observation":{"type":"string","minLength":30},
-      "status":{"enum":["unresolved_scope_difference","unresolved_conflict"]},"safe_interpretation":{"type":"string","minLength":40}
-    }}},
-    "freshness_assessment":{"type":"object","additionalProperties":false,"required":["latest_visible_indicator_data_year","latest_visible_groundwater_nitrate_year","indicator_last_updated_month","current_operational_baseline_for_2026","interpretation"],"properties":{
-      "latest_visible_indicator_data_year":{"const":2018},"latest_visible_groundwater_nitrate_year":{"const":2017},"indicator_last_updated_month":{"const":"2020-06"},
-      "current_operational_baseline_for_2026":{"const":false},"interpretation":{"type":"string","minLength":50}
-    }},
-    "legal_context":{"type":"object","additionalProperties":false,"required":["instrument","url","relevant_requirements","2027_plan_submission_status"],"properties":{
-      "instrument":{"const":"Government of Georgia Decree No. 447, 2026-09-15"},"url":{"type":"string","format":"uri"},
-      "relevant_requirements":{"type":"array","minItems":4,"items":{"type":"string","minLength":10}},"2027_plan_submission_status":{"const":"unverified_as_of_2026-11-30"}
-    }},
-    "evidence_boundary":{"type":"array","minItems":5,"items":{"type":"string","minLength":30}},
-    "privacy":{"type":"object","additionalProperties":false,"required":["raw_station_rows_included","precise_site_coordinates_included","personal_data_included","restricted_attachment_bytes_included"],"properties":{
-      "raw_station_rows_included":{"const":false},"precise_site_coordinates_included":{"const":false},"personal_data_included":{"const":false},"restricted_attachment_bytes_included":{"const":false}
-    }}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal WiseGeorgia public quality-data catalogue access snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "accessed_at",
+    "stream_id",
+    "source",
+    "visible_coverage",
+    "indicator_crosswalk",
+    "unresolved_reconciliation",
+    "freshness_assessment",
+    "legal_context",
+    "evidence_boundary",
+    "privacy",
+    "indicator_methodology"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "const": "AQUASIGNAL-WISGEORGIA-QUALITY-CATALOGUE-2026-11-30"
+    },
+    "accessed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "stream_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "page_title",
+        "url",
+        "access_status",
+        "reuse_notice",
+        "reuse_permission_status",
+        "visible_columns",
+        "raw_observations_copied",
+        "exact_site_coordinates_copied",
+        "downloaded_spreadsheet_copied"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 10
+        },
+        "page_title": {
+          "type": "string",
+          "minLength": 5
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "access_status": {
+          "const": "html_table_visible"
+        },
+        "reuse_notice": {
+          "const": "ALL RIGHTS RESERVED"
+        },
+        "reuse_permission_status": {
+          "const": "not_verified"
+        },
+        "visible_columns": {
+          "type": "array",
+          "minItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "raw_observations_copied": {
+          "const": false
+        },
+        "exact_site_coordinates_copied": {
+          "const": false
+        },
+        "downloaded_spreadsheet_copied": {
+          "const": false
+        }
+      }
+    },
+    "visible_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "river_quality_table",
+        "groundwater_nitrate_table"
+      ],
+      "properties": {
+        "river_quality_table": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "period_start_year",
+            "period_end_year",
+            "site_count_shown",
+            "parameters",
+            "aggregation"
+          ],
+          "properties": {
+            "period_start_year": {
+              "const": 2004
+            },
+            "period_end_year": {
+              "const": 2018
+            },
+            "site_count_shown": {
+              "const": 32
+            },
+            "parameters": {
+              "const": [
+                "Phosphate",
+                "Nitrate",
+                "Ammonium",
+                "BOD5"
+              ]
+            },
+            "aggregation": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
+        },
+        "groundwater_nitrate_table": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "period_start_year",
+            "period_end_year",
+            "site_count_shown",
+            "parameter",
+            "unit_as_displayed",
+            "aggregation"
+          ],
+          "properties": {
+            "period_start_year": {
+              "const": 2016
+            },
+            "period_end_year": {
+              "const": 2017
+            },
+            "site_count_shown": {
+              "const": 34
+            },
+            "parameter": {
+              "const": "Nitrate"
+            },
+            "unit_as_displayed": {
+              "const": "mg{N}/L"
+            },
+            "aggregation": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      }
+    },
+    "indicator_crosswalk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "C10",
+        "C11",
+        "C2",
+        "quantity_data_page"
+      ],
+      "properties": {
+        "C10": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "publication_month",
+            "last_updated_month",
+            "declared_update_frequency",
+            "data_period",
+            "page_rivers",
+            "page_monitoring_points",
+            "sampling_note",
+            "scope_reconciliation_status"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "publication_month": {
+              "const": "2020-06"
+            },
+            "last_updated_month": {
+              "const": "2020-06"
+            },
+            "declared_update_frequency": {
+              "const": "annual"
+            },
+            "data_period": {
+              "const": "2004-2018"
+            },
+            "page_rivers": {
+              "const": 17
+            },
+            "page_monitoring_points": {
+              "const": 48
+            },
+            "sampling_note": {
+              "type": "string"
+            },
+            "scope_reconciliation_status": {
+              "const": "unresolved",
+              "enum": [
+                "unresolved",
+                "plausibly_explained_not_verified"
+              ]
+            }
+          }
+        },
+        "C11": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "publication_month",
+            "last_updated_month",
+            "declared_update_frequency",
+            "surface_water_period",
+            "groundwater_period",
+            "groundwater_points_listed",
+            "groundwater_points_used_in_indicator_analysis",
+            "groundwater_sampling_per_year",
+            "groundwater_nitrate_basis_status"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "publication_month": {
+              "const": "2020-06"
+            },
+            "last_updated_month": {
+              "const": "2020-06"
+            },
+            "declared_update_frequency": {
+              "const": "annual"
+            },
+            "surface_water_period": {
+              "const": "2004-2018"
+            },
+            "groundwater_period": {
+              "const": "2016-2017"
+            },
+            "groundwater_points_listed": {
+              "const": 45
+            },
+            "groundwater_points_used_in_indicator_analysis": {
+              "const": 34
+            },
+            "groundwater_sampling_per_year": {
+              "const": 2
+            },
+            "groundwater_nitrate_basis_status": {
+              "const": "unresolved_conflict"
+            }
+          }
+        },
+        "C2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "data_period",
+            "source_data_online_statement"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "data_period": {
+              "const": "1990-2015"
+            },
+            "source_data_online_statement": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
+        },
+        "quantity_data_page": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "visible_content",
+            "interpretation"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "visible_content": {
+              "type": "string",
+              "minLength": 20
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
+        }
+      }
+    },
+    "unresolved_reconciliation": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "observation",
+          "status",
+          "safe_interpretation"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "C10_C11_SITE_DENOMINATOR",
+              "C11_GROUNDWATER_NITRATE_BASIS"
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 30
+          },
+          "status": {
+            "enum": [
+              "unresolved_scope_difference",
+              "plausibly_explained_not_verified",
+              "unresolved_conflict"
+            ]
+          },
+          "safe_interpretation": {
+            "type": "string",
+            "minLength": 40
+          }
+        }
+      }
+    },
+    "freshness_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "latest_visible_indicator_data_year",
+        "latest_visible_groundwater_nitrate_year",
+        "indicator_last_updated_month",
+        "current_operational_baseline_for_2026",
+        "interpretation"
+      ],
+      "properties": {
+        "latest_visible_indicator_data_year": {
+          "const": 2018
+        },
+        "latest_visible_groundwater_nitrate_year": {
+          "const": 2017
+        },
+        "indicator_last_updated_month": {
+          "const": "2020-06"
+        },
+        "current_operational_baseline_for_2026": {
+          "const": false
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 50
+        }
+      }
+    },
+    "legal_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument",
+        "url",
+        "relevant_requirements",
+        "2027_plan_submission_status"
+      ],
+      "properties": {
+        "instrument": {
+          "const": "Government of Georgia Decree No. 447, 2026-09-15"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "relevant_requirements": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "2027_plan_submission_status": {
+          "const": "unverified_as_of_2026-11-30"
+        }
+      }
+    },
+    "evidence_boundary": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_station_rows_included",
+        "precise_site_coordinates_included",
+        "personal_data_included",
+        "restricted_attachment_bytes_included"
+      ],
+      "properties": {
+        "raw_station_rows_included": {
+          "const": false
+        },
+        "precise_site_coordinates_included": {
+          "const": false
+        },
+        "personal_data_included": {
+          "const": false
+        },
+        "restricted_attachment_bytes_included": {
+          "const": false
+        }
+      }
+    },
+    "indicator_methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "C10",
+        "C11"
+      ],
+      "properties": {
+        "C10": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "annual_station_series",
+            "aggregate_series_filter",
+            "gap_fill_method",
+            "monitoring_point_count_increased_over_time"
+          ],
+          "properties": {
+            "annual_station_series": {
+              "type": "string",
+              "minLength": 30
+            },
+            "aggregate_series_filter": {
+              "type": "string",
+              "minLength": 30
+            },
+            "gap_fill_method": {
+              "type": "string",
+              "minLength": 30
+            },
+            "monitoring_point_count_increased_over_time": {
+              "const": true
+            }
+          }
+        },
+        "C11": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "annual_station_series",
+            "aggregate_series_filter",
+            "gap_fill_method",
+            "river_points_described",
+            "lake_points_described",
+            "groundwater_points_current",
+            "groundwater_points_used_in_indicator_analysis",
+            "groundwater_sampling_per_year",
+            "groundwater_analysis_period",
+            "groundwater_monitoring_resumed_year"
+          ],
+          "properties": {
+            "annual_station_series": {
+              "type": "string",
+              "minLength": 30
+            },
+            "aggregate_series_filter": {
+              "type": "string",
+              "minLength": 30
+            },
+            "gap_fill_method": {
+              "type": "string",
+              "minLength": 30
+            },
+            "river_points_described": {
+              "const": 48
+            },
+            "lake_points_described": {
+              "const": 2
+            },
+            "groundwater_points_current": {
+              "const": 45
+            },
+            "groundwater_points_used_in_indicator_analysis": {
+              "const": 34
+            },
+            "groundwater_sampling_per_year": {
+              "const": 2
+            },
+            "groundwater_analysis_period": {
+              "const": "2016-2017"
+            },
+            "groundwater_monitoring_resumed_year": {
+              "const": 2013
+            }
+          }
+        }
+      }
+    }
   }
 }
