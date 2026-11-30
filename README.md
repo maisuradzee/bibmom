@@ -2758,3 +2758,13 @@ Full audit: [Run113](run-audits/2026-11-30-run-113.md).
 Five active streams remain. Catalogue: 68 Preliminary / 0 Published. No Published promotion. No physical-host or ARM64 experiment, memory-controller counters, private restore, live NEA telemetry, Georgian warning-event outcome data or EIA report review is claimed.
 
 Full audit: `docs/run-audits/2026-11-30-run-114.md`.
+
+
+## Run114 post-merge INFRA-001 read-back — 2026-11-30
+
+PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh read-only comparison was then performed against that exact Main SHA.
+
+- PR #429: 14 ahead / 951 behind, 14 commits, 8 files, 0 submitted reviews, diverged. GitHub returned `mergeable=null` / `mergeable_state=unknown`; mergeability was not computed. Snapshot: `data/infra001/pr429-readback-post-merge-main-2026-11-30.json`.
+- PR #87: 25 ahead / 1,747 behind, 31 commits, 22 files, 0 submitted reviews, diverged. GitHub returned `mergeable=null` / `mergeable_state=unknown`; mergeability was not computed. Snapshot: `data/noema005/pr87-readback-post-merge-main-2026-11-30.json`.
+- Main metadata still reports `protected=false`, zero repository rulesets; classic branch-protection endpoint returns HTTP 403 to this integration.
+- These are Git metadata snapshots only. Neither PR is merged or rebased. PR #429 still needs owner-controlled Main protection, independent restore/security review and clean-host restore/anti-rollback evidence. PR #87 remains a legacy divergent branch and must not be merged or rebased as-is.
