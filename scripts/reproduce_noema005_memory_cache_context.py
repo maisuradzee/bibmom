@@ -49,7 +49,10 @@ def build_summary(report: dict[str, Any], raw: bytes) -> dict[str, Any]:
         raise ValueError("source SHA-256 mismatch")
     if report.get("experiment_id") != "NOEMA-2026-005-MEMORY-001":
         raise ValueError("unexpected experiment ID")
-    from scripts.validate_noema005_memory_bandwidth_report import validate_report
+    try:
+        from scripts.validate_noema005_memory_bandwidth_report import validate_report
+    except ModuleNotFoundError:
+        from validate_noema005_memory_bandwidth_report import validate_report
     validate_report(report)
 
     l3_text = provenance.get("l3_cache_size")
