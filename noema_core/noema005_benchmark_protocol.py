@@ -1,6 +1,7 @@
 """Validate source-aligned NOEMA-005 physical-host benchmark preregistration."""
 from __future__ import annotations
 
+import hashlib
 import re
 from typing import Any
 
@@ -127,11 +128,14 @@ def validate_physical_host_protocol(record: dict[str, Any]) -> dict[str, Any]:
     }
     if source != expected_source:
         raise BenchmarkProtocolError("source contract does not match the pinned C implementation")
-    if record["deferred_workloads"] != [{
-        "id": "resident_array",
-        "implementation_status": "not_implemented_in_pinned_source",
-        "reason": record["deferred_workloads"][0]["reason"],
-    }] or len(record["deferred_workloads"][0]["reason"]) < 80:
+    deferred = record["deferred_workloads"]
+    if not isinstance(deferred, list) or len(deferred) != 1:
+        raise BenchmarkProtocolError("resident-array workload must remain explicitly deferred")
+    deferred_item = _closed(deferred[0], {"id", "implementation_status", "reason"}, "deferred_workloads[0]")
+    if (deferred_item["id"] != "resident_array"
+        or deferred_item["implementation_status"] != "not_implemented_in_pinned_source"
+        or not isinstance(deferred_item["reason"], str)
+        or len(deferred_item["reason"]) < 80):
         raise BenchmarkProtocolError("resident-array workload must remain explicitly deferred")
 
     hardware = _closed(record["hardware_requirements"], _HARDWARE, "hardware_requirements")
@@ -213,7 +217,7 @@ def verify_native_source_contract(source_text: str, record: dict[str, Any]) -> d
         raise BenchmarkProtocolError("native benchmark no longer generates values through value_at()")
     if "resident_array" in source_text:
         raise BenchmarkProtocolError("resident_array cannot be deferred if it appears in the pinned source without protocol review")
-    if 'printf("],\\"process_peak_rss' not in source_text and "process_peak_rss" not in source_text:
+    if "process_peak_rss" not in source_text:
         raise BenchmarkProtocolError("process-level peak RSS output is missing")
     return {
         "values_per_repeat": int(match.group(1)),
@@ -222,3 +226,21 @@ def verify_native_source_contract(source_text: str, record: dict[str, Any]) -> d
         "resident_array_workload_implemented": False,
         "memory_bandwidth_claim_permitted": False,
     }
+
+
+
+def verify_native_source_binding(source_bytes: bytes, record: dict[str, Any]) -> dict[str, Any]:
+    """Verify the exact Git blob and SHA-256 before checking C workload semantics."""
+    header = f"blob {len(source_bytes)}\\0".encode("ascii")
+    actual_blob_sha = hashlib.sha1(header + source_bytes).hexdigest()
+    actual_sha256 = hashlib.sha256(source_bytes).hexdigest()
+    if actual_blob_sha != record["baseline_source_blob_sha"]:
+        raise BenchmarkProtocolError("native C source Git blob SHA does not match preregistration")
+    if actual_sha256 != record["baseline_source_sha256"]:
+        raise BenchmarkProtocolError("native C source SHA-256 does not match preregistration")
+    try:
+        source_text = source_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise BenchmarkProtocolError("native C source is not valid UTF-8") from exc
+    contract = verify_native_source_contract(source_text, record)
+    return {"git_blob_sha1": actual_blob_sha, "sha256": actual_sha256, **contract}
