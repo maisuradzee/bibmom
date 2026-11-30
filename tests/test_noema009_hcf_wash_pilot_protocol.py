@@ -53,6 +53,10 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
         self.assertIn("as zero", self.protocol["analysis"]["missingness"])
         self.assertIn("not-observed", self.protocol["analysis"]["missingness"])
 
+    def test_pilot_cluster_sample_size_source_metadata_is_correct(self):
+        source = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-023-01384-1")
+        self.assertEqual(source["authors"], ["Hemming K", "Taljaard M", "Gkini E", "Bishop J"])
+
     def test_randomized_effectiveness_design_is_deferred(self):
         self.assertEqual(self.protocol["design"]["randomization"], "none_in_feasibility_phase")
         self.assertIn("intracluster correlation", self.protocol["analysis"]["future_effectiveness_design"])
