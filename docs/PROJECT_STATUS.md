@@ -2664,7 +2664,7 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 - **AquaSignal / NOEMA-2026-006:** the 2027 monitoring-plan deadline is 2026-12-01 and had not elapsed at this snapshot. Submission, approval, publication and implementation remain separate evidence milestones. NEA groundwater RAR payload and reuse terms remain unverified.
 - **NOEMA-2026-007:** 112 SMS/video contact is kept separate from authority-to-population mass warning; no new service telemetry or user-outcome data were obtained in this run.
 - **NOEMA-2026-009:** global WASH/JMP remains separate from local EIA case NOEMA-2026-065; the JMP raw country-year exports and compatible Georgian wastewater series remain blockers.
-- **NOEMA-INFRA-001:** owner-side Main PR-only protection and independent restore review remain blocked. The integration did not alter repository protection settings. PR #429 was not merged or rebased.
+- **NOEMA-INFRA-001:** current PR #429 read-back: open, mergeable=false, 14 commits, 8 changed files and zero submitted reviews; the connector did not return ahead/behind counts. Do not rebase or merge as-is. Main protection remains an owner-side blocker; no repository protection settings were changed.
 
 ### Verification and publication boundary
 
