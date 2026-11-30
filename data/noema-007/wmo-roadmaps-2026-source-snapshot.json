@@ -8,7 +8,18 @@
     "publication_date": "2026-10-29",
     "figure_source_date": "2026-08-13",
     "url": "https://public.wmo.int/media/update/from-global-ambition-national-action-take-aways-from-35-ew4all-roadmaps",
-    "accessed_at": "2026-11-30"
+    "accessed_at": "2026-11-30",
+    "country_list_verification": {
+      "status": "exact_match",
+      "locator": "Footnote 2 — country list in the official WMO article",
+      "method": "Unicode NFKC, casefold and non-alphanumeric separator normalization followed by exact set comparison",
+      "verified_at": "2026-11-30",
+      "source_country_count": 35,
+      "snapshot_country_count": 35,
+      "matched_count": 35,
+      "missing": [],
+      "extra": []
+    }
   },
   "reported_aggregates": {
     "government_validated_roadmaps_analyzed": 35,
