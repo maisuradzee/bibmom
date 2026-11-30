@@ -138,7 +138,7 @@ The raw report is preserved at `data/noema-005/raw/memory-working-set-counterbal
 
 - Exact-head MEMORY-004 four-size sweep: **Passed**.
 - x86-64 and ARM64 native counterbalanced smoke tests: **Passed**; these are smoke tests, not independent full sweeps.
-- Quality CI and frozen-result reproduction: pending the result-freeze PR.
+- Frozen-result reproduction is integrated into Quality CI by PR #551; exact-head CI is pending. This preprint remains Preliminary.
 - Independent physical-host replication: not performed.
 - External scientific workload validation: not performed.
 - Publication status: Preliminary; not independently reviewed or published.
