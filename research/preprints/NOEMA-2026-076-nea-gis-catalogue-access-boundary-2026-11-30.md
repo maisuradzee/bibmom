@@ -88,3 +88,16 @@ The gate was hardened before merge:
 - Synthetic tests prove that an arbitrary `https://example.org/...` URL and true metadata flags alone cannot authorise ingestion.
 
 The callback is an explicit integration trust boundary, not an authorization service implemented by this module. No trusted verifier is configured for NEA122–124, so their current classification remains `public_catalog_metadata_only` and ingestion remains blocked. Any future verifier must validate a separately authenticated authorization record, its scope/purpose, payload digest, data dictionary and reuse conditions; it must not trust a caller-created boolean or public URL alone.
+
+
+## Run108 — official monitoring-network context
+
+A separate source snapshot now records three NEA statements without merging their denominators:
+
+- **FACT, 2021-03-17:** NEA reported seven automatic groundwater stations on wells in the Alazani artesian basin, across Gurjaani, Sighnaghi, Kvareli and Lagodekhi, with automatic submission of measurements to the Agency.
+- **FACT, 2025-09-18:** NEA reported 72 groundwater monitoring water-points, separately from 238 surface-water monitoring locations and 12 Black Sea monitoring locations.
+- **FACT, 2026-06-09:** NEA described field training at automatic groundwater stations in Tianeti Municipality, including equipment use and data registration/documentation.
+
+**INFERENCE:** these official statements support the existence of an operating groundwater-monitoring programme, but they do not establish that NEA122 is the same station set, that the 2021 seven stations are included in the 2025 72 water-points, or that a public telemetry/API feed is available. The figures are not a 7-to-72 growth trend. The GIS catalogue's missing portal-placement URL remains an access-metadata gap, not evidence that the monitoring network is absent.
+
+Frozen context snapshot: data/noema-006/nea-groundwater-network-context-2026-11-30.json. The schema and tests preserve source-reported units, dates and matrix boundaries.
