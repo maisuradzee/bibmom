@@ -55,6 +55,8 @@ jobs:
           test -f noema_core/noema005_native_range_bound.py
           test -f scripts/reproduce_noema005_native_range_bound.py
           test -f tests/test_noema005_native_range_bound.py
+          test -f tests/noema005_c_python_differential_harness.c
+          test -f tests/test_noema005_c_python_differential.py
           test -f data/noema-005/run106-native-summary-2026-11-30.json
           test -f data/noema-005/run106-native-summary-2026-11-30.schema.json
           test -f data/noema-005/run106-native-linux-x86_64.json.gz
@@ -685,6 +687,8 @@ jobs:
         run: python scripts/reproduce_noema005_run97.py
       - name: Validate NOEMA-005 Run97 Kahan-state schemas and exactness results
         run: python -m unittest discover -s tests -p 'test_noema005_run97_kahan_state.py' -v
+      - name: Validate NOEMA-005 C/Python exact accumulator and partition merge trees
+        run: python -m unittest discover -s tests -p 'test_noema005_c_python_differential.py' -v
       - name: Reproduce NOEMA-007 MHEWS 2026 reporting-gap snapshot
         run: python -m unittest discover -s tests -p 'test_noema007_mhews_snapshot.py' -v
       - name: Reproduce NOEMA-005 sharded reduction simulation and compare frozen results
