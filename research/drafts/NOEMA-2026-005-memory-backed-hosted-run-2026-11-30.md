@@ -1,15 +1,15 @@
 # NOEMA-2026-005 — Run112 hosted memory-backed OpenMP reports (two-run reconciliation)
 
 - **ID:** NOEMA-2026-005
-- **Date:** 2026-11-30
-- **Status:** Preliminary — not independently peer reviewed
+- **თარიღი:** 2026-11-30
+- **სტატუსი:** Preliminary — not independently peer reviewed
 - **Scope:** numerical analysis · floating-point summation · OpenMP · cache context · reproducibility
 
-## Research question
+## საკვლევი კითხვა
 
 What do two GitHub-hosted x86-64 executions show when serial and OpenMP naive, long-double and Neumaier reductions process the same 96 MiB binary64 cancellation fixture, and do runner cache metadata justify a DRAM-bandwidth interpretation?
 
-## Method
+## მეთოდი ან ექსპერიმენტის გეგმა
 
 Both reports use the same pinned C source SHA-256 `dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac`, a 64-byte-aligned 96 MiB array, 12,582,912 binary64 values and 4,194,304 repetitions of the adversarial `[2^53, 1, -2^53]` triplet. Each report has 15 cases: three serial baselines plus three OpenMP methods at 1, 2, 4 and 8 workers. Each case has one warm-up and five measured repetitions.
 
@@ -66,7 +66,7 @@ The second-run cache-context reproducer initially retained a hard-coded 480 MiB 
 - Eight workers exceed the four-CPU effective cpuset.
 - Long-double precision is ABI/compiler dependent.
 
-## Sources and artifacts
+## წყაროები
 
 - Run A report: `data/noema-005/run112-memory-report-2026-11-30.json`.
 - Run B report: `data/noema-005/run112-memory-report-2026-11-30-b.json`.
@@ -75,9 +75,18 @@ The second-run cache-context reproducer initially retained a hard-coded 480 MiB 
 - Reproducer: `scripts/reproduce_noema005_memory_cache_context_run512.py`.
 - Literature: Higham (1993), https://doi.org/10.1137/0914050; Demmel & Hida (2003), https://doi.org/10.1137/S1064827502407627; Collange et al. (2015), https://doi.org/10.1016/j.parco.2015.09.001.
 
-## Next steps
+## შემდეგი ნაბიჯები
 
 1. Add per-method process isolation and a working-set sweep below, near and above LLC size.
 2. Record per-method RSS and runtime separately.
 3. Execute the preregistered benchmark on independent physical x86-64 and ARM64 hosts.
 4. Make a DRAM-bandwidth claim only with direct memory-controller or equivalent hardware evidence.
+
+
+## შემოწმების სტატუსი
+
+- Run A და Run B raw JSON report-ები და cache-context JSON-ები შენახულია.
+- PR #514-ზე Quality CI, native x86-64/ARM64 და WRP reproduction წარმატებით შესრულდა.
+- Frozen-result reproduction შემოწმებულია.
+- დამოუკიდებელი ფიზიკური x86-64/ARM64 გამეორება ჯერ არ ჩატარებულა.
+- კვლევა რჩება Preliminary; დამოუკიდებელი რეცენზია არ ჩატარებულა.
