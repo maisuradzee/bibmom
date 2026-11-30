@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-073",
+  "run_id": "NOEMA-005-RUN134",
+  "algorithm": "binary64-bitfield-to-2^-1074-integer-lattice",
+  "accumulator_scale_exponent": 1074,
+  "environment": {
+    "python": "3.13.5",
+    "implementation": "CPython",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "physical_host_verified": false,
+    "parallel_cpu_threads_executed": false
+  },
+  "singleton_exponent_field_test": {
+    "finite_exponent_fields": 2047,
+    "mantissa_patterns_per_sign": 4,
+    "signs": 2,
+    "cases": 16376,
+    "bitwise_mismatches": 0,
+    "canonicalized_negative_zero_cases": 1
+  },
+  "random_fraction_crosscheck": {
+    "seed": 20261130,
+    "arrays": 500,
+    "values": 4375,
+    "finite_result_arrays": 500,
+    "overflow_arrays": 0,
+    "bitwise_mismatches": 0,
+    "reference": "sum(Fraction.from_float(x)) then one Python float conversion"
+  },
+  "partition_merge": {
+    "worker_partitions": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "trials": 2000,
+    "integer_state_mismatches": 0,
+    "merge_order": "seeded shuffled pairwise tree"
+  },
+  "cancellation_fixture": {
+    "permutations": 24,
+    "distinct_results": [
+      2
+    ],
+    "order_independent": true
+  },
+  "rounding_ties_to_even": {
+    "fixtures": 4,
+    "bitwise_mismatches": 0
+  },
+  "subnormal_to_normal_boundary": {
+    "passed": true,
+    "result_hex": "0x1.0000000000000p-1022"
+  },
+  "contract": {
+    "overflow_rejected": true,
+    "nonfinite_rejected": true,
+    "nonfloat_rejected": true,
+    "empty_input_result_hex": "0x0.0p+0",
+    "negative_zero_policy": "canonical_positive_zero",
+    "negative_zero_canonical": true
+  },
+  "input_sha256": "33825b15a2d1c99e277c70661b65b65a6dbe9b298346c80cb0872a1cf3c82e15",
+  "performance_benchmarked": false,
+  "bare_metal_benchmarked": false,
+  "external_independent_review": false
+}

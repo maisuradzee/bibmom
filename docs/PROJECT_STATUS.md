@@ -1,3 +1,17 @@
+## Run134 — final status (2026-11-30)
+
+- NOEMA-005: added a structurally separate bit-field decoder for the exact 2^-1074 integer lattice. Run134 passed 16,376 selected singleton cases across all 2,047 finite exponent fields; 500 seeded Fraction-reference arrays / 4,375 values; 2,000 sequential partition/merge simulations; 24 cancellation permutations; four ties-to-even fixtures; and the subnormal-to-normal boundary. Zero bitwise/state mismatches. This is a managed CPython 3.13.5 x86-64 correctness cross-check, not actual CPU-thread execution, a C/OpenMP kernel, MPFR verification, performance measurement or bare-metal replication. Research ID NOEMA-2026-073 remains in research/drafts, not the catalogue.
+- INFRA-001: current Main is 0b88c62730f2be7c8aca7119368fd82f36e1c916. Branch metadata reports protected=false; repository rulesets endpoint is empty; classic protection details returned HTTP 403 to this integration. PR #429 is 14 ahead / 1,559 behind (diverged, mergeable=false); #358 is 6 / 1,780 (diverged, mergeable=true but stale); #558 is 31 / 357 (diverged, mergeable=false). Issue #362 remains open. No rebase, merge, restore or protection change.
+- QULUP: latest user-designated K1 HTML was statically audited (416 unique IDs; 12/12 inline scripts pass Node syntax check). It is not present in current QULUP Main. Visual card structure is shared for partner/admin tasks and regular/business challenges, but partner-task CTA remains an external link rather than the standard submission flow. Moderator client/server guards differ; active-campaign expiry filtering is a preventative gap (0 active expired rows at the live snapshot). See [QULUP PR #7](https://github.com/maisuradzee/qulani-/pull/7). CoolANProject was read-only; no production writes or deployment.
+- AquaSignal: 1 December 2026 annual plan deadline is still upcoming at this 30 November snapshot; submission, approval and implementation remain unverified. NEA RAR bytes remain unavailable.
+- NOEMA-007: Run132's official WMO 35-country reconciliation remains 35/35; Georgia's absence from the sample is not evidence of roadmap absence.
+- NOEMA-009: UNICEF/WHO JMP HCF workbook metadata/licence remain recorded; workbook bytes, SHA-256, sheet/row inventory and Georgia row remain unverified.
+- Portfolio: five active streams; catalogue 81 Preliminary / 0 Published. No new stream and no Published study.
+- Current Main Quality CI (run 46478124156), Pages deployment (46478124098) and WRP reproduction (46478124088) succeeded at pre-Run134 Main SHA. PR #587 exact pre-status-sync head e590b401b909972db4b036abe5836d6ec1e463c5 passed Quality CI (46489430284), native x86-64/ARM64 replication (46489430592) and WRP reproduction (46489430581). Native tests validated 50 cases per architecture, MPFR 4.2.1 and actual OpenMP static/cyclic teams 1/2/4/8. The raw timing/RSS artifacts were not extracted; the native workflow tested the existing C/OpenMP accumulator, not the new Python bit decoder. A post-merge Pages deploy is still required before Main can be called current.
+- Run audit: docs/run-audits/2026-11-30-run-134.md. Research PR: https://github.com/maisuradzee/bibmom/pull/587.
+
+---
+
 
 
 ## Run133 — final status (2026-11-30)

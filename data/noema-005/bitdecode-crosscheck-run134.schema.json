@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run134 independent bit-decode cross-check result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "research_id",
+    "run_id",
+    "algorithm",
+    "accumulator_scale_exponent",
+    "environment",
+    "singleton_exponent_field_test",
+    "random_fraction_crosscheck",
+    "partition_merge",
+    "cancellation_fixture",
+    "rounding_ties_to_even",
+    "subnormal_to_normal_boundary",
+    "contract",
+    "input_sha256",
+    "performance_benchmarked",
+    "bare_metal_benchmarked",
+    "external_independent_review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "research_id": {
+      "const": "NOEMA-2026-073"
+    },
+    "run_id": {
+      "const": "NOEMA-005-RUN134"
+    },
+    "algorithm": {
+      "const": "binary64-bitfield-to-2^-1074-integer-lattice"
+    },
+    "accumulator_scale_exponent": {
+      "const": 1074
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "python",
+        "implementation",
+        "platform",
+        "machine",
+        "physical_host_verified",
+        "parallel_cpu_threads_executed"
+      ],
+      "properties": {
+        "python": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+"
+        },
+        "implementation": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "machine": {
+          "type": "string"
+        },
+        "physical_host_verified": {
+          "const": false
+        },
+        "parallel_cpu_threads_executed": {
+          "const": false
+        }
+      }
+    },
+    "singleton_exponent_field_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finite_exponent_fields",
+        "mantissa_patterns_per_sign",
+        "signs",
+        "cases",
+        "bitwise_mismatches",
+        "canonicalized_negative_zero_cases"
+      ],
+      "properties": {
+        "finite_exponent_fields": {
+          "const": 2047
+        },
+        "mantissa_patterns_per_sign": {
+          "const": 4
+        },
+        "signs": {
+          "const": 2
+        },
+        "cases": {
+          "const": 16376
+        },
+        "bitwise_mismatches": {
+          "const": 0
+        },
+        "canonicalized_negative_zero_cases": {
+          "const": 1
+        }
+      }
+    },
+    "random_fraction_crosscheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "arrays",
+        "values",
+        "finite_result_arrays",
+        "overflow_arrays",
+        "bitwise_mismatches",
+        "reference"
+      ],
+      "properties": {
+        "seed": {
+          "const": 20261130
+        },
+        "arrays": {
+          "const": 500
+        },
+        "values": {
+          "const": 4375
+        },
+        "finite_result_arrays": {
+          "const": 500
+        },
+        "overflow_arrays": {
+          "const": 0
+        },
+        "bitwise_mismatches": {
+          "const": 0
+        },
+        "reference": {
+          "const": "sum(Fraction.from_float(x)) then one Python float conversion"
+        }
+      }
+    },
+    "partition_merge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worker_partitions",
+        "trials",
+        "integer_state_mismatches",
+        "merge_order"
+      ],
+      "properties": {
+        "worker_partitions": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "trials": {
+          "const": 2000
+        },
+        "integer_state_mismatches": {
+          "const": 0
+        },
+        "merge_order": {
+          "const": "seeded shuffled pairwise tree"
+        }
+      }
+    },
+    "cancellation_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permutations",
+        "distinct_results",
+        "order_independent"
+      ],
+      "properties": {
+        "permutations": {
+          "const": 24
+        },
+        "distinct_results": {
+          "const": [
+            2
+          ]
+        },
+        "order_independent": {
+          "const": true
+        }
+      }
+    },
+    "rounding_ties_to_even": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixtures",
+        "bitwise_mismatches"
+      ],
+      "properties": {
+        "fixtures": {
+          "const": 4
+        },
+        "bitwise_mismatches": {
+          "const": 0
+        }
+      }
+    },
+    "subnormal_to_normal_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "result_hex"
+      ],
+      "properties": {
+        "passed": {
+          "const": true
+        },
+        "result_hex": {
+          "const": "0x1.0000000000000p-1022"
+        }
+      }
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overflow_rejected",
+        "nonfinite_rejected",
+        "nonfloat_rejected",
+        "empty_input_result_hex",
+        "negative_zero_policy",
+        "negative_zero_canonical"
+      ],
+      "properties": {
+        "overflow_rejected": {
+          "const": true
+        },
+        "nonfinite_rejected": {
+          "const": true
+        },
+        "nonfloat_rejected": {
+          "const": true
+        },
+        "empty_input_result_hex": {
+          "const": "0x0.0p+0"
+        },
+        "negative_zero_policy": {
+          "const": "canonical_positive_zero"
+        },
+        "negative_zero_canonical": {
+          "const": true
+        }
+      }
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "performance_benchmarked": {
+      "const": false
+    },
+    "bare_metal_benchmarked": {
+      "const": false
+    },
+    "external_independent_review": {
+      "const": false
+    }
+  }
+}
