@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://noema.example/schemas/noema007-wmo-roadmaps-derived-v1.json",
+  "title": "NOEMA-007 WMO roadmap derived arithmetic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_snapshot",
+    "method",
+    "results",
+    "interpretation_boundary"
+  ],
+  "properties": {
+    "source_snapshot": {
+      "const": "data/noema-007/wmo-roadmaps-2026-source-snapshot.json"
+    },
+    "method": {
+      "type": "string",
+      "minLength": 80
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analyzed_country_count",
+        "geographical_regions_covered",
+        "georgia_in_analyzed_sample",
+        "roadmaps_not_in_clear_budget_subset",
+        "budgeted_roadmaps_share_percent",
+        "mean_identified_investment_per_budgeted_roadmap_usd",
+        "children_age_0_14_share_of_represented_population_percent",
+        "youth_age_18_24_share_of_represented_population_percent",
+        "prioritized_hazard_types"
+      ],
+      "properties": {
+        "analyzed_country_count": {
+          "const": 35
+        },
+        "geographical_regions_covered": {
+          "const": 5
+        },
+        "georgia_in_analyzed_sample": {
+          "const": false
+        },
+        "roadmaps_not_in_clear_budget_subset": {
+          "const": 15
+        },
+        "budgeted_roadmaps_share_percent": {
+          "const": 57.1429
+        },
+        "mean_identified_investment_per_budgeted_roadmap_usd": {
+          "const": 69000000
+        },
+        "children_age_0_14_share_of_represented_population_percent": {
+          "const": 35.3125
+        },
+        "youth_age_18_24_share_of_represented_population_percent": {
+          "const": 13.3333
+        },
+        "prioritized_hazard_types": {
+          "const": 16
+        }
+      }
+    },
+    "interpretation_boundary": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    }
+  }
+}
