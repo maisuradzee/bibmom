@@ -1,26 +1,3 @@
-## Run113 — 2026-11-30: current verified project state
-
-**Main at run start:** `b45aa64722b54b750c06917fd6ca35a4a46cb825`. Research-integrated Main progressed through PR #514 (`250cba887723f6718a339bd2fe9ff83ccf62e45d`), PR #517 (`60566077096a4639d152cad65b08ba818a984a81`), PR #518 (`a449b60d5822105d3aaa2d9f47764d45e474e195`) and PR #519 (`5680a3c597352cffe772f45378bdbe39c5853f2e`).
-
-### Portfolio and publication
-- Five active streams: AquaSignal / NOEMA-2026-006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
-- Catalogue: 68 Preliminary / 0 Published. NOEMA-2026-047 v1.2, NOEMA-2026-065 v1.2; NOEMA-005 hosted-memory evidence reconciled into the existing study. No new stream and no Published promotion.
-- All five streams retain blockers, next steps and success measures in `data/research-portfolio.json`.
-
-### Run113 work
-- **NOEMA-005:** two GitHub-hosted x86-64 reports, 15 cases × 5 measurements each. Serial results: naive 0/5, long double 5/5, Neumaier 5/5. OpenMP across 1/2/4/8 workers: naive partials 0/20, long double 20/20, Neumaier-state 20/20. L3 sizes differ (480 MiB vs 260 MiB); the 96 MiB input is smaller than both, so cache-resident execution is possible, not proven. Four-worker speedups differ 6.068× vs 2.147×. Effective input throughput is not DRAM bandwidth. No bare-metal replication.
-- **NOEMA-007:** removed the semantically invalid movement-constraint presence category; unassessed context now has an explicit `not_assessed/NOT-` provenance state for synthetic and observed aggregates. Accessibility remains in channel/format. No person-level mobility/disability/migration data.
-- **NOEMA-009:** direct EI portal text-view read-back confirms four procedure statuses and a same-date listing of deficiency letter 2939. The letter's contents and causal relationship were not verified. Blank document cells in the extracted text view do not prove attachments are absent. The EIA report and non-technical summary remain unreviewed.
-- **INFRA-001:** Main remains unprotected; PR #429 is 14 ahead / 813 behind, 8 files, mergeable=false. Issue #362 records owner action.
-- **AquaSignal:** 2027 plan submission deadline is 2026-12-01; as of this 2026-11-30 snapshot it has not elapsed. No non-submission finding is made.
-
-### CI and deployment
-- PR #514, #517, #518 and #519 exact-head Quality CI passed; native x86-64/ARM64 checks passed where run; WRP reproduction passed on #519.
-- Main post-PR-#519 Quality CI and Pages deployment are not yet verified at this snapshot.
-- No physical-host benchmark, EIA report review, 112 service telemetry, NEA payload ingestion, private restore or independent peer review is claimed.
-
-Full audit: [Run113](run-audits/2026-11-30-run-113.md).
-
 ## Run110 — 2026-11-30
 
 **Main inspected at run start:** 59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3. **Research-integrated Main after PR #502:** e0ca76dec894113f426b6f99ef95f1e70dc9d605. **Post-status-sync Main snapshot after PR #503:** d70c7ee5d2f88b37ff6e16b195a70124ffd1570e.
@@ -2698,7 +2675,7 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 
 ## Run112 — 2026-11-30: current verified project state
 
-**Research-integrated Main after PR #514:** `5680a3c597352cffe772f45378bdbe39c5853f2e`. Run112 began from Main `9148d7b4b645dba27c0061fe597a52404de40ac8`. This status snapshot records the research changes; a documentation-only PR follows.
+**Research-integrated Main after PR #514:** `250cba887723f6718a339bd2fe9ff83ccf62e45d`. Run112 began from Main `9148d7b4b645dba27c0061fe597a52404de40ac8`. This status snapshot records the research changes; a documentation-only PR follows.
 
 ### Portfolio and publication
 - Five active streams: AquaSignal / NOEMA-2026-006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
@@ -2726,5 +2703,28 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 - PR #512: Quality CI 1,667 passed / 1 optional skip; WRP, native x86-64/ARM64 and memory-backed workflow passed.
 - PR #513: Quality CI 1,678 passed / 1 skip; WRP and native x86-64/ARM64 passed.
 - PR #514: Quality CI 1,686 passed / 1 skip; both frozen memory/cache-context reproducers passed; WRP and native x86-64/ARM64 passed.
-- Main `60566077096a4639d152cad65b08ba818a984a81`: Quality CI 1,689 passed / 1 optional skip; WRP and Pages deployment passed. Main `5680a3c597352cffe772f45378bdbe39c5853f2e` was awaiting post-PR #519 Quality CI, WRP and Pages verification at this snapshot.
+- Main `60566077096a4639d152cad65b08ba818a984a81`: Quality CI 1,689 passed / 1 optional skip; WRP and Pages deployment passed. Main `5680a3c597352cffe772f45378bdbe39c5853f2e`: Quality CI 1,692 passed / 1 optional skip; WRP and Pages deployment passed.
 - Full run record: `docs/run-audits/2026-11-30-run-112.md`.
+
+## Run113 — 2026-11-30: current verified project state
+
+**Main at run start:** `b45aa64722b54b750c06917fd6ca35a4a46cb825`. Research-integrated Main progressed through PR #514 (`250cba887723f6718a339bd2fe9ff83ccf62e45d`), PR #517 (`60566077096a4639d152cad65b08ba818a984a81`), PR #518 (`a449b60d5822105d3aaa2d9f47764d45e474e195`) and PR #519 (`5680a3c597352cffe772f45378bdbe39c5853f2e`).
+
+### Portfolio and publication
+- Five active streams: AquaSignal / NOEMA-2026-006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
+- Catalogue: 68 Preliminary / 0 Published. NOEMA-2026-047 v1.2, NOEMA-2026-065 v1.2; NOEMA-005 hosted-memory evidence reconciled into the existing study. No new stream and no Published promotion.
+- All five streams retain blockers, next steps and success measures in `data/research-portfolio.json`.
+
+### Run113 work
+- **NOEMA-005:** two GitHub-hosted x86-64 reports, 15 cases × 5 measurements each. Serial results: naive 0/5, long double 5/5, Neumaier 5/5. OpenMP across 1/2/4/8 workers: naive partials 0/20, long double 20/20, Neumaier-state 20/20. L3 sizes differ (480 MiB vs 260 MiB); the 96 MiB input is smaller than both, so cache-resident execution is possible, not proven. Four-worker speedups differ 6.068× vs 2.147×. Effective input throughput is not DRAM bandwidth. No bare-metal replication.
+- **NOEMA-007:** removed the semantically invalid movement-constraint presence category; unassessed context now has an explicit `not_assessed/NOT-` provenance state for synthetic and observed aggregates. Accessibility remains in channel/format. No person-level mobility/disability/migration data.
+- **NOEMA-009:** direct EI portal text-view read-back confirms four procedure statuses and a same-date listing of deficiency letter 2939. The letter's contents and causal relationship were not verified. Blank document cells in the extracted text view do not prove attachments are absent. The EIA report and non-technical summary remain unreviewed.
+- **INFRA-001:** Main remains unprotected; PR #429 is 14 ahead / 813 behind, 8 files, mergeable=false. Issue #362 records owner action.
+- **AquaSignal:** 2027 plan submission deadline is 2026-12-01; as of this 2026-11-30 snapshot it has not elapsed. No non-submission finding is made.
+
+### CI and deployment
+- PR #514, #517, #518 and #519 exact-head Quality CI passed; native x86-64/ARM64 checks passed where run; WRP reproduction passed on #519.
+- Main post-PR-#519 Quality CI and Pages deployment are not yet verified at this snapshot.
+- No physical-host benchmark, EIA report review, 112 service telemetry, NEA payload ingestion, private restore or independent peer review is claimed.
+
+Full audit: [Run113](run-audits/2026-11-30-run-113.md).
