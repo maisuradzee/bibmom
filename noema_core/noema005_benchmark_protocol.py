@@ -215,6 +215,8 @@ def verify_native_source_contract(source_text: str, record: dict[str, Any]) -> d
         raise BenchmarkProtocolError("native C layouts differ from the source-aligned protocol")
     if "static double value_at(" not in source_text or "value_at(i, repeats, layout)" not in source_text:
         raise BenchmarkProtocolError("native benchmark no longer generates values through value_at()")
+    if "correct = pairwise_array(double_sums, actual)" not in source_text:
+        raise BenchmarkProtocolError("pairwise_array is no longer limited to worker-partial merging")
     if "resident_array" in source_text:
         raise BenchmarkProtocolError("resident_array cannot be deferred if it appears in the pinned source without protocol review")
     if "process_peak_rss" not in source_text:
@@ -231,7 +233,7 @@ def verify_native_source_contract(source_text: str, record: dict[str, Any]) -> d
 
 def verify_native_source_binding(source_bytes: bytes, record: dict[str, Any]) -> dict[str, Any]:
     """Verify the exact Git blob and SHA-256 before checking C workload semantics."""
-    header = f"blob {len(source_bytes)}\\0".encode("ascii")
+    header = f"blob {len(source_bytes)}\0".encode("ascii")
     actual_blob_sha = hashlib.sha1(header + source_bytes).hexdigest()
     actual_sha256 = hashlib.sha256(source_bytes).hexdigest()
     if actual_blob_sha != record["baseline_source_blob_sha"]:
