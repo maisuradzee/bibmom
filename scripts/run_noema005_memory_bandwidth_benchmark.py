@@ -17,7 +17,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "scripts" / "noema005_memory_bandwidth_benchmark.c"
-CACHE_ROOT = Path("/sys/devices/system/cpu/cpu0/cache")
+CACHE_ROOT = Path("/sys/devices/system/cpu")
 
 
 def sha256(path: Path) -> str:
@@ -36,31 +36,44 @@ def optional_text(path: str | Path) -> str | None:
 
 
 def discover_cache_hierarchy(root: Path = CACHE_ROOT) -> list[dict[str, Any]]:
-    """Read cache level/type/size attributes; index numbers are not cache levels."""
-    entries: list[dict[str, Any]] = []
+    """Enumerate CPU cache views and deduplicate only by explicit shared_cpu_list."""
+    grouped: dict[tuple[Any, ...], dict[str, Any]] = {}
     if not root.is_dir():
-        return entries
-    for index_path in sorted(root.glob("index*")):
-        if not index_path.is_dir():
-            continue
-        level_text = optional_text(index_path / "level")
-        cache_type = optional_text(index_path / "type")
-        size = optional_text(index_path / "size")
-        if level_text is None or cache_type is None or size is None:
-            continue
-        try:
-            level = int(level_text)
-        except ValueError:
-            continue
-        entries.append({
-            "index": index_path.name,
-            "level": level,
-            "type": cache_type,
-            "size": size,
-            "shared_cpu_list": optional_text(index_path / "shared_cpu_list"),
-        })
-    return entries
-
+        return []
+    for cpu_cache_root in sorted(root.glob("cpu[0-9]*/cache")):
+        cpu_name = cpu_cache_root.parent.name
+        for index_path in sorted(cpu_cache_root.glob("index*")):
+            if not index_path.is_dir():
+                continue
+            level_text = optional_text(index_path / "level")
+            cache_type = optional_text(index_path / "type")
+            size = optional_text(index_path / "size")
+            if level_text is None or cache_type is None or size is None:
+                continue
+            try:
+                level = int(level_text)
+            except ValueError:
+                continue
+            shared_cpu_list = optional_text(index_path / "shared_cpu_list")
+            cache_id = optional_text(index_path / "id")
+            # Without an explicit sharing set, do not assume two CPU views are
+            # the same physical cache instance.
+            identity: tuple[Any, ...] = (level, cache_type.lower(), size, cache_id, shared_cpu_list)
+            if shared_cpu_list is None:
+                identity += (cpu_name, index_path.name)
+            view = {"cpu": cpu_name, "index": index_path.name}
+            if identity in grouped:
+                grouped[identity]["cpu_views"].append(view)
+            else:
+                grouped[identity] = {
+                    "level": level,
+                    "type": cache_type,
+                    "size": size,
+                    "cache_id": cache_id,
+                    "shared_cpu_list": shared_cpu_list,
+                    "cpu_views": [view],
+                }
+    return list(grouped.values())
 
 def select_l3_cache(entries: list[dict[str, Any]]) -> dict[str, Any]:
     """Return one unambiguous L3 Unified cache, or preserve ambiguity explicitly."""
@@ -124,7 +137,7 @@ def run(repeat_count: int) -> dict:
         "l3_cache_size": l3_size,
         "cache_hierarchy": cache_hierarchy,
         "reported_l3_cache": reported_l3,
-        "cache_topology_root": str(CACHE_ROOT),
+        "cache_topology_root": str(CACHE_ROOT / "cpu*/cache/index*"),
         "cgroup_cpu_max": optional_text("/sys/fs/cgroup/cpu.max"),
         "cgroup_cpuset_cpus": optional_text("/sys/fs/cgroup/cpuset.cpus.effective"),
         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
