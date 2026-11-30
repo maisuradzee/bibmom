@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "source_url": "https://portal.mepa.gov.ge/Ge/User/data?Links-page=7",
+  "catalogue_page": 7,
+  "page_record_range": [
+    91,
+    96
+  ],
+  "catalogue_total_records": 96,
+  "evidence_status": "public_catalog_metadata_only",
+  "records": [
+    {
+      "id": "NEA122",
+      "title_ka": "მიწისქვეშა წყლები (დაკვირვების წერტილები)",
+      "description_ka": "მიწისქვეშა მტკნარი სასმელი წყლების მონიტორინგის წერტილები (წყალპუნქტები)",
+      "title_en": "Groundwater monitoring",
+      "layer_name": "Groundwtaer_Monitoring_Stations_NEA",
+      "geometry": "point",
+      "sharing_type": "public",
+      "price": "free",
+      "final_product_location_source": "SQL SDE სერვერზე; პერსონალურ კომპში;",
+      "normalized_storage_location": "SQL SDE server; personal computer",
+      "portal_placement_url": null,
+      "server_location": "GISSQLFC01",
+      "record_date": "2026-03-06",
+      "payload_retrieved": false,
+      "data_dictionary_verified": false,
+      "reuse_terms_verified": false,
+      "authorized_access_reference": null
+    },
+    {
+      "id": "NEA123",
+      "title_ka": "ჰიდროლოგიური სადგურები",
+      "description_ka": "ჰიდროლოგიური სადგურების წერტილები (მოქმედი სადგურების ზუსტი ადგილმდებარეობა)",
+      "title_en": "Hydrological stations",
+      "layer_name": "Hydro_Geo_Eng",
+      "geometry": "point",
+      "sharing_type": "public",
+      "price": "free",
+      "final_product_location_source": "SQL SDE სერვერზე; პერსონალურ კომპში;",
+      "normalized_storage_location": "SQL SDE server; personal computer",
+      "portal_placement_url": null,
+      "server_location": "GISSQLFC01",
+      "record_date": "2026-03-09",
+      "payload_retrieved": false,
+      "data_dictionary_verified": false,
+      "reuse_terms_verified": false,
+      "authorized_access_reference": null
+    },
+    {
+      "id": "NEA124",
+      "title_ka": "მეტეოროლოგიური სადგურები და საგუშაგოები",
+      "description_ka": "მეტეოროლოგიური სადგურებისა და საგუშაგოების წერტილები (მოქმედი სადგურების ზუსტი ადგილმდებარეობა)",
+      "title_en": "Meteorological stations",
+      "layer_name": "Meteo_Geo_Eng",
+      "geometry": "point",
+      "sharing_type": "public",
+      "price": "free",
+      "final_product_location_source": "SQL SDE სერვერზე; პერსონალურ კომპში;",
+      "normalized_storage_location": "SQL SDE server; personal computer",
+      "portal_placement_url": null,
+      "server_location": "GISSQLFC01",
+      "record_date": "2026-03-09",
+      "payload_retrieved": false,
+      "data_dictionary_verified": false,
+      "reuse_terms_verified": false,
+      "authorized_access_reference": null
+    }
+  ],
+  "interpretation": "The catalogue classifies these station-location layers as public/free, but the three rows show SQL SDE/personal-computer storage and no portal-placement URL. This is evidence of catalogue metadata only, not proof that a payload is downloadable, that a public API exists, that sample-level observations are included, or that reuse terms have been granted. Do not ingest until an authorised access reference, payload, data dictionary and reuse terms are verified.",
+  "method": "Manual review of the official MEPA GIS catalogue page 7 (records 91–96 of 96) on 2026-11-30. Only public layer metadata relevant to access was transcribed. Personal contact fields were intentionally excluded. No payload, endpoint, schema, CRS or licence was retrieved."
+}
