@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-075",
+  "snapshot_date": "2026-11-30",
+  "status": "preliminary",
+  "source_code": {
+    "path": "scripts/noema005_native_accumulator_benchmark.c",
+    "experiment_source_commit_sha": "e73f7f180cd426027892a788bbd90f8d5d8e7d23",
+    "git_blob_sha1": "50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1",
+    "sha256": "87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023"
+  },
+  "workflow": {
+    "run_id": 46327602977,
+    "url": "https://github.com/maisuradzee/bibmom/actions/runs/46327602977",
+    "conclusion": "success",
+    "experiment_head_sha": "e73f7f180cd426027892a788bbd90f8d5d8e7d23",
+    "jobs": {
+      "linux_x86_64": "success",
+      "linux_arm64": "success"
+    },
+    "artifacts": [
+      {
+        "architecture": "linux-x86_64",
+        "artifact_id": 15336453893,
+        "name": "noema005-native-accumulator-linux-x86_64",
+        "zip_sha256": "4c64ec96784c3af7a2379af3201a2d404ec1a4e7db182b50d2501437fa0e7eeb",
+        "raw_report_path": "data/noema-005/run106-native-linux-x86_64.json.gz",
+        "raw_report_sha256": "454e506d20dea78bb26cbefa6c8a9664921b6017055091d90a898f5dc5239768"
+      },
+      {
+        "architecture": "linux-arm64",
+        "artifact_id": 15335574345,
+        "name": "noema005-native-accumulator-linux-arm64",
+        "zip_sha256": "f2e34a05c8f4a8d431fc766c9e4e97eec25e25f9161e59086bcdf69cfb3e98f0",
+        "raw_report_path": "data/noema-005/run106-native-linux-arm64.json.gz",
+        "raw_report_sha256": "59919fc3b249e44b5a1c356882e774fb6729e73a688f6117ecef3e0badabcb6f"
+      }
+    ]
+  },
+  "configuration": {
+    "repeat_count": 250000,
+    "values_per_repeat": 3,
+    "layouts": [
+      "triplet_order",
+      "grouped_cancellation"
+    ],
+    "methods": [
+      "naive",
+      "long_double",
+      "pairwise",
+      "neumaier",
+      "exact_superaccumulator"
+    ],
+    "workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "warmups": 1,
+    "repetitions": 5,
+    "cases_per_architecture": 50,
+    "measured_reductions_per_architecture": 250,
+    "measured_reductions_total": 500,
+    "reported_cpu_count_per_architecture": 4
+  },
+  "runners": {
+    "linux_x86_64": {
+      "machine": "x86_64",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "python": "CPython 3.13.18",
+      "cpu_count": 4,
+      "openmp_version": 201511,
+      "long_double_mant_dig": 64,
+      "sizeof_long_double": 16,
+      "process_peak_rss": 17356,
+      "process_peak_rss_unit": "KiB"
+    },
+    "linux_arm64": {
+      "machine": "aarch64",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "python": "CPython 3.13.18",
+      "cpu_count": 4,
+      "openmp_version": 201511,
+      "long_double_mant_dig": 113,
+      "sizeof_long_double": 16,
+      "process_peak_rss": 16628,
+      "process_peak_rss_unit": "KiB"
+    }
+  },
+  "accuracy_by_method": {
+    "serial_naive": {
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 10
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 10
+      },
+      "aggregate": {
+        "correct": 0,
+        "total": 20
+      }
+    },
+    "serial_long_double": {
+      "linux_x86_64": {
+        "correct": 5,
+        "total": 10
+      },
+      "linux_arm64": {
+        "correct": 10,
+        "total": 10
+      },
+      "aggregate": {
+        "correct": 15,
+        "total": 20
+      }
+    },
+    "serial_pairwise": {
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 10
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 10
+      },
+      "aggregate": {
+        "correct": 0,
+        "total": 20
+      }
+    },
+    "serial_neumaier": {
+      "linux_x86_64": {
+        "correct": 10,
+        "total": 10
+      },
+      "linux_arm64": {
+        "correct": 10,
+        "total": 10
+      },
+      "aggregate": {
+        "correct": 20,
+        "total": 20
+      }
+    },
+    "serial_exact_superaccumulator": {
+      "linux_x86_64": {
+        "correct": 10,
+        "total": 10
+      },
+      "linux_arm64": {
+        "correct": 10,
+        "total": 10
+      },
+      "aggregate": {
+        "correct": 20,
+        "total": 20
+      }
+    },
+    "openmp_naive_partials": {
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 40
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 40
+      },
+      "aggregate": {
+        "correct": 0,
+        "total": 80
+      }
+    },
+    "openmp_long_double": {
+      "linux_x86_64": {
+        "correct": 20,
+        "total": 40
+      },
+      "linux_arm64": {
+        "correct": 40,
+        "total": 40
+      },
+      "aggregate": {
+        "correct": 60,
+        "total": 80
+      }
+    },
+    "openmp_pairwise_tree": {
+      "linux_x86_64": {
+        "correct": 0,
+        "total": 40
+      },
+      "linux_arm64": {
+        "correct": 0,
+        "total": 40
+      },
+      "aggregate": {
+        "correct": 0,
+        "total": 80
+      }
+    },
+    "openmp_neumaier_state": {
+      "linux_x86_64": {
+        "correct": 40,
+        "total": 40
+      },
+      "linux_arm64": {
+        "correct": 40,
+        "total": 40
+      },
+      "aggregate": {
+        "correct": 80,
+        "total": 80
+      }
+    },
+    "openmp_exact_superaccumulator": {
+      "linux_x86_64": {
+        "correct": 40,
+        "total": 40
+      },
+      "linux_arm64": {
+        "correct": 40,
+        "total": 40
+      },
+      "aggregate": {
+        "correct": 80,
+        "total": 80
+      }
+    }
+  },
+  "exact_openmp_timing": {
+    "linux_x86_64": [
+      {
+        "layout": "triplet_order",
+        "workers": 1,
+        "median_wall_ms": 50.573,
+        "speedup_vs_matching_serial": 1.007,
+        "median_cpu_wall_ratio": 1
+      },
+      {
+        "layout": "triplet_order",
+        "workers": 2,
+        "median_wall_ms": 87.029,
+        "speedup_vs_matching_serial": 0.585,
+        "median_cpu_wall_ratio": 1.92
+      },
+      {
+        "layout": "triplet_order",
+        "workers": 4,
+        "median_wall_ms": 55.011,
+        "speedup_vs_matching_serial": 0.926,
+        "median_cpu_wall_ratio": 3.8
+      },
+      {
+        "layout": "triplet_order",
+        "workers": 8,
+        "median_wall_ms": 33.273,
+        "speedup_vs_matching_serial": 1.531,
+        "median_cpu_wall_ratio": 3.51
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 1,
+        "median_wall_ms": 50.732,
+        "speedup_vs_matching_serial": 0.998,
+        "median_cpu_wall_ratio": 1
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 2,
+        "median_wall_ms": 86.729,
+        "speedup_vs_matching_serial": 0.584,
+        "median_cpu_wall_ratio": 1.86
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 4,
+        "median_wall_ms": 58.626,
+        "speedup_vs_matching_serial": 0.864,
+        "median_cpu_wall_ratio": 3.48
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 8,
+        "median_wall_ms": 29.532,
+        "speedup_vs_matching_serial": 1.715,
+        "median_cpu_wall_ratio": 3.51
+      }
+    ],
+    "linux_arm64": [
+      {
+        "layout": "triplet_order",
+        "workers": 1,
+        "median_wall_ms": 41.303,
+        "speedup_vs_matching_serial": 1.019,
+        "median_cpu_wall_ratio": 1
+      },
+      {
+        "layout": "triplet_order",
+        "workers": 2,
+        "median_wall_ms": 23.025,
+        "speedup_vs_matching_serial": 1.828,
+        "median_cpu_wall_ratio": 2
+      },
+      {
+        "layout": "triplet_order",
+        "workers": 4,
+        "median_wall_ms": 11.788,
+        "speedup_vs_matching_serial": 3.57,
+        "median_cpu_wall_ratio": 3.91
+      },
+      {
+        "layout": "triplet_order",
+        "workers": 8,
+        "median_wall_ms": 13.659,
+        "speedup_vs_matching_serial": 3.081,
+        "median_cpu_wall_ratio": 3.17
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 1,
+        "median_wall_ms": 40.86,
+        "speedup_vs_matching_serial": 0.997,
+        "median_cpu_wall_ratio": 1
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 2,
+        "median_wall_ms": 25.016,
+        "speedup_vs_matching_serial": 1.628,
+        "median_cpu_wall_ratio": 1.69
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 4,
+        "median_wall_ms": 15.265,
+        "speedup_vs_matching_serial": 2.668,
+        "median_cpu_wall_ratio": 2.92
+      },
+      {
+        "layout": "grouped_cancellation",
+        "workers": 8,
+        "median_wall_ms": 11.801,
+        "speedup_vs_matching_serial": 3.451,
+        "median_cpu_wall_ratio": 3.63
+      }
+    ]
+  },
+  "cross_checks": {
+    "mpfr_version": "4.2.1",
+    "mpfr_rounding_tests": "success_on_both_architectures",
+    "integer_decimal_oracle_tests": "success_on_both_architectures",
+    "exact_accumulator_self_test": "passed_on_both_architectures"
+  },
+  "evidence_classification": {
+    "fact": [
+      "Both hosted runner jobs compiled the pinned C source with GCC 13.3.0 and completed all benchmark, report-validation, MPFR and integer/Decimal oracle steps successfully.",
+      "Each architecture produced 50 cases with five measured repetitions per case; both reported four CPUs and ran requested OpenMP teams of 1, 2, 4 and 8 threads.",
+      "Reported long-double mantissa precision was 64 bits on x86-64 and 113 bits on ARM64."
+    ],
+    "reproduced_result": [
+      "The native exact superaccumulator matched the benchmark's known exact result in 50/50 runs on each architecture (100/100 aggregate).",
+      "The Neumaier compensated-state methods matched the known exact result in 50/50 runs on each architecture (100/100 aggregate).",
+      "Long double matched in 25/50 x86-64 runs and 50/50 ARM64 runs (75/100 aggregate); naive and pairwise methods matched in 0/100 runs each."
+    ],
+    "inference": [
+      "The architecture-specific long-double accuracy difference is consistent with the reported 64-bit versus 113-bit mantissa precision, but this two-run experiment does not establish a universal causal or platform rule.",
+      "The exact accumulator's observed wall-time speedups vary materially by architecture, layout and worker count; the data do not support a universal speedup claim."
+    ],
+    "hypothesis": [
+      "A larger and more representative workload may change the relative runtime and memory cost of exact and compensated-state reductions."
+    ],
+    "untested_idea": [
+      "Add deterministic bit-pattern differential tests across Python and C implementations and repeat on independently administered bare-metal x86-64 and ARM64 systems."
+    ]
+  },
+  "limitations": [
+    "One GitHub-hosted virtual runner per architecture; no bare-metal or independently administered host replication.",
+    "Synthetic cancellation fixtures only; no representative scientific application dataset.",
+    "Five timing repetitions per configuration are insufficient for broad performance generalization or strong confidence intervals.",
+    "Eight requested workers exceeded the four-CPU count reported by each runner; oversubscription and shared-runner noise affect timing.",
+    "process_peak_rss is the whole process peak across all methods, not a per-method memory measurement or comparative memory benchmark.",
+    "The benchmark's correctness result applies to these two fixed layouts and known expected sum, not all possible binary64 arrays.",
+    "No external peer review has been completed; status remains Preliminary."
+  ],
+  "next_step": "Add Python/C differential tests over deterministic binary64 bit patterns, then repeat the native benchmark on independently administered bare-metal x86-64 and ARM64 systems with pinned affinity, frequency and NUMA; measure per-method memory separately."
+}
