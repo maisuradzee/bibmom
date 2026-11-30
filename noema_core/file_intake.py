@@ -322,7 +322,7 @@ class FileIntakeStore:
 
     def set_status(self, file_id: str, status: str, *, error: str | None = None) -> None:
         allowed = {"uploaded", "queued", "running", "succeeded", "issues_found", "failed"}
-        if status not in allowed:
+        if not isinstance(status, str) or status not in allowed:
             raise FileIntakeError("Invalid file status.")
         timestamp = time.time()
         safe_error = str(error)[:1000] if error else None
@@ -417,7 +417,7 @@ class FileIntakeStore:
         parsed = urlsplit(resource_url if isinstance(resource_url, str) else "")
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise FileIntakeError("Permission requests require a public HTTPS resource URL.")
-        if source_class not in ACCESS_CLASSES_REQUIRING_PERMISSION:
+        if not isinstance(source_class, str) or source_class not in ACCESS_CLASSES_REQUIRING_PERMISSION:
             raise FileIntakeError("Only licensed or user-authorized sources can be permission-requested.")
         if (
             not isinstance(scopes, list) or not scopes
@@ -463,7 +463,7 @@ class FileIntakeStore:
         expires_in_days: int = 30,
         actor: str = "owner",
     ) -> dict[str, Any]:
-        if decision not in {"approve", "deny"}:
+        if not isinstance(decision, str) or decision not in {"approve", "deny"}:
             raise FileIntakeError("Decision must be approve or deny.")
         if not isinstance(actor, str) or not actor.strip() or len(actor) > 128:
             raise FileIntakeError("A valid decision actor is required.")
@@ -781,9 +781,10 @@ def audit_uploaded_file(
                         type_sets.setdefault(column_index, set()).add(_value_type(cell))
                     if heartbeat and row_number % 5000 == 0:
                         heartbeat()
-            except csv.Error as exc:
+            except (csv.Error, UnicodeError) as exc:
+                error_code = "csv_parse_error" if isinstance(exc, csv.Error) else "invalid_text_encoding"
                 _append_finding(
-                    findings, counts, code="csv_parse_error", severity="error",
+                    findings, counts, code=error_code, severity="error",
                     location=f"row:{reader.line_num}", detail=str(exc)[:300]
                 )
         for index, observed in type_sets.items():
