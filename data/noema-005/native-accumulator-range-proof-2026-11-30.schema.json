@@ -36,14 +36,15 @@
         "path",
         "blob_sha",
         "constants",
-        "implementation"
+        "implementation",
+        "source_contract"
       ],
       "properties": {
         "path": {
           "const": "scripts/noema005_native_accumulator_benchmark.c"
         },
         "blob_sha": {
-          "const": "6273bf5651a8ba7df0ca70eb1848c296fe2811c3"
+          "const": "50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1"
         },
         "constants": {
           "type": "object",
@@ -98,6 +99,34 @@
             },
             "rounding": {
               "const": "round-to-nearest, ties-to-even"
+            }
+          }
+        },
+        "source_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repeat_cap_macro",
+            "values_per_repeat_macro",
+            "repeat_cap_guard",
+            "count_expression",
+            "triplet_index_expression"
+          ],
+          "properties": {
+            "repeat_cap_macro": {
+              "const": "MAX_REPEAT_COUNT"
+            },
+            "values_per_repeat_macro": {
+              "const": "VALUES_PER_REPEAT"
+            },
+            "repeat_cap_guard": {
+              "const": "repeats > MAX_REPEAT_COUNT"
+            },
+            "count_expression": {
+              "const": "VALUES_PER_REPEAT * repeats"
+            },
+            "triplet_index_expression": {
+              "const": "i % VALUES_PER_REPEAT"
             }
           }
         }
