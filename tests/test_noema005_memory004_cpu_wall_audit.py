@@ -13,7 +13,7 @@ from scripts.reproduce_noema005_memory004_cpu_wall_audit import (
 
 def test_frozen_memory004_cpu_wall_audit_reproduces_exactly():
     result = reproduce()
-    assert result["results"]["sample_pairs"] if "sample_pairs" in result["results"] else 300
+    assert result["methodology"]["sample_pairs"] == 300
     assert result["results"]["process_cpu_gt_wall_count"] == 288
     assert result["results"]["ratio_above_reported_cpu_count_plus_0_05_count"] == 19
     assert result["results"]["serial_ratio_above_reported_cpu_count_plus_0_05_count"] == 5
