@@ -40,12 +40,23 @@ def validate_invariants(protocol: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("the feasibility pilot must not claim effectiveness power")
     if protocol["design"]["causal_effect_claim_permitted"] is not False:
         raise ValueError("causal effect claims are prohibited by this protocol")
-    if protocol["impact_boundary"]["patient_level_data_collected"] is not False:
-        raise ValueError("patient-level data are outside the public feasibility protocol")
-    if protocol["impact_boundary"]["healthcare_associated_infection_rates_collected"] is not False:
-        raise ValueError("HAI outcomes require a separate clinical protocol")
-    if protocol["privacy_and_publication"]["exact_coordinates_allowed"] is not False:
-        raise ValueError("exact facility coordinates are prohibited")
+    impact = protocol["impact_boundary"]
+    if any(impact[key] is not False for key in (
+        "patient_level_data_collected",
+        "patient_identifiers_collected",
+        "healthcare_associated_infection_rates_collected",
+        "mortality_or_morbidity_outcomes_collected",
+    )):
+        raise ValueError("patient and clinical impact data require a separate approved protocol")
+    privacy = protocol["privacy_and_publication"]
+    if any(privacy[key] is not False for key in (
+        "patient_level_data_allowed",
+        "direct_identifiers_allowed",
+        "facility_names_allowed",
+        "exact_coordinates_allowed",
+        "free_text_allowed",
+    )):
+        raise ValueError("direct, patient, facility or exact-location data are prohibited")
     if protocol["progression_criteria"]["status"] != "thresholds_not_yet_set":
         raise ValueError("progression thresholds must be agreed before enrolment")
     if protocol["design"]["randomization"] != "none_in_feasibility_phase":
