@@ -68,7 +68,7 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
         stari = next(item for item in self.protocol["sources"] if item["doi"] == "10.1136/bmj.i6795")
         consort = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-016-0105-8")
         self.assertIn("broad range", stari["use"])
-        self.assertIn("does not directly apply", consort["use"])
+        self.assertIn("not claimed as directly applicable", consort["use"])
 
     def test_pilot_cluster_sample_size_source_metadata_is_correct(self):
         source = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-023-01384-1")
