@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run122 sample-level CPU attribution audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "evidence_status",
+    "source_result_sha256",
+    "source_tested_head_sha",
+    "visible_cgroup_cpu_capacity_upper_bound",
+    "validated_working_sets",
+    "validated_cases",
+    "validated_measurement_samples",
+    "recomputed_speedup_values",
+    "worker_clock_sample_checks",
+    "worker_cpu_sum_to_wall_by_requested_team",
+    "process_cpu_to_wall_by_requested_team",
+    "process_cpu_capacity_diagnostic",
+    "eight_worker_comparison",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "analysis_id": {
+      "const": "NOEMA-2026-005-MEMORY-004-RUN122-CPU-ATTRIBUTION"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "source_result_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "const": "cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e"
+    },
+    "source_tested_head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "const": "4208df8f593e243dc6935a2e0d01c9e3a82c53a4"
+    },
+    "visible_cgroup_cpu_capacity_upper_bound": {
+      "const": 4
+    },
+    "validated_working_sets": {
+      "const": 4
+    },
+    "validated_cases": {
+      "const": 60
+    },
+    "validated_measurement_samples": {
+      "const": 300
+    },
+    "recomputed_speedup_values": {
+      "const": 48
+    },
+    "worker_clock_sample_checks": {
+      "const": 300
+    },
+    "worker_cpu_sum_to_wall_by_requested_team": {
+      "type": "object",
+      "required": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "1": {
+          "$ref": "#/$defs/teamSummary"
+        },
+        "2": {
+          "$ref": "#/$defs/teamSummary"
+        },
+        "4": {
+          "$ref": "#/$defs/teamSummary"
+        },
+        "8": {
+          "$ref": "#/$defs/teamSummary"
+        }
+      }
+    },
+    "process_cpu_to_wall_by_requested_team": {
+      "type": "object",
+      "required": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "1": {
+          "$ref": "#/$defs/processSummary"
+        },
+        "2": {
+          "$ref": "#/$defs/processSummary"
+        },
+        "4": {
+          "$ref": "#/$defs/processSummary"
+        },
+        "8": {
+          "$ref": "#/$defs/processSummary"
+        }
+      }
+    },
+    "process_cpu_capacity_diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threshold",
+        "samples_over_threshold",
+        "total_samples",
+        "all_over_threshold_in_24MiB",
+        "maximum_ratio",
+        "outliers"
+      ],
+      "properties": {
+        "threshold": {
+          "const": 4.05
+        },
+        "samples_over_threshold": {
+          "const": 7
+        },
+        "total_samples": {
+          "const": 300
+        },
+        "all_over_threshold_in_24MiB": {
+          "const": true
+        },
+        "maximum_ratio": {
+          "const": 7.545751
+        },
+        "outliers": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "working_set",
+              "method",
+              "requested_workers",
+              "sample_index",
+              "process_cpu_to_wall_ratio",
+              "worker_cpu_sum_to_wall_ratio"
+            ],
+            "properties": {
+              "working_set": {
+                "const": "24MiB"
+              },
+              "method": {
+                "enum": [
+                  "openmp_naive_partials",
+                  "openmp_long_double"
+                ]
+              },
+              "requested_workers": {
+                "enum": [
+                  1,
+                  4,
+                  8
+                ]
+              },
+              "sample_index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "process_cpu_to_wall_ratio": {
+                "type": "number",
+                "minimum": 4.05
+              },
+              "worker_cpu_sum_to_wall_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4.05
+              }
+            }
+          }
+        }
+      }
+    },
+    "eight_worker_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparisons",
+        "eight_worker_faster_count",
+        "all_eight_worker_medians_below_four_worker_medians",
+        "details"
+      ],
+      "properties": {
+        "comparisons": {
+          "const": 8
+        },
+        "eight_worker_faster_count": {
+          "const": 0
+        },
+        "all_eight_worker_medians_below_four_worker_medians": {
+          "const": true
+        },
+        "details": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "working_set",
+              "method",
+              "four_worker_speedup",
+              "eight_worker_speedup",
+              "eight_worker_faster"
+            ],
+            "properties": {
+              "working_set": {
+                "enum": [
+                  "24MiB",
+                  "96MiB",
+                  "384MiB",
+                  "768MiB"
+                ]
+              },
+              "method": {
+                "enum": [
+                  "openmp_long_double",
+                  "openmp_neumaier_state"
+                ]
+              },
+              "four_worker_speedup": {
+                "type": "number"
+              },
+              "eight_worker_speedup": {
+                "type": "number"
+              },
+              "eight_worker_faster": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  },
+  "$defs": {
+    "teamSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "samples",
+        "median_worker_cpu_sum_to_wall",
+        "min_worker_cpu_sum_to_wall",
+        "max_worker_cpu_sum_to_wall"
+      ],
+      "properties": {
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "median_worker_cpu_sum_to_wall": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_worker_cpu_sum_to_wall": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_worker_cpu_sum_to_wall": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "processSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "samples",
+        "median_process_cpu_to_wall",
+        "max_process_cpu_to_wall"
+      ],
+      "properties": {
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "median_process_cpu_to_wall": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_process_cpu_to_wall": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
