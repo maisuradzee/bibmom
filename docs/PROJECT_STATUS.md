@@ -2847,7 +2847,7 @@ Full audit: `docs/run-audits/2026-11-30-run-115.md`.
 - **AquaSignal / NOEMA-006:** PR #550 merged; official WIS Georgia landing-page access boundary recorded. No underlying freshwater view/API retrieved. Submission, ministerial approval, public release, implementation and data access remain unverified; 2026-12-01 deadline is upcoming at this snapshot.
 - **NOEMA-007:** reviewed; no new warning receipt/action outcome dataset.
 - **NOEMA-009:** reviewed; no new JMP/GLAAS or Georgian wastewater input data.
-- **INFRA-001:** Main protection remains owner-blocked: branch metadata `protected=false`, rulesets empty, protection endpoint 403. PR #358 is 6 ahead / 1,288 behind; PR #429 is 14 ahead / 1,067 behind. Neither was merged or rebased.
+- **INFRA-001:** Main protection remains owner-blocked: branch metadata `protected=false`, rulesets empty, protection endpoint 403. PR #358 is 6 ahead / 1,312 behind; PR #429 is 14 ahead / 1,091 behind. Both have 0 submitted reviews and mergeability currently unknown. Neither was merged or rebased.
 - Catalogue: 73 Preliminary / 0 Published. Pages deployment after Run118 has not been verified.
 
 Full audit: `docs/run-audits/2026-11-30-run-118.md`.
