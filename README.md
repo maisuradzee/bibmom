@@ -6,7 +6,7 @@
 
 - Four-worker median speedup: long-double 4.258–4.290×; Neumaier-state 2.250–2.401× on this runner only. Eight workers did not consistently outperform four against a visible four-CPU cgroup upper bound.
 - Worker-local CPU clocks were available for every case. The visible cgroup mount may hide outer ancestors; L3 ratios do not prove cache residency; effective input throughput is not DRAM bandwidth.
-- Frozen Run122 result, manifest, schema and reproducer are proposed in PR #561. Physical-host x86-64/ARM64 replication remains outstanding.
+- Frozen Run122 result, manifest, schema and reproducer are proposed in PR #563. Physical-host x86-64/ARM64 replication remains outstanding.
 - INFRA-001: PR #429 is 14 ahead / 1,236 behind and PR #358 is 6 ahead / 1,457 behind; both diverged, unmergeable and have no submitted reviews. Issue #362 has the exact current read-back. Live branch-protection settings were not available through the connected metadata endpoint.
 - AquaSignal, NOEMA-007 and NOEMA-009 remain data/permission blocked; no new non-submission, operational-warning, causal or environmental-compliance claim is made.
 
