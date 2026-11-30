@@ -158,21 +158,14 @@ def _register_builtin_handlers(
         if not isinstance(file_id, str):
             raise NonRetryableJobError("file.audit.inspect requires a file_id.")
         intake_store.set_status(file_id, "running")
-        try:
-            report = audit_uploaded_file(intake_store, file_id, heartbeat=context.heartbeat)
-            report_sha256 = intake_store.save_report(file_id, report)
-            return {
-                "file_id": file_id,
-                "audit_status": report["status"],
-                "report_sha256": report_sha256,
-                "findings": report["summary"]["findings_total"],
-            }
-        except Exception as exc:
-            try:
-                intake_store.set_status(file_id, "failed", error=f"{type(exc).__name__}: {exc}")
-            except Exception:
-                LOGGER.exception("Could not record failed file audit for %s", file_id)
-            raise
+        report = audit_uploaded_file(intake_store, file_id, heartbeat=context.heartbeat)
+        report_sha256 = intake_store.save_report(file_id, report)
+        return {
+            "file_id": file_id,
+            "audit_status": report["status"],
+            "report_sha256": report_sha256,
+            "findings": report["summary"]["findings_total"],
+        }
 
     registry.register("system.selfcheck.mission", validate_mission)
     registry.register("system.selfcheck.queue", verify_queue)
