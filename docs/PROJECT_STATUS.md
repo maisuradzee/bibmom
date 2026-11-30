@@ -2669,6 +2669,6 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 ### Verification and publication boundary
 
 - PR #506: Quality CI success (1,629 tests, one optional skip), native x86-64 and ARM64 hosted jobs success, WRP reproduction success; merged at the exact tested head.
-- PR #507: Quality CI, native hosted jobs and WRP reproduction were running at the time of this update; no merge claim is made.
+- PR #507: Quality CI, native hosted x86-64/ARM64 jobs and WRP reproduction passed at exact head `26797b64d88f933e54649f031068d97b105a1799`; PR merged at `14cade5ca34eb0f0cedf294779c34b4f3aa73016`.
 - GitHub Pages deployment after PR #506 was not independently verified in this run; the site is not declared updated from a PR or merge alone.
 - All new research remains Preliminary. No record was promoted to Published; no private data, raw EIA personal data, private keys or restricted environmental samples were added.
