@@ -191,6 +191,13 @@ jobs:
           test -f data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.schema.json
           test -f tests/test_noema005_mantissa_tie_adversarial.py
           test -f tests/test_noema005_mantissa_tie_protocol_schema.py
+          test -f data/noema-005/mantissa-tie-adversarial-result-run130-2026-11-30.json
+          test -f data/noema-005/mantissa-tie-adversarial-result-run130-2026-11-30.schema.json
+          test -f research/preprints/NOEMA-2026-092-noema005-adversarial-mantissa-tie-differential-2026-11-30.md
+          test -f scripts/reproduce_noema005_run130_mantissa_tie.py
+          test -f tests/test_noema005_mantissa_tie_result.py
+          test -f docs/run-audits/2026-11-30-run-130.md
+          test -f tests/test_run130_status_sync.py
           test -f data/noema-006/water-monitoring-plan-milestones-2027-run130-2026-11-30.json
           test -f data/noema-006/water-monitoring-plan-milestones-2027-run130-2026-11-30.schema.json
           test -f scripts/reproduce_noema006_2027_plan_milestones.py
