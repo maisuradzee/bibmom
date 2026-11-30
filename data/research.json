@@ -5616,17 +5616,17 @@
       "title": "NOEMA-005-ის native 40-limb binary64 აკუმულატორის სტატიკური დიაპაზონის მტკიცება",
       "date": "2026-11-30",
       "category": "რიცხვითი სიზუსტე, პარალელური reduction და overflow-ის უსაფრთხოება",
-      "summary": "არსებული C/OpenMP 40-ლიმბიანი signed accumulator-ის წყაროს მიხედვით დადგინდა, რომ მიმდინარე benchmark-ის 10^12 repeat-count და 3 მნიშვნელობა თითო repeat-ზე შეზღუდვის პირობებში ნებისმიერი finite binary64 ჯამის აბსოლუტური მნიშვნელობა 2^2140-ზე ნაკლებია, მაშინ როცა signed ზღვარი 2^2559-ია — მინიმუმ 419 ბიტის headroom. ეს სტატიკური მტკიცებაა და არა CPU benchmark.",
+      "summary": "არსებული C/OpenMP 40-ლიმბიანი signed accumulator-ის წყაროს მიხედვით დადგინდა, რომ მიმდინარე benchmark-ის 10^12 repeat-count და 3 მნიშვნელობა თითო repeat-ზე შეზღუდვის პირობებში ნებისმიერი finite binary64 ჯამის აბსოლუტური მნიშვნელობა 2^2140-ზე ნაკლებია, მაშინ როცა signed ზღვარი 2^2559-ია — მინიმუმ 419 ბიტის headroom. ეს სტატიკური მტკიცებაა და არა CPU benchmark. Run106 automated the provenance boundary: the reproducer verifies the exact native C Git blob SHA-1, parses the limb/repeat/value macros, and rejects drift in the repeat-cap guard, count expression or triplet index before accepting the frozen arithmetic proof.",
       "file": "research/preprints/NOEMA-2026-074-noema005-native-accumulator-range-proof-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "NOEMA native accumulator benchmark source",
           "authors": [
             "NOEMA research repository"
           ],
-          "citation": "scripts/noema005_native_accumulator_benchmark.c; pinned blob SHA 6273bf5651a8ba7df0ca70eb1848c296fe2811c3.",
+          "citation": "scripts/noema005_native_accumulator_benchmark.c; pinned blob SHA 50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1.",
           "url": "https://github.com/maisuradzee/bibmom/blob/main/scripts/noema005_native_accumulator_benchmark.c",
           "type": "repository_source_code",
           "publication_date": "2026-11-30",
@@ -5645,7 +5645,7 @@
         }
       ],
       "methodology": {
-        "source_inspection": "Inspected the pinned C source for EXACT_LIMBS, signed representation, finite-input rejection, overflow checks, rounding and repeat-count cap.",
+        "source_inspection": "Pinned native C Git blob is verified with Git's blob SHA-1; EXACT_LIMBS, MAX_REPEAT_COUNT and VALUES_PER_REPEAT are parsed from the source, and the cap guard, count expression and triplet index are checked fail-closed before arithmetic reproduction.",
         "arithmetic": "Recomputed maximum finite binary64 integer magnitude on the 2^-1074 lattice and multiplied by the maximum benchmark element count using arbitrary-precision integer arithmetic.",
         "physical_benchmark": false,
         "c_compilation": false,
@@ -5656,7 +5656,8 @@
         "Bound applies to the current benchmark's 10^12 repeat-count and exactly three values per repeat.",
         "Future streaming APIs or larger counts must re-derive the bound; checked-overflow branches must remain.",
         "Python and C implementations have not yet been differentially compared bit-for-bit.",
-        "No physical x86-64 or ARM64 runtime/RSS measurement was performed."
+        "No physical x86-64 or ARM64 runtime/RSS measurement was performed.",
+        "Source-contract parsing is deliberately narrow: an intentional C refactor must update the verifier and frozen source pin together; the parser is not a C compiler or full semantic proof."
       ]
     }
   ]
