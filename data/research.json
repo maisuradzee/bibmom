@@ -7359,6 +7359,159 @@
         "No memory-controller counters, cache-miss counters, NUMA placement or isolated per-method RSS were collected.",
         "No hardware DRAM bandwidth or cache-residency claim is supported."
       ]
+    },
+    {
+      "id": "NOEMA-2026-089",
+      "title": "საქართველოს ჯანდაცვის დაწესებულებების WASH FIT — განმეორებადი feasibility pilot-ის პროტოკოლი",
+      "date": "2026-11-30",
+      "category": "healthcare_facility_wash_evaluation_and_feasibility",
+      "summary": "შეიქმნა დიზაინზე შეზღუდული, prospective repeated-measures feasibility pilot-ის პროტოკოლი WASH FIT-ის მეორე გამოცემისთვის. იგი გამოყოფს შეფასების completion-ს, item completeness-ს, inter-rater agreement-ს, action traceability-სა და verified closure-ს სერვისის outputs-ისგან, ორგანიზაციული outcomes-ისგან და კლინიკური impact-ისგან. ფიქსირებული დაწესებულებების რაოდენობა და causal/effectiveness power განზრახ არ არის მითითებული: საქართველოს facility sampling frame, cluster sizes, outcome prevalence და ICC ჯერ არ არის მიღებული. პროტოკოლი კრძალავს პაციენტის მონაცემებს, დაწესებულების სახელებსა და ზუსტ კოორდინატებს; რეალური მონაცემის შეგროვებამდე მოითხოვს უწყების ავტორიზაციას, facility permission-ს, data-use agreement-სა და შესაბამის ეთიკურ გადაწყვეტილებას. ეს არის Preliminary design-only პროტოკოლი და არა დამტკიცებული კვლევა ან საველე შედეგი.",
+      "file": "research/preprints/NOEMA-2026-089-georgia-hcf-wash-feasibility-pilot.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Does WASH FIT Improve Water, Sanitation, and Hygiene and Related Health Impacts in Healthcare Facilities? A Systematic Review",
+          "authors": [
+            "Hannah Lineberger",
+            "Ryan Cronk",
+            "Sena Kpodzro",
+            "Aaron Salzberg",
+            "Darcy M. Anderson"
+          ],
+          "citation": "Int J Environ Res Public Health. 2025;22(5):708. DOI: 10.3390/ijerph22050708.",
+          "url": "https://doi.org/10.3390/ijerph22050708",
+          "type": "peer_reviewed_systematic_review",
+          "publication_date": "2025-04-30",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WASH FIT: A practical guide for improving quality of care through water, sanitation and hygiene in health care facilities, second edition",
+          "authors": [
+            "World Health Organization",
+            "UNICEF"
+          ],
+          "citation": "WHO/UNICEF, 2022, second edition. ISBN 978-92-4-004323-7.",
+          "url": "https://www.unicef.org/documents/who-unicef-water-sanitation-health-facility-improvement-tool-wash-fit",
+          "type": "official_primary_guideline",
+          "publication_date": "2022",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "The stepped wedge cluster randomised trial: rationale, design, analysis, and reporting",
+          "authors": [
+            "K. Hemming",
+            "T. P. Haines",
+            "P. J. Chilton",
+            "A. J. Girling",
+            "R. J. Lilford"
+          ],
+          "citation": "BMJ. 2015;350:h391. DOI: 10.1136/bmj.h391.",
+          "url": "https://doi.org/10.1136/bmj.h391",
+          "type": "peer_reviewed_methods_article",
+          "publication_date": "2015",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Sample size determination for external pilot cluster randomised trials with binary feasibility outcomes: a tutorial",
+          "authors": [
+            "Karla Hemming",
+            "Monica Taljaard",
+            "E. Gkini",
+            "Jonathan Bishop"
+          ],
+          "citation": "Hemming K, Taljaard M, Gkini E, Bishop J. Pilot Feasibility Stud. 2023;9:163. DOI: 10.1186/s40814-023-01384-1.",
+          "url": "https://doi.org/10.1186/s40814-023-01384-1",
+          "type": "peer_reviewed_methods_article",
+          "publication_date": "2023",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "CONSORT 2010 statement: extension to randomised pilot and feasibility trials",
+          "authors": [
+            "S. M. Eldridge",
+            "C. L. Chan",
+            "M. J. Campbell",
+            "C. M. Bond",
+            "S. Hopewell",
+            "L. Thabane",
+            "G. A. Lancaster"
+          ],
+          "citation": "Pilot Feasibility Stud. 2016. DOI: 10.1186/s40814-016-0105-8. Scope note: the extension addresses randomised pilot/feasibility trials and does not directly apply to this non-randomised protocol. Scope note: designed for randomised trials; relevant items may be adapted for non-randomised feasibility studies as discussed by Lancaster & Thabane (2019).",
+          "url": "https://doi.org/10.1186/s40814-016-0105-8",
+          "type": "peer_reviewed_reporting_guideline",
+          "publication_date": "2016",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015-2025",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP 2026 report, Annex 3; Georgia 2025 reference-year estimates, as summarised in NOEMA-2026-079.",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3",
+          "type": "primary_official_report",
+          "publication_date": "2026",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Standards for Reporting Implementation Studies (StaRI) Statement",
+          "authors": [
+            "Hilary Pinnock",
+            "Melanie Barwick",
+            "Christopher R. Carpenter",
+            "Sandra Eldridge",
+            "Gonzalo Grandes",
+            "Chris J. Griffiths",
+            "Joanne Rycroft-Malone",
+            "Paul Meissner",
+            "Elizabeth Murray",
+            "Anita Patel",
+            "Aziz Sheikh",
+            "Stephanie J. C. Taylor"
+          ],
+          "citation": "BMJ. 2017;356:i6795. DOI: 10.1136/bmj.i6795.",
+          "url": "https://doi.org/10.1136/bmj.i6795",
+          "type": "peer_reviewed_reporting_guideline",
+          "publication_date": "2017-03-06",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Guidelines for reporting non-randomised pilot and feasibility studies",
+          "authors": [
+            "Gillian A. Lancaster",
+            "Lehana Thabane"
+          ],
+          "citation": "Pilot Feasibility Stud. 2019;5:114. DOI: 10.1186/s40814-019-0499-1.",
+          "url": "https://doi.org/10.1186/s40814-019-0499-1",
+          "type": "peer_reviewed_reporting_guideline",
+          "publication_date": "2019-10-06",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "protocol": "data/noema-009/georgia-hcf-wash-feasibility-pilot-protocol-2026-11-30.json",
+        "schema": "data/noema-009/georgia-hcf-wash-feasibility-pilot-protocol-2026-11-30.schema.json",
+        "validator": "scripts/validate_noema009_hcf_wash_pilot_protocol.py",
+        "tests": "tests/test_noema009_hcf_wash_pilot_protocol.py",
+        "validation": "Closed JSON Schema, deterministic invariant checks, privacy/causal-claim/sample-size mutation tests and five-domain separation tests.",
+        "design": "Design-only repeated-measures feasibility pilot at baseline, 6 and 12 months; no randomization, comparator or causal estimate in this phase.",
+        "sample_size": "No fixed facility count or effectiveness power; require a verified sampling frame, cluster count/size, feasibility-outcome prevalence, ICC and missingness assumptions before calculation.",
+        "data_status": "No real facility, patient, staff, clinical or private operational data accessed or stored.",
+        "implementation_strategy": "Separates the WASH FIT intervention from the proposed authority-approved implementation strategy and records fidelity/adaptation requirements using the StaRI dual-strand principle."
+      },
+      "limitations": [
+        "No Georgian healthcare-facility sampling frame, facility-level WASH FIT assessment, HMIS extract or authorised aggregate data were obtained.",
+        "JMP 2025 reference-year estimates are modelled national estimates and are not a facility-level baseline or denominator.",
+        "The 2025 systematic review's included implementation studies used the first WASH FIT edition; second-edition effectiveness remains unevaluated by that review.",
+        "The proposed 0/6/12-month schedule is a protocol choice informed by the review's 6-12-month improvement-cycle description, not a legal or universal requirement.",
+        "No fixed sample size, power, causal effect, healthcare-associated infection effect or mortality effect is claimed.",
+        "Purposive feasibility sampling is not nationally representative.",
+        "A stepped-wedge design is conditional, not the default; time trends, ICC, cluster count and rollout randomization must be addressed.",
+        "No real facility, patient, staff, location or private operational data were processed.",
+        "The feasibility schedule, implementation strategy and progression metrics are proposals; they have not yet been co-designed or approved by the competent health authority and frontline facility teams."
+      ],
+      "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-089-georgia-hcf-wash-feasibility-pilot.md"
     }
   ]
 }
