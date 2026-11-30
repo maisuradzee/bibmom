@@ -35,7 +35,7 @@ def reference(values: list[float]) -> tuple[int, int]:
     try:
         rounded = float(exact)
     except OverflowError:
-        rounded = math.copysign(math.inf, exact.numerator)
+        rounded = math.inf if exact.numerator >= 0 else -math.inf
     return scaled.numerator, bits_of(rounded)
 
 
