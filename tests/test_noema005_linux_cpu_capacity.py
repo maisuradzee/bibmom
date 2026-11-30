@@ -45,7 +45,7 @@ class LinuxCpuCapacityTests(unittest.TestCase):
         self.assertEqual(mounts, [("/tenant", "/tmp/cgroup mount")])
         self.assertIsNone(resolve_cgroup2_path("/tenant2/job", mounts))
         resolved = resolve_cgroup2_path("/tenant/job", mounts)
-        self.assertEqual(resolved, (Path("/tmp/cgroup mount/job"), Path("/tmp/cgroup mount")))
+        self.assertEqual(resolved, (Path("/tmp/cgroup mount/job"), Path("/tmp/cgroup mount"), "/tenant"))
 
     def test_ancestor_quota_and_effective_cpuset_are_combined_without_path_output(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -67,12 +67,12 @@ class LinuxCpuCapacityTests(unittest.TestCase):
             )
             self.assertEqual(result["status"], "available")
             self.assertEqual(result["cgroup_v2_status"], "available")
-            self.assertEqual(result["affinity_cpu_count"], 3)
+            self.assertEqual(result["launcher_thread_affinity_cpu_count"], 3)
             self.assertEqual(result["cpuset_effective_cpu_count"], 3)
-            self.assertEqual(result["affinity_cpuset_intersection_count"], 2)
+            self.assertEqual(result["launcher_thread_cpuset_intersection_count"], 2)
             self.assertEqual(result["finite_cpu_quota_ancestor_count"], 1)
             self.assertEqual(result["quota_core_equivalent_upper_bound"], 4.0)
-            self.assertEqual(result["effective_cpu_capacity_upper_bound"], 2)
+            self.assertEqual(result["visible_cgroup_cpu_capacity_upper_bound"], 3)
             self.assertFalse(result["privacy"]["cpu_ids_included"])
             self.assertFalse(result["privacy"]["cgroup_paths_included"])
             self.assertNotIn(str(mountpoint), str(result))
@@ -99,20 +99,21 @@ class LinuxCpuCapacityTests(unittest.TestCase):
             )
             self.assertEqual(result["finite_cpu_quota_ancestor_count"], 2)
             self.assertEqual(result["quota_core_equivalent_upper_bound"], 2.0)
-            self.assertEqual(result["effective_cpu_capacity_upper_bound"], 2.0)
+            self.assertEqual(result["visible_cgroup_cpu_capacity_upper_bound"], 2.0)
 
-    def test_affinity_only_is_reported_as_partial_not_as_full_host_capacity(self):
+    def test_affinity_only_does_not_claim_cgroup_capacity(self):
         result = collect_linux_cpu_capacity("", "", {2, 4, 6}, lambda _path: None)
-        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["status"], "partial")
         self.assertEqual(result["cgroup_v2_status"], "cgroup_v2_mount_not_found")
-        self.assertEqual(result["effective_cpu_capacity_upper_bound"], 3)
+        self.assertEqual(result["visible_cgroup_cpu_capacity_upper_bound"], None)
+        self.assertEqual(result["launcher_thread_affinity_cpu_count"], 3)
         self.assertEqual(result["finite_cpu_quota_ancestor_count"], 0)
 
     def test_missing_capacity_sources_remain_unknown_not_zero(self):
         result = collect_linux_cpu_capacity("", "", None, lambda _path: None)
         self.assertEqual(result["status"], "partial")
-        self.assertIsNone(result["effective_cpu_capacity_upper_bound"])
-        self.assertIsNone(result["affinity_cpu_count"])
+        self.assertIsNone(result["visible_cgroup_cpu_capacity_upper_bound"])
+        self.assertIsNone(result["launcher_thread_affinity_cpu_count"])
         self.assertIsNone(result["cpuset_effective_cpu_count"])
 
 
