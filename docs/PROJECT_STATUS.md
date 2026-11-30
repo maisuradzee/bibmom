@@ -10,7 +10,7 @@ NOEMA-2026-042 was updated to version 1.1 and remains Preliminary. The underlyin
 
 ### INFRA-001 — live governance read-back
 
-Pinned to pre-Run130 Main SHA 6fdd35f78dfc14ea040d916d9b47e5ab204679f8, GitHub branch metadata reports `protected=false`; the repository rulesets collection returns an empty list; the classic branch-protection endpoint returns HTTP 403 for this integration. These are separate observations: the 403 is not evidence of protection. The exact Main comparisons were PR #429 14 ahead / 1,487 behind, #358 6 ahead / 1,708 behind, and #558 31 ahead / 285 behind. PR mergeability was null/unknown at read time, not true. All remain held pending exact-current-Main reconciliation and owner/admin protection plus independent review. No rebase, force-push, restore or protection change was performed. Counts must be refreshed after Run130/Run131 merges.
+Pinned to post-Run130 Main SHA 663c5ed2a5ebc02a40bdfe70f9a6073d6f286d22, GitHub branch metadata reports `protected=false`; the repository rulesets collection returns an empty list; the classic branch-protection endpoint returns HTTP 403 for this integration. These are separate observations: the 403 is not evidence of protection. The exact Main comparisons were PR #429 14 ahead / 1,523 behind, #358 6 ahead / 1,744 behind, and #558 31 ahead / 321 behind. PR mergeability was null/unknown at read time, not true. All remain held pending owner/admin protection, exact-current-Main reconciliation and independent review. No rebase, force-push, restore or protection change was performed.
 
 ### Run130 PR #581 — CI regression repair
 
