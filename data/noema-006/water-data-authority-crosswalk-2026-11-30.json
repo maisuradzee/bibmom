@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "status": "preliminary",
+  "source_scope": "Primary Georgian legal text and official NEA notices; metadata-only crosswalk, no agency request or data payload.",
+  "sources": [
+    {
+      "id": "WATER_LAW_ART31_3",
+      "title": "Water Resources Management Law of Georgia — Article 31(3)",
+      "publisher": "Legislative Herald of Georgia (Matsne)",
+      "publication_date": "2026-09-16",
+      "url": "https://matsne.gov.ge/ka/document/view/5846594",
+      "legal_reference": "Article 31(3)",
+      "accessed_at": "2026-11-30",
+      "scope_note": "The National Food Agency carries out state control of drinking-water quality and provides consumers with information about drinking-water quality status. The cited clause does not establish that raw sample-level datasets are automatically downloadable."
+    },
+    {
+      "id": "WATER_LAW_ART32_3",
+      "title": "Water Resources Management Law of Georgia — Article 32(3)",
+      "publisher": "Legislative Herald of Georgia (Matsne)",
+      "publication_date": "2026-09-16",
+      "url": "https://matsne.gov.ge/ka/document/view/5846594",
+      "legal_reference": "Article 32(3)",
+      "accessed_at": "2026-11-30",
+      "scope_note": "The National Environmental Agency conducts state water monitoring and supplies quantitative and qualitative observation data to interested parties on request; it also regularly disseminates hydrological forecasts/warnings and information about water-body pollution."
+    },
+    {
+      "id": "DECREE_447_ART3_2",
+      "title": "Government Decree No.447 — water-resources monitoring planning and implementation",
+      "publisher": "Legislative Herald of Georgia (Matsne)",
+      "publication_date": "2026-09-15",
+      "url": "https://www.matsne.gov.ge/ka/document/view/7000572",
+      "legal_reference": "Article 3(2)(a)-(c)",
+      "accessed_at": "2026-11-30",
+      "scope_note": "NEA prepares the annual state water-monitoring plan for ministerial approval by 1 December, stores monitoring data in standardised formats, and provides access subject to environmental-information access, data-protection and confidentiality laws."
+    },
+    {
+      "id": "NEA_GIS_CATALOGUE",
+      "title": "MEPA GIS spatial-data catalogue, page 7",
+      "publisher": "Ministry of Environmental Protection and Agriculture of Georgia",
+      "publication_date": "undated",
+      "url": "https://portal.mepa.gov.ge/Ge/User/data?Links-page=7",
+      "legal_reference": "Records NEA122-NEA124",
+      "accessed_at": "2026-11-30",
+      "scope_note": "Catalogue metadata identifies public/free station-location layers but does not itself prove payload retrieval, a public API, sample-level results or reuse permission."
+    },
+    {
+      "id": "NEA_GROUNDWATER_NOTICE",
+      "title": "2021-2025 groundwater monitoring report and nitrate-risk field methodology prepared",
+      "publisher": "National Environmental Agency of Georgia",
+      "publication_date": "2026-11-26",
+      "url": "https://nea.gov.ge/ajs/News/3461",
+      "legal_reference": "Official announcement",
+      "accessed_at": "2026-11-30",
+      "scope_note": "The notice describes the report and methodology as prepared and links an FTP RAR archive; the linked binary payload was not retrieved or inspected."
+    }
+  ],
+  "roles": [
+    {
+      "purpose": "state_water_resource_monitoring",
+      "authority": "NEA",
+      "legal_basis": [
+        "WATER_LAW_ART32_3",
+        "DECREE_447_ART3_2"
+      ],
+      "scope": "Environmental state monitoring of surface-water and groundwater bodies, including quantitative and qualitative observation data.",
+      "data_delivery": "Article 32(3) says quantitative and qualitative observation data are supplied to interested parties on request; hydrological forecasts/warnings and water-body pollution information are regularly disseminated.",
+      "release_boundary": "A role match is not a disclosure decision. Apply environmental-information access, data-protection, confidentiality, payload, data-dictionary and reuse checks before transfer or ingestion."
+    },
+    {
+      "purpose": "drinking_water_quality_state_control",
+      "authority": "NFA",
+      "legal_basis": [
+        "WATER_LAW_ART31_3"
+      ],
+      "scope": "State control of drinking-water quality and consumer-facing information about drinking-water quality status.",
+      "data_delivery": "Article 31(3) establishes the NFA control and consumer-information role; the cited clause alone does not establish an open raw-sample API or automatic third-party access to microdata.",
+      "release_boundary": "Request consumer-facing information or a separately authorised aggregate/export; verify the applicable disclosure basis, privacy, confidentiality, denominator and reuse terms before use."
+    }
+  ],
+  "non_equivalences": [
+    "NEA environmental-water monitoring observations are not the same dataset as NFA drinking-water quality state-control records.",
+    "A groundwater station-location layer is not a sample-result time series.",
+    "A public/free catalogue label is not a machine-readable licence or proof of a downloadable payload.",
+    "A statutory authority-role match is not an access grant, data-use permission or potability decision.",
+    "A missing public submission receipt before the statutory deadline is not evidence of non-submission."
+  ],
+  "plan_deadline": {
+    "plan_year": 2027,
+    "submission_deadline": "2026-12-01",
+    "snapshot_date": "2026-11-30",
+    "status": "upcoming_not_due",
+    "submission_receipt_located": false,
+    "approval_instrument_located": false,
+    "public_plan_located": false,
+    "interpretation": "At this snapshot the statutory deadline has not elapsed. The checked public pages did not expose a submission receipt or approved 2027 plan, but no conclusion about non-submission or non-compliance is made."
+  },
+  "privacy_boundary": {
+    "public_repository_contains_personal_data": false,
+    "public_repository_contains_well_owner_records": false,
+    "public_repository_contains_precise_private_well_coordinates": false,
+    "raw_sample_payloads_retrieved": false,
+    "rule": "Keep environmental monitoring, drinking-water state control and private well-registry records separate. Do not publish owner identifiers, contact details, cadastral codes, exact private-well coordinates or non-public sample records."
+  },
+  "interpretation": "The law defines two distinct operational routes: NEA for state water-resource monitoring observations and NFA for drinking-water quality state control and consumer information. AquaSignal must preserve the authority and denominator of each dataset. The legal crosswalk routes a request to the statutory role only; it never authorizes release or ingestion.",
+  "methodology": "Manual review of the consolidated Water Resources Management Law of Georgia, Articles 31(3) and 32(3), Government Decree No.447 Article 3(2)(a)-(c), the official MEPA GIS catalogue page 7 and the NEA 2026-11-26 announcement on 2026-11-30. No agency request was submitted; no sample-level, personal or private registry data were obtained."
+}

@@ -19,7 +19,9 @@
     "claims",
     "limitations",
     "catalogue_id",
-    "agency_notice_crosswalk"
+    "agency_notice_crosswalk",
+    "field_classification",
+    "public_release_policy"
   ],
   "properties": {
     "schema_version": {
@@ -466,6 +468,112 @@
         "prohibited_inference": {
           "type": "string",
           "minLength": 50
+        }
+      }
+    },
+    "field_classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direct_identifiers",
+        "contact_data",
+        "identity_fields",
+        "exact_or_restricted_location",
+        "controlled_technical",
+        "controlled_water_quality",
+        "aggregate_candidates"
+      ],
+      "properties": {
+        "direct_identifiers": {
+          "const": [
+            "personal_number_or_tax_identification_code"
+          ]
+        },
+        "contact_data": {
+          "const": [
+            "contact_phone",
+            "email"
+          ]
+        },
+        "identity_fields": {
+          "const": [
+            "person_or_entity_name",
+            "laboratory_performer_identity"
+          ]
+        },
+        "exact_or_restricted_location": {
+          "const": [
+            "settlement_or_address",
+            "cadastral_code_if_available",
+            "utm_wgs84_x",
+            "utm_wgs84_y",
+            "wellhead_elevation_m"
+          ]
+        },
+        "controlled_technical": {
+          "const": [
+            "well_depth_m",
+            "well_construction",
+            "casing_diameter_and_intervals",
+            "filter_intervals",
+            "filter_total_length",
+            "filter_type_and_dimensions",
+            "lithological_log",
+            "aquifer_intervals",
+            "aquifer_thickness",
+            "static_water_level",
+            "drawdown",
+            "recovery",
+            "dynamic_water_level",
+            "specific_capacity",
+            "discharge",
+            "pump_type_and_capacity"
+          ]
+        },
+        "controlled_water_quality": {
+          "const": [
+            "field_results_if_sampled",
+            "laboratory_results_if_sampled"
+          ]
+        },
+        "aggregate_candidates": {
+          "const": [
+            "reporting_year",
+            "municipality_code",
+            "depth_band",
+            "aquifer_unit_class",
+            "registered_well_count",
+            "sampling_status_count",
+            "laboratory_result_availability_count"
+          ]
+        }
+      }
+    },
+    "public_release_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default",
+        "automatic_publication_approved",
+        "restricted_or_unknown_fields_block",
+        "aggregate_candidates_require_independent_disclosure_review",
+        "numeric_small_cell_threshold"
+      ],
+      "properties": {
+        "default": {
+          "const": "deny"
+        },
+        "automatic_publication_approved": {
+          "const": false
+        },
+        "restricted_or_unknown_fields_block": {
+          "const": true
+        },
+        "aggregate_candidates_require_independent_disclosure_review": {
+          "const": true
+        },
+        "numeric_small_cell_threshold": {
+          "const": "not_asserted"
         }
       }
     }

@@ -8,13 +8,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Run105StatusSyncTests(unittest.TestCase):
-    def test_readme_and_project_status_are_run105(self):
+    def test_readme_and_project_status_preserve_run105_history_and_identify_run107(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
-        self.assertIn("**Run105**", readme[:500])
-        self.assertTrue(status.startswith("## Run105 — 2026-11-30"))
-        self.assertIn("fe14700adc022dcec0cedbc31ab5585c1ab1a978", status[:2500])
+        self.assertIn("### Run109 — AquaSignal authority separation", readme[:1800])
+        self.assertIn("### Run108 — Decree 424", readme)
+        self.assertIn("### Run107 — 2026-11-30", readme)
+        self.assertIn("**Run105**", readme)
+        self.assertTrue(status.startswith("## Run109 — 2026-11-30"))
+        self.assertIn("## Run108 — 2026-11-30", status)
+        self.assertIn("## Run105 — 2026-11-30", status)
+        self.assertIn("## Run107 — 2026-11-30", status)
+        self.assertIn("bd0d6d056bff4689b324bad852d610b00124f183", readme)
+        self.assertIn("bd0d6d056bff4689b324bad852d610b00124f183", status)
         self.assertIn("Run104 archive", readme)
         self.assertIn("Run104 archive", status)
 
@@ -22,10 +29,10 @@ class Run105StatusSyncTests(unittest.TestCase):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
-        self.assertEqual(len(catalogue["research"]), 65)
-        self.assertIn("NOEMA-2026-075", {item["id"] for item in catalogue["research"]})
-        self.assertEqual({x["id"] for x in catalogue["research"][-3:]}, {"NOEMA-2026-073", "NOEMA-2026-074", "NOEMA-2026-075"})
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 65)
+        self.assertEqual(len(catalogue["research"]), 66)
+        self.assertEqual(catalogue["research"][-1]["id"], "NOEMA-2026-076")
+        self.assertEqual(catalogue["research"][-1]["status"], "preliminary")
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 66)
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_infra_readback_and_exact_main_pages_deployment(self):

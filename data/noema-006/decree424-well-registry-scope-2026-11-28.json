@@ -203,5 +203,63 @@
     "terminology_note": "The NEA notice uses the household-well term ჭები, while Decree 424 regulates drilled boreholes ჭაბურღილები. The reviewed sources do not conclusively classify a mechanically drilled domestic borehole deeper than 20 metres on a homestead plot.",
     "interpretation_status": "clarification_required",
     "prohibited_inference": "Do not infer that every domestic groundwater point is covered by the registry, or that every mechanically drilled domestic borehole is exempt, without an authoritative classification."
+  },
+  "field_classification": {
+    "direct_identifiers": [
+      "personal_number_or_tax_identification_code"
+    ],
+    "contact_data": [
+      "contact_phone",
+      "email"
+    ],
+    "identity_fields": [
+      "person_or_entity_name",
+      "laboratory_performer_identity"
+    ],
+    "exact_or_restricted_location": [
+      "settlement_or_address",
+      "cadastral_code_if_available",
+      "utm_wgs84_x",
+      "utm_wgs84_y",
+      "wellhead_elevation_m"
+    ],
+    "controlled_technical": [
+      "well_depth_m",
+      "well_construction",
+      "casing_diameter_and_intervals",
+      "filter_intervals",
+      "filter_total_length",
+      "filter_type_and_dimensions",
+      "lithological_log",
+      "aquifer_intervals",
+      "aquifer_thickness",
+      "static_water_level",
+      "drawdown",
+      "recovery",
+      "dynamic_water_level",
+      "specific_capacity",
+      "discharge",
+      "pump_type_and_capacity"
+    ],
+    "controlled_water_quality": [
+      "field_results_if_sampled",
+      "laboratory_results_if_sampled"
+    ],
+    "aggregate_candidates": [
+      "reporting_year",
+      "municipality_code",
+      "depth_band",
+      "aquifer_unit_class",
+      "registered_well_count",
+      "sampling_status_count",
+      "laboratory_result_availability_count"
+    ]
+  },
+  "public_release_policy": {
+    "default": "deny",
+    "automatic_publication_approved": false,
+    "restricted_or_unknown_fields_block": true,
+    "aggregate_candidates_require_independent_disclosure_review": true,
+    "numeric_small_cell_threshold": "not_asserted"
   }
 }

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-076",
+  "reviewed_on": "2026-11-30",
+  "evidence_status": "official_agency_context",
+  "sources": [
+    {
+      "source_id": "nea-2021-groundwater-automatic-stations",
+      "publication_date": "2021-03-17",
+      "url": "https://nea.gov.ge/En/News/41",
+      "source_type": "official_agency_news",
+      "source_reported_facts": {
+        "automatic_stations": 7,
+        "basin": "Alazani artesian basin",
+        "municipalities": [
+          "Gurjaani",
+          "Sighnaghi",
+          "Kvareli",
+          "Lagodekhi"
+        ],
+        "reported_parameters": [
+          "discharge",
+          "temperature",
+          "dissolved solids",
+          "electrical conductivity",
+          "pH"
+        ],
+        "data_submission": "automatic_submission_to_NEA"
+      }
+    },
+    {
+      "source_id": "nea-2025-groundwater-network-count",
+      "publication_date": "2025-09-18",
+      "url": "https://nea.gov.ge/En/News/2335",
+      "source_type": "official_agency_news",
+      "source_reported_facts": {
+        "groundwater_monitoring_points": 72,
+        "groundwater_unit": "water_points",
+        "surface_water_monitoring_locations": 238,
+        "black_sea_monitoring_locations": 12
+      }
+    },
+    {
+      "source_id": "nea-2026-tianeti-field-training",
+      "publication_date": "2026-06-09",
+      "url": "https://nea.gov.ge/En/News/2409",
+      "source_type": "official_agency_news",
+      "source_reported_facts": {
+        "location": "Tianeti Municipality",
+        "automatic_groundwater_stations_used_for_training": true,
+        "field_equipment_and_data_registration_demonstrated": true
+      }
+    }
+  ],
+  "interpretation": {
+    "network_existence_supported_by_official_reports": true,
+    "public_station_payload_access_established": false,
+    "public_telemetry_feed_established": false,
+    "unique_station_count_established": false,
+    "time_series_continuity_established": false,
+    "seven_automatic_stations_2021_equals_72_points_2025": false,
+    "cross_matrix_aggregation_permitted": false,
+    "note": "The 2021 count is automatic stations in the Alazani artesian basin; the 2025 count is Agency-reported groundwater monitoring water points. The units, scope and reference dates differ. They must not be joined into a growth trend or treated as the same station set."
+  },
+  "data_needs": [
+    "station identifiers and status history",
+    "water-point-to-station crosswalk",
+    "monitoring programme and sampling frequency by station",
+    "parameter-specific sample and telemetry metadata",
+    "data dictionary and coordinate reference system",
+    "authorised access route and explicit reuse conditions"
+  ],
+  "limitations": [
+    "These are Agency-published aggregate/context statements, not independent field verification.",
+    "No station-level coordinates, IDs, telemetry, laboratory results or GIS payload were retrieved.",
+    "The 72 groundwater water points are not described as 72 automatic stations or 72 unique physical sites.",
+    "The 7 automatic stations reported in 2021 are not shown to be the same points counted in 2025.",
+    "Surface water and Black Sea counts remain separate matrices and are not combined with groundwater.",
+    "No public API, data dictionary, current operating status or reuse licence is established by these announcements."
+  ]
+}

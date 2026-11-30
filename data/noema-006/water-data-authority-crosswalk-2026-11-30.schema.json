@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal statutory water-data authority crosswalk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_date",
+    "status",
+    "source_scope",
+    "sources",
+    "roles",
+    "non_equivalences",
+    "plan_deadline",
+    "privacy_boundary",
+    "interpretation",
+    "methodology"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "preliminary"
+    },
+    "source_scope": {
+      "type": "string",
+      "minLength": 20
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "publisher",
+          "publication_date",
+          "url",
+          "legal_reference",
+          "accessed_at",
+          "scope_note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 2
+          },
+          "publication_date": {
+            "type": "string",
+            "pattern": "^(undated|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "legal_reference": {
+            "type": "string",
+            "minLength": 2
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "scope_note": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "purpose",
+          "authority",
+          "legal_basis",
+          "scope",
+          "data_delivery",
+          "release_boundary"
+        ],
+        "properties": {
+          "purpose": {
+            "enum": [
+              "state_water_resource_monitoring",
+              "drinking_water_quality_state_control"
+            ]
+          },
+          "authority": {
+            "enum": [
+              "NEA",
+              "NFA"
+            ]
+          },
+          "legal_basis": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 20
+          },
+          "data_delivery": {
+            "type": "string",
+            "minLength": 30
+          },
+          "release_boundary": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "non_equivalences": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "plan_deadline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_year",
+        "submission_deadline",
+        "snapshot_date",
+        "status",
+        "submission_receipt_located",
+        "approval_instrument_located",
+        "public_plan_located",
+        "interpretation"
+      ],
+      "properties": {
+        "plan_year": {
+          "const": 2027
+        },
+        "submission_deadline": {
+          "const": "2026-12-01",
+          "format": "date"
+        },
+        "snapshot_date": {
+          "const": "2026-11-30",
+          "format": "date"
+        },
+        "status": {
+          "const": "upcoming_not_due"
+        },
+        "submission_receipt_located": {
+          "const": false
+        },
+        "approval_instrument_located": {
+          "const": false
+        },
+        "public_plan_located": {
+          "const": false
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "privacy_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_repository_contains_personal_data",
+        "public_repository_contains_well_owner_records",
+        "public_repository_contains_precise_private_well_coordinates",
+        "raw_sample_payloads_retrieved",
+        "rule"
+      ],
+      "properties": {
+        "public_repository_contains_personal_data": {
+          "const": false
+        },
+        "public_repository_contains_well_owner_records": {
+          "const": false
+        },
+        "public_repository_contains_precise_private_well_coordinates": {
+          "const": false
+        },
+        "raw_sample_payloads_retrieved": {
+          "const": false
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 80
+    },
+    "methodology": {
+      "type": "string",
+      "minLength": 80
+    }
+  }
+}

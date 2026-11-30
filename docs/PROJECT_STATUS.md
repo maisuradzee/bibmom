@@ -1,3 +1,67 @@
+## Run109 — 2026-11-30
+
+**Inspected Main at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. Run109 work began on separate research branches. NOEMA-005 PR #497 was merged after exact-head validation at Main commit `db0e33961e1b76b3650fb0ecbdeb6cbdbc704715`; PR #499 is being reconciled onto that Main without discarding either Git history.
+
+### AquaSignal — statutory authority and data-access crosswalk
+
+- Water Resources Management Law Article 32(3): NEA conducts state water monitoring and supplies quantitative/qualitative observation data to interested parties on request; it also disseminates hydrological forecasts/warnings and water-body pollution information.
+- The same law Article 31(3): NFA carries out state control of drinking-water quality and provides consumers with quality-status information. The cited clause does not establish open raw-sample microdata.
+- Government Decree No.447 Article 3(2)(c): monitoring-data access remains subject to environmental-information access, data-protection and confidentiality laws.
+- Added `water-data-authority-crosswalk-2026-11-30.json`, closed schema, `aquasignal_authority_scope.py` and tests. NEA and NFA request purposes are separate; a statutory role match never authorizes data release.
+- 2027 plan deadline: 2026-12-01. At the 2026-11-30 snapshot it had not elapsed; no public receipt/approved plan was located in checked pages. Submission/approval/publication remain unverified; no non-submission finding is made.
+- No agency request, raw sample, owner record or private-well coordinate was accessed or published.
+
+### NOEMA-005 — real OpenMP differential follow-up
+
+- Replaced the serial shard simulator with actual OpenMP parallel accumulation under `schedule(static)` and `schedule(static, 1)`.
+- 74 vectors × requested teams 1/2/4/8 × 2 schedules = 592 cases per architecture. Each thread updates a private 2,560-bit exact accumulator; post-region serial/forward/reverse/balanced merges are compared with Python Fraction exact units and binary64 bits.
+- x86-64 and ARM64 native jobs passed at code head `7abb9cd869f2fefefc3cb3217f735d75aaed54aa`; both runners observed actual team sizes 1/2/4/8 for both schedules. Quality CI and WRP reproduction also passed at that exact head. PR #497 was merged at Main commit `db0e33961e1b76b3650fb0ecbdeb6cbdbc704715`.
+- This is correctness evidence, not a new timing result, bare-metal replication or representative scientific workload.
+
+### INFRA-001 — governance read-back
+
+- Main SHA remains `bd0d6d056bff4689b324bad852d610b00124f183`; `protected=false`, required status checks enforcement is off and repository rulesets are empty.
+- PR #429 remains open, 14 commits ahead / 541 behind, mergeable=false, 8 files changed and no reviews observed. No rebase, merge, production restore or branch-protection mutation was attempted.
+
+### Portfolio and publication
+
+- Five active streams remain: AquaSignal, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
+- New work remains Preliminary. No study is marked Published.
+- PR #497 is merged. PR #499 is being reconciled with a two-parent commit based on the new Main, preserving the AquaSignal branch history; exact-head CI remains pending before its merge.
+
+## Run108 — 2026-11-30
+
+**Inspected Main at run start:** bd0d6d056bff4689b324bad852d610b00124f183. This is a branch/PR update only; no direct-Main write or merge is claimed.
+
+### AquaSignal — existing Decree 424 study, privacy boundary extension
+
+- Primary source: Government Decree No.424, adopted 2026-08-31 and effective 2026-09-01. Article 2 covers fresh-drinking-water boreholes deeper than 20 m, including successful, insufficient-quality/quantity and dry outcomes; Article 2(2) lists mineral/thermal/medicinal waters and pre-effective-date boreholes as exclusions.
+- Article 6(1)(a): driller submission within 15 working days after drilling completion. Article 5(1)(a): NEA notification within 10 working days after receipt that the information was placed in the hydrogeological database.
+- NEA's 2026-09-01 notice states that household wells on citizens' homestead plots are excluded before and after the effective date. Article 2 does not separately name this category; the relationship remains a legal-clarification blocker.
+- Added field-level disclosure classification to the existing NOEMA-2026-008 record. Direct identifiers, contacts, exact address/cadastral/UTM coordinates and controlled technical/sample data are not public. Aggregate candidates require independent disclosure review; no numeric threshold is invented.
+- No registry payload, real well record, owner/driller value, exact coordinate or laboratory result was accessed or added. Registration is not potability evidence. NEA's 2021 seven Alazani automatic stations, 2025 72 groundwater water-points and 2026 Tianeti training are separate source-reported evidence; no station continuity or public telemetry is inferred.
+
+### AquaSignal GIS access gate hardening
+
+- A URL plus caller-supplied metadata flags cannot authorize ingestion.
+- A trusted authorization-verifier callback is required; absent, rejecting or raising verifiers fail closed.
+- Public HTTPS reference hygiene rejects user-info, control characters and credential-like query/fragment parameter names.
+- The verifier remains an external trust boundary; no verifier is configured for NEA122–124, which remain metadata-only.
+
+### NOEMA-005 / PR #497 read-back
+
+- Run106 reports two hosted runs per architecture from the same GitHub-hosted provider, not independent physical hosts.
+- On the frozen two-layout fixture, exact superaccumulator and Neumaier methods matched 200/200 runs each across both runs; long double matched 150/200; naive and pairwise matched 0/200.
+- x86-64 speedup variability was high; 8 requested workers exceeded the reported four CPUs. Whole-process RSS is not per-method memory.
+- No representative scientific workload, bare-metal replication or external peer review is claimed.
+
+### Portfolio and publication
+
+- Five active streams remain: AquaSignal, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
+- No study was promoted to Published.
+- Main branch protection is still reported false by the available repository metadata; PR #429 remains owner-blocked and unmerged.
+- This PR branch is not merged. CI and Pages for the new head are pending until the final commit is checked.
+
 ## Run105 — 2026-11-30
 
 **Main before status-sync PR #496:** `fe14700adc022dcec0cedbc31ab5585c1ab1a978`.  
@@ -2515,3 +2579,18 @@ A second inspection of the NEA 2025 report corrected two errors in the first Run
 ## Post-PR400 verification — 2026-11-29
 
 After the Run81 status synchronization PR #400 merged, the verified Main snapshot was `02df8dc6a6f0bbcbcdf8f606b3dbed5254b10158`. Main Quality CI [#46234628448](https://github.com/maisuradzee/bibmom/actions/runs/46234628448) and GitHub Pages build/deploy [#46234628476](https://github.com/maisuradzee/bibmom/actions/runs/46234628476) both succeeded. The current open-PR count at that verification point was 39 (the earlier Run81 audit snapshot recorded 40 while PR #400 was still open). Main remains unprotected according to the branch API, repository rulesets remain empty, PR #358 is still Draft on an old base, and Issue #362 remains open. This verification did not change protection settings or close/rebase stale PRs.
+
+
+
+## Run107 — 2026-11-30 (research PRs in review)
+
+- **Main inspected at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. Main's README/PROJECT_STATUS still lagged the actual Run105/Run106 repository tree; this PR records the current evidence without claiming it is already merged.
+- **AquaSignal / NOEMA-2026-076:** direct review of [MEPA GIS catalogue page 7](https://portal.mepa.gov.ge/Ge/User/data?Links-page=7) found NEA122 groundwater observation-point metadata marked public/free, but its row lists SQL SDE/personal-computer storage and no portal-placement URL. NEA123/124 are separate hydrological/meteo station-location records. No payload, data dictionary, CRS or reuse terms were retrieved. Added a metadata-only snapshot and fail-closed ingestion gate.
+- **NOEMA-005 / PR #497:** the previous quality workflow failed because four expected sanitised raw report files were missing from the branch. The four report payloads were reconstructed from the two primary and two repeat Actions artifacts; each decompressed SHA-256 matches the frozen summary before the files were added. The follow-up workflow is pending; no CI pass is claimed until the exact new head completes.
+- **NOEMA-007:** no new warning-delivery, accessibility or protective-action event data were obtained; remain active with the existing data blocker.
+- **NOEMA-009:** no new compatible Georgia wastewater/fecal-sludge or JMP revision/uncertainty export was obtained; no causal claim is added.
+- **INFRA-001:** Main remains unprotected and no repository rulesets are present; PR #429 remains owner/review blocked. No merge, restore or security certification was performed.
+- **Portfolio:** five active streams; research catalogue now includes NOEMA-2026-076 as Preliminary. No item was promoted to Published.
+- **Safety:** public catalogue metadata and sanitised benchmark artifacts only; no personal contact fields, private water samples, secrets, private backups or external project databases were added.
+
+PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality and WRP checks passed); [NOEMA-005 #497](https://github.com/maisuradzee/bibmom/pull/497) (quality, native replication and WRP checks passed; awaiting independent review). Main at run start had successful quality and Pages deployment for exact SHA `bd0d6d056bff4689b324bad852d610b00124f183`. Full audit: [Run107](run-audits/2026-11-30-run-107.md).

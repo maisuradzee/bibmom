@@ -1,5 +1,45 @@
 ## Latest research run — 2026-11-30
 
+### Run109 — AquaSignal authority separation and NOEMA-005 real OpenMP differential
+
+- **AquaSignal / NOEMA-2026-076:** primary Georgian law distinguishes NEA state water-resource monitoring and request-based quantitative/qualitative observation data (Water Resources Management Law Art.32(3)) from NFA drinking-water quality state control and consumer information (Art.31(3)). Decree No.447 Art.3(2)(c) subjects monitoring-data access to environmental-information, data-protection and confidentiality law. Added a closed-schema crosswalk and fail-closed routing tests; a role match never authorizes data release.
+- **2027 monitoring plan:** the 1 December 2026 deadline had not elapsed at the 30 November snapshot. No public receipt/approved plan was located in checked pages; submission, approval and publication remain unverified. No non-submission finding is made.
+- **NOEMA-005 / PR #497:** the C/Python differential harness now performs real OpenMP parallel accumulation with `schedule(static)` and `schedule(static, 1)`, then checks forward/reverse/balanced merges against Python Fraction. 74 vectors × 4 requested team sizes × 2 schedules = 592 cases per hosted architecture; x86-64 and ARM64 jobs passed at exact code head 7abb9cd; both runners observed actual OpenMP teams 1/2/4/8 under both schedules. PR #497 was merged at Main commit db0e339 after exact-head Quality, native and WRP checks succeeded.
+- **INFRA-001:** Main remains unprotected; PR #429 remains diverged (14 ahead / 541 behind) and mergeable=false. No restore or protection change was performed.
+- **Portfolio:** five active streams; 66 Preliminary records and 0 Published; no Published promotion.
+
+PR #499 is now based on current Main through a two-parent integration commit preserving both histories; exact-head CI is required before merge.
+
+Full audit: [Run109](docs/run-audits/2026-11-30-run-109.md).
+
+---
+
+### Run108 — Decree 424 privacy boundary and AquaSignal access-gate hardening
+
+- **AquaSignal / existing NOEMA-2026-008:** re-opened the primary Matsne text for Government Decree No.424 and cross-checked NEA's 2026-09-01 notice. NEA's 2021/2025/2026 announcements separately report 7 Alazani automatic stations, 72 groundwater water-points and Tianeti field training; these unlike units do not establish a 7-to-72 growth trend or public telemetry access. The decree covers fresh-drinking-water boreholes deeper than 20 m and sets separate 15-working-day driller submission and 10-working-day Agency database-notice clocks. The Agency notice states an additional homestead-household-well exclusion; Article 2 does not separately name that category. This remains a legal-clarification issue, not a conclusion about every domestic well.
+- **Privacy engineering:** extended the existing Decree 424 study with field-level classifications for owner/driller identifiers, contacts, exact UTM coordinates/cadastral/address fields, controlled technical data and sample/lab results. Aggregate candidates remain subject to independent disclosure review; no automatic release or numeric suppression threshold is asserted. No real registry values were accessed or committed.
+- **AquaSignal GIS access gate:** an HTTPS reference and caller-supplied metadata flags are no longer sufficient to enable ingestion. A trusted authorization-verifier callback is now required; absent/rejecting/raising verifiers fail closed. Credential-like URL query/fragment parameters are rejected as public metadata hygiene.
+- **NOEMA-005 / PR #497:** Run106 hosted x86-64/ARM64 accuracy results remain fixture-specific; exact superaccumulator and Neumaier matched all 200/200 aggregate runs per method across two hosted workflow runs. Hosted timing variability and four-CPU oversubscription remain explicit limitations.
+- **INFRA-001:** Main remains unprotected; PR #429 stays open and unmerged. No production restore or security certification occurred.
+- **Portfolio:** five active streams; research remains Preliminary until independent review.
+
+Full audit: [Run108](docs/run-audits/2026-11-30-run-108.md). Existing Decree 424 study: [NOEMA-2026-008](research/preprints/NOEMA-2026-008-decree424-well-registry-data-governance.md).
+
+---
+
+### Run107 — 2026-11-30 (AquaSignal and NOEMA-005 follow-up)
+
+**Main inspected at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. This run adds a new AquaSignal catalogue-access evidence record and repairs missing frozen reports on the separate NOEMA-005 PR branch. It does not claim either branch has merged.
+
+- **AquaSignal / NOEMA-2026-076:** the official [MEPA GIS catalogue page 7](https://portal.mepa.gov.ge/Ge/User/data?Links-page=7) lists NEA122 groundwater observation-point metadata as public/free, but the row records SQL SDE/personal-computer storage and no portal-placement URL. NEA123/124 are separate hydrological/meteo station-location records. No payload, data dictionary, CRS or reuse terms were retrieved. A fail-closed ingestion gate blocks use until all are verified.
+- **NOEMA-005 / PR #497:** the required-file CI failure was traced to four missing sanitised raw reports. Four reports were reconstructed from the two primary and two repeat Actions artifacts; each decompressed SHA-256 matches the frozen summary before the gzip files were committed. Follow-up CI is pending; no pass or merge is claimed.
+- **INFRA-001:** Main remains unprotected and PR #429 remains unmerged/owner blocked. No restore or security certification was performed.
+- **Portfolio:** five active streams; **65 Preliminary / 0 Published** after indexing NOEMA-2026-076. NOEMA-007 and NOEMA-009 remain data-blocked; no new outcomes were invented.
+
+PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality + WRP passed); [NOEMA-005 #497](https://github.com/maisuradzee/bibmom/pull/497) (quality + native replication + WRP passed; independent review pending). Main's Run106 Pages deployment succeeded for exact SHA `bd0d6d056bff4689b324bad852d610b00124f183`. Full audit: [Run107](docs/run-audits/2026-11-30-run-107.md). New research: [NOEMA-2026-076](research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md).
+
+---
+
 **Run105** advanced NOEMA through three independent research/engineering cycles and a final live governance/deployment read-back.
 
 - **NOEMA-007 / NOEMA-2026-073 — Georgia public warning app:** reviewed NEA's 2026-11-16 meteo.gov.ge announcement, Google Play and Apple listings, the Agency privacy notice, UNDP's undated SartMet/SmartAlert project wording and the 2026 UNDRR/WMO MHEWS report. Android and iOS developer privacy disclosures differ in scope from each other and the Agency notice; this is a clarification requirement, not proof of unlawful processing or an incident. App downloads/ratings do not measure alert delivery, human receipt, accessibility or protective action. No app binary, user data, network capture or field outcome was collected.
