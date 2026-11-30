@@ -13,6 +13,11 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.reproduce_noema005_measurement_order import (
     DATA as DEFAULT_PROTOCOL,
@@ -30,7 +35,6 @@ from scripts.run_noema005_memory_bandwidth_benchmark import (
 )
 from scripts.validate_noema005_memory_bandwidth_report import validate_report
 
-ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "scripts/noema005_memory_bandwidth_counterbalanced.c"
 ALGORITHM_SOURCE = ROOT / "scripts/noema005_memory_bandwidth_benchmark.c"
 
