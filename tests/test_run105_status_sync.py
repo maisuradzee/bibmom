@@ -24,7 +24,7 @@ class Run105StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(portfolio["streams"]), 5)
         self.assertEqual(len(catalogue["research"]), 65)
         self.assertIn("NOEMA-2026-075", {item["id"] for item in catalogue["research"]})
-        self.assertEqual({x["id"] for x in catalogue["research"][-2:]}, {"NOEMA-2026-073", "NOEMA-2026-074"})
+        self.assertEqual({x["id"] for x in catalogue["research"][-3:]}, {"NOEMA-2026-073", "NOEMA-2026-074", "NOEMA-2026-075"})
         self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 64)
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
