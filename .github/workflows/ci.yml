@@ -70,6 +70,8 @@ jobs:
           test -f tests/test_noema005_memory_working_set_sweep.py
           test -f data/noema-005/memory-working-set-order-protocol-2026-11-30.json
           test -f data/noema-005/memory-working-set-order-protocol-2026-11-30.schema.json
+          test -f data/noema-005/memory-working-set-order-smoke-2026-11-30.json
+          test -f data/noema-005/memory-working-set-order-smoke-2026-11-30.schema.json
           test -f scripts/noema005_memory_bandwidth_counterbalanced.c
           test -f scripts/run_noema005_memory_bandwidth_counterbalanced.py
           test -f scripts/reproduce_noema005_measurement_order.py

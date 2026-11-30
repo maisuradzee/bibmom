@@ -6512,10 +6512,10 @@
       "title": "NOEMA-005 — memory-working-set benchmark-ის counterbalanced შესრულების რიგი",
       "date": "2026-11-30",
       "category": "reproducible_parallel_floating_point_summation",
-      "summary": "წყაროს აუდიტმა აჩვენა fixed-order measurement risk. დაემატა SHA-256 seed-ით გამეორებადი counterbalanced scheduler და ის ინტეგრირდა ცალკე versioned native C runner-ში. 15 შემთხვევა სრულდება ხუთ interleaved round-ში, 75 გაზომვით თითო working set-ზე; runner raw report-ში წერს რეალურ warm-up/base/round order-ს. მცირე hosted smoke test ამოწმებს C/OpenMP execution-სა და exactness-ს, მაგრამ არ წარმოადგენს performance benchmark-ს და არ ადასტურებს ისტორიული შედეგების მიკერძოებას.",
+      "summary": "წყაროს აუდიტმა აჩვენა fixed-order measurement risk. SHA-256 seed-ით გამეორებადი counterbalanced scheduler ინტეგრირდა ცალკე versioned native C runner-ში. GitHub Actions hosted smoke run 46374917882-მა 15 შემთხვევა × 5 round (75 გაზომვა) შეასრულა, ზუსტად დააფიქსირა 1/2/4/8 worker-ები და 64-triplet cancellation fixture-ზე compensated მეთოდების 50/50, naive მეთოდების 0/25 სისწორე. დროითი ველები frozen summary-დან გამოტოვებულია; ეს არ არის performance benchmark და არ ამტკიცებს ისტორიული შედეგების მიკერძოებას.",
       "file": "research/preprints/NOEMA-2026-081-memory-working-set-counterbalanced-order.md",
       "status": "preliminary",
-      "version": "1.1",
+      "version": "1.2",
       "sources": [
         {
           "title": "Statistically Rigorous Java Performance Evaluation",
@@ -6549,7 +6549,7 @@
         "validation": "Closed JSON Schema; deterministic SHA-256 Fisher–Yates schedule reproduction; 15-case coverage, 5-round position uniqueness and 75-run count tests.",
         "source_audit": "Pinned current C benchmark and Python sweep on Main e844753; serial cases run first, OpenMP cases in fixed worker order, and each case's five samples are consecutive.",
         "implementation_status": "Deterministic scheduler integrated into a separate native C runner; hosted correctness/order smoke test only. The full four-size sweep remains on the legacy fixed-order runner.",
-        "native_smoke_test": "python -m unittest discover -s tests -p 'test_noema005_counterbalanced_native_runner.py' -v; 64 synthetic cancellation triplets; five measured rounds per case; timing is not interpreted."
+        "native_smoke_test": "Frozen summary: data/noema-005/memory-working-set-order-smoke-2026-11-30.json; Actions run 46374917882; exact tested head 976b967e1479676b5f59acb1a267efac2e534805; 64 triplets; 15 cases × 5 rounds; timing values excluded."
       },
       "limitations": [
         "The native C runner has only a tiny hosted correctness/order smoke test; no performance experiment or physical-host replication has been executed.",

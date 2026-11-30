@@ -45,7 +45,7 @@ The new deterministic scheduler keeps the existing measurement count unchanged:
 
 ## Limitations and next step
 
-The deterministic schedule is now integrated into a separate versioned native C runner that reuses the existing reduction kernels. The runner performs one reverse-order warm-up per case, five interleaved rounds, and emits the exact warm-up/base/round order in its report. A tiny hosted smoke test uses 64 triplets to validate the actual C/OpenMP execution path, exactness and order trace. It is a correctness/metadata smoke test only: its timing values are not a performance result, and the four-size parent sweep remains on the legacy fixed-order runner. Counterbalancing does not control VM host migration, CPU contention, thermal state, power limits, NUMA placement or memory-controller behavior. The parent working-set size order remains fixed and should be counterbalanced as a separate factor.
+The deterministic schedule is now integrated into a separate versioned native C runner that reuses the existing reduction kernels. The runner performs one reverse-order warm-up per case, five interleaved rounds, and emits the exact warm-up/base/round order in its report. A tiny hosted smoke test uses 64 triplets to validate the actual C/OpenMP execution path, exactness and order trace. The successful run (Actions run `46374917882`, exact tested head `976b967e1479676b5f59acb1a267efac2e534805`) is frozen as `data/noema-005/memory-working-set-order-smoke-2026-11-30.json`; it records 15 cases, 5 rounds, 75 measured executions, exact requested worker teams (1/2/4/8), and 50/50 compensated-method successes versus 0/25 naive-method successes. It is a correctness/metadata smoke test only: timing fields are deliberately excluded from the frozen summary and no performance result is claimed. The four-size parent sweep remains on the legacy fixed-order runner. Counterbalancing does not control VM host migration, CPU contention, thermal state, power limits, NUMA placement or memory-controller behavior. The parent working-set size order remains fixed and should be counterbalanced as a separate factor.
 
 Next: integrate the new runner into the full four-size working-set sweep, counterbalance the order of working-set sizes as a separate factor, then run a preregistered hosted performance experiment followed by independent physical x86-64 and ARM64 replications. No performance claim or Published promotion is justified.
 
@@ -53,3 +53,17 @@ Next: integrate the new runner into the full four-size working-set sweep, counte
 
 1. Georges, A., Buytaert, D. & Eeckhout, L. (2007). *Statistically Rigorous Java Performance Evaluation*. OOPSLA '07, 57–76. https://doi.org/10.1145/1297027.1297033. The paper compares back-to-back and interleaved measurements and analyses systematic and random error.
 2. Kalibera, T. & Jones, R. (2013). *Rigorous Benchmarking in Reasonable Time*. ISMM 2013, 63–74. https://doi.org/10.1145/2464157.2464160. The paper develops a statistically rigorous approach to repetition and uncertainty in systems benchmarking.
+
+
+## Frozen hosted smoke evidence
+
+- Workflow run: `46374917882`
+- Tested branch head: `976b967e1479676b5f59acb1a267efac2e534805`
+- Artifact ZIP SHA-256: `c18871b205b93d353612dfc0b7077e559b0aa7c8d8e8073e793ba1223cec8c6d`
+- Raw report SHA-256: `e696830084049fb3dda88c8300d6feba91a0583e6daeefbc738bac6fd39a0de4`
+- Native source SHA-256: `0559e4bc7ea6846bb3ee1616fe7537a7b12d3d69ccd2ac1aa9cab72a7880a1cd`
+- Reduction-kernel source SHA-256: `dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac`
+- Runner SHA-256: `6ebdb51bb2aa38b9bd6d9d1523c18ba3dcbc625b60f89bee59deb56b63b4ae12`
+- Frozen schedule SHA-256: `37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac`
+
+The summary intentionally omits timing samples, effective throughput and speedup. It must not be used as evidence for performance, memory bandwidth, reduced bias, or bare-metal reproducibility.

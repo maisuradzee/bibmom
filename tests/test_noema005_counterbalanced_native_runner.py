@@ -1,15 +1,23 @@
 from __future__ import annotations
 
 import copy
+import json
 import os
 import shutil
 import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
 
 from scripts.reproduce_noema005_measurement_order import (
     DATA, generate_schedule, schedule_sha256, validate_report_order,
 )
 from scripts.run_noema005_memory_bandwidth_counterbalanced import run
 from scripts.validate_noema005_memory_bandwidth_report import validate_report
+
+ROOT = Path(__file__).resolve().parents[1]
+FROZEN = ROOT / "data/noema-005/memory-working-set-order-smoke-2026-11-30.json"
+FROZEN_SCHEMA = ROOT / "data/noema-005/memory-working-set-order-smoke-2026-11-30.schema.json"
 
 
 class Noema005CounterbalancedNativeRunnerTests(unittest.TestCase):
@@ -56,6 +64,21 @@ class Noema005CounterbalancedNativeRunnerTests(unittest.TestCase):
         first[0], first[1] = first[1], first[0]
         with self.assertRaisesRegex(ValueError, "differs from the frozen schedule"):
             validate_report_order(mutated, self.schedule, self.schedule_digest)
+
+
+    def test_frozen_smoke_summary_is_schema_valid_and_not_a_performance_result(self):
+        record = json.loads(FROZEN.read_text(encoding="utf-8"))
+        schema = json.loads(FROZEN_SCHEMA.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(record)
+        self.assertEqual(record["schedule"]["sha256"], self.schedule_digest)
+        self.assertEqual(record["provenance"]["order_schedule_sha256"], self.schedule_digest)
+        self.assertFalse(record["performance_claim"])
+        self.assertEqual(sum(x["total"] for x in record["correctness"].values()), 75)
+        self.assertEqual(sum(x["correct"] for x in record["correctness"].values()), 50)
+        rendered = json.dumps(record)
+        self.assertNotIn("wall_samples_ns", rendered)
+        self.assertNotIn("effective_read_gb_s", rendered)
 
     def test_smoke_result_is_not_a_performance_claim(self):
         provenance = self.report["provenance"]
