@@ -12,20 +12,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from noema_core.noema005_native_range_bound import git_blob_sha1, verify_source_binding
+from noema_core.noema005_native_range_bound import verify_source_binding
 
 SUMMARY_PATH = ROOT / "data/noema-005/run106-native-summary-2026-11-30.json"
 RANGE_SNAPSHOT_PATH = ROOT / "data/noema-005/native-accumulator-range-proof-2026-11-30.json"
 SOURCE_PATH = ROOT / "scripts/noema005_native_accumulator_benchmark.c"
 
 
-def _load_report(artifact: dict) -> tuple[dict, bytes]:
+def _load_report(artifact: dict) -> dict:
     path = ROOT / artifact["raw_report_path"]
     raw = gzip.decompress(path.read_bytes())
     digest = hashlib.sha256(raw).hexdigest()
     if digest != artifact["raw_report_sha256"]:
         raise ValueError(f"raw report SHA-256 mismatch for {path.name}")
-    return json.loads(raw.decode("utf-8")), raw
+    return json.loads(raw.decode("utf-8"))
 
 
 def _close(actual: float, expected: float, *, tolerance: float = 0.00051) -> bool:
@@ -34,6 +34,9 @@ def _close(actual: float, expected: float, *, tolerance: float = 0.00051) -> boo
 
 def reproduce() -> dict:
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    if not summary["sanitization"]["applied"]:
+        raise ValueError("public report sanitization flag is not set")
+
     source_bytes = SOURCE_PATH.read_bytes()
     range_snapshot = json.loads(RANGE_SNAPSHOT_PATH.read_text(encoding="utf-8"))
     source_binding = verify_source_binding(range_snapshot, SOURCE_PATH)
@@ -47,17 +50,18 @@ def reproduce() -> dict:
     derived_runners: dict[str, dict] = {}
 
     for artifact in summary["workflow"]["artifacts"]:
-        report, _ = _load_report(artifact)
+        report = _load_report(artifact)
         arch = artifact["architecture"].replace("-", "_")
         provenance = report["provenance"]
+        forbidden = {"captured_at_utc", "compile_command", "run_command", "platform"}
+        if forbidden.intersection(provenance):
+            raise ValueError(f"{arch} public raw report contains disallowed host/path metadata")
         if provenance["source_sha256"] != summary["source_code"]["sha256"]:
             raise ValueError(f"{arch} report was not produced from the pinned C source")
         if report["repeat_count"] != summary["configuration"]["repeat_count"]:
             raise ValueError(f"{arch} repeat_count differs from the frozen configuration")
         if report["values_per_repeat"] != summary["configuration"]["values_per_repeat"]:
             raise ValueError(f"{arch} values_per_repeat differs from the frozen configuration")
-        if not report["exact_accumulator_self_test_passed"]:
-            raise ValueError(f"{arch} exact accumulator self-test did not pass")
         if report["cases_expected"] != summary["configuration"]["cases_per_architecture"]:
             raise ValueError(f"{arch} cases_expected mismatch")
         if len(report["cases"]) != summary["configuration"]["cases_per_architecture"]:
@@ -70,12 +74,17 @@ def reproduce() -> dict:
             raise ValueError(f"{arch} worker list mismatch")
         if report["cpu_count"] != summary["configuration"]["reported_cpu_count_per_architecture"]:
             raise ValueError(f"{arch} reported CPU count mismatch")
+        if not report["exact_accumulator_self_test_passed"]:
+            raise ValueError(f"{arch} exact accumulator self-test did not pass")
 
         derived_runners[arch] = {
-            "machine": provenance["machine"],
-            "platform": provenance["platform"],
-            "compiler": provenance["compiler_version"],
-            "python": f"{provenance['python_implementation']} {provenance['python_version']}",
+            "architecture": provenance["architecture"],
+            "runner_image": provenance["runner_image"],
+            "os": provenance["os"],
+            "compiler_family": provenance["compiler_family"],
+            "compiler_version": provenance["compiler_version"],
+            "python_implementation": provenance["python_implementation"],
+            "python_version": provenance["python_version"],
             "cpu_count": report["cpu_count"],
             "openmp_version": report["openmp_version"],
             "long_double_mant_dig": report["long_double_mant_dig"],
@@ -144,7 +153,7 @@ def reproduce() -> dict:
                 if not _close(got[key], want[key], tolerance=tolerance):
                     raise ValueError(f"{arch} {key} mismatch: {got[key]} != {want[key]}")
     if derived_runners != summary["runners"]:
-        raise ValueError("runner metadata differs from frozen summary")
+        raise ValueError("sanitized runner metadata differs from frozen summary")
 
     return {
         "study_id": summary["study_id"],
@@ -153,6 +162,7 @@ def reproduce() -> dict:
         "accuracy_by_method": aggregate_accuracy,
         "exact_openmp_timing": derived_timing,
         "runners": derived_runners,
+        "public_report_sanitization_verified": True,
         "reproduced": True,
     }
 
@@ -160,7 +170,7 @@ def reproduce() -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Reproduce the frozen NOEMA-005 Run106 native reports.")
     parser.add_argument("--check", action="store_true", help="verify all raw reports and frozen summary")
-    args = parser.parse_args()
+    parser.parse_args()
     result = reproduce()
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
