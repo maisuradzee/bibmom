@@ -7485,7 +7485,8 @@
         "validation": "Closed JSON Schema, deterministic invariant checks, privacy/causal-claim/sample-size mutation tests and five-domain separation tests.",
         "design": "Design-only repeated-measures feasibility pilot at baseline, 6 and 12 months; no randomization, comparator or causal estimate in this phase.",
         "sample_size": "No fixed facility count or effectiveness power; require a verified sampling frame, cluster count/size, feasibility-outcome prevalence, ICC and missingness assumptions before calculation.",
-        "data_status": "No real facility, patient, staff, clinical or private operational data accessed or stored."
+        "data_status": "No real facility, patient, staff, clinical or private operational data accessed or stored.",
+        "implementation_strategy": "Separates the WASH FIT intervention from the proposed authority-approved implementation strategy and records fidelity/adaptation requirements using the StaRI dual-strand principle."
       },
       "limitations": [
         "No Georgian healthcare-facility sampling frame, facility-level WASH FIT assessment, HMIS extract or authorised aggregate data were obtained.",
