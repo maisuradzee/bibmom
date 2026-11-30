@@ -106,7 +106,8 @@
       "additionalProperties": false,
       "required": [
         "nea_groundwater_report_announcement",
-        "decree_annexes"
+        "decree_annexes",
+        "wis_georgia_portal"
       ],
       "properties": {
         "nea_groundwater_report_announcement": {
@@ -165,6 +166,47 @@
             "impact": {
               "type": "string",
               "minLength": 10
+            }
+          }
+        },
+        "wis_georgia_portal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "page_title",
+            "accessed_at",
+            "statement",
+            "navigation_observation",
+            "does_not_establish"
+          ],
+          "properties": {
+            "url": {
+              "const": "https://wis.mepa.gov.ge/Home/Welcome"
+            },
+            "page_title": {
+              "const": "Welcome to Water Information System of Georgia"
+            },
+            "accessed_at": {
+              "type": "string",
+              "format": "date-time",
+              "const": "2026-11-30T12:09:20+04:00"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 40
+            },
+            "navigation_observation": {
+              "type": "string",
+              "minLength": 40
+            },
+            "does_not_establish": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "string",
+                "minLength": 10
+              }
             }
           }
         }
