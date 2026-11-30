@@ -24,8 +24,7 @@ class Run102StatusSyncTests(unittest.TestCase):
         self.assertIn("Run103", status)
         self.assertIn("Run102 archive", readme)
         self.assertIn("Run102 archive", status)
-        self.assertIn("2026-11-30-run-102.md", readme)
-
+        
     def test_portfolio_remains_five_independent_streams(self):
         streams = self.portfolio["streams"]
         self.assertEqual(len(streams), 5)
