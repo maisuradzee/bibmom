@@ -1226,7 +1226,7 @@
       "title": "გაფრთხილების მიღება და მოქმედების შესაძლებლობა — WRP 2025 დამოუკიდებელი გამეორება",
       "date": "2026-11-28",
       "category": "ადრეული გაფრთხილება / სტატისტიკური გამეორება",
-      "summary": "NOEMA-მ LRF-ის 2025 Wave 4 საჯარო Parquet მონაცემებზე დამოუკიდებლად გაიმეორა გლობალური გაფრთხილების მიღებისა და მოქმედების შესაძლებლობის აგრეგატები. 24,249-კაციან warning base-ში 16,996-მა მიიღო მინიმუმ ერთი გაფრთხილება; PROJWT-შეწონილი წილი 80.011542% იყო (გამომცემლის დამრგვალება 80.0%). გაფრთხილებულ 16,996 რესპონდენტში 9,479-ს შეეძლო მოქმედება (63.779158%), 7,383-ს — არა (35.759146%), ხოლო 134-მა უპასუხა არ ვიცი/უარი (0.461696%). საქართველოს warning-question base იყო 99, ქვემოთ ანგარიშის n>=100 რეიტინგის ზღვარზე. ეს არის survey aggregate reproduction და არა საქართველოს ოპერაციული შეფასება ან მიზეზობრივი ეფექტიანობის მტკიცებულება. დამატებითი 2026-11-28 action-enablers გამეორებით: მოქმედების შესაძლებლობა იყო 37.5%/50.5%/64.2% 1/2/3 გაფრთხილების არხზე; 26.6% არც გეგმისა და არც agency-ის მქონე ჯგუფში და 83.0% ორივეს მქონე ჯგუფში; შემოსავლის ჯგუფებით 48.0%/46.9%/75.5%/70.9%. ეს არის აღწერითი ასოციაციები და არა მიზეზობრივი ეფექტები. CountryIncomeLevel არის ქვეყნის დონის World Bank კლასიფიკაცია საველე სამუშაოს დროს (FY2024-25) და არა რესპონდენტის პირადი/ოჯახის შემოსავალი. გაყინული PROJWT-შეწონილი წერტილოვანი შეფასებებიდან აღწერითი სხვაობებია: 3 vs 1 გაფრთხილების არხი +26.7 პპ; ორივე გეგმა+agency vs არცერთი +56.4 პპ; upper-middle vs low country-income +27.5 პპ; high vs lower-middle +24.0 პპ. ეს სხვაობები არ არის დიზაინზე მორგებული ეფექტები, confidence interval-ები ან მიზეზობრივი მტკიცებულება.",
+      "summary": "NOEMA-მ LRF-ის 2025 Wave 4 საჯარო Parquet მონაცემებზე დამოუკიდებლად გაიმეორა გლობალური გაფრთხილების მიღებისა და მოქმედების შესაძლებლობის აგრეგატები. 24,249-კაციან warning base-ში 16,996-მა მიიღო მინიმუმ ერთი გაფრთხილება; PROJWT-შეწონილი წილი 80.011542% იყო (გამომცემლის დამრგვალება 80.0%). გაფრთხილებულ 16,996 რესპონდენტში 9,479-ს შეეძლო მოქმედება (63.779158%), 7,383-ს — არა (35.759146%), ხოლო 134-მა უპასუხა არ ვიცი/უარი (0.461696%). საქართველოს warning-question base იყო 99, ქვემოთ ანგარიშის n>=100 რეიტინგის ზღვარზე. ეს არის survey aggregate reproduction და არა საქართველოს ოპერაციული შეფასება ან მიზეზობრივი ეფექტიანობის მტკიცებულება. დამატებითი 2026-11-28 action-enablers გამეორებით: მოქმედების შესაძლებლობა იყო 37.5%/50.5%/64.2% 1/2/3 გაფრთხილების არხზე; 26.6% არც გეგმისა და არც agency-ის მქონე ჯგუფში და 83.0% ორივეს მქონე ჯგუფში; შემოსავლის ჯგუფებით 48.0%/46.9%/75.5%/70.9%. ეს არის აღწერითი ასოციაციები და არა მიზეზობრივი ეფექტები. CountryIncomeLevel არის ქვეყნის დონის World Bank კლასიფიკაცია საველე სამუშაოს დროს (FY2024-25) და არა რესპონდენტის პირადი/ოჯახის შემოსავალი. გაყინული PROJWT-შეწონილი წერტილოვანი შეფასებებიდან აღწერითი სხვაობებია: 3 vs 1 გაფრთხილების არხი +26.7 პპ; ორივე გეგმა+agency vs არცერთი +56.4 პპ; upper-middle vs low country-income +27.5 პპ; high vs lower-middle +24.0 პპ. ეს სხვაობები არ არის დიზაინზე მორგებული ეფექტები, confidence interval-ები ან მიზეზობრივი მტკიცებულება. External system-level context (kept separate from WRP respondent data): WMO/UNDRR's 2026 report says 136 countries (70%) reported some MHEWS capability as of August 2026, while fewer than half of reporting countries demonstrated all four pillars. The press release reports 6.1× lower disaster mortality and 3.2× fewer people affected for substantial-to-comprehensive versus limited-to-moderate systems; these are associations, not causal effects. No country-level join or composite score is made.",
       "file": "research/preprints/NOEMA-2026-007-wrp2025-warning-action-reproduction.md",
       "status": "preliminary",
       "version": "1.2",
@@ -1298,6 +1298,32 @@
           "type": "official_secondary_summary",
           "publication_date": "2026-10-13",
           "accessed_at": "2026-11-28"
+        },
+        {
+          "title": "Global Status of Multi-Hazard Early Warning Systems 2026",
+          "authors": [
+            "World Meteorological Organization",
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "WMO and UNDRR. (2026-11-11). Global Status of Multi-Hazard Early Warning Systems 2026.",
+          "url": "https://public.wmo.int/resources/publication-series/global-status-of-multi-hazard-early-warning-systems/gsmhews-2026",
+          "type": "official_primary_report_page",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-30",
+          "note": "Reports 136 countries (70%) with some MHEWS capability as of August 2026; fewer than half of reporting countries demonstrate all four pillars. Full report link opened; annex not extracted."
+        },
+        {
+          "title": "Early warning protection expands worldwide",
+          "authors": [
+            "World Meteorological Organization",
+            "United Nations Office for Disaster Risk Reduction"
+          ],
+          "citation": "WMO and UNDRR. (2026-11-11). Early warning protection expands worldwide.",
+          "url": "https://public.wmo.int/news/media-centre/early-warning-protection-expands-worldwide",
+          "type": "official_joint_press_release",
+          "publication_date": "2026-11-11",
+          "accessed_at": "2026-11-30",
+          "note": "Reports 6.1× lower disaster-related mortality and 3.2× fewer people affected for more comprehensive systems; associations only, not causal estimates."
         }
       ],
       "methodology": {
@@ -1330,7 +1356,8 @@
         "Self-reported warning receipt and ability to act do not establish message timeliness, comprehension, verified protective action or avoided loss.",
         "Global weighted estimates must not be presented as a Georgian national estimate; Georgia's warning-question base is 99, below the report's n>=100 ranking threshold.",
         "CountryIncomeLevel is a country-level classification, not respondent personal income; subgroup differences are not household-level income gradients.",
-        "Derived percentage-point contrasts are unadjusted differences between weighted point estimates; no design-based confidence intervals or effective subgroup sample sizes were computed."
+        "Derived percentage-point contrasts are unadjusted differences between weighted point estimates; no design-based confidence intervals or effective subgroup sample sizes were computed.",
+        "WMO/UNDRR 2026 MHEWS country-level coverage and WRP 2025 respondent-level warning/action estimates have different units, reference periods and denominators; they are not joined or combined."
       ]
     },
     {
