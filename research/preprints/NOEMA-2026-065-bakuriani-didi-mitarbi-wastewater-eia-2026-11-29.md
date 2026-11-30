@@ -1,6 +1,6 @@
 # NOEMA-2026-065 — Bakuriani and Didi Mitarbi wastewater EIA: process chronology and public-review evidence
 
-**Date:** 2026-11-29 · **Status:** Preliminary · **Stream:** NOEMA-2026-009 / Global WASH  
+**Date:** 2026-11-30 · **Version:** 1.1 · **Status:** Preliminary · **Stream:** NOEMA-2026-009 / Global WASH  
 **Evidence boundary:** official notice and portal metadata only; the current EIA report's technical contents have not been extracted or reviewed.
 
 ## Research question
@@ -139,3 +139,49 @@ No EIA report, permit, as-built certificate, discharge measurement, receiving-wa
 - Environmental Information and Education Centre. *Bakuriani/Didi Mitarbi scoping public-hearing archive*, 4 September 2023. https://eiec.gov.ge/En/PublicHearings/2325
 - National Environmental Agency. *Bakuriani/Didi Mitarbi EIA public-hearing notice*, 19 November 2026. https://nea.gov.ge/ge/GZSH/7188
 - Pilz, F., Svardal, K., Kreuzinger, N. & Krampe, J. (2024). “Model-based dynamic simulation study to boost the WWTP performance in winter tourism regions.” *Journal of Water Process Engineering*, 61, 105266. https://doi.org/10.1016/j.jwpe.2024.105266 (open access, CC BY).
+
+
+## Run111 legal-timeline and evidence-boundary audit — 2026-11-30
+
+### Primary legal source checked
+
+The Legislative Herald's consolidated Environmental Assessment Code page lists a consolidated publication dated **24 June 2026**. The current text defines a statutory “day” as a **working day** in Article 3(1)(p). Article 12(4) gives the public 40 days from placement of the environmental-decision application and accompanying documents on the environmental information portal to submit comments. Article 12(5) places the EIA public hearing between the 25th and 30th day after that placement and requires the hearing notice to be published at least 20 days beforehand. Article 12(6) specifies the information the hearing notice must provide, including the website where the EIA report and other material are available. Article 13 requires the environmental decision's reasoning to address public participation and expert findings.
+
+**Important chronology correction:** the NEA page labels 19 November 2026 as “დაწყების თარიღი” (start date). It does not, in the retrieved page text, establish that this is the exact environmental-portal registration/publication date or the hearing-notice publication timestamp. These dates are not interchangeable. Because the Code counts working days, calendar-day subtraction is not a valid compliance test. The official holiday/working-day calendar and exact portal timestamps were not retrieved. Therefore the statutory timeline is **NOT VERIFIABLE** from the evidence available in this run; no breach or compliance conclusion is made.
+
+### Current notice facts retained
+
+- Hearing: **29 December 2026, 14:00**, Bakuriani cinema building.
+- Written comments: **through 20 January 2027 inclusive**.
+- Submission route in the NEA notice: **eia@mepa.gov.ge**, or NEA, 150 David Aghmashenebeli Avenue, Tbilisi.
+- Official project record: [Environmental Assessment Portal](https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53).
+- The EI portal record could not be retrieved by this run's web reader. This is a retrieval limitation of the run, not evidence that the public portal is inaccessible to people.
+
+### Technical review matrix strengthened
+
+The ten-question review matrix now explicitly separates project scope and alternatives, design flow/load, collection coverage, treatment and cold-weather resilience, receiving-water baseline, effluent monitoring, sludge/residuals, overflows/stormwater, construction/community risk, and public participation. Every item remains `not_reviewed` until the EIA report or a primary annex is retrieved, hashed and cited by page/section.
+
+The IFC/World Bank Group Water and Sanitation EHS Guidelines (10 December 2007) are used only as Good International Industry Practice context. They identify sewer leaks/overflows, rain-event or power-loss bypass, separate stormwater planning, treatment residuals, and monitoring as relevant review topics. They are not Georgian law and do not establish that this project has any of those defects.
+
+### Evidence and reproducibility status
+
+- **FACT:** NEA notice dates, venue, submission route and project scope as displayed on the official page.
+- **FACT:** the consolidated Code defines “day” as a working day and states the Article 12 timing rules.
+- **REPRODUCED RESULT:** the new closed-schema snapshot and validator deterministically return `timeline_assessment=not_verifiable`, `legal_compliance_claim=false`, and zero reviewed EIA matrix items.
+- **INFERENCE:** exact portal timestamps and the official working-day calendar are the next necessary inputs for a legal-timing audit.
+- **HYPOTHESIS:** none added about project compliance, environmental quality or health outcomes.
+- **UNTESTED IDEA:** an evidence ledger that binds each EIA commitment to permit conditions, as-built assets, monitoring series and verified operational outcomes.
+
+Reproduce:
+
+```bash
+python -m unittest discover -s tests -p 'test_noema009_eia_review_evidence.py' -v
+```
+
+### New source references
+
+1. National Environmental Agency of Georgia, Bakuriani/Didi Mitarbi EIA notice: https://nea.gov.ge/GE/GZSH/7188
+2. Legislative Herald of Georgia, Environmental Assessment Code, consolidated version dated 24 June 2026: https://matsne.gov.ge/ka/document/view/3691981
+3. World Bank Group / IFC, Environmental, Health, and Safety Guidelines for Water and Sanitation (10 December 2007): https://www.ifc.org/content/dam/ifc/doc/2000/2007-water-and-sanitation-ehs-guidelines-en.pdf
+
+**Publication status remains Preliminary.** No EIA report content, project-specific pollution, legal compliance, permit approval, commissioning or health impact has been verified.
