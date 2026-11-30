@@ -2529,4 +2529,4 @@ After the Run81 status synchronization PR #400 merged, the verified Main snapsho
 - **Portfolio:** five active streams; research catalogue now includes NOEMA-2026-076 as Preliminary. No item was promoted to Published.
 - **Safety:** public catalogue metadata and sanitised benchmark artifacts only; no personal contact fields, private water samples, secrets, private backups or external project databases were added.
 
-Full audit: [Run107](run-audits/2026-11-30-run-107.md).
+PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality and WRP checks passed); [NOEMA-005 #497](https://github.com/maisuradzee/bibmom/pull/497) (quality, native replication and WRP checks passed; awaiting independent review). Main at run start had successful quality and Pages deployment for exact SHA `bd0d6d056bff4689b324bad852d610b00124f183`. Full audit: [Run107](run-audits/2026-11-30-run-107.md).
