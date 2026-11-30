@@ -85,6 +85,17 @@ class Decree424WellRegistryScopeTests(unittest.TestCase):
         self.assertIn("ჭაბურღილები", crosswalk["terminology_note"])
         self.assertIn("Do not infer", crosswalk["prohibited_inference"])
 
+    def test_public_field_classification_and_release_gate_are_conservative(self):
+        classes = self.record["field_classification"]
+        self.assertIn("personal_number_or_tax_identification_code", classes["direct_identifiers"])
+        self.assertIn("utm_wgs84_x", classes["exact_or_restricted_location"])
+        self.assertIn("laboratory_results_if_sampled", classes["controlled_water_quality"])
+        policy = self.record["public_release_policy"]
+        self.assertEqual(policy["default"], "deny")
+        self.assertFalse(policy["automatic_publication_approved"])
+        self.assertTrue(policy["aggregate_candidates_require_independent_disclosure_review"])
+        self.assertEqual(policy["numeric_small_cell_threshold"], "not_asserted")
+
     def test_record_contains_no_actual_personal_numbers_or_coordinate_values(self):
         rendered = json.dumps(self.record, ensure_ascii=False)
         self.assertIsNone(re.search(r"\b\d{11}\b", rendered))
