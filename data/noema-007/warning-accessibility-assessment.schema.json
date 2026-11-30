@@ -486,14 +486,35 @@
         "properties": {
           "cells": {
             "items": {
-              "properties": {
-                "presence_context_basis": {
-                  "const": "synthetic"
-                },
-                "presence_context_source_ref": {
-                  "pattern": "^SYNTH-"
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "presence_context": {
+                        "enum": [
+                          "usual_resident_presence",
+                          "temporary_presence",
+                          "transit_or_service_hub_presence",
+                          "work_or_school_presence"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "presence_context"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "presence_context_basis": {
+                        "const": "synthetic"
+                      },
+                      "presence_context_source_ref": {
+                        "pattern": "^SYNTH-"
+                      }
+                    }
+                  }
                 }
-              }
+              ]
             }
           }
         }
