@@ -10,12 +10,15 @@ import re
 import subprocess
 import sys
 import tempfile
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.validate_noema005_memory_bandwidth_report import validate_report
 from scripts.validate_noema005_memory_working_set_sweep import build_sweep, sha256_bytes, validate_protocol, validate_sweep
-
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROTOCOL = ROOT / "data/noema-005/memory-working-set-sweep-protocol-2026-11-30.json"
 PROTOCOL_SCHEMA = ROOT / "data/noema-005/memory-working-set-sweep-protocol-2026-11-30.schema.json"
 RESULT_SCHEMA = ROOT / "data/noema-005/memory-working-set-sweep-result.schema.json"
