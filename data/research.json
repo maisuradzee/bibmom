@@ -435,7 +435,7 @@
           "authors": [
             "NOEMA Research workflow"
           ],
-          "citation": "GitHub Actions workflow run 46352233519, tested PR head c726aadf0364a0172fca455a632c3886b411d3f4; raw report SHA-256 6828f25f63169401f6abc4a02162432c672c85f722792e55661495d4ada799f1; artifact SHA-256 0badf3570fa2afdd70f94e6f861f76c7d768b364bc99731da0b99fd5d9e97c0a.",
+          "citation": "GitHub Actions workflow run 46352233519, tested PR head c726aadf0364a0172fca455a632c3886b411d3f4; canonical JSON export SHA-256 7ea6d5c4e05b022e8c22b60a2213890e3bdc219e6badfb4a077c27cc377ad322; artifact SHA-256 0badf3570fa2afdd70f94e6f861f76c7d768b364bc99731da0b99fd5d9e97c0a.",
           "url": "https://github.com/maisuradzee/bibmom/blob/main/research/drafts/NOEMA-2026-005-memory-backed-hosted-run-2026-11-30.md",
           "type": "primary_experimental_record",
           "publication_date": "2026-11-30",
@@ -890,12 +890,13 @@
           "workflow_run_id": 46352233519,
           "artifact_id": 15347260659,
           "artifact_sha256": "0badf3570fa2afdd70f94e6f861f76c7d768b364bc99731da0b99fd5d9e97c0a",
-          "report_sha256": "6828f25f63169401f6abc4a02162432c672c85f722792e55661495d4ada799f1",
+          "report_sha256": "7ea6d5c4e05b022e8c22b60a2213890e3bdc219e6badfb4a077c27cc377ad322",
           "tested_head_sha": "c726aadf0364a0172fca455a632c3886b411d3f4",
           "reported_l3_bytes": 503316480,
           "input_bytes": 100663296,
           "working_set_to_l3_ratio": 0.2,
-          "interpretation": "Cache-resident execution is possible; no memory-controller counters, so no DRAM-bandwidth claim."
+          "interpretation": "Cache-resident execution is possible; no memory-controller counters, so no DRAM-bandwidth claim.",
+          "report_size_bytes": 7928
         }
       },
       "limitations": [
