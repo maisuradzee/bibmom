@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -62,8 +63,8 @@ def summarize_report(report: dict[str, Any], manifest: dict[str, Any]) -> dict[s
             cpu = case.get("process_cpu_samples_ns")
             if not isinstance(wall, list) or not isinstance(cpu, list) or len(wall) != 5 or len(cpu) != 5:
                 raise ValueError("each case must contain five paired wall/process-CPU samples")
-            if any(type(value) is not int or value <= 0 for value in wall + cpu):
-                raise ValueError("timing samples must be positive integers")
+            if any(type(value) not in (int, float) or not math.isfinite(value) or value <= 0 for value in wall + cpu):
+                raise ValueError("timing samples must be finite positive numbers")
             for round_number, (wall_ns, cpu_ns) in enumerate(zip(wall, cpu), start=1):
                 row = {
                     "size": item["label"], "method": case["method"],
