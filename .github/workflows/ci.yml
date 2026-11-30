@@ -97,6 +97,18 @@ jobs:
           test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run122-2026-11-30.manifest.schema.json
           test -f scripts/reproduce_noema005_run122_counterbalanced_sweep.py
           test -f tests/test_noema005_run122_frozen_counterbalanced_sweep.py
+          test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run125-2026-11-30.json.xz.b64
+          test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run125-2026-11-30.manifest.json
+          test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run125-2026-11-30.manifest.schema.json
+          test -f scripts/reproduce_noema005_run125_counterbalanced_sweep.py
+          test -f tests/test_noema005_run125_wait_policy_attribution.py
+          test -f scripts/noema005_openmp_wait_policy_probe.c
+          test -f scripts/run_noema005_openmp_wait_policy_probe.py
+          test -f scripts/reproduce_noema005_openmp_wait_policy_local.py
+          test -f data/noema-005/openmp-wait-policy-probe-local-2026-11-30.json
+          test -f data/noema-005/openmp-wait-policy-probe-local-2026-11-30.schema.json
+          test -f tests/test_noema005_openmp_wait_policy_probe.py
+          test -f research/preprints/NOEMA-2026-088-noema005-openmp-wait-policy-cpu-attribution-2026-11-30.md
           test -f data/noema-005/run122-cpu-attribution-audit-2026-11-30.json
           test -f data/noema-005/run122-cpu-attribution-audit-2026-11-30.schema.json
           test -f data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c
@@ -893,6 +905,12 @@ jobs:
         run: python scripts/reproduce_noema005_run122_counterbalanced_sweep.py
       - name: Recompute NOEMA-005 Run122 sample-level CPU attribution
         run: python scripts/analyze_noema005_run122_cpu_attribution.py --check
+      - name: Reproduce frozen NOEMA-005 Run125 counterbalanced sweep and CPU attribution
+        run: python scripts/reproduce_noema005_run125_counterbalanced_sweep.py --check
+      - name: Reproduce frozen local OpenMP wait-policy probe
+        run: python scripts/reproduce_noema005_openmp_wait_policy_local.py --check
+      - name: Validate NOEMA-2026-088 wait-policy tests
+        run: python -m unittest discover -s tests -p 'test_noema005_openmp_wait_policy_probe.py' -v && python -m unittest discover -s tests -p 'test_noema005_run125_wait_policy_attribution.py' -v
       - name: Validate Run122 status synchronization
         run: python -m unittest discover -s tests -p 'test_run122_status_sync.py' -v
       - name: Validate NOEMA-005 Run97 Kahan-state schemas and exactness results
