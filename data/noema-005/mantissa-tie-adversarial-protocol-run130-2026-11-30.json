@@ -3,7 +3,7 @@
   "protocol_id": "NOEMA-005-MANTISSA-TIE-ADVERSARIAL-RUN130",
   "snapshot_date": "2026-11-30",
   "status": "protocol_pending_execution",
-  "base_main_sha": "7f422f0947f12043e2af37bd7bd1ea98bd468394",
+  "base_main_sha": "5ca70e6b39417aec4deece29211ac49be7f317c5",
   "question": "Does the native signed 2560-bit C/OpenMP accumulator produce the same exact state and correctly rounded binary64 bits as the Python Fraction reference for four mantissa patterns at every finite exponent field and a fixed set of adversarial rounding-boundary arrays?",
   "corpus": {
     "finite_exponent_field_min": 0,
