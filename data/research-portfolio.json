@@ -2353,6 +2353,15 @@
           "publication_date": "undated",
           "type": "official_technical_documentation",
           "note": "Documents CLOCK_PROCESS_CPUTIME_ID as process CPU time and CLOCK_THREAD_CPUTIME_ID as calling-thread CPU time; availability and resolution are platform-dependent."
+        },
+        {
+          "title": "OpenMP API Specification 6.1 — OMP_WAIT_POLICY (§4.3.3)",
+          "publisher": "OpenMP Architecture Review Board",
+          "publication_date": "2026-11",
+          "url": "https://www.openmp.org/spec-html/6.1/openmpsu20.html",
+          "type": "official_technical_specification",
+          "accessed_at": "2026-11-30",
+          "note": "Current November 2026 specification: OMP_WAIT_POLICY is a hint; a compliant implementation may or may not abide. ACTIVE/PASSIVE waiting behavior remains implementation-defined."
         }
       ],
       "data_needs": [
