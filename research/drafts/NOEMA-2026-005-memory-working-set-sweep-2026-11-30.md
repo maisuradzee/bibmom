@@ -1,28 +1,26 @@
 # NOEMA-2026-005 — Geometric memory working-set sweep
 
 - **თარიღი:** 2026-11-30
-- **სტატუსი:** Draft / Preliminary — hosted result reproduced, not independently reviewed
+- **სტატუსი:** Draft / Preliminary — three hosted runs reproduced; no independent physical-host review
 
 ## საკვლევი კითხვა
 
-How do the same serial and OpenMP reduction methods behave as a fixed synthetic binary64 input grows from 24 MiB to 768 MiB, relative to the runner's reported L3 cache topology?
+How do the same serial and OpenMP reduction methods behave as a fixed synthetic binary64 input grows from 24 MiB to 768 MiB, relative to each runner's reported L3 cache topology, and how stable are the timing results across hosted runner contexts?
 
 ## რატომ არის ეს გაფართოება საჭირო
 
-The earlier 96 MiB memory-backed experiment was smaller than the reported L3 capacity on both hosted runners (480 MiB and 260 MiB). Cache-resident execution was possible but not proven. A single working-set size therefore cannot reveal how the benchmark changes as nominal input size crosses the reported cache capacity.
-
-The existing experiment allocates one aligned array and reuses it across serial and OpenMP naive, long-double and Neumaier methods. This extension reuses that executable and changes only the repeat count, keeping the cancellation pattern and method matrix constant.
+The earlier 96 MiB experiment was smaller than the reported L3 capacity on the AWS hosted runner (480 MiB) and below/near the L3 capacity on other runner contexts. The four-size sweep spans different nominal cache-capacity ratios, but a capacity ratio alone does not prove residency or DRAM traffic. Repeated hosted runs expose runner-context variability before any performance interpretation.
 
 ## ფაქტები და ჰიპოთეზა
 
 **FACT**
-- The input pattern is repeated [2^53, 1, -2^53] in IEEE-754 binary64; its exact mathematical sum is the repeat count.
-- Each triplet contains three 8-byte binary64 values, so the input byte count is repeat_count × 24.
-- Linux documents cache level, type, size, shared_cpu_list and id as distinct sysfs attributes. The cache index number is not itself the cache level. The id identifies a cache instance; shared_cpu_list identifies logical CPUs sharing it. [Linux kernel sysfs ABI](https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-devices-system-cpu)
-- OpenMP dynamic team-size adjustment can be disabled, but the benchmark still records observed team sizes rather than assuming the requested number was used. [OpenMP 6.0](https://www.openmp.org/spec-html/6.0/openmpse149.html)
+- The input pattern repeats [2^53, 1, -2^53] in IEEE-754 binary64; its exact mathematical sum is the repeat count.
+- Each triplet contains three 8-byte binary64 values, so input bytes = repeat_count × 24.
+- Linux sysfs exposes cache level, type, size, shared_cpu_list and id as distinct attributes. The numeric cache index is not the level. [Linux kernel sysfs ABI](https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-devices-system-cpu).
+- OpenMP dynamic team-size control is documented separately; the benchmark records observed team size. [OpenMP 6.0](https://www.openmp.org/spec-html/6.0/openmpse149.html).
 
 **HYPOTHESIS**
-As the resident input grows beyond the runner's reported L3 capacity, effective input throughput and relative method timing may change. The direction and size of any change are not assumed; cache topology, NUMA placement, cgroup limits, scheduling and runner contention may dominate.
+As the resident input grows beyond a runner's reported L3 capacity, effective input throughput and relative method timing may change. The direction and size of any change are not assumed; runner contention, CPU model/frequency, cache topology, NUMA placement and scheduling may dominate.
 
 ## მეთოდი ან ექსპერიმენტის გეგმა
 
@@ -35,54 +33,65 @@ Four working sets use triplet counts divisible by 1, 2, 4 and 8:
 | 384 MiB | 16,777,216 | 402,653,184 |
 | 768 MiB | 33,554,432 | 805,306,368 |
 
-Each size uses the existing 15-case matrix: three serial baselines plus three OpenMP methods at 1, 2, 4 and 8 requested workers. Every case has one warm-up and five measured repetitions (75 measured runs per working set; 300 across the sweep).
+Each size uses the existing 15-case matrix: three serial baselines plus three OpenMP methods at 1, 2, 4 and 8 requested workers. Each case has one warm-up and five measured repetitions (75 measured runs per size; 300 per sweep).
 
-The runner enumerates cache index directories for every CPU, reads level/type/size/shared_cpu_list/id, deduplicates repeated views only when explicit sharing metadata agrees, and accepts a nominal capacity only when exactly one level-3 Unified instance is identified. If there are multiple L3 instances (for example, per-socket caches) or no unambiguous entry, the L3 ratio is recorded as unknown rather than summing capacities.
+The runner enumerates cache entries across every CPU, reads level/type/size/shared_cpu_list/id, deduplicates repeated views only by explicit sharing metadata, and accepts a nominal L3 capacity only when exactly one level-3 Unified instance is identified. Multiple L3 instances are not summed.
 
-The ratio is nominal working-set bytes divided by reported L3 capacity. It does not establish actual cache residency, cache misses, DRAM traffic or NUMA placement.
+## REPRODUCED RESULT — three hosted runs
 
-## წყაროები
+All three runs used the same C-source SHA-256, Python-runner SHA-256 and protocol SHA-256. Every embedded report's canonical SHA-256 was independently recomputed and matched.
 
-1. Linux kernel sysfs ABI, CPU cache attributes: https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-devices-system-cpu
-2. OpenMP API Specification 6.0, omp_set_dynamic: https://www.openmp.org/spec-html/6.0/openmpse149.html
+| Run | Host context | Reported L3 | Ratios (24/96/384/768 MiB) | Workflow |
+|---|---|---:|---|---|
+| Azure first | GitHub-hosted Azure x86-64, 4 CPUs, cpuset 0–3 | 32 MiB | 0.75 / 3 / 12 / 24 | [46359363565](https://github.com/maisuradzee/bibmom/actions/runs/46359363565) |
+| AWS | GitHub-hosted AWS x86-64, 4 CPUs, cpuset 0–3 | 480 MiB | 0.05 / 0.2 / 0.8 / 1.6 | [46360265853](https://github.com/maisuradzee/bibmom/actions/runs/46360265853) |
+| Azure repeat | GitHub-hosted Azure x86-64, 4 CPUs, cpuset 0–3 | 32 MiB | 0.75 / 3 / 12 / 24 | [46360803405](https://github.com/maisuradzee/bibmom/actions/runs/46360803405) |
 
-## REPRODUCED RESULT
+Correctness was identical in all three runs:
+- Serial naive 0/5; serial long double and Neumaier 5/5.
+- OpenMP naive partials 0/20; OpenMP long-double and Neumaier-state 20/20.
 
-One exact-head GitHub-hosted Linux x86_64 run completed all four working sets and all embedded-report validation. The report is frozen at:
+Four-worker effective input throughput ranges:
 
-- Compressed result: data/noema-005/memory-working-set-sweep-run114-2026-11-30.json.gz.b64
-- Manifest: data/noema-005/memory-working-set-sweep-run114-manifest-2026-11-30.json
-- Exact tested head: d1db3b753ff62a5d30aebd8de37a13a787f1a5a2
-- Workflow run: https://github.com/maisuradzee/bibmom/actions/runs/46359363565
-- Artifact digest: sha256:f0d49cce21ca60b92559b2fb795ba77c049db989638732306e248e6a93dac401
-- Raw JSON SHA-256: cdebbeb06532cbda27b51d1d810bb71196ed8c9a88a19c48f5e94626b585a1e7
+| Run | Naive | Long double | Neumaier |
+|---|---:|---:|---:|
+| Azure first | 31.233–33.762 GB/s | 16.725–16.910 GB/s | 17.470–17.729 GB/s |
+| AWS | 44.094–55.115 GB/s | 21.416–28.812 GB/s | 9.057–19.467 GB/s |
+| Azure repeat | 31.324–61.795 GB/s | 18.832–21.980 GB/s | 21.827–25.076 GB/s |
 
-The runner identified one 32 MiB level-3 Unified cache shared by CPUs 0–3. The nominal working-set ratios were 0.75, 3, 12 and 24. Serial/OpenMP naive reductions were incorrect in 0/5 and 0/20 runs; long-double and Neumaier were correct in 5/5 and 20/20 runs. Effective input throughput for the correct methods was broadly similar across the four sizes in this single hosted run. Eight requested OpenMP workers were observed, while the CPU set was 0–3; the cgroup CPU quota value was unavailable.
+The two Azure-labelled runs show material run-to-run throughput variation despite the same platform label and nominal L3 size. The metadata does not prove they used the same physical VM or CPU model. The AWS run has a different reported L3 capacity and a different performance profile. Do not pool these timings or present them as portable speedups.
 
-This is a REPRODUCED RESULT for one hosted environment and one synthetic cancellation fixture only. It does not prove cache residency, cache misses, DRAM traffic, DRAM bandwidth, NUMA behavior or general application performance. The first hosted execution validated its reports but failed to upload the artifact because the action input did not expand a shell variable; the upload path was corrected and the subsequent run preserved the artifact.
+All runs requested eight OpenMP workers on a four-CPU cpuset; those cases were oversubscribed. Effective input throughput includes arithmetic, allocation, OpenMP runtime and scheduling overhead. It is not DRAM bandwidth. The nominal working-set/L3 ratio does not prove cache residency, eviction, memory-controller traffic or NUMA placement.
+
+## შედეგების შენახვა და წარმომავლობა
+
+- Azure first summary: `data/noema-005/memory-working-set-sweep-summary-2026-11-30.json`; raw JSON SHA-256 `cdebbeb06532cbda27b51d1d810bb71196ed8c9a88a19c48f5e94626b585a1e7`; artifact digest `sha256:f0d49cce21ca60b92559b2fb795ba77c049db989638732306e248e6a93dac401`.
+- AWS summary: `data/noema-005/memory-working-set-sweep-summary-aws-2026-11-30.json`; raw JSON SHA-256 `7fc21b14af0d6de68c2dfc9be962f347e66b7d6b59e8e4b8152b20fa5cf59df9`; artifact digest `sha256:3fdc321b05d46ca07fd5fd78cc2a18c1d1ac8ada7112bc6406f2689b49c344e2`.
+- Azure repeat summary: `data/noema-005/memory-working-set-sweep-summary-azure-repeat-2026-11-30.json`; raw JSON SHA-256 `4928d23ea428c06b4d4b5608cf2b9c2c1237ceba451ad174f52dc49708ba89cc`; artifact digest `sha256:28566788441c6d30be1d273f806d6fcfb5a73cce892760b1a2260c7629ff4689`.
+- Cross-runner comparison: `data/noema-005/memory-working-set-sweep-cross-runner-comparison-2026-11-30.json`.
+- The first raw result is frozen in-repository as base64-gzip with manifest and Quality CI reproduction. The second and third raw reports remain available as GitHub Actions artifacts with 30-day retention; compact summaries and digests are committed.
 
 ## შემოწმების სტატუსი
 
-- Protocol and result schemas: implemented.
-- Exact-head sweep runner and embedded-report validator: implemented.
-- Mutation tests and sysfs cache-topology tests: implemented.
-- First hosted execution: all four reports generated and the embedded-report validator passed; artifact upload failed because the action input used an unexpanded shell variable.
-- Second exact-head execution: all four reports and embedded validations passed; artifact upload succeeded. The result is frozen in the repository as base64-encoded gzip and is reproduced by a dedicated Quality CI test.
-- No cache-residency, cache-miss, DRAM-bandwidth or general performance claim is made.
+- Protocol/result schemas, exact-head sweep runner, embedded-report validator and mutation tests: implemented.
+- Three hosted sweep workflows: passed; all four reports validated in each run.
+- Per-run summary schemas and cross-runner comparison tests: added.
+- Exact-head PR Quality/native/WRP checks must pass after the current documentation/test updates; no merge is claimed.
+- Main after PR #525: Quality CI 1,701 passed / 1 optional skip; WRP and Pages deployment passed.
 
 ## შემდეგი ნაბიჯები
 
-1. Complete the exact-head four-size sweep and preserve the uploaded artifact plus SHA-256.
-2. Reproduce the report hashes, source/runner/head provenance, medians, effective input throughput and correctness counts from the embedded raw samples.
-3. Repeat on independently administered physical x86-64 and ARM64 hosts, with memory-controller/cache-miss counters and NUMA placement evidence where available.
-4. Keep this material Preliminary until independent review and physical-host evidence exist.
+1. Repeat on independently administered physical x86-64 and ARM64 hosts.
+2. Record CPU model, microcode, frequency, per-socket cache topology, NUMA placement and memory-controller/cache-miss counters where available.
+3. Keep each host/run separate; do not pool hosted timings.
+4. Retain Preliminary status until independent review and physical-host evidence exist.
 
 ## შეზღუდვები
 
-- The cancellation fixture is synthetic and adversarial, not representative application data.
-- A working set larger than reported L3 does not prove every access reaches DRAM.
-- No memory-controller counters, cache-miss counters, NUMA placement trace or independent physical-host replication are included.
-- Effective input throughput includes arithmetic, allocation, OpenMP runtime and scheduling overhead; it is not hardware DRAM bandwidth.
-- Process peak RSS is whole-process and cannot be attributed to an individual method.
-- Eight requested workers may be oversubscribed when the runner quota/affinity is below eight.
-- No performance gain is assumed and no production algorithm recommendation follows from this sweep alone.
+- All three runs are GitHub-hosted virtual machines, not independent physical-host replications.
+- The cancellation fixture is synthetic and adversarial, not representative scientific application data.
+- No memory-controller counters, cache-miss counters, NUMA placement trace or verified DRAM traffic were collected.
+- Reported L3 capacity is nominal topology metadata; the ratio does not prove cache residency or eviction.
+- Azure platform labels do not prove the same physical VM or CPU microarchitecture.
+- Eight requested workers were oversubscribed on four visible CPUs.
+- No production algorithm recommendation follows from this sweep alone.
