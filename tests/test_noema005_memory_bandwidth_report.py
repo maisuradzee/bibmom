@@ -33,13 +33,13 @@ class MemoryBackedReportTests(unittest.TestCase):
             item for item in report["cases"]
             if item["method"] == "openmp_long_double" and item["requested_workers"] == 1
         )
-        samples = [599.8, 600.2, 600.4, 600.8, 601.2]
+        samples = [599.8, 600.2, 600.4]
         case["wall_samples_ns"] = samples
         case["process_cpu_samples_ns"] = samples
         case["median_wall_ns"] = 600.0
         case["median_process_cpu_ns"] = 600.0
-        case["effective_read_gb_s"] = report["input"]["bytes"] / 600.4
-        case["speedup_vs_matching_serial"] = 1200.0 / 600.4
+        case["effective_read_gb_s"] = report["input"]["bytes"] / 600.2
+        case["speedup_vs_matching_serial"] = 1200.0 / 600.2
         validate_report(report)
 
     def test_speedup_uses_matching_baseline(self):
