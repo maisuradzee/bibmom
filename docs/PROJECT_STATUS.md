@@ -1,6 +1,6 @@
 ## Run110 — 2026-11-30
 
-**Main inspected at run start:** 59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3. **Final Main after exact-head PR merges:** e0ca76dec894113f426b6f99ef95f1e70dc9d605.
+**Main inspected at run start:** 59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3. **Research-integrated Main after PR #502:** e0ca76dec894113f426b6f99ef95f1e70dc9d605. **Post-status-sync Main snapshot after PR #503:** d70c7ee5d2f88b37ff6e16b195a70124ffd1570e.
 
 ### NOEMA-007 — accessible emergency-contact channel scope
 
