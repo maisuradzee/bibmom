@@ -5708,7 +5708,7 @@
         }
       ],
       "methodology": {
-        "primary_source_review": "Manual review of the official MEPA GIS catalogue page 7 (records 91–96 of 96) on 2026-11-30; transcribed only NEA122–124 public access metadata.",
+        "primary_source_review": "Manual review of the official MEPA GIS catalogue page 7 (records 91–96 of 96) on 2026-11-30; transcribed only NEA122–124 public access metadata. The same page's unrelated MEPA125 row contains an explicit portal map URL, providing a control that the portal-placement column is populated for some layers; NEA122–124 show '-'.",
         "access_boundary": "Public/free catalogue labels are kept separate from payload retrieval, data dictionary, coordinate reference system, authorised access reference and reuse terms.",
         "privacy": "Personal contact fields in the public catalogue were intentionally excluded from the repository snapshot.",
         "peer_reviewed_context": "The FAIR paper informs the distinction between findability, accessibility, interoperability and reusability; W3C DCAT 3 informs metadata modelling. Neither source establishes portal conformance.",
