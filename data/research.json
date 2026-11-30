@@ -5665,10 +5665,10 @@
       "title": "NOEMA-005 — hosted x86-64/ARM64 native exact accumulator replication",
       "date": "2026-11-30",
       "category": "numerical_accuracy_parallel_reduction",
-      "summary": "ორი GitHub-hosted x86-64 და ARM64 workflow run-ით შესრულდა ერთი და იმავე pinned C/OpenMP source-ის 1,000 measured reductions. Exact 40-limb accumulator-მა და Neumaier state-მა ამ ფიქსირებულ cancellation fixture-ზე 200/200 სწორ შედეგს მიაღწიეს; long double-მა 150/200, naive და pairwise კი 0/200. LDBL_MANT_DIG განსხვავდებოდა (x86-64: 64; ARM64: 113). Accuracy განმეორდა უცვლელად, მაგრამ exact-method timing x86-64-ზე run-to-run 2.65×-მდე იცვლებოდა; ARM64-ზე მაქსიმალური თანაფარდობა 1.15× იყო. ეს hosted-VM შედეგებია და არა bare-metal replication.",
+      "summary": "ორი GitHub-hosted x86-64 და ARM64 workflow run-ით შესრულდა ერთი და იმავე pinned C/OpenMP source-ის 1,000 measured reductions. Exact 40-limb accumulator-მა და Neumaier state-მა ამ ფიქსირებულ cancellation fixture-ზე 200/200 სწორ შედეგს მიაღწიეს; long double-მა 150/200, naive და pairwise კი 0/200. LDBL_MANT_DIG განსხვავდებოდა (x86-64: 64; ARM64: 113). Accuracy განმეორდა უცვლელად, მაგრამ exact-method timing x86-64-ზე run-to-run 2.65×-მდე იცვლებოდა; ARM64-ზე მაქსიმალური თანაფარდობა 1.15× იყო. ეს hosted-VM შედეგებია და არა bare-metal replication. Run108 added a deterministic C/Python exact-accumulator differential suite: 74 vectors × 4 partition counts (296 configurations per hosted architecture) matched exact Fraction accumulator units and final binary64 bits on x86-64 and ARM64; the harness tests merge trees, not OpenMP thread execution.",
       "file": "research/preprints/NOEMA-2026-075-noema005-hosted-native-replication-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.1",
+      "version": "1.2",
       "sources": [
         {
           "title": "NOEMA native accumulator benchmark C source",
@@ -5733,7 +5733,8 @@
         "accuracy_reference": "Each run is compared with the fixture's known exact sum; MPFR 4.2.1 plus integer and Decimal oracle suites passed on both runner jobs.",
         "timing_summary": "Median wall-time, matching serial speedup and CPU/wall ratio are retained per layout and worker count for both runs; timing repeatability is computed from paired worker/layout speedups. No confidence interval is inferred.",
         "raw_artifacts": "Compressed raw JSON reports are stored in data/noema-005/run106-native-linux-x86_64.json.gz and run106-native-linux-arm64.json.gz; SHA-256 and artifact ZIP digests are frozen in the summary.",
-        "output": "Machine-readable accuracy/timing summary plus a reproducer that checks source hash, raw report hashes, per-method counts and timing aggregates."
+        "output": "Machine-readable accuracy/timing summary plus a reproducer that checks source hash, raw report hashes, per-method counts and timing aggregates.",
+        "run108_c_python_differential": "A C harness compares serial accumulation and forward/reverse/balanced merges for 74 deterministic binary64 vectors at 1/2/4/8 shards against Python Fraction exact sums; hosted x86-64 and ARM64 jobs passed on exact head f8cc00a94bdd67f7b36a718ae8cd820a34068a2f."
       },
       "limitations": [
         "Two GitHub-hosted virtual runs per architecture from the same provider; no bare-metal or independently administered host replication.",
