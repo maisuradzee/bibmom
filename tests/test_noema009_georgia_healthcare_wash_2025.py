@@ -110,6 +110,42 @@ class NOEMA009GeorgiaHealthcareWASH2025Tests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             validator.validate(privacy_leak)
 
+
+    def test_observed_records_require_retrieved_source_hash_and_approved_rights(self):
+        validator = Draft202012Validator(self.facility_schema, format_checker=FormatChecker())
+        example = {
+            "schema_version": 1,
+            "record_status": "observed",
+            "facility_ref": "hmac:v1:" + "a" * 64,
+            "reference_period": {"start_date": "2025-01-01", "end_date": "2025-12-31"},
+            "facility_type": "hospital",
+            "ownership": "government",
+            "geography": {"region_code": "GEO-IM", "municipality_code": "GEO-IM-001", "settlement_type": "rural"},
+            "service_domain": "water",
+            "indicator_id": "wat_basic",
+            "numerator": 4,
+            "denominator": 10,
+            "coverage_pct": 40,
+            "measurement_date": "2025-12-31",
+            "source": {
+                "source_type": "assessment",
+                "source_uri": "https://example.invalid/test-only",
+                "source_sha256": None,
+                "rights_status": "approved",
+                "methodology_version": "test-v1",
+                "retrieved_at": "2025-12-31"
+            },
+            "review": {"status": "unreviewed", "reviewer_role": "test-only", "reviewed_at": None},
+            "privacy": {"patient_level_data": False, "direct_identifiers": False, "exact_coordinates": False, "facility_name_stored": False}
+        }
+        with self.assertRaises(ValidationError):
+            validator.validate(example)
+        example["source"]["source_sha256"] = "0" * 64
+        validator.validate(example)
+        example["source"]["rights_status"] = "pending"
+        with self.assertRaises(ValidationError):
+            validator.validate(example)
+
     def test_no_facility_level_records_are_committed(self):
         self.assertEqual(self.record["research_status"], "preliminary")
         self.assertFalse(self.record["data_access"]["raw_bytes_retrieved"])
