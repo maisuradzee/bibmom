@@ -61,6 +61,10 @@ def validate_invariants(protocol: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("progression thresholds must be agreed before enrolment")
     if protocol["design"]["randomization"] != "none_in_feasibility_phase":
         raise ValueError("this protocol is a feasibility phase, not a randomized effectiveness trial")
+    if protocol["design"]["intervention"] == protocol["design"]["implementation_strategy"]:
+        raise ValueError("the WASH FIT intervention and implementation strategy must be described separately")
+    if len(protocol["design"]["implementation_strategy"]) < 80 or len(protocol["design"]["fidelity_and_adaptation"]) < 80:
+        raise ValueError("implementation strategy and fidelity/adaptation details are incomplete")
     if protocol["assessment_schedule"]["assessment_months"] != [0, 6, 12]:
         raise ValueError("the frozen proposed assessment schedule changed")
     if len(protocol["domains"]["primary"]) != 5:
