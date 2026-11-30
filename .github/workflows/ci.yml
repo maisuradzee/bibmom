@@ -965,6 +965,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_status_reconciliation.py' -v
       - name: Validate NOEMA private file intake and structural audit
         run: python -m unittest discover -s tests -p 'test_noema_file_intake.py' -v
+      - name: Validate NOEMA Responses API chat client
+        run: python -m unittest discover -s tests -p 'test_noema_chat.py' -v
       - name: Validate authenticated NOEMA upload API
         run: python -m unittest discover -s tests -p 'test_noema_upload_api.py' -v
       - name: Validate NOEMA continuous file-audit worker integration
