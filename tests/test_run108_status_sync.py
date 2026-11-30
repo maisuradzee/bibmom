@@ -12,7 +12,7 @@ class Run108StatusSyncTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         audit = (ROOT / "docs/run-audits/2026-11-30-run-108.md").read_text(encoding="utf-8")
-        self.assertIn("### Run108 — 2026-11-30", readme[:1800])
+        self.assertIn("### Run108 — Decree 424", readme[:1800])
         self.assertTrue(status.startswith("## Run108 — 2026-11-30"))
         self.assertIn("Run108", audit)
         self.assertIn("NOEMA-2026-008", audit)
