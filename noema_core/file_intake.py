@@ -695,6 +695,40 @@ def _append_finding(
         })
 
 
+_HTTPS_URL_RE = re.compile(r"https://[^\s<>'""`]+", re.IGNORECASE)
+_URL_TRAILING_PUNCTUATION = ".,;:!?)]}>"
+
+
+def _discover_https_references(path: Path, *, limit: int = 100) -> dict[str, Any]:
+    """Find HTTPS references in textual content without fetching them."""
+    discovered: list[str] = []
+    seen: set[str] = set()
+    total = 0
+    try:
+        with path.open("r", encoding="utf-8-sig", errors="ignore") as stream:
+            for line in stream:
+                for match in _HTTPS_URL_RE.findall(line):
+                    candidate = match.rstrip(_URL_TRAILING_PUNCTUATION)
+                    parsed = urlsplit(candidate)
+                    if parsed.scheme.lower() != "https" or not parsed.hostname:
+                        continue
+                    if parsed.username or parsed.password:
+                        continue
+                    if candidate in seen:
+                        continue
+                    seen.add(candidate)
+                    total += 1
+                    if len(discovered) < limit:
+                        discovered.append(candidate)
+    except OSError:
+        return {"found_count": 0, "items": [], "truncated": 0}
+    return {
+        "found_count": total,
+        "items": [{"url": value, "status": "owner_review_required"} for value in discovered],
+        "truncated": max(0, total - len(discovered)),
+    }
+
+
 def audit_uploaded_file(
     store: FileIntakeStore,
     file_id: str,
@@ -709,6 +743,7 @@ def audit_uploaded_file(
     actual_sha, actual_length = store._hash_file(path, heartbeat)
     if actual_sha != record["sha256"] or actual_length != record["byte_length"]:
         raise FileIntakeError("Uploaded file SHA-256 or byte-length verification failed.")
+    source_references = _discover_https_references(path)
 
     findings: list[dict[str, Any]] = []
     counts: Counter[str] = Counter()
@@ -919,6 +954,7 @@ def audit_uploaded_file(
         "metrics": metrics,
         "finding_counts": dict(sorted(counts.items())),
         "findings": findings,
+        "source_references": source_references,
         "external_fact_verification": {
             "status": "not_performed",
             "reason": "Claim extraction and approved independent source connectors are not enabled in this release.",
