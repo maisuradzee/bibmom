@@ -539,6 +539,23 @@ jobs:
           test -f tests/test_aquasignal_authority_scope.py
           test -f docs/run-audits/2026-11-30-run-109.md
           test -f research/preprints/NOEMA-2026-075-noema005-hosted-native-replication-2026-11-30.md
+          test -f research/preprints/NOEMA-2026-084-wisgeorgia-quality-data-access-and-freshness-2026-11-30.md
+          test -f data/noema-006/wisgeorgia-quality-data-catalogue-2026-11-30.json
+          test -f data/noema-006/wisgeorgia-quality-data-catalogue-2026-11-30.schema.json
+          test -f scripts/reproduce_aquasignal_wisgeorgia_quality_catalogue.py
+          test -f tests/test_aquasignal_wisgeorgia_quality_catalogue.py
+          test -f research/preprints/NOEMA-2026-085-noema005-memory004-process-cpu-wall-audit-2026-11-30.md
+          test -f data/noema-005/memory004-process-cpu-wall-audit-run118-2026-11-30.json
+          test -f data/noema-005/memory004-process-cpu-wall-audit-run118-2026-11-30.schema.json
+          test -f scripts/reproduce_noema005_memory004_cpu_wall_audit.py
+          test -f tests/test_noema005_memory004_cpu_wall_audit.py
+          test -f research/preprints/NOEMA-2026-086-infra001-run119-live-governance-readback-2026-11-30.md
+          test -f data/infra001/run119-live-governance-readback-2026-11-30.json
+          test -f data/infra001/run119-live-governance-readback-2026-11-30.schema.json
+          test -f scripts/reproduce_infra001_run119_readback.py
+          test -f tests/test_infra001_run119_readback.py
+          test -f docs/run-audits/2026-11-30-run-119.md
+          test -f tests/test_run119_status_sync.py
       - name: Validate draft completeness
         run: python scripts/validate_drafts.py
       - name: Validate research index
@@ -703,6 +720,14 @@ jobs:
         run: python scripts/reproduce_noema005_counterbalanced_sweep_run118.py
       - name: Test NOEMA-005 Run118 frozen sweep reproduction
         run: python -m unittest discover -s tests -p 'test_noema005_counterbalanced_sweep_run118.py' -v
+      - name: Reproduce NOEMA-005 MEMORY-004 process CPU/wall attribution audit
+        run: python scripts/reproduce_noema005_memory004_cpu_wall_audit.py --check && python -m unittest discover -s tests -p 'test_noema005_memory004_cpu_wall_audit.py' -v
+      - name: Validate AquaSignal WiseGeorgia quality-data access boundary
+        run: python scripts/reproduce_aquasignal_wisgeorgia_quality_catalogue.py --check && python -m unittest discover -s tests -p 'test_aquasignal_wisgeorgia_quality_catalogue.py' -v
+      - name: Validate INFRA-001 Run119 live governance read-back
+        run: python scripts/reproduce_infra001_run119_readback.py --check && python -m unittest discover -s tests -p 'test_infra001_run119_readback.py' -v
+      - name: Validate Run119 portfolio and catalogue synchronization
+        run: python -m unittest discover -s tests -p 'test_run119_status_sync.py' -v
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
       - name: Reproduce NOEMA-003 trend analysis and compare frozen results
