@@ -12,8 +12,10 @@ on:
       - "tests/test_noema005_exact_rounding.py"
       - "tests/noema005_mpfr_rounding_harness.c"
       - "tests/test_noema005_mpfr_rounding.py"
+      - "tests/test_noema005_mantissa_tie_adversarial.py"
       - "tests/noema005_c_python_differential_harness.c"
       - "tests/test_noema005_c_python_differential.py"
+      - "tests/test_noema005_mantissa_tie_adversarial.py"
       - "data/research.json"
       - "data/research-portfolio.json"
       - "docs/RESEARCH_STANDARD.md"
@@ -88,6 +90,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_noema005_exact_rounding.py" -v
       - name: Cross-check real OpenMP static/cyclic partitions against Python exact rational reference
         run: python -m unittest discover -s tests -p "test_noema005_c_python_differential.py" -v
+      - name: Cross-check adversarial mantissa and tie-boundary corpus against Python exact reference
+        run: python -m unittest discover -s tests -p "test_noema005_mantissa_tie_adversarial.py" -v
       - name: Upload raw report
         uses: actions/upload-artifact@v7
         with:
