@@ -25,7 +25,7 @@
         "name": "noema005-native-accumulator-linux-x86_64",
         "zip_sha256": "4c64ec96784c3af7a2379af3201a2d404ec1a4e7db182b50d2501437fa0e7eeb",
         "raw_report_path": "data/noema-005/run106-native-linux-x86_64.json.gz",
-        "raw_report_sha256": "454e506d20dea78bb26cbefa6c8a9664921b6017055091d90a898f5dc5239768"
+        "raw_report_sha256": "4f8fed9f6e30e984d0623b2b43067f64698dc9991cb6f2eef662f506912cb4fd"
       },
       {
         "architecture": "linux-arm64",
@@ -33,7 +33,7 @@
         "name": "noema005-native-accumulator-linux-arm64",
         "zip_sha256": "f2e34a05c8f4a8d431fc766c9e4e97eec25e25f9161e59086bcdf69cfb3e98f0",
         "raw_report_path": "data/noema-005/run106-native-linux-arm64.json.gz",
-        "raw_report_sha256": "59919fc3b249e44b5a1c356882e774fb6729e73a688f6117ecef3e0badabcb6f"
+        "raw_report_sha256": "6ff7d8c66ef22ebce45eab724a139f80eaf1666de7890eecd9ca89b0c534d041"
       }
     ]
   },
@@ -66,10 +66,13 @@
   },
   "runners": {
     "linux_x86_64": {
-      "machine": "x86_64",
-      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
-      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
-      "python": "CPython 3.13.18",
+      "architecture": "x86_64",
+      "runner_image": "ubuntu-24.04",
+      "os": "Linux 24.04",
+      "compiler_family": "GCC",
+      "compiler_version": "13.3.0",
+      "python_implementation": "CPython",
+      "python_version": "3.13.18",
       "cpu_count": 4,
       "openmp_version": 201511,
       "long_double_mant_dig": 64,
@@ -78,10 +81,13 @@
       "process_peak_rss_unit": "KiB"
     },
     "linux_arm64": {
-      "machine": "aarch64",
-      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
-      "python": "CPython 3.13.18",
+      "architecture": "aarch64",
+      "runner_image": "ubuntu-24.04-arm",
+      "os": "Linux 24.04",
+      "compiler_family": "GCC",
+      "compiler_version": "13.3.0",
+      "python_implementation": "CPython",
+      "python_version": "3.13.18",
       "cpu_count": 4,
       "openmp_version": 201511,
       "long_double_mant_dig": 113,
@@ -387,5 +393,29 @@
     "The benchmark's correctness result applies to these two fixed layouts and known expected sum, not all possible binary64 arrays.",
     "No external peer review has been completed; status remains Preliminary."
   ],
-  "next_step": "Add Python/C differential tests over deterministic binary64 bit patterns, then repeat the native benchmark on independently administered bare-metal x86-64 and ARM64 systems with pinned affinity, frequency and NUMA; measure per-method memory separately."
+  "next_step": "Add Python/C differential tests over deterministic binary64 bit patterns, then repeat the native benchmark on independently administered bare-metal x86-64 and ARM64 systems with pinned affinity, frequency and NUMA; measure per-method memory separately.",
+  "sanitization": {
+    "applied": true,
+    "fields_removed": [
+      "captured_at_utc",
+      "compile_command",
+      "run_command",
+      "platform"
+    ],
+    "fields_retained": [
+      "captured_date_utc",
+      "architecture",
+      "runner_image",
+      "os",
+      "compiler_family",
+      "compiler_version",
+      "cpu_count",
+      "python_implementation",
+      "python_version",
+      "source_path",
+      "source_sha256",
+      "all raw timing and correctness samples"
+    ],
+    "purpose": "Remove ephemeral runner paths and detailed kernel/cloud-provider build strings while preserving coarse architecture/runtime metadata, source provenance, and every measured sample."
+  }
 }
