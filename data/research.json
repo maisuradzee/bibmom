@@ -6942,10 +6942,10 @@
       "title": "NOEMA-005 worker CPU clocks, cgroup-v2 capacity and counterbalanced four-size sweep",
       "date": "2026-11-30",
       "category": "რიცხვითი სიზუსტე, გამეორებადობა და პარალელური გამოთვლები",
-      "summary": "Run121 and Run122 verified worker-local CLOCK_THREAD_CPUTIME_ID and visible cgroup-v2 capacity diagnostics. Run122 completed a four-size counterbalanced MEMORY-004 sweep (24/96/384/768 MiB; 15 cases per size; 5 repetitions; 300 measured runs) on one Azure-hosted x86-64 runner. Four-worker long-double speedup was 4.258–4.290× and Neumaier-state 2.250–2.401× in this specific context; eight workers did not consistently outperform four. The 32 MiB reported L3 and visible four-CPU cgroup upper bound are runner metadata, not proof of cache residency or host-wide capacity. This is not physical-host replication, a DRAM-bandwidth measurement or a portable performance recommendation.",
+      "summary": "Run122 completed a four-size counterbalanced MEMORY-004 sweep (24/96/384/768 MiB; 15 cases per size; 5 repetitions; 300 measured runs) on one Azure-hosted x86-64 runner. Four-worker median speedup versus the matching serial baseline was long-double 4.258–4.290× and Neumaier-state 2.250–2.401×. Run123 independently recomputed 48 speedup values and checked all 300 worker/process clock samples: 7/300 process-CPU/wall ratios exceeded the visible 4.05 diagnostic threshold; source inspection found that the process-CPU timing interval extends outside the wall interval (all in 24 MiB; max 7.545751), while worker-loop CPU-sum/wall stayed <=3.989681. The 8-worker median was below the 4-worker median in all 8 method/working-set comparisons. These are descriptive, single-runner results, not physical-host replication, DRAM bandwidth or portable recommendations.",
       "file": "research/preprints/NOEMA-2026-087-noema005-worker-cpu-clock-and-cgroup-capacity-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.1",
+      "version": "1.2",
       "sources": [
         {
           "title": "NOEMA-005 MEMORY-004 Run121 counterbalanced sweep artifact",
@@ -7033,6 +7033,18 @@
           "publication_date": "2026-11-30",
           "publication_note": "Single Azure-hosted x86-64 runner; four working sets and 300 measured runs; 32 MiB reported L3; no physical-host replication or full ARM64 sweep.",
           "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 Run122 sample-level CPU attribution audit",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "Run123 derived analysis of Run122 frozen raw JSON SHA-256 cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e; exact source head 4208df8f593e243dc6935a2e0d01c9e3a82c53a4; 300 sample checks and 48 recomputed speedups.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-005/run122-cpu-attribution-audit-2026-11-30.json",
+          "type": "reproducible_derived_analysis",
+          "publication_date": "2026-11-30",
+          "publication_note": "Derived only from the frozen Run122 artifact; no new benchmark or independent physical-host replication.",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -7071,6 +7083,24 @@
           "counterbalanced_schedule_sha256": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac",
           "total_measured_runs": 300,
           "reproduction": "scripts/reproduce_noema005_run122_counterbalanced_sweep.py"
+        },
+        "run123_cpu_attribution": {
+          "script": "scripts/analyze_noema005_run122_cpu_attribution.py",
+          "frozen_result": "data/noema-005/run122-cpu-attribution-audit-2026-11-30.json",
+          "schema": "data/noema-005/run122-cpu-attribution-audit-2026-11-30.schema.json",
+          "raw_samples_checked": 300,
+          "speedups_recomputed": 48,
+          "process_cpu_to_wall_threshold": 4.05,
+          "process_cpu_outliers": 7,
+          "max_process_cpu_to_wall": 7.545751,
+          "max_worker_cpu_sum_to_wall": 3.989681,
+          "eight_worker_faster_comparisons": 0,
+          "reproduction_command": "python scripts/analyze_noema005_run122_cpu_attribution.py --check",
+          "process_clock_window_relation": "extends_outside_wall_window",
+          "process_cpu_start_line": 169,
+          "wall_start_line": 170,
+          "wall_end_line": 173,
+          "process_cpu_end_line": 174
         }
       },
       "limitations": [
@@ -7081,7 +7111,9 @@
         "The input-throughput metric is not hardware DRAM bandwidth, and working-set/L3 ratios do not prove cache residency.",
         "Process peak RSS is process-wide and not an isolated per-method memory measurement.",
         "The cancellation fixture is synthetic; no external validity for a production scientific workload is established.",
-        "The report remains preliminary pending independent review and physical-host replication."
+        "The report remains preliminary pending independent review and physical-host replication.",
+        "Run123 sample-level audit found 7/300 process-wide CPU/wall ratios above the visible 4.05 diagnostic threshold, all in the 24 MiB cases; the cause is not identified and these ratios are not attributed to worker-loop utilization.",
+        "The Run122 source starts the process CPU clock before wall timing and ends it after wall timing; process CPU/wall ratios are therefore confounded by a non-nested measurement window. The timing skew is a plausible contributor to outliers but is not quantitatively attributed."
       ]
     }
   ]

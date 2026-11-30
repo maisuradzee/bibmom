@@ -159,3 +159,53 @@ A code-level review found that the first worker-diagnostics port still serialize
 ## დამოუკიდებელი რეცენზიის სტატუსი
 
 This is a preliminary research report, not an independently peer-reviewed publication. It must remain preliminary until external review and physical-host replication are completed.
+
+
+## Run123 — დამოუკიდებელი sample-level CPU attribution audit (2026-11-30 16:11 +04)
+
+### REPRODUCED RESULT
+
+A new standard-library analysis script re-reads the frozen Run122 artifact and independently recomputes every reported median, effective-throughput value and speedup from the raw five-sample arrays. It validates the exact matching serial baseline for each parallel method; this is an additional arithmetic audit, not a new benchmark run.
+
+- The frozen archive hash and manifest remain unchanged: raw JSON SHA-256 `cfb09368f961fbf4eee50eda744afe93ccd4a3dabe30ed75ac0dba843498a80e`, tested source head `4208df8f593e243dc6935a2e0d01c9e3a82c53a4`.
+- All 4 working sets, 60 method/team cases and 300 five-sample observations passed sample-level checks.
+- 48 OpenMP speedup values were recomputed from the median of the matching serial method's wall samples divided by the parallel method's median wall time.
+- The 8-worker median was below the 4-worker median in all 8 comparisons (two compensated algorithms × four working sets); it was not faster in any comparison on this one runner.
+- Across all 300 samples, the process-wide CPU-time/wall-time ratio exceeded the visible 4-CPU diagnostic threshold of 4.05 in 7 samples, all in the 24 MiB working set. The maximum was 7.545751. In those same samples, worker-local loop CPU-sum/wall ratios remained at or below 3.933107; across all worker-loop samples the maximum was 3.989681.
+- Median worker-local CPU-sum/wall ratios by requested team size were 0.999765 (1), 1.985716 (2), 3.900603 (4) and 3.414802 (8).
+
+### Interpretation and evidence boundary
+
+- **FACT:** the process-wide clock covers all process threads during the outer timed call; worker-local samples cover only each serial/parallel reduction loop body and exclude team creation, end-barrier wait and serial merge.
+- **REPRODUCED RESULT:** the 7 process-clock outliers are real values in the frozen sample arrays and are not reproduced by the worker-loop CPU sums.
+- **INFERENCE:** process-wide CPU time is not a clean proxy for the reduction workers' loop utilization in the smallest workload. Runtime/helper-thread activity, concurrent process threads, timer/runner contention or other measurement effects remain competing explanations.
+- **HYPOTHESIS:** adding per-worker affinity snapshots and an independently repeated, longer-duration small-workload protocol may distinguish the competing explanations.
+- No specific runtime thread, scheduler defect or host fault is identified. The visible cgroup mount may omit outer ancestors; the result remains one Azure-hosted x86-64 runner and five repetitions per case.
+
+### Reproduction
+
+- Script: `scripts/analyze_noema005_run122_cpu_attribution.py`
+- Frozen derived JSON: `data/noema-005/run122-cpu-attribution-audit-2026-11-30.json`
+- Schema: `data/noema-005/run122-cpu-attribution-audit-2026-11-30.schema.json`
+- Tests: `tests/test_noema005_run122_cpu_attribution.py`
+- Command: `python scripts/analyze_noema005_run122_cpu_attribution.py --check`
+
+The original Run122 raw artifact, archive, manifest and tested source remain immutable. This analysis does not replace the need for independently administered physical x86-64 and ARM64 hosts, per-worker affinity evidence, hardware counters or a resident-array DRAM experiment.
+
+
+### Run123 source-level timing-window audit
+
+The exact C source SHA-256 recorded in the Run122 reports is `3b9554ba3c2a43544ee7a758291f350500b4a921e6885f8fd6c147eae1f681a3`. Static inspection of that source found:
+
+- line 169: process CPU start (`CLOCK_PROCESS_CPUTIME_ID`);
+- line 170: wall start (`CLOCK_MONOTONIC`);
+- line 173: wall end;
+- line 174: process CPU end.
+
+Therefore the process CPU measurement interval **extends outside** the wall-clock interval. The process clock includes CPU time sampled before wall timing begins and after wall timing ends. Linux documents `CLOCK_PROCESS_CPUTIME_ID` as CPU time consumed by all threads in the process and `CLOCK_THREAD_CPUTIME_ID` as CPU time consumed by the calling thread: https://www.man7.org/linux/man-pages/man2/clock_gettime.2.html
+
+**FACT:** the timer windows are not nested.  
+**INFERENCE:** this scope mismatch confounds process-CPU/wall ratios and is a plausible contributor to the seven small-working-set outliers. The available samples do not quantify how much of each outlier comes from the timing-window skew.  
+**UNTESTED IDEA:** reverse the sampling order so wall timing begins before process CPU timing and process CPU timing ends before wall timing; then rerun the same counterbalanced sweep and verify that the process/worker clock discrepancy is reduced. This is a protocol correction to test, not a claim that it will explain every outlier.
+
+The Run122 source and frozen artifact remain immutable. The correction is reserved for a separate PR and a new exact-head run.
