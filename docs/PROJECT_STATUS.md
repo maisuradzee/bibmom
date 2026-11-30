@@ -2730,34 +2730,31 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 Full audit: [Run113](run-audits/2026-11-30-run-113.md).
 
 
-## Run114 — 2026-11-30: NOEMA-005 working-set preregistration and current-state audit
+## Run114 — 2026-11-30: current read-backs and three-run NOEMA-005 result
 
-**Main at run start:** `1d5df613e0c7bb510a2f2bb701cbd787d4058a79`.
+**Final Main:** `1d5df613e0c7bb510a2f2bb701cbd787d4058a79`. Main Quality CI: 1,701 passed / 1 optional skip; WRP reproduction and Pages deployment passed.
 
-### NOEMA-005 — memory working-set sweep
+### NOEMA-005 — three hosted working-set sweeps
 
-- Added NOEMA-2026-005-MEMORY-002 as a preregistered, not-yet-executed four-size resident-array sweep: 24 MiB, 96 MiB, 384 MiB and 768 MiB.
-- Each size uses the existing 15-case serial/OpenMP matrix, one warm-up and five measured repetitions (75 measured runs per size; 300 total).
-- Added a strict protocol schema, result schema, exact-head sweep runner, embedded-report validator, mutation tests and a separate GitHub Actions workflow.
-- Corrected cache discovery: enumerate all CPU cache sysfs views and read level/type/size/shared_cpu_list/id. Deduplicate views only by explicit shared_cpu_list; accept a nominal L3 capacity only for exactly one level-3 Unified instance. Multiple instances or missing metadata produce an unknown ratio.
-- The nominal working-set/L3 ratio does not prove cache residency, cache misses, DRAM traffic, DRAM bandwidth or NUMA placement. No performance result is claimed until the exact-head workflow artifact validates.
+- Experiment NOEMA-2026-005-MEMORY-002 ran 24, 96, 384 and 768 MiB aligned resident arrays; 15 serial/OpenMP cases per size; one warm-up and five measured repetitions (300 measured runs per hosted sweep).
+- Three runs used the same C-source, Python-runner and protocol SHA-256 values:
+  - Azure-labelled, 32 MiB L3, ratios 0.75/3/12/24; workflow 46359363565; tested head `d1db3b753ff62a5d30aebd8de37a13a787f1a5a2`.
+  - AWS-labelled, 480 MiB L3, ratios 0.05/0.2/0.8/1.6; workflow 46360265853; tested head `dd040191784dbaea7973a9e2886e1b25364123b6`.
+  - Azure-labelled repeat, 32 MiB L3, ratios 0.75/3/12/24; workflow 46360803405; tested head `6febfb45c72a2e262f83efaf8b6232447facd6b1`.
+- All three reproduced the same accuracy: serial naive 0/5, long double/Neumaier 5/5; OpenMP naive partials 0/20, long double/Neumaier-state 20/20.
+- Four-worker effective input throughput differed substantially across runner contexts and repeated Azure-labelled runs. Do not pool timings or claim portable speedups. Eight requested workers were oversubscribed on four visible CPUs. Effective input throughput is not DRAM bandwidth.
+- The first raw result is frozen in-repository as base64-gzip with manifest and Quality CI reproduction. Second/third raw reports remain in Actions artifacts; compact summaries, digests and a no-pooling comparison file are committed.
+- Cache discovery uses Linux sysfs level/type/size/shared_cpu_list/id across every CPU. Only one level-3 Unified instance yields a nominal capacity ratio; multiple instances are not summed. No cache-residency, DRAM or NUMA claim.
 
-### NOEMA-007 — historical status contract
+### Other active streams
 
-- Fixed the Run110 README regression assertion on the Run112/113 status branch: current run summaries remain first, while Run110 evidence is checked across the complete README history.
-- PR #523 merged at `49c2aeacd518e6bc1cfc632655bf07e9e7e5b6c1`; exact-head Quality CI and native accumulator workflow passed.
+- **AquaSignal / NOEMA-006:** Decree №447 annual monitoring-plan deadline is 2026-12-01; it had not elapsed at this snapshot. NEA data payload and submission/approval/publication evidence remain blocked.
+- **NOEMA-007:** UNDRR 2026 reports 136 countries with MHEWS, 64 with all four pillars and 72/136 reporting risk knowledge. Country counts are not population coverage. Georgian warning-event telemetry remains unavailable.
+- **NOEMA-009:** NEA public hearing is listed for 2026-12-29; written comments through 2027-01-20. EIA report and exact portal timestamp unavailable; no legal-compliance or environmental-impact conclusion.
+- **INFRA-001:** PR #429 is 14 ahead / 843 behind; Main protection metadata reports protected=false and zero rulesets. PR #429 remains unmerged pending owner action and independent restore review.
 
-### PR and infrastructure read-back
+### Portfolio and limits
 
-- PR #87 remains open/unmerged: 31 commits, 22 changed files, zero submitted reviews, 25 commits ahead / 1,639 behind current Main, diverged and mergeable=false. No rebase or merge was attempted.
-- PR #524 and PR #525 were merged through their own pull requests. PR #429 remains open/unmerged, 14 commits and 8 files; comparison with current Main is 14 ahead / 843 behind, diverged and mergeable=false.
-- The last recorded Main-protection snapshot (Main 49c2) reported protected=false and zero repository rulesets. No settings were changed; no private backup, signing key or production data was accessed.
-
-### Portfolio, validation and limitations
-
-- Five active streams remain: AquaSignal / NOEMA-2026-006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
-- Catalogue remains 68 Preliminary / 0 Published.
-- The new working-set branch has protocol/schema/test/workflow changes and status documentation. Exact-head Quality CI, native workflow and the four-size sweep are pending. Main post-merge CI and Pages deployment are not yet verified at the final Main SHA.
-- No physical-host experiment, real water telemetry, Georgian warning-event telemetry, EIA report review or clean-host private restore is claimed.
+Five active streams remain. Catalogue: 68 Preliminary / 0 Published. No Published promotion. No physical-host or ARM64 experiment, memory-controller counters, private restore, live NEA telemetry, Georgian warning-event outcome data or EIA report review is claimed.
 
 Full audit: `docs/run-audits/2026-11-30-run-114.md`.
