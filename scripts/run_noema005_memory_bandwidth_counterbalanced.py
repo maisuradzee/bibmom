@@ -47,11 +47,31 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def purpose_metadata(purpose: str) -> dict[str, str]:
+    profiles = {
+        "smoke": {
+            "benchmark_purpose": "smoke",
+            "benchmark_role": "correctness_and_order_smoke_test_only",
+            "execution_mode": "hosted_smoke_test_only",
+        },
+        "working_set_sweep": {
+            "benchmark_purpose": "working_set_sweep",
+            "benchmark_role": "counterbalanced_working_set_measurement",
+            "execution_mode": "hosted_single_runner_working_set_sweep",
+        },
+    }
+    try:
+        return profiles[purpose].copy()
+    except KeyError as exc:
+        raise ValueError("purpose must be smoke or working_set_sweep") from exc
+
+
 def run(
     repeat_count: int,
     tested_head_sha: str,
     protocol_path: Path = DEFAULT_PROTOCOL,
     schema_path: Path = DEFAULT_SCHEMA,
+    purpose: str = "smoke",
 ) -> dict:
     if isinstance(repeat_count, bool) or not isinstance(repeat_count, int) or repeat_count < 8 or repeat_count % 8:
         raise ValueError("repeat-count must be >=8 and divisible by 8")
@@ -115,8 +135,7 @@ def run(
         "order_protocol_path": str(protocol_path.relative_to(ROOT)) if protocol_path.is_relative_to(ROOT) else protocol_path.name,
         "order_protocol_sha256": hashlib.sha256(protocol_bytes).hexdigest(),
         "order_schedule_sha256": digest,
-        "benchmark_role": "correctness_and_order_smoke_test_only",
-        "execution_mode": "hosted_smoke_test_only",
+        **purpose_metadata(purpose),
         "compiler_path": compiler,
         "compiler_version": version,
         "compile_flags": flags,
@@ -155,10 +174,12 @@ def main() -> int:
     parser.add_argument("--order-schema", type=Path, default=DEFAULT_SCHEMA)
     parser.add_argument("--tested-head-sha", default=os.environ.get("NOEMA_TESTED_HEAD_SHA") or os.environ.get("GITHUB_SHA"))
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--purpose", choices=("smoke", "working-set-sweep"), default="smoke")
     args = parser.parse_args()
     if not args.tested_head_sha:
         parser.error("provide --tested-head-sha or NOEMA_TESTED_HEAD_SHA")
-    report = run(args.repeat_count, args.tested_head_sha, args.order_protocol, args.order_schema)
+    purpose = "working_set_sweep" if args.purpose == "working-set-sweep" else "smoke"
+    report = run(args.repeat_count, args.tested_head_sha, args.order_protocol, args.order_schema, purpose=purpose)
     rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
