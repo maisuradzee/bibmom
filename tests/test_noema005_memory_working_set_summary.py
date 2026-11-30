@@ -16,6 +16,9 @@ class Noema005WorkingSetSummaryTests(unittest.TestCase):
         Draft202012Validator(schema).validate(data)
         self.assertEqual(data["design"]["total_measured_runs"], 300)
         self.assertEqual(data["tested_head_sha"], "d1db3b753ff62a5d30aebd8de37a13a787f1a5a2")
+        self.assertEqual(data["artifact_zip_sha256"], "f0d49cce21ca60b92559b2fb795ba77c049db989638732306e248e6a93dac401")
+        self.assertEqual(data["result_json_sha256"], "cdebbeb06532cbda27b51d1d810bb71196ed8c9a88a19c48f5e94626b585a1e7")
+        self.assertEqual(data["runner_sha256"], "58034078b99afc89802ed789c9e76b5de9ba5bf1224172a66be202b3ba85ef05")
         self.assertEqual(len(data["working_sets"]), 4)
 
     def test_all_sizes_reproduce_accuracy_and_report_hashes(self):
