@@ -170,7 +170,7 @@ def reproduce() -> dict[str, object]:
 
     return {
         "schema_version": 1,
-        "research_id": "NOEMA-2026-073",
+        "research_id": "NOEMA-2026-134",
         "run_id": "NOEMA-005-RUN134",
         "algorithm": "binary64-bitfield-to-2^-1074-integer-lattice",
         "accumulator_scale_exponent": SCALE_EXPONENT,
