@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "035a0b16be2631e5bd32f9a01dc673ccf7fbb496",
+  "pull_request": {
+    "number": 429,
+    "url": "https://github.com/maisuradzee/bibmom/pull/429",
+    "state": "open",
+    "merged": false,
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "commits": 14,
+    "changed_files": 8,
+    "submitted_reviews": 0
+  },
+  "compare": {
+    "base_sha": "035a0b16be2631e5bd32f9a01dc673ccf7fbb496",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "ahead_by": 14,
+    "behind_by": 964,
+    "status": "diverged",
+    "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231"
+  },
+  "branch_protection": {
+    "main_protected": false,
+    "repository_rulesets": 0,
+    "classic_protection_endpoint_status": 403
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Read-only current-Main snapshot against 035a0b16be2631e5bd32f9a01dc673ccf7fbb496. PR #429 is open/unmerged, 14 commits, 8 changed files, zero submitted reviews; compare is 14 ahead / 964 behind and diverged. The direct GitHub GET /pulls response returned mergeable=null and mergeable_state=unknown at the snapshot; this is not a false or true mergeability assertion. Main metadata reports protected=false and the rulesets collection is empty; the detailed classic protection endpoint returned HTTP 403 to this integration. No settings, branch history, private backup, key material or restore state were changed or accessed.",
+  "next_actions": [
+    "Owner/admin enables PR-only Main protection and requires the NOEMA Quality CI validate check.",
+    "Independent security review of restore code, manifest verification, signing-key custody and anti-rollback.",
+    "Do not rebase or merge PR #429 as-is; extract reviewed restore changes onto a clean branch based on current Main.",
+    "Perform clean-host restore only with authorized private assets and an isolated target."
+  ]
+}

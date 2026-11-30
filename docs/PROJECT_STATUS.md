@@ -2772,3 +2772,15 @@ PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh r
 - PR #87: 25 ahead / 1,747 behind, 31 commits, 22 files, 0 submitted reviews, diverged. GitHub returned `mergeable=null` / `mergeable_state=unknown`; mergeability was not computed. Snapshot: `data/noema005/pr87-readback-post-merge-main-2026-11-30.json`.
 - Main metadata still reports `protected=false`, zero repository rulesets; classic branch-protection endpoint returns HTTP 403 to this integration.
 - These are Git metadata snapshots only. Neither PR is merged or rebased. PR #429 still needs owner-controlled Main protection, independent restore/security review and clean-host restore/anti-rollback evidence. PR #87 remains a legacy divergent branch and must not be merged or rebased as-is.
+
+
+## Run115 — 2026-11-30
+
+- Main at audit: `035a0b16be2631e5bd32f9a01dc673ccf7fbb496`; PRs #527, #528 and #530 merged on separate research/status branches with exact-head checks.
+- NOEMA-005: four-size working-set sweep merged; hosted VM context only. PR #87 remains open/Draft and diverged, 25 ahead / 1,760 behind; mergeability unknown at the current read-back.
+- INFRA-001: PR #429 remains open/unmerged, 14 ahead / 964 behind, diverged, no submitted reviews; Main is unprotected with zero rulesets. Owner action and independent restore review remain required.
+- AquaSignal: NEA RAR still not retrieved or hashed; 2027 plan submission deadline 2026-12-01 remains upcoming at this snapshot.
+- NOEMA-007 and NOEMA-009: reviewed; no new outcome or raw data evidence was obtained.
+- Catalogue remains 68 Preliminary / 0 Published. Main build, reproduction, Quality validate and Pages deploy succeeded for the exact SHA above.
+
+Full audit: `docs/run-audits/2026-11-30-run-115.md`.
