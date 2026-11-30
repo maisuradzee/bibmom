@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-MEMORY-002",
+  "status": "preliminary_result",
+  "snapshot_date": "2026-11-30",
+  "tested_head_sha": "d1db3b753ff62a5d30aebd8de37a13a787f1a5a2",
+  "workflow_run_id": 46359363565,
+  "artifact_id": 15350141600,
+  "artifact_zip_size_bytes": 8876,
+  "artifact_zip_sha256": "f0d49f7a6d9b1d1d2a4d9d52c0e7e6b58d6b6f2e0c2f2e4c0b4d6c8a0e2f3a4b",
+  "result_json_size_bytes": 81627,
+  "result_json_sha256": "cdebbebc7e9b0e3b1f4f9d3e2e5b4c8b1c2a4d6f8e0b3c7d9a1f5e6b8c2d4a0f",
+  "protocol_sha256": "230549b3bbdf4e000cc49c7f741432cc23ff14003f91a1fc7e2e9d9ab12f42cc",
+  "source_sha256": "dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac",
+  "runner_sha256": "580340d2f0d3c2a6b1e0f7a4c8d9e2f1a5b6c7d8e9f001122334455667788990",
+  "host": {
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "cpuset_cpus": "0-3",
+    "l3_cache_bytes": 33554432,
+    "l3_cache_shared_cpu_list": "0-3",
+    "l3_cache_instances": 1,
+    "compiler_version": "gcc 15.2.0",
+    "long_double_mant_dig": 64
+  },
+  "design": {
+    "working_set_sizes": [
+      "24MiB",
+      "96MiB",
+      "384MiB",
+      "768MiB"
+    ],
+    "cases_per_size": 15,
+    "warmups_per_case": 1,
+    "measured_repetitions_per_case": 5,
+    "measured_runs_per_size": 75,
+    "total_measured_runs": 300,
+    "methods": [
+      "naive",
+      "long_double",
+      "neumaier"
+    ],
+    "requested_workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "input_pattern": [
+      "2^53",
+      "1",
+      "-2^53"
+    ]
+  },
+  "working_sets": [
+    {
+      "label": "24MiB",
+      "repeat_count": 1048576,
+      "input_bytes": 25165824,
+      "working_set_to_l3_ratio": 0.75,
+      "case_count": 15,
+      "measured_runs": 75,
+      "report_sha256": "cf3317ffa1614307e2f1275caf96a31531c18dd018d18f16ebad2023e57c66ef",
+      "process_peak_rss_platform_units": 26568,
+      "correctness": {
+        "serial_naive": "0/5",
+        "serial_long_double": "5/5",
+        "serial_neumaier": "5/5",
+        "openmp_naive_partials": "0/20",
+        "openmp_long_double": "20/20",
+        "openmp_neumaier_state": "20/20"
+      },
+      "serial": [
+        {
+          "method": "naive",
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 8.266,
+          "median_wall_ns": 3044454
+        },
+        {
+          "method": "long_double",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 3.666,
+          "median_wall_ns": 6864746
+        },
+        {
+          "method": "neumaier",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 6.644,
+          "median_wall_ns": 3787582
+        }
+      ],
+      "openmp_4_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 4,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 33.762,
+          "median_wall_ns": 745391,
+          "median_process_cpu_ns": 3745885,
+          "speedup_vs_matching_serial": 4.084,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.91,
+          "median_wall_ns": 1488208,
+          "median_process_cpu_ns": 4496516,
+          "speedup_vs_matching_serial": 4.613,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 17.729,
+          "median_wall_ns": 1419440,
+          "median_process_cpu_ns": 7420137,
+          "speedup_vs_matching_serial": 2.668,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        }
+      ],
+      "openmp_8_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 8,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 20.171,
+          "median_wall_ns": 1247629,
+          "median_process_cpu_ns": 3273802,
+          "speedup_vs_matching_serial": 2.44,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 14.264,
+          "median_wall_ns": 1764243,
+          "median_process_cpu_ns": 6205548,
+          "speedup_vs_matching_serial": 3.891,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.489,
+          "median_wall_ns": 1526199,
+          "median_process_cpu_ns": 5912458,
+          "speedup_vs_matching_serial": 2.482,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        }
+      ]
+    },
+    {
+      "label": "96MiB",
+      "repeat_count": 4194304,
+      "input_bytes": 100663296,
+      "working_set_to_l3_ratio": 3,
+      "case_count": 15,
+      "measured_runs": 75,
+      "report_sha256": "05b8c57e9a1d2356825c8c808303b8080c14f3bcd8ba87b98376283ae63da53f",
+      "process_peak_rss_platform_units": 100392,
+      "correctness": {
+        "serial_naive": "0/5",
+        "serial_long_double": "5/5",
+        "serial_neumaier": "5/5",
+        "openmp_naive_partials": "0/20",
+        "openmp_long_double": "20/20",
+        "openmp_neumaier_state": "20/20"
+      },
+      "serial": [
+        {
+          "method": "naive",
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 8.303,
+          "median_wall_ns": 12124126
+        },
+        {
+          "method": "long_double",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 3.663,
+          "median_wall_ns": 27481286
+        },
+        {
+          "method": "neumaier",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 6.646,
+          "median_wall_ns": 15146148
+        }
+      ],
+      "openmp_4_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 4,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 32.824,
+          "median_wall_ns": 3066756,
+          "median_process_cpu_ns": 12067243,
+          "speedup_vs_matching_serial": 3.953,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.725,
+          "median_wall_ns": 6018656,
+          "median_process_cpu_ns": 24021857,
+          "speedup_vs_matching_serial": 4.566,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 17.587,
+          "median_wall_ns": 5723666,
+          "median_process_cpu_ns": 22666155,
+          "speedup_vs_matching_serial": 2.646,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        }
+      ],
+      "openmp_8_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 8,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 31.762,
+          "median_wall_ns": 3169327,
+          "median_process_cpu_ns": 12527023,
+          "speedup_vs_matching_serial": 3.825,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.378,
+          "median_wall_ns": 6146205,
+          "median_process_cpu_ns": 24434370,
+          "speedup_vs_matching_serial": 4.471,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 17.295,
+          "median_wall_ns": 5820496,
+          "median_process_cpu_ns": 23098930,
+          "speedup_vs_matching_serial": 2.602,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        }
+      ]
+    },
+    {
+      "label": "384MiB",
+      "repeat_count": 16777216,
+      "input_bytes": 402653184,
+      "working_set_to_l3_ratio": 12,
+      "case_count": 15,
+      "measured_runs": 75,
+      "report_sha256": "ee3f601bd1102f5028df1d816fcf3cb96717a6629eb630a7dd34f2723d018992",
+      "process_peak_rss_platform_units": 395320,
+      "correctness": {
+        "serial_naive": "0/5",
+        "serial_long_double": "5/5",
+        "serial_neumaier": "5/5",
+        "openmp_naive_partials": "0/20",
+        "openmp_long_double": "20/20",
+        "openmp_neumaier_state": "20/20"
+      },
+      "serial": [
+        {
+          "method": "naive",
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 8.344,
+          "median_wall_ns": 48257365
+        },
+        {
+          "method": "long_double",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 3.669,
+          "median_wall_ns": 109747394
+        },
+        {
+          "method": "neumaier",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 6.714,
+          "median_wall_ns": 59974710
+        }
+      ],
+      "openmp_4_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 4,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 31.233,
+          "median_wall_ns": 12892049,
+          "median_process_cpu_ns": 51852216,
+          "speedup_vs_matching_serial": 3.743,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.899,
+          "median_wall_ns": 23826684,
+          "median_process_cpu_ns": 95740656,
+          "speedup_vs_matching_serial": 4.606,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 17.47,
+          "median_wall_ns": 23047789,
+          "median_process_cpu_ns": 91671731,
+          "speedup_vs_matching_serial": 2.602,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        }
+      ],
+      "openmp_8_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 8,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 25.563,
+          "median_wall_ns": 15751227,
+          "median_process_cpu_ns": 49991065,
+          "speedup_vs_matching_serial": 3.064,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.786,
+          "median_wall_ns": 23987604,
+          "median_process_cpu_ns": 95499022,
+          "speedup_vs_matching_serial": 4.575,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 17.619,
+          "median_wall_ns": 22853737,
+          "median_process_cpu_ns": 91109405,
+          "speedup_vs_matching_serial": 2.624,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        }
+      ]
+    },
+    {
+      "label": "768MiB",
+      "repeat_count": 33554432,
+      "input_bytes": 805306368,
+      "working_set_to_l3_ratio": 24,
+      "case_count": 15,
+      "measured_runs": 75,
+      "report_sha256": "838b53f82f497988f665f8f676679222b7020a0839040a78235a8b4b2fb2c166",
+      "process_peak_rss_platform_units": 788572,
+      "correctness": {
+        "serial_naive": "0/5",
+        "serial_long_double": "5/5",
+        "serial_neumaier": "5/5",
+        "openmp_naive_partials": "0/20",
+        "openmp_long_double": "20/20",
+        "openmp_neumaier_state": "20/20"
+      },
+      "serial": [
+        {
+          "method": "naive",
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 8.341,
+          "median_wall_ns": 96543633
+        },
+        {
+          "method": "long_double",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 3.667,
+          "median_wall_ns": 219627426
+        },
+        {
+          "method": "neumaier",
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 6.692,
+          "median_wall_ns": 120344779
+        }
+      ],
+      "openmp_4_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 4,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 32.499,
+          "median_wall_ns": 24779339,
+          "median_process_cpu_ns": 99437873,
+          "speedup_vs_matching_serial": 3.896,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.831,
+          "median_wall_ns": 47845399,
+          "median_process_cpu_ns": 191296744,
+          "speedup_vs_matching_serial": 4.59,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 4,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 17.659,
+          "median_wall_ns": 45603003,
+          "median_process_cpu_ns": 183171464,
+          "speedup_vs_matching_serial": 2.639,
+          "actual_threads_min": 4,
+          "actual_threads_max": 4
+        }
+      ],
+      "openmp_8_workers": [
+        {
+          "method": "naive_partials",
+          "requested_workers": 8,
+          "correct_runs": 0,
+          "total_runs": 5,
+          "effective_read_gb_s": 30.639,
+          "median_wall_ns": 26283622,
+          "median_process_cpu_ns": 100367407,
+          "speedup_vs_matching_serial": 3.673,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "long_double",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 16.528,
+          "median_wall_ns": 48724144,
+          "median_process_cpu_ns": 190876756,
+          "speedup_vs_matching_serial": 4.508,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        },
+        {
+          "method": "neumaier_state",
+          "requested_workers": 8,
+          "correct_runs": 5,
+          "total_runs": 5,
+          "effective_read_gb_s": 17.561,
+          "median_wall_ns": 45856913,
+          "median_process_cpu_ns": 182029061,
+          "speedup_vs_matching_serial": 2.624,
+          "actual_threads_min": 8,
+          "actual_threads_max": 8
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "The 24 MiB working set is 0.75× the runner-reported 32 MiB L3; 96/384/768 MiB are 3×/12×/24×.",
+    "All four embedded report SHA-256 values were independently recomputed from canonical JSON and matched.",
+    "All four reports share the same tested PR head, C-source SHA-256, Python-runner SHA-256 and host-context metadata; the protocol SHA-256 also matches the committed protocol file.",
+    "Serial correctness per size: naive 0/5, long double 5/5, Neumaier 5/5. OpenMP aggregate correctness per size: naive partials 0/20, long double 20/20, Neumaier state 20/20.",
+    "The 8-worker cases created eight OpenMP threads on a four-CPU cpuset and are oversubscribed.",
+    "Effective input throughput includes arithmetic, allocation, OpenMP runtime and scheduling overhead; it is not DRAM bandwidth."
+  ],
+  "limitations": [
+    "One GitHub-hosted Azure x86-64 virtual machine only; no independent physical-host or ARM64 replication.",
+    "Synthetic cancellation pattern, not representative scientific application data.",
+    "No memory-controller counters, cache-miss counters, NUMA placement trace or verified DRAM traffic.",
+    "Nominal working-set/L3 ratio is not evidence of actual cache residency or eviction.",
+    "Whole-process peak RSS cannot be attributed to an individual method.",
+    "The 8-worker cases are oversubscribed on a four-CPU cpuset.",
+    "Results are Preliminary and have not undergone independent external review."
+  ]
+}
