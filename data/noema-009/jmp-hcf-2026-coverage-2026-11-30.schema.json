@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-009 JMP HCF service-specific source coverage snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "study_id", "snapshot_date", "source", "coverage", "interpretation", "limitations", "privacy_boundary", "research_status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "record_id": {"const": "NOEMA-009-JMP-HCF-COVERAGE-2026-11-30"},
+    "study_id": {"const": "NOEMA-2026-079"},
+    "snapshot_date": {"const": "2026-11-30"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["publisher", "topic_page_url", "report_page_url", "dataset_catalogue_url", "country_dataset_title", "country_dataset_date", "download_url", "file_format", "dataset_license", "page_content_license", "accessed_at", "coverage_rule"],
+      "properties": {
+        "publisher": {"const": "WHO/UNICEF Joint Monitoring Programme via UNICEF Data"},
+        "topic_page_url": {"const": "https://data.unicef.org/topic/water-and-sanitation/wash-in-health-care-facilities/"},
+        "report_page_url": {"const": "https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/"},
+        "dataset_catalogue_url": {"const": "https://data.unicef.org/resources/dataset/drinking-water-sanitation-hygiene-database/"},
+        "country_dataset_title": {"const": "Drinking water, sanitation and hygiene in health care facilities by country, 2000-2025"},
+        "country_dataset_date": {"const": "2026-08-18"},
+        "download_url": {"const": "https://data.unicef.org/wp-content/uploads/2017/07/JMP-WASH-in-health-care-facilities-2026-data-by-country.xlsx"},
+        "file_format": {"const": "xlsx"},
+        "dataset_license": {"const": "CC BY 3.0 IGO"},
+        "page_content_license": {"const": "CC BY-NC 3.0 IGO"},
+        "accessed_at": {"const": "2026-11-30"},
+        "coverage_rule": {"const": "JMP reports that regional or global estimates are produced when available country data represent at least 30% of the relevant regional or global population."}
+      }
+    },
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["countries_with_estimates", "sdg_regions_with_estimates", "global_population_covered_pct"],
+      "properties": {
+        "countries_with_estimates": {"const": {"water": 84, "sanitation": 70, "hygiene": 67, "environmental_cleaning": 54, "waste_management": 79}},
+        "sdg_regions_with_estimates": {"const": {"water": 3, "sanitation": 3, "hygiene": 3, "environmental_cleaning": 2, "waste_management": 4}},
+        "global_population_covered_pct": {"const": {"water": 52, "sanitation": 48, "hygiene": 46, "environmental_cleaning": null, "waste_management": 52}}
+      }
+    },
+    "interpretation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["FACT", "REPRODUCED_RESULT", "INFERENCE", "HYPOTHESIS", "UNTESTED_IDEA"],
+      "properties": {
+        "FACT": {"type": "string", "minLength": 100},
+        "REPRODUCED_RESULT": {"const": "Not claimed. This record transcribes published page metadata; the underlying country XLSX bytes were not retrieved, hashed or recalculated."},
+        "INFERENCE": {"type": "string", "minLength": 50},
+        "HYPOTHESIS": {"type": "string", "minLength": 50},
+        "UNTESTED_IDEA": {"type": "string", "minLength": 50}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 6, "items": {"type": "string", "minLength": 40}},
+    "privacy_boundary": {"type": "string", "minLength": 40},
+    "research_status": {"const": "preliminary"}
+  }
+}
