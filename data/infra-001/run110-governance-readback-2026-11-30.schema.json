@@ -17,7 +17,8 @@
     "decision",
     "settings_mutated",
     "restore_assurance",
-    "interpretation_limits"
+    "interpretation_limits",
+    "status_sync_pr"
   ],
   "properties": {
     "schema_version": {
@@ -42,10 +43,10 @@
       "additionalProperties": false,
       "properties": {
         "sha": {
-          "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+          "const": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e"
         },
         "commit_date_utc": {
-          "const": "2026-11-30T02:49:40Z",
+          "const": "2026-11-30T02:55:42Z",
           "format": "date-time"
         }
       }
@@ -122,7 +123,7 @@
           "const": 14
         },
         "behind_by": {
-          "const": 651
+          "const": 675
         },
         "changed_files": {
           "const": 8
@@ -285,16 +286,17 @@
           "additionalProperties": false,
           "properties": {
             "run_id": {
-              "type": "integer"
+              "type": "integer",
+              "const": 46343859779
             },
             "head_sha": {
-              "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+              "const": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e"
             },
             "conclusion": {
               "const": "success"
             },
             "tests": {
-              "const": 1621
+              "const": 1626
             },
             "skipped": {
               "const": 1
@@ -311,10 +313,11 @@
           "additionalProperties": false,
           "properties": {
             "run_id": {
-              "type": "integer"
+              "type": "integer",
+              "const": 46343859796
             },
             "head_sha": {
-              "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+              "const": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e"
             },
             "conclusion": {
               "const": "success"
@@ -335,10 +338,11 @@
           "additionalProperties": false,
           "properties": {
             "run_id": {
-              "type": "integer"
+              "type": "integer",
+              "const": 46343859799
             },
             "head_sha": {
-              "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+              "const": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e"
             },
             "conclusion": {
               "const": "success"
@@ -399,6 +403,93 @@
       "items": {
         "type": "string",
         "minLength": 30
+      }
+    },
+    "status_sync_pr": {
+      "type": "object",
+      "required": [
+        "number",
+        "merged",
+        "merge_operation",
+        "head_sha",
+        "merge_commit_sha",
+        "quality",
+        "wrp",
+        "native_x86_64_arm64"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "const": 503
+        },
+        "merged": {
+          "const": true
+        },
+        "merge_operation": {
+          "const": "GitHub pull-request merge endpoint"
+        },
+        "head_sha": {
+          "const": "895fca1d0f6b63fd9851fdc9b8e083eb38d7e946"
+        },
+        "merge_commit_sha": {
+          "const": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e"
+        },
+        "quality": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "conclusion",
+            "tests",
+            "skipped"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "const": 46343735355
+            },
+            "conclusion": {
+              "const": "success"
+            },
+            "tests": {
+              "const": 1626
+            },
+            "skipped": {
+              "const": 1
+            }
+          }
+        },
+        "wrp": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "conclusion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "const": 46343735342
+            },
+            "conclusion": {
+              "const": "success"
+            }
+          }
+        },
+        "native_x86_64_arm64": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "conclusion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "const": 46343735373
+            },
+            "conclusion": {
+              "const": "success"
+            }
+          }
+        }
       }
     }
   }

@@ -18,7 +18,7 @@ class Run110StatusSyncTests(unittest.TestCase):
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("NOEMA-2026-077", audit)
         self.assertIn("NOEMA-2026-078", audit)
-        self.assertIn("651 behind", audit)
+        self.assertIn("675 behind", audit)
         self.assertIn("32,000 measured configuration-runs", audit)
 
     def test_five_active_streams_and_68_preliminary_records(self):
@@ -55,15 +55,16 @@ class Run110StatusSyncTests(unittest.TestCase):
         self.assertFalse(data["branch_protection"]["branch_api_protected"])
         self.assertEqual(data["branch_protection"]["repository_rulesets_count"], 0)
         self.assertEqual(data["pull_request_429"]["ahead_by"], 14)
-        self.assertEqual(data["pull_request_429"]["behind_by"], 651)
+        self.assertEqual(data["pull_request_429"]["behind_by"], 675)
         self.assertEqual(data["decision"], "keep_pr429_open_unmerged")
         self.assertTrue(all(x["merged"] for x in data["run110_pr_merges"]))
+        self.assertTrue(data["status_sync_pr"]["merged"])
         self.assertTrue(data["main_ci"]["pages_deployment"]["verified"])
         self.assertFalse(data["settings_mutated"])
 
     def test_exact_main_sha_is_used_for_final_ci_and_pages(self):
         data = json.loads((ROOT / "data/infra-001/run110-governance-readback-2026-11-30.json").read_text(encoding="utf-8"))
-        expected = "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+        expected = "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e"
         self.assertEqual(data["main"]["sha"], expected)
         for item in (data["main_ci"]["quality"], data["main_ci"]["wrp"], data["main_ci"]["pages_deployment"]):
             self.assertEqual(item["head_sha"], expected)
