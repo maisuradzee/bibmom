@@ -1,3 +1,17 @@
+## Run137 — portfolio identity correction (2026-11-30)
+
+Main base at start of this branch: `414ab87685b555fbeca167a6666126ed66469451` (post PR #595).
+
+The active research portfolio remains five streams. To prevent cross-registry ambiguity, AquaSignal's portfolio ID changed from `NOEMA-2026-006` to `NOEMA-2026-094` because catalogue ID 006 is already the separate WRP 2025 study. The global HCF WASH portfolio ID changed from `NOEMA-2026-009` to `NOEMA-2026-095` because catalogue ID 009 is already the Georgia nitrate-risk study. The existing Georgia HCF WASH note remains child study `NOEMA-2026-079`.
+
+Dedicated Preliminary records/notes 094 and 095 were added; catalogue count is 83 Preliminary, 0 Published. No new stream was created and no result was promoted to Published.
+
+AquaSignal: Decree No.447 annual-plan deadline is 2026-12-01; 2027 plan submission, approval and publication are not verified as of 2026-11-30. Decree No.424's new-well registry excludes legacy wells and household wells on homestead plots. NEA's 2021–2025 report/methodology RAR was not retrieved.
+
+Global WASH: JMP 2026 report Table 1 p.4 supports 54 countries/two regions/40% global population for environmental-cleaning source data; this is distinct from the 40% basic-sanitation service estimate. Georgia 2025 Annex 3 figures are in child study 079. The official country XLSX remains unretrieved.
+
+This correction is pending review/CI on its own branch. Historical Run136 IDs remain unchanged in the historical audit.
+
 Historical Run135 baseline: PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; exact-head Quality CI `46491196521` passed before Run136's PR #589/#591 merges.
 
 ## Run136 — final status (2026-11-30)
