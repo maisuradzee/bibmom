@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "27b9b9e6269789197f1309fb024c706739b8252c",
+  "pull_request": {
+    "number": 429,
+    "url": "https://github.com/maisuradzee/bibmom/pull/429",
+    "state": "open",
+    "merged": false,
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "commits": 14,
+    "changed_files": 8,
+    "submitted_reviews": 0
+  },
+  "compare": {
+    "base_sha": "27b9b9e6269789197f1309fb024c706739b8252c",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "ahead_by": 14,
+    "behind_by": 951,
+    "status": "diverged",
+    "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231"
+  },
+  "branch_protection": {
+    "main_protected": false,
+    "repository_rulesets": 0,
+    "classic_protection_endpoint_status": 403
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Fresh read-only API snapshot after PR #527 merged into Main 27b9b9e6269789197f1309fb024c706739b8252c. PR #429 remains open/unmerged, 14 commits, 8 changed files, zero submitted reviews; compare is 14 ahead/951 behind and diverged. GitHub's PR API returned mergeable=null and mergeable_state=unknown at retrieval; mergeability was not computed and must not be represented as false or true. Main metadata reports protected=false and rulesets=0; classic protection endpoint returned 403 to this integration. Metadata only; no backup integrity, signatures, restore or anti-rollback validation.",
+  "next_actions": [
+    "Owner/admin enables PR-only Main protection and requires Quality CI.",
+    "Independent security review of restore code, manifest verification, signing-key custody and anti-rollback.",
+    "Do not rebase or merge this branch as-is; extract reviewed restore changes to a clean branch based on current Main.",
+    "Perform clean-host restore only with authorized private assets and an isolated target."
+  ]
+}
