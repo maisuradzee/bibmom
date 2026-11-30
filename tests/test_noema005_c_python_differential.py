@@ -87,7 +87,7 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
             cases.append(values)
         return cases
 
-    def test_serial_and_partition_merge_orders_match_exact_python_reference(self):
+    def test_actual_openmp_static_and_cyclic_partitions_match_exact_reference(self):
         cases = self.cases()
         lines = []
         expectations = []
@@ -99,27 +99,39 @@ class Noema005CPythonDifferentialTests(unittest.TestCase):
                 self.assertTrue(math.isinf(struct.unpack(">d", struct.pack(">Q", expected_bits))[0]))
             else:
                 self.assertEqual(bits_of(python_result), expected_bits)
-            for shards in (1, 2, 4, 8):
-                raw = " ".join(f"{bits_of(value):016x}" for value in values)
-                lines.append(f"{shards} {len(values)} {raw}")
-                expectations.append((expected_units, expected_bits, shards, len(values)))
+            raw = " ".join(f"{bits_of(value):016x}" for value in values)
+            for requested_threads in (1, 2, 4, 8):
+                lines.append(f"{requested_threads} {len(values)} {raw}")
+                for cyclic in (0, 1):
+                    expectations.append((expected_units, expected_bits, requested_threads, cyclic, len(values)))
 
         completed = subprocess.run(
             [str(self.binary)], input="\n".join(lines) + "\n",
-            check=True, capture_output=True, text=True, timeout=60,
+            check=True, capture_output=True, text=True, timeout=120,
         )
         outputs = completed.stdout.splitlines()
         self.assertEqual(len(outputs), len(expectations))
         width = 40 * 16
-        for output, (expected_units, expected_bits, shards, count) in zip(outputs, expectations):
+        observed_threads = set()
+        observed_schedules = set()
+        for output, (expected_units, expected_bits, requested, cyclic, count) in zip(outputs, expectations):
             fields = output.split("\t")
-            self.assertEqual(int(fields[0]), shards)
-            self.assertEqual(int(fields[1]), count)
-            states = [signed_accumulator(value) for value in fields[2:6]]
+            self.assertEqual(int(fields[0]), cyclic)
+            self.assertEqual(int(fields[1]), requested)
+            actual = int(fields[2])
+            self.assertGreaterEqual(actual, 1)
+            self.assertLessEqual(actual, requested)
+            self.assertEqual(int(fields[3]), count)
+            observed_threads.add(actual)
+            observed_schedules.add(cyclic)
+            states = [signed_accumulator(value) for value in fields[4:8]]
             self.assertEqual(states, [expected_units] * 4)
-            result_bits = [int(value, 16) for value in fields[6:10]]
+            result_bits = [int(value, 16) for value in fields[8:12]]
             self.assertEqual(result_bits, [expected_bits] * 4)
-            self.assertTrue(all(len(value) == width for value in fields[2:6]))
+            self.assertTrue(all(len(value) == width for value in fields[4:8]))
+
+        self.assertEqual(observed_schedules, {0, 1})
+        self.assertGreater(max(observed_threads), 1, "OpenMP runtime did not create a multi-thread team")
 
     def test_nonfinite_inputs_are_rejected(self):
         nan_bits = bits_of(float("nan"))

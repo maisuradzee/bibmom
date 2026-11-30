@@ -23,30 +23,118 @@ static int parse_uint(const char *text, unsigned long long *value, int base) {
     return 1;
 }
 
+typedef struct {
+    int actual_threads;
+    exact_accum_t forward;
+    exact_accum_t reverse;
+    exact_accum_t balanced;
+} merge_result_t;
+
+static int merge_shards(const exact_accum_t shards[8], int count, merge_result_t *result) {
+    exact_accum_t forward = {{0}};
+    exact_accum_t reverse = {{0}};
+    for (int i = 0; i < count; ++i) {
+        if (!exact_merge_checked(&forward, &shards[i])) return 0;
+    }
+    for (int i = count - 1; i >= 0; --i) {
+        if (!exact_merge_checked(&reverse, &shards[i])) return 0;
+    }
+
+    exact_accum_t work[8];
+    memcpy(work, shards, (size_t)count * sizeof(work[0]));
+    int active = count;
+    while (active > 1) {
+        int output = 0;
+        int input = 0;
+        while (input + 1 < active) {
+            if (!exact_merge_checked(&work[input], &work[input + 1])) return 0;
+            work[output++] = work[input];
+            input += 2;
+        }
+        if (input < active) work[output++] = work[input];
+        active = output;
+    }
+
+    result->forward = forward;
+    result->reverse = reverse;
+    result->balanced = work[0];
+    return 1;
+}
+
+static int run_openmp_partition(
+    const double *values,
+    size_t item_count,
+    int requested_threads,
+    int cyclic,
+    merge_result_t *result
+) {
+    exact_accum_t shards[8];
+    memset(shards, 0, sizeof(shards));
+    int actual_threads = 0;
+    int failed = 0;
+
+    if (cyclic) {
+        #pragma omp parallel num_threads(requested_threads) shared(actual_threads, failed, shards)
+        {
+            int thread_id = omp_get_thread_num();
+            #pragma omp single
+            actual_threads = omp_get_num_threads();
+
+            #pragma omp for schedule(static, 1)
+            for (long long i = 0; i < (long long)item_count; ++i) {
+                if (!exact_add_double_checked(&shards[thread_id], values[i])) {
+                    #pragma omp atomic write
+                    failed = 1;
+                }
+            }
+        }
+    } else {
+        #pragma omp parallel num_threads(requested_threads) shared(actual_threads, failed, shards)
+        {
+            int thread_id = omp_get_thread_num();
+            #pragma omp single
+            actual_threads = omp_get_num_threads();
+
+            #pragma omp for schedule(static)
+            for (long long i = 0; i < (long long)item_count; ++i) {
+                if (!exact_add_double_checked(&shards[thread_id], values[i])) {
+                    #pragma omp atomic write
+                    failed = 1;
+                }
+            }
+        }
+    }
+
+    if (failed || actual_threads < 1 || actual_threads > requested_threads) return 0;
+    result->actual_threads = actual_threads;
+    return merge_shards(shards, actual_threads, result);
+}
+
 int main(void) {
     char *line = NULL;
     size_t capacity = 0;
     ssize_t length;
+    omp_set_dynamic(0);
 
     while ((length = getline(&line, &capacity, stdin)) >= 0) {
         (void)length;
         char *save = NULL;
         char *token = strtok_r(line, " \t\r\n", &save);
-        unsigned long long shard_count_value = 0;
+        unsigned long long requested_value = 0;
         unsigned long long item_count_value = 0;
-        if (!token || !parse_uint(token, &shard_count_value, 10) ||
+        if (!token || !parse_uint(token, &requested_value, 10) ||
             !(token = strtok_r(NULL, " \t\r\n", &save)) ||
             !parse_uint(token, &item_count_value, 10) ||
-            shard_count_value < 1 || shard_count_value > 8 ||
+            requested_value < 1 || requested_value > 8 ||
             item_count_value > 256) {
             free(line);
             return 2;
         }
 
-        int shard_count = (int)shard_count_value;
+        int requested_threads = (int)requested_value;
         size_t item_count = (size_t)item_count_value;
+        double values[256];
         exact_accum_t serial = {{0}};
-        exact_accum_t shards[8] = {{{0}}};
 
         for (size_t i = 0; i < item_count; ++i) {
             token = strtok_r(NULL, " \t\r\n", &save);
@@ -56,10 +144,8 @@ int main(void) {
                 return 2;
             }
             uint64_t bits = (uint64_t)raw_bits;
-            double value = 0.0;
-            memcpy(&value, &bits, sizeof(value));
-            if (!exact_add_double_checked(&serial, value) ||
-                !exact_add_double_checked(&shards[i % (size_t)shard_count], value)) {
+            memcpy(&values[i], &bits, sizeof(values[i]));
+            if (!exact_add_double_checked(&serial, values[i])) {
                 free(line);
                 return 3;
             }
@@ -69,55 +155,29 @@ int main(void) {
             return 2;
         }
 
-        exact_accum_t forward = {{0}};
-        exact_accum_t reverse = {{0}};
-        for (int i = 0; i < shard_count; ++i) {
-            if (!exact_merge_checked(&forward, &shards[i])) {
+        for (int cyclic = 0; cyclic <= 1; ++cyclic) {
+            merge_result_t result;
+            memset(&result, 0, sizeof(result));
+            if (!run_openmp_partition(values, item_count, requested_threads, cyclic, &result)) {
                 free(line);
                 return 4;
             }
-        }
-        for (int i = shard_count - 1; i >= 0; --i) {
-            if (!exact_merge_checked(&reverse, &shards[i])) {
-                free(line);
-                return 4;
-            }
-        }
 
-        exact_accum_t work[8];
-        memcpy(work, shards, sizeof(work));
-        int active = shard_count;
-        while (active > 1) {
-            int output = 0;
-            int input = 0;
-            while (input + 1 < active) {
-                if (!exact_merge_checked(&work[input], &work[input + 1])) {
-                    free(line);
-                    return 4;
-                }
-                work[output++] = work[input];
-                input += 2;
-            }
-            if (input < active) {
-                work[output++] = work[input];
-            }
-            active = output;
+            printf("%d\t%d\t%d\t%zu\t", cyclic, requested_threads,
+                   result.actual_threads, item_count);
+            print_state(&serial);
+            putchar('\t');
+            print_state(&result.forward);
+            putchar('\t');
+            print_state(&result.reverse);
+            putchar('\t');
+            print_state(&result.balanced);
+            printf("\t%016" PRIx64 "\t%016" PRIx64 "\t%016" PRIx64 "\t%016" PRIx64 "\n",
+                   double_bits(exact_to_binary64(&serial)),
+                   double_bits(exact_to_binary64(&result.forward)),
+                   double_bits(exact_to_binary64(&result.reverse)),
+                   double_bits(exact_to_binary64(&result.balanced)));
         }
-        exact_accum_t balanced = work[0];
-
-        printf("%d\t%zu\t", shard_count, item_count);
-        print_state(&serial);
-        putchar('\t');
-        print_state(&forward);
-        putchar('\t');
-        print_state(&reverse);
-        putchar('\t');
-        print_state(&balanced);
-        printf("\t%016" PRIx64 "\t%016" PRIx64 "\t%016" PRIx64 "\t%016" PRIx64 "\n",
-               double_bits(exact_to_binary64(&serial)),
-               double_bits(exact_to_binary64(&forward)),
-               double_bits(exact_to_binary64(&reverse)),
-               double_bits(exact_to_binary64(&balanced)));
     }
 
     int failed = ferror(stdin);
