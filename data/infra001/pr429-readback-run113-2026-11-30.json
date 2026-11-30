@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "5680a3c597352cffe772f45378bdbe39c5853f2e",
+  "pull_request": {
+    "number": 429,
+    "url": "https://github.com/maisuradzee/bibmom/pull/429",
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "commits": 14,
+    "changed_files": 8,
+    "submitted_reviews": 0,
+    "ahead_by": 14,
+    "behind_by": 813,
+    "ahead_behind_status": "verified_current_main_compare"
+  },
+  "branch_protection": {
+    "current_run_readback": "verified_branch_metadata_and_rulesets",
+    "last_recorded_status": "protected_false_rulesets_zero",
+    "last_recorded_detail": "The current GET /branches/main response returned protected=false and GET /rulesets returned an empty array. No branch-protection or ruleset settings were changed."
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Read-only metadata snapshot only. GitHub compare of current Main 5680a3c597352cffe772f45378bdbe39c5853f2e to PR head 0b2116c3c6109b398ac5ee450e8ae32dd79c5039 returned diverged, 14 commits ahead and 813 behind. PR metadata reports open, unmerged, mergeable=false, 14 commits, 8 changed files and zero submitted reviews. This does not validate backup integrity, signatures, restore safety or anti-rollback behavior; no private assets, signing keys or production data were accessed.",
+  "next_actions": [
+    "Repository owner/admin enables Main PR-only protection and requires NOEMA Quality CI before further restore work.",
+    "Independent security review of restore code, manifest verification, signing-key custody, anti-rollback and provider trust boundaries.",
+    "Do not rebase or merge PR #429 as-is; build a small conflict-free restore PR against current Main only after owner controls and independent review.",
+    "Run clean-host restore and anti-rollback tests only with authorized private assets and an isolated target."
+  ]
+}
