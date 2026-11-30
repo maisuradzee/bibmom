@@ -14,7 +14,7 @@ Pinned to post-Run130 Main SHA 663c5ed2a5ebc02a40bdfe70f9a6073d6f286d22, GitHub 
 
 ### Run130 PR #581 — CI regression repair
 
-The first Run130 Quality CI attempt exposed six legacy tests that read mutable current portfolio fields as if they were immutable historical snapshots. Tests were corrected to verify historical Run101/111/113/114/129 audit evidence separately from Run130's current portfolio state. Two remaining assertion mismatches were corrected without changing historical evidence. Corrected-head native x86-64/ARM64 replication and WRP reproduction passed; Quality CI revalidation is pending at this snapshot. Pages are not claimed updated by Run131.
+The first Run130 Quality CI attempt exposed six legacy tests that read mutable current portfolio fields as if they were immutable historical snapshots. Tests were corrected to verify historical Run101/111/113/114/129 audit evidence separately from Run130's current portfolio state. Two remaining assertion mismatches were corrected without changing historical evidence. PR #581 exact head eb12038 passed Quality CI run 46466280056 (1,990 tests, one optional skip), native x86-64/ARM64 run 46466280026 and WRP run 46466227173, then merged at Main SHA 663c5ed. Main Quality CI run 46466591513 passed 1,990 tests with one optional skip; Pages build/deploy run 46466591298 succeeded.
 
 ### Portfolio
 
