@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 historical local KVM memory-backed experiment protocol",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "version",
+    "status",
+    "source",
+    "input",
+    "methods",
+    "requested_workers",
+    "repetitions",
+    "environment",
+    "reports",
+    "measurement_semantics",
+    "frozen_observations",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-001"
+    },
+    "version": {
+      "const": 1
+    },
+    "status": {
+      "const": "historical_local_kvm_exploratory"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "git_blob_sha1",
+        "sha256",
+        "tested_revision"
+      ],
+      "properties": {
+        "path": {
+          "const": "scripts/noema005_memory_bandwidth_benchmark.c"
+        },
+        "git_blob_sha1": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "tested_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "pattern",
+        "repeat_count",
+        "elements",
+        "bytes",
+        "exact_sum",
+        "allocation"
+      ],
+      "properties": {
+        "format": {
+          "const": "IEEE-754 binary64"
+        },
+        "pattern": {
+          "const": [
+            "2^53",
+            "1",
+            "-2^53"
+          ]
+        },
+        "repeat_count": {
+          "const": 4194304
+        },
+        "elements": {
+          "const": 12582912
+        },
+        "bytes": {
+          "const": 100663296
+        },
+        "exact_sum": {
+          "const": 4194304
+        },
+        "allocation": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "methods": {
+      "const": [
+        "serial_naive",
+        "serial_long_double",
+        "serial_neumaier",
+        "openmp_naive_partials",
+        "openmp_long_double",
+        "openmp_neumaier_state"
+      ]
+    },
+    "requested_workers": {
+      "const": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "repetitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warmups",
+        "measured"
+      ],
+      "properties": {
+        "warmups": {
+          "const": 1
+        },
+        "measured": {
+          "const": 5
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "architecture",
+        "execution_environment",
+        "guest_cpu_model",
+        "effective_cpuset",
+        "cgroup_cpu_quota",
+        "l3_cache",
+        "compiler",
+        "python",
+        "openmp_api",
+        "long_double_mantissa_bits",
+        "sizeof_long_double_bytes",
+        "process_peak_rss_kib"
+      ],
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "architecture": {
+          "const": "x86-64"
+        },
+        "execution_environment": {
+          "type": "string"
+        },
+        "guest_cpu_model": {
+          "type": "string"
+        },
+        "effective_cpuset": {
+          "type": "string"
+        },
+        "cgroup_cpu_quota": {
+          "type": "string"
+        },
+        "l3_cache": {
+          "type": "string"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "openmp_api": {
+          "type": "string"
+        },
+        "long_double_mantissa_bits": {
+          "const": 64
+        },
+        "sizeof_long_double_bytes": {
+          "const": 16
+        },
+        "process_peak_rss_kib": {
+          "const": 99072
+        }
+      }
+    },
+    "reports": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run",
+          "path",
+          "git_blob_sha1"
+        ],
+        "properties": {
+          "run": {
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^data/noema-005/memory-bandwidth-local-kvm-run-2026-11-27-[ab]\\.json$"
+          },
+          "git_blob_sha1": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          }
+        }
+      }
+    },
+    "measurement_semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_time",
+        "process_cpu_time",
+        "speedup",
+        "effective_input_throughput",
+        "memory"
+      ],
+      "properties": {
+        "wall_time": {
+          "type": "string"
+        },
+        "process_cpu_time": {
+          "type": "string"
+        },
+        "speedup": {
+          "type": "string"
+        },
+        "effective_input_throughput": {
+          "type": "string"
+        },
+        "memory": {
+          "type": "string"
+        }
+      }
+    },
+    "frozen_observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "naive_correct_runs_per_case",
+        "long_double_and_neumaier_correct_runs_per_case",
+        "openmp_actual_threads_matched_requested",
+        "openmp_neumaier_4_worker_speedup_run_a",
+        "openmp_neumaier_4_worker_speedup_run_b",
+        "run_to_run_relative_decrease_4_worker_percent",
+        "openmp_neumaier_8_worker_speedup_run_a",
+        "openmp_neumaier_8_worker_speedup_run_b",
+        "run_to_run_relative_decrease_8_worker_percent"
+      ],
+      "properties": {
+        "naive_correct_runs_per_case": {
+          "const": 0
+        },
+        "long_double_and_neumaier_correct_runs_per_case": {
+          "const": 5
+        },
+        "openmp_actual_threads_matched_requested": {
+          "const": true
+        },
+        "openmp_neumaier_4_worker_speedup_run_a": {
+          "type": "number"
+        },
+        "openmp_neumaier_4_worker_speedup_run_b": {
+          "type": "number"
+        },
+        "run_to_run_relative_decrease_4_worker_percent": {
+          "type": "number"
+        },
+        "openmp_neumaier_8_worker_speedup_run_a": {
+          "type": "number"
+        },
+        "openmp_neumaier_8_worker_speedup_run_b": {
+          "type": "number"
+        },
+        "run_to_run_relative_decrease_8_worker_percent": {
+          "type": "number"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}
