@@ -1663,7 +1663,7 @@
           "type": "primary_legal_source",
           "publication_date": "2023-06-30",
           "accessed_at": "2026-11-28",
-          "note": "Current consolidated page; relevant transitional deadline remains 2027-09-01."
+          "publication_note": "Current consolidated page; relevant transitional deadline remains 2027-09-01."
         },
         {
           "title": "Government Decree No.447/2026 — water-resource monitoring planning and implementation rules",
@@ -1675,7 +1675,7 @@
           "type": "primary_legal_source",
           "publication_date": "2026-09-15",
           "accessed_at": "2026-11-28",
-          "note": "Annual-plan submission and approval are separate from nitrate-vulnerable-zone designation and public release."
+          "publication_note": "Annual-plan submission and approval are separate from nitrate-vulnerable-zone designation and public release."
         }
       ],
       "methodology": {
@@ -5407,7 +5407,7 @@
           "type": "technical_good_industry_practice",
           "publication_date": "2007-12-10",
           "accessed_at": "2026-11-30",
-          "note": "Used as non-binding technical context only; not Georgian law or a finding about the project."
+          "publication_note": "Used as non-binding technical context only; not Georgian law or a finding about the project."
         },
         {
           "title": "Environmental Information Portal project record — Bakuriani and Didi Mitarbi wastewater system and treatment plant",
