@@ -14,7 +14,7 @@ Does the official MEPA spatial-data catalogue provide a retrievable, reusable gr
 
 The official MEPA GIS catalogue page 7 displays records 91–96 of 96. The NEA122 row is dated 2026-03-06 and describes groundwater observation points for fresh groundwater monitoring. It labels the layer public and free, gives point geometry and the exact layer name `Groundwtaer_Monitoring_Stations_NEA`, lists final-product storage as an SQL SDE server and personal computer, gives server `GISSQLFC01`, and shows no portal-placement URL (the catalogue cell is “-”). The source spelling is preserved rather than silently corrected.
 
-The adjacent NEA123 hydrological-station and NEA124 meteorological-station rows are also public/free point layers. They likewise list SQL SDE/personal-computer storage and no portal-placement URL. They are contextual station-location records, not evidence of water-quality sample results.
+The adjacent NEA123 hydrological-station and NEA124 meteorological-station rows are also public/free point layers. They likewise list SQL SDE/personal-computer storage and no portal-placement URL. They are contextual station-location records, not evidence of water-quality sample results. As a same-page field control, the unrelated MEPA125 row contains an explicit portal map URL (`https://portal.mepa.gov.ge/Ge/user/map/9`) in that column. This supports the narrow inference that the dash for NEA122–124 is a recorded absence in the catalogue's portal-placement field, not a missing column; it still does not rule out another authorised access route.
 
 Source: [MEPA GIS spatial-data catalogue, page 7](https://portal.mepa.gov.ge/Ge/User/data?Links-page=7), accessed 2026-11-30.
 
@@ -32,7 +32,7 @@ python -m unittest discover -s tests -p 'test_aquasignal_gis_catalogue_access.py
 
 ## INFERENCE
 
-“Public” and “free” are catalogue sharing/price labels. They do not, by themselves, establish that the underlying payload is downloadable, that a public API or map service exists, that the layer contains sample-level measurements, or that reuse conditions have been granted. The absence of a portal-placement URL in this row is an access-path gap in the catalogue record; it is not proof that the dataset is unavailable through every other authorised route.
+“Public” and “free” are catalogue sharing/price labels. They do not, by themselves, establish that the underlying payload is downloadable, that a public API or map service exists, that the layer contains sample-level measurements, or that reuse conditions have been granted. The absence of a portal-placement URL in these three rows is an access-path gap in the catalogue record. The same-page MEPA125 control shows that the field can contain an explicit map URL, but this remains a catalogue-level observation and is not proof that the groundwater layer is unavailable through every other authorised route.
 
 This distinction is consistent with the FAIR principles: findability, accessibility, interoperability and reusability are separate properties, and machine-actionable metadata should make access and use conditions explicit. DCAT 3 provides a W3C vocabulary for describing datasets and data services in interoperable catalogues. These sources inform the proposed metadata design; they do not establish that the MEPA portal conforms to either standard.
 
