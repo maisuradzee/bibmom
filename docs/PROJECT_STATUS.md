@@ -2724,7 +2724,7 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 
 ### CI and deployment
 - PR #514, #517, #518 and #519 exact-head Quality CI passed; native x86-64/ARM64 checks passed where run; WRP reproduction passed on #519.
-- Main post-PR-#519 Quality CI and Pages deployment are not yet verified at this snapshot.
+- Main post-PR-#519 Quality CI passed (1,692 passed / 1 optional skip); WRP reproduction and Pages deployment passed.
 - No physical-host benchmark, EIA report review, 112 service telemetry, NEA payload ingestion, private restore or independent peer review is claimed.
 
 Full audit: [Run113](run-audits/2026-11-30-run-113.md).
