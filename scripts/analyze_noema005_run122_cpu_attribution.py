@@ -260,7 +260,8 @@ def analyze(report: dict[str, Any], manifest: dict[str, Any], source_text: str |
             "The visible cgroup-v2 capacity bound may omit outer ancestors.",
             "Process CPU time is process-wide and includes work outside the worker loop; outliers are not attributed to a specific thread or runtime cause.",
             "Five repetitions per case provide limited uncertainty resolution; no portable speedup or DRAM-bandwidth claim follows.",
-            "No independently administered physical-host or full four-size ARM64 replication is included."
+            "No independently administered physical-host or full four-size ARM64 replication is included.",
+            "The frozen Run122 C source starts CLOCK_PROCESS_CPUTIME_ID before CLOCK_MONOTONIC and ends the process clock after the wall clock; the process CPU interval therefore extends outside the wall interval. This measurement-window mismatch is a confounder for process-CPU/wall ratios and may contribute to the seven outliers, but it does not identify their full cause."
         ],
     }
 
