@@ -22,8 +22,8 @@ from validate_noema005_memory_working_set_counterbalanced_sweep import validate_
 ARCHIVE = ROOT / "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run125-2026-11-30.json.xz.b64"
 MANIFEST = ROOT / "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run125-2026-11-30.manifest.json"
 MANIFEST_SCHEMA = ROOT / "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run125-2026-11-30.manifest.schema.json"
-PROTOCOL = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json"
-PROTOCOL_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json"
+PROTOCOL = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.json"
+PROTOCOL_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-r2-2026-11-30.schema.json"
 RESULT_SCHEMA = ROOT / "data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json"
 SOURCE_PATHS = {
     "counterbalanced_c": ROOT / "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_counterbalanced.c",
