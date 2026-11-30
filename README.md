@@ -1,3 +1,28 @@
+## Run132 — 2026-11-30
+
+Run132 merged PR #584 at Main SHA `c1f0fa349e197a4294860c6a0b56fc319586dad0` from exact head `241dd331616960fae1e78e08392478e20c8f81b1`. The portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published.
+
+**NOEMA-007 / NOEMA-2026-042:** independently reconciled the frozen 35-country WMO EW4All roadmap list against official article Footnote 2. Exact normalized set comparison: 35/35 matched, zero missing, zero extra; Georgia is not in this named sample, which does not establish that Georgia lacks a roadmap. The 20/35 clear-budget share remains 57.1429%; 15 roadmaps remain outside the clear-budget subset, not classified as zero-budget; USD 69m remains an arithmetic mean across the 20 budgeted roadmaps, not a representative unit-cost benchmark or a Georgia estimate. The source locator, method and reconciliation result are now frozen in the source metadata, schema and reproducer.
+
+**AquaSignal / NOEMA-006:** re-opened the official Georgian Decree No.447/2026. The 1 December 2026 annual monitoring-plan submission deadline is still upcoming at the 30 November snapshot. The existing legal requirements record already includes observational, operational and investigative monitoring, risk-based frequencies, review triggers, microbiological monitoring and the 2028 biota/sediment transition. No submission receipt, ministerial approval, public plan, implementation or monitoring data were verified. The NEA 2021–2025 groundwater report RAR remains listed but its payload, SHA-256, internal inventory and reuse terms remain unavailable.
+
+**NOEMA-005:** hosted x86-64/ARM64 exact-accumulator correctness remains the latest result. Physical-host replication, alternate compiler/runtime and broader mantissa sampling remain outstanding; no general speedup or DRAM-bandwidth claim is made.
+
+**INFRA-001 live read-back (Main SHA `c1f0fa349e197a4294860c6a0b56fc319586dad0`):** branch metadata reports `protected=false`; repository rulesets collection is empty. Current comparisons: PR #429 14 ahead / 1,549 behind, #358 6 / 1,770, and #558 31 / 347. All are diverged and mergeable=false. No rebase, force-push, restore or protection change was performed.
+
+**Private file intake:** PR #583 remains Draft/open (27 ahead / 26 behind) at exact head `7d059b9e3c56486b56afa6fd0b818d8c46cbf847`. Quality CI and native replication passed after fixing a real systemd path mismatch: both the API and worker now explicitly use `/var/lib/noema/intake` and the same queue database. No host service was restarted and no private upload was committed.
+
+**Validation:** PR #584 exact head passed Quality CI; Main Quality CI and Pages deployment succeeded after merge. Main Pages is updated at `c1f0fa349e197a4294860c6a0b56fc319586dad0`.
+
+- Run audit: `docs/run-audits/2026-11-30-run-132.md`.
+- WMO frozen source: `data/noema-007/wmo-roadmaps-2026-source-snapshot.json`.
+- WMO reproducer: `scripts/reproduce_noema007_wmo_roadmaps.py`.
+- No new research stream was added; no research was promoted to Published.
+
+No private backups, signing keys, credentials, respondent-level records, personal water data, station coordinates or restricted report payloads were added. No new Supabase project was created and no other project's database was used.
+
+---
+
 ## Run131 — 2026-11-30
 
 Run130 PR #581 merged at Main SHA 663c5ed2a5ebc02a40bdfe70f9a6073d6f286d22 from exact head eb12038ba4f451ca90cd759ce610bb3200f50dc0. Run131 NOEMA-007 research is based on that Main. The portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published.
