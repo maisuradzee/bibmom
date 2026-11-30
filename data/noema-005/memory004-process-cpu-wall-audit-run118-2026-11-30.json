@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "audit_id": "NOEMA-2026-005-MEMORY-004-CPU-WALL-AUDIT",
+  "study_id": "NOEMA-2026-005",
+  "experiment_id": "NOEMA-2026-005-MEMORY-004",
+  "audited_at": "2026-11-30",
+  "repository_main_sha": "f35e858db9c517b43d2d21720ce7a086c8160648",
+  "evidence_status": "REPRODUCED_RESULT",
+  "source": {
+    "workflow_run_id": 46380616429,
+    "workflow_run_url": "https://github.com/maisuradzee/bibmom/actions/runs/46380616429",
+    "artifact_id": 15357993542,
+    "artifact_zip_sha256": "efdab01e0af1ed19c90932f1a68172df6898616cc03db68bfc682d0ff3d10927",
+    "raw_report_sha256": "32baf1cd6c0a5d92d45d2b64eaa028997770a4330fa9dfc72b21e9a9329b57b5",
+    "manifest_git_blob_sha1": "1c12a652e0c25338feac4c54417b5b5eb7c4bebf",
+    "tested_head_sha": "29b85aeb07b01a9089e9683cb4dece8e9975ddb5",
+    "benchmark_source_git_blob_sha1": "8cd072540f8c2ef7ba388055a75e0439660d3cbc",
+    "counterbalanced_source_git_blob_sha1": "82fd3b1c1d40db76bd81e6ae2296144f1472249e",
+    "runner_script_git_blob_sha1": "b686b01f44884434d3b5f012bd35e926340a2a9e",
+    "frozen_reproducer_git_blob_sha1": "d8f0e32c80ea2b2fc27dac5fc4e363950cbcaa06"
+  },
+  "host": {
+    "machine": "x86_64",
+    "platform_family": "GitHub-hosted AWS Linux x86-64",
+    "reported_cpu_count": 4,
+    "effective_cpuset_recorded": false,
+    "cgroup_cpu_quota_recorded": false,
+    "per_thread_cpu_samples_recorded": false,
+    "process_cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "wall_clock": "CLOCK_MONOTONIC"
+  },
+  "methodology": {
+    "sample_pairs": 300,
+    "working_set_count": 4,
+    "cases_per_working_set": 15,
+    "repetitions_per_case": 5,
+    "diagnostic_ratio_threshold": 4.05,
+    "threshold_basis": "reported cpu_count + 0.05; not an effective cpuset, CPU quota or statistical confidence bound",
+    "aggregation": "Recomputed from paired raw process_cpu_samples_ns and wall_samples_ns; no ratio-of-medians calculation."
+  },
+  "results": {
+    "process_cpu_gt_wall_count": 288,
+    "ratio_above_reported_cpu_count_plus_0_05_count": 19,
+    "serial_sample_pairs": 60,
+    "serial_process_cpu_gt_wall_count": 49,
+    "serial_ratio_above_reported_cpu_count_plus_0_05_count": 5,
+    "max_process_cpu_to_wall_ratio": 7.592913,
+    "max_ratio_working_set": "24MiB",
+    "max_ratio_case": "openmp_naive_partials@4",
+    "max_ratio_round": 3,
+    "flagged_working_sets": ["24MiB"],
+    "per_working_set": [
+      {"working_set":"24MiB","sample_pairs":75,"process_cpu_gt_wall_count":75,"ratio_above_reported_cpu_count_plus_0_05":19,"max_process_cpu_to_wall_ratio":7.592913},
+      {"working_set":"96MiB","sample_pairs":75,"process_cpu_gt_wall_count":71,"ratio_above_reported_cpu_count_plus_0_05":0,"max_process_cpu_to_wall_ratio":4.00289},
+      {"working_set":"384MiB","sample_pairs":75,"process_cpu_gt_wall_count":73,"ratio_above_reported_cpu_count_plus_0_05":0,"max_process_cpu_to_wall_ratio":4.000918},
+      {"working_set":"768MiB","sample_pairs":75,"process_cpu_gt_wall_count":69,"ratio_above_reported_cpu_count_plus_0_05":0,"max_process_cpu_to_wall_ratio":3.990654}
+    ]
+  },
+  "interpretation": "The archived report contains 300 paired process-CPU/wall samples. Nineteen ratios exceed the reported four-CPU count plus a 0.05 diagnostic margin; all 19 are in the 24 MiB working-set group. Five flagged samples belong to serial_naive@1. The report does not record effective CPU affinity/cpuset, cgroup quota or per-thread CPU samples, so this is a measurement/provenance warning rather than proof of a host or code defect. CLOCK_PROCESS_CPUTIME_ID is process-wide and must not be presented as CPU time attributable solely to the named reduction kernel. Preserve wall-time samples as descriptive one-host data only; no general speedup ranking is justified.",
+  "limitations": [
+    "The result is a deterministic re-analysis of one frozen hosted x86-64 artifact, not a new benchmark execution.",
+    "The runner reports four CPUs, but the report does not include sched_getaffinity, effective cpuset, cgroup cpu.max ancestry or per-thread cgroup membership.",
+    "CLOCK_PROCESS_CPUTIME_ID aggregates CPU time across process threads; no worker-local CLOCK_THREAD_CPUTIME_ID samples were recorded in this MEMORY-004 report.",
+    "The 0.05 margin is a diagnostic tolerance, not a confidence interval or a validated effective-capacity bound.",
+    "Five repetitions per case on one hosted runner do not support general algorithm rankings or physical-host performance claims.",
+    "The finding does not invalidate the separately reproduced numerical-correctness counts."
+  ],
+  "privacy": {
+    "raw_host_instance_id_included": false,
+    "process_or_thread_ids_included": false,
+    "exact_affinity_or_cgroup_paths_included": false,
+    "personal_data_included": false,
+    "raw_timing_samples_duplicated": false
+  }
+}
