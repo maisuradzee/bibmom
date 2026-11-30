@@ -27,7 +27,7 @@ def reproduce(data_path: Path = DATA, schema_path: Path = SCHEMA) -> dict[str, A
     portal = record["source_access"]["wis_georgia_portal"]
     if portal["url"] != "https://wis.mepa.gov.ge/Home/Welcome":
         raise ValueError("unexpected WIS Georgia portal source")
-    if "not evidence" not in " ".join(record["evidence_boundary"]).lower():
+    if "does not verify the 2027 plan submission" not in " ".join(record["evidence_boundary"]).lower():
         raise ValueError("evidence boundary must state that the observation is not evidence of non-submission")
     if record["deadline"] != "2026-12-01" or record["snapshot_date"] != "2026-11-30":
         raise ValueError("snapshot/deadline dates changed; create a new dated record instead of rewriting this one")
