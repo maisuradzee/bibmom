@@ -84,6 +84,16 @@ static void print_index_array(const int *values, int count) {
     printf("]");
 }
 
+static void print_case_precise(const result_t *r, int first) {
+    printf("%s{\"method\":\"%s\",\"requested_workers\":%d,\"actual_threads_min\":%d,\"actual_threads_max\":%d,\"correct_runs\":%d,\"runs\":%d,\"median_wall_ns\":%.9f,\"median_process_cpu_ns\":%.9f,\"speedup_vs_matching_serial\":%.12f,\"effective_read_gb_s\":%.12f,\"bytes_read_per_run\":%zu,\"wall_samples_ns\":[",
+        first ? "" : ",", r->name, r->workers, r->actual_min, r->actual_max,
+        r->correct, REP, r->mw, r->mc, r->speedup, r->throughput, r->bytes);
+    for (int i = 0; i < REP; ++i) printf("%s%.9f", i ? "," : "", r->wall[i]);
+    printf("],\"process_cpu_samples_ns\":[");
+    for (int i = 0; i < REP; ++i) printf("%s%.9f", i ? "," : "", r->cpu[i]);
+    printf("]}");
+}
+
 int main(int argc, char **argv) {
     if (argc != 6 || strcmp(argv[2], "--base-order") != 0 || strcmp(argv[4], "--round-offsets") != 0) {
         fprintf(stderr, "Usage: %s <repeat-count> --base-order <15-case-csv> --round-offsets <5-offset-csv>\n", argv[0]);
@@ -213,7 +223,7 @@ int main(int argc, char **argv) {
         printf("]}");
     }
     printf("]},\"cases\":[");
-    for (int i = 0; i < CASE_COUNT; ++i) print_case(&results[i], i == 0);
+    for (int i = 0; i < CASE_COUNT; ++i) print_case_precise(&results[i], i == 0);
     printf("]}\n");
 
     free(values);
