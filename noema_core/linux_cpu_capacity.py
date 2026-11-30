@@ -104,10 +104,10 @@ def parse_cgroup2_mounts(value: str) -> list[tuple[str, str]]:
     return mounts
 
 
-def resolve_cgroup2_path(membership: str, mounts: Iterable[tuple[str, str]]) -> tuple[Path, Path] | None:
+def resolve_cgroup2_path(membership: str, mounts: Iterable[tuple[str, str]]) -> tuple[Path, Path, str] | None:
     """Map a proc membership path to the longest matching visible cgroup2 mount root."""
     member = _absolute_posix_path(membership, "cgroup membership")
-    candidates: list[tuple[int, Path, Path]] = []
+    candidates: list[tuple[int, Path, Path, str]] = []
     for root_text, mount_text in mounts:
         root = _absolute_posix_path(root_text, "mount root")
         mountpoint = Path(str(_absolute_posix_path(mount_text, "mount point")))
@@ -121,15 +121,15 @@ def resolve_cgroup2_path(membership: str, mounts: Iterable[tuple[str, str]]) -> 
             relative = member_text[len(root_text_normal.rstrip("/")) + 1 :]
         else:
             continue
-        candidates.append((len(root_text_normal), mountpoint / relative, mountpoint))
+        candidates.append((len(root_text_normal), mountpoint / relative, mountpoint, root_text_normal))
     if not candidates:
         return None
-    _, cgroup_path, mountpoint = max(candidates, key=lambda item: item[0])
+    _, cgroup_path, mountpoint, selected_root = max(candidates, key=lambda item: item[0])
     try:
         cgroup_path.relative_to(mountpoint)
     except ValueError:
         return None
-    return cgroup_path, mountpoint
+    return cgroup_path, mountpoint, selected_root
 
 
 def collect_linux_cpu_capacity(
@@ -161,7 +161,7 @@ def collect_linux_cpu_capacity(
     cpuset_sets: list[frozenset[int]] = []
     cgroup_status = "not_found"
     if resolved is not None:
-        cgroup_path, mountpoint = resolved
+        cgroup_path, mountpoint, _selected_root = resolved
         cgroup_status = "available"
         current = cgroup_path
         while True:
@@ -206,30 +206,29 @@ def collect_linux_cpu_capacity(
         cpuset_effective = frozenset(effective)
 
     if affinity is not None and cpuset_effective is not None:
-        allowed = affinity.intersection(cpuset_effective)
-    elif affinity is not None:
-        allowed = affinity
+        launcher_intersection = affinity.intersection(cpuset_effective)
     else:
-        allowed = cpuset_effective
+        launcher_intersection = None
 
     quota_bound = min(quota_limits) if quota_limits else None
-    allowed_count = len(allowed) if allowed is not None else None
-    capacity_candidates = [x for x in (allowed_count, quota_bound) if x is not None]
-    capacity = min(capacity_candidates) if capacity_candidates else None
-    status = "available" if capacity is not None else "partial"
+    cpuset_count = len(cpuset_effective) if cpuset_effective is not None else None
+    cgroup_capacity_candidates = [x for x in (cpuset_count, quota_bound) if x is not None]
+    cgroup_capacity = min(cgroup_capacity_candidates) if cgroup_capacity_candidates else None
+    status = "available" if cgroup_capacity is not None else "partial"
     if parse_error:
         status = "partial"
 
     return {
         "status": status,
         "cgroup_v2_status": cgroup_status,
-        "affinity_cpu_count": len(affinity) if affinity is not None else None,
-        "cpuset_effective_cpu_count": len(cpuset_effective) if cpuset_effective is not None else None,
-        "affinity_cpuset_intersection_count": allowed_count,
+        "launcher_thread_affinity_cpu_count": len(affinity) if affinity is not None else None,
+        "cpuset_effective_cpu_count": cpuset_count,
+        "launcher_thread_cpuset_intersection_count": len(launcher_intersection) if launcher_intersection is not None else None,
         "finite_cpu_quota_ancestor_count": len(quota_limits),
         "quota_core_equivalent_upper_bound": quota_bound,
-        "effective_cpu_capacity_upper_bound": capacity,
-        "capacity_basis": "minimum of process-affinity/effective-cpuset intersection and all visible finite cgroup-v2 ancestor cpu.max quota ratios; diagnostic long-run upper bound only",
+        "visible_cgroup_cpu_capacity_upper_bound": cgroup_capacity,
+        "outer_ancestors_may_be_hidden": True,
+        "capacity_basis": "minimum of effective cpuset count and all visible finite cgroup-v2 ancestor cpu.max quota ratios; visible-mount diagnostic upper bound only. Main-thread affinity is reported separately and is not assumed to describe OpenMP workers.",
         "parse_warning": parse_error,
         "privacy": {
             "cpu_ids_included": False,
