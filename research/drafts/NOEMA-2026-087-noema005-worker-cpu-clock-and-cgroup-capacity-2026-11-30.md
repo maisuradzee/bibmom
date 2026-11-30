@@ -92,7 +92,7 @@ The prototype does not parse cgroup v1, does not capture per-worker affinity mas
 ## დასკვნა
 
 - **FACT:** process-wide and thread-local CPU clocks have different scopes; cgroup v2 quota and cpuset controls are hierarchical.
-- **REPRODUCED RESULT:** none yet for the new implementation; await exact-head CI.
+- **REPRODUCED RESULT:** the Run121 counterbalanced four-size hosted sweep is hash-frozen and its embedded reports and schedule are revalidated by the committed reproduction script; physical-host replication remains outstanding.
 - **INFERENCE:** the historical MEMORY-004 anomaly is under-attributed, not proof of a host defect.
 - **HYPOTHESIS:** the new metadata will improve diagnosis.
 - **UNTESTED IDEA:** per-worker affinity and perf counters may further improve attribution.
@@ -109,13 +109,14 @@ The prototype does not parse cgroup v1, does not capture per-worker affinity mas
 
 ## შემდეგი ნაბიჯები
 
-- Run the exact-head CI and frozen reproduction checks.
+- Repeat the counterbalanced four-size sweep on independently administered physical x86-64 and ARM64 hosts.
+- Add a separate resident-array/hardware-counter experiment before any DRAM-bandwidth claim.
 - Keep the research record in draft until independent review and the stated data requirements are satisfied.
 
 ## შემოწმების სტატუსი
 
-- Draft completeness: being validated by repository CI.
-- Empirical claims: no new physical-host result is claimed.
+- Draft completeness: structured methodology, results, limitations and evidence labels are recorded; exact-head Quality CI is pending.
+- Empirical claims: one hosted x86-64 result only; no physical-host result is claimed.
 - Independent review: not yet recorded.
 
 
@@ -125,9 +126,20 @@ The prototype does not parse cgroup v1, does not capture per-worker affinity mas
 - The first exact-head Quality CI attempt (run 46400903766) ran 1,867 tests and reported one failure and one error. The protocol JSON used a descriptive sentence in `worker_cpu_clock`, while its closed schema required the exact constant `CLOCK_THREAD_CPUTIME_ID`. The schema and data contract are now separated: the clock identifier is an exact enum-like value and the sampled region is documented in `worker_cpu_scope`.
 - The same CI run found that the historical local-KVM provenance test hashed the mutable current benchmark source. This PR intentionally instruments that source, so the old Run75 source pin must instead be checked against the immutable Run118 frozen-source copy. The test now targets `data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_benchmark.c`.
 - The fixes are carried on a fresh branch based on current Main `d553c9e0fa367bc7b15f9db2322ce08e81137cee`; exact-head Quality CI and reproduction remain pending.
-- No full new four-size sweep, portable speedup, DRAM-bandwidth result or physical-host replication is claimed by these corrections.
+- At this intermediate correction stage no full four-size sweep had yet been claimed; the subsequent Run121 workflow is documented below. No portable speedup, DRAM-bandwidth result or physical-host replication is claimed.
 
 
 ## Run121 privacy and scope review
 
 A code-level review found that the first worker-diagnostics port still serialized raw cache topology fields (`shared_cpu_list`, CPU-view names and cache IDs) and a raw cgroup cpuset list in benchmark provenance, despite the protocol's privacy boundary. These fields are now aggregated to cache level/type/size/view-count; raw cgroup CPU lists, raw quota strings and the topology-root field are omitted. The report validator rejects reintroduction of those fields. The serial reduction path measures the calling thread CPU clock around the serial loop; OpenMP paths measure each worker around its own loop body. The protocol scope is aligned with the native report contract. This correction was made before merge; fresh exact-head CI is required.
+
+
+## Run121 counterbalanced four-size working-set result (2026-11-30)
+
+- **REPRODUCED RESULT:** hosted workflow `46403265243` completed the counterbalanced MEMORY-004 sweep at source head `d7c879fa249c8b24a0eb2dabb25309163baa5972`. Four working sets (24/96/384/768 MiB), 15 cases per size and five timed repetitions per case produced 75 measured runs per size and 300 total. Host context was consistent within this single run.
+- The runner reported x86-64, four CPUs, one 260 MiB L3 cache and a visible cgroup-v2 CPU-capacity upper bound of four. Requested and actual OpenMP teams included 1/2/4/8 workers; eight workers therefore exceeded the visible four-CPU bound. No finite quota ancestor was visible, and outer ancestors may be hidden.
+- Correctness controls: serial naive 0/5; serial long-double and Neumaier 5/5 each; OpenMP naive partials 0/20; OpenMP long-double and Neumaier-state 20/20 each. All cases recorded worker-local CPU clock samples.
+- Four-worker median speedup versus the matching serial baseline: long-double 2.787–3.039×; Neumaier-state 1.825–2.301×. Eight workers did not consistently outperform four. These are descriptive results for one hosted runner/workload, not portable recommendations.
+- Working-set/L3 ratios were 0.092, 0.369, 1.477 and 2.954. Ratios do not prove cache residency. The effective input-throughput metric is not hardware DRAM bandwidth.
+- The original 147,887-byte JSON was frozen as xz (11,268 bytes); raw JSON SHA-256 `a441f91592c1d2f9d0a71c942603b9e3b8f3c41e634bb033d665d2cb00cd4619`, compressed SHA-256 `4548ae61df33ad5fd66a18eacc8f221322fcdca8b93dddedc55c0388d91d1bbd`. Quality CI now decompresses, verifies both hashes, validates all embedded reports and reproduces the counterbalanced schedule.
+- **Limitations:** one hosted x86-64 runner only; no independent physical-host replication, no full ARM64 sweep, no memory-controller counters and no isolated per-method RSS. No DRAM-bandwidth or cache-residency claim is made.

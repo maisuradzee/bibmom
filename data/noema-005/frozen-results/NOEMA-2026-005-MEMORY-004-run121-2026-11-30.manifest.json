@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "experiment_id": "NOEMA-2026-005-MEMORY-004",
+  "result_id": "NOEMA-2026-005-MEMORY-004-RUN121",
+  "observed_at": "2026-11-30T14:48:00+04:00",
+  "repository": "maisuradzee/bibmom",
+  "tested_head_sha": "d7c879fa249c8b24a0eb2dabb25309163baa5972",
+  "workflow_run_id": 46403265243,
+  "workflow_run_url": "https://github.com/maisuradzee/bibmom/actions/runs/46403265243",
+  "workflow_artifact_id": 15369917989,
+  "workflow_artifact_name": "noema005-counterbalanced-working-set-sweep",
+  "archive_path": "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.json.xz",
+  "compression": "xz",
+  "raw_filename": "noema005-counterbalanced-working-set-sweep.json",
+  "raw_json_bytes": 147887,
+  "raw_json_sha256": "a441f91592c1d2f9d0a71c942603b9e3b8f3c41e634bb033d665d2cb00cd4619",
+  "compressed_bytes": 11268,
+  "compressed_sha256": "4548ae61df33ad5fd66a18eacc8f221322fcdca8b93dddedc55c0388d91d1bbd",
+  "evidence_status": "REPRODUCED_RESULT",
+  "runner_context": {
+    "architecture": "x86_64",
+    "platform_family": "Linux Azure-hosted GitHub Actions runner",
+    "reported_cpu_count": 4,
+    "visible_cgroup_cpu_capacity_upper_bound": 4,
+    "finite_cpu_quota_ancestor_count": 0,
+    "outer_ancestors_may_be_hidden": true,
+    "reported_l3_cache_bytes": 272629760,
+    "worker_cpu_clock_available_all_cases": true,
+    "requested_and_actual_worker_counts": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "design": {
+    "working_set_bytes": [
+      25165824,
+      100663296,
+      402653184,
+      805306368
+    ],
+    "cases_per_working_set": 15,
+    "repetitions_per_case": 5,
+    "measured_runs_per_working_set": 75,
+    "total_measured_runs": 300,
+    "round_offsets": [
+      0,
+      4,
+      8,
+      12,
+      1
+    ],
+    "host_context_consistent": true
+  },
+  "working_sets": [
+    {
+      "label": "24MiB",
+      "input_bytes": 25165824,
+      "reported_l3_cache_bytes": 272629760,
+      "ratio_to_l3": 0.092307692,
+      "report_sha256": "df51b35e80ae02707fd2513cf6f9731458e0119b48ada507726394c6d1e4513f",
+      "four_worker_speedup": {
+        "long_double": 2.78711,
+        "neumaier_state": 1.824928
+      },
+      "eight_worker_speedup": {
+        "long_double": 1.1359,
+        "neumaier_state": 1.37257
+      }
+    },
+    {
+      "label": "96MiB",
+      "input_bytes": 100663296,
+      "reported_l3_cache_bytes": 272629760,
+      "ratio_to_l3": 0.369230769,
+      "report_sha256": "9d01e27a5132b5d07470554c0dd5a806540465c3b38de69e6ea31802789fc4ad",
+      "four_worker_speedup": {
+        "long_double": 2.971389,
+        "neumaier_state": 2.292789
+      },
+      "eight_worker_speedup": {
+        "long_double": 2.524303,
+        "neumaier_state": 2.177904
+      }
+    },
+    {
+      "label": "384MiB",
+      "input_bytes": 402653184,
+      "reported_l3_cache_bytes": 272629760,
+      "ratio_to_l3": 1.476923077,
+      "report_sha256": "a0ed96c0a2a7f6a88a7f767c6e916b5e101269e7d344820dfb16bd55d7e7dd19",
+      "four_worker_speedup": {
+        "long_double": 2.972458,
+        "neumaier_state": 2.222832
+      },
+      "eight_worker_speedup": {
+        "long_double": 2.931132,
+        "neumaier_state": 2.277738
+      }
+    },
+    {
+      "label": "768MiB",
+      "input_bytes": 805306368,
+      "reported_l3_cache_bytes": 272629760,
+      "ratio_to_l3": 2.953846154,
+      "report_sha256": "6ebfdc508ef096a89e605b97980abe98748d3a98784bd510cd861e67d16aa5b6",
+      "four_worker_speedup": {
+        "long_double": 3.038733,
+        "neumaier_state": 2.301107
+      },
+      "eight_worker_speedup": {
+        "long_double": 2.859097,
+        "neumaier_state": 2.296413
+      }
+    }
+  ],
+  "correctness": {
+    "serial_naive": {
+      "correct": 0,
+      "total": 5
+    },
+    "serial_long_double": {
+      "correct": 5,
+      "total": 5
+    },
+    "serial_neumaier": {
+      "correct": 5,
+      "total": 5
+    },
+    "openmp_naive_partials": {
+      "correct": 0,
+      "total": 20
+    },
+    "openmp_long_double": {
+      "correct": 20,
+      "total": 20
+    },
+    "openmp_neumaier_state": {
+      "correct": 20,
+      "total": 20
+    }
+  },
+  "interpretation": [
+    "The four-worker long-double median speedup over its matching serial baseline ranged from 2.787x to 3.039x on this single hosted runner.",
+    "The four-worker Neumaier-state median speedup ranged from 1.825x to 2.301x on this single hosted runner.",
+    "Eight workers did not consistently outperform four workers; the visible cgroup capacity upper bound was four while eight OpenMP workers were actually created.",
+    "The effective input-throughput metric is not hardware DRAM bandwidth; cache residency is not proven by input-size/L3-size ratios."
+  ],
+  "limitations": [
+    "One hosted x86_64 runner context only; no independent physical-host replication.",
+    "No full four-size ARM64 performance sweep; ARM64 was used only for the small native smoke workflow.",
+    "The visible cgroup-v2 mount may hide outer ancestors; no finite quota ancestor was visible in this run.",
+    "No memory-controller hardware counters or independently isolated per-method RSS measurements.",
+    "Speedups are descriptive for this workload and runner only; no portable algorithm or worker-count recommendation is made."
+  ],
+  "privacy": {
+    "raw_cpu_ids_included": false,
+    "raw_cgroup_paths_included": false,
+    "mountinfo_included": false,
+    "process_or_thread_ids_included": false,
+    "personal_data_included": false,
+    "secrets_included": false
+  }
+}

@@ -87,6 +87,11 @@ jobs:
           test -f noema_core/linux_cpu_capacity.py
           test -f tests/test_noema005_linux_cpu_capacity.py
           test -f tests/test_noema005_worker_cpu_diagnostics.py
+          test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.json.xz
+          test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.manifest.json
+          test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.manifest.schema.json
+          test -f scripts/reproduce_noema005_run121_counterbalanced_sweep.py
+          test -f tests/test_noema005_run121_frozen_counterbalanced_sweep.py
           test -f data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.json
           test -f data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.schema.json
           test -f data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_benchmark.c
@@ -867,6 +872,8 @@ jobs:
         run: python scripts/run_noema005_run73.py --check
       - name: Reproduce NOEMA-005 Run97 frozen Kahan-state OpenMP measurements
         run: python scripts/reproduce_noema005_run97.py
+      - name: Reproduce frozen NOEMA-005 Run121 counterbalanced four-size sweep
+        run: python scripts/reproduce_noema005_run121_counterbalanced_sweep.py
       - name: Validate NOEMA-005 Run97 Kahan-state schemas and exactness results
         run: python -m unittest discover -s tests -p 'test_noema005_run97_kahan_state.py' -v
       - name: Validate NOEMA-005 C/Python actual OpenMP partitions and exact accumulator
