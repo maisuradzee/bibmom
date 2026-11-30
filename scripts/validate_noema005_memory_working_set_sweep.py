@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import gzip
 import hashlib
 import json
 import re
@@ -180,6 +182,16 @@ def build_sweep(protocol: dict[str, Any], reports: list[dict[str, Any]], protoco
     }
 
 
+def read_sweep_report(path: Path) -> dict[str, Any]:
+    raw = path.read_bytes()
+    if path.name.endswith(".json.gz.b64"):
+        compressed = base64.b64decode(raw.strip(), validate=True)
+        raw = gzip.decompress(compressed)
+    elif path.suffix == ".gz":
+        raw = gzip.decompress(raw)
+    return json.loads(raw)
+
+
 def validate_sweep(sweep: dict[str, Any], protocol: dict[str, Any], schema: dict[str, Any], expected_protocol_sha256: str) -> None:
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(sweep)
@@ -254,7 +266,7 @@ def main() -> int:
     protocol_schema = json.loads(args.protocol_schema.read_text(encoding="utf-8"))
     result_schema = json.loads(args.result_schema.read_text(encoding="utf-8"))
     validate_protocol(protocol, protocol_schema)
-    sweep = json.loads(args.report.read_text(encoding="utf-8"))
+    sweep = read_sweep_report(args.report)
     validate_sweep(sweep, protocol, result_schema, sha256_bytes(protocol_bytes))
     print("PASS: NOEMA-005 four-size memory working-set sweep validated")
     return 0
