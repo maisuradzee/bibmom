@@ -575,7 +575,8 @@
               "official_primary_guideline",
               "peer_reviewed_methods_article",
               "peer_reviewed_reporting_guideline",
-              "primary_official_report"
+              "primary_official_report",
+              "methodological_editorial"
             ]
           },
           "use": {
