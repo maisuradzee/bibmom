@@ -15,10 +15,10 @@ After PR #527 merged, Main advanced to `27b9b9e6269789197f1309fb024c706739b8252c
 | Submitted reviews | 0 | 0 |
 | Ahead / behind current Main | 14 / 951 | 25 / 1,747 |
 | Compare status | Diverged | Diverged |
-| Mergeability | `null` / unknown | `null` / unknown |
+| Mergeability | `false` / dirty | `false` / dirty |
 | Decision | Do not merge or rebase | Do not merge or rebase |
 
-The compare merge-base SHA for PR #429 is `50aac5e905fcf09b13c433acd82824d56c5d9231`; for PR #87 it is `8a69e6d91a6151f61ace784e1d3161833ce4c94b`.
+Follow-up direct `GET /pulls` reads returned `mergeable=false` and `mergeable_state=dirty` for both PRs. The earlier `null`/`unknown` response was transient and is retained only as the initial observation, not the current state.\n\nThe compare merge-base SHA for PR #429 is `50aac5e905fcf09b13c433acd82824d56c5d9231`; for PR #87 it is `8a69e6d91a6151f61ace784e1d3161833ce4c94b`.
 
 ## Main protection
 
