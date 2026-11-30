@@ -8,7 +8,7 @@ Dedicated Preliminary records/notes 094 and 095 were added; catalogue count is 8
 
 AquaSignal: Decree No.447 annual-plan deadline is 2026-12-01; 2027 plan submission, approval and publication are not verified as of 2026-11-30. Decree No.424's new-well registry excludes legacy wells and household wells on homestead plots. NEA's 2021–2025 report/methodology RAR was not retrieved.
 
-Global WASH: JMP 2026 report Table 1 p.4 supports 54 countries/two regions/40% global population for environmental-cleaning source data; this is distinct from the 40% basic-sanitation service estimate. Georgia 2025 Annex 3 figures are in child study 079. The official country XLSX remains unretrieved.
+Global WASH: JMP 2026 Table 1 p.4 supports 54 countries representing 40% of the global population for environmental-cleaning source data. UNICEF reports two SDG regions with regional estimates; Table 1's regional rows show country-level data in seven of eight regions. These are different coverage measures; 40% is source-data representation, distinct from 40% basic-sanitation service coverage. Georgia 2025 Annex 3 figures are in child study 079. The official country XLSX remains unretrieved.
 
 This correction is proposed in PR #596 (open, not merged); the initial Quality CI failed because historical tests still asserted old IDs; those assertions are now updated, but the latest head has no new workflow run yet. The reopened Quality CI run 46507900731 was cancelled by GitHub and the rerun endpoint refused it as non-retryable; a fresh run on the latest head is still required. Do not merge until exact-head CI passes. Historical Run136 IDs remain unchanged in the historical audit.
 
