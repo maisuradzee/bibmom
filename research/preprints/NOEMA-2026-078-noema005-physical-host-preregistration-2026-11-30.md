@@ -39,7 +39,7 @@ The public protocol and closed JSON Schema define:
 - exact Python Fraction and MPFR 4.2.1 oracles;
 - recorded compiler, flags, FMA support, rounding mode, actual OpenMP team size, affinity, NUMA and long-double properties.
 
-The deterministic matrix contains 160 correctness configurations and 240 performance configurations per host: 400 per host. Across the minimum four hosts, the preregistration requires at least 32,000 measured configuration-runs, plus 8,000 warm-ups. The validator reproduces these counts and rejects a record that claims execution, treats a VM as bare metal, silently enables fast-math, or marks literature-only algorithms as implemented.
+Version 1.0 originally counted 160 correctness plus 240 performance configurations (400 per host). The Run111 source-contract audit found that the third workload, `resident_array`, was not implemented by the pinned C executable. Those original counts are superseded by protocol revision 2: 160 correctness plus 160 source-backed performance configurations (320 per host), 25,600 measured runs and 6,400 warm-ups across the minimum four hosts. The revised validator also checks the exact source Git blob and SHA-256, workload names, and the prohibition on unsupported memory-bandwidth claims.
 
 Reproduce:
 
@@ -65,7 +65,7 @@ Implement a binned reproducible accumulator and add Kahan/Gill-Møller as separa
 - Each architecture requires two independently administered physical hosts with distinct CPU models.
 - Requested team sizes above physical-core capacity are marked not applicable, not silently oversubscribed.
 - Report host-specific medians and IQR; do not pool hosts. Any cross-host interval must predeclare its bootstrap method and resample hosts as the unit.
-- Process peak RSS is not per-algorithm memory. Per-thread accumulator bytes and isolated process measurements are required.
+- The current executable emits one whole-process peak RSS after all cases; it cannot compare per-algorithm memory. A dedicated per-method process and method-specific allocation measurement are required.
 - No physical-host run was executed in this run. Existing GitHub-hosted CI runs remain hosted-runner evidence only.
 - Candidate Kahan, Gill-Møller, binned and FastAccSum implementations remain outside the current native primary matrix.
 - The protocol is not independently peer-reviewed.
