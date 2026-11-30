@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-009 Bakuriani/Didi Mitarbi EIA documentary review snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "snapshot_date",
+    "status",
+    "project",
+    "notice",
+    "legal_timing",
+    "verification",
+    "review_matrix",
+    "technical_reference",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-065"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "documentary_snapshot_only"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "portal_record_id",
+        "applicant",
+        "activity",
+        "locations",
+        "municipality"
+      ],
+      "properties": {
+        "portal_record_id": {
+          "const": "c8b42fe7-7634-40d5-b428-aa58e2340f53"
+        },
+        "applicant": {
+          "type": "string",
+          "minLength": 5
+        },
+        "activity": {
+          "type": "string",
+          "minLength": 10
+        },
+        "locations": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "municipality": {
+          "type": "string"
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_url",
+        "notice_start_date",
+        "notice_start_date_label",
+        "notice_publication_date",
+        "hearing_date",
+        "hearing_time_local",
+        "venue",
+        "written_comment_deadline",
+        "written_comment_deadline_inclusive",
+        "submission_email",
+        "submission_address",
+        "portal_project_url",
+        "portal_record_retrieval"
+      ],
+      "properties": {
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "notice_start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "notice_start_date_label": {
+          "const": "დაწყების თარიღი"
+        },
+        "notice_publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "hearing_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "hearing_time_local": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "venue": {
+          "type": "string"
+        },
+        "written_comment_deadline": {
+          "type": "string",
+          "format": "date"
+        },
+        "written_comment_deadline_inclusive": {
+          "const": true
+        },
+        "submission_email": {
+          "type": "string",
+          "format": "email",
+          "const": "eia@mepa.gov.ge"
+        },
+        "submission_address": {
+          "type": "string"
+        },
+        "portal_project_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "portal_record_retrieval": {
+          "const": "not_retrieved_by_this_run"
+        }
+      }
+    },
+    "legal_timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_url",
+        "consolidated_version_date",
+        "article_3_day_definition",
+        "article_12_4_public_comment_window_working_days",
+        "article_12_5_hearing_window_working_days_min",
+        "article_12_5_hearing_window_working_days_max",
+        "article_12_5_minimum_hearing_notice_working_days",
+        "article_12_6_notice_requirements",
+        "article_10_3_review_requirements",
+        "article_13_decision_requirements"
+      ],
+      "properties": {
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "consolidated_version_date": {
+          "const": "2026-06-24"
+        },
+        "article_3_day_definition": {
+          "const": "working_day"
+        },
+        "article_12_4_public_comment_window_working_days": {
+          "const": 40
+        },
+        "article_12_5_hearing_window_working_days_min": {
+          "const": 25
+        },
+        "article_12_5_hearing_window_working_days_max": {
+          "const": 30
+        },
+        "article_12_5_minimum_hearing_notice_working_days": {
+          "const": 20
+        },
+        "article_12_6_notice_requirements": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "article_10_3_review_requirements": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "string"
+          }
+        },
+        "article_13_decision_requirements": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "portal_publication_date",
+        "hearing_notice_publication_timestamp",
+        "official_working_day_calendar_source",
+        "eia_report_retrieved",
+        "eia_report_sha256",
+        "timeline_assessment",
+        "legal_compliance_claim",
+        "reason"
+      ],
+      "properties": {
+        "portal_publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "hearing_notice_publication_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "official_working_day_calendar_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eia_report_retrieved": {
+          "const": false
+        },
+        "eia_report_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([0-9a-f]{64})?$"
+        },
+        "timeline_assessment": {
+          "const": "not_verifiable"
+        },
+        "legal_compliance_claim": {
+          "const": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "review_matrix": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "topic",
+          "status",
+          "questions",
+          "evidence_ref"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "status": {
+            "const": "not_reviewed"
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ref": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "technical_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "publication_date",
+        "url",
+        "use"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "use": {
+          "type": "string",
+          "minLength": 50
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    }
+  }
+}
