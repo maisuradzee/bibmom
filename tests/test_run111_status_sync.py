@@ -38,7 +38,7 @@ class Run111StatusSyncTests(unittest.TestCase):
         numeric = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-078")
         self.assertEqual(eia["status"], "preliminary")
         self.assertEqual(numeric["status"], "preliminary")
-        self.assertEqual(eia["version"], "1.1")
+        self.assertEqual(eia["version"], "1.2")
         self.assertEqual(numeric["version"], "1.1")
 
 
