@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-009 JMP 2026 healthcare-facility WASH workbook access snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "snapshot_date",
+    "source",
+    "retrieval",
+    "global_summary",
+    "interpretation",
+    "limitations",
+    "privacy_boundary",
+    "research_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-009-JMP-HCF-WORKBOOK-ACCESS-2026-11-30"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-009"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "report_title",
+        "report_page_url",
+        "dataset_catalogue_url",
+        "catalogue_date",
+        "country_dataset_title",
+        "country_dataset_date",
+        "download_url",
+        "file_format",
+        "dataset_license",
+        "license_notice_url",
+        "accessed_at"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "WHO/UNICEF Joint Monitoring Programme via UNICEF Data"
+        },
+        "report_title": {
+          "type": "string",
+          "minLength": 20
+        },
+        "report_page_url": {
+          "const": "https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/"
+        },
+        "dataset_catalogue_url": {
+          "const": "https://data.unicef.org/resources/dataset/drinking-water-sanitation-hygiene-database/"
+        },
+        "catalogue_date": {
+          "const": "2026-09"
+        },
+        "country_dataset_title": {
+          "const": "Drinking water, sanitation and hygiene in health care facilities by country, 2000-2025"
+        },
+        "country_dataset_date": {
+          "const": "2026-08-18"
+        },
+        "download_url": {
+          "const": "https://data.unicef.org/wp-content/uploads/2017/07/JMP-WASH-in-health-care-facilities-2026-data-by-country.xlsx"
+        },
+        "file_format": {
+          "const": "xlsx"
+        },
+        "dataset_license": {
+          "const": "CC BY 3.0 IGO"
+        },
+        "license_notice_url": {
+          "const": "https://data.unicef.org/resources/dataset/drinking-water-sanitation-hygiene-database/"
+        },
+        "accessed_at": {
+          "const": "2026-11-30"
+        }
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "web_reader_status",
+        "web_reader_content_type",
+        "container_status",
+        "raw_bytes_retrieved",
+        "bytes_received",
+        "sha256",
+        "workbook_sheet_inventory_verified",
+        "workbook_row_count",
+        "georgia_country_rows_verified",
+        "underlying_observation_years_verified",
+        "country_consultation_verified"
+      ],
+      "properties": {
+        "status": {
+          "const": "not_retrieved"
+        },
+        "web_reader_status": {
+          "const": "unsupported_content_type"
+        },
+        "web_reader_content_type": {
+          "const": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        },
+        "container_status": {
+          "const": "dns_resolution_failed"
+        },
+        "raw_bytes_retrieved": {
+          "const": false
+        },
+        "bytes_received": {
+          "const": 0
+        },
+        "sha256": {
+          "type": "null"
+        },
+        "workbook_sheet_inventory_verified": {
+          "const": false
+        },
+        "workbook_row_count": {
+          "type": "null"
+        },
+        "georgia_country_rows_verified": {
+          "const": false
+        },
+        "underlying_observation_years_verified": {
+          "const": false
+        },
+        "country_consultation_verified": {
+          "const": false
+        }
+      }
+    },
+    "global_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_year",
+        "unit",
+        "basic_service_pct",
+        "no_service_pct",
+        "population_covered_by_no_service_estimate_millions",
+        "countries_with_estimates",
+        "coverage_note"
+      ],
+      "properties": {
+        "reference_year": {
+          "const": 2025
+        },
+        "unit": {
+          "const": "percent_of_healthcare_facilities"
+        },
+        "basic_service_pct": {
+          "const": {
+            "water": 85,
+            "sanitation": 40,
+            "hygiene": 72,
+            "environmental_cleaning": 59,
+            "waste_management": 71
+          }
+        },
+        "no_service_pct": {
+          "const": {
+            "water": 11,
+            "sanitation": 11,
+            "hygiene": 8,
+            "environmental_cleaning": 18,
+            "waste_management": 7
+          }
+        },
+        "population_covered_by_no_service_estimate_millions": {
+          "const": {
+            "water": 907,
+            "sanitation": 936,
+            "hygiene": 652,
+            "environmental_cleaning": 1500,
+            "waste_management": 571
+          }
+        },
+        "countries_with_estimates": {
+          "const": {
+            "water": 84,
+            "sanitation": 70,
+            "hygiene": 67,
+            "environmental_cleaning": 54,
+            "waste_management": 79
+          }
+        },
+        "coverage_note": {
+          "type": "string",
+          "minLength": 60
+        }
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FACT",
+        "REPRODUCED_RESULT",
+        "INFERENCE",
+        "HYPOTHESIS",
+        "UNTESTED_IDEA"
+      ],
+      "properties": {
+        "FACT": {
+          "type": "string",
+          "minLength": 60
+        },
+        "REPRODUCED_RESULT": {
+          "const": "Not claimed. The country workbook bytes were not retrieved, so no workbook-derived rows, checksums or recalculated values are available."
+        },
+        "INFERENCE": {
+          "type": "string",
+          "minLength": 30
+        },
+        "HYPOTHESIS": {
+          "type": "string",
+          "minLength": 30
+        },
+        "UNTESTED_IDEA": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy_boundary": {
+      "type": "string",
+      "minLength": 60
+    },
+    "research_status": {
+      "const": "preliminary"
+    }
+  }
+}
