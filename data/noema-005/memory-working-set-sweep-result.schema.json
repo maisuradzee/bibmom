@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 memory working-set sweep result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "status",
+    "protocol_sha256",
+    "interpretation",
+    "host_context_consistent",
+    "provenance",
+    "working_sets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-002"
+    },
+    "status": {
+      "const": "synthetic_working_set_sweep"
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 120
+    },
+    "host_context_consistent": {
+      "type": "boolean"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captured_at_utc",
+        "tested_head_sha",
+        "source_sha256",
+        "runner_sha256",
+        "machine",
+        "platform",
+        "cpu_count",
+        "l3_cache_size",
+        "reported_l3_cache",
+        "host_context_consistent",
+        "cache_topology_source"
+      ],
+      "properties": {
+        "captured_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tested_head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "runner_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "machine": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "cpu_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "l3_cache_size": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reported_l3_cache": {
+          "type": "object"
+        },
+        "host_context_consistent": {
+          "type": "boolean"
+        },
+        "cache_topology_source": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "working_sets": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "repeat_count",
+          "input_bytes",
+          "reported_l3_cache_bytes",
+          "working_set_to_reported_l3_ratio",
+          "capacity_relation",
+          "report_sha256",
+          "source_sha256",
+          "runner_sha256",
+          "tested_head_sha",
+          "case_count",
+          "measured_runs",
+          "correctness",
+          "report"
+        ],
+        "properties": {
+          "label": {
+            "enum": [
+              "24MiB",
+              "96MiB",
+              "384MiB",
+              "768MiB"
+            ]
+          },
+          "repeat_count": {
+            "type": "integer",
+            "minimum": 8
+          },
+          "input_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reported_l3_cache_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "working_set_to_reported_l3_ratio": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "capacity_relation": {
+            "enum": [
+              "below_or_equal_reported_l3",
+              "above_reported_l3",
+              "unknown"
+            ]
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "runner_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "tested_head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "case_count": {
+            "const": 15
+          },
+          "measured_runs": {
+            "const": 75
+          },
+          "correctness": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "report": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  }
+}
