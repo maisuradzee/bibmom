@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "27b9b9e6269789197f1309fb024c706739b8252c",
+  "pull_request": {
+    "number": 87,
+    "url": "https://github.com/maisuradzee/bibmom/pull/87",
+    "title": "NOEMA-005: add memory-backed native reduction benchmark",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": false,
+    "mergeable_state": "dirty",
+    "head_sha": "87b4253bac196714e1637226df427a9afafc9fd3",
+    "base_sha": "b97b30de2c4a25127c81f3ca601203104f9421fd",
+    "commits": 31,
+    "changed_files": 22,
+    "submitted_reviews": 0
+  },
+  "compare": {
+    "base_sha": "27b9b9e6269789197f1309fb024c706739b8252c",
+    "head_sha": "87b4253bac196714e1637226df427a9afafc9fd3",
+    "status": "diverged",
+    "ahead_by": 25,
+    "behind_by": 1747,
+    "merge_base_sha": "8a69e6d91a6151f61ace784e1d3161833ce4c94b"
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Read-only GitHub API snapshot against Main 27b9b9e6269789197f1309fb024c706739b8252c. PR #87 is open and Draft, with 31 commits, 22 changed files, zero submitted reviews and mergeable=false/dirty. Its head is 25 commits ahead and 1,747 behind current Main, with merge base 8a69e6d91a6151f61ace784e1d3161833ce4c94b. This is repository metadata only: it does not validate benchmark results, binary artifact contents, source safety, or numerical correctness.",
+  "next_actions": [
+    "Keep PR #87 open and unmerged; do not rebase its diverged history automatically.",
+    "Review each candidate source and test file independently against the Run114 working-set implementation now merged in PR #527.",
+    "Exclude the uninspected binary ZIP from any public re-publication until its contents, provenance and licence are independently reviewed.",
+    "If unique changes remain valuable, port only those reviewed files onto a clean branch based on current Main and rerun exact-head CI."
+  ]
+}
