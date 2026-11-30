@@ -6936,6 +6936,128 @@
         "No independent security review, clean-host restore or anti-rollback test was executed.",
         "This is a point-in-time snapshot, not continuous monitoring."
       ]
+    },
+    {
+      "id": "NOEMA-2026-087",
+      "title": "NOEMA-005 worker CPU clocks, cgroup-v2 capacity and counterbalanced four-size sweep",
+      "date": "2026-11-30",
+      "category": "რიცხვითი სიზუსტე, გამეორებადობა და პარალელური გამოთვლები",
+      "summary": "Run121-ის counterbalanced MEMORY-004 sweep-მა ერთ GitHub-hosted x86-64 runner-ზე 24/96/384/768 MiB ოთხი working set, 15 case თითო ზომაზე და 5 გამეორება თითო case-ზე შეასრულა (300 გაზომვა). Worker-local CLOCK_THREAD_CPUTIME_ID და visible cgroup-v2 capacity აღირიცხა. 4-worker long-double speedup 2.787–3.039×, Neumaier-state 1.825–2.301× იყო ამ კონკრეტულ გარემოში; 8 worker-მა 4 worker-ს თანმიმდევრულად ვერ აჯობა. ეს არ არის ფიზიკური აპარატურის დამოუკიდებელი გამეორება, DRAM-bandwidth გაზომვა ან პორტატული წარმადობის დასკვნა.",
+      "file": "research/preprints/NOEMA-2026-087-noema005-worker-cpu-clock-and-cgroup-capacity-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "NOEMA-005 MEMORY-004 Run121 counterbalanced sweep artifact",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "GitHub Actions workflow run 46403265243; exact tested head d7c879fa249c8b24a0eb2dabb25309163baa5972; frozen raw JSON SHA-256 a441f91592c1d2f9d0a71c942603b9e3b8f3c41e634bb033d665d2cb00cd4619.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46403265243",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-30",
+          "publication_note": "Single hosted x86-64 runner; 4 working sets and 300 measurements; no physical-host replication.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Control Group v2",
+          "authors": [
+            "Linux kernel documentation maintainers"
+          ],
+          "citation": "Linux kernel documentation, Control Group v2; cpu.max, cpuset.cpus.effective and hierarchical constraints.",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+          "type": "primary_technical_documentation",
+          "publication_date": "undated",
+          "publication_note": "Visible cgroup mount may not expose outer ancestors.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "clock_gettime(2)",
+          "authors": [
+            "Linux man-pages project"
+          ],
+          "citation": "Linux man-pages, clock_gettime(2); CLOCK_PROCESS_CPUTIME_ID and CLOCK_THREAD_CPUTIME_ID semantics.",
+          "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+          "type": "primary_technical_reference",
+          "publication_date": "undated",
+          "publication_note": "Process and per-thread CPU clocks have different scopes.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "OpenMP API Specification 6.0 — omp_set_dynamic",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "OpenMP API Specification 6.0, omp_set_dynamic.",
+          "url": "https://www.openmp.org/spec-html/6.0/openmpse149.html",
+          "type": "primary_technical_specification",
+          "publication_date": "2025",
+          "publication_note": "Observed team size is recorded; requested thread count is not assumed to be actual.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Statistically Rigorous Java Performance Evaluation",
+          "authors": [
+            "Georges, A.",
+            "Buytaert, D.",
+            "Eeckhout, L."
+          ],
+          "citation": "OOPSLA 2007, 57–76.",
+          "url": "https://doi.org/10.1145/1297027.1297033",
+          "type": "peer_reviewed_conference_paper",
+          "publication_date": "2007",
+          "publication_note": "Methodological reference for benchmark variability and systematic error; does not validate this workload externally.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Rigorous Benchmarking in Reasonable Time",
+          "authors": [
+            "Kalibera, T.",
+            "Jones, R."
+          ],
+          "citation": "ISMM 2013, 63–74.",
+          "url": "https://doi.org/10.1145/2464157.2464160",
+          "type": "peer_reviewed_conference_paper",
+          "publication_date": "2013",
+          "publication_note": "Supports repeated measurement and uncertainty treatment; does not establish physical-host generality.",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "experiment_id": "NOEMA-2026-005-MEMORY-004",
+        "workflow_run_id": 46403265243,
+        "tested_head_sha": "d7c879fa249c8b24a0eb2dabb25309163baa5972",
+        "raw_json_sha256": "a441f91592c1d2f9d0a71c942603b9e3b8f3c41e634bb033d665d2cb00cd4619",
+        "compressed_xz_sha256": "4548ae61df33ad5fd66a18eacc8f221322fcdca8b93dddedc55c0388d91d1bbd",
+        "working_set_mib": [
+          24,
+          96,
+          384,
+          768
+        ],
+        "cases_per_working_set": 15,
+        "repetitions_per_case": 5,
+        "total_measured_runs": 300,
+        "counterbalanced_round_offsets": [
+          0,
+          4,
+          8,
+          12,
+          1
+        ],
+        "reproduction": "scripts/reproduce_noema005_run121_counterbalanced_sweep.py",
+        "validation": "Closed manifest schema, compressed and raw SHA-256 verification, embedded result-schema validation, exact protocol/schedule reproduction and privacy checks."
+      },
+      "limitations": [
+        "Only one GitHub-hosted x86-64 runner context was measured; no independently administered physical-host replication.",
+        "No full four-size ARM64 performance sweep; ARM64 was used only for the small native smoke workflow.",
+        "The visible cgroup-v2 mount reported a four-CPU upper bound, but outer ancestors may be hidden.",
+        "Eight OpenMP workers were created against a visible four-CPU bound; oversubscription is a likely confounder.",
+        "The input-throughput metric is not hardware DRAM bandwidth, and working-set/L3 ratios do not prove cache residency.",
+        "Process peak RSS is process-wide and not an isolated per-method memory measurement.",
+        "The cancellation fixture is synthetic; no external validity for a production scientific workload is established.",
+        "The report remains preliminary pending independent review and physical-host replication."
+      ]
     }
   ]
 }

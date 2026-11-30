@@ -92,6 +92,7 @@ jobs:
           test -f data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.manifest.schema.json
           test -f scripts/reproduce_noema005_run121_counterbalanced_sweep.py
           test -f tests/test_noema005_run121_frozen_counterbalanced_sweep.py
+          test -f research/preprints/NOEMA-2026-087-noema005-worker-cpu-clock-and-cgroup-capacity-2026-11-30.md
           test -f data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.json
           test -f data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.schema.json
           test -f data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_benchmark.c
