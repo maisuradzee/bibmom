@@ -130,3 +130,18 @@ Add a deterministic Python/C differential harness over binary64 bit patterns, su
 ## Publication decision
 
 Preliminary only. The hosted runs and raw samples are reproducible and both MPFR/oracle suites passed, but physical-host replication, representative workloads, per-method memory measurements and independent peer review remain outstanding.
+
+
+## Run108 — deterministic C/Python accumulation differential result
+
+**REPRODUCED RESULT:** a new C harness includes the pinned native accumulator implementation and compares its signed 2,560-bit accumulator state with a Python exact-rational reference built from Fraction. The same deterministic suite ran on GitHub-hosted Linux x86-64 and ARM64 in native workflow run [46333862252](https://github.com/maisuradzee/bibmom/actions/runs/46333862252); both jobs passed.
+
+- 74 deterministic input vectors: 10 explicit fixtures (cancellation, minimum subnormal, signed zero, ties-to-even, finite cancellation and overflow) plus 64 seeded random finite-binary64 vectors.
+- Four partition counts per vector: 1, 2, 4 and 8 shards, giving 296 vector/partition configurations per architecture.
+- Each configuration compared the serial accumulator and forward, reverse and balanced shard-merge states against the exact Fraction sum in 2^-1074 integer units, then compared all four rounded binary64 bit patterns.
+- Non-finite input rejection was checked separately.
+- The existing MPFR 4.2.1 full-width converter oracle also passed on both hosted architectures in the same workflow.
+
+The new harness tests deterministic partition/merge-tree correctness in a serial test process; it does not itself create OpenMP threads. Actual OpenMP team-size/timing measurements remain in the Run106 native benchmark. Both workflow jobs are GitHub-hosted runners from the same provider, not independent physical machines.
+
+**Exact tested head:** f8cc00a94bdd67f7b36a718ae8cd820a34068a2f.
