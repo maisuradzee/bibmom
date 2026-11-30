@@ -184,3 +184,11 @@ A portal record, a procedure-status row, a publication timestamp and the underly
 - Keep procedure events separate. A same-date related-document entry is not proof of causation unless the document text or an authoritative decision establishes the link.
 - Missing public evidence does not prove non-submission, legal breach, server outage or non-compliance. Record the exact missing item and keep the claim unverified.
 - For accessibility studies, keep area-time presence context separate from message channel and format. Do not encode or infer a person's mobility, disability or migration status from a presence-context category.
+
+## 12. Dynamic GitHub read-back snapshots
+
+- Every PR or branch-divergence snapshot must pin the exact Main SHA, PR head SHA, PR base SHA, compare result, retrieval date, commit/file/review counts, and the observed mergeability value.
+- Treat `mergeable=null` as **not computed**, not as false or true. Do not infer mergeability from a successful compare request.
+- A compare count is valid only for the exact Main/head pair recorded. Once Main advances, the previous ahead/behind numbers become historical; do not present them as current.
+- Record branch protection and repository rulesets separately from PR mergeability. A branch marked `protected=false` and an empty rulesets list must not be described as protected.
+- These snapshots are metadata evidence only. They do not validate backup integrity, signatures, restore safety, anti-rollback behavior, or private-data custody.
