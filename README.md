@@ -1,3 +1,7 @@
+## Run135 — 2026-12-01
+
+NOEMA: added a server-side OpenAI Responses API client and authenticated `POST /api/v1/chat` route on `noema/file-evidence-intake-v1`. Default model is `gpt-6.2-sol`; the OpenAI key is read only from the API service environment and requests set `store=false`. Added payload/history limits, basic per-client in-memory rate limiting, and tests for the provider client and HTTP route. The site first screen now places section search above a real API-backed NOEMA chat; chat configuration reuses the existing HTTPS API URL and owner bearer-token fields in the file-intake section. No live deployment or production service restart is claimed. Owner bearer token remains single-owner only; public multi-user chat, retrieval over private files, and live web-search tools are not part of this change. CI must validate the exact PR head before merge.
+
 ## Run130 — 2026-11-30
 
 Research-integrated Main before this status-sync PR: 6fdd35f78dfc14ea040d916d9b47e5ab204679f8.  
