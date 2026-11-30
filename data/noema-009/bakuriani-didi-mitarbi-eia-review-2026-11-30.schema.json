@@ -133,7 +133,7 @@
           "format": "uri"
         },
         "portal_record_retrieval": {
-          "const": "not_retrieved_by_this_run"
+          "const": "retrieved_metadata_only"
         }
       }
     },

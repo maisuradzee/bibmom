@@ -33,12 +33,14 @@ class Run111StatusSyncTests(unittest.TestCase):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         self.assertEqual(portfolio["streams"][0]["id"], "NOEMA-2026-006")
-        self.assertIn("JMP", portfolio["streams"][-1]["next_step"])
+        noema009 = next(s for s in portfolio["streams"] if s["id"] == "NOEMA-2026-009")
+        self.assertIn("JMP", noema009["next_step"])
+        self.assertIn("GLAAS", noema009["next_step"])
         eia = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-065")
         numeric = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-078")
         self.assertEqual(eia["status"], "preliminary")
         self.assertEqual(numeric["status"], "preliminary")
-        self.assertEqual(eia["version"], "1.1")
+        self.assertEqual(eia["version"], "1.2")
         self.assertEqual(numeric["version"], "1.1")
 
 

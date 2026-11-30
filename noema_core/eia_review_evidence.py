@@ -56,7 +56,7 @@ def validate_eia_review_record(record: dict[str, Any]) -> dict[str, Any]:
         raise EIAEvidenceError("the source label for the listed date must be preserved")
     if notice["notice_publication_date"] is not None:
         raise EIAEvidenceError("a procedure start date must not be silently promoted to a publication date")
-    if notice["portal_record_retrieval"] != "not_retrieved_by_this_run":
+    if notice["portal_record_retrieval"] not in {"not_retrieved_by_this_run", "retrieved_metadata_only"}:
         raise EIAEvidenceError("portal retrieval status must reflect this run's evidence boundary")
 
     legal = _closed(record["legal_timing"], {"source_url", "consolidated_version_date", "article_3_day_definition", "article_12_4_public_comment_window_working_days", "article_12_5_hearing_window_working_days_min", "article_12_5_hearing_window_working_days_max", "article_12_5_minimum_hearing_notice_working_days", "article_12_6_notice_requirements", "article_10_3_review_requirements", "article_13_decision_requirements"}, "legal_timing")
