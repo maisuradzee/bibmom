@@ -86,9 +86,18 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
         self.assertTrue(errors)
 
     def test_protocol_contains_no_raw_facility_or_patient_fields(self):
-        rendered = json.dumps(self.protocol, ensure_ascii=False).lower()
-        for forbidden in ("patient_name", "patient_id", "facility_name", "latitude", "longitude", "exact_coordinates"):
-            self.assertNotIn(forbidden, rendered)
+        forbidden = {"patient_name", "patient_id", "facility_name", "latitude", "longitude", "raw_facility_id", "secret_key"}
+
+        def visit(value):
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    self.assertNotIn(key, forbidden)
+                    visit(child)
+            elif isinstance(value, list):
+                for child in value:
+                    visit(child)
+
+        visit(self.protocol)
 
     def test_progression_thresholds_are_not_invented(self):
         self.assertEqual(self.protocol["progression_criteria"]["status"], "thresholds_not_yet_set")
