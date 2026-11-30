@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "INFRA-001-RUN122-POST-MERGE-2026-11-30",
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main": {
+    "sha": "428284e2eaa08ce5c0a07e236822927d7876eb2a",
+    "comparison_base_sha": "428284e2eaa08ce5c0a07e236822927d7876eb2a"
+  },
+  "protection_readback": {
+    "state": "unknown",
+    "owner_authorized_readback_available": false,
+    "repository_metadata_exposes_protection": false,
+    "rulesets_readback_available": false,
+    "reason": "The connected repository metadata response does not expose current branch-protection or ruleset configuration; no owner-authorized detailed read-back was available in this run."
+  },
+  "pull_requests": [
+    {
+      "number": 429,
+      "title": "INFRA-001: port signed backup restore to current Main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+      "pr_reported_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+      "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+      "comparison_base_sha": "428284e2eaa08ce5c0a07e236822927d7876eb2a",
+      "ahead_by": 14,
+      "behind_by": 1258,
+      "compare_status": "diverged",
+      "mergeable": false,
+      "changed_files": 8,
+      "submitted_reviews": 0,
+      "merge_decision": "keep_open_unmerged_do_not_auto_rebase"
+    },
+    {
+      "number": 358,
+      "title": "INFRA-001: compose signed manifest verification with safe restore",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "a06f0088190c903878cb890f2db835ad480d86eb",
+      "pr_reported_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+      "merge_base_sha": "4c220f4208aa43a8075523476a9bc9d185cd2b51",
+      "comparison_base_sha": "428284e2eaa08ce5c0a07e236822927d7876eb2a",
+      "ahead_by": 6,
+      "behind_by": 1479,
+      "compare_status": "diverged",
+      "mergeable": true,
+      "changed_files": 4,
+      "submitted_reviews": 0,
+      "merge_decision": "keep_draft_open_unmerged_no_auto_rebase"
+    }
+  ],
+  "evidence_boundary": [
+    "Both compare responses use current Main 428284e2eaa08ce5c0a07e236822927d7876eb2a as comparison_base_sha and preserve the separate merge-base SHA.",
+    "PR #429 is diverged, mergeable=false and has zero submitted review objects; it remains open and unmerged.",
+    "PR #358 is diverged and Draft with zero submitted review objects; GitHub currently reports mergeable=true, which is not proof of a current branch, clean required CI, independent review, restore readiness or permission to merge.",
+    "Current branch-protection and repository-ruleset details are unknown because the connected metadata endpoint does not expose them; unknown is not represented as protected=false or rulesets=0.",
+    "No rebase, force-push, merge, protection mutation, private backup access, signing-key access, restore or production-database access was performed.",
+    "Only public repository metadata and aggregate comparison counts are stored; no credentials, private backup contents or personal data are included."
+  ]
+}
