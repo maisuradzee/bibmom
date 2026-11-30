@@ -1,63 +1,83 @@
 # NOEMA-2026-005 — Run112 hosted memory-backed OpenMP result and cache-context audit
 
-- **Date:** 2026-11-30
-- **Status:** Preliminary; one exact-head GitHub-hosted x86-64 run, not independent physical-host replication
-- **Experiment:** NOEMA-2026-005-MEMORY-001
-- **Workflow run:** https://github.com/maisuradzee/bibmom/actions/runs/46352233519
-- **Artifact ID:** 15347260659
-- **Artifact SHA-256:** `0badf3570fa2afdd70f94e6f861f76c7d768b364bc99731da0b99fd5d9e97c0a`
-- **Canonical JSON export SHA-256:** `6828f25f63169401f6abc4a02162432c672c85f722792e55661495d4ada799f1`
-- **Tested PR head:** `c726aadf0364a0172fca455a632c3886b411d3f4`
-- **C source SHA-256:** `dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac`
+- **ID:** NOEMA-2026-005
+- **თარიღი:** 2026-11-30
+- **სტატუსი:** preliminary — exact-head hosted result; not independently peer reviewed
+- **სფერო:** numerical analysis · floating-point summation · OpenMP · reproducibility
+- **ავტორი/მომზადების სისტემა:** NOEMA research workflow
 
-## Research question
+## საკვლევი კითხვა
 
-What does a fresh hosted x86-64 execution show when the six serial/OpenMP naive, long-double and Neumaier methods scan one reused 96 MiB binary64 array, and does the runner's reported cache metadata permit a DRAM-bandwidth interpretation?
+რას აჩვენებს ახალი GitHub-hosted x86-64 შესრულება, როდესაც serial/OpenMP naive, long-double და Neumaier ალგორითმები ერთსა და იმავე 96 MiB binary64 მასივს ამუშავებენ, და იძლევა თუ არა runner-ის cache metadata DRAM bandwidth-ის ინტერპრეტაციის უფლებას?
 
-## Method
+## მოკლე შეჯამება
 
-- 12,582,912 IEEE-754 binary64 values; 4,194,304 repetitions of `[2^53, 1, -2^53]`; exact mathematical sum 4,194,304.
-- One 64-byte-aligned 96 MiB input array allocated once and reused.
-- Serial and OpenMP naive, long-double and Neumaier-state reductions.
-- Requested workers: 1, 2, 4 and 8; one warm-up and five measured runs per case; 15 cases.
+Run112-ის exact-head workflow-მა 15 შემთხვევა შეასრულა: თითოეულზე ერთი warm-up და ხუთი გაზომილი გამეორება. Naive მეთოდმა ზუსტი შედეგი მიიღო 0/5-ჯერ; long double-მა და Neumaier-მა — 5/5-ჯერ თითოეულ შესაბამის შემთხვევაში. OpenMP-ის ფაქტობრივი thread-ების რაოდენობა მოთხოვნილ 1/2/4/8 რაოდენობას დაემთხვა.
+
+მნიშვნელოვანი შეზღუდვა: runner-მა 491520K (480 MiB) L3 cache დაარეპორტა, ხოლო input array 96 MiB-ია (0.2× L3). ამიტომ cache-resident შესრულება შესაძლებელია, მაგრამ არა დადასტურებული. მეხსიერების კონტროლერის counter არ შეგროვებულა; throughput არ არის DRAM bandwidth.
+
+## მტკიცებულების სტატუსი
+
+- **FACT:** [2^53, 1, -2^53] triplet-ის ზუსტი ჯამი არის 1; 4,194,304 triplet-ის ჯამი — 4,194,304.
+- **REPRODUCED RESULT:** exact-head hosted workflow-მა 15 შემთხვევა შეასრულა და report validator-მა ყველა შემთხვევა გადაამოწმა.
+- **INFERENCE:** 96 MiB input-ის runner-reported 480 MiB L3-ზე მცირე ზომა cache-resident შესრულებას შესაძლებელს ხდის; ეს არ ამტკიცებს, რომ ყველა წვდომა L3-დან შესრულდა.
+- **HYPOTHESIS:** working-set-ის ზომის კონტროლირებადი sweep და per-method process isolation აჩვენებს განსხვავებულ cache/DRAM რეჟიმებს.
+- **UNTESTED IDEA:** დამოუკიდებელ ფიზიკურ x86-64 და ARM64 მოწყობილობებზე memory-controller counter-ებით გამეორება.
+
+## მეთოდი ან ექსპერიმენტის გეგმა
+
+- 12,582,912 IEEE-754 binary64 მნიშვნელობა; 4,194,304 გამეორება [2^53, 1, -2^53] მიმდევრობის.
+- ერთი 64-byte-aligned 96 MiB მასივი, რომელიც ერთხელ გამოიყოფა და ყველა მეთოდისთვის ხელახლა გამოიყენება.
+- Serial/OpenMP naive, long-double და Neumaier-state reduction.
+- მოთხოვნილი worker-ები: 1, 2, 4, 8; ერთი warm-up და ხუთი გაზომილი გამეორება თითოეულ შემთხვევაზე.
 - GCC 15.2.0, CPython 3.14.10, OpenMP API 201511.
-- Exact-head raw JSON report is stored at `data/noema-005/run112-memory-report-2026-11-30.json`; its SHA-256 is frozen above.
-- A deterministic postprocessor parses cache size and CPU-set metadata and reproduces the derived context. It does not change or reinterpret the raw report.
+- Canonical JSON export: `data/noema-005/run112-memory-report-2026-11-30.json`.
+- Derived cache context: `data/noema-005/run112-memory-cache-context-2026-11-30.json`.
+- Reproduction: `python scripts/reproduce_noema005_memory_cache_context.py --report data/noema-005/run112-memory-report-2026-11-30.json --output /tmp/noema005-cache.json`.
 
-## Results
+## შედეგები
 
-All 15 cases observed the requested OpenMP team size. Naive summation matched the exact reference in 0/5 runs per case; long double and Neumaier matched in 5/5 runs per case.
-
-| OpenMP Neumaier workers | Correct | Median wall time | Speedup vs serial Neumaier | Effective input throughput |
+| OpenMP Neumaier worker-ები | ზუსტი შედეგი | Median wall time | Speedup serial Neumaier-თან | Effective input throughput |
 |---:|---:|---:|---:|---:|
 | 1 | 5/5 | 21.465 ms | 1.652× | 4.690 GB/s |
 | 2 | 5/5 | 12.043 ms | 2.944× | 8.359 GB/s |
 | 4 | 5/5 | 5.842 ms | 6.068× | 17.230 GB/s |
 | 8 | 5/5 | 7.549 ms | 4.696× | 13.335 GB/s |
 
-The 8-worker case is oversubscribed: the effective cpuset is `0-3` (four CPUs), while eight OpenMP threads were created. It is not an eight-core scaling result.
+რვა worker oversubscribed იყო: effective cpuset არის `0-3` (ოთხი CPU), მაგრამ OpenMP-მა რვა thread შექმნა. ეს არ არის რვა-core scaling.
 
-## Critical cache-context finding
+Effective input throughput მოიცავს ალგორითმისა და runtime-ის overhead-ს. ის არ არის DRAM counter. Whole-process peak RSS არ არის თითოეული მეთოდის მეხსიერების ცალკე გაზომვა.
 
-The runner reports `l3_cache_size=491520K`, equal to 503,316,480 bytes (480 MiB). The 96 MiB input is 0.2× the reported L3 size. Cache-resident execution is therefore possible, particularly after the warm-up and repeated scans. This is not proof that every access was served from L3, but it is sufficient to prohibit a DRAM-bandwidth claim without hardware memory-controller counters.
+## წყაროები
 
-The reported 4-worker effective input throughput of 17.230 GB/s and 8-worker 13.335 GB/s are software-derived bytes/time values that include algorithm and OpenMP overhead. They are not DRAM bandwidth. Whole-process peak RSS is not per-method memory.
+1. NOEMA-005 exact-head hosted workflow: https://github.com/maisuradzee/bibmom/actions/runs/46352233519
+2. Higham, N. J. (1993). The Accuracy of Floating Point Summation. https://doi.org/10.1137/0914050
+3. Demmel, J. & Hida, Y. (2003). Accurate and Efficient Floating Point Summation. https://doi.org/10.1137/S1064827502407627
+4. Collange, C. et al. (2015). Numerical reproducibility for the parallel reduction on multi- and many-core architectures. https://doi.org/10.1016/j.parco.2015.09.001
 
-## Evidence classification
+## შეზღუდვები
 
-- **FACT:** the exact sum of each triplet is 1; the fixture's exact sum is 4,194,304.
-- **REPRODUCED_RESULT:** the exact-head hosted workflow produced 15 validated cases; naive was 0/5 and long double/Neumaier 5/5 per case; actual OpenMP thread counts matched requested counts.
-- **INFERENCE:** the 96 MiB working set being smaller than the runner-reported 480 MiB L3 makes cache-resident execution plausible; no DRAM conclusion follows.
-- **HYPOTHESIS:** a larger, carefully controlled array plus per-method process isolation and memory-controller counters may reveal a distinct memory-bound regime.
-- **UNTESTED_IDEA:** compare a geometric working-set sweep (below L2, near LLC, above LLC, and well above LLC) on independently administered physical hosts.
+- ერთი GitHub-hosted x86-64 runner; დამოუკიდებელი ფიზიკური host replication არ ჩატარებულა.
+- ერთი სინთეზური adversarial cancellation fixture; წარმომადგენლობითი სამეცნიერო workload არ არის.
+- ხუთი გამეორება exploratory შედეგია და confidence interval-ს არ წარმოადგენს.
+- Memory-controller counter არ არსებობს.
+- L3-ის მოცულობა runner-ის მიერ მოწოდებული metadata-ა და არა დამოუკიდებელი cache-capacity ტესტი.
+- რვა thread ოთხ-CPU cpuset-ზე oversubscribed იყო.
+- Long-double სიზუსტე ABI-ზეა დამოკიდებული.
 
-## Limitations and next steps
+## შემდეგი ნაბიჯები
 
-- One GitHub-hosted x86-64 runner only; not independent physical hardware.
-- One synthetic adversarial cancellation pattern; no representative scientific workload.
-- Five repetitions are exploratory and not a confidence interval.
-- No memory-controller counters; no per-method RSS isolation.
-- The 8-worker case is oversubscribed.
-- The reported L3 size is environment metadata, not an independently measured cache-capacity test.
+1. დაამატე per-method process isolation და working-set sweep: L2-ზე მცირე, LLC-სთან ახლოს, LLC-ზე მეტი და მნიშვნელოვნად მეტი.
+2. თითოეულ მეთოდზე ცალკე გაზომე RSS და runtime.
+3. შეასრულე preregistered benchmark მინიმუმ ორ დამოუკიდებელ ფიზიკურ x86-64 და ორ ARM64 მოწყობილობაზე.
+4. DRAM bandwidth-ის მტკიცება დაუშვი მხოლოდ memory-controller counter-ების ან სხვა პირდაპირი აპარატურული მტკიცებულების არსებობისას.
 
-Next: retain this result as hosted/cache-context evidence; build per-method process isolation and a working-set sweep; then run the preregistered physical-host protocol on at least two independently administered x86-64 and two ARM64 machines.
+## შემოწმების სტატუსი
+
+- Dedicated hosted benchmark workflow: PASS — run 46352233519.
+- Canonical JSON export SHA-256: `7ea6d5c4e05b022e8c22b60a2213890e3bdc219e6badfb4a077c27cc377ad322`.
+- Artifact ZIP SHA-256: `0badf3570fa2afdd70f94e6f861f76c7d768b364bc99731da0b99fd5d9e97c0a`.
+- Tested PR head: `c726aadf0364a0172fca455a632c3886b411d3f4`.
+- Source SHA-256: `dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac`.
+- Physical-host replication: NOT PERFORMED.
+- Independent peer review: NOT PERFORMED.
