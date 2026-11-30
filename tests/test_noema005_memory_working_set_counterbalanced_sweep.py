@@ -19,7 +19,7 @@ class CounterbalancedWorkingSetSweepTests(unittest.TestCase):
 
     def report(self):
         rounds = [
-            {"round": item["round"], "offset": item["offset"], "order": item["order"]}
+            {"round": item["round"], "offset": item["offset"], "order": list(item["order"])}
             for item in self.schedule["rounds"]
         ]
         return {
@@ -28,9 +28,9 @@ class CounterbalancedWorkingSetSweepTests(unittest.TestCase):
             "measurement_order": {
                 "mode": "counterbalanced",
                 "warmup_order": "reverse_base_order",
-                "warmup_case_ids": list(reversed(self.schedule["base_order"])),
-                "base_order": self.schedule["base_order"],
-                "round_offsets": self.schedule["round_offsets"],
+                "warmup_case_ids": list(reversed(list(self.schedule["base_order"]))),
+                "base_order": list(self.schedule["base_order"]),
+                "round_offsets": list(self.schedule["round_offsets"]),
                 "rounds": rounds,
                 "schedule_sha256": self.schedule_sha256,
             },
