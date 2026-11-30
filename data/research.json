@@ -6714,10 +6714,10 @@
       "title": "WiseGeorgia public water-quality data access, coverage and reuse-boundary audit",
       "date": "2026-11-30",
       "category": "AquaSignal / water-data provenance",
-      "summary": "Official WiseGeorgia pages expose historical aggregate water-quality metadata, but visible rights restrictions, stale indicator periods, unresolved station denominators and nitrate-basis differences prevent safe operational reuse. No raw rows or workbook bytes were copied.",
+      "summary": "Official WiseGeorgia pages expose historical aggregate water-quality metadata under an ALL RIGHTS RESERVED notice. C10/C11 document a fixed-station aggregate filter after gap filling, which plausibly explains the 32-site table versus 48-point network description; the station mapping remains unverified. Nitrate basis and reuse permission remain unresolved. No raw rows or workbook bytes were copied.",
       "file": "research/preprints/NOEMA-2026-084-wisgeorgia-quality-data-access-and-freshness-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "WiseGeorgia — Water Quality Data",
@@ -6740,7 +6740,7 @@
           "url": "https://wis.mepa.gov.ge/Wis/C10?Id=2121",
           "type": "primary_indicator_page",
           "publication_date": "2020-06",
-          "publication_note": "Page-level update metadata is historical and does not prove network-wide cessation.",
+          "publication_note": "Page-level update metadata is historical and does not prove network-wide cessation. Indicator methodology describes a fixed station set after gap filling; see the full page methodology.",
           "accessed_at": "2026-11-30"
         },
         {
@@ -6752,7 +6752,7 @@
           "url": "https://wis.mepa.gov.ge/Wis/C11?Id=2122",
           "type": "primary_indicator_page",
           "publication_date": "2020-06",
-          "publication_note": "Groundwater nitrate basis remains unresolved.",
+          "publication_note": "Groundwater nitrate basis remains unresolved. Indicator methodology describes a fixed station set after gap filling; see the full page methodology.",
           "accessed_at": "2026-11-30"
         },
         {
@@ -6793,13 +6793,13 @@
         }
       ],
       "methodology": {
-        "approach": "Metadata-only review of official WiseGeorgia quality, C10, C11, C2 and quantity pages; record visible columns, periods, site denominators, unit strings, update metadata and rights notices. Preserve unresolved differences; exclude raw observations and coordinates.",
-        "reproduction": "scripts/reproduce_aquasignal_wisgeorgia_quality_catalogue.py validates the closed snapshot and mutation boundaries.",
-        "evidence_status": "FACT + REPRODUCED_RESULT for page metadata; no raw dataset reproduction."
+        "approach": "Metadata-only review of official WiseGeorgia quality, C10, C11, C2 and quantity pages. In addition to visible columns, periods, site denominators, units and rights notices, preserve the C10/C11 aggregation rule: fixed station set after gap filling, linear interpolation/extrapolation for gaps up to three years, and exclusion of series with more than three consecutive missing years.",
+        "reproduction": "scripts/reproduce_aquasignal_wisgeorgia_quality_catalogue.py validates the closed snapshot, official gap-fill metadata and reuse/unit boundaries.",
+        "evidence_status": "FACT + REPRODUCED_RESULT for page metadata and documented methodology; station-level dataset not reproduced."
       },
       "limitations": [
         "WIS quality page carries ALL RIGHTS RESERVED; reuse permission is not verified.",
-        "C10/C11 narrative 48-point denominator and visible 32-site table denominator remain unreconciled.",
+        "C10/C11 provide a plausible fixed-station/gap-fill explanation for 32 versus 48 sites, but no versioned station crosswalk confirms the exact mapping.",
         "Groundwater nitrate units/basis remain unresolved across mg NO3/L, mg NO3-N/L and mg{N}/L.",
         "Visible indicator data end in 2018 for surface water and 2017 for groundwater; not a 2026 operational baseline.",
         "No raw station-level export, downloadable spreadsheet bytes, precise coordinates, compliance result or health outcome was obtained."

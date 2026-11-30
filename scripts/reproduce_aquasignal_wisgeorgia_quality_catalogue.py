@@ -23,8 +23,10 @@ def validate_snapshot(snapshot: dict, schema: dict) -> None:
         raise ValueError("raw station rows, coordinates, personal data or restricted bytes must not be published")
     if snapshot["indicator_crosswalk"]["C11"]["groundwater_nitrate_basis_status"] != "unresolved_conflict":
         raise ValueError("C11 groundwater nitrate basis cannot be silently resolved")
-    if snapshot["indicator_crosswalk"]["C10"]["scope_reconciliation_status"] != "unresolved":
+    if snapshot["indicator_crosswalk"]["C10"]["scope_reconciliation_status"] != "plausibly_explained_not_verified":
         raise ValueError("C10 site denominator difference requires source reconciliation")
+    if not snapshot["indicator_methodology"]["C10"]["aggregate_series_filter"] or not snapshot["indicator_methodology"]["C11"]["gap_fill_method"]:
+        raise ValueError("official C10/C11 gap-fill methodology must be preserved")
     if snapshot["freshness_assessment"]["current_operational_baseline_for_2026"]:
         raise ValueError("historical 2018/2020 indicator pages cannot be labelled a current 2026 baseline")
     if snapshot["legal_context"]["2027_plan_submission_status"] != "unverified_as_of_2026-11-30":

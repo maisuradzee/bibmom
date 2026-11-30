@@ -10,7 +10,15 @@
     "access_status": "html_table_visible",
     "reuse_notice": "ALL RIGHTS RESERVED",
     "reuse_permission_status": "not_verified",
-    "visible_columns": ["year", "water_category", "determinand_name", "determinand_code", "determinand_unit", "number_of_sites", "mean"],
+    "visible_columns": [
+      "year",
+      "water_category",
+      "determinand_name",
+      "determinand_code",
+      "determinand_unit",
+      "number_of_sites",
+      "mean"
+    ],
     "raw_observations_copied": false,
     "exact_site_coordinates_copied": false,
     "downloaded_spreadsheet_copied": false
@@ -20,7 +28,12 @@
       "period_start_year": 2004,
       "period_end_year": 2018,
       "site_count_shown": 32,
-      "parameters": ["Phosphate", "Nitrate", "Ammonium", "BOD5"],
+      "parameters": [
+        "Phosphate",
+        "Nitrate",
+        "Ammonium",
+        "BOD5"
+      ],
       "aggregation": "annual mean by year, water category and determinand; table exposes number of sites and mean"
     },
     "groundwater_nitrate_table": {
@@ -42,7 +55,7 @@
       "page_rivers": 17,
       "page_monitoring_points": 48,
       "sampling_note": "mainly monthly",
-      "scope_reconciliation_status": "unresolved"
+      "scope_reconciliation_status": "plausibly_explained_not_verified"
     },
     "C11": {
       "url": "https://wis.mepa.gov.ge/Wis/C11?Id=2122",
@@ -71,8 +84,8 @@
     {
       "id": "C10_C11_SITE_DENOMINATOR",
       "observation": "The C10/C11 indicator narratives describe 17 rivers and 48 monitoring points, while the public quality table displays 32 river sites for its annual rows.",
-      "status": "unresolved_scope_difference",
-      "safe_interpretation": "Do not assume the two counts refer to the same station universe, filtering rule or period; request the versioned station crosswalk and denominator definition."
+      "status": "plausibly_explained_not_verified",
+      "safe_interpretation": "C10/C11 methodology states that aggregate series use a fixed set of monitoring points after gap filling, while monitoring-point counts increased over time. The 32-site table may therefore be a complete-series subset of the 48-point narrative, but the public pages do not provide the station crosswalk needed to verify that mapping."
     },
     {
       "id": "C11_GROUNDWATER_NITRATE_BASIS",
@@ -104,12 +117,33 @@
     "The portal displays ALL RIGHTS RESERVED; no open reuse licence or written permission was verified.",
     "No raw table rows, downloadable spreadsheet bytes, personal data or exact site coordinates are committed.",
     "The reader-visible quantity-data page was empty in this access attempt; this is not proof that the underlying data do not exist.",
-    "The WIS pages do not establish submission, approval, public release or implementation of the 2027 monitoring plan."
+    "The WIS pages do not establish submission, approval, public release or implementation of the 2027 monitoring plan.",
+    "The 32-site versus 48-point difference has a plausible methodological explanation in the indicator's complete-series/gap-fill filter, but the exact station mapping remains unverified without a versioned station crosswalk."
   ],
   "privacy": {
     "raw_station_rows_included": false,
     "precise_site_coordinates_included": false,
     "personal_data_included": false,
     "restricted_attachment_bytes_included": false
+  },
+  "indicator_methodology": {
+    "C10": {
+      "annual_station_series": "Each monitoring-point time series is calculated as the mean of samples collected during each year; national and basin aggregates are means of the station-level annual series.",
+      "aggregate_series_filter": "The indicator page states that only series with gap filling are included in aggregate time series so the same monitoring points are used across the compared years.",
+      "gap_fill_method": "Linear interpolation for gaps up to three years; endpoint extrapolation from the first or last value for intervals up to three years; series with more than three consecutive missing years are excluded.",
+      "monitoring_point_count_increased_over_time": true
+    },
+    "C11": {
+      "annual_station_series": "Annual station series are calculated from samples collected during each year; river aggregates are built from station-level annual series. Palias­tomi Lake aggregates combine two monitoring-point series.",
+      "aggregate_series_filter": "The indicator page states that aggregate river series include only data series with gap filling so the same monitoring points are used across the time series.",
+      "gap_fill_method": "Linear interpolation for gaps up to three years; endpoint extrapolation from the first or last value for intervals up to three years; series with more than three consecutive missing years are excluded.",
+      "river_points_described": 48,
+      "lake_points_described": 2,
+      "groundwater_points_current": 45,
+      "groundwater_points_used_in_indicator_analysis": 34,
+      "groundwater_sampling_per_year": 2,
+      "groundwater_analysis_period": "2016-2017",
+      "groundwater_monitoring_resumed_year": 2013
+    }
   }
 }
