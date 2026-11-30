@@ -16,6 +16,12 @@ on:
       - "data/noema-005/memory-working-set-sweep-protocol-2026-11-30.json"
       - "data/noema-005/memory-working-set-sweep-protocol-2026-11-30.schema.json"
       - "data/noema-005/memory-working-set-sweep-result.schema.json"
+      - "scripts/run_noema005_memory_working_set_counterbalanced_sweep.py"
+      - "scripts/validate_noema005_memory_working_set_counterbalanced_sweep.py"
+      - "tests/test_noema005_memory_working_set_counterbalanced_sweep.py"
+      - "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json"
+      - "data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json"
+      - "data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -70,6 +76,38 @@ jobs:
         with:
           name: noema005-memory-working-set-sweep
           path: ${{ runner.temp }}/noema005-working-set-sweep.json
+          if-no-files-found: error
+          retention-days: 30
+
+
+  counterbalanced-working-set-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install pinned JSON Schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.25.1
+      - name: Run four-size counterbalanced native working-set sweep
+        env:
+          NOEMA_TESTED_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python scripts/run_noema005_memory_working_set_counterbalanced_sweep.py \\
+            --tested-head-sha "$NOEMA_TESTED_HEAD_SHA" \\
+            --output "$RUNNER_TEMP/noema005-counterbalanced-working-set-sweep.json"
+      - name: Validate exact-head counterbalanced sweep and embedded reports
+        run: |
+          python scripts/validate_noema005_memory_working_set_counterbalanced_sweep.py \\
+            --protocol data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.json \\
+            --protocol-schema data/noema-005/memory-working-set-counterbalanced-sweep-protocol-2026-11-30.schema.json \\
+            --result-schema data/noema-005/memory-working-set-counterbalanced-sweep-result.schema.json \\
+            --report "$RUNNER_TEMP/noema005-counterbalanced-working-set-sweep.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noema005-counterbalanced-working-set-sweep
+          path: ${{ runner.temp }}/noema005-counterbalanced-working-set-sweep.json
           if-no-files-found: error
           retention-days: 30
 
