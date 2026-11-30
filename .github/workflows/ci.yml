@@ -187,6 +187,9 @@ jobs:
           test -f tests/test_noema005_native_range_bound.py
           test -f tests/noema005_c_python_differential_harness.c
           test -f tests/test_noema005_c_python_differential.py
+          test -f data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.json
+          test -f data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.schema.json
+          test -f tests/test_noema005_mantissa_tie_adversarial.py
           test -f data/noema-005/run106-native-summary-2026-11-30.json
           test -f data/noema-005/run106-native-summary-2026-11-30.schema.json
           test -f data/noema-005/run106-native-linux-x86_64.json.gz
