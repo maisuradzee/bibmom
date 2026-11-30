@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INFRA-001 Run117 post-status-sync PR429 read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","snapshot_date","repository","main_sha","pull_request","compare","branch_protection","decision","evidence_boundary","next_actions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "snapshot_date": {"const": "2026-11-30"},
+    "repository": {"const": "maisuradzee/bibmom"},
+    "main_sha": {"const": "bca080ae8b620bfee83537b09bfa2dd3a722bb0e"},
+    "pull_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number","url","state","merged","mergeable","head_sha","merge_base_sha","commits","changed_files","submitted_reviews"],
+      "properties": {
+        "number": {"const": 429},
+        "url": {"const": "https://github.com/maisuradzee/bibmom/pull/429"},
+        "state": {"const": "open"},
+        "merged": {"const": false},
+        "mergeable": {"const": false},
+        "head_sha": {"const": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039"},
+        "merge_base_sha": {"const": "50aac5e905fcf09b13c433acd82824d56c5d9231"},
+        "commits": {"const": 14},
+        "changed_files": {"const": 8},
+        "submitted_reviews": {"const": 0}
+      }
+    },
+    "compare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_sha","head_sha","ahead_by","behind_by","status","merge_base_sha"],
+      "properties": {
+        "base_sha": {"const": "bca080ae8b620bfee83537b09bfa2dd3a722bb0e"},
+        "head_sha": {"const": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039"},
+        "ahead_by": {"const": 14},
+        "behind_by": {"const": 1055},
+        "status": {"const": "diverged"},
+        "merge_base_sha": {"const": "50aac5e905fcf09b13c433acd82824d56c5d9231"}
+      }
+    },
+    "branch_protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readback_status","main_protected","repository_rulesets","last_known_snapshot"],
+      "properties": {
+        "readback_status": {"const": "unavailable_to_connected_integration"},
+        "main_protected": {"type": "null"},
+        "repository_rulesets": {"type": "null"},
+        "last_known_snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["snapshot_date","main_sha","main_protected","repository_rulesets","source_run","is_current"],
+          "properties": {
+            "snapshot_date": {"const": "2026-11-30"},
+            "main_sha": {"const": "035a0b16be2631e5bd32f9a01dc673ccf7fbb496"},
+            "main_protected": {"const": false},
+            "repository_rulesets": {"const": 0},
+            "source_run": {"const": "Run115"},
+            "is_current": {"const": false}
+          }
+        }
+      }
+    },
+    "decision": {"const": "do_not_merge_or_rebase"},
+    "evidence_boundary": {"type": "string","minLength": 100},
+    "next_actions": {"type": "array","minItems": 4,"items": {"type": "string","minLength": 20}}
+  }
+}
