@@ -103,13 +103,17 @@ The executed method is described in the Method section above. It used two binari
 
 ## შემოწმების სტატუსი
 
-- Local frozen-result reproduction: passed.
+- Frozen-result reproduction: passed on exact PR head f45ce95f7ac64c725e473858198aa3fcdae72a2a.
 - Closed JSON Schema validation: passed.
-- Five focused unit tests: passed.
-- Full repository Quality CI: first run failed because this draft lacked the repository's required Georgian metadata and section headings; corrected in this commit, pending rerun.
+- Full repository Quality CI: passed, 1,948 tests and one optional skip.
+- Native x86-64 and ARM64 workflows: passed.
+- AquaSignal WRP 2025 cross-format reproduction: passed.
+- Public-site build and publication-boundary checks: passed.
+- Main Quality CI after merge: passed, 1,948 tests and one optional skip.
+- GitHub Pages deployment: passed for Main SHA 26819396fa1fba17f08a6f804241c21d86db88eb.
+- Initial CI failures exposed an incorrect manifest target (the analysis reproducer instead of the frozen public capture runner) and a stale portfolio regression phrase; both were corrected before the final successful exact-head run.
 - Physical-host replication: not performed.
 - Independent numerical-method review: not performed.
-
 ## წყაროები
 
 - OpenMP Architecture Review Board, OpenMP API Specification 6.1, §4.3.3, OMP_WAIT_POLICY: https://www.openmp.org/spec-html/6.1/openmpsu20.html
