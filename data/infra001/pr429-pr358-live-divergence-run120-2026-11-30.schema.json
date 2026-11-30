@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA INFRA-001 Run120 live PR divergence read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "observed_at",
+    "repository",
+    "main_sha",
+    "evidence_status",
+    "comparisons",
+    "protection_readback",
+    "methodology",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "audit_id": {
+      "const": "NOEMA-INFRA001-RUN120-PR-DIVERGENCE-READBACK"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "comparisons": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pr_number",
+          "title",
+          "state",
+          "merged",
+          "mergeable",
+          "head_sha",
+          "merge_base_sha",
+          "ahead_of_current_main",
+          "behind_current_main",
+          "total_head_commits",
+          "changed_files",
+          "submitted_review_count",
+          "compare_status",
+          "merge_decision"
+        ],
+        "properties": {
+          "pr_number": {
+            "enum": [
+              358,
+              429
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "state": {
+            "const": "open"
+          },
+          "merged": {
+            "const": false
+          },
+          "mergeable": {
+            "type": "boolean"
+          },
+          "head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "merge_base_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "ahead_of_current_main": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "behind_current_main": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total_head_commits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "changed_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "submitted_review_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "compare_status": {
+            "enum": [
+              "ahead",
+              "behind",
+              "diverged",
+              "identical"
+            ]
+          },
+          "merge_decision": {
+            "enum": [
+              "blocked",
+              "eligible_for_review"
+            ]
+          }
+        }
+      }
+    },
+    "protection_readback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "current_classic_protection",
+        "current_rulesets",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "const": "not_read_in_run"
+        },
+        "current_classic_protection": {
+          "type": "null"
+        },
+        "current_rulesets": {
+          "type": "null"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "procedure",
+        "merge_gate",
+        "mergeability_note"
+      ],
+      "properties": {
+        "procedure": {
+          "type": "string",
+          "minLength": 50
+        },
+        "merge_gate": {
+          "type": "string",
+          "minLength": 50
+        },
+        "mergeability_note": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "secrets_included",
+        "backup_bytes_included",
+        "signing_material_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "secrets_included": {
+          "const": false
+        },
+        "backup_bytes_included": {
+          "const": false
+        },
+        "signing_material_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}
