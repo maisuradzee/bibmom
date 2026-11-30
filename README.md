@@ -1,3 +1,19 @@
+## Run127 — 2026-11-30
+
+**Run127 research merge:** PR #570 merged at `e6e7ad25f74daa86d1e22f842f1e80d177ca32c4`. Main now contains 79 Preliminary records / 0 Published records across 5 active research streams.
+
+**NOEMA-009:** Added NOEMA-2026-089, a design-only WASH FIT second-edition feasibility protocol for Georgian health-care facilities. It separates the intervention from the implementation strategy, service outputs from organisational outcomes and clinical impacts, and feasibility measures from effectiveness claims. It sets no facility sample size or causal effect and prohibits patient-level data, facility names and exact coordinates. Field work remains blocked pending a facility sampling frame, health-authority authorisation, data-use terms and ethics/regulatory determination.
+
+**NOEMA-005:** Submitted a methodological COMMENT on PR #558: worker-local CPU intervals include work-share/runtime and end-clock overhead; process/wall timings include instrumentation perturbation. An instrumentation-off control/calibration and explicit OMP_WAIT_POLICY evidence remain required. PR #558 is still diverged (31 ahead / 164 behind) and unmerged.
+
+**INFRA-001:** PR #429 is 14 ahead / 1,366 behind; PR #358 is 6 ahead / 1,587 behind. Both are diverged and mergeable=false. No rebase, restore or merge was attempted. Main protection was last directly read in Run126 and was not re-certified on the Run127 merge SHA.
+
+**Validation on PR #570 exact head `f14ce5a0ad85497c016b371dc713d9b07c763341`:** Quality CI passed 1,936 unit tests with one optional skip; native x86-64/ARM64 replication and WRP reproduction passed; site build and publication-boundary checks passed. Pages deployment for merge SHA `e6e7ad...` has not been verified, so the portal is not declared updated for that SHA.
+
+- [PR #570 — NOEMA-009 WASH feasibility protocol](https://github.com/maisuradzee/bibmom/pull/570)
+- [Run127 full audit](docs/run-audits/2026-11-30-run-127.md)
+- [NOEMA-2026-089 protocol](research/preprints/NOEMA-2026-089-georgia-hcf-wash-feasibility-pilot.md)
+
 ## Run126 — 2026-11-30
 
 **Main at read-back:** `51a15957b1a5bf8b2821945bfd913c2173d09014` (PR #568 merged).  
