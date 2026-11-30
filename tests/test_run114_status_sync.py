@@ -11,7 +11,7 @@ class Run114StatusSyncTests(unittest.TestCase):
     def test_run114_readme_and_project_status_preserve_history(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("## Latest research run — 2026-11-30"))
+        self.assertTrue(readme.startswith("## Run110 — 2026-11-30"))
         self.assertIn("### Run114 — current read-backs", readme)
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("## Run113 — 2026-11-30", status)
