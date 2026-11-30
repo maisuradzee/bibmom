@@ -2851,3 +2851,11 @@ Full audit: `docs/run-audits/2026-11-30-run-115.md`.
 - Catalogue: 73 Preliminary / 0 Published. GitHub Pages deployment succeeded for Main 598d460ef537cfa3d972a5151c7613874ecf6e53 (deployment workflow 46381218413). A new deployment for the post-PR551 Main will be checked separately.
 
 Full audit: `docs/run-audits/2026-11-30-run-118.md`.
+
+
+## Run118 follow-up — 2026-11-30
+
+- Main advanced to `beeddcf1842fc2979aca4f99c25eb4d3996f1a8c` through PR #552, which records a schema-validated INFRA-001 live governance snapshot. Main metadata reports `protected=false`, 0 repository rulesets; classic protection details remain inaccessible to the integration (HTTP 403).
+- PR #551 incorporated that Main commit without rewriting history. Its corrected frozen Run118 payload now matches the manifest gzip SHA-256; its catalogue regression test now expects 73 Preliminary records and checks NOEMA-2026-083.
+- The first post-correction CI attempts exposed these issues; both were fixed. A fresh exact-head Quality CI, frozen-result reproduction, WRP reproduction, native smoke, site build and publication-boundary run is required before PR #551 can merge.
+- PR #429 and #358 remain open/unmerged and require owner-controlled protection and independent restore review.
