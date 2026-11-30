@@ -4814,6 +4814,15 @@
           "type": "peer_reviewed_reporting_guideline",
           "accessed_at": "2026-11-30",
           "note": "Broad implementation-study reporting guidance; dual-strand implementation strategy/intervention, context, fidelity/adaptation and implementation outcomes."
+        },
+        {
+          "title": "Guidelines for reporting non-randomised pilot and feasibility studies",
+          "publisher": "Lancaster and Thabane / Pilot and Feasibility Studies",
+          "publication_date": "2019-10-06",
+          "url": "https://doi.org/10.1186/s40814-019-0499-1",
+          "type": "peer_reviewed_reporting_guideline",
+          "accessed_at": "2026-11-30",
+          "note": "Directly addresses non-randomised feasibility studies and recommends adapting relevant CONSORT items with design-appropriate checklists."
         }
       ],
       "data_needs": [
