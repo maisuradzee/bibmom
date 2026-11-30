@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "experiment_id": "NOEMA-2026-005-MEMORY-004",
+  "result_id": "NOEMA-2026-005-MEMORY-004-RUN125",
+  "captured_at_utc": "2026-11-30T12:40:51.379568Z",
+  "repository": "maisuradzee/bibmom",
+  "base_sha": "eef9b6c8bbe2606af7b02241f356b469603a84fb",
+  "tested_head_sha": "648e268d51d47e0221c7ed5afc17bf29d8a5f63e",
+  "merge_commit_sha": "35133d718f16ad64175f382a123d8eceb1c1b34e",
+  "workflow_run_id": 46420925247,
+  "workflow_artifact_id": 15379630715,
+  "workflow_artifact_zip_sha256": "19dadbae36c79d22099bc19a910b156e8e3312cdf7dcf17ae7da894620eeb817",
+  "workflow_artifact_size_bytes": 21321,
+  "archive_path": "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run125-2026-11-30.json.xz.b64",
+  "raw_json_bytes": 148447,
+  "raw_json_sha256": "04d938ee23c50be07a70351ca2afd0d126b36e8bdabba07b2adb0b40feeea365",
+  "compressed_bytes": 11128,
+  "compressed_sha256": "3f44cc49c0a0b866d3606f03757564739fd3bf723ba0338fbafceb179f1994be",
+  "base64_characters": 14840,
+  "evidence_status": "REPRODUCED_RESULT",
+  "protocol_revision": 2,
+  "protocol_sha256": "d97095a0f902d217250e9add25ab06e3a3d3ae9d59f459c67629abaeff69f60c",
+  "order_protocol_sha256": "c3a48349ba385190d0ccdaa878c31db3578829c8df0f596511dd95f140a48c34",
+  "schedule_sha256": "37cb28352c091c63c128ecc0ce41a77ada740dec0a178dfc6e1abd5d0469e5ac",
+  "source_hashes": {
+    "counterbalanced_c": "f79d95e48fc5e3694be59e3b9a4be345d7c8f5f727e24d16a9a8b002c037e6c3",
+    "algorithm_c": "dddac591e8af8d8ef9a30a5eeafe43f38389254028479ddf490b51da142d95ac",
+    "python_runner": "8d0a194faf19ae8731c726b9497b367e0f510d32a09c73cf94396809ad2513bd"
+  },
+  "runner": {
+    "architecture": "x86_64",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "python": "3.14.10",
+    "cpu_count": 4,
+    "visible_cgroup_cpu_capacity_upper_bound": 4,
+    "cpuset_effective_cpu_count": 4,
+    "finite_cpu_quota_ancestor_count": 0,
+    "outer_ancestors_may_be_hidden": true,
+    "l3_cache_bytes": 33554432,
+    "host_context_consistent": true
+  },
+  "design": {
+    "working_sets_bytes": [
+      25165824,
+      100663296,
+      402653184,
+      805306368
+    ],
+    "cases_per_working_set": 15,
+    "repetitions_per_case": 5,
+    "total_measured_runs": 300,
+    "round_offsets": [
+      0,
+      4,
+      8,
+      12,
+      1
+    ],
+    "process_cpu_window_relation": "nested_inside_wall_window"
+  },
+  "working_sets": [
+    {
+      "label": "24MiB",
+      "input_bytes": 25165824,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 0.75,
+      "report_sha256": "3f263339022885f16d2f6a3b86150c309f201c3b81c09fdbe74af9e7c8017931",
+      "four_worker_speedup": {
+        "long_double": 4.263189420623,
+        "neumaier_state": 2.246166527551
+      },
+      "eight_worker_speedup": {
+        "long_double": 2.557694635644,
+        "neumaier_state": 1.636635520039
+      }
+    },
+    {
+      "label": "96MiB",
+      "input_bytes": 100663296,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 3,
+      "report_sha256": "73424e73de904c2c047f0dbf402cf56071489a2867e68a0106a7d818e50c69fb",
+      "four_worker_speedup": {
+        "long_double": 4.257051369721,
+        "neumaier_state": 2.334173616925
+      },
+      "eight_worker_speedup": {
+        "long_double": 3.364781669067,
+        "neumaier_state": 2.164960286387
+      }
+    },
+    {
+      "label": "384MiB",
+      "input_bytes": 402653184,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 12,
+      "report_sha256": "3196c52f21404b2f8dc08eff1e540fa7c114ea793029f3f33c3ea7bf7f3e8caf",
+      "four_worker_speedup": {
+        "long_double": 4.278019185278,
+        "neumaier_state": 2.350323558045
+      },
+      "eight_worker_speedup": {
+        "long_double": 3.704168194282,
+        "neumaier_state": 2.280362550968
+      }
+    },
+    {
+      "label": "768MiB",
+      "input_bytes": 805306368,
+      "reported_l3_cache_bytes": 33554432,
+      "ratio_to_l3": 24,
+      "report_sha256": "ce8219d3926f70d910b965ecefccf81598d7f9df79e44aff78ae3d41ebb49b53",
+      "four_worker_speedup": {
+        "long_double": 4.167055404303,
+        "neumaier_state": 2.382993549901
+      },
+      "eight_worker_speedup": {
+        "long_double": 4.026060703588,
+        "neumaier_state": 2.321096006526
+      }
+    }
+  ],
+  "correctness": {
+    "serial_naive": {
+      "correct": 0,
+      "total": 20
+    },
+    "serial_long_double": {
+      "correct": 20,
+      "total": 20
+    },
+    "serial_neumaier": {
+      "correct": 20,
+      "total": 20
+    },
+    "openmp_naive_partials": {
+      "correct": 0,
+      "total": 80
+    },
+    "openmp_long_double": {
+      "correct": 80,
+      "total": 80
+    },
+    "openmp_neumaier_state": {
+      "correct": 80,
+      "total": 80
+    }
+  },
+  "cpu_attribution": {
+    "all_samples": 300,
+    "serial_samples": 60,
+    "serial_process_to_thread_cpu_ratio_threshold": 1.05,
+    "serial_process_to_thread_cpu_ratio_exceedances": 36,
+    "median_serial_process_to_thread_cpu_ratio": 1.2945290128885119,
+    "max_serial_process_to_thread_cpu_ratio": 3.6962134034958356,
+    "process_cpu_to_wall_ratio_threshold": 4.05,
+    "process_cpu_to_wall_exceedances": 8,
+    "max_process_cpu_to_wall_ratio": 7.053004820900443,
+    "worker_cpu_sum_to_wall_ratio_threshold": 4.05,
+    "worker_cpu_sum_to_wall_exceedances": 0,
+    "max_worker_cpu_sum_to_wall_ratio": 3.9892833335040327,
+    "serial_interpretation": "36/60 serial samples show process-wide CPU time above the main-thread loop clock by >5%; this is evidence of process-wide CPU activity outside the measured serial loop, not proof of a specific runtime cause."
+  },
+  "openmp_wait_policy": {
+    "explicitly_set": false,
+    "recorded": false,
+    "effective_value": "unknown",
+    "note": "The workflow and Python runner do not set or record OMP_WAIT_POLICY; runtime default cannot be inferred."
+  },
+  "limitations": [
+    "One Azure-hosted GitHub Actions x86-64 runner; no independent physical-host replication.",
+    "ARM64 ran only a small correctness/order smoke test, not the full four-size performance sweep.",
+    "Five repetitions per case are insufficient for strong uncertainty estimates.",
+    "The synthetic cancellation workload has no demonstrated production-workload external validity.",
+    "No memory-controller counters, cache-miss counters, NUMA placement or isolated per-method RSS were collected.",
+    "The visible cgroup mount may hide outer ancestors; eight-worker cases may be oversubscribed against a four-CPU visible bound.",
+    "Process CPU clock includes all process threads; worker-local clocks cover the reduction loop body only.",
+    "No hardware DRAM bandwidth or cache-residency claim is supported."
+  ],
+  "privacy": {
+    "raw_cpu_ids": false,
+    "raw_cgroup_paths": false,
+    "mountinfo": false,
+    "process_or_thread_ids": false,
+    "personal_data": false,
+    "secrets": false
+  },
+  "source_commit_sha": "648e268d51d47e0221c7ed5afc17bf29d8a5f63e",
+  "source_paths": {
+    "counterbalanced_c": "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_counterbalanced.c",
+    "algorithm_c": "data/noema-005/frozen-sources/run125/noema005_memory_bandwidth_benchmark.c",
+    "python_runner": "data/noema-005/frozen-sources/run125/run_noema005_memory_bandwidth_counterbalanced.py"
+  }
+}

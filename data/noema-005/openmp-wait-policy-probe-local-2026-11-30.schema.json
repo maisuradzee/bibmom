@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 local OpenMP wait-policy probe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "probe_id",
+    "evidence_status",
+    "observed_at",
+    "environment",
+    "source_sha256",
+    "design",
+    "summary",
+    "samples",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "probe_id": {
+      "const": "NOEMA-2026-005-OPENMP-WAIT-POLICY-LOCAL-001"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "machine",
+        "python",
+        "gcc",
+        "openmp_macro",
+        "runtime_library",
+        "nproc",
+        "cpuset_effective_count",
+        "cpu_quota_core_equivalent",
+        "physical_host_status"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "machine": {
+          "const": "x86_64"
+        },
+        "python": {
+          "type": "string"
+        },
+        "gcc": {
+          "type": "string"
+        },
+        "openmp_macro": {
+          "const": 201511
+        },
+        "runtime_library": {
+          "const": "libgomp.so.1"
+        },
+        "nproc": {
+          "const": 5
+        },
+        "cpuset_effective_count": {
+          "const": 5
+        },
+        "cpu_quota_core_equivalent": {
+          "const": 4
+        },
+        "physical_host_status": {
+          "const": "not independently verified; container environment"
+        }
+      }
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pairs",
+        "order",
+        "requested_team_size",
+        "parallel_iterations_per_thread",
+        "serial_iterations",
+        "timing_order"
+      ],
+      "properties": {
+        "pairs": {
+          "const": 10
+        },
+        "order": {
+          "const": [
+            "ACTIVE",
+            "PASSIVE"
+          ]
+        },
+        "requested_team_size": {
+          "const": 4
+        },
+        "parallel_iterations_per_thread": {
+          "const": 1000000
+        },
+        "serial_iterations": {
+          "const": 50000000
+        },
+        "timing_order": {
+          "const": [
+            "wall_start",
+            "process_cpu_start",
+            "thread_cpu_start",
+            "thread_cpu_end",
+            "process_cpu_end",
+            "wall_end"
+          ]
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ACTIVE",
+        "PASSIVE"
+      ],
+      "properties": {
+        "ACTIVE": {
+          "$ref": "#/$defs/summary"
+        },
+        "PASSIVE": {
+          "$ref": "#/$defs/summary"
+        }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy",
+          "actual_team_size",
+          "openmp_macro",
+          "wall_ns",
+          "process_cpu_ns",
+          "main_thread_cpu_ns",
+          "process_wall_ratio",
+          "main_thread_wall_ratio",
+          "checksum",
+          "pair"
+        ],
+        "properties": {
+          "policy": {
+            "enum": [
+              "ACTIVE",
+              "PASSIVE"
+            ]
+          },
+          "actual_team_size": {
+            "const": 4
+          },
+          "openmp_macro": {
+            "const": 201511
+          },
+          "wall_ns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "process_cpu_ns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "main_thread_cpu_ns": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "process_wall_ratio": {
+            "type": "number"
+          },
+          "main_thread_wall_ratio": {
+            "type": "number"
+          },
+          "checksum": {
+            "const": 1251999973000000
+          },
+          "pair": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    }
+  },
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "actual_team_sizes",
+        "process_wall_ratio_median",
+        "process_wall_ratio_min",
+        "process_wall_ratio_max",
+        "main_thread_wall_ratio_median"
+      ],
+      "properties": {
+        "n": {
+          "const": 10
+        },
+        "actual_team_sizes": {
+          "const": [
+            4
+          ]
+        },
+        "process_wall_ratio_median": {
+          "type": "number"
+        },
+        "process_wall_ratio_min": {
+          "type": "number"
+        },
+        "process_wall_ratio_max": {
+          "type": "number"
+        },
+        "main_thread_wall_ratio_median": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

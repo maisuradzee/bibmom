@@ -1342,7 +1342,9 @@
         "Run116 source audit found fixed case ordering: serial cases first, then OpenMP worker counts 1/2/4/8, with each case's five samples consecutive. Added NOEMA-2026-081, a deterministic SHA-256 counterbalanced schedule prototype; it preserves 75 measured runs per working set and moves each case to five distinct positions. The scheduler is not yet integrated into C and no timing result was generated.",
         "Run118: introduced a separate MEMORY-004 four-size sweep wrapper around the versioned MEMORY-003 native counterbalanced runner. The new runner preserves the frozen order trace and schedule/protocol digests; full workflow execution is pending. The existing MEMORY-002 fixed-order frozen result is not overwritten.",
         "Run118: exact-head MEMORY-004 full sweep reproduced on one GitHub-hosted AWS x86-64 environment: four working sets (24/96/384/768 MiB), 15 cases each, five interleaved rounds, 300 measured runs. Frozen raw report and digest manifest are committed; no independent physical-host replication.",
-        "Run119 (2026-11-30): verify Run118 artifact ZIP and raw-report digests, then recompute each paired process_cpu_samples_ns/wall_samples_ns ratio. Use reported_cpu_count + 0.05 only as a diagnostic threshold, never as effective CPU capacity. Preserve the distinction between process-wide CPU accounting and worker-local CPU time; do not rank algorithms from this audit."
+        "Run119 (2026-11-30): verify Run118 artifact ZIP and raw-report digests, then recompute each paired process_cpu_samples_ns/wall_samples_ns ratio. Use reported_cpu_count + 0.05 only as a diagnostic threshold, never as effective CPU capacity. Preserve the distinction between process-wide CPU accounting and worker-local CPU time; do not rank algorithms from this audit.",
+        "Run125 process CPU attribution audit: compare process-wide CPU time with calling-thread CPU time in 60 serial samples; 36 exceed a 1.05 ratio. The effective OMP_WAIT_POLICY was not recorded.",
+        "Local OpenMP wait-policy probe: ten alternating ACTIVE/PASSIVE pairs, four actual threads, separate process and main-thread CPU clocks; ACTIVE median process/wall 3.689×, PASSIVE 1.000× on one GCC/libgomp container."
       ],
       "sources": [
         {
@@ -1710,9 +1712,9 @@
           "publisher": "Linux man-pages project",
           "publication_date": "undated",
           "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
-          "type": "linux_manual",
+          "type": "official_technical_documentation",
           "accessed_at": "2026-11-27",
-          "note": ""
+          "note": "Documents CLOCK_PROCESS_CPUTIME_ID as process CPU time and CLOCK_THREAD_CPUTIME_ID as calling-thread CPU time; availability and resolution are platform-dependent."
         },
         {
           "title": "Control Group v2 — cpuset.cpus.effective",
@@ -2333,6 +2335,33 @@
           "type": "primary_experimental_artifact",
           "accessed_at": "2026-11-30",
           "note": "Run118 raw report and artifact ZIP; digests checked during Run119."
+        },
+        {
+          "title": "OpenMP API Specification 5.2 — OMP_WAIT_POLICY",
+          "url": "https://www.openmp.org/spec-html/5.2/openmpsu285.html",
+          "accessed_at": "2026-11-30",
+          "publisher": "OpenMP Architecture Review Board",
+          "publication_date": "undated",
+          "type": "official_technical_specification",
+          "note": "Defines OMP_WAIT_POLICY ACTIVE/PASSIVE as a runtime waiting hint with implementation-defined behavior; the variable does not guarantee that a runtime honors the requested policy."
+        },
+        {
+          "title": "Linux man-pages clock_gettime(2)",
+          "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+          "accessed_at": "2026-11-30",
+          "publisher": "Linux man-pages project",
+          "publication_date": "undated",
+          "type": "official_technical_documentation",
+          "note": "Documents CLOCK_PROCESS_CPUTIME_ID as process CPU time and CLOCK_THREAD_CPUTIME_ID as calling-thread CPU time; availability and resolution are platform-dependent."
+        },
+        {
+          "title": "OpenMP API Specification 6.1 — OMP_WAIT_POLICY (§4.3.3)",
+          "publisher": "OpenMP Architecture Review Board",
+          "publication_date": "2026-11",
+          "url": "https://www.openmp.org/spec-html/6.1/openmpsu20.html",
+          "type": "official_technical_specification",
+          "accessed_at": "2026-11-30",
+          "note": "Current November 2026 specification: OMP_WAIT_POLICY is a hint; a compliant implementation may or may not abide. ACTIVE/PASSIVE waiting behavior remains implementation-defined."
         }
       ],
       "data_needs": [
@@ -2408,7 +2437,8 @@
         "Run118 is one hosted AWS context with four exposed CPUs; requested eight-worker cases are oversubscribed and timings are not portable performance claims.",
         "MEMORY-004 process CPU is process-wide and may include runtime/background threads; it is not attributable to the named reduction method.",
         "The 24 MiB timing samples show a diagnostic process-CPU/wall ratio above the reported CPU count; effective cpuset and cgroup quota were not recorded.",
-        "One hosted runner and five repeats do not support portable performance or physical-host claims."
+        "One hosted runner and five repeats do not support portable performance or physical-host claims.",
+        "Process-wide CPU time can include idle/spinning OpenMP worker threads from prior regions; it must not be attributed to the current serial method without a wait-policy control or isolation."
       ],
       "blockers": [
         "The native experiment still uses two synthetic cancellation fixtures; representative application workloads and memory-bandwidth tests remain outstanding.",
@@ -2439,11 +2469,12 @@
         "The hosted four-size sweep is complete and frozen; independent physical x86-64/ARM64 hosts, memory-controller counters, cache-miss counters and NUMA placement evidence remain unavailable.",
         "Run115 current-Main read-back: PR #87 is Draft/open, 25 ahead / 1,760 behind, diverged, 31 commits, 22 files, zero submitted reviews; GitHub returned mergeable=null/unknown at the snapshot. Do not merge or rebase; the old binary ZIP remains uninspected.",
         "MEMORY-004 lacks worker-local CPU clocks, effective affinity/cpuset and cgroup CPU-quota provenance; CPU-time attribution remains blocked.",
-        "Independent physical x86-64/ARM64 devices are still required for the preregistered performance matrix."
+        "Independent physical x86-64/ARM64 devices are still required for the preregistered performance matrix.",
+        "The effective OMP_WAIT_POLICY was not recorded in Run125; protocol revision 3 and hosted x86-64/ARM64 verification are required before per-case process-CPU attribution."
       ],
       "status": "active",
-      "status_detail": "Run122 exact-head hosted four-size sweep is frozen. Run123 independently recomputed all 48 OpenMP speedups and checked 300 worker/process CPU samples. Seven process-wide CPU/wall outliers occur only in the 24 MiB workload; worker-loop clocks do not show the same excess. Static source audit found the process CPU interval extends outside the wall interval, a confounder that must be corrected before interpreting process-CPU/wall ratios. Physical-host x86-64/ARM64 replication remains outstanding. Historical, superseded PR #87 read-backs from Run113/Run114 recorded 1,639 behind and 1,747 behind (both historical mergeable=false/dirty snapshots); these are historical snapshots and do not describe current INFRA PRs #429/#358. Run123 opened a separate native-runner correction: process CPU sampling is now nested inside wall timing; protocol revision 2 enforces the relation. The new full four-size result is pending CI and must not be assumed.",
-      "next_step": "Complete the protocol-revision-2 full four-size sweep and compare process-wide CPU/wall ratios with worker-loop clocks. Preserve the Run122 source snapshot and reproduction. Then repeat on independently administered physical x86-64 and ARM64 hosts; keep resident-array/hardware-counter DRAM testing separate.",
+      "status_detail": "Run125 completed the full four-size, 300-measurement counterbalanced sweep with the process-CPU interval nested inside wall time. However, 36/60 serial samples still show process-wide CPU time >1.05× the calling-thread loop clock and 8/300 process-CPU/wall ratios exceed 4.05; worker-loop CPU-sum/wall remains <=3.9893. The hosted runner did not record OMP_WAIT_POLICY. A separate 10-pair local GCC/libgomp probe reproduced process-clock inflation under ACTIVE (median 3.689×) and near-1.0× under PASSIVE (median 1.000×). This is a reproduced mechanism on one container, not proof of the hosted runner's policy or cause. All performance claims remain preliminary. Historical PR #87 read-back: Main 27b9b9e6269789197f1309fb024c706739b8252c; 25 ahead / 1,747 behind, diverged, mergeable=false/dirty. The earlier Run113 snapshot recorded 1,639 behind. These are historical governance observations, not current PR state. No independent physical x86-64/ARM64 host replication has been completed.",
+      "next_step": "Protocol revision 3: explicitly request and record OMP_WAIT_POLICY=PASSIVE in every child process; add serial process/thread CPU attribution diagnostics; run the probe on hosted x86-64 and ARM64, then repeat the full four-size sweep. Treat PASSIVE as a hint, reject per-case process-CPU claims if serial contamination remains, and obtain independent physical x86-64/ARM64 replication.",
       "success_metrics": [
         "exact-reference accuracy თითოეული მეთოდისა და runtime-ის მიხედვით",
         "median wall-time და uncertainty interval წინასწარ განსაზღვრული repetition protocol-ით",
@@ -2500,7 +2531,8 @@
         "Run114 hosted result: four sizes (24/96/384/768 MiB), 300 measured runs, one 32 MiB level-3 Unified cache, host context consistent, all embedded reports reproduced, artifact and raw report digests frozen; physical-host replication and hardware counters still required.",
         "Every published CPU-cost comparison is based on worker-local clocks or a validated process-wide accounting model with recorded effective CPU capacity.",
         "All performance reports preserve per-run affinity, cgroup quota, thread count, runtime and clock provenance.",
-        "Hosted one-run wall-time samples are never promoted to portable speedup or DRAM-bandwidth claims."
+        "Hosted one-run wall-time samples are never promoted to portable speedup or DRAM-bandwidth claims.",
+        "Every benchmark child records the requested OMP_WAIT_POLICY and serial process/thread CPU ratio; any remaining contamination is flagged and process-wide CPU is not used as an algorithm-specific metric."
       ],
       "last_reviewed": "2026-11-30"
     },

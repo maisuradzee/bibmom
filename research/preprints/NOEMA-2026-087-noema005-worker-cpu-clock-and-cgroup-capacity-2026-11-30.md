@@ -214,3 +214,12 @@ The Run122 source and frozen artifact remain immutable. The correction is reserv
 ### Run123 timing-window correction protocol (implementation pending new full sweep)
 
 The Run122 source was preserved byte-for-byte at `data/noema-005/frozen-sources/run122/noema005_memory_bandwidth_counterbalanced.c` so its sample-level audit remains reproducible after the live runner changes. A new protocol revision 2 requires the wall clock to start before the process CPU clock and the process CPU clock to end before the wall clock. The native runner now emits `process_cpu_window_relation=nested_inside_wall_window`; the report validator and the full-sweep validator enforce this for new revision-2 runs while the Run121/Run122 frozen readers continue to accept their original protocol. The full four-size run is still pending; no corrected performance result is claimed yet.
+
+
+## Run125 follow-up — process CPU attribution remains contaminated (2026-11-30)
+
+The protocol-revision-2 timing correction was exercised by the full four-size Run125 sweep (workflow 46420925247; exact head 648e268d51d47e0221c7ed5afc17bf29d8a5f63e; 300 measured runs). The process CPU interval is now nested inside the wall interval. However, 36/60 serial samples still have process-wide CPU time more than 1.05 times the calling-thread loop clock; 8/300 process-CPU/wall ratios exceed 4.05, while worker-loop CPU-sum/wall remains below 4.05. The effective OMP_WAIT_POLICY was not set or recorded by the workflow, so the hosted runner's runtime policy is unknown.
+
+A separate local probe on one x86-64 container (GCC 14.2.0, GNU libgomp, four actual OpenMP threads) ran ten alternating ACTIVE/PASSIVE pairs. Median process-CPU/wall was 3.689x under ACTIVE and 1.000x under PASSIVE; the main-thread CPU/wall median remained approximately 1.000x in both conditions. This reproduces a plausible persistent-worker waiting mechanism on that runtime, but does not prove the cause of Run125's hosted-runner excess.
+
+The next protocol revision must request and record OMP_WAIT_POLICY=PASSIVE, preserve worker-local clocks, report serial process/thread-clock ratios, and rerun on hosted x86-64/ARM64 before any physical-host replication. Run125 speedups remain descriptive only; no DRAM bandwidth or portable performance claim is made. See NOEMA-2026-088 and the frozen Run125 manifest/reproducers.
