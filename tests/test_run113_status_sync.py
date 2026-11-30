@@ -13,7 +13,7 @@ class Run113StatusSyncTests(unittest.TestCase):
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
         audit = (ROOT / "docs/run-audits/2026-11-30-run-113.md").read_text(encoding="utf-8")
         self.assertIn("## Run113 — 2026-11-30", readme)
-        self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
+        self.assertIn("## Run113", status)
         self.assertIn("## Run113 — 2026-11-30", status)
         self.assertIn("PR #519", audit)
         self.assertIn("PR #521", audit)

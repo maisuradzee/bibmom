@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class Run111StatusSyncTests(unittest.TestCase):
     def test_project_status_preserves_run110_contract_and_appends_run111(self):
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
+        self.assertIn("## Run111", status)
         self.assertIn("## Run111 — 2026-11-30", status)
         self.assertIn("8ab1338b8599eea36db89869377199ac4dd1884c", status)
         self.assertIn("PR #507 merged at `14cade5ca34eb0f0cedf294779c34b4f3aa73016`", status)

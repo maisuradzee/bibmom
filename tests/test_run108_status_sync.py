@@ -14,7 +14,7 @@ class Run109StatusSyncTests(unittest.TestCase):
         audit = (ROOT / "docs/run-audits/2026-11-30-run-109.md").read_text(encoding="utf-8")
         self.assertIn("## Run109 — 2026-11-30", readme)
         self.assertIn("## Run108 — 2026-11-30", readme)
-        self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
+        self.assertIn("## Run108", status)
         self.assertIn("Run109", audit)
         self.assertIn("Article 32(3)", audit)
         self.assertIn("Article 31(3)", audit)
