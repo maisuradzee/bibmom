@@ -9,7 +9,7 @@ from pathlib import Path
 from scripts.validate_noema005_memory_bandwidth_report import validate_report
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "scripts" / "noema005_memory_bandwidth_benchmark.c"
+SOURCE = ROOT / "data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_benchmark.c"
 REPORTS = (
     ROOT / "data/noema-005/memory-bandwidth-local-kvm-run-2026-11-27-a.json",
     ROOT / "data/noema-005/memory-bandwidth-local-kvm-run-2026-11-27-b.json",

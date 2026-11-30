@@ -6,7 +6,8 @@ import unittest
 from jsonschema import Draft202012Validator, FormatChecker
 
 from scripts.reproduce_noema005_memory004_cpu_wall_audit import (
-    EXPECTED, EXPECTED_SCHEMA, reproduce, summarize_report,
+    EXPECTED, EXPECTED_SCHEMA, FROZEN_SOURCE_PATHS, SOURCE_PINS,
+    ROOT, git_blob_sha1, reproduce, summarize_report,
 )
 
 
@@ -19,6 +20,13 @@ class Memory004CpuWallAuditTests(unittest.TestCase):
         self.assertEqual(result["results"]["serial_ratio_above_reported_cpu_count_plus_0_05_count"], 5)
         self.assertEqual(result["results"]["max_process_cpu_to_wall_ratio"], 7.592913)
         self.assertEqual(result["results"]["flagged_working_sets"], ["24MiB"])
+
+    def test_run118_source_pins_are_verified_against_archived_bytes(self):
+        self.assertEqual(set(FROZEN_SOURCE_PATHS), set(SOURCE_PINS))
+        for original_path, expected_sha in SOURCE_PINS.items():
+            snapshot_path = ROOT / FROZEN_SOURCE_PATHS[original_path]
+            self.assertTrue(snapshot_path.is_file(), str(snapshot_path))
+            self.assertEqual(git_blob_sha1(snapshot_path.read_bytes()), expected_sha)
 
     def test_frozen_audit_schema_is_valid(self):
         schema = json.loads(EXPECTED_SCHEMA.read_text(encoding="utf-8"))

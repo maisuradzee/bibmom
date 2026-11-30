@@ -33,6 +33,12 @@ SOURCE_PINS = {
     "scripts/reproduce_noema005_counterbalanced_sweep_run118.py": "d8f0e32c80ea2b2fc27dac5fc4e363950cbcaa06",
 }
 MANIFEST_BLOB_SHA1 = "1c12a652e0c25338feac4c54417b5b5eb7c4bebf"
+FROZEN_SOURCE_PATHS = {
+    "scripts/noema005_memory_bandwidth_benchmark.c": "data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_benchmark.c",
+    "scripts/noema005_memory_bandwidth_counterbalanced.c": "data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_counterbalanced.c",
+    "scripts/run_noema005_memory_bandwidth_counterbalanced.py": "data/noema-005/frozen-sources/run118/run_noema005_memory_bandwidth_counterbalanced.py",
+    "scripts/reproduce_noema005_counterbalanced_sweep_run118.py": "data/noema-005/frozen-sources/run118/reproduce_noema005_counterbalanced_sweep_run118.py",
+}
 REPORTED_CPU_TOLERANCE = 0.05
 
 
@@ -169,15 +175,18 @@ def summarize_report(report: dict[str, Any], manifest: dict[str, Any]) -> dict[s
 
 def reproduce() -> dict[str, Any]:
     # The existing reproducer validates manifest, compressed/raw digests, schemas,
-    # protocol bytes, schedule bytes and the tested experiment head.
+    # protocol bytes, schedule bytes and the tested experiment head. Historical source
+    # bytes are read from immutable snapshots so current benchmark edits do not rewrite
+    # Run118 provenance.
     reproduce_sweep()
     manifest_bytes = MANIFEST.read_bytes()
     if git_blob_sha1(manifest_bytes) != MANIFEST_BLOB_SHA1:
         raise ValueError("Run118 manifest Git blob SHA-1 differs from the audit pin")
-    for path, expected_sha in SOURCE_PINS.items():
-        actual = git_blob_sha1((ROOT / path).read_bytes())
+    for original_path, expected_sha in SOURCE_PINS.items():
+        snapshot_path = FROZEN_SOURCE_PATHS[original_path]
+        actual = git_blob_sha1((ROOT / snapshot_path).read_bytes())
         if actual != expected_sha:
-            raise ValueError(f"pinned source drift: {path}")
+            raise ValueError(f"frozen source snapshot drift: {snapshot_path}")
     manifest = json.loads(manifest_bytes)
     raw = decode_payload(PAYLOAD.read_text(encoding="ascii"), manifest)
     validate_frozen_report(raw, manifest)

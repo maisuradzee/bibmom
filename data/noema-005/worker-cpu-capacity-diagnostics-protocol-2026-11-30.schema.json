@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 worker CPU and visible cgroup diagnostics preregistration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "experiment_id",
+    "status",
+    "research_question",
+    "measurement_scope",
+    "output_privacy",
+    "acceptance",
+    "limitations",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-005"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-005"
+    },
+    "status": {
+      "const": "preregistered"
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 80
+    },
+    "measurement_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "process_cpu_clock",
+        "worker_cpu_clock",
+        "worker_cpu_exclusions",
+        "launcher_affinity",
+        "cgroup_capacity",
+        "visibility_limit",
+        "worker_cpu_scope"
+      ],
+      "properties": {
+        "process_cpu_clock": {
+          "type": "string",
+          "minLength": 20
+        },
+        "worker_cpu_clock": {
+          "const": "CLOCK_THREAD_CPUTIME_ID"
+        },
+        "worker_cpu_exclusions": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "launcher_affinity": {
+          "type": "string",
+          "minLength": 20
+        },
+        "cgroup_capacity": {
+          "type": "string",
+          "minLength": 20
+        },
+        "visibility_limit": {
+          "type": "string",
+          "minLength": 50
+        },
+        "worker_cpu_scope": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "output_privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "include_cpu_ids",
+        "include_cgroup_paths",
+        "include_mountinfo",
+        "include_process_ids",
+        "include_thread_ids"
+      ],
+      "properties": {
+        "include_cpu_ids": {
+          "const": false
+        },
+        "include_cgroup_paths": {
+          "const": false
+        },
+        "include_mountinfo": {
+          "const": false
+        },
+        "include_process_ids": {
+          "const": false
+        },
+        "include_thread_ids": {
+          "const": false
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 40
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 40
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url",
+          "accessed_at",
+          "use"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "use": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    }
+  }
+}

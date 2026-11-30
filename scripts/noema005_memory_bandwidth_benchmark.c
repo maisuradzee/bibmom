@@ -14,7 +14,15 @@
 #define WARM 1
 #define NW 4
 typedef enum { S_NAIVE, S_LONG, S_NEUMAIER, P_NAIVE, P_LONG, P_NEUMAIER } method_t;
-typedef struct { const char *name; int workers, actual_min, actual_max, correct; size_t bytes; double wall[REP], cpu[REP], mw, mc, speedup, throughput; } result_t;
+typedef struct { int available; double sum_ns, min_ns, max_ns; } thread_cpu_metrics_t;
+typedef struct {
+    const char *name;
+    int workers, actual_min, actual_max, correct;
+    size_t bytes;
+    double wall[REP], cpu[REP], mw, mc, speedup, throughput;
+    int worker_cpu_available[REP];
+    double worker_cpu_sum[REP], worker_cpu_min[REP], worker_cpu_max[REP];
+} result_t;
 static const int worker_values[NW]={1,2,4,8};
 static const method_t serial_methods[3]={S_NAIVE,S_LONG,S_NEUMAIER};
 static const method_t parallel_methods[3]={P_NAIVE,P_LONG,P_NEUMAIER};
@@ -23,6 +31,17 @@ static const char *name_of(method_t m) {
 }
 static void add_neumaier(double x,double *s,double *c){double t=*s+x;if(fabs(*s)>=fabs(x))*c+=(*s-t)+x;else *c+=(x-t)+*s;*s=t;}
 static double now_ns(clockid_t id){struct timespec ts;if(clock_gettime(id,&ts)!=0){perror("clock_gettime");exit(2);}return (double)ts.tv_sec*1e9+(double)ts.tv_nsec;}
+static int thread_cpu_now_ns(double *value){
+#if defined(CLOCK_THREAD_CPUTIME_ID)
+    struct timespec ts;
+    if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&ts)!=0)return 0;
+    *value=(double)ts.tv_sec*1e9+(double)ts.tv_nsec;
+    return 1;
+#else
+    (void)value;
+    return 0;
+#endif
+}
 static int cmp(const void *a,const void *b){double x=*(const double*)a,y=*(const double*)b;return (x>y)-(x<y);}
 static double median(const double *v){double c[REP];memcpy(c,v,sizeof(c));qsort(c,REP,sizeof(double),cmp);return c[REP/2];}
 static double serial_sum(const double *v,long long n,method_t m){
@@ -30,31 +49,59 @@ static double serial_sum(const double *v,long long n,method_t m){
     double s=0.0,c=0.0;for(long long i=0;i<n;++i){if(m==S_NEUMAIER)add_neumaier(v[i],&s,&c);else s+=v[i];}
     return m==S_NEUMAIER?s+c:s;
 }
-static double parallel_sum(const double *v,long long n,method_t m,int requested,int *actual){
+static double parallel_sum(const double *v,long long n,method_t m,int requested,int *actual,thread_cpu_metrics_t *metrics){
     double *sums=calloc((size_t)requested,sizeof(double)),*corr=calloc((size_t)requested,sizeof(double));
     long double *longs=calloc((size_t)requested,sizeof(long double));
-    if(!sums||!corr||!longs){fprintf(stderr,"state allocation failed\n");exit(2);}
-#pragma omp parallel num_threads(requested) shared(actual,sums,corr,longs)
+    double *worker_cpu=metrics?calloc((size_t)requested,sizeof(double)):NULL;
+    int *worker_clock_ok=metrics?calloc((size_t)requested,sizeof(int)):NULL;
+    if(!sums||!corr||!longs||(metrics&&(!worker_cpu||!worker_clock_ok))){fprintf(stderr,"state allocation failed\n");exit(2);}
+#pragma omp parallel num_threads(requested) shared(actual,sums,corr,longs,worker_cpu,worker_clock_ok,metrics)
     {
         int tid=omp_get_thread_num();double s=0.0,c=0.0;long double ls=0.0L;
+        double thread_start=0.0,thread_end=0.0;
 #pragma omp single
         *actual=omp_get_num_threads();
-#pragma omp for schedule(static)
+        int thread_start_ok=metrics?thread_cpu_now_ns(&thread_start):0;
+#pragma omp for schedule(static) nowait
         for(long long i=0;i<n;++i){if(m==P_NEUMAIER)add_neumaier(v[i],&s,&c);else if(m==P_LONG)ls+=(long double)v[i];else s+=v[i];}
+        int thread_end_ok=metrics?thread_cpu_now_ns(&thread_end):0;
+        if(metrics){worker_clock_ok[tid]=thread_start_ok&&thread_end_ok&&thread_end>=thread_start;worker_cpu[tid]=worker_clock_ok[tid]?thread_end-thread_start:0.0;}
         sums[tid]=s;corr[tid]=c;longs[tid]=ls;
+    }
+    if(metrics){
+        metrics->available=1;metrics->sum_ns=0.0;metrics->min_ns=DBL_MAX;metrics->max_ns=0.0;
+        for(int i=0;i<*actual;++i){
+            if(!worker_clock_ok[i]){metrics->available=0;break;}
+            metrics->sum_ns+=worker_cpu[i];
+            if(worker_cpu[i]<metrics->min_ns)metrics->min_ns=worker_cpu[i];
+            if(worker_cpu[i]>metrics->max_ns)metrics->max_ns=worker_cpu[i];
+        }
+        if(!metrics->available){metrics->sum_ns=0.0;metrics->min_ns=0.0;metrics->max_ns=0.0;}
     }
     double result=0.0,correction=0.0;long double long_result=0.0L;
     for(int i=0;i<*actual;++i){if(m==P_NEUMAIER){add_neumaier(sums[i],&result,&correction);add_neumaier(corr[i],&result,&correction);}else if(m==P_LONG)long_result+=longs[i];else result+=sums[i];}
-    free(sums);free(corr);free(longs);
+    free(sums);free(corr);free(longs);free(worker_cpu);free(worker_clock_ok);
     if(m==P_NEUMAIER) return result+correction;
     if(m==P_LONG) return (double)long_result;
     return result;
 }
-static double run_once(const double *v,long long n,method_t m,int workers,int *actual){if(m<=S_NEUMAIER){*actual=1;return serial_sum(v,n,m);}return parallel_sum(v,n,m,workers,actual);}
+static double run_once(const double *v,long long n,method_t m,int workers,int *actual,thread_cpu_metrics_t *metrics){
+    if(metrics){metrics->available=0;metrics->sum_ns=0.0;metrics->min_ns=0.0;metrics->max_ns=0.0;}
+    if(m<=S_NEUMAIER){
+        *actual=1;
+        if(!metrics)return serial_sum(v,n,m);
+        double start=0.0,end=0.0;int start_ok=thread_cpu_now_ns(&start);
+        double result=serial_sum(v,n,m);
+        int end_ok=thread_cpu_now_ns(&end);
+        if(start_ok&&end_ok&&end>=start){metrics->available=1;metrics->sum_ns=end-start;metrics->min_ns=end-start;metrics->max_ns=end-start;}
+        return result;
+    }
+    return parallel_sum(v,n,m,workers,actual,metrics);
+}
 static result_t measure(const double *v,long long n,size_t bytes,long long expected,method_t m,int workers,double baseline){
     result_t r={0};r.name=name_of(m);r.workers=workers;r.bytes=bytes;r.actual_min=256;
-    for(int i=0;i<WARM+REP;++i){int actual=1;double c0=now_ns(CLOCK_PROCESS_CPUTIME_ID),w0=now_ns(CLOCK_MONOTONIC);double value=run_once(v,n,m,workers,&actual);double wall=now_ns(CLOCK_MONOTONIC)-w0,cpu=now_ns(CLOCK_PROCESS_CPUTIME_ID)-c0;
-        if(i>=WARM){int k=i-WARM;r.wall[k]=wall;r.cpu[k]=cpu;r.correct+=(value==(double)expected);if(actual<r.actual_min)r.actual_min=actual;if(actual>r.actual_max)r.actual_max=actual;}}
+    for(int i=0;i<WARM+REP;++i){int actual=1;thread_cpu_metrics_t worker_cpu={0};double c0=now_ns(CLOCK_PROCESS_CPUTIME_ID),w0=now_ns(CLOCK_MONOTONIC);double value=run_once(v,n,m,workers,&actual,i>=WARM?&worker_cpu:NULL);double wall=now_ns(CLOCK_MONOTONIC)-w0,cpu=now_ns(CLOCK_PROCESS_CPUTIME_ID)-c0;
+        if(i>=WARM){int k=i-WARM;r.wall[k]=wall;r.cpu[k]=cpu;r.correct+=(value==(double)expected);r.worker_cpu_available[k]=worker_cpu.available;r.worker_cpu_sum[k]=worker_cpu.sum_ns;r.worker_cpu_min[k]=worker_cpu.min_ns;r.worker_cpu_max[k]=worker_cpu.max_ns;if(actual<r.actual_min)r.actual_min=actual;if(actual>r.actual_max)r.actual_max=actual;}}
     r.mw=median(r.wall);r.mc=median(r.cpu);r.speedup=baseline>0?baseline/r.mw:1.0;r.throughput=(double)bytes/r.mw;return r;
 }
 static void print_case(const result_t *r,int first){
@@ -62,6 +109,18 @@ static void print_case(const result_t *r,int first){
     for(int i=0;i<REP;++i) printf("%s%.0f",i?",":"",r->wall[i]);
     printf("],\"process_cpu_samples_ns\":[");
     for(int i=0;i<REP;++i) printf("%s%.0f",i?",":"",r->cpu[i]);
+    int worker_clock_all=1;for(int i=0;i<REP;++i)if(!r->worker_cpu_available[i])worker_clock_all=0;
+#if defined(CLOCK_THREAD_CPUTIME_ID)
+    const char *worker_clock_name="CLOCK_THREAD_CPUTIME_ID";
+#else
+    const char *worker_clock_name="unavailable";
+#endif
+    printf("],\"worker_cpu_clock\":\"%s\",\"worker_cpu_clock_available\":%s,\"worker_cpu_scope\":\"serial reduction loop or per-thread OpenMP loop body; excludes team creation, end barrier and serial merge\",\"worker_cpu_sum_samples_ns\":[",worker_clock_name,worker_clock_all?"true":"false");
+    for(int i=0;i<REP;++i){if(i)printf(",");if(worker_clock_all)printf("%.0f",r->worker_cpu_sum[i]);else printf("null");}
+    printf("],\"worker_cpu_min_samples_ns\":[");
+    for(int i=0;i<REP;++i){if(i)printf(",");if(worker_clock_all)printf("%.0f",r->worker_cpu_min[i]);else printf("null");}
+    printf("],\"worker_cpu_max_samples_ns\":[");
+    for(int i=0;i<REP;++i){if(i)printf(",");if(worker_clock_all)printf("%.0f",r->worker_cpu_max[i]);else printf("null");}
     printf("]}");
 }
 int main(int argc,char **argv){
