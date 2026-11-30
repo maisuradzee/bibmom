@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 physical-host protocol deterministic summary",
+  "type": "object",
+  "required": [
+    "protocol_id",
+    "status",
+    "primary_algorithm_count",
+    "candidate_algorithm_count",
+    "correctness_configurations_per_host",
+    "performance_configurations_per_host",
+    "total_configurations_per_host",
+    "minimum_physical_hosts",
+    "measured_runs_per_configuration",
+    "warmup_runs_per_configuration",
+    "minimum_measured_runs_across_all_hosts",
+    "execution_observed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_id": {
+      "const": "NOEMA005-PHYSICAL-HOST-2026-11-30"
+    },
+    "status": {
+      "const": "preregistered_not_executed"
+    },
+    "primary_algorithm_count": {
+      "const": 5
+    },
+    "candidate_algorithm_count": {
+      "const": 4
+    },
+    "correctness_configurations_per_host": {
+      "const": 160
+    },
+    "performance_configurations_per_host": {
+      "const": 240
+    },
+    "total_configurations_per_host": {
+      "const": 400
+    },
+    "minimum_physical_hosts": {
+      "const": 4
+    },
+    "measured_runs_per_configuration": {
+      "const": 20
+    },
+    "warmup_runs_per_configuration": {
+      "const": 5
+    },
+    "minimum_measured_runs_across_all_hosts": {
+      "const": 32000
+    },
+    "execution_observed": {
+      "const": false
+    }
+  }
+}
