@@ -1,0 +1,51 @@
+# NOEMA-2026-082 — Georgia's 2027 state water monitoring plan: Decree 447 readiness baseline
+
+**Status:** Preliminary  
+**Snapshot date:** 2026-11-30  
+**Portfolio:** AquaSignal / NOEMA-2026-006
+
+## Discovery
+
+Georgia Government Decree No. 447 of 15 September 2026 approves the procedure for planning and implementing state water-resources monitoring. It applies to relationships arising from 1 September 2026. Article 3(2)(a) requires the National Environmental Agency (NEA) to prepare the state water monitoring plan annually and submit it to the Minister for approval no later than 1 December.
+
+As of this snapshot date, 30 November 2026, the 2027 plan's submission deadline is tomorrow. The status is therefore **not yet due**. This does not establish whether NEA has already submitted the plan; no submission receipt, ministerial approval, publication or implementation record was verified in this run.
+
+## Legal facts and monitoring scope
+
+- **Article 3(2)(a):** annual submission by NEA to the Minister by 1 December.
+- **Article 3(2)(c):** access to monitoring data and information, subject to environmental-information, data-protection and confidentiality law.
+- **Article 4(1):** the plan must be representative, risk-based and use standardized methods and indices that support comparability over time.
+- **Article 4(2)-(4):** planning/reporting covers surface-water and groundwater bodies; background indicators and the methods/assumptions used to derive them must be documented.
+- **Article 5(2):** the monitoring system includes hydrological, hydrochemical, hydrobiological, hydromorphological and hydrogeological programmes.
+- **Article 6(1):** the plan details applicable biological, physico-chemical, hydromorphological, pollutant, groundwater quantitative/chemical and microbiological monitoring.
+
+## Human benefit and evidence boundary
+
+A representative, risk-based and standardized monitoring plan can improve the ability to detect changes in surface and groundwater, compare results over time and identify where more frequent operational or investigative monitoring is needed. The decree also establishes a legal basis for access to monitoring information, within privacy and confidentiality limits.
+
+**FACT:** these requirements appear in the official legal text.  
+**INFERENCE:** the plan can serve as a readiness baseline for AquaSignal, but legal requirements do not prove that monitoring stations are active or that any water source is safe.  
+**HYPOTHESIS:** a machine-readable plan checklist can identify missing coverage or metadata before approval and later compare planned versus implemented monitoring.  
+**UNTESTED IDEA:** automated reconciliation of the plan with station/sample records has not been implemented or tested.
+
+## Innovation — AquaSignal Plan Readiness Validator v0.1
+
+Added a frozen legal-requirement snapshot and a reproducible deadline-state validator. When the official plan becomes available, the validator can record requirement-by-requirement status, missing evidence, source page/section locators and the distinction between planned and implemented coverage.
+
+No plan document was retrieved. No water-quality results, private well-owner data, household identifiers, personal data, exact private-property coordinates or restricted laboratory records were added.
+
+## Next verification sequence
+
+1. After 1 December, locate an official submission or registry record and preserve its publication/submission timestamp.
+2. Verify ministerial approval separately.
+3. Verify publication separately and record the exact document version and SHA-256.
+4. Compare the published plan with R01–R06, including surface/groundwater coverage, risk rationale, methods, units, frequencies, quality control and public-access conditions.
+5. Verify implementation only from operational monitoring records, not from the plan itself.
+
+## Limitations
+
+- This is a legal readiness snapshot, not a water-quality assessment.
+- The 1 December date is a submission deadline to the Minister, not an approval/publication deadline.
+- No evidence of submission, approval, publication or implementation was retrieved.
+- The plan's monitoring coverage cannot be assumed to equal operating coverage.
+- No private or restricted source data are stored.
