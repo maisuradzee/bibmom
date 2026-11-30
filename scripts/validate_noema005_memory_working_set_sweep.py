@@ -61,6 +61,7 @@ def host_context_key(report: dict[str, Any]) -> tuple[Any, ...]:
         provenance.get("cgroup_cpu_max"),
         provenance.get("cgroup_cpuset_cpus"),
         json.dumps(provenance.get("reported_l3_cache"), sort_keys=True, separators=(",", ":")),
+        json.dumps(provenance.get("cache_hierarchy"), sort_keys=True, separators=(",", ":")),
     )
 
 
@@ -80,6 +81,15 @@ def validate_protocol(protocol: dict[str, Any], schema: dict[str, Any]) -> None:
     errors = sorted(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(protocol), key=lambda e: list(e.path))
     if errors:
         raise ValueError("protocol schema validation failed: " + "; ".join(error.message for error in errors))
+    expected = [
+        ("24MiB", 1048576, 25165824),
+        ("96MiB", 4194304, 100663296),
+        ("384MiB", 16777216, 402653184),
+        ("768MiB", 33554432, 805306368),
+    ]
+    actual = [(item["label"], item["repeat_count"], item["expected_bytes"]) for item in protocol["working_sets"]]
+    if actual != expected:
+        raise ValueError("protocol working-set matrix differs from the preregistered four-size sequence")
     for item in protocol["working_sets"]:
         if item["expected_bytes"] != item["repeat_count"] * 3 * 8:
             raise ValueError("protocol expected_bytes must equal repeat_count × 3 × binary64 size")
@@ -183,6 +193,10 @@ def validate_sweep(sweep: dict[str, Any], protocol: dict[str, Any], schema: dict
         report = item["report"]
         validate_report(report)
         reports.append(report)
+        if report["warmups"] != protocol["warmups"] or report["repetitions"] != protocol["measured_repetitions"]:
+            raise ValueError("embedded report warm-up or measured repetition count differs from protocol")
+        if report["workers"] != protocol["workers"]:
+            raise ValueError("embedded report worker matrix differs from protocol")
         if item["label"] != specification["label"] or item["repeat_count"] != specification["repeat_count"]:
             raise ValueError("working-set identity differs from protocol")
         expected_bytes = specification["expected_bytes"]
