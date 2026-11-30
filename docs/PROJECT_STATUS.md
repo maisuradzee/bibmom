@@ -28,7 +28,7 @@
 - PR #512: Quality CI 1,667 passed / 1 optional skip; WRP, native x86-64/ARM64 and memory-backed workflow passed.
 - PR #513: Quality CI 1,678 passed / 1 skip; WRP and native x86-64/ARM64 passed.
 - PR #514: Quality CI 1,686 passed / 1 skip; both frozen memory/cache-context reproducers passed; WRP and native x86-64/ARM64 passed.
-- Main `a449b60d5822105d3aaa2d9f47764d45e474e195`: WRP and Pages deployment passed. Quality CI run 46354975656 was still in progress at this snapshot; do not mark it successful until its conclusion is read.
+- Main `60566077096a4639d152cad65b08ba818a984a81`: Quality CI 1,689 passed / 1 optional skip; WRP and Pages deployment passed. Main `a449b60d5822105d3aaa2d9f47764d45e474e195` was awaiting post-PR #518 Quality CI and Pages verification at this snapshot.
 - Full run record: `docs/run-audits/2026-11-30-run-112.md`.
 
 ---
