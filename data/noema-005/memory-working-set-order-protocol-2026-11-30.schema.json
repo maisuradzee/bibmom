@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 counterbalanced measurement-order preregistration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "parent_study_id",
+    "experiment_id",
+    "snapshot_date",
+    "status",
+    "research_question",
+    "case_ids",
+    "seed",
+    "randomization",
+    "measurement_design",
+    "source_audit",
+    "implementation_status",
+    "interpretation",
+    "limitations",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-081"
+    },
+    "parent_study_id": {
+      "const": "NOEMA-2026-078"
+    },
+    "experiment_id": {
+      "const": "NOEMA-2026-005-MEMORY-003"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "preregistered_not_executed"
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 40
+    },
+    "case_ids": {
+      "const": [
+        "naive_serial@1",
+        "long_double_serial@1",
+        "neumaier_serial@1",
+        "naive_openmp_partial@1",
+        "naive_openmp_partial@2",
+        "naive_openmp_partial@4",
+        "naive_openmp_partial@8",
+        "long_double_openmp_partial@1",
+        "long_double_openmp_partial@2",
+        "long_double_openmp_partial@4",
+        "long_double_openmp_partial@8",
+        "neumaier_openmp_state@1",
+        "neumaier_openmp_state@2",
+        "neumaier_openmp_state@4",
+        "neumaier_openmp_state@8"
+      ]
+    },
+    "seed": {
+      "const": 20261130
+    },
+    "randomization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "domain_separator",
+        "base_order",
+        "round_offsets",
+        "schedule_sha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256 counter-mode Fisher-Yates with rejection sampling"
+        },
+        "domain_separator": {
+          "const": "NOEMA-005-ORDER-v1"
+        },
+        "base_order": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "naive_serial@1",
+              "long_double_serial@1",
+              "neumaier_serial@1",
+              "naive_openmp_partial@1",
+              "naive_openmp_partial@2",
+              "naive_openmp_partial@4",
+              "naive_openmp_partial@8",
+              "long_double_openmp_partial@1",
+              "long_double_openmp_partial@2",
+              "long_double_openmp_partial@4",
+              "long_double_openmp_partial@8",
+              "neumaier_openmp_state@1",
+              "neumaier_openmp_state@2",
+              "neumaier_openmp_state@4",
+              "neumaier_openmp_state@8"
+            ]
+          }
+        },
+        "round_offsets": {
+          "const": [
+            0,
+            4,
+            8,
+            12,
+            1
+          ]
+        },
+        "schedule_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "measurement_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warmups_per_case",
+        "measured_rounds",
+        "cases_per_round",
+        "measured_runs_per_working_set",
+        "working_set_order_mib",
+        "warmup_order",
+        "speedup_calculation",
+        "timing_samples"
+      ],
+      "properties": {
+        "warmups_per_case": {
+          "const": 1
+        },
+        "measured_rounds": {
+          "const": 5
+        },
+        "cases_per_round": {
+          "const": 15
+        },
+        "measured_runs_per_working_set": {
+          "const": 75
+        },
+        "working_set_order_mib": {
+          "const": [
+            24,
+            96,
+            384,
+            768
+          ]
+        },
+        "warmup_order": {
+          "const": "reverse of base_order"
+        },
+        "speedup_calculation": {
+          "type": "string",
+          "minLength": 30
+        },
+        "timing_samples": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "source_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_main_sha",
+        "source_file",
+        "observed_order",
+        "working_set_order",
+        "interpretation"
+      ],
+      "properties": {
+        "baseline_main_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "source_file": {
+          "const": "scripts/noema005_memory_bandwidth_benchmark.c"
+        },
+        "observed_order": {
+          "type": "string",
+          "minLength": 40
+        },
+        "working_set_order": {
+          "type": "string",
+          "minLength": 20
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "implementation_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheduler_prototype",
+        "native_c_runner_integration",
+        "benchmark_execution"
+      ],
+      "properties": {
+        "scheduler_prototype": {
+          "const": "implemented_and_tested"
+        },
+        "native_c_runner_integration": {
+          "const": "not_yet_implemented"
+        },
+        "benchmark_execution": {
+          "const": "not_executed"
+        }
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_status",
+        "claim",
+        "causal_or_performance_claim_permitted"
+      ],
+      "properties": {
+        "evidence_status": {
+          "const": "UNTESTED_IDEA"
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 50
+        },
+        "causal_or_performance_claim_permitted": {
+          "const": false
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "authors",
+          "citation",
+          "url",
+          "type",
+          "publication_date",
+          "accessed_at",
+          "use"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "authors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "citation": {
+            "type": "string",
+            "minLength": 15
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "use": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    }
+  }
+}
