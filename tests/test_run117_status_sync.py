@@ -44,13 +44,17 @@ class Run117StatusSyncTests(unittest.TestCase):
             {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-009"},
         )
 
-    def test_catalogue_remains_preliminary_only(self):
+    def test_catalogue_adds_run118_preliminary_only(self):
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 72)
+        self.assertEqual(len(records), 73)
         self.assertTrue(all(item["status"] == "preliminary" for item in records))
         self.assertEqual(sum(item["status"] == "published" for item in records), 0)
         aqua = next(item for item in records if item["id"] == "NOEMA-2026-082")
         self.assertEqual(aqua["version"], "1.1")
+        run118 = next(item for item in records if item["id"] == "NOEMA-2026-083")
+        self.assertEqual(run118["status"], "preliminary")
+        self.assertEqual(run118["version"], "1.0")
+        self.assertIn("one hosted", run118["summary"])
 
     def test_aquasignal_annex_access_is_fail_closed(self):
         attempt = self.aqua["retrieval_attempt"]
