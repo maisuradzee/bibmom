@@ -9,7 +9,7 @@
 - **INFRA-001:** Main remains unprotected and PR #429 remains unmerged/owner blocked. No restore or security certification was performed.
 - **Portfolio:** five active streams; **65 Preliminary / 0 Published** after indexing NOEMA-2026-076. NOEMA-007 and NOEMA-009 remain data-blocked; no new outcomes were invented.
 
-Full audit: [Run107](docs/run-audits/2026-11-30-run-107.md). New research: [NOEMA-2026-076](research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md).
+PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality + WRP passed); [NOEMA-005 #497](https://github.com/maisuradzee/bibmom/pull/497) (quality + native replication + WRP passed; independent review pending). Main's Run106 Pages deployment succeeded for exact SHA `bd0d6d056bff4689b324bad852d610b00124f183`. Full audit: [Run107](docs/run-audits/2026-11-30-run-107.md). New research: [NOEMA-2026-076](research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md).
 
 ---
 
