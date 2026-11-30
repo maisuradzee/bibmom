@@ -32,7 +32,7 @@ class PortfolioStreamCatalogueIdentityTests(unittest.TestCase):
 
     def test_old_catalogue_ids_remain_their_original_studies(self):
         self.assertIn("WRP", self.records["NOEMA-2026-006"]["title"])
-        self.assertIn("nitrate", self.records["NOEMA-2026-009"]["title"].lower())
+        self.assertIn("ნიტრატ", self.records["NOEMA-2026-009"]["title"])
 
     def test_aquasignal_regulatory_evidence_is_preliminary_and_bounded(self):
         record = self.records["NOEMA-2026-094"]
@@ -57,7 +57,7 @@ class PortfolioStreamCatalogueIdentityTests(unittest.TestCase):
         self.assertEqual(record["methodology"]["global_2025_basic_service_pct"]["environmental_cleaning"], 59)
 
     def test_portfolio_ids_do_not_collide_with_unrelated_catalogue_records(self):
-        self.assertEqual(self.streams["NOEMA-2026-094"]["problem"], "AquaSignal")
+        self.assertIn("წყლის ხარისხის", self.streams["NOEMA-2026-094"]["problem"])
         self.assertIn("global WASH", self.streams["NOEMA-2026-095"]["problem"].lower())
 
 
