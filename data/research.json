@@ -3831,7 +3831,7 @@
       "summary": "UNDRR/WMO/IFRC/ITU-ის 2026 ოპერაციული სახელმძღვანელო და 2025 წლის რეცენზირებული მიმოხილვა მიუთითებს, რომ გაფრთხილებებში ენობრივი, არხისა და ხელმისაწვდომობის ბარიერები მნიშვნელოვანია, მათ შორის მობილური და დროებით ადგილზე მყოფი მოსახლეობისთვის. UNDRR-ის 2023 გლობალურ გამოკითხვაში (6,342 პასუხი, 132 ქვეყანა) მხოლოდ 11% ცნობდა ეროვნულ DRR გეგმებს, 14% — სუბნაციონალურ გეგმებს; 8% ამბობდა, რომ ადგილობრივი გეგმები შეზღუდული შესაძლებლობის საჭიროებებს ითვალისწინებდა, ხოლო 86% არ მონაწილეობდა ადგილობრივ გადაწყვეტილებებში. ეს გლობალური სიგნალებია და არა საქართველოს შეფასება. შეიქმნა სინთეზური, აგრეგირებული channel-language-format assessment contract, რომელიც ადამიანის მიღებას, გაგებასა და მოქმედების შესაძლებლობას ცალკე მნიშვნელებით ზომავს; უარყოფს პერსონალურ/მგრძნობიარე ველებსა და დაუმტკიცებელ observed aggregate-ს. საქართველოს საველე პილოტი ან მიზეზობრივი ეფექტი ჯერ არ არსებობს. Run112 adds a coarse, source-attributed area-time presence-context dimension (usual resident, temporary presence, transit/service hub, work/school, movement-constraint accessibility, not assessed) without person-level mobility/disability/migration status, device IDs, raw device logs or exact coordinates. UNDRR's 2026 MHEWS report records 136 reporting countries and 64 with all four pillars (47.1% by arithmetic); this is country-level capability reporting, not population coverage. Updated four-cell fixture is synthetic only; no Georgian mobility/warning data or impact estimate.",
       "file": "research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md",
       "status": "preliminary",
-      "version": "1.1",
+      "version": "1.2",
       "sources": [
         {
           "title": "Early Warning Systems for Mobile Populations: Operational Guidance",
@@ -3911,7 +3911,6 @@
             "temporary_presence",
             "transit_or_service_hub_presence",
             "work_or_school_presence",
-            "movement_constraint_accessibility",
             "not_assessed"
           ],
           "aggregation_level": "coarse area-time context",
@@ -3920,7 +3919,9 @@
           "raw_device_logs_collected": false,
           "synthetic_fixture": "data/noema-007/warning-accessibility-assessment-synthetic.json",
           "frozen_derived_result": "data/noema-007/warning-accessibility-assessment-derived-2026-11-30.json",
-          "reproduction": "python scripts/reproduce_noema007_warning_accessibility.py"
+          "reproduction": "python scripts/reproduce_noema007_warning_accessibility.py",
+          "accessibility_representation": "channel and format fields; not a presence-context category",
+          "unassessed_context_rule": "not_assessed basis with NOT- source reference is valid for both synthetic and observed aggregate records"
         }
       },
       "limitations": [
@@ -3932,7 +3933,8 @@
         "The minimum cell size of 10 is an engineering suppression floor, not a legal safe harbor or a guarantee against re-identification.",
         "No causal effect, national ranking or improvement in Georgian warning outcomes is claimed.",
         "The new presence-context cells are synthetic only; no Georgian mobility, transport, facility or community aggregates were accessed.",
-        "The 2026 MHEWS 136/64 counts describe country-level reported capability, not population reach or mobile-population warning coverage."
+        "The 2026 MHEWS 136/64 counts describe country-level reported capability, not population reach or mobile-population warning coverage.",
+        "Presence context is an area-time setting only; accessibility is represented separately by channel/format and must not be inferred as a person-level mobility or disability attribute."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-047-accessible-warning-action-assessment-contract-2026-11-29.md"
     },

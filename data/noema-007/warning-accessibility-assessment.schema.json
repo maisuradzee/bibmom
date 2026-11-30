@@ -281,7 +281,6 @@
               "temporary_presence",
               "transit_or_service_hub_presence",
               "work_or_school_presence",
-              "movement_constraint_accessibility",
               "not_assessed"
             ]
           },
@@ -328,8 +327,7 @@
                     "usual_resident_presence",
                     "temporary_presence",
                     "transit_or_service_hub_presence",
-                    "work_or_school_presence",
-                    "movement_constraint_accessibility"
+                    "work_or_school_presence"
                   ]
                 }
               }
