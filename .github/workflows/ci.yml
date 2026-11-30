@@ -30,6 +30,12 @@ jobs:
           python -m pip install --disable-pip-version-check numpy==2.3.4
       - name: Validate required files
         run: |
+          test -f data/noema-009/bakuriani-didi-mitarbi-eia-review-2026-11-30.json
+          test -f data/noema-009/bakuriani-didi-mitarbi-eia-review-2026-11-30.schema.json
+          test -f data/noema-009/bakuriani-didi-mitarbi-eia-review-derived-2026-11-30.json
+          test -f data/noema-009/bakuriani-didi-mitarbi-eia-review-derived.schema.json
+          test -f noema_core/eia_review_evidence.py
+          test -f tests/test_noema009_eia_review_evidence.py
           test -f index.html
           test -f assets/styles.css
           test -f assets/articles.css
