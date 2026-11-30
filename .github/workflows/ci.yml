@@ -44,6 +44,13 @@ jobs:
           test -f index.html
           test -f assets/styles.css
           test -f assets/articles.css
+          test -f noema_core/file_intake.py
+          test -f noema_core/upload_api.py
+          test -f docs/FILE_INGESTION_AND_AUDIT.md
+          test -f deploy/systemd/noema-upload-api.service
+          test -f deploy/noema-upload.env.example
+          test -f tests/test_noema_file_intake.py
+          test -f tests/test_noema_upload_api.py
           test -f requirements-site.txt
           test -f requirements-test.txt
           test -f data/research.json
@@ -956,6 +963,12 @@ jobs:
         run: python scripts/short_sequence_bias_simulation.py --trials 2000
       - name: Validate Georgia 11-basin MHRM status reconciliation
         run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_status_reconciliation.py' -v
+      - name: Validate NOEMA private file intake and structural audit
+        run: python -m unittest discover -s tests -p 'test_noema_file_intake.py' -v
+      - name: Validate authenticated NOEMA upload API
+        run: python -m unittest discover -s tests -p 'test_noema_upload_api.py' -v
+      - name: Validate NOEMA continuous file-audit worker integration
+        run: python -m unittest discover -s tests -p 'test_noema_service.py' -v
       - name: Build public site and verify publication boundary
         run: |
           python scripts/build_site.py --output "$RUNNER_TEMP/noema-site"
