@@ -59,6 +59,10 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
         self.assertIn("as zero", self.protocol["analysis"]["missingness"])
         self.assertIn("not-observed", self.protocol["analysis"]["missingness"])
 
+    def test_nonrandomised_feasibility_source_is_not_mislabelled_as_trial_or_guideline(self):
+        source = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-019-0499-1")
+        self.assertEqual(source["type"], "methodological_editorial")
+
     def test_nonrandomised_feasibility_reporting_guidance_is_present(self):
         source = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-019-0499-1")
         self.assertIn("non-randomised pilot/feasibility studies", source["use"])
