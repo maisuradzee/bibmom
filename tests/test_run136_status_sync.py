@@ -19,8 +19,8 @@ class Run136StatusSyncTests(unittest.TestCase):
             self.assertTrue(required.issubset(stream))
             self.assertTrue(stream["success_metrics"])
         ids = {stream["id"] for stream in portfolio["streams"]}
-        self.assertEqual(ids, {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
-                               "NOEMA-INFRA-001", "NOEMA-2026-009"})
+        self.assertEqual(ids, {"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007",
+                               "NOEMA-INFRA-001", "NOEMA-2026-095"})
 
     def test_noema005_run135_gate_and_noema009_source_boundary(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
@@ -34,7 +34,7 @@ class Run136StatusSyncTests(unittest.TestCase):
 
     def test_catalogue_remains_preliminary(self):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 81)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 83)
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_readme_status_and_audit_match_exact_main(self):
