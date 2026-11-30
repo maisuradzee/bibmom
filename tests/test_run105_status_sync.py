@@ -22,9 +22,10 @@ class Run105StatusSyncTests(unittest.TestCase):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
-        self.assertEqual(len(catalogue["research"]), 64)
-        self.assertEqual({x["id"] for x in catalogue["research"][-2:]}, {"NOEMA-2026-073", "NOEMA-2026-074"})
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 64)
+        self.assertEqual(len(catalogue["research"]), 65)
+        self.assertIn("NOEMA-2026-075", {item["id"] for item in catalogue["research"]})
+        self.assertEqual({x["id"] for x in catalogue["research"][-3:]}, {"NOEMA-2026-073", "NOEMA-2026-074", "NOEMA-2026-075"})
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 65)
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_infra_readback_and_exact_main_pages_deployment(self):

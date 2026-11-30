@@ -14,6 +14,8 @@
 #define MAX_WORKERS 256
 #define MAX_REPETITIONS 1000
 #define EXACT_LIMBS 40
+#define MAX_REPEAT_COUNT 1000000000000LL
+#define VALUES_PER_REPEAT 3LL
 #define LARGE_VALUE 9007199254740992.0 /* 2^53 */
 
 typedef enum { LAYOUT_TRIPLET, LAYOUT_GROUPED } layout_t;
@@ -65,7 +67,7 @@ static int parse_workers(const char *s, int out[MAX_WORKERS], int *count) {
 }
 static double value_at(long long i, long long repeats, layout_t layout) {
     if (layout == LAYOUT_TRIPLET) {
-        switch (i % 3) { case 0: return LARGE_VALUE; case 1: return 1.0; default: return -LARGE_VALUE; }
+        switch (i % VALUES_PER_REPEAT) { case 0: return LARGE_VALUE; case 1: return 1.0; default: return -LARGE_VALUE; }
     }
     if (i < repeats) return LARGE_VALUE;
     if (i < 2 * repeats) return 1.0;
@@ -374,7 +376,7 @@ static method_t serial_baseline(method_t m) {
     }
 }
 static int run_once(long long repeats, layout_t layout, method_t method, int requested, int *actual_threads) {
-    long long count = 3 * repeats;
+    long long count = VALUES_PER_REPEAT * repeats;
     *actual_threads = 1;
     if (!is_openmp(method)) {
         if (method == SERIAL_NAIVE) {
@@ -493,7 +495,7 @@ int main(int argc, char **argv) {
     int warmups = 1, repetitions = 5;
     for (int i = 1; i < argc; ++i) {
         if (!strcmp(argv[i], "--repeat-count") && i + 1 < argc) {
-            if (!parse_positive(argv[++i], &repeats) || repeats > 1000000000000LL) return 2;
+            if (!parse_positive(argv[++i], &repeats) || repeats > MAX_REPEAT_COUNT) return 2;
         } else if (!strcmp(argv[i], "--workers") && i + 1 < argc) {
             if (!parse_workers(argv[++i], workers, &worker_count)) return 2;
         } else if (!strcmp(argv[i], "--warmups") && i + 1 < argc) {
@@ -508,7 +510,7 @@ int main(int argc, char **argv) {
     const method_t serial_methods[] = {SERIAL_NAIVE,SERIAL_LONG_DOUBLE,SERIAL_PAIRWISE,SERIAL_NEUMAIER,SERIAL_EXACT};
     const method_t parallel_methods[] = {OMP_NAIVE,OMP_LONG_DOUBLE,OMP_PAIRWISE,OMP_NEUMAIER,OMP_EXACT};
     const int cases_expected = 2 * (5 + 5 * worker_count);
-    printf("{\"study_id\":\"NOEMA-2026-005\",\"experiment_id\":\"NOEMA-2026-005-NATIVE-ACCUMULATORS-001\",\"exact_accumulator_self_test_passed\":true,\"repeat_count\":%lld,\"warmups\":%d,\"repetitions\":%d,\"workers\":[", repeats, warmups, repetitions);
+    printf("{\"study_id\":\"NOEMA-2026-005\",\"experiment_id\":\"NOEMA-2026-005-NATIVE-ACCUMULATORS-001\",\"exact_accumulator_self_test_passed\":true,\"repeat_count\":%lld,\"max_repeat_count\":%lld,\"values_per_repeat\":%lld,\"warmups\":%d,\"repetitions\":%d,\"workers\":[", repeats, MAX_REPEAT_COUNT, VALUES_PER_REPEAT, warmups, repetitions);
     for (int i = 0; i < worker_count; ++i) printf("%s%d", i ? "," : "", workers[i]);
     printf("],\"cases_expected\":%d,\"long_double_mant_dig\":%d,\"sizeof_long_double\":%zu,\"openmp_version\":%d,\"cpu_count\":%d,\"cases\":[", cases_expected, LDBL_MANT_DIG, sizeof(long double), _OPENMP, omp_get_num_procs());
     int first = 1;

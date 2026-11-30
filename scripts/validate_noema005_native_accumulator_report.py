@@ -37,6 +37,14 @@ def validate(report: dict, *, root: Path = ROOT, require_exact: bool = True) -> 
     workers = report.get("workers")
     if not isinstance(repeats, int) or repeats < 1:
         errors.append("repeat_count must be positive")
+    max_repeat_count = report.get("max_repeat_count")
+    values_per_repeat = report.get("values_per_repeat")
+    if max_repeat_count != 1_000_000_000_000:
+        errors.append("max_repeat_count metadata mismatch")
+    if values_per_repeat != 3:
+        errors.append("values_per_repeat metadata mismatch")
+    if isinstance(repeats, int) and isinstance(max_repeat_count, int) and repeats > max_repeat_count:
+        errors.append("repeat_count exceeds the declared native source cap")
     if not isinstance(repetitions, int) or repetitions < 1:
         errors.append("repetitions must be positive")
     if not isinstance(workers, list) or not workers or any(

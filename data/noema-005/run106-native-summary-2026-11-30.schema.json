@@ -1,0 +1,728 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run106 hosted native accumulator replication",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "snapshot_date",
+    "status",
+    "source_code",
+    "workflow",
+    "configuration",
+    "runners",
+    "accuracy_by_method",
+    "exact_openmp_timing",
+    "cross_checks",
+    "evidence_classification",
+    "limitations",
+    "next_step",
+    "sanitization",
+    "repeat_workflow",
+    "repeat_runners",
+    "repeat_accuracy_by_method",
+    "repeat_exact_openmp_timing",
+    "timing_repeatability"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-075"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "status": {
+      "const": "preliminary"
+    },
+    "source_code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "experiment_source_commit_sha",
+        "git_blob_sha1",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "const": "scripts/noema005_native_accumulator_benchmark.c"
+        },
+        "experiment_source_commit_sha": {
+          "const": "e73f7f180cd426027892a788bbd90f8d5d8e7d23"
+        },
+        "git_blob_sha1": {
+          "const": "50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1"
+        },
+        "sha256": {
+          "const": "87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023"
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "url",
+        "conclusion",
+        "experiment_head_sha",
+        "jobs",
+        "artifacts"
+      ],
+      "properties": {
+        "run_id": {
+          "const": 46327602977
+        },
+        "url": {
+          "const": "https://github.com/maisuradzee/bibmom/actions/runs/46327602977"
+        },
+        "conclusion": {
+          "const": "success"
+        },
+        "experiment_head_sha": {
+          "const": "e73f7f180cd426027892a788bbd90f8d5d8e7d23"
+        },
+        "jobs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "linux_x86_64",
+            "linux_arm64"
+          ],
+          "properties": {
+            "linux_x86_64": {
+              "const": "success"
+            },
+            "linux_arm64": {
+              "const": "success"
+            }
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "architecture",
+              "artifact_id",
+              "name",
+              "zip_sha256",
+              "raw_report_path",
+              "raw_report_sha256"
+            ],
+            "properties": {
+              "architecture": {
+                "enum": [
+                  "linux-x86_64",
+                  "linux-arm64"
+                ]
+              },
+              "artifact_id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "zip_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "raw_report_path": {
+                "type": "string"
+              },
+              "raw_report_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repeat_count",
+        "values_per_repeat",
+        "layouts",
+        "methods",
+        "workers",
+        "warmups",
+        "repetitions",
+        "cases_per_architecture",
+        "measured_reductions_per_architecture",
+        "measured_reductions_total",
+        "reported_cpu_count_per_architecture"
+      ],
+      "properties": {
+        "repeat_count": {
+          "const": 250000
+        },
+        "values_per_repeat": {
+          "const": 3
+        },
+        "layouts": {
+          "const": [
+            "triplet_order",
+            "grouped_cancellation"
+          ]
+        },
+        "methods": {
+          "const": [
+            "naive",
+            "long_double",
+            "pairwise",
+            "neumaier",
+            "exact_superaccumulator"
+          ]
+        },
+        "workers": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "warmups": {
+          "const": 1
+        },
+        "repetitions": {
+          "const": 5
+        },
+        "cases_per_architecture": {
+          "const": 50
+        },
+        "measured_reductions_per_architecture": {
+          "const": 250
+        },
+        "measured_reductions_total": {
+          "const": 500
+        },
+        "reported_cpu_count_per_architecture": {
+          "const": 4
+        }
+      }
+    },
+    "runners": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linux_x86_64",
+        "linux_arm64"
+      ],
+      "properties": {
+        "linux_x86_64": {
+          "$ref": "#/$defs/runner"
+        },
+        "linux_arm64": {
+          "$ref": "#/$defs/runner"
+        }
+      }
+    },
+    "accuracy_by_method": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "additionalProperties": {
+        "$ref": "#/$defs/methodAccuracy"
+      }
+    },
+    "exact_openmp_timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linux_x86_64",
+        "linux_arm64"
+      ],
+      "properties": {
+        "linux_x86_64": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/timing"
+          }
+        },
+        "linux_arm64": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/timing"
+          }
+        }
+      }
+    },
+    "cross_checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mpfr_version",
+        "mpfr_rounding_tests",
+        "integer_decimal_oracle_tests",
+        "exact_accumulator_self_test"
+      ],
+      "properties": {
+        "mpfr_version": {
+          "const": "4.2.1"
+        },
+        "mpfr_rounding_tests": {
+          "const": "success_on_both_architectures"
+        },
+        "integer_decimal_oracle_tests": {
+          "const": "success_on_both_architectures"
+        },
+        "exact_accumulator_self_test": {
+          "const": "passed_on_both_architectures"
+        }
+      }
+    },
+    "evidence_classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fact",
+        "reproduced_result",
+        "inference",
+        "hypothesis",
+        "untested_idea"
+      ],
+      "properties": {
+        "fact": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "reproduced_result": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "inference": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "hypothesis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "untested_idea": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 20
+    },
+    "sanitization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied",
+        "fields_removed",
+        "fields_retained",
+        "purpose"
+      ],
+      "properties": {
+        "applied": {
+          "const": true
+        },
+        "fields_removed": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "fields_retained": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "string"
+          }
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    },
+    "repeat_workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "url",
+        "conclusion",
+        "experiment_head_sha",
+        "jobs",
+        "artifacts"
+      ],
+      "properties": {
+        "run_id": {
+          "const": 46328581751
+        },
+        "url": {
+          "const": "https://github.com/maisuradzee/bibmom/actions/runs/46328581751"
+        },
+        "conclusion": {
+          "const": "success"
+        },
+        "experiment_head_sha": {
+          "const": "1fc4cb7ba703b66a336fac52cf3676759bd0443b"
+        },
+        "jobs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "linux_x86_64",
+            "linux_arm64"
+          ],
+          "properties": {
+            "linux_x86_64": {
+              "const": "success"
+            },
+            "linux_arm64": {
+              "const": "success"
+            }
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "architecture",
+              "artifact_id",
+              "name",
+              "zip_sha256",
+              "raw_report_path",
+              "raw_report_sha256"
+            ],
+            "properties": {
+              "architecture": {
+                "enum": [
+                  "linux-x86_64",
+                  "linux-arm64"
+                ]
+              },
+              "artifact_id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "zip_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "raw_report_path": {
+                "type": "string"
+              },
+              "raw_report_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "repeat_runners": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linux_x86_64",
+        "linux_arm64"
+      ],
+      "properties": {
+        "linux_x86_64": {
+          "$ref": "#/$defs/runner"
+        },
+        "linux_arm64": {
+          "$ref": "#/$defs/runner"
+        }
+      }
+    },
+    "repeat_accuracy_by_method": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "additionalProperties": {
+        "$ref": "#/$defs/methodAccuracy"
+      }
+    },
+    "repeat_exact_openmp_timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linux_x86_64",
+        "linux_arm64"
+      ],
+      "properties": {
+        "linux_x86_64": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/timing"
+          }
+        },
+        "linux_arm64": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/timing"
+          }
+        }
+      }
+    },
+    "timing_repeatability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linux_x86_64",
+        "linux_arm64"
+      ],
+      "properties": {
+        "linux_x86_64": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_worker_speedup_ratio_across_runs",
+            "median_absolute_speedup_delta",
+            "interpretation"
+          ],
+          "properties": {
+            "max_worker_speedup_ratio_across_runs": {
+              "type": "number",
+              "minimum": 1
+            },
+            "median_absolute_speedup_delta": {
+              "type": "number",
+              "minimum": 0
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        },
+        "linux_arm64": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_worker_speedup_ratio_across_runs",
+            "median_absolute_speedup_delta",
+            "interpretation"
+          ],
+          "properties": {
+            "max_worker_speedup_ratio_across_runs": {
+              "type": "number",
+              "minimum": 1
+            },
+            "median_absolute_speedup_delta": {
+              "type": "number",
+              "minimum": 0
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecture",
+        "runner_image",
+        "os",
+        "compiler_family",
+        "compiler_version",
+        "python_implementation",
+        "python_version",
+        "cpu_count",
+        "openmp_version",
+        "long_double_mant_dig",
+        "sizeof_long_double",
+        "process_peak_rss",
+        "process_peak_rss_unit"
+      ],
+      "properties": {
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "aarch64"
+          ]
+        },
+        "runner_image": {
+          "enum": [
+            "ubuntu-24.04",
+            "ubuntu-24.04-arm"
+          ]
+        },
+        "os": {
+          "const": "Linux 24.04"
+        },
+        "compiler_family": {
+          "const": "GCC"
+        },
+        "compiler_version": {
+          "const": "13.3.0"
+        },
+        "python_implementation": {
+          "const": "CPython"
+        },
+        "python_version": {
+          "const": "3.13.18"
+        },
+        "cpu_count": {
+          "const": 4
+        },
+        "openmp_version": {
+          "const": 201511
+        },
+        "long_double_mant_dig": {
+          "enum": [
+            64,
+            113
+          ]
+        },
+        "sizeof_long_double": {
+          "const": 16
+        },
+        "process_peak_rss": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "process_peak_rss_unit": {
+          "const": "KiB"
+        }
+      }
+    },
+    "count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "total"
+      ],
+      "properties": {
+        "correct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "methodAccuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linux_x86_64",
+        "linux_arm64",
+        "aggregate"
+      ],
+      "properties": {
+        "linux_x86_64": {
+          "$ref": "#/$defs/count"
+        },
+        "linux_arm64": {
+          "$ref": "#/$defs/count"
+        },
+        "aggregate": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layout",
+        "workers",
+        "median_wall_ms",
+        "speedup_vs_matching_serial",
+        "median_cpu_wall_ratio"
+      ],
+      "properties": {
+        "layout": {
+          "enum": [
+            "triplet_order",
+            "grouped_cancellation"
+          ]
+        },
+        "workers": {
+          "enum": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "median_wall_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "speedup_vs_matching_serial": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "median_cpu_wall_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}
