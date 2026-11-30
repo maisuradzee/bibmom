@@ -1,6 +1,6 @@
 ## Run134 — 2026-11-30
 
-Run134 adds a separate bit-field exact-summation cross-check to NOEMA-005 (Research ID NOEMA-2026-073, draft only). On managed CPython 3.13.5/Linux x86-64, 16,376 selected singleton cases across all 2,047 finite exponent fields, 500 seeded Fraction-reference arrays (4,375 values), 2,000 simulated integer partition/merge trials, 24 cancellation permutations and four ties-to-even fixtures produced zero mismatches. The partition trials did not start CPU threads; no C/OpenMP, MPFR, performance or bare-metal claim is made.
+Run134 adds a separate bit-field exact-summation cross-check to NOEMA-005 (Research ID NOEMA-2026-134, draft only). On managed CPython 3.13.5/Linux x86-64, 16,376 selected singleton cases across all 2,047 finite exponent fields, 500 seeded Fraction-reference arrays (4,375 values), 2,000 simulated integer partition/merge trials, 24 cancellation permutations and four ties-to-even fixtures produced zero mismatches. The partition trials did not start CPU threads; no C/OpenMP, MPFR, performance or bare-metal claim is made.
 
 INFRA-001 was re-read at Main `0b88c62730f2be7c8aca7119368fd82f36e1c916`: branch metadata still reports `protected=false`, repository rulesets remain empty, and Issue #362 is open. PR #429, #358 and #558 remain diverged; no rebase, restore or protection change occurred.
 
@@ -354,7 +354,7 @@ Full audit: docs/run-audits/2026-11-30-run-110.md.
 **Frozen reproduction:** WRP cross-format run [46323629006](https://github.com/maisuradzee/bibmom/actions/runs/46323629006) succeeded.  
 **Pages:** exact-Main build and deploy [46323628751](https://github.com/maisuradzee/bibmom/actions/runs/46323628751) both succeeded. Portal deployment is verified for this SHA.
 
-### NOEMA-007 — Georgia meteo.gov.ge app evidence (NOEMA-2026-073)
+### NOEMA-007 — Georgia meteo.gov.ge app evidence (NOEMA-2026-134)
 
 - NEA's 2026-11-16 COP31 announcement identifies the Agency-developed meteo.gov.ge app and its forecast/hydrological/early-warning purpose.
 - Google Play lists 1K+ downloads and developer-declared location/device-or-other-ID categories with data not encrypted. Apple lists version 1.1.1, English/Georgian, four ratings and developer-declared data not collected; accessibility features are not indicated.
@@ -3043,3 +3043,5 @@ PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh r
 - QULUP Run12 read-only audit and copy-only V90 parity verification are documented separately in [QULUP PR #5](https://github.com/maisuradzee/qulani-/pull/5). No QULUP production deployment or Supabase write occurred.
 
 Five research streams remain active; catalogue remains 81 Preliminary / 0 Published. No new stream or Published study was added.
+
+Run134 metadata correction: the new NOEMA-005 draft uses unique ID NOEMA-2026-134; the pre-existing NOEMA-2026-073 NEA app study remains unchanged. See corrective PR #588.

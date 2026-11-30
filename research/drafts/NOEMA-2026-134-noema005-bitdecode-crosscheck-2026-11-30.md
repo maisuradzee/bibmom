@@ -1,6 +1,6 @@
-# NOEMA-2026-073 — Bit-level independent cross-check of the exact binary64 integer lattice
+# NOEMA-2026-134 — Bit-level independent cross-check of the exact binary64 integer lattice
 
-- **ID:** NOEMA-2026-073
+- **ID:** NOEMA-2026-134
 - **სტატუსი:** draft
 - **მტკიცებულების სტატუსი:** FACT | REPRODUCED RESULT | INFERENCE | HYPOTHESIS | UNTESTED IDEA
 - **თარიღი:** 2026-11-30
