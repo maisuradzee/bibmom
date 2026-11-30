@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-009 EIA review deterministic summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "snapshot_date",
+    "notice_start_date",
+    "hearing_date",
+    "written_comment_deadline",
+    "portal_publication_date",
+    "hearing_notice_publication_timestamp",
+    "timeline_assessment",
+    "legal_compliance_claim",
+    "eia_report_retrieved",
+    "reviewed_matrix_items",
+    "total_matrix_items"
+  ],
+  "properties": {
+    "record_id": {
+      "const": "NOEMA-2026-065"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notice_start_date": {
+      "const": "2026-11-19"
+    },
+    "hearing_date": {
+      "const": "2026-12-29"
+    },
+    "written_comment_deadline": {
+      "const": "2027-01-20"
+    },
+    "portal_publication_date": {
+      "type": "null"
+    },
+    "hearing_notice_publication_timestamp": {
+      "type": "null"
+    },
+    "timeline_assessment": {
+      "const": "not_verifiable"
+    },
+    "legal_compliance_claim": {
+      "const": false
+    },
+    "eia_report_retrieved": {
+      "const": false
+    },
+    "reviewed_matrix_items": {
+      "const": 0
+    },
+    "total_matrix_items": {
+      "const": 10
+    }
+  }
+}
