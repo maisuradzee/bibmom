@@ -1,10 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NOEMA-005 physical-host benchmark preregistration",
+  "title": "NOEMA-005 source-aligned physical-host benchmark preregistration revision 2",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "schema_version",
     "protocol_id",
+    "protocol_revision",
     "record_id",
     "snapshot_date",
     "status",
@@ -17,7 +19,11 @@
     "candidate_algorithms",
     "correctness_fixtures",
     "performance_workloads",
-    "input_sizes",
+    "repeat_counts",
+    "values_per_repeat",
+    "element_counts",
+    "source_contract",
+    "deferred_workloads",
     "requested_team_sizes",
     "openmp_schedules",
     "hardware_requirements",
@@ -28,13 +34,15 @@
     "execution_observed",
     "limitations"
   ],
-  "additionalProperties": false,
   "properties": {
     "schema_version": {
       "const": 1
     },
     "protocol_id": {
-      "const": "NOEMA005-PHYSICAL-HOST-2026-11-30"
+      "const": "NOEMA005-PHYSICAL-HOST-2026-11-30-R2"
+    },
+    "protocol_revision": {
+      "const": 2
     },
     "record_id": {
       "const": "NOEMA-2026-078"
@@ -63,19 +71,20 @@
     },
     "research_question": {
       "type": "string",
-      "minLength": 40
+      "minLength": 50
     },
     "primary_algorithms": {
       "type": "array",
       "minItems": 5,
+      "maxItems": 5,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "id",
           "implementation_status",
           "guarantee_scope"
         ],
-        "additionalProperties": false,
         "properties": {
           "id": {
             "enum": [
@@ -99,14 +108,15 @@
     "candidate_algorithms": {
       "type": "array",
       "minItems": 4,
+      "maxItems": 4,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "id",
           "implementation_status",
           "source_basis"
         ],
-        "additionalProperties": false,
         "properties": {
           "id": {
             "enum": [
@@ -140,24 +150,89 @@
       }
     },
     "performance_workloads": {
-      "type": "array",
-      "minItems": 3,
-      "uniqueItems": true,
-      "items": {
-        "enum": [
-          "cancellation",
-          "mixed_exponent",
-          "resident_array"
-        ]
+      "const": [
+        "triplet_order",
+        "grouped_cancellation"
+      ]
+    },
+    "repeat_counts": {
+      "const": [
+        349525,
+        5592405
+      ]
+    },
+    "values_per_repeat": {
+      "const": 3
+    },
+    "element_counts": {
+      "const": [
+        1048575,
+        16777215
+      ]
+    },
+    "source_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_generation",
+        "layout_names",
+        "values_per_repeat",
+        "resident_array_workload_implemented",
+        "pairwise_array_role",
+        "memory_bandwidth_claim_permitted",
+        "process_peak_rss_scope"
+      ],
+      "properties": {
+        "input_generation": {
+          "const": "value_at_on_the_fly"
+        },
+        "layout_names": {
+          "const": [
+            "triplet_order",
+            "grouped_cancellation"
+          ]
+        },
+        "values_per_repeat": {
+          "const": 3
+        },
+        "resident_array_workload_implemented": {
+          "const": false
+        },
+        "pairwise_array_role": {
+          "const": "worker_partial_merge_only"
+        },
+        "memory_bandwidth_claim_permitted": {
+          "const": false
+        },
+        "process_peak_rss_scope": {
+          "const": "whole_benchmark_process_across_all_cases"
+        }
       }
     },
-    "input_sizes": {
+    "deferred_workloads": {
       "type": "array",
-      "minItems": 2,
-      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 1,
       "items": {
-        "type": "integer",
-        "minimum": 1
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "implementation_status",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "const": "resident_array"
+          },
+          "implementation_status": {
+            "const": "not_implemented_in_pinned_source"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 80
+          }
+        }
       }
     },
     "requested_team_sizes": {
@@ -182,6 +257,7 @@
     },
     "hardware_requirements": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "architectures",
         "minimum_physical_hosts_per_architecture",
@@ -191,7 +267,6 @@
         "vm_or_container_runs_are_bare_metal_evidence",
         "record_fields"
       ],
-      "additionalProperties": false,
       "properties": {
         "architectures": {
           "const": [
@@ -216,7 +291,7 @@
         },
         "record_fields": {
           "type": "array",
-          "minItems": 10,
+          "minItems": 17,
           "uniqueItems": true,
           "items": {
             "type": "string"
@@ -226,6 +301,7 @@
     },
     "measurement": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "warmup_runs_per_configuration",
         "measured_runs_per_configuration",
@@ -235,9 +311,9 @@
         "record_actual_openmp_team_size",
         "do_not_request_more_threads_than_physical_cores",
         "performance_summaries",
-        "uncertainty"
+        "uncertainty",
+        "memory_scope"
       ],
-      "additionalProperties": false,
       "properties": {
         "warmup_runs_per_configuration": {
           "const": 5
@@ -261,28 +337,61 @@
           "const": true
         },
         "performance_summaries": {
-          "type": "array",
-          "minItems": 8,
-          "uniqueItems": true,
-          "items": {
-            "type": "string"
-          }
+          "const": [
+            "median_wall_time_ns",
+            "iqr_wall_time_ns",
+            "median_process_cpu_time_ns",
+            "cpu_to_wall_ratio",
+            "speedup_vs_matching_serial_baseline",
+            "generated_input_elements_per_s",
+            "process_peak_rss_bytes",
+            "actual_openmp_team_size"
+          ]
         },
         "uncertainty": {
           "type": "string",
           "minLength": 30
+        },
+        "memory_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "process_peak_rss_scope",
+            "per_algorithm_peak_rss_available",
+            "per_algorithm_memory_comparison_permitted",
+            "dram_bandwidth_measured",
+            "explanation"
+          ],
+          "properties": {
+            "process_peak_rss_scope": {
+              "const": "whole_benchmark_process_across_all_cases"
+            },
+            "per_algorithm_peak_rss_available": {
+              "const": false
+            },
+            "per_algorithm_memory_comparison_permitted": {
+              "const": false
+            },
+            "dram_bandwidth_measured": {
+              "const": false
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 100
+            }
+          }
         }
       }
     },
     "correctness": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "exact_oracles",
         "exact_algorithm_requirement",
         "compensated_algorithm_requirement",
         "reproducibility_requirement"
       ],
-      "additionalProperties": false,
       "properties": {
         "exact_oracles": {
           "const": [
@@ -306,6 +415,7 @@
     },
     "compile_contract": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "baseline_flags",
         "rounding_mode",
@@ -313,7 +423,6 @@
         "record_fma_support",
         "fast_math_permitted"
       ],
-      "additionalProperties": false,
       "properties": {
         "baseline_flags": {
           "const": [
@@ -339,7 +448,7 @@
     },
     "acceptance_rules": {
       "type": "array",
-      "minItems": 5,
+      "minItems": 9,
       "items": {
         "type": "string",
         "minLength": 30
@@ -350,10 +459,10 @@
     },
     "limitations": {
       "type": "array",
-      "minItems": 4,
+      "minItems": 7,
       "items": {
         "type": "string",
-        "minLength": 20
+        "minLength": 30
       }
     }
   }
