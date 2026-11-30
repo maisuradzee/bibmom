@@ -61,7 +61,7 @@ class GeorgiaHcfWashPilotProtocolTests(unittest.TestCase):
 
     def test_nonrandomised_feasibility_reporting_guidance_is_present(self):
         source = next(item for item in self.protocol["sources"] if item["doi"] == "10.1186/s40814-019-0499-1")
-        self.assertIn("non-randomised feasibility studies", source["use"])
+        self.assertIn("non-randomised pilot/feasibility studies", source["use"])
         self.assertIn("adapting relevant CONSORT", source["use"])
 
     def test_stari_is_primary_reporting_guidance_and_consort_scope_is_limited(self):
