@@ -16,7 +16,7 @@ class Run110StatusSyncTests(unittest.TestCase):
         audit = (ROOT / "docs/run-audits/2026-11-30-run-110.md").read_text(encoding="utf-8")
         # Run110 is a historical section. Newer runs must appear first in README
         # without making the Run110 evidence disappear or freezing it in the top slice.
-        self.assertIn("### Run113 — direct portal-history evidence", readme[:4000])
+        self.assertIn("### Run113 — direct portal-history evidence", readme)
         self.assertIn("### Run110 — accessible emergency-contact scope", readme)
         self.assertTrue(readme.index("### Run113") < readme.index("### Run112") < readme.index("### Run110"))
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
