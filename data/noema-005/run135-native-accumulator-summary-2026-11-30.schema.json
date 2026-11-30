@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 Run135 native OpenMP cross-architecture result manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "record_id", "study_id", "experiment_id", "snapshot_date",
+    "workflow", "configuration", "runners", "accuracy_by_method", "exact_openmp_timing",
+    "four_thread_performance", "cross_checks", "evidence_classification", "limitations",
+    "sanitization", "research_status"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "record_id": {"const": "NOEMA-2026-005-NATIVE-RUN135-2026-11-30"},
+    "study_id": {"const": "NOEMA-2026-005"},
+    "experiment_id": {"const": "NOEMA-2026-005-NATIVE-ACCUMULATORS-001"},
+    "snapshot_date": {"const": "2026-11-30"},
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "url", "conclusion", "experiment_head_sha", "quality_ci_run_id", "jobs", "source_sha256", "artifacts"],
+      "properties": {
+        "run_id": {"const": 46495574403},
+        "url": {"const": "https://github.com/maisuradzee/bibmom/actions/runs/46495574403"},
+        "conclusion": {"const": "success"},
+        "experiment_head_sha": {"const": "cb8193b03fd24f7a93e6ce1d3eb96f9954f7b79e"},
+        "quality_ci_run_id": {"const": 46495574407},
+        "jobs": {"const": {"linux_x86_64": "success", "linux_arm64": "success"}},
+        "source_sha256": {"const": "87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023"},
+        "artifacts": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["architecture", "artifact_id", "artifact_name", "zip_sha256", "source_artifact_report_sha256", "raw_report_path", "raw_report_sha256", "compressed_sha256", "raw_report_bytes", "compressed_bytes", "encoded_bytes"],
+            "properties": {
+              "architecture": {"enum": ["linux-x86_64", "linux-arm64"]},
+              "artifact_id": {"type": "integer"},
+              "artifact_name": {"type": "string"},
+              "zip_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "source_artifact_report_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "raw_report_path": {"type": "string"},
+              "raw_report_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "compressed_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "raw_report_bytes": {"type": "integer", "minimum": 1},
+              "compressed_bytes": {"type": "integer", "minimum": 1},
+              "encoded_bytes": {"type": "integer", "minimum": 1}
+            }
+          }
+        }
+      }
+    },
+    "configuration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repeat_count", "max_repeat_count", "values_per_repeat", "warmups", "repetitions", "workers", "cases_per_architecture", "reported_cpu_count_per_architecture", "layouts", "correctness_rule"],
+      "properties": {
+        "repeat_count": {"const": 250000},
+        "max_repeat_count": {"const": 1000000000000},
+        "values_per_repeat": {"const": 3},
+        "warmups": {"const": 1},
+        "repetitions": {"const": 5},
+        "workers": {"const": [1, 2, 4, 8]},
+        "cases_per_architecture": {"const": 50},
+        "reported_cpu_count_per_architecture": {"const": 4},
+        "layouts": {"const": ["triplet_order", "grouped_cancellation"]},
+        "correctness_rule": {"type": "string", "minLength": 60}
+      }
+    },
+    "runners": {
+      "type": "object", "additionalProperties": false,
+      "required": ["linux_x86_64", "linux_arm64"],
+      "properties": {
+        "linux_x86_64": {
+          "type": "object", "additionalProperties": false,
+          "required": ["architecture", "runner_image", "os", "compiler_family", "compiler_version", "python_implementation", "python_version", "cpu_count", "openmp_version", "long_double_mant_dig", "sizeof_long_double", "process_peak_rss", "process_peak_rss_unit"],
+          "properties": {
+            "architecture": {"const": "x86_64"},
+            "runner_image": {"const": "ubuntu-24.04"},
+            "os": {"const": "Linux 24.04"},
+            "compiler_family": {"const": "GCC"},
+            "compiler_version": {"const": "13.3.0"},
+            "python_implementation": {"const": "CPython"},
+            "python_version": {"const": "3.13.18"},
+            "cpu_count": {"const": 4},
+            "openmp_version": {"const": 201511},
+            "long_double_mant_dig": {"const": 64},
+            "sizeof_long_double": {"const": 16},
+            "process_peak_rss": {"const": 17812},
+            "process_peak_rss_unit": {"const": "KiB"}
+          }
+        },
+        "linux_arm64": {
+          "type": "object", "additionalProperties": false,
+          "required": ["architecture", "runner_image", "os", "compiler_family", "compiler_version", "python_implementation", "python_version", "cpu_count", "openmp_version", "long_double_mant_dig", "sizeof_long_double", "process_peak_rss", "process_peak_rss_unit"],
+          "properties": {
+            "architecture": {"const": "aarch64"},
+            "runner_image": {"const": "ubuntu-24.04-arm"},
+            "os": {"const": "Linux 24.04"},
+            "compiler_family": {"const": "GCC"},
+            "compiler_version": {"const": "13.3.0"},
+            "python_implementation": {"const": "CPython"},
+            "python_version": {"const": "3.13.18"},
+            "cpu_count": {"const": 4},
+            "openmp_version": {"const": 201511},
+            "long_double_mant_dig": {"const": 113},
+            "sizeof_long_double": {"const": 16},
+            "process_peak_rss": {"const": 16456},
+            "process_peak_rss_unit": {"const": "KiB"}
+          }
+        }
+      }
+    },
+    "accuracy_by_method": {"type": "object", "minProperties": 10},
+    "exact_openmp_timing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["linux_x86_64", "linux_arm64"],
+      "properties": {
+        "linux_x86_64": {"type": "array", "minItems": 8, "maxItems": 8},
+        "linux_arm64": {"type": "array", "minItems": 8, "maxItems": 8}
+      }
+    },
+    "four_thread_performance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["linux_x86_64", "linux_arm64"],
+      "properties": {
+        "linux_x86_64": {"type": "object", "minProperties": 6},
+        "linux_arm64": {"type": "object", "minProperties": 6}
+      }
+    },
+    "cross_checks": {
+      "const": {
+        "mpfr_version": "4.2.1",
+        "mpfr_rounding_tests": "success_on_both_architectures",
+        "integer_decimal_oracle_tests": "success_on_both_architectures",
+        "exact_accumulator_self_test": "passed_on_both_architectures"
+      }
+    },
+    "evidence_classification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["FACT", "REPRODUCED_RESULT", "INFERENCE", "HYPOTHESIS", "UNTESTED_IDEA"],
+      "properties": {
+        "FACT": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 40}},
+        "REPRODUCED_RESULT": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 40}},
+        "INFERENCE": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 40}},
+        "HYPOTHESIS": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 40}},
+        "UNTESTED_IDEA": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 40}}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 7, "items": {"type": "string", "minLength": 40}},
+    "sanitization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["applied", "fields_removed", "fields_retained", "purpose"],
+      "properties": {
+        "applied": {"const": true},
+        "fields_removed": {"type": "array", "minItems": 5},
+        "fields_retained": {"type": "array", "minItems": 8},
+        "purpose": {"type": "string", "minLength": 60}
+      }
+    },
+    "research_status": {"const": "preliminary"}
+  }
+}

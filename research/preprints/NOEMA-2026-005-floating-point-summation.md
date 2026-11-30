@@ -1,6 +1,6 @@
 # მცურავი წერტილის ჯამის სიზუსტე: ალგორითმი, რიგითობა და გამეორებადობა
 
-> **სტატუსი: წინასწარი კვლევა (preliminary).** ეს არის AI-ით მომზადებული და კოდით/ტესტებით გამეორებული წინასწარი კვლევითი ანგარიში. რეალური CPU-thread benchmark შესრულდა CPython 3.14.4 GIL-enabled და free-threaded რეჟიმებში; დამოუკიდებელი გარე რეცენზია, სხვა არქიტექტურაზე გამეორება და უახლეს Python patch-ებზე ტესტირება ჯერ არ დასრულებულა. შედეგები არ არის უნივერსალური სიჩქარის ან სიზუსტის გარანტია.
+> **სტატუსი: წინასწარი კვლევა (preliminary).** ეს არის AI-ით მომზადებული და კოდით/ტესტებით გამეორებული წინასწარი კვლევითი ანგარიში. CPU-thread benchmark შესრულდა CPython 3.14.4 GIL-enabled/free-threaded რეჟიმებში; 2026-11-30-ზე native C/OpenMP benchmark დამატებით გამეორდა hosted x86_64 და AArch64 runners-ზე. დამოუკიდებელი bare-metal გამეორება, უფრო ფართო სამეცნიერო workload-ები, ალტერნატიული compiler და გარე რეცენზია კვლავ ღიაა. შედეგები არ არის უნივერსალური სიჩქარის ან სიზუსტის გარანტია.
 
 ## კვლევის კითხვა
 
@@ -579,3 +579,33 @@ A third four-cell repeat completed successfully in [workflow 46275153969](https:
 **Timing returned below serial medians:** all four Run58 runner/runtime cells had median speedups below 1.0 for every method. The two macOS Neumaier-state medians that exceeded 1.0 in Run52 (1.1575x GIL-enabled and 1.1057x free-threaded) returned to 0.8700x and 0.8836x in Run58. Across Run58, the overall Neumaier-state median was 0.7712x. This third batch strengthens the conclusion that timing on these hosted runners is variable and does not establish a robust wall-time advantage.
 
 **Three-batch synthesis (Run51, Run52, Run58):** Neumaier-state matched the reference in 576/576 measured runs; scalar Neumaier and worker-local `math.fsum` each in 504/576; naive scalar in 0/576. For Neumaier-state, the CPU/wall threshold was exceeded in 0/288 GIL-enabled samples and 211/288 free-threaded samples (70 + 70 + 71). These repeated hosted synthetic results support the accuracy and CPU-concurrency observations, but they are not bare-metal or external replication and do not demonstrate general wall-time speedup.
+
+
+## Run135 — 2026-11-30: native C/OpenMP cross-architecture reproduction
+
+**FACT:** GitHub Actions workflow run [46495574403](https://github.com/maisuradzee/bibmom/actions/runs/46495574403) executed the pinned native C benchmark source SHA-256 `87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023` on `ubuntu-24.04` x86_64 and `ubuntu-24.04-arm` AArch64. Both jobs completed benchmark validation, MPFR 4.2.1 rounding checks, integer/Decimal oracle checks and exact-accumulator self-tests. Each runner reported 4 CPUs, GCC 13.3.0, OpenMP 201511, CPython 3.13.18, 250,000 repeats, two cancellation layouts, 1 warmup, 5 measured repetitions and actual OpenMP teams of 1, 2, 4 and 8 threads (50 cases per architecture).
+
+**REPRODUCED RESULT:** The benchmark counts a run as correct only when the computed result equals the known exact integer sum for the fixed synthetic input. At four workers, each row below aggregates the two layouts (10 measured runs):
+
+| Method | x86_64 correctness | x86_64 median wall | x86_64 speedup vs matching serial | AArch64 correctness | AArch64 median wall | AArch64 speedup vs matching serial |
+|---|---:|---:|---:|---:|---:|---:|
+| OpenMP exact superaccumulator | 10/10 | 23.605 ms | 2.291× | 10/10 | 13.654 ms | 3.057× |
+| OpenMP Neumaier state | 10/10 | 9.515 ms | 0.104× | 10/10 | 0.817 ms | 1.646× |
+| OpenMP long double | 5/10 | 5.870 ms | 0.237× | 10/10 | 2.079 ms | 3.244× |
+| OpenMP pairwise tree | 0/10 | 1.275 ms | 1.994× | 0/10 | 0.638 ms | 3.944× |
+| OpenMP naive partials | 0/10 | 3.486 ms | 0.177× | 0/10 | 0.769 ms | 0.725× |
+| Serial Neumaier reference | 10/10 | 0.989 ms | baseline | 10/10 | 1.278 ms | baseline |
+
+The speedup column is against each algorithm's matching serial method; the exact-superaccumulator speedup is **not** against Neumaier. Although the exact OpenMP method is faster than serial exact accumulation, its absolute time in this workload remains about 23.9× the serial-Neumaier median on x86_64 and 10.7× on AArch64. The OpenMP Neumaier-state result is architecture-sensitive: slower than its serial match on x86_64 but faster on AArch64.
+
+The reported `LDBL_MANT_DIG` was 64 bits on x86_64 and 113 bits on AArch64 (both reported `sizeof(long double)=16`). This is consistent with the long-double accuracy difference in this benchmark, but it does not establish a universal platform rule. Process-wide peak RSS was 17,812 KiB and 16,456 KiB respectively; these are whole-process high-water marks, not per-method memory measurements. Eight workers are oversubscribed relative to the four reported CPUs.
+
+**INFERENCE:** Pairwise-tree and naive-partials can look faster while failing the exact-reference criterion on these cancellation patterns. The exact superaccumulator preserves the tested result but carries a substantial absolute runtime cost. The Neumaier-state implementation needs architecture-specific performance investigation before any general speedup claim.
+
+**HYPOTHESIS:** A bounded binned accumulator with explicit carry/overflow invariants may provide a better accuracy/performance trade-off across both architectures.
+
+**UNTESTED IDEA:** Differential-test C and Python implementations over deterministic binary64 bit-pattern corpora, then repeat on independently administered bare-metal x86_64 and AArch64 hosts with an alternate compiler and per-method memory instrumentation.
+
+**Limitations:** This is a hosted CI cross-architecture reproduction of the same source, not an independently administered physical-host replication. Only two fixed synthetic cancellation layouts and five measured repetitions were used. No representative scientific dataset, broad confidence interval, production speedup, DRAM bandwidth or per-method memory result is claimed. The record remains **Preliminary** pending independent review.
+
+**Frozen evidence:** `data/noema-005/run135-native-accumulator-summary-2026-11-30.json`, its closed schema, sanitized gzip/base64 raw reports, and `scripts/reproduce_noema005_run135_native.py`. The original artifact ZIP/report hashes and source SHA are pinned in the manifest.
