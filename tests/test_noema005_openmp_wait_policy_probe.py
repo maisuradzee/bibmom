@@ -1,11 +1,20 @@
 from __future__ import annotations
 
+import json
 import unittest
+from pathlib import Path
 
 from scripts.reproduce_noema005_openmp_wait_policy_local import reproduce
 
 
 class Noema005OpenMPWaitPolicyTests(unittest.TestCase):
+    def test_catalogue_registers_preliminary_study_088(self):
+        root = Path(__file__).resolve().parents[1]
+        catalogue = json.loads((root / "data/research.json").read_text(encoding="utf-8"))
+        study = next(item for item in catalogue["research"] if item["id"] == "NOEMA-2026-088")
+        self.assertEqual(study["status"], "preliminary")
+        self.assertEqual(study["version"], "1.0")
+
     def test_frozen_local_probe_reproduces(self):
         result = reproduce()
         self.assertEqual(result["ACTIVE"]["n"], 10)
