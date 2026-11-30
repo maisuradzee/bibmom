@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-089",
+  "portfolio_stream": "NOEMA-2026-009",
+  "protocol_version": "0.1",
+  "snapshot_date": "2026-11-30",
+  "status": "design_only",
+  "research_question": "Can a privacy-preserving, repeated-measures feasibility pilot implement and measure the second-edition WASH FIT improvement cycle in Georgian health-care facilities with reliable domain-specific observations and traceable corrective actions, without claiming a causal health impact?",
+  "purpose": {
+    "primary": "Assess feasibility, measurement completeness, inter-rater agreement, implementation fidelity and corrective-action traceability for a future authorised WASH FIT evaluation.",
+    "secondary": "Describe service outputs separately for each WASH FIT domain over baseline, 6-month and 12-month assessments.",
+    "explicitly_out_of_scope": "Estimate a causal effect on healthcare-associated infections, antimicrobial resistance, mortality, patient safety or national facility coverage."
+  },
+  "setting": {
+    "country": "Georgia",
+    "sampling_frame_status": "not_obtained",
+    "proposed_sampling": "Purposive feasibility sample stratified where possible by urban/rural setting and facility level; this sample is not nationally representative.",
+    "strata": [
+      "urban_rural",
+      "facility_level",
+      "service_scope"
+    ],
+    "facility_registry_or_denominator_required_before_recruitment": true
+  },
+  "design": {
+    "type": "prospective_repeated_measures_implementation_feasibility_pilot",
+    "intervention": "Facility-led WASH FIT second-edition improvement cycle with health-authority-approved technical support and documented local adaptation.",
+    "randomization": "none_in_feasibility_phase",
+    "comparison": "descriptive_within_facility_change_only; no causal comparator in this protocol",
+    "assessment_unit": "facility_domain_assessment_period",
+    "causal_effect_claim_permitted": false
+  },
+  "assessment_schedule": {
+    "assessment_months": [
+      0,
+      6,
+      12
+    ],
+    "interpretation": "Baseline, 6-month and 12-month assessments are a proposed measurement schedule aligned with the 6-12 month continuous-improvement cycle described in the systematic review; these dates are not a legal or universal WASH FIT requirement.",
+    "action_log": "Record each improvement action when opened, assigned, due, updated and independently verified as closed. A monthly review is proposed for the action log only, not asserted as a source-mandated assessment frequency."
+  },
+  "domains": {
+    "primary": [
+      "water",
+      "sanitation",
+      "healthcare_waste_management",
+      "hand_hygiene",
+      "environmental_cleaning"
+    ],
+    "supporting": [
+      "energy_and_environment",
+      "management_and_workforce"
+    ],
+    "cross_cutting": [
+      "climate_resilience",
+      "equity_and_inclusion"
+    ],
+    "rule": "Keep every domain and indicator separate. Do not create an unvalidated composite WASH score or replace national/legal thresholds with a NOEMA score."
+  },
+  "primary_feasibility_outcomes": [
+    {
+      "id": "assessment_completion",
+      "definition": "completed scheduled facility-domain assessments divided by all scheduled assessments due; report numerator and denominator"
+    },
+    {
+      "id": "item_completeness",
+      "definition": "valid required observation fields divided by all required fields for each domain and period; missing is not zero"
+    },
+    {
+      "id": "inter_rater_agreement",
+      "definition": "agreement from independently duplicated assessments before consensus; use a pre-specified statistic appropriate to the measurement scale"
+    },
+    {
+      "id": "action_traceability",
+      "definition": "improvement actions with owner role, opening date, due date, evidence requirement and status divided by all actions opened"
+    },
+    {
+      "id": "verified_action_closure",
+      "definition": "actions due in the period with independent closure evidence divided by all actions due; overdue and unverified remain separate"
+    },
+    {
+      "id": "cointervention_capture",
+      "definition": "assessment periods with a completed co-intervention/context log divided by all assessment periods"
+    }
+  ],
+  "secondary_service_outputs": [
+    "water_availability_and_functionality",
+    "sanitation_availability_usability_and_accessibility",
+    "hand_hygiene_point_of_care_and_toilet_facilities",
+    "environmental_cleaning_protocols_and_staff_training",
+    "healthcare_waste_segregation_treatment_and_disposal"
+  ],
+  "outcomes_to_record_separately": [
+    "approved_budget_or_financing_change",
+    "procurement_or_supply_chain_change",
+    "staff_training_and_workforce_support",
+    "management_policy_or_standard_operating_procedure_change",
+    "documented_intersectoral_or_community_engagement"
+  ],
+  "impact_boundary": {
+    "patient_level_data_collected": false,
+    "patient_identifiers_collected": false,
+    "healthcare_associated_infection_rates_collected": false,
+    "mortality_or_morbidity_outcomes_collected": false,
+    "statement": "Any future clinical-impact evaluation requires a separate protocol, approved case definitions, appropriate patient-day or other clinical denominators, clinical governance, ethics review, risk adjustment and independent clinical/statistical oversight."
+  },
+  "cointerventions_and_context": [
+    "infection_prevention_and_control_programmes",
+    "capital_infrastructure_projects",
+    "water_supply_or_sewerage_service_changes",
+    "procurement_and_supply_chain_changes",
+    "staffing_or_training_changes",
+    "external_funding_or_donor_support",
+    "seasonal_water_availability_and_climate_events",
+    "regulatory_inspections_or_corrective_orders"
+  ],
+  "analysis": {
+    "primary": "Descriptive feasibility proportions with exact numerators, denominators and uncertainty intervals; report by domain and assessment period.",
+    "reliability": "Choose Cohen kappa or another categorical agreement statistic for categorical observations, and a pre-specified intraclass correlation model for continuous observations; do not select the statistic after seeing results.",
+    "missingness": "Report missing, not-applicable, not-observed and not-authorised as distinct states. Never impute missing values as zero or compliant.",
+    "repeated_measures": "Show within-facility trajectories descriptively. The purposive feasibility sample does not support national prevalence estimates or causal attribution.",
+    "cointerventions": "Describe timing and scope alongside service-output trajectories; do not attribute change to WASH FIT when concurrent programmes or infrastructure changes are unmeasured.",
+    "future_effectiveness_design": "Only after a national sampling frame, cluster count, cluster sizes, outcome prevalence, intracluster correlation and time-trend structure are available should a definitive comparison design and sample-size calculation be considered. A stepped-wedge cluster-randomized design is not the default; it requires randomized rollout, time adjustment and explicit assessment of efficiency."
+  },
+  "sample_size": {
+    "status": "pending_sampling_frame_and_feasibility_parameters",
+    "fixed_facility_count": null,
+    "powered_for_effectiveness": false,
+    "required_inputs": [
+      "eligible_facility_count",
+      "facility_level_and_urban_rural_distribution",
+      "expected_feasibility_outcome_proportion",
+      "cluster_size_distribution",
+      "intracluster_correlation",
+      "expected_missingness",
+      "assessment_retention"
+    ],
+    "rule": "Do not invent a facility count or power calculation. Any pilot sample size must be justified for its stated feasibility precision and available cluster structure."
+  },
+  "progression_criteria": {
+    "status": "thresholds_not_yet_set",
+    "must_be_agreed_before_enrolment": [
+      "written_health_authority_authorisation",
+      "facility_permission_and_data_use_terms",
+      "assessment_completion_threshold",
+      "minimum_item_completeness_by_domain",
+      "inter_rater_agreement_threshold",
+      "action_traceability_and_closure_threshold",
+      "retention_and_cointervention_capture_threshold",
+      "safety_escalation_and_data_breach_process"
+    ],
+    "approval": "Thresholds require health-authority and independent methods/statistical review before recruitment; this repository does not set operational pass/fail thresholds."
+  },
+  "privacy_and_publication": {
+    "patient_level_data_allowed": false,
+    "direct_identifiers_allowed": false,
+    "facility_names_allowed": false,
+    "exact_coordinates_allowed": false,
+    "free_text_allowed": false,
+    "pseudonymous_facility_reference": "HMAC-SHA256 token generated in an authorised private environment; the secret key and raw facility identifier must never enter this public repository.",
+    "public_release": "Aggregate-only after written data-use approval and disclosure review. Suppress disaggregated cells below the health authority's approved minimum-cell threshold; if no threshold is approved, do not publish the disaggregation.",
+    "repository_boundary": "Only synthetic examples, protocol metadata, schemas and aggregate results explicitly cleared for public release may be committed."
+  },
+  "ethics_and_safety": {
+    "written_health_authority_authorisation_required": true,
+    "facility_permission_required": true,
+    "data_use_agreement_required": true,
+    "ethics_review": "Obtain the competent Georgian ethics/regulatory determination before data collection; do not assume the pilot is exempt.",
+    "immediate_hazard": "Any observed immediate water, sanitation, infection-prevention or waste hazard must be escalated through existing authorised facility, public-health and regulatory procedures without waiting for research review.",
+    "no_operational_substitution": "The pilot is not a clinical decision system, regulatory inspection, water-quality laboratory test or emergency alert service."
+  },
+  "evidence_classification": {
+    "FACT": [
+      "The 2025 systematic review included 31 WASH FIT implementation studies; 23 reported quantitative outputs, 9 reported longitudinal output changes, 6 reported quantitative outcomes, and none directly measured impacts or used a rigorous control group.",
+      "The WASH FIT second edition covers five primary domains, two supporting domains and cross-cutting climate-resilience and equity/inclusion themes.",
+      "The review describes the continuous-improvement cycle as intended to be iterated every 6-12 months."
+    ],
+    "REPRODUCED_RESULT": [
+      "The published review counts and their arithmetic are preserved in NOEMA-2026-080; this pilot protocol adds no new empirical reproduction."
+    ],
+    "INFERENCE": [
+      "A feasibility-first design is preferable to an unsupported effectiveness claim because the available review found incomplete longitudinal, outcome and impact measurement."
+    ],
+    "HYPOTHESIS": [
+      "Repeated domain-specific assessment plus traceable action closure may improve the quality of implementation evidence; this has not been tested in Georgia."
+    ],
+    "UNTESTED_IDEA": [
+      "A future authorised Georgian multi-facility evaluation could compare a phased WASH FIT support package with usual practice if adequate clusters, ethics approval, baseline data and a defensible randomisation schedule are available."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Does WASH FIT Improve Water, Sanitation, and Hygiene and Related Health Impacts in Healthcare Facilities? A Systematic Review",
+      "authors": [
+        "Lineberger H",
+        "Cronk R",
+        "Kpodzro S",
+        "Salzberg A",
+        "Anderson DM"
+      ],
+      "year": 2025,
+      "doi": "10.3390/ijerph22050708",
+      "url": "https://doi.org/10.3390/ijerph22050708",
+      "type": "peer_reviewed_systematic_review",
+      "use": "Evidence gap, logic-model separation, study counts and 6-12 month improvement-cycle context."
+    },
+    {
+      "title": "WASH FIT: A practical guide for improving quality of care through water, sanitation and hygiene in health care facilities, second edition",
+      "authors": [
+        "WHO",
+        "UNICEF"
+      ],
+      "year": 2022,
+      "doi": null,
+      "url": "https://www.unicef.org/documents/who-unicef-water-sanitation-health-facility-improvement-tool-wash-fit",
+      "type": "official_primary_guideline",
+      "use": "Second-edition domains, risk-based quality-improvement purpose and climate/equity/inclusion themes."
+    },
+    {
+      "title": "The stepped wedge cluster randomised trial: rationale, design, analysis, and reporting",
+      "authors": [
+        "Hemming K",
+        "Haines TP",
+        "Chilton PJ",
+        "Girling AJ",
+        "Lilford RJ"
+      ],
+      "year": 2015,
+      "doi": "10.1136/bmj.h391",
+      "url": "https://www.bmj.com/content/350/bmj.h391",
+      "type": "peer_reviewed_methods_article",
+      "use": "Conditional design considerations: cluster-level delivery, time-trend confounding, analysis and when stepped-wedge designs are or are not suitable."
+    },
+    {
+      "title": "Sample size determination for external pilot cluster randomised trials with binary feasibility outcomes: a tutorial",
+      "authors": [
+        "Avery KNL",
+        "Williamson PR",
+        "Gamble C",
+        "O'Connell Francischetto E",
+        "Metcalfe C",
+        "Davidson P",
+        "Williams H",
+        "Blazeby JM"
+      ],
+      "year": 2023,
+      "doi": "10.1186/s40814-023-01384-1",
+      "url": "https://doi.org/10.1186/s40814-023-01384-1",
+      "type": "peer_reviewed_methods_article",
+      "use": "Pilot sample-size precision depends on cluster count, cluster sizes, outcome prevalence and intracluster correlation; illustrative 15-cluster guidance is not universal."
+    },
+    {
+      "title": "CONSORT 2010 statement: extension to randomised pilot and feasibility trials",
+      "authors": [
+        "Eldridge SM",
+        "Chan CL",
+        "Campbell MJ",
+        "Bond CM",
+        "Hopewell S",
+        "Thabane L",
+        "Lancaster GA"
+      ],
+      "year": 2016,
+      "doi": "10.1186/s40814-016-0105-8",
+      "url": "https://doi.org/10.1186/s40814-016-0105-8",
+      "type": "peer_reviewed_reporting_guideline",
+      "use": "Transparent reporting of feasibility aims, progression criteria and design limitations."
+    },
+    {
+      "title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015-2025",
+      "authors": [
+        "WHO",
+        "UNICEF Joint Monitoring Programme"
+      ],
+      "year": 2026,
+      "doi": null,
+      "url": "https://washdata.org/reports/jmp-2026-wash-health-care-facilities",
+      "type": "primary_official_report",
+      "use": "Georgia 2025 reference-year service estimates already summarised in NOEMA-2026-079; not used as facility-level pilot baseline."
+    }
+  ],
+  "limitations": [
+    "No Georgian facility sampling frame, facility-level baseline, WASH FIT assessment, HMIS extract or authorised aggregate data were obtained.",
+    "The JMP 2025 reference-year estimates are modelled national estimates and cannot be used as facility-level baseline values or as the pilot denominator.",
+    "The 2025 systematic review covers studies conducted before the second edition and therefore does not establish second-edition effectiveness.",
+    "The proposed 0/6/12-month schedule is a protocol choice informed by the review's description of a 6-12-month cycle; it is not a legal or universal programme requirement.",
+    "No sample size, statistical power, causal effect, healthcare-associated infection effect or mortality effect is claimed.",
+    "A purposive feasibility sample is not nationally representative.",
+    "No real facility, patient, staff, clinical, location or private operational data were collected or stored."
+  ]
+}
