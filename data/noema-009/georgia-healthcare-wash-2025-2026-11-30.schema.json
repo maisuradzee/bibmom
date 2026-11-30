@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-2026-079 Georgia health-care-facility WASH estimate record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "snapshot_date",
+    "country",
+    "iso3",
+    "reference_year",
+    "unit",
+    "country_context",
+    "service_estimates",
+    "rural_urban_basic_gap_pp",
+    "global_data_coverage",
+    "service_definitions",
+    "methodology",
+    "data_access",
+    "evidence_status",
+    "sources",
+    "limitations",
+    "report_license",
+    "reuse_boundary",
+    "research_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-079"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "country": {
+      "const": "Georgia"
+    },
+    "iso3": {
+      "const": "GEO"
+    },
+    "reference_year": {
+      "const": 2025
+    },
+    "unit": {
+      "const": "percent_of_healthcare_facilities"
+    },
+    "country_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "population_thousands",
+        "urban_population_share_pct",
+        "facility_count_denominator",
+        "note"
+      ],
+      "properties": {
+        "population_thousands": {
+          "const": 3807
+        },
+        "urban_population_share_pct": {
+          "const": 61
+        },
+        "facility_count_denominator": {
+          "type": "null"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "service_estimates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "sanitation",
+        "hygiene",
+        "environmental_cleaning",
+        "waste_management"
+      ],
+      "properties": {
+        "water": {
+          "$ref": "#/$defs/service"
+        },
+        "sanitation": {
+          "$ref": "#/$defs/service"
+        },
+        "hygiene": {
+          "$ref": "#/$defs/service"
+        },
+        "environmental_cleaning": {
+          "$ref": "#/$defs/service"
+        },
+        "waste_management": {
+          "$ref": "#/$defs/service"
+        }
+      }
+    },
+    "rural_urban_basic_gap_pp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "sanitation",
+        "hygiene",
+        "environmental_cleaning",
+        "waste_management"
+      ],
+      "properties": {
+        "water": {
+          "const": 37
+        },
+        "sanitation": {
+          "const": 15
+        },
+        "hygiene": {
+          "const": 41
+        },
+        "environmental_cleaning": {
+          "const": 45
+        },
+        "waste_management": {
+          "const": 51
+        }
+      }
+    },
+    "global_data_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "sanitation",
+        "hygiene",
+        "environmental_cleaning",
+        "waste_management"
+      ],
+      "properties": {
+        "water": {
+          "$ref": "#/$defs/coverage"
+        },
+        "sanitation": {
+          "$ref": "#/$defs/coverage"
+        },
+        "hygiene": {
+          "$ref": "#/$defs/coverage"
+        },
+        "environmental_cleaning": {
+          "$ref": "#/$defs/coverage"
+        },
+        "waste_management": {
+          "$ref": "#/$defs/coverage"
+        }
+      }
+    },
+    "service_definitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "sanitation",
+        "hygiene",
+        "environmental_cleaning",
+        "waste_management"
+      ],
+      "properties": {
+        "water": {
+          "type": "string",
+          "minLength": 40
+        },
+        "sanitation": {
+          "type": "string",
+          "minLength": 40
+        },
+        "hygiene": {
+          "type": "string",
+          "minLength": 40
+        },
+        "environmental_cleaning": {
+          "type": "string",
+          "minLength": 40
+        },
+        "waste_management": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimation_method",
+        "reference_year_note",
+        "transcription_method",
+        "derived_gap_formula",
+        "country_file_contents",
+        "country_consultation",
+        "reproduction_status"
+      ],
+      "properties": {
+        "estimation_method": {
+          "type": "string",
+          "minLength": 30
+        },
+        "reference_year_note": {
+          "type": "string",
+          "minLength": 30
+        },
+        "transcription_method": {
+          "type": "string",
+          "minLength": 30
+        },
+        "derived_gap_formula": {
+          "type": "string",
+          "minLength": 30
+        },
+        "country_file_contents": {
+          "type": "string",
+          "minLength": 30
+        },
+        "country_consultation": {
+          "type": "string",
+          "minLength": 30
+        },
+        "reproduction_status": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "data_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country_file_url",
+        "downloads_index_url",
+        "retrieval_status",
+        "raw_bytes_retrieved",
+        "sha256",
+        "source_inventory_verified",
+        "underlying_observation_years_verified",
+        "georgia_specific_country_consultation_verified",
+        "reuse_terms_for_country_workbook"
+      ],
+      "properties": {
+        "country_file_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "downloads_index_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrieval_status": {
+          "const": "not_retrieved"
+        },
+        "raw_bytes_retrieved": {
+          "const": false
+        },
+        "sha256": {
+          "type": "null"
+        },
+        "source_inventory_verified": {
+          "const": false
+        },
+        "underlying_observation_years_verified": {
+          "const": false
+        },
+        "georgia_specific_country_consultation_verified": {
+          "const": false
+        },
+        "reuse_terms_for_country_workbook": {
+          "const": "not_verified"
+        }
+      }
+    },
+    "evidence_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "FACT",
+        "REPRODUCED_RESULT",
+        "INFERENCE",
+        "HYPOTHESIS",
+        "UNTESTED_IDEA"
+      ],
+      "properties": {
+        "FACT": {
+          "type": "string",
+          "minLength": 40
+        },
+        "REPRODUCED_RESULT": {
+          "type": "string",
+          "minLength": 40
+        },
+        "INFERENCE": {
+          "type": "string",
+          "minLength": 40
+        },
+        "HYPOTHESIS": {
+          "type": "string",
+          "minLength": 40
+        },
+        "UNTESTED_IDEA": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "publisher",
+          "url",
+          "publication_date",
+          "reference",
+          "accessed_at",
+          "source_type"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 3
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publication_date": {
+            "type": "string",
+            "minLength": 4
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 15
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_type": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 25
+      }
+    },
+    "report_license": {
+      "const": "CC BY-NC-SA 3.0 IGO"
+    },
+    "reuse_boundary": {
+      "type": "string",
+      "minLength": 100
+    },
+    "research_status": {
+      "const": "preliminary"
+    }
+  },
+  "$defs": {
+    "geo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "urban",
+        "rural"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "urban": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rural": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basic_service_pct",
+        "global_basic_service_pct",
+        "annex_page"
+      ],
+      "properties": {
+        "basic_service_pct": {
+          "$ref": "#/$defs/geo"
+        },
+        "global_basic_service_pct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "annex_page": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "countries_with_estimate",
+        "global_population_coverage_pct",
+        "coverage_note"
+      ],
+      "properties": {
+        "countries_with_estimate": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "global_population_coverage_pct": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "coverage_note": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    }
+  }
+}
