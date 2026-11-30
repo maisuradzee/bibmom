@@ -6,6 +6,7 @@ never executes scripts, formulas, macros, embedded links or instructions.
 from __future__ import annotations
 
 import csv
+from contextlib import closing
 import hashlib
 import io
 import json
@@ -136,7 +137,7 @@ class FileIntakeStore:
         return connection
 
     def _initialize(self) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.execute("PRAGMA journal_mode = WAL")
             connection.execute("PRAGMA synchronous = FULL")
             connection.executescript(
@@ -161,7 +162,7 @@ class FileIntakeStore:
                     ON uploaded_files(created_at DESC);
                 CREATE TABLE IF NOT EXISTS access_requests (
                     request_id TEXT PRIMARY KEY,
-                    file_id TEXT NOT NULL REFERENCES uploaded_files(file_id),
+                    file_id TEXT NOT NULL REFERENCES uploaded_files(file_id) ON DELETE CASCADE,
                     resource_url TEXT NOT NULL,
                     source_class TEXT NOT NULL,
                     scopes_json TEXT NOT NULL,
@@ -262,7 +263,7 @@ class FileIntakeStore:
             if os.name == "posix":
                 os.chmod(final_path, 0o600)
             timestamp = time.time()
-            with self._connect() as connection:
+            with closing(self._connect()) as connection:
                 connection.execute(
                     """
                     INSERT INTO uploaded_files
@@ -301,7 +302,7 @@ class FileIntakeStore:
             uuid.UUID(file_id)
         except (ValueError, TypeError, AttributeError) as exc:
             raise FileIntakeError("Invalid file identifier.") from exc
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             row = connection.execute(
                 "SELECT * FROM uploaded_files WHERE file_id = ?", (file_id,)
             ).fetchone()
@@ -311,7 +312,7 @@ class FileIntakeStore:
 
     def set_job_id(self, file_id: str, job_id: str) -> None:
         timestamp = time.time()
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             updated = connection.execute(
                 "UPDATE uploaded_files SET job_id=?, status='queued', updated_at=?, error=NULL WHERE file_id=?",
                 (job_id, timestamp, file_id),
@@ -325,7 +326,7 @@ class FileIntakeStore:
             raise FileIntakeError("Invalid file status.")
         timestamp = time.time()
         safe_error = str(error)[:1000] if error else None
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             updated = connection.execute(
                 "UPDATE uploaded_files SET status=?, updated_at=?, error=? WHERE file_id=?",
                 (status, timestamp, safe_error, file_id),
@@ -353,7 +354,7 @@ class FileIntakeStore:
             digest = hashlib.sha256(encoded).hexdigest()
             status = report.get("status")
             stored_status = "issues_found" if status == "issues_found" else "succeeded"
-            with self._connect() as connection:
+            with closing(self._connect()) as connection:
                 updated = connection.execute(
                     """
                     UPDATE uploaded_files
@@ -390,7 +391,7 @@ class FileIntakeStore:
     def list_files(self, *, limit: int = 30) -> list[dict[str, Any]]:
         if not isinstance(limit, int) or not 1 <= limit <= 100:
             raise FileIntakeError("limit must be between 1 and 100.")
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             rows = connection.execute(
                 """
                 SELECT file_id, filename, extension, content_type, byte_length,
@@ -420,7 +421,7 @@ class FileIntakeStore:
             raise FileIntakeError("Only licensed or user-authorized sources can be permission-requested.")
         if (
             not isinstance(scopes, list) or not scopes
-            or any(scope not in ALLOWED_PERMISSION_SCOPES for scope in scopes)
+            or any(not isinstance(scope, str) or scope not in ALLOWED_PERMISSION_SCOPES for scope in scopes)
             or len(scopes) != len(set(scopes))
         ):
             raise FileIntakeError("Requested scopes must be a unique, non-empty read-only scope list.")
@@ -431,7 +432,8 @@ class FileIntakeStore:
                 raise FileIntakeError(f"Invalid {name}.")
         request_id = str(uuid.uuid4())
         timestamp = time.time()
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
+            connection.execute("BEGIN IMMEDIATE")
             connection.execute(
                 """
                 INSERT INTO access_requests
@@ -449,6 +451,7 @@ class FileIntakeStore:
                 actor=actor, occurred_at=timestamp,
                 details={"source_class": source_class, "scopes": scopes, "resource_host": parsed.hostname},
             )
+            connection.commit()
         return self.get_access_request(request_id)
 
     def decide_access_request(
@@ -469,7 +472,8 @@ class FileIntakeStore:
             or not 1 <= expires_in_days <= 90
         ):
             raise FileIntakeError("Permission duration must be between 1 and 90 days.")
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
+            connection.execute("BEGIN IMMEDIATE")
             row = connection.execute(
                 "SELECT * FROM access_requests WHERE request_id = ?", (request_id,)
             ).fetchone()
@@ -482,6 +486,7 @@ class FileIntakeStore:
                 selected = approved_scopes if approved_scopes is not None else requested
                 if (
                     not isinstance(selected, list) or not selected
+                    or any(not isinstance(scope, str) for scope in selected)
                     or len(selected) != len(set(selected))
                     or any(scope not in requested for scope in selected)
                 ):
@@ -508,10 +513,11 @@ class FileIntakeStore:
                 actor=actor, occurred_at=timestamp,
                 details={"approved_scopes": selected, "expires_at": expires_at},
             )
+            connection.commit()
         return self.get_access_request(request_id)
 
     def get_access_request(self, request_id: str) -> dict[str, Any]:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             row = connection.execute(
                 "SELECT * FROM access_requests WHERE request_id = ?", (request_id,)
             ).fetchone()
@@ -520,7 +526,7 @@ class FileIntakeStore:
         return self._public_permission_row(row)
 
     def list_access_requests(self, *, status: str | None = None) -> list[dict[str, Any]]:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             if status is None:
                 rows = connection.execute(
                     "SELECT * FROM access_requests ORDER BY requested_at DESC LIMIT 100"
@@ -587,7 +593,7 @@ class FileIntakeStore:
         )
 
     def verify_permission_audit(self) -> dict[str, Any]:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             rows = connection.execute(
                 "SELECT * FROM access_events ORDER BY sequence"
             ).fetchall()
@@ -613,7 +619,7 @@ class FileIntakeStore:
 
     def remove_file(self, file_id: str) -> None:
         row = self._get_row(file_id)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.execute("DELETE FROM uploaded_files WHERE file_id = ?", (file_id,))
         for folder, name in (
             (self.objects_dir, row["object_name"]),
