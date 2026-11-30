@@ -15,6 +15,7 @@ class Run111StatusSyncTests(unittest.TestCase):
         self.assertIn("8ab1338b8599eea36db89869377199ac4dd1884c", status)
         self.assertIn("PR #507 merged at `14cade5ca34eb0f0cedf294779c34b4f3aa73016`", status)
         self.assertIn("26797b64d88f933e54649f031068d97b105a1799", status)
+        self.assertNotIn("no merge was performed", status)
         self.assertIn("NOT VERIFIABLE", status)
         self.assertIn("No record was promoted to Published", status)
 
