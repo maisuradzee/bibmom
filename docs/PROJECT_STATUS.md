@@ -14,6 +14,10 @@
 - **AquaSignal:** 2027 monitoring-plan deadline 2026-12-01 had not elapsed at the 2026-11-30 snapshot. No new public confirmation located in the checked NEA pages; submission, approval, publication and implementation remain separate unverified milestones. NEA122–124 payload access remains blocked.
 - **NOEMA-009:** Bakuriani–Didi Mitarbi hearing listed for 2026-12-29 14:00; written comments through 2027-01-20. Exact portal publication timestamp and EIA report were not obtained, so legal timing and environmental findings are not verified. Global JMP/Georgia wastewater data remain blocked.
 
+### NOEMA-007 semantic correction
+- Review identified that `movement_constraint_accessibility` conflated an accessibility need with an area-time presence context. PR #515 corrected the category list and changed the synthetic sign-language/video cell to `not_assessed`; its first Quality CI failed because the parent schema still forced every synthetic cell to use `SYNTH-` provenance.
+- PR #517 carries the complete correction plus a schema fix; it is pending exact-head Quality CI, WRP and native checks. Until it merges, Main still contains the earlier Run112 schema and the corrected category list is pending.
+
 ### Integration and governance
 - PR #511 corrected two accidental direct-main file additions by deleting exactly those two files through a PR; PR #512 reintroduced the validated NOEMA-005 files through a current-Main PR. The original direct commits remain in history; no force-push or history rewrite was performed.
 - PR #513 merged the NOEMA-007 aggregate presence-context extension. PR #514 merged the second hosted NOEMA-005 report/reproducer.
