@@ -29,6 +29,7 @@ class Run117StatusSyncTests(unittest.TestCase):
         for content in (self.readme, self.status, self.audit):
             self.assertIn("Run117", content)
             self.assertIn("41889eca27f49aa01b53f13a8b7016a389592472", content)
+            self.assertIn("bca080ae8b620bfee83537b09bfa2dd3a722bb0e", content)
             self.assertIn("PR #542", content)
             self.assertIn("PR #545", content)
 
@@ -68,6 +69,7 @@ class Run117StatusSyncTests(unittest.TestCase):
 
     def test_infra001_preserves_current_divergence_and_owner_blocker(self):
         infra = next(item for item in self.portfolio["streams"] if item["id"] == "NOEMA-INFRA-001")
+        self.assertIn("1,055 behind", infra["status_detail"])
         self.assertIn("1,037 behind", infra["status_detail"])
         self.assertIn("mergeable=false", infra["status_detail"])
         self.assertIn("owner/admin", infra["next_step"].lower())
