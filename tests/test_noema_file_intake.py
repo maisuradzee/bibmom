@@ -51,6 +51,20 @@ class NoemaFileIntakeTests(unittest.TestCase):
         finite_report = audit_uploaded_file(self.store, non_finite.file_id)
         self.assertEqual(finite_report["finding_counts"]["invalid_json"], 1)
 
+    def test_https_source_references_are_discovered_without_being_fetched(self) -> None:
+        uploaded = self.upload(
+            "references.md",
+            b"Source: https://example.org/dataset,\nAgain: https://example.org/dataset\n"
+            b"Credential URL: https://user:secret@example.org/private\n",
+        )
+        report = audit_uploaded_file(self.store, uploaded.file_id)
+        references = report["source_references"]
+
+        self.assertEqual(references["found_count"], 1)
+        self.assertEqual(references["items"][0]["url"], "https://example.org/dataset")
+        self.assertEqual(references["items"][0]["status"], "owner_review_required")
+        self.assertEqual(report["external_fact_verification"]["status"], "not_performed")
+
     def test_jsonl_checks_each_record(self) -> None:
         uploaded = self.upload("records.jsonl", b'{"id":1}\nnot-json\n{"id":2}\n')
         report = audit_uploaded_file(self.store, uploaded.file_id)
