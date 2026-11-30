@@ -1,7 +1,8 @@
-# INFRA-001 — current Main divergence read-back for signed-restore PRs
+# NOEMA-INFRA-001 — current Main divergence read-back for signed-restore PRs
 
 - **ID:** NOEMA-2026-088
 - **სტატუსი:** draft
+- **თარიღი:** 2026-11-30
 - **მტკიცებულების სტატუსი:** REPRODUCED RESULT | INFERENCE
 - **თარიღი / ბოლო განახლება:** 2026-11-30
 - **სფერო / გეოგრაფიული ფარგლები:** public GitHub repository metadata; maisuradzee/bibmom
@@ -77,3 +78,14 @@ The two historical restore PRs remain blocked against current Main. PR #429 is u
 ## ცვლილებების ისტორია
 
 - 2026-11-30: Run120 exact-head PR divergence read-back frozen; no restore code or protection settings changed.
+
+## შემდეგი ნაბიჯები
+
+- Run the exact-head CI and frozen reproduction checks.
+- Keep the research record in draft until independent review and the stated data requirements are satisfied.
+
+## შემოწმების სტატუსი
+
+- Draft completeness: being validated by repository CI.
+- Empirical claims: no new physical-host result is claimed.
+- Independent review: not yet recorded.
