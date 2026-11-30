@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-091",
+  "snapshot_date": "2026-11-30",
+  "status": "preliminary",
+  "tested_head_sha": "d6f4573747bffb418bf5113985650d96496ed6a5",
+  "source_files": [
+    {
+      "path": "tests/test_noema005_c_python_differential.py",
+      "git_blob_sha": "d6b4940b5bca28a49a6f1f10f853324f9d75b00c"
+    },
+    {
+      "path": "tests/noema005_c_python_differential_harness.c",
+      "git_blob_sha": "7d9f2e399d1ddd367fd3980b916c619714e44c18"
+    },
+    {
+      "path": "scripts/noema005_native_accumulator_benchmark.c",
+      "git_blob_sha": "50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1"
+    },
+    {
+      "path": "noema_core/exact_binary64_sum.py",
+      "git_blob_sha": "74787b387ffe9d088eab8e24d0bb6cc9c3e39e12"
+    }
+  ],
+  "corpus": {
+    "edge_fixture_count": 10,
+    "finite_exponent_field_min": 0,
+    "finite_exponent_field_max": 2046,
+    "finite_exponent_field_count": 2047,
+    "stratified_patterns_per_exponent": 1,
+    "stratified_group_sizes": [
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      255
+    ],
+    "mixed_exponent_array_count": 128,
+    "mixed_array_min_length": 1,
+    "mixed_array_max_length": 96,
+    "total_input_arrays": 146,
+    "requested_workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "schedules": [
+      "static",
+      "static_chunk_1"
+    ],
+    "partition_executions_per_architecture": 1168,
+    "merge_orders": [
+      "forward",
+      "reverse",
+      "balanced"
+    ]
+  },
+  "execution": {
+    "quality_ci": {
+      "workflow_run_id": 46448171667,
+      "job_id": 141951176848,
+      "tested_head_sha": "d6f4573747bffb418bf5113985650d96496ed6a5",
+      "conclusion": "success",
+      "unit_tests_passed": 1954,
+      "unit_tests_skipped": 1,
+      "draft_validation": "success",
+      "research_index_validation": "success",
+      "site_build": "success",
+      "publication_boundary": "success"
+    },
+    "native_replication": {
+      "workflow_run_id": 46448171669,
+      "tested_head_sha": "d6f4573747bffb418bf5113985650d96496ed6a5",
+      "conclusion": "success",
+      "compiler": "GCC 13.3.0",
+      "platforms": [
+        {
+          "platform": "ubuntu-24.04",
+          "architecture": "linux-x86_64",
+          "job_id": 141951097599,
+          "conclusion": "success",
+          "differential_tests_passed": 3,
+          "native_accumulator_cases_validated": 50,
+          "observed_openmp_team_sizes": {
+            "static": [
+              1,
+              2,
+              4,
+              8
+            ],
+            "static_chunk_1": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "platform": "ubuntu-24.04-arm",
+          "architecture": "linux-arm64",
+          "job_id": 141951098299,
+          "conclusion": "success",
+          "differential_tests_passed": 3,
+          "native_accumulator_cases_validated": 50,
+          "observed_openmp_team_sizes": {
+            "static": [
+              1,
+              2,
+              4,
+              8
+            ],
+            "static_chunk_1": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "result": {
+    "exact_accumulator_state_mismatches": 0,
+    "final_binary64_bit_mismatches": 0,
+    "forward_reverse_balanced_merges_match": true,
+    "all_2047_finite_exponent_fields_covered": true,
+    "all_requested_team_sizes_observed_on_both_hosted_architectures": true
+  },
+  "claims": {
+    "performance_speedup_claimed": false,
+    "dram_bandwidth_claimed": false,
+    "physical_bare_metal_replication_claimed": false,
+    "all_binary64_mantissas_exhaustively_tested": false,
+    "independent_external_review_completed": false
+  },
+  "evidence_boundary": [
+    "The result is reproduced on GitHub-hosted Ubuntu 24.04 x86-64 and ARM64 runners using GCC 13.3.0.",
+    "Each of the 2,047 finite exponent fields is represented by one deterministic sign/mantissa pattern; this is not exhaustive over all mantissas or sequences.",
+    "The 128 additional mixed-exponent arrays are deterministic synthetic inputs generated with a fixed seed.",
+    "The C harness compares serial exact reference state with forward, reverse and balanced OpenMP shard merges and compares final binary64 bit patterns.",
+    "The observed OpenMP team sizes were 1, 2, 4 and 8 for both schedules on both hosted runner architectures."
+  ],
+  "limitations": [
+    "GitHub-hosted runners are not independently administered bare-metal hardware.",
+    "Only GCC 13.3.0 was used; no Clang or alternate OpenMP runtime comparison was performed.",
+    "One generated mantissa/sign pattern per exponent field does not exhaust the 52-bit fraction space.",
+    "The inputs are synthetic and do not establish application-level numerical behavior.",
+    "No runtime speedup, memory-bandwidth, peak-RSS or cache-residency conclusion is supported by this correctness test.",
+    "Independent external numerical-method review remains outstanding."
+  ],
+  "next_step": "Expand mantissa sampling and adversarial tie/cancellation combinations, then repeat the same frozen corpus with at least one alternate compiler/runtime and on independently administered physical x86-64 and ARM64 hosts. Keep performance and memory measurements separate from this correctness result."
+}
