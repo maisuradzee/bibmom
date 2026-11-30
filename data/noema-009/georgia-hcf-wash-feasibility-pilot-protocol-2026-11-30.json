@@ -24,11 +24,13 @@
   },
   "design": {
     "type": "prospective_repeated_measures_implementation_feasibility_pilot",
-    "intervention": "Facility-led WASH FIT second-edition improvement cycle with health-authority-approved technical support and documented local adaptation.",
+    "intervention": "WASH FIT second edition as the facility-level risk-based quality-improvement intervention; its five primary domains and supporting/cross-cutting domains remain separately assessed.",
     "randomization": "none_in_feasibility_phase",
     "comparison": "descriptive_within_facility_change_only; no causal comparator in this protocol",
     "assessment_unit": "facility_domain_assessment_period",
-    "causal_effect_claim_permitted": false
+    "causal_effect_claim_permitted": false,
+    "implementation_strategy": "Proposed implementation strategy: health-authority-approved facilitation, staff orientation, assessment support, improvement-action coaching, feedback and scheduled follow-up. The delivery agent, dose, mode, resource requirements and training content must be specified and authorised before enrolment.",
+    "fidelity_and_adaptation": "Retain the WASH FIT core risk-assessment, domain-specific improvement-planning and follow-up logic. Permit only documented, authority-approved contextual adaptations such as language, meeting format or scheduling; record each adaptation, reason, date and responsible role."
   },
   "assessment_schedule": {
     "assessment_months": [
