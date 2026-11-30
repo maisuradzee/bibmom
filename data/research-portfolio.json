@@ -4804,6 +4804,15 @@
           "type": "peer_reviewed_methods_article",
           "accessed_at": "2026-11-30",
           "note": "Pilot feasibility precision depends on cluster count, cluster size, outcome prevalence and ICC; the illustrative 15-cluster scenario is conditional, not a universal minimum."
+        },
+        {
+          "title": "Standards for Reporting Implementation Studies (StaRI) Statement",
+          "publisher": "Pinnock et al. / BMJ",
+          "publication_date": "2017-03-06",
+          "url": "https://doi.org/10.1136/bmj.i6795",
+          "type": "peer_reviewed_reporting_guideline",
+          "accessed_at": "2026-11-30",
+          "note": "Broad implementation-study reporting guidance; dual-strand implementation strategy/intervention, context, fidelity/adaptation and implementation outcomes."
         }
       ],
       "data_needs": [
