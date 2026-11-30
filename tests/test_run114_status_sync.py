@@ -26,7 +26,7 @@ class Run114StatusSyncTests(unittest.TestCase):
             for field in required:
                 self.assertIn(field, stream)
                 self.assertIsNotNone(stream[field])
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 73)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 76)
         self.assertIn("NOEMA-2026-079", {x["id"] for x in catalogue["research"]})
         self.assertIn("NOEMA-2026-080", {x["id"] for x in catalogue["research"]})
         self.assertIn("NOEMA-2026-081", {x["id"] for x in catalogue["research"]})
