@@ -74,22 +74,22 @@ class NOEMA009GeorgiaHealthcareWASH2025Tests(unittest.TestCase):
                 "measurement_date": "2025-12-31",
                 "source": {
                         "source_type": "synthetic_example",
-                        "source_uri": null,
-                        "source_sha256": null,
+                        "source_uri": None,
+                        "source_sha256": None,
                         "rights_status": "not_applicable",
                         "methodology_version": "synthetic-v0.1",
-                        "retrieved_at": null
+                        "retrieved_at": None
                 },
                 "review": {
                         "status": "unreviewed",
                         "reviewer_role": "synthetic_test",
-                        "reviewed_at": null
+                        "reviewed_at": None
                 },
                 "privacy": {
-                        "patient_level_data": false,
-                        "direct_identifiers": false,
-                        "exact_coordinates": false,
-                        "facility_name_stored": false
+                        "patient_level_data": False,
+                        "direct_identifiers": False,
+                        "exact_coordinates": False,
+                        "facility_name_stored": False
                 }
         }
         validator.validate(example)
