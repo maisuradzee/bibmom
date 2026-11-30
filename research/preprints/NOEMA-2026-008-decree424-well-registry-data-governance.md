@@ -150,3 +150,17 @@
 - **INFERENCE:** რეესტრის ჩანაწერი არ არის სასმელი წყლის შესაბამისობის სერტიფიკატი.
 - **UNTESTED IDEA:** private identity vault და aggregate-only AquaSignal ingestion.
 - **სტატუსი:** preliminary; დამოუკიდებელი იურიდიული/უსაფრთხოების რეცენზია და რეესტრის ავტორიზებული მონაცემები ჯერ არ არსებობს.
+
+
+## Run108 implementation update — field-level public-release gate
+
+A second review of the existing Decree 424 record added an explicit field-level disclosure classification rather than creating a duplicate study ID:
+
+- direct identifiers and contact fields are restricted;
+- exact address, cadastral and UTM coordinates are restricted geospatial fields;
+- construction, geological, hydrogeological and sample-level results are controlled technical/water-quality fields;
+- reporting year, municipality code, depth band and counts are aggregate candidates only;
+- unknown fields fail closed;
+- aggregate candidates still require an independent disclosure review. No numeric small-cell threshold is invented.
+
+The companion synthetic test verifies the policy mapping and confirms that the public snapshot contains no actual registry values. The architecture note is at docs/architecture/aquasignal-decree424-private-well-registry-boundary.md. This update does not add any real well, owner, driller, coordinate or laboratory data.
