@@ -41,7 +41,7 @@ class Infra001Run111PR429ReadbackTests(unittest.TestCase):
         self.assertIn("Owner/admin action", infra["next_step"])
         self.assertIn("PR-only Main protection", infra["next_step"])
         self.assertIn("clean-host restore", infra["next_step"])
-        self.assertIn("14 ahead / 1,154 behind", infra["status_detail"])
+        self.assertIn("14 ahead/1,154 behind", infra["status_detail"])
 
     def test_project_status_records_current_readback_without_claiming_protection_changed(self):
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
