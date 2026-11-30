@@ -107,7 +107,8 @@
       "required": [
         "nea_groundwater_report_announcement",
         "decree_annexes",
-        "wis_georgia_portal"
+        "wis_georgia_portal",
+        "groundwater_report_archive"
       ],
       "properties": {
         "nea_groundwater_report_announcement": {
@@ -207,6 +208,67 @@
                 "type": "string",
                 "minLength": 10
               }
+            }
+          }
+        },
+        "groundwater_report_archive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "archive_url",
+            "listing_source_url",
+            "listed_on",
+            "retrieval_status",
+            "reader_observation",
+            "container_download_attempt",
+            "archive_bytes",
+            "sha256",
+            "reuse_licence_status",
+            "ingestion_decision",
+            "evidence_status",
+            "reason"
+          ],
+          "properties": {
+            "archive_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://ftp\\.mepa\\.gov\\.ge/"
+            },
+            "listing_source_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://nea\\.gov\\.ge/"
+            },
+            "listed_on": {
+              "const": "2026-11-26"
+            },
+            "retrieval_status": {
+              "const": "not_retrieved"
+            },
+            "reader_observation": {
+              "const": "unsupported_content_type_application_octet_stream"
+            },
+            "container_download_attempt": {
+              "const": "failed"
+            },
+            "archive_bytes": {
+              "type": "null"
+            },
+            "sha256": {
+              "type": "null"
+            },
+            "reuse_licence_status": {
+              "const": "not_established"
+            },
+            "ingestion_decision": {
+              "const": "blocked"
+            },
+            "evidence_status": {
+              "const": "FACT"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 120
             }
           }
         }
