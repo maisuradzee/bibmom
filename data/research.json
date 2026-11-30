@@ -7607,6 +7607,132 @@
         "The test does not establish runtime speedup, DRAM bandwidth, cache residency or isolated per-method peak RSS.",
         "Independent external numerical-method review remains outstanding."
       ]
+    },
+    {
+      "id": "NOEMA-2026-092",
+      "title": "ყველა finite exponent field-ზე ოთხი mantissa pattern-ისა და tie-boundary C/Python differential ტესტი",
+      "date": "2026-11-30",
+      "category": "რიცხვითი სიზუსტე, რეპროდუცირებადობა და პარალელური გამოთვლები",
+      "summary": "Run130-ის deterministic corpus-მა მოიცვა 2,047 finite binary64 exponent field, თითოეულზე ოთხი sign/mantissa pattern (8,188 მნიშვნელობა), 23 tie/overflow/subnormal/cancellation boundary array და 55 array მთლიანად. თითო hosted architecture-ზე 440 OpenMP partition execution-მა შეადარა native C 40-limb accumulator-ის serial/forward/reverse/balanced state და final binary64 bits Python Fraction reference-ს. x86-64 და ARM64 hosted jobs-ზე exact-state და final-bit mismatch არ დაფიქსირდა. ეს correctness reproduction-ია შერჩეულ synthetic corpus-ზე; არა exhaustive mantissa proof, bare-metal replication ან performance claim.",
+      "file": "research/preprints/NOEMA-2026-092-noema005-adversarial-mantissa-tie-differential-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "IEEE Std 754-2019 — IEEE Standard for Floating-Point Arithmetic",
+          "authors": [
+            "IEEE Standards Association"
+          ],
+          "citation": "IEEE Std 754-2019, published 2019-07-22; specifies floating-point formats, arithmetic and exception handling.",
+          "url": "https://standards.ieee.org/ieee/754/6210/",
+          "type": "official_primary_standard",
+          "publication_date": "2019-07-22",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "The Accuracy of Floating Point Summation",
+          "authors": [
+            "Nicholas J. Higham"
+          ],
+          "citation": "Higham, N. J. (1993). SIAM Journal on Scientific Computing, 14(4), 783–799. DOI: 10.1137/0914050.",
+          "url": "https://epubs.siam.org/doi/abs/10.1137/0914050",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "1993",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 Run130 adversarial C/Python differential test",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "Tested PR head 2e4e408470f50c7d849261133cb7079b22e0738b; Git blob SHA-1 1bfd0cbb8471bae88074d836db63ff76fb3748d6.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/2e4e408470f50c7d849261133cb7079b22e0738b/tests/test_noema005_mantissa_tie_adversarial.py",
+          "type": "reproducible_native_test_source",
+          "publication_date": "2026-11-30",
+          "publication_note": "Four selected mantissa patterns per finite exponent field and 23 explicit boundary arrays; not exhaustive over all binary64 mantissas or sequences.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 Run130 Quality CI",
+          "authors": [
+            "GitHub Actions"
+          ],
+          "citation": "Exact tested head 2e4e408470f50c7d849261133cb7079b22e0738b; 1,980 tests passed and one optional skip.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46460798577",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-30",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 Run130 native x86-64 and ARM64 replication",
+          "authors": [
+            "GitHub Actions"
+          ],
+          "citation": "Exact tested head 2e4e408470f50c7d849261133cb7079b22e0738b; native x86-64 job 141996155712 and ARM64 job 141996156342 passed; MPFR 4.2.1 and integer/Decimal cross-checks passed.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46460798603",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-30",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NOEMA-005 native C/OpenMP differential harness",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "Harness Git blob SHA-1 7d9f2e399d1ddd367fd3980b916c619714e44c18; source retained unchanged from the Run129 tested baseline.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/2e4e408470f50c7d849261133cb7079b22e0738b/tests/noema005_c_python_differential_harness.c",
+          "type": "reproducible_native_test_harness",
+          "publication_date": "2026-11-30",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "record": "data/noema-005/mantissa-tie-adversarial-result-run130-2026-11-30.json",
+        "schema": "data/noema-005/mantissa-tie-adversarial-result-run130-2026-11-30.schema.json",
+        "protocol": "data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.json",
+        "protocol_schema": "data/noema-005/mantissa-tie-adversarial-protocol-run130-2026-11-30.schema.json",
+        "reproducer": "scripts/reproduce_noema005_run130_mantissa_tie.py",
+        "test": "tests/test_noema005_mantissa_tie_adversarial.py",
+        "tested_head_sha": "2e4e408470f50c7d849261133cb7079b22e0738b",
+        "base_main_sha": "5ca70e6b39417aec4deece29211ac49be7f317c5",
+        "merge_commit_sha": "6fdd35f78dfc14ea040d916d9b47e5ab204679f8",
+        "quality_ci_run_id": 46460798577,
+        "native_replication_run_id": 46460798603,
+        "quality_test_count": 1980,
+        "quality_skipped": 1,
+        "corpus_arrays": 55,
+        "finite_exponent_fields": 2047,
+        "mantissa_patterns_per_exponent": 4,
+        "stratified_values": 8188,
+        "rounding_boundary_arrays": 23,
+        "partition_executions_per_architecture": 440,
+        "requested_workers": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "schedules": [
+          "static",
+          "static_chunk_1"
+        ],
+        "merge_orders": [
+          "forward",
+          "reverse",
+          "balanced"
+        ],
+        "result": "0 exact-state mismatches and 0 final binary64 bit mismatches on hosted x86-64 and ARM64.",
+        "validation": "Draft 2020-12 result schema; exact source Git blob SHA checks; deterministic corpus reproduction; Quality CI; native x86-64/ARM64 jobs; MPFR 4.2.1 and integer/Decimal cross-checks."
+      },
+      "limitations": [
+        "Four selected fraction patterns per exponent field do not exhaust all 2^52 mantissas.",
+        "The 23 boundary arrays are targeted cases, not a formal proof of all halfway or overflow rounding cases.",
+        "GitHub-hosted x86-64 and ARM64 runners are not independently administered bare-metal systems.",
+        "The native workflow used the runner-provided GCC/OpenMP toolchain; no alternate compiler/runtime was tested.",
+        "Correctness evidence does not establish runtime speedup, RSS, cache residency or DRAM bandwidth.",
+        "No production scientific workload or private data was used.",
+        "Independent external numerical-method review remains outstanding."
+      ]
     }
   ]
 }
