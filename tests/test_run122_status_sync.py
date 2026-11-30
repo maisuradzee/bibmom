@@ -33,12 +33,12 @@ class Run122StatusSyncTests(unittest.TestCase):
         self.assertIn("1,457 behind", audit)
         self.assertIn("not DRAM bandwidth", audit)
 
-    def test_noema005_next_step_is_physical_host_replication(self):
+    def test_noema005_next_step_records_wait_policy_revision_and_physical_host_replication(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         stream = next(item for item in portfolio["streams"] if item["id"] == "NOEMA-2026-005")
-        self.assertIn("Run122", stream["next_step"])
-        self.assertIn("physical x86-64", stream["next_step"])
-        self.assertIn("physical x86-64 and ARM64 hosts", stream["next_step"])
+        self.assertIn("Protocol revision 3", stream["next_step"])
+        self.assertIn("OMP_WAIT_POLICY=PASSIVE", stream["next_step"])
+        self.assertIn("physical x86-64/ARM64", stream["next_step"])
 
 
 if __name__ == "__main__":
