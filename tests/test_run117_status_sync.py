@@ -46,7 +46,7 @@ class Run117StatusSyncTests(unittest.TestCase):
 
     def test_catalogue_preserves_run118_run119_and_run121_run122_preliminary_only(self):
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 77)
+        self.assertEqual(len(records), 78)
         self.assertTrue(all(item["status"] == "preliminary" for item in records))
         self.assertEqual(sum(item["status"] == "published" for item in records), 0)
         aqua = next(item for item in records if item["id"] == "NOEMA-2026-082")
@@ -61,12 +61,16 @@ class Run117StatusSyncTests(unittest.TestCase):
         self.assertTrue(all(next(item for item in records if item["id"] == study_id)["status"] == "preliminary" for study_id in run119_ids))
         run121 = next(item for item in records if item["id"] == "NOEMA-2026-087")
         self.assertEqual(run121["status"], "preliminary")
-        self.assertEqual(run121["version"], "1.2")
-        self.assertIn("7/300", run121["summary"])
-        self.assertIn("4.258–4.290×", run121["summary"])
+        self.assertEqual(run121["version"], "1.3")
+        self.assertIn("36/60", run121["summary"])
+        self.assertIn("8/300", run121["summary"])
         self.assertIn("300 measured runs", run121["summary"])
-        self.assertIn("4.258–4.290×", run121["summary"])
-        self.assertEqual(run121["methodology"]["latest_run"]["workflow_run_id"], 46406441258)
+        self.assertIn("Run125", run121["summary"])
+        self.assertEqual(run121["methodology"]["latest_run"]["workflow_run_id"], 46420925247)
+        self.assertEqual(run121["methodology"]["run122"]["workflow_run_id"], 46406441258)
+        run124 = next(item for item in records if item["id"] == "NOEMA-2026-088")
+        self.assertEqual(run124["status"], "preliminary")
+        self.assertEqual(run124["version"], "1.0")
 
 
     def test_aquasignal_annex_access_is_fail_closed(self):
