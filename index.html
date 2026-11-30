@@ -23,6 +23,49 @@
   </header>
 
   <main>
+
+    <section class="noema-home-tools section-wrap" aria-label="NOEMA ძიება და ჩატი">
+      <div class="noema-search-panel">
+        <div class="assistant-kicker">NOEMA / SEARCH</div>
+        <h2>რა გაინტერესებს?</h2>
+        <form id="noema-search-form" class="noema-search-form" role="search">
+          <label class="visually-hidden" for="noema-search-input">მოძებნე NOEMA-ს საიტზე</label>
+          <input id="noema-search-input" type="search" placeholder="მოძებნე კვლევები, თემები და განხილვები…" autocomplete="off">
+          <button class="button button-primary" type="submit">ძიება <span>↗</span></button>
+        </form>
+        <div id="noema-search-results" class="noema-search-results" role="status" aria-live="polite" hidden></div>
+      </div>
+      <div class="noema-chat-panel" id="noema-assistant">
+        <div class="assistant-heading">
+          <div><div class="assistant-kicker">NOEMA / AI ASSISTANT</div><h2>ესაუბრე NOEMA-ს</h2></div>
+          <span class="assistant-live"><span></span> CHAT</span>
+        </div>
+        <div id="noema-chat-log" class="noema-chat-log" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="noema-chat-bubble assistant-bubble">გამარჯობა. მე ვარ NOEMA-ს ასისტენტი. დასვი კითხვა კვლევებზე, იდეებზე ან პროექტის განვითარებაზე. პასუხები გენერირდება მხოლოდ მაშინ, როცა სერვერთან კავშირი გამართულია.</div>
+        </div>
+        <form id="noema-chat-form" class="noema-chat-form">
+          <label class="visually-hidden" for="noema-chat-input">შეტყობინება NOEMA-ს</label>
+          <input id="noema-chat-input" type="text" placeholder="დაწერე შეტყობინება…" maxlength="4000" autocomplete="off">
+          <button id="noema-chat-send" class="button button-primary" type="submit">გაგზავნა <span>↗</span></button>
+        </form>
+        <p id="noema-chat-status" class="noema-chat-status" role="status" aria-live="polite">ჩატისთვის ჯერ დააკონფიგურირე HTTPS API მისამართი და NOEMA-ს წვდომის გასაღები.</p>
+        <details class="assistant-settings" id="noema-chat-settings">
+          <summary>სერვერთან დაკავშირება და API პარამეტრები</summary>
+      <div class="intake-connect">
+        <label>სერვისის HTTPS მისამართი
+          <input id="noema-api-base" type="url" placeholder="https://api.example.com" autocomplete="url">
+        </label>
+        <label>პირადი წვდომის გასაღები
+          <input id="noema-api-token" type="password" placeholder="სერვერის მიერ გაცემული გასაღები" autocomplete="off">
+        </label>
+        <button id="noema-api-connect" class="button button-primary" type="button">კავშირის შემოწმება <span>↗</span></button>
+        <p id="noema-api-message" class="intake-message" role="status" aria-live="polite">ატვირთვის დასაწყებად მიუთითე შენი დაცული NOEMA API მისამართი და გასაღები.</p>
+      </div>
+          <p class="assistant-settings-note">OpenAI API key განთავსდება მხოლოდ სერვერზე და ამ ველში არ უნდა შეიყვანო. აქ საჭიროა NOEMA backend-ის bearer token.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
       <div class="hero-content">
@@ -57,16 +100,7 @@
         </div>
         <div class="intake-limit">მიმდინარე რეჟიმი: სტრუქტურული და მთლიანობის შემოწმება. ფაქტობრივი ჭეშმარიტება ჯერ არ დასტურდება ავტომატურად.</div>
       </div>
-      <div class="intake-connect">
-        <label>სერვისის HTTPS მისამართი
-          <input id="noema-api-base" type="url" placeholder="https://api.example.com" autocomplete="url">
-        </label>
-        <label>პირადი წვდომის გასაღები
-          <input id="noema-api-token" type="password" placeholder="სერვერის მიერ გაცემული გასაღები" autocomplete="off">
-        </label>
-        <button id="noema-api-connect" class="button button-primary" type="button">კავშირის შემოწმება <span>↗</span></button>
-        <p id="noema-api-message" class="intake-message" role="status" aria-live="polite">ატვირთვის დასაწყებად მიუთითე შენი დაცული NOEMA API მისამართი და გასაღები.</p>
-      </div>
+
       <div class="intake-workspace">
         <div class="intake-upload-card">
           <div class="intake-card-kicker">01 / ატვირთვა</div>
@@ -188,6 +222,75 @@
       } catch (_) {
         root.innerHTML = '<div class="empty-state">კვლევების ინდექსის ჩატვირთვა ვერ მოხერხდა. სცადეთ მოგვიანებით.</div>';
       }
+    })();
+
+
+    (function noemaSiteSearch() {
+      const form = document.getElementById('noema-search-form');
+      const input = document.getElementById('noema-search-input');
+      const results = document.getElementById('noema-search-results');
+      if (!form || !input || !results) return;
+
+      function search() {
+        const query = input.value.trim().toLocaleLowerCase('ka-GE');
+        results.replaceChildren();
+        if (!query) {
+          results.hidden = true;
+          return;
+        }
+        const terms = query.split(/\\s+/).filter(Boolean);
+        const entries = [];
+        document.querySelectorAll('main section[id]').forEach(section => {
+          const heading = section.querySelector('h1, h2, h3, h4');
+          const title = heading ? heading.textContent.trim() : section.id;
+          entries.push({
+            title,
+            text: section.textContent || '',
+            href: '#' + section.id,
+            context: 'სექცია'
+          });
+        });
+        document.querySelectorAll('#research-list .research-card, #discussion-list .discussion-card').forEach(card => {
+          const titleNode = card.querySelector('h3, h4');
+          const parent = card.closest('section[id]');
+          if (!titleNode || !parent) return;
+          entries.push({
+            title: titleNode.textContent.trim(),
+            text: card.textContent || '',
+            href: '#' + parent.id,
+            context: parent.id === 'discussion' ? 'განხილვა' : 'კვლევა'
+          });
+        });
+        const matches = entries.filter(entry => {
+          const haystack = (entry.title + ' ' + entry.text).toLocaleLowerCase('ka-GE');
+          return terms.every(term => haystack.includes(term));
+        }).slice(0, 8);
+        results.hidden = false;
+        if (!matches.length) {
+          const empty = document.createElement('p');
+          empty.className = 'search-empty';
+          empty.textContent = 'შედეგი ვერ მოიძებნა. სცადე სხვა საძიებო სიტყვა.';
+          results.append(empty);
+          return;
+        }
+        const heading = document.createElement('p');
+        heading.className = 'search-result-count';
+        heading.textContent = 'ნაპოვნია: ' + matches.length;
+        results.append(heading);
+        matches.forEach(entry => {
+          const link = document.createElement('a');
+          link.className = 'search-result';
+          link.href = entry.href;
+          const name = document.createElement('strong');
+          name.textContent = entry.title;
+          const meta = document.createElement('span');
+          meta.textContent = entry.context + ' ↗';
+          link.append(name, meta);
+          results.append(link);
+        });
+      }
+      form.addEventListener('submit', event => { event.preventDefault(); search(); });
+      input.addEventListener('input', search);
     })();
 
     (async function loadDiscussions() {
@@ -389,6 +492,80 @@
           setMessage(apiMessage, 'სტატუსის მიღება ვერ მოხერხდა: ' + error.message, 'error');
         }), 2500);
       }
+
+
+      const chatForm = $('noema-chat-form');
+      const chatInput = $('noema-chat-input');
+      const chatLog = $('noema-chat-log');
+      const chatSend = $('noema-chat-send');
+      const chatStatus = $('noema-chat-status');
+      const chatHistory = [];
+
+      function appendChatBubble(role, text) {
+        const bubble = document.createElement('div');
+        bubble.className = 'noema-chat-bubble ' + (role === 'user' ? 'user-bubble' : 'assistant-bubble');
+        bubble.textContent = text;
+        chatLog.append(bubble);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        return bubble;
+      }
+
+      function setChatStatus(message, kind = '') {
+        chatStatus.textContent = message;
+        chatStatus.className = 'noema-chat-status' + (kind ? ' ' + kind : '');
+      }
+
+      chatForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message || chatSend.disabled) return;
+        if (message.length > 4000) {
+          setChatStatus('შეტყობინება 4,000 სიმბოლოზე გრძელი არ უნდა იყოს.', 'error');
+          return;
+        }
+        try {
+          apiBase();
+          authHeaders();
+        } catch (error) {
+          $('noema-chat-settings').open = true;
+          setChatStatus('ჯერ შეავსე API მისამართი და NOEMA-ს bearer token. ' + error.message, 'error');
+          $('noema-api-base').focus();
+          return;
+        }
+
+        appendChatBubble('user', message);
+        chatInput.value = '';
+        const pending = appendChatBubble('assistant', 'NOEMA ამზადებს პასუხს…');
+        chatSend.disabled = true;
+        setChatStatus('მოთხოვნა იგზავნება დაცულ NOEMA backend-ზე…', 'pending');
+        try {
+          const payload = await api('/api/v1/chat', {
+            method: 'POST',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ message, history: chatHistory.slice(-12) })
+          });
+          const reply = typeof payload.reply === 'string' ? payload.reply.trim() : '';
+          if (!reply) throw new Error('სერვერმა ტექსტური პასუხი ვერ დააბრუნა.');
+          pending.textContent = reply;
+          chatHistory.push(
+            { role: 'user', content: message },
+            { role: 'assistant', content: reply }
+          );
+          if (chatHistory.length > 12) chatHistory.splice(0, chatHistory.length - 12);
+          setChatStatus('პასუხი მიღებულია · ' + (payload.model || 'NOEMA AI'), 'success');
+        } catch (error) {
+          pending.textContent = 'პასუხის მიღება ვერ მოხერხდა: ' + error.message;
+          setChatStatus('ჩატის მოთხოვნა ვერ შესრულდა. შეამოწმე backend-ის კონფიგურაცია და კავშირი.', 'error');
+        } finally {
+          chatSend.disabled = false;
+          chatInput.focus();
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        tokenInput.value = '';
+        chatHistory.length = 0;
+      }, { once: true });
 
       connectButton.addEventListener('click', async () => {
         connectButton.disabled = true;
