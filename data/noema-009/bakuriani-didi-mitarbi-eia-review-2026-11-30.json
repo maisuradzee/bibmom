@@ -26,7 +26,7 @@
     "submission_email": "eia@mepa.gov.ge",
     "submission_address": "National Environmental Agency, 150 David Aghmashenebeli Avenue, Tbilisi, Georgia",
     "portal_project_url": "https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53",
-    "portal_record_retrieval": "not_retrieved_by_this_run"
+    "portal_record_retrieval": "retrieved_metadata_only"
   },
   "legal_timing": {
     "source_url": "https://matsne.gov.ge/ka/document/view/3691981",
@@ -67,7 +67,7 @@
     "eia_report_sha256": null,
     "timeline_assessment": "not_verifiable",
     "legal_compliance_claim": false,
-    "reason": "The NEA page's 'დაწყების თარიღი' is recorded as a procedure start date, not assumed to be the environmental portal registration/publication date. The exact portal publication timestamp, hearing-notice publication timestamp and an authoritative Georgian working-day calendar were not obtained."
+    "reason": "The EI portal project record was retrieved in text view on 2026-11-30 and its four procedure statuses and related-document metadata were inspected. The exact portal registration/publication timestamp, hearing-notice publication timestamp, current EIA report bytes and an authoritative Georgian working-day calendar were not obtained; the rendered text view does not establish whether attachments are available through other routes."
   },
   "review_matrix": [
     {
@@ -189,7 +189,7 @@
   },
   "limitations": [
     "The current EIA report, non-technical summary, maps and annexes were not retrieved or reviewed.",
-    "The EI portal link could not be retrieved by this run's web reader; this is not evidence that the portal is inaccessible to the public.",
+    "The EI portal project record was retrieved in text view, but the current EIA report and attachment links were not exposed in the extracted text; this does not establish unavailability through other routes.",
     "The NEA procedure start date is not treated as the legal portal publication date.",
     "The working-day definition in the Environmental Assessment Code means calendar-day arithmetic must not be substituted for statutory timing.",
     "No official working-day/holiday calendar or exact publication timestamps were obtained; no legal deadline compliance conclusion is made.",

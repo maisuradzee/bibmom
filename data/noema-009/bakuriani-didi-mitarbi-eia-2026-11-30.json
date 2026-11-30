@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "research_id": "NOEMA-2026-065",
+  "project_id": "BAKURIANI-DIDI-MITARBI-WWTP",
+  "observed_at": "2026-11-30",
+  "applicant": "United Water Supply Company of Georgia LLC",
+  "project_title": "Construction and operation of the sewerage system and wastewater treatment plant in Bakuriani and Didi Mitarbi",
+  "locations": [
+    "Bakuriani",
+    "Didi Mitarbi"
+  ],
+  "municipality": "Borjomi",
+  "procedures": [
+    {
+      "procedure": "scoping",
+      "status": "completed",
+      "status_date": "2023-10-25",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "status": "terminated",
+      "status_date": "2024-09-30",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    },
+    {
+      "procedure": "scoping",
+      "status": "terminated",
+      "status_date": "2023-07-11",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "status": "active",
+      "status_date": "2026-11-19",
+      "source_id": "EI-PORTAL-BAKURIANI-2026"
+    }
+  ],
+  "public_process": {
+    "hearing_date": "2026-12-29",
+    "hearing_time_local": "14:00",
+    "venue": "Bakuriani cinema building, Borjomi Municipality, Georgia",
+    "written_comments_deadline": "2027-01-20",
+    "deadline_inclusive": true,
+    "submission_email": "eia@mepa.gov.ge",
+    "submission_address": "National Environmental Agency, 150 David Aghmashenebeli Avenue, Tbilisi, Georgia",
+    "addressee": "National Environmental Agency"
+  },
+  "access": {
+    "nea_notice": "inspected",
+    "portal_procedure_metadata": "inspected",
+    "active_eia_report_payload": "not_extracted_from_portal_text_view",
+    "reason_for_2024_termination": "not_established_from_metadata",
+    "linked_documents_content": "not_extracted_from_portal_text_view"
+  },
+  "review_matrix": [
+    {
+      "id": "design_basis",
+      "status": "not_assessed",
+      "required_evidence": [
+        "average, peak-day and peak-hour flow",
+        "population equivalent and seasonal occupancy basis",
+        "infiltration/inflow assumptions",
+        "design horizon and reserve capacity"
+      ]
+    },
+    {
+      "id": "collection_coverage",
+      "status": "not_assessed",
+      "required_evidence": [
+        "service-area and connection coverage",
+        "pumping station inventory",
+        "overflow and bypass pathways"
+      ]
+    },
+    {
+      "id": "treatment_process",
+      "status": "not_assessed",
+      "required_evidence": [
+        "process train and treatment targets",
+        "cold-weather operating basis",
+        "redundancy, standby power and maintenance plan"
+      ]
+    },
+    {
+      "id": "effluent_receiving_water",
+      "status": "not_assessed",
+      "required_evidence": [
+        "receiving water body and discharge point",
+        "baseline upstream/downstream quality",
+        "applicable legal discharge limits and source version",
+        "low-flow and dilution assumptions"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "status": "not_assessed",
+      "required_evidence": [
+        "parameters and sampling points",
+        "frequency, method, laboratory and QA/QC",
+        "reporting and exceedance notification procedure"
+      ]
+    },
+    {
+      "id": "sludge_screenings",
+      "status": "not_assessed",
+      "required_evidence": [
+        "quantity and characterisation",
+        "stabilisation and storage",
+        "authorised transport and final treatment/disposal route"
+      ]
+    },
+    {
+      "id": "climate_resilience",
+      "status": "not_assessed",
+      "required_evidence": [
+        "flood and snowmelt ingress assumptions",
+        "extreme precipitation and access disruption",
+        "emergency storage and safe failure controls"
+      ]
+    },
+    {
+      "id": "alternatives_cumulative_effects",
+      "status": "not_assessed",
+      "required_evidence": [
+        "centralised/decentralised alternatives",
+        "construction and cumulative impacts",
+        "downstream user and ecosystem assessment"
+      ]
+    },
+    {
+      "id": "public_participation",
+      "status": "documented_in_notice",
+      "required_evidence": [
+        "accessible EIA and non-technical summary",
+        "hearing minutes and attendance record",
+        "comments register and reasoned responses",
+        "final decision and conditions"
+      ]
+    }
+  ],
+  "evidence_ladder": [
+    "not_assessed",
+    "documented_in_EIA",
+    "approved_in_decision",
+    "implemented",
+    "operationally_verified"
+  ],
+  "findings": [
+    "The NEA notice identifies the applicant, project type and two project locations.",
+    "The portal lists a 2026-11-19 active EIA procedure and prior procedure statuses dated 2023-07-11, 2023-10-25 and 2024-09-30.",
+    "The NEA notice schedules a public hearing for 2026-12-29 at 14:00 and accepts written comments through 2027-01-20 inclusive.",
+    "The portal related-documents table lists a deficiency letter no. 2939 registered on 2024-09-30, the same date as the terminated EIA procedure; the letter content was not extracted and causality is unverified.",
+    "An official UWSCG technical assignment documents a historical 21 km Bakuriani sewer network, a 1970s treatment plant described as nonfunctional, and no centralized sewerage in Didi Mitarbi; its issue date is not visible in the inspected text, so these are not 2026 asset-status claims.",
+    "UWSCG's 2026-07-22 notice reports 43% first-zone progress and a budget above GEL 50.6 million; the Ministry of Infrastructure's same-day notice reports 19.3 km water-supply and 17.3 km sewerage network arranged.",
+    "An official 2023 scoping-stage public-hearing archive exists for the same named Bakuriani/Didi Mitarbi project area; continuity with the 2026 EIA procedure is not established.",
+    "A peer-reviewed 2024 winter-tourism WWTP study from Montafon, Austria reports short-term COD and nitrogen load peaks of 4–5 times under wastewater temperatures below 12°C; this supports local peak-load questions but is not a Georgian measurement.",
+    "The Environmental Information Portal project record was directly retrieved in text view on 2026-11-30. It lists four procedure events: scoping terminated 2023-07-11, scoping completed 2023-10-25, EIA terminated 2024-09-30 and the current EIA procedure active from 2026-11-19.",
+    "The portal related-documents table lists EIA deficiency letter no. 2939 registered 2024-09-30, the same date as the terminated EIA procedure; the letter content was not retrieved and a causal relationship remains unverified.",
+    "In the extracted text view, the current 2026 EIA public-hearing notice row has blank document and accompanying-document cells. This is a text-view observation only; it does not establish that attachments are absent or unavailable through other routes."
+  ],
+  "non_findings": [
+    "No current sewage discharge, contamination event or local health impact is established by the reviewed notice or portal metadata.",
+    "No design capacity, treatment process, receiving-water baseline, discharge point, effluent limit or sludge route was verified.",
+    "The reason for the 2024 EIA procedure termination is not established from metadata: the portal lists deficiency letter no. 2939 on the same date, but its body was not extracted and a causal relationship is unverified.",
+    "No approval, construction completion or operational performance is established.",
+    "The 2026 July first-zone progress percentage and network lengths are not independently verified as-built or commissioned quantities and are not proven to be identical to the 2026 EIA project scope.",
+    "The historical technical-assignment baseline is not a verified current condition; its issue date was not visible in the inspected text.",
+    "The Austrian winter-tourism load factors and temperature conditions are not transferred to Bakuriani; local hourly/daily flow, load and temperature series are required.",
+    "The current portal text view does not expose the EIA report payload or document links for the active 2026 row; no conclusion about availability through interactive, authenticated or alternate download routes is made."
+  ],
+  "evidence_status": {
+    "facts": [
+      "applicant",
+      "project_description",
+      "locations",
+      "procedure_statuses_and_dates",
+      "hearing_date_time_venue",
+      "written_comment_deadline",
+      "historical_scope_and_baseline_as_reported_in_the_UWSCG_technical_assignment_with_issue_date_not_visible",
+      "UWSCG_2026-07-22_reports_43_percent_first_zone_progress_and_budget; Ministry_of_Infrastructure_2026-07-22_reports_19.3_km_water_and_17.3_km_sewerage_network_arranged",
+      "EIEC_archive_records_2023_scoping_public_hearing_and_written_comment_dates",
+      "Pilz_et_al_2024_Montafon_study_reports_4_to_5_fold_short_term_COD_and_N_load_peaks_below_12C",
+      "EI_portal_project_record_retrieved_2026-11-30_with_four_procedure_statuses_and_related_document_metadata"
+    ],
+    "reproduced_result": [
+      "chronology_and_deadline_ordering_from_frozen_official_metadata"
+    ],
+    "inference": [
+      "public_review_window_creates_a_time_bound_accountability_opportunity",
+      "The same-date deficiency-letter metadata makes document no. 2939 a priority for retrieval; it does not prove that the letter caused the EIA termination.",
+      "the 2023 scoping process, historical technical assignment, 2026 first-zone construction statement and 2026 active EIA should be reconciled by exact package boundaries, chainages, decisions and as-built records before assessing procedural continuity",
+      "The portal chronology distinguishes a prior terminated 2024 EIA procedure from a new active 2026 EIA procedure; continuity of project package, design and authorization is not established."
+    ],
+    "hypothesis": [
+      "seasonal_flow_and_pollutant_load_variation_should_be_checked_against_local_data",
+      "Document no. 2939 may explain or relate to the 2024 EIA status change; this remains untested until the letter is read.",
+      "short-duration winter occupancy peaks combined with low wastewater temperatures may challenge nitrification if similar local conditions exist; this is untested without Bakuriani influent and temperature time series"
+    ],
+    "untested_ideas": [
+      "EIA_to_operations_evidence_ledger",
+      "scope-to-permit-to-as-built-to-commissioning evidence ledger with explicit non-equivalence and version gates"
+    ]
+  },
+  "privacy": {
+    "contains_personal_data": false,
+    "contains_private_coordinates": false,
+    "contains_nonpublic_documents": false,
+    "raw_household_or_operator_records": false
+  },
+  "related_documents": [
+    {
+      "procedure": "scoping",
+      "document_number": "21/5320",
+      "category": "Letter on termination of administrative proceedings",
+      "registered_date": "2023-07-07",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    },
+    {
+      "procedure": "scoping",
+      "document_number": "-",
+      "category": "Public hearing notice",
+      "registered_date": "2023-09-04",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    },
+    {
+      "procedure": "scoping",
+      "document_number": "584/ს",
+      "category": "Scoping conclusion",
+      "registered_date": "2023-10-24",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "document_number": "2939",
+      "category": "Deficiency letter",
+      "registered_date": "2024-09-30",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "unverified_same_date_only"
+    },
+    {
+      "procedure": "environmental_impact_assessment",
+      "document_number": "-",
+      "category": "Public hearing notice",
+      "registered_date": "2026-11-19",
+      "content_access": "not_extracted",
+      "causal_link_to_status_change": "not_assessed"
+    }
+  ],
+  "project_scope_reconciliation": {
+    "technical_assignment": {
+      "source_id": "UWSCG-ADB-TOR-9884",
+      "source_title": "Technical assignment for feasibility studies, preliminary and detailed designs for Bakuriani and Didi Mitarbi water/wastewater systems",
+      "publication_date_status": "not_visible_in_inspected_text",
+      "funding_context": "The document states that part of ADB Urban Services Improvement Investment Program MFF Tranche 6 financing would fund the consultancy work.",
+      "planned_scope": [
+        {
+          "id": "bakuriani_sewer_network",
+          "scope": "Feasibility study and detailed design for rehabilitation/construction of the Bakuriani sewerage network.",
+          "status": "historical_design_scope"
+        },
+        {
+          "id": "bakuriani_wwtp",
+          "scope": "Feasibility study and DBO tender-document preparation for a Bakuriani wastewater treatment plant.",
+          "status": "historical_design_scope"
+        },
+        {
+          "id": "didi_mitarbi_water_and_sewerage",
+          "scope": "Feasibility study and preliminary design for Didi Mitarbi water-supply and wastewater systems.",
+          "status": "historical_design_scope"
+        }
+      ],
+      "historical_baseline": {
+        "bakuriani_sewer_network_km": 21,
+        "bakuriani_main_collectors_condition": "reported_poor_in_historical_assignment",
+        "bakuriani_wwtp_built_period": "1970s",
+        "bakuriani_wwtp_status_in_document": "nonfunctional",
+        "didi_mitarbi_centralized_sewerage_in_document": false,
+        "collector_materials_reported": [
+          "ceramic",
+          "asbestos"
+        ],
+        "baseline_time_status": "historical_assignment_issue_date_not_visible",
+        "note": "These are source-reported historical design-baseline statements. The document issue date is not visible in the inspected text; none of these fields is a verified 2026 asset condition."
+      }
+    },
+    "construction_progress": {
+      "observed_date": "2026-07-22",
+      "project_package": "Bakuriani water-supply and sewerage first zone",
+      "reported_completion_percent": 43,
+      "reported_water_supply_network_km_arranged": 19.3,
+      "reported_sewerage_network_km_arranged": 17.3,
+      "reported_budget_gel": 50600000,
+      "as_built_certificate_access": "not_inspected",
+      "scope_equivalence_to_2026_eia": "not_established",
+      "evidence_boundary": "The 43% completion and budget are reported by UWSCG; the 19.3 km water-supply and 17.3 km sewerage network figures are reported by the Ministry of Infrastructure. These are official progress statements, not as-built certificates, commissioning records or proof that the first-zone package is identical to the active 2026 EIA scope.",
+      "source_ids": [
+        "UWSCG-2026-07-22-FIRST-ZONE",
+        "MOI-2026-07-22-FIRST-ZONE-NETWORKS"
+      ]
+    },
+    "prior_public_participation": {
+      "source_id": "EIEC-2023-09-04-SCOPING",
+      "notice_publication_date": "2023-09-04",
+      "hearing_date": "2023-09-22",
+      "written_comments_deadline": "2023-09-25",
+      "scoping_report_body_access": "not_extracted",
+      "continuity_with_2026_eia_scope": "not_established",
+      "evidence_boundary": "The archive establishes a prior scoping-stage public process for the same named applicant/project area; it does not establish document-version continuity, permit scope or the reason for the 2024 procedure termination."
+    },
+    "seasonal_load_context": {
+      "source_id": "PILZ-2024-WWTP-WINTER-TOURISM",
+      "study_location": "Montafon, Austria",
+      "reported_short_term_cod_and_n_load_factor_range": [
+        4,
+        5
+      ],
+      "reported_low_wastewater_temperature_threshold_c": 12,
+      "study_type": "dynamic simulation calibrated and validated against full-scale operating data from three winter-tourism seasons",
+      "transfer_to_bakuriani": "not_established",
+      "required_local_data": [
+        "hourly and daily influent flow",
+        "COD and NH4-N loads",
+        "wastewater temperature",
+        "occupancy or population-equivalent series",
+        "bypass and effluent records"
+      ]
+    },
+    "review_questions": [
+      "Which exact streets, chainages and assets in the 17.3 km first-zone sewerage progress statement fall inside the active 2026 EIA project boundary?",
+      "Which EIA decision, permit or other lawful authorization covers each work package and the treatment-plant site?",
+      "How does the 2026 active EIA relate document-by-document to the 2023 scoping process, the 2024 terminated EIA procedure and the earlier technical assignment?",
+      "Are the 19.3 km water-supply and 17.3 km sewerage figures planned, installed, tested or accepted as-built quantities?",
+      "What are the average, peak-day and peak-hour hydraulic flows and COD/N loads, including Christmas, New Year, weekends and other high-occupancy events?",
+      "What minimum wastewater temperature and cold-weather nitrification performance are used in the design basis, and what local time-series support those assumptions?",
+      "What are the exact receiving-water body, discharge point, low-flow assumptions, baseline upstream/downstream quality and legally applicable discharge limits?",
+      "What controls apply to overflow/bypass, snowmelt or stormwater ingress, sludge, screenings and any removal of historically reported asbestos-containing assets?",
+      "What commissioning tests, operator responsibilities, public monitoring data and exceedance-notification arrangements will verify long-term performance?"
+    ],
+    "sources": [
+      {
+        "id": "UWSCG-ADB-TOR-9884",
+        "title": "Technical assignment: Bakuriani and Didi Mitarbi water and wastewater feasibility studies and designs",
+        "publisher": "United Water Supply Company of Georgia",
+        "publication_date": "undated",
+        "url": "https://water.gov.ge/public/images/news/pdf/9884.pdf",
+        "type": "primary_official_document",
+        "accessed_at": "2026-11-29",
+        "note": "The inspected text identifies ADB MFF Tranche 6 and the historical design scope/baseline. No issue date is visible; historical conditions must not be presented as current."
+      },
+      {
+        "id": "UWSCG-2026-07-22-FIRST-ZONE",
+        "title": "Bakuriani water-supply and sewerage first-zone construction progress",
+        "publisher": "United Water Supply Company of Georgia",
+        "publication_date": "2026-07-22",
+        "url": "https://www.water.gov.ge/news/full/9994",
+        "type": "primary_official_progress_notice",
+        "accessed_at": "2026-11-29",
+        "note": "UWSCG reports 43% first-zone completion and a budget above GEL 50.6 million. The 19.3 km water-supply and 17.3 km sewerage figures are attributed separately to the Ministry of Infrastructure notice."
+      },
+      {
+        "id": "EIEC-2023-09-04-SCOPING",
+        "title": "Public hearing archive: Bakuriani and Didi Mitarbi sewerage-system and treatment-plant scoping report",
+        "publisher": "Environmental Information and Education Centre, Georgia",
+        "publication_date": "2023-09-04",
+        "url": "https://eiec.gov.ge/En/PublicHearings/2325",
+        "type": "primary_official_public_participation_notice",
+        "accessed_at": "2026-11-29",
+        "note": "Reports a 22 September 2023 public hearing and 25 September 2023 written-comment deadline. The scoping report body was not extracted."
+      },
+      {
+        "id": "NEA-2026-11-19-EIA-7188",
+        "title": "Bakuriani and Didi Mitarbi sewerage system and wastewater-treatment plant EIA public-hearing notice",
+        "publisher": "National Environmental Agency of Georgia",
+        "publication_date": "2026-11-19",
+        "url": "https://nea.gov.ge/ge/GZSH/7188",
+        "type": "primary_official_public_hearing_notice",
+        "accessed_at": "2026-11-29",
+        "note": "Current process notice: hearing 29 December 2026, 14:00, Bakuriani cinema; written comments accepted through 20 January 2027 inclusive."
+      },
+      {
+        "id": "PILZ-2024-WWTP-WINTER-TOURISM",
+        "title": "Model-based dynamic simulation study to boost the WWTP performance in winter tourism regions",
+        "publisher": "Journal of Water Process Engineering",
+        "publication_date": "2024-04-15",
+        "url": "https://doi.org/10.1016/j.jwpe.2024.105266",
+        "type": "peer_reviewed_open_access_article",
+        "accessed_at": "2026-11-29",
+        "note": "Montafon, Austria study reports short-term COD/N load increases by factors of 4–5 with wastewater temperatures below 12°C; model was calibrated/validated against full-scale data. It is context for local questions, not a Bakuriani measurement or transferable design value."
+      },
+      {
+        "id": "MOI-2026-07-22-FIRST-ZONE-NETWORKS",
+        "title": "Bakuriani first-zone water-supply and sewerage construction: network lengths and progress",
+        "publisher": "Ministry of Infrastructure of Georgia",
+        "publication_date": "2026-07-22",
+        "url": "https://www.moi.gov.ge/ka/press-center/siakhleebi-ghonisdziebebi/revaz-sokhadze-bakurianshi-tsqalmomaragebisa-da-tsqalarinebis-pirveli-zonis-mimdinare-samsheneblo-samushaoebsats-gaetsno",
+        "type": "primary_official_progress_notice",
+        "accessed_at": "2026-11-29",
+        "note": "Reports 19.3 km of water-supply and 17.3 km of sewerage network arranged. These quantities are not as-built acceptance or commissioning evidence."
+      },
+      {
+        "id": "EI-PORTAL-BAKURIANI-2026",
+        "title": "Environmental Information Portal project record — Bakuriani and Didi Mitarbi wastewater system and treatment plant",
+        "publisher": "Environmental Information Portal, Georgia",
+        "publication_date": "undated",
+        "publication_note": "The page has no verified publication timestamp; 2026-11-19 is the displayed start date of the active EIA procedure, not assumed to be the page publication date.",
+        "url": "https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53",
+        "type": "primary_official_portal_record",
+        "accessed_at": "2026-11-30",
+        "note": "Directly inspected the portal's text-rendered project record. It lists four procedure events and related documents, including deficiency letter no. 2939 dated 2024-09-30. The active 2026 row's document/accompanying-document cells are blank in this text view; this does not prove attachments are absent or inaccessible through other routes."
+      }
+    ]
+  }
+}

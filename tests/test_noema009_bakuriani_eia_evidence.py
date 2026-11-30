@@ -7,8 +7,8 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "noema-009"
-SNAPSHOT = DATA / "bakuriani-didi-mitarbi-eia-2026-11-29.json"
-SCHEMA = DATA / "bakuriani-didi-mitarbi-eia-2026-11-29.schema.json"
+SNAPSHOT = DATA / "bakuriani-didi-mitarbi-eia-2026-11-30.json"
+SCHEMA = DATA / "bakuriani-didi-mitarbi-eia-2026-11-30.schema.json"
 
 class BakurianiEiaEvidenceTests(unittest.TestCase):
     @classmethod
@@ -48,6 +48,25 @@ class BakurianiEiaEvidenceTests(unittest.TestCase):
         self.assertEqual(deficiency["registered_date"], "2024-09-30")
         self.assertEqual(deficiency["causal_link_to_status_change"], "unverified_same_date_only")
         self.assertIn("No design capacity", self.record["non_findings"][1])
+
+    def test_direct_portal_readback_is_source_attributed_and_narrow(self):
+        portal = next(
+            x for x in self.record["project_scope_reconciliation"]["sources"]
+            if x["id"] == "EI-PORTAL-BAKURIANI-2026"
+        )
+        self.assertEqual(portal["url"], "https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53")
+        self.assertEqual(portal["accessed_at"], "2026-11-30")
+        self.assertEqual(portal["publication_date"], "undated")
+        self.assertIn("blank", portal["note"].lower())
+        self.assertIn("does not prove", portal["note"].lower())
+
+    def test_current_eia_and_prior_termination_remain_distinct(self):
+        eia = [x for x in self.record["procedures"] if x["procedure"] == "environmental_impact_assessment"]
+        self.assertEqual([(x["status"], x["status_date"]) for x in eia], [
+            ("terminated", "2024-09-30"), ("active", "2026-11-19")
+        ])
+        deficiency = next(x for x in self.record["related_documents"] if x["document_number"] == "2939")
+        self.assertEqual(deficiency["causal_link_to_status_change"], "unverified_same_date_only")
 
     def test_no_pollution_or_approval_claim_is_made(self):
         self.assertTrue(any("No current sewage discharge" in x for x in self.record["non_findings"]))

@@ -101,9 +101,39 @@ class WarningAccessibilityAssessmentTests(unittest.TestCase):
     def test_presence_context_is_aggregate_and_source_attributed(self):
         result = compute_warning_accessibility_metrics(self.record)
         contexts = {cell["presence_context"] for cell in result["cell_metrics"]}
-        self.assertTrue({"usual_resident_presence", "movement_constraint_accessibility", "temporary_presence", "transit_or_service_hub_presence"}.issubset(contexts))
-        self.assertTrue(all(cell["presence_context_basis"] == "synthetic" for cell in result["cell_metrics"]))
-        self.assertTrue(all(cell["presence_context_source_ref"].startswith("SYNTH-") for cell in result["cell_metrics"]))
+        self.assertTrue({"usual_resident_presence", "not_assessed", "temporary_presence", "transit_or_service_hub_presence"}.issubset(contexts))
+        self.assertTrue(all(cell["presence_context"] != "movement_constraint_accessibility" for cell in result["cell_metrics"]))
+        self.assertTrue(all(
+            (cell["presence_context_basis"] == "not_assessed" and cell["presence_context_source_ref"].startswith("NOT-"))
+            or (cell["presence_context_basis"] == "synthetic" and cell["presence_context_source_ref"].startswith("SYNTH-"))
+            for cell in result["cell_metrics"]
+        ))
+
+    def test_synthetic_not_assessed_presence_context_is_valid(self):
+        record = copy.deepcopy(self.record)
+        cell = record["cells"][1]
+        cell["presence_context"] = "not_assessed"
+        cell["presence_context_basis"] = "not_assessed"
+        cell["presence_context_source_ref"] = "NOT-PRES-002"
+        validate_warning_accessibility_record(record)
+        result = compute_warning_accessibility_metrics(record)
+        self.assertEqual(result["cell_metrics"][1]["presence_context"], "not_assessed")
+
+    def test_not_assessed_context_cannot_claim_a_synthetic_or_observed_basis(self):
+        for basis, source_ref in (("synthetic", "SYNTH-PRES-002"), ("official_aggregate", "SRC-NEA-002")):
+            record = copy.deepcopy(self.record)
+            cell = record["cells"][1]
+            cell["presence_context"] = "not_assessed"
+            cell["presence_context_basis"] = basis
+            cell["presence_context_source_ref"] = source_ref
+            with self.subTest(basis=basis), self.assertRaisesRegex(WarningAccessibilityValidationError, "not_assessed presence context"):
+                validate_warning_accessibility_record(record)
+
+    def test_movement_constraint_is_not_a_presence_context(self):
+        record = copy.deepcopy(self.record)
+        record["cells"][1]["presence_context"] = "movement_constraint_accessibility"
+        with self.assertRaisesRegex(WarningAccessibilityValidationError, "presence_context is not supported"):
+            validate_warning_accessibility_record(record)
 
     def test_synthetic_presence_context_cannot_claim_observed_source(self):
         record = copy.deepcopy(self.record)
