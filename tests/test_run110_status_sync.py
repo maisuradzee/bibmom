@@ -18,7 +18,7 @@ class Run110StatusSyncTests(unittest.TestCase):
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("NOEMA-2026-077", audit)
         self.assertIn("NOEMA-2026-078", audit)
-        self.assertIn("637 behind", audit)
+        self.assertIn("651 behind", audit)
         self.assertIn("32,000 measured configuration-runs", audit)
 
     def test_five_active_streams_and_68_preliminary_records(self):
@@ -54,7 +54,7 @@ class Run110StatusSyncTests(unittest.TestCase):
         self.assertFalse(data["branch_protection"]["branch_api_protected"])
         self.assertEqual(data["branch_protection"]["repository_rulesets_count"], 0)
         self.assertEqual(data["pull_request_429"]["ahead_by"], 14)
-        self.assertEqual(data["pull_request_429"]["behind_by"], 637)
+        self.assertEqual(data["pull_request_429"]["behind_by"], 651)
         self.assertEqual(data["decision"], "keep_pr429_open_unmerged")
         self.assertTrue(all(x["merged"] for x in data["run110_pr_merges"]))
         self.assertTrue(data["main_ci"]["pages_deployment"]["verified"])
