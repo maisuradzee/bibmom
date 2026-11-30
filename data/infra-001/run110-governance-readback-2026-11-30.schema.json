@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA INFRA-001 Run110 governance and deployment read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "snapshot_date",
+    "repository",
+    "main",
+    "branch_protection",
+    "pull_request_429",
+    "prior_integration_anomaly",
+    "run110_pr_merges",
+    "main_ci",
+    "decision",
+    "settings_mutated",
+    "restore_assurance",
+    "interpretation_limits"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "audit_id": {
+      "const": "NOEMA-INFRA-001-RUN110-GOVERNANCE-READBACK"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main": {
+      "type": "object",
+      "required": [
+        "sha",
+        "commit_date_utc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sha": {
+          "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+        },
+        "commit_date_utc": {
+          "const": "2026-11-30T02:49:40Z",
+          "format": "date-time"
+        }
+      }
+    },
+    "branch_protection": {
+      "type": "object",
+      "required": [
+        "branch_api_protected",
+        "detailed_protection_endpoint_status",
+        "required_status_checks_readback",
+        "repository_rulesets_count",
+        "rulesets",
+        "interpretation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "branch_api_protected": {
+          "const": false
+        },
+        "detailed_protection_endpoint_status": {
+          "const": 403
+        },
+        "required_status_checks_readback": {
+          "const": "unavailable_403"
+        },
+        "repository_rulesets_count": {
+          "const": 0
+        },
+        "rulesets": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 100
+        }
+      }
+    },
+    "pull_request_429": {
+      "type": "object",
+      "required": [
+        "number",
+        "state",
+        "merged",
+        "head_sha",
+        "merge_base_sha",
+        "comparison_status",
+        "ahead_by",
+        "behind_by",
+        "changed_files",
+        "mergeable_state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "const": 429
+        },
+        "state": {
+          "const": "open"
+        },
+        "merged": {
+          "const": false
+        },
+        "head_sha": {
+          "const": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039"
+        },
+        "merge_base_sha": {
+          "const": "50aac5e905fcf09b13c433acd82824d56c5d9231"
+        },
+        "comparison_status": {
+          "const": "diverged"
+        },
+        "ahead_by": {
+          "const": 14
+        },
+        "behind_by": {
+          "const": 637
+        },
+        "changed_files": {
+          "const": 8
+        },
+        "mergeable_state": {
+          "const": "unknown"
+        }
+      }
+    },
+    "prior_integration_anomaly": {
+      "type": "object",
+      "required": [
+        "pull_request_number",
+        "pull_request_state",
+        "github_merged_flag",
+        "head_sha",
+        "observed_second_parent_of_main_sha",
+        "interpretation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pull_request_number": {
+          "const": 499
+        },
+        "pull_request_state": {
+          "const": "closed"
+        },
+        "github_merged_flag": {
+          "const": false
+        },
+        "head_sha": {
+          "const": "f7b7945aff672f820e472715afcff4dfdff0af6a"
+        },
+        "observed_second_parent_of_main_sha": {
+          "const": "59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3"
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 50
+        }
+      }
+    },
+    "run110_pr_merges": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "merged",
+          "merge_operation",
+          "head_sha",
+          "merge_commit_sha",
+          "quality",
+          "wrp",
+          "native_x86_64_arm64"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "enum": [
+              501,
+              502
+            ]
+          },
+          "merged": {
+            "const": true
+          },
+          "merge_operation": {
+            "const": "GitHub pull-request merge endpoint"
+          },
+          "head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "merge_commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "quality": {
+            "type": "object",
+            "required": [
+              "run_id",
+              "conclusion",
+              "tests",
+              "skipped"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "type": "integer"
+              },
+              "conclusion": {
+                "const": "success"
+              },
+              "tests": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "skipped": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "wrp": {
+            "type": "object",
+            "required": [
+              "run_id",
+              "conclusion"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "type": "integer"
+              },
+              "conclusion": {
+                "const": "success"
+              }
+            }
+          },
+          "native_x86_64_arm64": {
+            "type": "object",
+            "required": [
+              "run_id",
+              "conclusion"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "run_id": {
+                "type": "integer"
+              },
+              "conclusion": {
+                "const": "success"
+              }
+            }
+          }
+        }
+      }
+    },
+    "main_ci": {
+      "type": "object",
+      "required": [
+        "quality",
+        "wrp",
+        "pages_deployment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "head_sha",
+            "conclusion",
+            "tests",
+            "skipped"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "type": "integer"
+            },
+            "head_sha": {
+              "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+            },
+            "conclusion": {
+              "const": "success"
+            },
+            "tests": {
+              "const": 1621
+            },
+            "skipped": {
+              "const": 1
+            }
+          }
+        },
+        "wrp": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "head_sha",
+            "conclusion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "type": "integer"
+            },
+            "head_sha": {
+              "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+            },
+            "conclusion": {
+              "const": "success"
+            }
+          }
+        },
+        "pages_deployment": {
+          "type": "object",
+          "required": [
+            "run_id",
+            "head_sha",
+            "conclusion",
+            "build_job_conclusion",
+            "deploy_job_conclusion",
+            "deployment_environment",
+            "verified"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {
+              "type": "integer"
+            },
+            "head_sha": {
+              "const": "e0ca76dec894113f426b6f99ef95f1e70dc9d605"
+            },
+            "conclusion": {
+              "const": "success"
+            },
+            "build_job_conclusion": {
+              "const": "success"
+            },
+            "deploy_job_conclusion": {
+              "const": "success"
+            },
+            "deployment_environment": {
+              "const": "github-pages"
+            },
+            "verified": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "decision": {
+      "const": "keep_pr429_open_unmerged"
+    },
+    "settings_mutated": {
+      "const": false
+    },
+    "restore_assurance": {
+      "type": "object",
+      "required": [
+        "independent_security_review_completed",
+        "conflict_safe_reconciliation_completed",
+        "clean_host_restore_drill_completed",
+        "external_trust_and_anti_rollback_verified",
+        "production_restore_performed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "independent_security_review_completed": {
+          "const": false
+        },
+        "conflict_safe_reconciliation_completed": {
+          "const": false
+        },
+        "clean_host_restore_drill_completed": {
+          "const": false
+        },
+        "external_trust_and_anti_rollback_verified": {
+          "const": false
+        },
+        "production_restore_performed": {
+          "const": false
+        }
+      }
+    },
+    "interpretation_limits": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    }
+  }
+}
