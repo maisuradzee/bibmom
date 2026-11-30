@@ -16,6 +16,11 @@ class Noema005NativeAccumulatorTests(unittest.TestCase):
             repeat_count=128, workers="1,2,4", warmups=0, repetitions=2
         )
 
+    def test_native_range_contract_is_reported(self):
+        self.assertEqual(self.report["max_repeat_count"], 1_000_000_000_000)
+        self.assertEqual(self.report["values_per_repeat"], 3)
+        self.assertLessEqual(self.report["repeat_count"], self.report["max_repeat_count"])
+
     def test_exact_superaccumulator_and_binary64_rounding_boundaries(self):
         self.assertTrue(self.report["exact_accumulator_self_test_passed"])
         exact_cases = [
