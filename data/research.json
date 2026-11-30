@@ -6870,10 +6870,10 @@
       "title": "INFRA-001 Run119 live Main protection and restore-PR read-back",
       "date": "2026-11-30",
       "category": "Research platform / governance and recovery",
-      "summary": "A point-in-time GitHub read-back reports Main protected=false, required checks off and zero repository rulesets; the classic protection endpoint returned 403. PR #429 and draft PR #358 are diverged and unmergeable with no submitted reviews. Neither was rebased, merged or restore-certified.",
+      "summary": "Run119 is retained as a historical point-in-time snapshot. Run122 post-merge read-back pins current Main 428284e2eaa08ce5c0a07e236822927d7876eb2a: PR #429 is 14 ahead / 1,258 behind, diverged, mergeable=false, 8 files, 0 submitted reviews; PR #358 is 6 ahead / 1,479 behind, diverged and Draft, GitHub mergeable=true, 4 files, 0 submitted reviews. The latter mergeability signal is not approval to merge. Current branch-protection/ruleset state is unknown through the connected metadata endpoint; older protected=false observations are historical only. Neither restore PR was rebased, merged or restore-certified.",
       "file": "research/preprints/NOEMA-2026-086-infra001-run119-live-governance-readback-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "GitHub repository Main branch metadata",
@@ -6922,12 +6922,43 @@
           "publication_date": "2026-11-30",
           "publication_note": "6 ahead / 1,375 behind, diverged, mergeable=false, no submitted reviews.",
           "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "INFRA-001 Run122 post-merge governance and PR divergence snapshot",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "Frozen public metadata read-back at Main 428284e2eaa08ce5c0a07e236822927d7876eb2a on 2026-11-30; reproducer validates the exact Main/PR comparisons and preserves protection-state uncertainty.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/main/data/infra001/run122-post-merge-governance-readback-2026-11-30.json",
+          "type": "primary_repository_metadata_snapshot",
+          "publication_date": "2026-11-30",
+          "publication_note": "PR #429 14 ahead/1,258 behind, mergeable=false; PR #358 6 ahead/1,479 behind, mergeable=true but Draft; both have zero submitted reviews. Current protection state is unknown, not inferred.",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
-        "approach": "Read Main branch metadata, repository rulesets, classic protection endpoint, PR metadata, compare-commit results and submitted-review lists. Freeze exact SHA and API error state.",
-        "reproduction": "scripts/reproduce_infra001_run119_readback.py validates the closed frozen snapshot without network access.",
-        "evidence_status": "FACT at capture time + REPRODUCED_RESULT for snapshot validation."
+        "approach": "Read exact Main commit, PR metadata, compare-commit results and submitted-review lists. Record protection state as unknown when the connected metadata endpoint does not expose owner-authorized branch-protection/ruleset settings. Freeze the exact SHA and API state; do not infer inaccessible settings.",
+        "reproduction": "scripts/reproduce_infra001_run122_pr429_readback.py validates the closed frozen snapshot without network access.",
+        "evidence_status": "FACT at capture time + REPRODUCED_RESULT for snapshot validation; protection configuration remains unknown.",
+        "latest_readback": {
+          "main_sha": "428284e2eaa08ce5c0a07e236822927d7876eb2a",
+          "pr429": {
+            "ahead_by": 14,
+            "behind_by": 1258,
+            "mergeable": false,
+            "submitted_reviews": 0
+          },
+          "pr358": {
+            "ahead_by": 6,
+            "behind_by": 1479,
+            "mergeable": true,
+            "draft": true,
+            "submitted_reviews": 0
+          },
+          "protection_state": "unknown",
+          "snapshot": "data/infra001/run122-post-merge-governance-readback-2026-11-30.json",
+          "reproduction": "scripts/reproduce_infra001_run122_pr429_readback.py"
+        }
       },
       "limitations": [
         "Classic branch-protection details were inaccessible to the integration (HTTP 403); hidden settings remain unknown.",
