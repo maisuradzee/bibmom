@@ -95,3 +95,11 @@ All runs requested eight OpenMP workers on a four-CPU cpuset; those cases were o
 - Azure platform labels do not prove the same physical VM or CPU microarchitecture.
 - Eight requested workers were oversubscribed on four visible CPUs.
 - No production algorithm recommendation follows from this sweep alone.
+
+
+## წყაროები
+
+- Linux kernel, *sysfs ABI: CPU cache attributes*, accessed 2026-11-30: https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-devices-system-cpu — supports the cache level/type/size/shared_cpu_list/id discovery fields; cache index is not treated as cache level.
+- OpenMP Architecture Review Board, *OpenMP API Specification 6.0 — omp_set_dynamic*, accessed 2026-11-30: https://www.openmp.org/spec-html/6.0/openmpse149.html — documents dynamic team-size adjustment; actual team size is recorded independently of requested workers.
+- NOEMA-005 exact-head sweep protocol, version 1, SHA-256 `230549b3bbdf4e000cc49c7f741432cc23ff14003f91a1fc7e2e9d9ab12f42cc`: `data/noema-005/memory-working-set-sweep-protocol-2026-11-30.json`.
+- Run artifacts: GitHub Actions workflow runs 46359363565, 46360265853 and 46360803405; per-run result JSON and artifact SHA-256 values are recorded in `data/noema-005/memory-working-set-sweep-summary*.json`.
