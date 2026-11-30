@@ -44,7 +44,7 @@ class Run114PostMergeInfraReadbackTests(unittest.TestCase):
         self.assertIn("27b9b9e6269789197f1309fb024c706739b8252c", audit)
         self.assertIn("14 / 951", audit)
         self.assertIn("25 / 1,747", audit)
-        self.assertIn("null / unknown", audit)
+        self.assertIn("`null` / unknown", audit)
         self.assertIn("Do not interpret the 403", audit)
 
 
