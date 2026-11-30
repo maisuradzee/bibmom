@@ -5,6 +5,83 @@ import argparse,json,math
 from pathlib import Path
 from typing import Any
 METHODS=("serial_naive","serial_long_double","serial_neumaier","openmp_naive_partials","openmp_long_double","openmp_neumaier_state")
+
+def validate_worker_cpu_metrics(item:dict[str,Any], repetitions:int)->None:
+    keys=("worker_cpu_clock","worker_cpu_clock_available","worker_cpu_scope",
+          "worker_cpu_sum_samples_ns","worker_cpu_min_samples_ns","worker_cpu_max_samples_ns")
+    present=[key in item for key in keys]
+    if not any(present):
+        return
+    if not all(present):
+        raise ValueError("worker-local CPU timing fields are incomplete")
+    if type(item["worker_cpu_clock_available"]) is not bool:
+        raise ValueError("worker_cpu_clock_available must be boolean")
+    if item["worker_cpu_clock"] not in ("CLOCK_THREAD_CPUTIME_ID","unavailable"):
+        raise ValueError("unexpected worker CPU clock")
+    expected_scope="serial reduction loop or per-thread OpenMP loop body; excludes team creation, end barrier and serial merge"
+    if item["worker_cpu_scope"]!=expected_scope:
+        raise ValueError("worker CPU timing scope changed")
+    arrays=[item[key] for key in keys[3:]]
+    if any(not isinstance(values,list) or len(values)!=repetitions for values in arrays):
+        raise ValueError("worker CPU timing arrays must match measured repetitions")
+    if not item["worker_cpu_clock_available"]:
+        if any(value is not None for values in arrays for value in values):
+            raise ValueError("unavailable worker CPU clock must not emit numeric samples")
+        return
+    if item["worker_cpu_clock"]!="CLOCK_THREAD_CPUTIME_ID":
+        raise ValueError("available worker CPU samples require CLOCK_THREAD_CPUTIME_ID")
+    sums,mins,maxs=arrays
+    for total,minimum,maximum in zip(sums,mins,maxs):
+        values=(total,minimum,maximum)
+        if any(isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<0 for value in values):
+            raise ValueError("worker CPU samples must be finite and non-negative")
+        if minimum>maximum or maximum>total+1e-6:
+            raise ValueError("worker CPU sum/min/max ordering is inconsistent")
+
+
+def validate_cpu_capacity_metadata(value:dict[str,Any])->None:
+    required={"status","cgroup_v2_status","launcher_thread_affinity_cpu_count",
+              "cpuset_effective_cpu_count","launcher_thread_cpuset_intersection_count",
+              "finite_cpu_quota_ancestor_count","quota_core_equivalent_upper_bound",
+              "visible_cgroup_cpu_capacity_upper_bound","outer_ancestors_may_be_hidden",
+              "capacity_basis","parse_warning","privacy"}
+    if not isinstance(value,dict) or set(value)!=required:
+        raise ValueError("CPU capacity metadata fields are missing or unexpected")
+    if value["status"] not in ("available","partial"):
+        raise ValueError("CPU capacity status is invalid")
+    if value["cgroup_v2_status"] not in ("available","cgroup_v2_mount_not_found","unified_membership_not_found","membership_outside_visible_mount","not_found"):
+        raise ValueError("cgroup v2 status is invalid")
+    for key in ("launcher_thread_affinity_cpu_count","cpuset_effective_cpu_count","launcher_thread_cpuset_intersection_count"):
+        number=value[key]
+        if number is not None and (type(number)is not int or number<0):
+            raise ValueError(f"{key} must be a non-negative integer or null")
+    count=value["finite_cpu_quota_ancestor_count"]
+    if type(count)is not int or count<0:
+        raise ValueError("finite_cpu_quota_ancestor_count must be non-negative")
+    for key in ("quota_core_equivalent_upper_bound","visible_cgroup_cpu_capacity_upper_bound"):
+        number=value[key]
+        if number is not None and (isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number) or number<0):
+            raise ValueError(f"{key} must be finite and non-negative or null")
+    if value["visible_cgroup_cpu_capacity_upper_bound"] is not None and value["status"]!="available" and not value["parse_warning"]:
+        raise ValueError("available cgroup capacity must use available status unless a parse warning exists")
+    if value["outer_ancestors_may_be_hidden"] is not True:
+        raise ValueError("visible cgroup diagnostics must disclose potentially hidden outer ancestors")
+    if not isinstance(value["capacity_basis"],str) or "visible-mount" not in value["capacity_basis"]:
+        raise ValueError("CPU capacity basis must disclose visible-mount scope")
+    if type(value["parse_warning"]) is not bool:
+        raise ValueError("parse_warning must be boolean")
+    privacy=value["privacy"]
+    if not isinstance(privacy,dict) or set(privacy)!={"cpu_ids_included","cgroup_paths_included","mountinfo_included"} or any(item is not False for item in privacy.values()):
+        raise ValueError("CPU capacity metadata must exclude raw CPU IDs, cgroup paths and mountinfo")
+    cpuset=value["cpuset_effective_cpu_count"]
+    quota=value["quota_core_equivalent_upper_bound"]
+    expected=min(x for x in (cpuset,quota) if x is not None) if cpuset is not None or quota is not None else None
+    actual=value["visible_cgroup_cpu_capacity_upper_bound"]
+    if expected is None:
+        if actual is not None:
+            raise ValueError("visible cgroup capacity cannot be inferred without cpuset or quota metadata")
+    elif actual is None or not math.isclose(float(actual),float(expected),rel_tol=0,abs_tol=1e-9):
+        raise ValueError("visible cgroup capacity does not reproduce from cpuset and quota bounds")
 def median(values:list[float])->float:
     ordered=sorted(values);mid=len(ordered)//2
     return ordered[mid] if len(ordered)%2 else (ordered[mid-1]+ordered[mid])/2.0
@@ -53,7 +130,11 @@ def validate_report(report:dict[str,Any])->None:
             expected=reproduced_medians[(b,1)]/reproduced_medians[(m,w)]
             if not math.isclose(case.get("speedup_vs_matching_serial",0),expected,rel_tol=1e-6):
                 raise ValueError(f"speedup does not reproduce from raw samples for {m}@{w}: reported={case.get('speedup_vs_matching_serial')} expected={expected}")
+    for item in cases:
+        validate_worker_cpu_metrics(item,reps)
     provenance=report.get("provenance",{})
+    if "cpu_capacity" in provenance:
+        validate_cpu_capacity_metadata(provenance["cpu_capacity"])
     head=provenance.get("tested_head_sha")
     if not isinstance(head,str) or len(head)!=40 or any(ch not in "0123456789abcdef" for ch in head): raise ValueError("exact tested head SHA provenance missing")
     digest=provenance.get("source_sha256")
