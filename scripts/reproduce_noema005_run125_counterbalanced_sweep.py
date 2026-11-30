@@ -37,7 +37,7 @@ def verify_frozen_sources(manifest: dict[str, Any]) -> dict[str, str]:
         raise ValueError("source snapshot commit does not match the tested head")
     observed = {}
     for name, path in SOURCE_PATHS.items():
-        if manifest["source_paths"].get(name) != str(path.relative_to(ROOT)).replace("\\\\", "/"):
+        if manifest["source_paths"].get(name) != path.relative_to(ROOT).as_posix():
             raise ValueError(f"source path differs for {name}")
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != manifest["source_hashes"][name]:
