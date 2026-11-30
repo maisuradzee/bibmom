@@ -5658,6 +5658,72 @@
         "Python and C implementations have not yet been differentially compared bit-for-bit.",
         "No physical x86-64 or ARM64 runtime/RSS measurement was performed."
       ]
+    },
+    {
+      "id": "NOEMA-2026-076",
+      "title": "MEPA GIS კატალოგში NEA122 მიწისქვეშა წყლების დაკვირვების წერტილები — საჯარო კლასიფიკაცია და რეალური წვდომის საზღვარი",
+      "date": "2026-11-30",
+      "category": "წყლის მონაცემთა წარმოშობა და წვდომის სანდოობა",
+      "summary": "ოფიციალური MEPA GIS კატალოგის მე-7 გვერდზე NEA122 მიწისქვეშა წყლების დაკვირვების წერტილების ფენა მონიშნულია როგორც საჯარო/უფასო, თუმცა ჩანაწერი მიუთითებს SQL SDE/პერსონალურ კომპიუტერზე შენახვას და პორტალზე განთავსების URL არ აქვს. ეს ადასტურებს კატალოგის მეტამონაცემს და არა ჩამოტვირთვად payload-ს, მონაცემთა ლექსიკონს, CRS-ს ან ხელახალი გამოყენების უფლებას; AquaSignal ბლოკავს ingest-ს შესაბამისი მტკიცებულებების მიღებამდე.",
+      "file": "research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "MEPA GIS spatial-data catalogue, page 7 (records 91–96 of 96)",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia"
+          ],
+          "citation": "MEPA GIS spatial-data catalogue, page 7; NEA122 row dated 2026-03-06 and adjacent NEA123/124 rows dated 2026-03-09; accessed 2026-11-30.",
+          "url": "https://portal.mepa.gov.ge/Ge/User/data?Links-page=7",
+          "type": "official_primary_source",
+          "publication_date": "undated",
+          "publication_note": "The individual catalogue rows carry their own dates; the page itself is undated.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+          "authors": [
+            "Mark D. Wilkinson",
+            "Michel Dumontier",
+            "IJsbrand Jan Aalbersberg",
+            "et al."
+          ],
+          "citation": "Wilkinson, M.D. et al. (2016). Scientific Data 3, 160018. doi:10.1038/sdata.2016.18.",
+          "url": "https://doi.org/10.1038/sdata.2016.18",
+          "type": "peer_reviewed_article",
+          "publication_date": "2016-03-15",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Data Catalog Vocabulary (DCAT) — Version 3",
+          "authors": [
+            "World Wide Web Consortium"
+          ],
+          "citation": "W3C Recommendation, 2024-08-22.",
+          "url": "https://www.w3.org/TR/vocab-dcat/",
+          "type": "technical_standard",
+          "publication_date": "2024-08-22",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "primary_source_review": "Manual review of the official MEPA GIS catalogue page 7 (records 91–96 of 96) on 2026-11-30; transcribed only NEA122–124 public access metadata.",
+        "access_boundary": "Public/free catalogue labels are kept separate from payload retrieval, data dictionary, coordinate reference system, authorised access reference and reuse terms.",
+        "privacy": "Personal contact fields in the public catalogue were intentionally excluded from the repository snapshot.",
+        "peer_reviewed_context": "The FAIR paper informs the distinction between findability, accessibility, interoperability and reusability; W3C DCAT 3 informs metadata modelling. Neither source establishes portal conformance.",
+        "reproduction": "Closed JSON Schema validation and deterministic unit tests exercise the metadata-only and fail-closed ingestion states using the frozen public snapshot and synthetic fixtures.",
+        "payload_retrieval": false,
+        "field_testing": false
+      },
+      "limitations": [
+        "Only public catalogue metadata was reviewed; no GIS payload, public service endpoint or API response was retrieved.",
+        "The catalogue row does not provide a portal-placement URL; this is not proof that no other authorised access route exists.",
+        "No coordinate reference system, data dictionary, station history, sample-level observations or reuse licence was inspected.",
+        "Public/free labels are transcribed as catalogue metadata and are not interpreted as a legal open-data licence.",
+        "No water-quality, potability, nitrate, sample-frequency or legal-compliance conclusion is made.",
+        "No independent external review has been completed; the record remains Preliminary."
+      ]
     }
   ]
 }
