@@ -23,4 +23,4 @@ jobs:
       - name: Reproduce WIS portal access boundary
         run: python scripts/reproduce_aquasignal_wis_portal_access.py
       - name: Run focused WIS portal access tests
-        run: python -m unittest tests.test_aquasignal_wis_portal_access -v
+        run: python -m unittest discover -s tests -p 'test_aquasignal_wis_portal_access.py' -v
