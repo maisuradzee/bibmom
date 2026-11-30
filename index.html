@@ -238,7 +238,7 @@
           results.hidden = true;
           return;
         }
-        const terms = query.split(/\\s+/).filter(Boolean);
+        const terms = query.split(/\s+/).filter(Boolean);
         const entries = [];
         document.querySelectorAll('main section[id]').forEach(section => {
           const heading = section.querySelector('h1, h2, h3, h4');
