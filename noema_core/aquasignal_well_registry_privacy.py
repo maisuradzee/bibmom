@@ -50,7 +50,6 @@ def public_field_selection_status(field_ids: Iterable[str]) -> str:
     classes = tuple(classify_annex_field(field_id) for field_id in fields)
     if any(value == "unknown_requires_review" for value in classes):
         return "blocked_unknown_field"
-    if any(value != "location_context" and value not in PUBLIC_AGGREGATE_CANDIDATES
-           for value in fields):
+    if any(field_id not in PUBLIC_AGGREGATE_CANDIDATES for field_id in fields):
         return "blocked_non_aggregate_or_restricted_field"
     return "requires_independent_disclosure_review"
