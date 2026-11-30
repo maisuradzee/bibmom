@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "AQUASIGNAL-WISGEORGIA-QUALITY-CATALOGUE-2026-11-30",
+  "accessed_at": "2026-11-30",
+  "stream_id": "NOEMA-2026-006",
+  "source": {
+    "publisher": "Ministry of Environmental Protection and Agriculture of Georgia / WiseGeorgia",
+    "page_title": "წყლის ხარისხობრივი მონაცემები",
+    "url": "https://wis.mepa.gov.ge/Wis/WisQualityData",
+    "access_status": "html_table_visible",
+    "reuse_notice": "ALL RIGHTS RESERVED",
+    "reuse_permission_status": "not_verified",
+    "visible_columns": ["year", "water_category", "determinand_name", "determinand_code", "determinand_unit", "number_of_sites", "mean"],
+    "raw_observations_copied": false,
+    "exact_site_coordinates_copied": false,
+    "downloaded_spreadsheet_copied": false
+  },
+  "visible_coverage": {
+    "river_quality_table": {
+      "period_start_year": 2004,
+      "period_end_year": 2018,
+      "site_count_shown": 32,
+      "parameters": ["Phosphate", "Nitrate", "Ammonium", "BOD5"],
+      "aggregation": "annual mean by year, water category and determinand; table exposes number of sites and mean"
+    },
+    "groundwater_nitrate_table": {
+      "period_start_year": 2016,
+      "period_end_year": 2017,
+      "site_count_shown": 34,
+      "parameter": "Nitrate",
+      "unit_as_displayed": "mg{N}/L",
+      "aggregation": "annual mean by year and water category; no station-level rows copied"
+    }
+  },
+  "indicator_crosswalk": {
+    "C10": {
+      "url": "https://wis.mepa.gov.ge/Wis/C10?Id=2121",
+      "publication_month": "2020-06",
+      "last_updated_month": "2020-06",
+      "declared_update_frequency": "annual",
+      "data_period": "2004-2018",
+      "page_rivers": 17,
+      "page_monitoring_points": 48,
+      "sampling_note": "mainly monthly",
+      "scope_reconciliation_status": "unresolved"
+    },
+    "C11": {
+      "url": "https://wis.mepa.gov.ge/Wis/C11?Id=2122",
+      "publication_month": "2020-06",
+      "last_updated_month": "2020-06",
+      "declared_update_frequency": "annual",
+      "surface_water_period": "2004-2018",
+      "groundwater_period": "2016-2017",
+      "groundwater_points_listed": 45,
+      "groundwater_points_used_in_indicator_analysis": 34,
+      "groundwater_sampling_per_year": 2,
+      "groundwater_nitrate_basis_status": "unresolved_conflict"
+    },
+    "C2": {
+      "url": "https://wis.mepa.gov.ge/News/Topic?Id=2109",
+      "data_period": "1990-2015",
+      "source_data_online_statement": "The indicator page states that the underlying freshwater-abstraction source data are not yet available online."
+    },
+    "quantity_data_page": {
+      "url": "https://wis.mepa.gov.ge/Wis/WisQuantityData",
+      "visible_content": "page heading and rights notice only; no data table was visible in this read",
+      "interpretation": "reader-visible access observation only; not proof that no data exist elsewhere"
+    }
+  },
+  "unresolved_reconciliation": [
+    {
+      "id": "C10_C11_SITE_DENOMINATOR",
+      "observation": "The C10/C11 indicator narratives describe 17 rivers and 48 monitoring points, while the public quality table displays 32 river sites for its annual rows.",
+      "status": "unresolved_scope_difference",
+      "safe_interpretation": "Do not assume the two counts refer to the same station universe, filtering rule or period; request the versioned station crosswalk and denominator definition."
+    },
+    {
+      "id": "C11_GROUNDWATER_NITRATE_BASIS",
+      "observation": "The C11 groundwater chart/table text uses mg NO3/L in one place, the indicator unit paragraph uses mg NO3-N/L, and the quality table displays mg{N}/L.",
+      "status": "unresolved_conflict",
+      "safe_interpretation": "Do not convert, threshold-classify or trend-compare groundwater nitrate until NEA supplies a versioned data dictionary or written clarification."
+    }
+  ],
+  "freshness_assessment": {
+    "latest_visible_indicator_data_year": 2018,
+    "latest_visible_groundwater_nitrate_year": 2017,
+    "indicator_last_updated_month": "2020-06",
+    "current_operational_baseline_for_2026": false,
+    "interpretation": "These public indicator pages are historical context, not evidence that the full NEA monitoring network stopped or that newer non-indexed data do not exist."
+  },
+  "legal_context": {
+    "instrument": "Government of Georgia Decree No. 447, 2026-09-15",
+    "url": "https://matsne.gov.ge/ka/document/view/7000572",
+    "relevant_requirements": [
+      "annual monitoring plan submission to the Minister by 1 December",
+      "standardised storage of monitoring data",
+      "public access subject to environmental-information, data-protection and confidentiality law",
+      "representative, risk-based and time-comparable monitoring"
+    ],
+    "2027_plan_submission_status": "unverified_as_of_2026-11-30"
+  },
+  "evidence_boundary": [
+    "The visible HTML table is aggregated metadata/value presentation, not a verified station-level export.",
+    "The portal displays ALL RIGHTS RESERVED; no open reuse licence or written permission was verified.",
+    "No raw table rows, downloadable spreadsheet bytes, personal data or exact site coordinates are committed.",
+    "The reader-visible quantity-data page was empty in this access attempt; this is not proof that the underlying data do not exist.",
+    "The WIS pages do not establish submission, approval, public release or implementation of the 2027 monitoring plan."
+  ],
+  "privacy": {
+    "raw_station_rows_included": false,
+    "precise_site_coordinates_included": false,
+    "personal_data_included": false,
+    "restricted_attachment_bytes_included": false
+  }
+}
