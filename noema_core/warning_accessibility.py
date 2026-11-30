@@ -50,7 +50,7 @@ _RECORD_ID = re.compile(r"^wa_[A-Za-z0-9_-]{8,48}$")
 _AREA_CODE = re.compile(r"^[A-Z0-9][A-Z0-9_-]{1,31}$")
 _WARNING_REF = re.compile(r"^[A-Za-z0-9_-]{4,64}$")
 _PRESENCE_REF = re.compile(r"^(SYNTH|SRC|NOT)-[A-Za-z0-9_-]{3,48}$")
-_PRESENCE_CONTEXTS = {"usual_resident_presence", "temporary_presence", "transit_or_service_hub_presence", "work_or_school_presence", "movement_constraint_accessibility", "not_assessed"}
+_PRESENCE_CONTEXTS = {"usual_resident_presence", "temporary_presence", "transit_or_service_hub_presence", "work_or_school_presence", "not_assessed"}
 _PRESENCE_BASES = {"official_aggregate", "transport_aggregate", "facility_occupancy_aggregate", "community_partner_aggregate", "synthetic", "not_assessed"}
 
 
@@ -159,12 +159,10 @@ def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
         if cell["presence_context"] == "not_assessed":
             if cell["presence_context_basis"] != "not_assessed" or not source_ref.startswith("NOT-"):
                 raise WarningAccessibilityValidationError("not_assessed presence context requires not_assessed basis and NOT source reference")
-        elif cell["presence_context_basis"] == "not_assessed":
-            raise WarningAccessibilityValidationError("assessed presence context cannot use not_assessed basis")
-        if record_type == "synthetic_fixture":
+        elif record_type == "synthetic_fixture":
             if cell["presence_context_basis"] != "synthetic" or not source_ref.startswith("SYNTH-"):
                 raise WarningAccessibilityValidationError("synthetic fixture presence context requires synthetic basis and SYNTH source reference")
-        elif cell["presence_context_basis"] == "synthetic" or not source_ref.startswith(("SRC-", "NOT-")):
+        elif cell["presence_context_basis"] in {"synthetic", "not_assessed"} or not source_ref.startswith("SRC-"):
             raise WarningAccessibilityValidationError("observed aggregate presence context requires a non-synthetic source reference")
         if key in seen:
             raise WarningAccessibilityValidationError("duplicate channel-language-format-presence-context cell")

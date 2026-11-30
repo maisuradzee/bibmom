@@ -3,7 +3,7 @@
 - **ID:** NOEMA-2026-047
 - **Status:** preliminary
 - **Date:** 2026-11-30
-- **Version:** 1.1
+- **Version:** 1.2
 - **Research stream:** NOEMA-2026-007
 - **Pillars:** DISCOVERY, RESEARCH, INNOVATION
 - **Evidence status:** FACT / REPRODUCED RESULT (synthetic software validation only) / INFERENCE / HYPOTHESIS / UNTESTED IDEA
@@ -18,7 +18,7 @@ People who are temporarily present, moving between locations, displaced, or unab
 
 ## Summary
 
-UNDRR, WMO, IFRC and ITU's 2026 operational guidance treats human mobility as a persistent feature of disaster risk and includes people who may be temporarily present or unable to move. The 2026 Global Status report records 136 reporting countries and 64 with all four MHEWS pillars (47.1% by arithmetic); this is national capability reporting, not population coverage or warning-to-action effectiveness. NOEMA's Run112 extension adds coarse, source-attributed area-time presence context to the existing synthetic aggregate assessment contract while retaining separate human-receipt, comprehension and action-feasibility denominators. No person-level mobility, disability, migration, device or movement data are collected.
+UNDRR, WMO, IFRC and ITU's 2026 operational guidance treats human mobility as a persistent feature of disaster risk and includes people who may be temporarily present or unable to move. The 2026 Global Status report records 136 reporting countries and 64 with all four MHEWS pillars (47.1% by arithmetic); this is national capability reporting, not population coverage or warning-to-action effectiveness. NOEMA's Run112 extension adds coarse, source-attributed area-time presence context to the existing synthetic aggregate assessment contract. Run113 corrects the category boundary: presence context describes where/when a warning audience is present; accessibility is represented by channel and format, not by a mobility/disability label. An unassessed context is valid only with `not_assessed` basis and a `NOT-` source reference. Separate human-receipt, comprehension and action-feasibility denominators remain unchanged. No person-level mobility, disability, migration, device or movement data are collected.
 
 ## Source facts
 
@@ -38,7 +38,7 @@ The schema and validator represent an assessment cell by:
 - coarse area-time presence context and its source basis/reference;
 - separate survey denominators for human receipt, comprehension and action feasibility.
 
-The prototype deliberately excludes direct identifiers, person-level disability/mobility/migration status, exact coordinates, raw message content, device IDs, raw device logs and movement histories. Presence context is an aggregate setting category (usual resident, temporary presence, transit/service hub, work/school, movement-constraint accessibility, or not assessed), not an individual status or reason. Observed aggregate records require both data-controller and privacy-review approval. These approval booleans are caller-attested metadata; the prototype does not authenticate reviewers or approval evidence. Every non-zero count below the configured minimum is rejected, not only the completed-response total. The minimum size of 10 is only an engineering suppression floor; it is not a legal safe harbor or a guarantee against re-identification.
+The prototype deliberately excludes direct identifiers, person-level disability/mobility/migration status, exact coordinates, raw message content, device IDs, raw device logs and movement histories. Presence context is an aggregate area-time setting category (usual resident, temporary presence, transit/service hub, work/school, or not assessed), not an individual status or reason. Accessibility remains represented by the channel and message-format fields. Observed aggregate records require both data-controller and privacy-review approval. These approval booleans are caller-attested metadata; the prototype does not authenticate reviewers or approval evidence. Every non-zero count below the configured minimum is rejected, not only the completed-response total. The minimum size of 10 is only an engineering suppression floor; it is not a legal safe harbor or a guarantee against re-identification.
 
 ## Run112 extension — aggregate presence-context dimension
 
@@ -48,10 +48,9 @@ The 2026 UNDRR/WMO/IFRC/ITU guidance explicitly includes both people who are tem
 - `temporary_presence`
 - `transit_or_service_hub_presence`
 - `work_or_school_presence`
-- `movement_constraint_accessibility`
 - `not_assessed`
 
-Each cell also requires `presence_context_basis` and `presence_context_source_ref`. Synthetic fixtures must use `synthetic` basis and `SYNTH-` references. Future observed aggregates must use non-synthetic source references and the existing data-controller and privacy-review approvals. A not-assessed context must be explicitly labelled; the system must not infer it.
+Each cell also requires `presence_context_basis` and `presence_context_source_ref`. Synthetic fixtures must use `synthetic` basis and `SYNTH-` references. Future observed aggregates must use non-synthetic source references and the existing data-controller and privacy-review approvals. A not-assessed context must be explicitly labelled with `not_assessed` basis and a `NOT-` source reference; the system must not infer it. This rule applies to both synthetic and observed aggregate records.
 
 This is a coarse area-time context, not a person-level mobility, disability, migration or health variable. The contract continues to reject exact coordinates, direct identifiers, device IDs, raw device logs and movement histories. It does not use a small-cell threshold as a legal safe harbor. Context-specific aggregates can still create re-identification risk through repeated releases or auxiliary data and therefore require disclosure review.
 
@@ -118,3 +117,12 @@ The prototype is a measurement layer, not an alert issuer. It must not delay off
 - Run112 presence-context extension and frozen derived JSON: added; CI pending.
 - Georgian operational pilot and independent review: pending.
 - Publication status: Preliminary; not Published.
+
+
+## Run113 correction — separate presence from accessibility
+
+A code/schema audit found that `movement_constraint_accessibility` mixed a person's possible movement constraint with an area-time presence category. That label was removed from the presence-context enum. Accessibility remains represented through channel and message format (for example, sign-language video); the contract does not infer an individual's disability or mobility status.
+
+The synthetic sign-language-video cell now has `presence_context=not_assessed`, `presence_context_basis=not_assessed` and a `NOT-` source reference. The validator previously rejected this valid state for synthetic fixtures because it first required `not_assessed` provenance and then unconditionally required synthetic provenance. The validator now applies one mutually exclusive rule: assessed synthetic contexts use `synthetic/SYNTH-`; observed contexts use approved non-synthetic `SRC-`; unassessed contexts use `not_assessed/NOT-` regardless of fixture type.
+
+**REPRODUCED RESULT:** the updated synthetic fixture and frozen derived JSON are schema-validated and reproduced by the repository's deterministic script and tests. This is software-contract evidence only; no Georgian warning-event or population data were added.

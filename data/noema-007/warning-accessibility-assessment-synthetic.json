@@ -49,9 +49,9 @@
       "comprehension_correct_n": 16,
       "action_feasibility_assessed_n": 25,
       "action_feasible_n": 19,
-      "presence_context": "movement_constraint_accessibility",
-      "presence_context_basis": "synthetic",
-      "presence_context_source_ref": "SYNTH-PRES-002"
+      "presence_context": "not_assessed",
+      "presence_context_basis": "not_assessed",
+      "presence_context_source_ref": "NOT-PRES-002"
     },
     {
       "channel": "sms",
