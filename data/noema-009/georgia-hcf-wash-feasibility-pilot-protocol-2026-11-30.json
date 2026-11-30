@@ -260,7 +260,7 @@
       "doi": "10.1186/s40814-016-0105-8",
       "url": "https://doi.org/10.1186/s40814-016-0105-8",
       "type": "peer_reviewed_reporting_guideline",
-      "use": "Transparent reporting of feasibility aims, progression criteria and design limitations."
+      "use": "Adjacent reporting principles only: this extension formally covers randomised pilot/feasibility trials and does not directly apply to this non-randomised feasibility protocol."
     },
     {
       "title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015-2025",
@@ -273,6 +273,28 @@
       "url": "https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3",
       "type": "primary_official_report",
       "use": "Georgia 2025 reference-year service estimates already summarised in NOEMA-2026-079; not used as facility-level pilot baseline."
+    },
+    {
+      "title": "Standards for Reporting Implementation Studies (StaRI) Statement",
+      "authors": [
+        "Pinnock H",
+        "Barwick M",
+        "Carpenter CR",
+        "Eldridge S",
+        "Grandes G",
+        "Griffiths CJ",
+        "Rycroft-Malone J",
+        "Meissner P",
+        "Murray E",
+        "Patel A",
+        "Sheikh A",
+        "Taylor SJC"
+      ],
+      "year": 2017,
+      "doi": "10.1136/bmj.i6795",
+      "url": "https://doi.org/10.1136/bmj.i6795",
+      "type": "peer_reviewed_reporting_guideline",
+      "use": "Primary reporting guidance for implementation studies across a broad range of designs; separates implementation strategy from the intervention and emphasises context, fidelity/adaptation and implementation outcomes."
     }
   ],
   "limitations": [
