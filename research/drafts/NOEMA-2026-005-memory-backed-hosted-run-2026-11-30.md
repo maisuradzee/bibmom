@@ -6,7 +6,7 @@
 - **Workflow run:** https://github.com/maisuradzee/bibmom/actions/runs/46352233519
 - **Artifact ID:** 15347260659
 - **Artifact SHA-256:** `0badf3570fa2afdd70f94e6f861f76c7d768b364bc99731da0b99fd5d9e97c0a`
-- **Raw report SHA-256:** `6828f25f63169401f6abc4a02162432c672c85f722792e55661495d4ada799f1`
+- **Canonical JSON export SHA-256:** `6828f25f63169401f6abc4a02162432c672c85f722792e55661495d4ada799f1`
 - **Tested PR head:** `c726aadf0364a0172fca455a632c3886b411d3f4`
 - **C source SHA-256:** `dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac`
 
