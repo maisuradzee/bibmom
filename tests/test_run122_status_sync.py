@@ -13,12 +13,12 @@ class Run122StatusSyncTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         self.assertTrue(all(stream["status"] == "active" for stream in portfolio["streams"]))
-        self.assertEqual(sum(item["status"] == "preliminary" for item in catalogue["research"]), 77)
+        self.assertEqual(sum(item["status"] == "preliminary" for item in catalogue["research"]), 78)
         self.assertEqual(sum(item["status"] == "published" for item in catalogue["research"]), 0)
         study = next(item for item in catalogue["research"] if item["id"] == "NOEMA-2026-087")
         self.assertEqual(study["status"], "preliminary")
-        self.assertEqual(study["methodology"]["latest_run"]["workflow_run_id"], 46406441258)
-        self.assertEqual(study["methodology"]["latest_run"]["tested_head_sha"], "4208df8f593e243dc6935a2e0d01c9e3a82c53a4")
+        self.assertEqual(study["methodology"]["run122"]["workflow_run_id"], 46406441258)
+        self.assertEqual(study["methodology"]["run122"]["tested_head_sha"], "4208df8f593e243dc6935a2e0d01c9e3a82c53a4")
 
     def test_run122_audit_and_status_files_preserve_exact_main_and_limits(self):
         audit = (ROOT / "docs/run-audits/2026-11-30-run-122.md").read_text(encoding="utf-8")
