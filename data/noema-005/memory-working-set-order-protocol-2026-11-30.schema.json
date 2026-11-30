@@ -47,21 +47,21 @@
     },
     "case_ids": {
       "const": [
-        "naive_serial@1",
-        "long_double_serial@1",
-        "neumaier_serial@1",
-        "naive_openmp_partial@1",
-        "naive_openmp_partial@2",
-        "naive_openmp_partial@4",
-        "naive_openmp_partial@8",
-        "long_double_openmp_partial@1",
-        "long_double_openmp_partial@2",
-        "long_double_openmp_partial@4",
-        "long_double_openmp_partial@8",
-        "neumaier_openmp_state@1",
-        "neumaier_openmp_state@2",
-        "neumaier_openmp_state@4",
-        "neumaier_openmp_state@8"
+        "serial_naive@1",
+        "serial_long_double@1",
+        "serial_neumaier@1",
+        "openmp_naive_partials@1",
+        "openmp_naive_partials@2",
+        "openmp_naive_partials@4",
+        "openmp_naive_partials@8",
+        "openmp_long_double@1",
+        "openmp_long_double@2",
+        "openmp_long_double@4",
+        "openmp_long_double@8",
+        "openmp_neumaier_state@1",
+        "openmp_neumaier_state@2",
+        "openmp_neumaier_state@4",
+        "openmp_neumaier_state@8"
       ]
     },
     "seed": {
@@ -91,21 +91,21 @@
           "uniqueItems": true,
           "items": {
             "enum": [
-              "naive_serial@1",
-              "long_double_serial@1",
-              "neumaier_serial@1",
-              "naive_openmp_partial@1",
-              "naive_openmp_partial@2",
-              "naive_openmp_partial@4",
-              "naive_openmp_partial@8",
-              "long_double_openmp_partial@1",
-              "long_double_openmp_partial@2",
-              "long_double_openmp_partial@4",
-              "long_double_openmp_partial@8",
-              "neumaier_openmp_state@1",
-              "neumaier_openmp_state@2",
-              "neumaier_openmp_state@4",
-              "neumaier_openmp_state@8"
+              "serial_naive@1",
+              "serial_long_double@1",
+              "serial_neumaier@1",
+              "openmp_naive_partials@1",
+              "openmp_naive_partials@2",
+              "openmp_naive_partials@4",
+              "openmp_naive_partials@8",
+              "openmp_long_double@1",
+              "openmp_long_double@2",
+              "openmp_long_double@4",
+              "openmp_long_double@8",
+              "openmp_neumaier_state@1",
+              "openmp_neumaier_state@2",
+              "openmp_neumaier_state@4",
+              "openmp_neumaier_state@8"
             ]
           }
         },
