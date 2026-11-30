@@ -372,7 +372,9 @@ jobs:
           test -f scripts/reproduce_noema007_mhews_snapshot.py
           test -f tests/test_noema007_mhews_snapshot.py
           test -f data/noema-007/wmo-roadmaps-2026-source-snapshot.json
+          test -f data/noema-007/wmo-roadmaps-2026-source-snapshot.schema.json
           test -f data/noema-007/wmo-roadmaps-2026-derived-results.json
+          test -f data/noema-007/wmo-roadmaps-2026-derived-results.schema.json
           test -f data/noema-007/action-readiness-observation.schema.json
           test -f noema_core/action_readiness.py
           test -f scripts/reproduce_noema007_wmo_roadmaps.py
@@ -635,8 +637,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_run104_status_sync.py' -v
       - name: Validate Run103 final status synchronization
         run: python -m unittest discover -s tests -p 'test_run103_status_sync.py' -v
-      - name: Reproduce NOEMA-007 WMO roadmap aggregates
-        run: python scripts/reproduce_noema007_wmo_roadmaps.py --check
+      - name: Reproduce and validate NOEMA-007 WMO roadmap aggregates
+        run: python scripts/reproduce_noema007_wmo_roadmaps.py --check && python -m unittest discover -s tests -p 'test_noema007_wmo_roadmaps.py' -v
       - name: Reproduce NOEMA-007 anticipatory-action aggregates
         run: python scripts/reproduce_noema007_anticipatory_action.py --check
       - name: Validate AquaSignal Decree 447 annex access boundary
