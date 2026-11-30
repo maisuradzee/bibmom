@@ -20,6 +20,10 @@ At Main SHA `d553c9e0fa367bc7b15f9db2322ce08e81137cee`, PR #429 is 14 commits ah
 - **INFERENCE:** neither PR is safe to merge as-is. Mergeability is not freshness, security approval or restore readiness.
 - **UNTESTED IDEA:** port only reviewed restore components onto a fresh current-Main branch, then obtain independent cryptographic review and perform clean-host restore and anti-rollback tests.
 
+## საკვლევი კითხვა
+
+Do PR #429 and PR #358 remain current and safe to merge against the exact current Main SHA, considering divergence, submitted reviews, mergeability and repository protection evidence?
+
 ## ადამიანური სარგებელი და პრიორიტეტი
 
 - **ვის ეხმარება:** repository maintainers and all users depending on research-history integrity and recoverable artifacts.
@@ -71,3 +75,11 @@ The #358 row is a required counterexample: a positive mergeability calculation m
 ## კონფიდენციალურობა
 
 No personal data, secrets, backup bytes, signing material or operational database content is included.
+
+
+## შემოწმების სტატუსი
+
+- Frozen snapshot and closed Draft 2020-12 schema are committed on a research branch.
+- Exact-head comparison values are reproduced by the committed script and mutation tests.
+- Independent security review and clean-host restore/anti-rollback test remain outstanding.
+- This draft is not peer-reviewed and does not certify backup or restore readiness.
