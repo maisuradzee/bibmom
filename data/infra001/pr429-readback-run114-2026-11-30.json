@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "49c2aeacd518e6bc1cfc632655bf07e9e7e5b6c1",
+  "pull_request": {
+    "number": 429,
+    "url": "https://github.com/maisuradzee/bibmom/pull/429",
+    "state": "open",
+    "merged": false,
+    "mergeable": null,
+    "mergeability_status": "not_computed",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "commits": 14,
+    "changed_files": 8,
+    "submitted_reviews": 0,
+    "ahead_by": 14,
+    "behind_by": 833,
+    "compare_status": "diverged"
+  },
+  "branch_protection": {
+    "main_protected": false,
+    "repository_rulesets": 0,
+    "readback_status": "verified_current_main_metadata"
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Read-only GitHub metadata snapshot at current Main 49c2aeacd518e6bc1cfc632655bf07e9e7e5b6c1. PR #429 remains open and unmerged; current compare reports 14 commits ahead and 833 behind, diverged. PR metadata reports 14 commits, 8 changed files, zero submitted reviews and mergeable=null (not computed). Main branch metadata reports protected=false and the repository rulesets endpoint returns an empty array. This does not validate backup integrity, signatures, restore safety or anti-rollback behavior; no private assets, signing keys or production data were accessed.",
+  "next_actions": [
+    "Repository owner/admin enables Main PR-only protection and requires NOEMA Quality CI.",
+    "Independent review restore code, manifest verification, signing-key custody, anti-rollback and provider trust boundaries.",
+    "Do not rebase or merge PR #429 as-is; extract only reviewed restore changes into a clean branch based on current Main.",
+    "Run clean-host restore and anti-rollback tests only with authorized private assets and an isolated target."
+  ]
+}

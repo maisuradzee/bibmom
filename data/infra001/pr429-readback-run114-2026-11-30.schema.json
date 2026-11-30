@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INFRA-001 Run114 current PR429 compare read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_date",
+    "repository",
+    "main_sha",
+    "pull_request",
+    "branch_protection",
+    "decision",
+    "evidence_boundary",
+    "next_actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main_sha": {
+      "const": "49c2aeacd518e6bc1cfc632655bf07e9e7e5b6c1"
+    },
+    "pull_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "url",
+        "state",
+        "merged",
+        "mergeable",
+        "mergeability_status",
+        "head_sha",
+        "base_sha",
+        "commits",
+        "changed_files",
+        "submitted_reviews",
+        "ahead_by",
+        "behind_by",
+        "compare_status"
+      ],
+      "properties": {
+        "number": {
+          "const": 429
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "state": {
+          "const": "open"
+        },
+        "merged": {
+          "const": false
+        },
+        "mergeable": {
+          "const": null
+        },
+        "mergeability_status": {
+          "const": "not_computed"
+        },
+        "head_sha": {
+          "const": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039"
+        },
+        "base_sha": {
+          "const": "50aac5e905fcf09b13c433acd82824d56c5d9231"
+        },
+        "commits": {
+          "const": 14
+        },
+        "changed_files": {
+          "const": 8
+        },
+        "submitted_reviews": {
+          "const": 0
+        },
+        "ahead_by": {
+          "const": 14
+        },
+        "behind_by": {
+          "const": 833
+        },
+        "compare_status": {
+          "const": "diverged"
+        }
+      }
+    },
+    "branch_protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main_protected",
+        "repository_rulesets",
+        "readback_status"
+      ],
+      "properties": {
+        "main_protected": {
+          "const": false
+        },
+        "repository_rulesets": {
+          "const": 0
+        },
+        "readback_status": {
+          "const": "verified_current_main_metadata"
+        }
+      }
+    },
+    "decision": {
+      "const": "do_not_merge_or_rebase"
+    },
+    "evidence_boundary": {
+      "type": "string",
+      "minLength": 150
+    },
+    "next_actions": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 25
+      }
+    }
+  }
+}
