@@ -130,7 +130,8 @@
         "Run104: validate the 2026-12-01 submission deadline with an explicit as_of date; an elapsed deadline without an official receipt or plan remains unverified and is never converted to a non-submission finding.",
         "Run104: synthetic tests cover upcoming/due/elapsed deadline states, candidate versus verified evidence, official-host URL hygiene and independent milestone transitions.",
         "Run107 (2026-11-30): rechecked the official MEPA GIS catalogue page 7 (records 91–96 of 96). NEA122 is a public/free point-geometry groundwater observation-point layer dated 2026-03-06; its row lists SQL SDE/personal-computer storage, server GISSQLFC01 and no portal-placement URL. Adjacent NEA123/124 are hydrological and meteorological station-location layers, not sample-result data. Added a closed metadata snapshot and a fail-closed gate: public/free metadata is not ingestion permission; payload, data dictionary, reuse terms and an authorised access reference must all be verified. Personal contact fields were excluded.",
-        "Run108: extend the existing Decree №424 study with field-level disclosure classes for direct identifiers, exact geospatial fields, controlled technical/sample data and aggregate candidates; synthetic tests keep public release fail-closed."
+        "Run108: extend the existing Decree №424 study with field-level disclosure classes for direct identifiers, exact geospatial fields, controlled technical/sample data and aggregate candidates; synthetic tests keep public release fail-closed.",
+        "Run108 network-context cross-check: preserve NEA's 2021 report of 7 automatic Alazani-basin stations, 2025 report of 72 groundwater water-points, 238 surface-water locations and 12 Black Sea locations, and 2026 Tianeti field-training statement as separate units; do not infer network growth or public telemetry availability."
       ],
       "sources": [
         {
@@ -970,7 +971,8 @@
         "A 2024–2025 crosswalk between assessment points, network stations, automatic stations, laboratory water points and nitrate field-study points, using stable pseudonymous IDs and explicit sample-event definitions.",
         "Method/version, sampling-frame, category-exclusivity and QA/QC metadata for 2024 and 2025 groundwater sample totals.",
         "For NEA122, obtain an authorised download/service URL or documented transfer reference, field dictionary, stable station IDs, coordinate reference system, active/retired dates, update cadence, revision history and reuse terms; keep station geometry separate from groundwater sample/result records.",
-        "Authoritative clarification of the NEA notice's homestead-household-well wording against Decree №424 Article 2; official registry data dictionary and explicit third-party reuse conditions."
+        "Authoritative clarification of the NEA notice's homestead-household-well wording against Decree №424 Article 2; official registry data dictionary and explicit third-party reuse conditions.",
+        "Station-ID crosswalk and continuity history linking automatic stations to reported groundwater water-points, plus an authorised telemetry/data access route."
       ],
       "risks": [
         "ცრუ განგაში ან სენსორის drift-ის წყლის რეალურ ცვლილებად მიჩნევა",
@@ -1184,7 +1186,8 @@
         "Official report PDF or public inspection copy, delivery/acceptance record, any amendment, SHA-256, data dictionary and reuse terms are independently verified before any numerical extraction.",
         "Every groundwater annual count is typed as assessed point, well, spring, network station, automatic station, laboratory water point, sample event, analysis category or nitrate fieldwork point; no cross-year rate is emitted without matching metric definition, matrix, unit, denominator, sampling frame, method version and category-exclusivity metadata.",
         "Every station-layer source remains metadata-only until payload retrieval, data dictionary, authorised access reference and reuse terms are all independently verified; public/free catalogue labels alone never enable ingestion.",
-        "All Decree 424 annex fields have a conservative class; restricted/unknown fields are blocked and aggregate candidates cannot be auto-published."
+        "All Decree 424 annex fields have a conservative class; restricted/unknown fields are blocked and aggregate candidates cannot be auto-published.",
+        "Historical network counts remain matrix-, unit- and period-specific; no growth trend is emitted without a station-ID crosswalk."
       ],
       "last_reviewed": "2026-11-30"
     },
