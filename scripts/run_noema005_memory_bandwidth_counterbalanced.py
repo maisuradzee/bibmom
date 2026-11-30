@@ -13,6 +13,8 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+from noema_core.linux_cpu_capacity import inspect_linux_cpu_capacity
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,6 +153,7 @@ def run(
         "machine": platform.machine(),
         "python_version": platform.python_version(),
         "cpu_count": os.cpu_count(),
+        "cpu_capacity": inspect_linux_cpu_capacity(),
         "l3_cache_size": l3_size,
         "cache_hierarchy": cache_hierarchy,
         "reported_l3_cache": reported_l3,
