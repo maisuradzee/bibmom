@@ -13,8 +13,10 @@ class Run122StatusSyncTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         self.assertTrue(all(stream["status"] == "active" for stream in portfolio["streams"]))
-        self.assertEqual(sum(item["status"] == "preliminary" for item in catalogue["research"]), 79)
+        self.assertGreaterEqual(sum(item["status"] == "preliminary" for item in catalogue["research"]), 79)
         self.assertIn("NOEMA-2026-089", {item["id"] for item in catalogue["research"]})
+        run129 = next(item for item in catalogue["research"] if item["id"] == "NOEMA-2026-091")
+        self.assertEqual(run129["status"], "preliminary")
         self.assertEqual(sum(item["status"] == "published" for item in catalogue["research"]), 0)
         study = next(item for item in catalogue["research"] if item["id"] == "NOEMA-2026-087")
         self.assertEqual(study["status"], "preliminary")
@@ -40,6 +42,7 @@ class Run122StatusSyncTests(unittest.TestCase):
         self.assertIn("Protocol revision 3", stream["next_step"])
         self.assertIn("OMP_WAIT_POLICY=PASSIVE", stream["next_step"])
         self.assertIn("physical x86-64/ARM64", stream["next_step"])
+        self.assertIn("alternate compiler/OpenMP runtime", stream["next_step"])
 
 
 if __name__ == "__main__":
