@@ -1,15 +1,22 @@
 {
   "source_snapshot": "data/noema-007/wmo-roadmaps-2026-source-snapshot.json",
-  "method": "Deterministic arithmetic over the rounded aggregate values published by WMO; no row-level roadmap data or causal model is used.",
+  "method": "Deterministic Decimal arithmetic over WMO's published rounded aggregate values and the explicitly listed 35-country analysis set; no row-level roadmap data or causal model is used.",
   "results": {
+    "analyzed_country_count": 35,
+    "geographical_regions_covered": 5,
+    "georgia_in_analyzed_sample": false,
+    "roadmaps_not_in_clear_budget_subset": 15,
     "budgeted_roadmaps_share_percent": 57.1429,
     "mean_identified_investment_per_budgeted_roadmap_usd": 69000000,
     "children_age_0_14_share_of_represented_population_percent": 35.3125,
-    "youth_age_18_24_share_of_represented_population_percent": 13.3333
+    "youth_age_18_24_share_of_represented_population_percent": 13.3333,
+    "prioritized_hazard_types": 16
   },
   "interpretation_boundary": [
     "All percentages are ratios of WMO-reported approximate aggregate counts and should not be read as actual warning reach, protective action, or population protection.",
-    "The mean investment is arithmetic over the 20 roadmaps with clear budgets, not a representative cost benchmark.",
-    "This is a reproduced calculation from a published aggregate snapshot, not an independent reproduction of WMO's underlying roadmap analysis."
+    "The mean investment is arithmetic over the 20 roadmaps with clear budgets, not a representative cost benchmark or a Georgia estimate.",
+    "The 15 roadmaps outside the clear-budget subset are not evidence of zero budget.",
+    "Georgia is not among the 35 named countries in this analysis; this does not establish that Georgia has no national EW4All roadmap.",
+    "This is a reproduced calculation from published rounded aggregates, not an independent reproduction or re-analysis of WMO's underlying roadmap documents."
   ]
 }
