@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-2026-080 WASH FIT systematic-review evidence snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "snapshot_date",
+    "review",
+    "derived_metrics",
+    "interpretation",
+    "source_license",
+    "reuse_boundary",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-080"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "authors",
+        "journal",
+        "volume",
+        "issue",
+        "article_number",
+        "publication_date",
+        "doi",
+        "pmid",
+        "pmcid",
+        "included_articles",
+        "included_studies_in_synthesis",
+        "countries",
+        "one_who_report_case_studies_counted_separately",
+        "study_design_counts",
+        "facility_counts",
+        "implementation_duration",
+        "assessment_rounds",
+        "evidence_reporting",
+        "search_strategy",
+        "methods",
+        "key_findings"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "journal": {
+          "type": "string"
+        },
+        "volume": {
+          "type": "integer"
+        },
+        "issue": {
+          "type": "integer"
+        },
+        "article_number": {
+          "type": "integer"
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "doi": {
+          "const": "10.3390/ijerph22050708"
+        },
+        "pmid": {
+          "const": 40427824
+        },
+        "pmcid": {
+          "const": "PMC12111220"
+        },
+        "included_articles": {
+          "const": 24
+        },
+        "included_studies_in_synthesis": {
+          "const": 31
+        },
+        "countries": {
+          "const": 20
+        },
+        "one_who_report_case_studies_counted_separately": {
+          "const": 8
+        },
+        "study_design_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "case_study",
+            "cross_sectional",
+            "quasi_experimental"
+          ],
+          "properties": {
+            "case_study": {
+              "const": 17
+            },
+            "cross_sectional": {
+              "const": 8
+            },
+            "quasi_experimental": {
+              "const": 6
+            }
+          }
+        },
+        "facility_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "studies_reporting_10_or_more_facilities",
+            "minimum_facilities_in_a_study",
+            "maximum_facilities_in_a_study"
+          ],
+          "properties": {
+            "studies_reporting_10_or_more_facilities": {
+              "const": 17
+            },
+            "minimum_facilities_in_a_study": {
+              "const": 1
+            },
+            "maximum_facilities_in_a_study": {
+              "const": 256
+            }
+          }
+        },
+        "implementation_duration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "studies_reporting_duration",
+            "minimum_days",
+            "maximum_years",
+            "studies_at_most_one_year"
+          ],
+          "properties": {
+            "studies_reporting_duration": {
+              "const": 19
+            },
+            "minimum_days": {
+              "const": 2
+            },
+            "maximum_years": {
+              "const": 3
+            },
+            "studies_at_most_one_year": {
+              "const": 11
+            }
+          }
+        },
+        "assessment_rounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at_least_two_rounds",
+            "one_assessment_without_followup",
+            "round_count_unspecified"
+          ],
+          "properties": {
+            "at_least_two_rounds": {
+              "const": 9
+            },
+            "one_assessment_without_followup": {
+              "const": 12
+            },
+            "round_count_unspecified": {
+              "const": 10
+            }
+          }
+        },
+        "evidence_reporting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "quantitative_service_outputs",
+            "longitudinal_output_changes",
+            "quantitative_outcomes",
+            "directly_measured_impacts",
+            "rigorous_control_groups",
+            "robust_experimental_evaluations"
+          ],
+          "properties": {
+            "quantitative_service_outputs": {
+              "const": 23
+            },
+            "longitudinal_output_changes": {
+              "const": 9
+            },
+            "quantitative_outcomes": {
+              "const": 6
+            },
+            "directly_measured_impacts": {
+              "const": 0
+            },
+            "rigorous_control_groups": {
+              "const": 0
+            },
+            "robust_experimental_evaluations": {
+              "const": 0
+            }
+          }
+        },
+        "search_strategy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "peer_reviewed_databases",
+            "peer_reviewed_search_date",
+            "grey_literature_repository",
+            "grey_literature_search_date",
+            "publication_year_from",
+            "languages"
+          ],
+          "properties": {
+            "peer_reviewed_databases": {
+              "const": [
+                "PubMed",
+                "Scopus"
+              ]
+            },
+            "peer_reviewed_search_date": {
+              "const": "2024-02-13"
+            },
+            "grey_literature_repository": {
+              "const": "washinhcf.org"
+            },
+            "grey_literature_search_date": {
+              "const": "2024-02-06"
+            },
+            "publication_year_from": {
+              "const": 2017
+            },
+            "languages": {
+              "const": [
+                "English",
+                "French",
+                "Spanish"
+              ]
+            }
+          }
+        },
+        "methods": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reporting_guideline",
+            "screening",
+            "extraction",
+            "synthesis",
+            "implementation_version"
+          ],
+          "properties": {
+            "reporting_guideline": {
+              "const": "PRISMA"
+            },
+            "screening": {
+              "type": "string"
+            },
+            "extraction": {
+              "type": "string"
+            },
+            "synthesis": {
+              "type": "string"
+            },
+            "implementation_version": {
+              "type": "string"
+            }
+          }
+        },
+        "key_findings": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "derived_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quantitative_output_share_pct",
+        "longitudinal_output_change_share_pct",
+        "quantitative_outcome_share_pct",
+        "studies_with_10plus_facilities_share_pct"
+      ],
+      "properties": {
+        "quantitative_output_share_pct": {
+          "type": "number"
+        },
+        "longitudinal_output_change_share_pct": {
+          "type": "number"
+        },
+        "quantitative_outcome_share_pct": {
+          "type": "number"
+        },
+        "studies_with_10plus_facilities_share_pct": {
+          "type": "number"
+        }
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_status",
+        "inference",
+        "georgia_specific_effect_established",
+        "second_edition_effectiveness_evaluated",
+        "causal_effect_claim_permitted"
+      ],
+      "properties": {
+        "evidence_status": {
+          "const": "FACT"
+        },
+        "inference": {
+          "type": "string"
+        },
+        "georgia_specific_effect_established": {
+          "const": false
+        },
+        "second_edition_effectiveness_evaluated": {
+          "const": false
+        },
+        "causal_effect_claim_permitted": {
+          "const": false
+        }
+      }
+    },
+    "source_license": {
+      "const": "CC BY 4.0"
+    },
+    "reuse_boundary": {
+      "type": "string"
+    },
+    "status": {
+      "const": "preliminary"
+    }
+  }
+}

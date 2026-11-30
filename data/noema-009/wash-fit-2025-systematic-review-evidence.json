@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-080",
+  "snapshot_date": "2026-11-30",
+  "review": {
+    "title": "Does WASH FIT Improve Water, Sanitation, and Hygiene and Related Health Impacts in Healthcare Facilities? A Systematic Review",
+    "authors": [
+      "Hannah Lineberger",
+      "Ryan Cronk",
+      "Sena Kpodzro",
+      "Aaron Salzberg",
+      "Darcy M. Anderson"
+    ],
+    "journal": "International Journal of Environmental Research and Public Health",
+    "volume": 22,
+    "issue": 5,
+    "article_number": 708,
+    "publication_date": "2025-04-30",
+    "doi": "10.3390/ijerph22050708",
+    "pmid": 40427824,
+    "pmcid": "PMC12111220",
+    "included_articles": 24,
+    "included_studies_in_synthesis": 31,
+    "countries": 20,
+    "one_who_report_case_studies_counted_separately": 8,
+    "study_design_counts": {
+      "case_study": 17,
+      "cross_sectional": 8,
+      "quasi_experimental": 6
+    },
+    "facility_counts": {
+      "studies_reporting_10_or_more_facilities": 17,
+      "minimum_facilities_in_a_study": 1,
+      "maximum_facilities_in_a_study": 256
+    },
+    "implementation_duration": {
+      "studies_reporting_duration": 19,
+      "minimum_days": 2,
+      "maximum_years": 3,
+      "studies_at_most_one_year": 11
+    },
+    "assessment_rounds": {
+      "at_least_two_rounds": 9,
+      "one_assessment_without_followup": 12,
+      "round_count_unspecified": 10
+    },
+    "evidence_reporting": {
+      "quantitative_service_outputs": 23,
+      "longitudinal_output_changes": 9,
+      "quantitative_outcomes": 6,
+      "directly_measured_impacts": 0,
+      "rigorous_control_groups": 0,
+      "robust_experimental_evaluations": 0
+    },
+    "search_strategy": {
+      "peer_reviewed_databases": [
+        "PubMed",
+        "Scopus"
+      ],
+      "peer_reviewed_search_date": "2024-02-13",
+      "grey_literature_repository": "washinhcf.org",
+      "grey_literature_search_date": "2024-02-06",
+      "publication_year_from": 2017,
+      "languages": [
+        "English",
+        "French",
+        "Spanish"
+      ]
+    },
+    "methods": {
+      "reporting_guideline": "PRISMA",
+      "screening": "A single author screened all articles.",
+      "extraction": "After two authors piloted the extraction form on five included studies, one author extracted all included studies.",
+      "synthesis": "Narrative synthesis; authors reported insufficient data for meta-analysis.",
+      "implementation_version": "All included implementation and data collection occurred before 2022; all included studies used WASH FIT first edition."
+    },
+    "key_findings": [
+      "23 of 31 studies reported quantitative environmental-health-service outputs.",
+      "Only 9 of 31 reported longitudinal changes in outputs; all nine reported beneficial before-after changes, but none compared progress against a control group.",
+      "Six studies reported quantitative outcomes; health outcomes were often qualitative or absent.",
+      "No study directly measured impacts; no study rigorously evaluated WASH FIT against a control group.",
+      "The review found evidence insufficient to evaluate WASH FIT effectiveness."
+    ]
+  },
+  "derived_metrics": {
+    "quantitative_output_share_pct": 74.1935,
+    "longitudinal_output_change_share_pct": 29.0323,
+    "quantitative_outcome_share_pct": 19.3548,
+    "studies_with_10plus_facilities_share_pct": 54.8387
+  },
+  "interpretation": {
+    "evidence_status": "FACT",
+    "inference": "WASH FIT may support improvement planning and service-output monitoring, but current reviewed evidence does not establish causal effects on patient outcomes or health impacts.",
+    "georgia_specific_effect_established": false,
+    "second_edition_effectiveness_evaluated": false,
+    "causal_effect_claim_permitted": false
+  },
+  "source_license": "CC BY 4.0",
+  "reuse_boundary": "Only bibliographic metadata, compact factual counts and original arithmetic are stored. No article text, figure, image, table or supplementary file is copied.",
+  "status": "preliminary"
+}
