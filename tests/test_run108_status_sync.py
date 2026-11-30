@@ -7,16 +7,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class Run108StatusSyncTests(unittest.TestCase):
-    def test_run108_readme_and_status_are_present(self):
+class Run109StatusSyncTests(unittest.TestCase):
+    def test_run109_readme_status_and_audit_are_present(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")
-        audit = (ROOT / "docs/run-audits/2026-11-30-run-108.md").read_text(encoding="utf-8")
-        self.assertIn("### Run108 — Decree 424", readme[:1800])
-        self.assertTrue(status.startswith("## Run108 — 2026-11-30"))
-        self.assertIn("Run108", audit)
-        self.assertIn("NOEMA-2026-008", audit)
-        self.assertIn("trusted authorization-verifier", audit)
+        audit = (ROOT / "docs/run-audits/2026-11-30-run-109.md").read_text(encoding="utf-8")
+        self.assertIn("### Run109 — AquaSignal authority separation", readme[:2200])
+        self.assertIn("### Run108 — Decree 424", readme)
+        self.assertTrue(status.startswith("## Run109 — 2026-11-30"))
+        self.assertIn("Run109", audit)
+        self.assertIn("Article 32(3)", audit)
+        self.assertIn("Article 31(3)", audit)
+        self.assertIn("NOEMA-2026-076", audit)
 
     def test_five_streams_and_no_published_studies(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
