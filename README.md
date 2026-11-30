@@ -1,6 +1,7 @@
 ## Run117 — 2026-11-30
 
 **Research-integrated Main:** `41889eca27f49aa01b53f13a8b7016a389592472`.  
+**Final Run117 status-sync Main:** `bca080ae8b620bfee83537b09bfa2dd3a722bb0e` (PR #546).  
 **Merged research PRs:** #542 (NOEMA-005 native counterbalanced C runner), #545 (AquaSignal Decree 447 annex-access boundary).  
 **Superseded PR:** #544 closed without merge; its original branch was preserved.  
 **Portfolio:** 5 active streams; catalogue 72 Preliminary, 0 Published.
@@ -9,7 +10,7 @@
 
 - **NOEMA-005:** PR #542 integrated a deterministic 15-case × 5-round native C/OpenMP schedule (75 measured case-runs per working-set invocation) with a reverse-order warm-up and frozen schedule digest. Hosted x86-64 and ARM64 smoke jobs passed. The 64-triplet correctness fixture reproduced 0/5 serial-naive, 5/5 serial-long-double, 5/5 serial-Neumaier, 0/20 OpenMP-naive, 20/20 OpenMP-long-double and 20/20 OpenMP-Neumaier results. This is a correctness/order smoke test, not a performance result or physical-host replication; the full four-size sweep still uses legacy fixed order.
 - **AquaSignal / NOEMA-2026-082:** the official Matsne page lists corrected `447-დან.docx (46049b)`, but the reader rejected the download as `application/msword` and the container downloader failed. The displayed size is listing metadata only; no DOCX bytes, SHA-256, extracted annex text or reuse terms were obtained. Annex-specific frequencies remain blocked. The 2027 plan submission deadline is 1 December 2026; on the 30 November snapshot it has not yet elapsed.
-- **INFRA-001:** PR #429 remains open/unmerged, 14 ahead / 1,037 behind, diverged and `mergeable=false`; no independent review was submitted. Issue #362 and PR #429 were updated. No rebase, restore certification or branch-protection change was performed.
+- **INFRA-001:** PR #429 remains open/unmerged, 14 ahead / 1,055 behind after final status sync (pre-status-sync snapshot: 1,037 behind), diverged and `mergeable=false`; no independent review was submitted. Issue #362 and PR #429 were updated. No rebase, restore certification or branch-protection change was performed.
 - **NOEMA-007 and NOEMA-009:** reviewed; no new permissioned Georgian warning/action denominators, JMP/GLAAS input exports or compatible Georgian wastewater series were obtained. No new operational or causal result is claimed.
 
 ### Verification
