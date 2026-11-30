@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "bca080ae8b620bfee83537b09bfa2dd3a722bb0e",
+  "pull_request": {
+    "number": 429,
+    "url": "https://github.com/maisuradzee/bibmom/pull/429",
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
+    "commits": 14,
+    "changed_files": 8,
+    "submitted_reviews": 0
+  },
+  "compare": {
+    "base_sha": "bca080ae8b620bfee83537b09bfa2dd3a722bb0e",
+    "head_sha": "0b2116c3c6109b398ac5ee450e8ae32dd79c5039",
+    "ahead_by": 14,
+    "behind_by": 1055,
+    "status": "diverged",
+    "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231"
+  },
+  "branch_protection": {
+    "readback_status": "unavailable_to_connected_integration",
+    "main_protected": null,
+    "repository_rulesets": null,
+    "last_known_snapshot": {
+      "snapshot_date": "2026-11-30",
+      "main_sha": "035a0b16be2631e5bd32f9a01dc673ccf7fbb496",
+      "main_protected": false,
+      "repository_rulesets": 0,
+      "source_run": "Run115",
+      "is_current": false
+    }
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Fresh read-only comparison after Run117 status-sync merge on Main bca080ae8b620bfee83537b09bfa2dd3a722bb0e. PR #429 remains open and unmerged, 14 commits, 8 changed files and zero submitted reviews. Compare is 14 ahead / 1,055 behind, diverged; PR metadata reports mergeable=false. The connected integration cannot obtain an owner-side current branch-protection/ruleset read-back in this run. The last recorded protected=false/rulesets=0 observation is Run115 at Main 035a0b16be2631e5bd32f9a01dc673ccf7fbb496 and is explicitly historical, not current. No backup integrity, signing, restore, anti-rollback or production-safety validation is claimed.",
+  "next_actions": [
+    "Owner/admin performs a live Main branch-protection and repository-ruleset read-back.",
+    "Enable PR-only Main changes, require the exact Quality CI check, block force-push and branch deletion, and document a narrow emergency bypass.",
+    "Do not rebase or merge PR #429 as-is; if restore remains needed, create a clean current-Main implementation on a new research branch.",
+    "Obtain independent security review of manifest verification, key custody, anti-rollback and clean-host restore."
+  ]
+}
