@@ -2746,6 +2746,10 @@ Full audit: [Run113](run-audits/2026-11-30-run-113.md).
 - The first raw result is frozen in-repository as base64-gzip with manifest and Quality CI reproduction. Second/third raw reports remain in Actions artifacts; compact summaries, digests and a no-pooling comparison file are committed.
 - Cache discovery uses Linux sysfs level/type/size/shared_cpu_list/id across every CPU. Only one level-3 Unified instance yields a nominal capacity ratio; multiple instances are not summed. No cache-residency, DRAM or NUMA claim.
 
+### Methodological limitation
+
+The C source reuses one initialized input array across a fixed serial-then-OpenMP case order; there is no cache flush, randomized order or per-method process isolation, and OpenMP state allocation/free is inside the timed call. This confounds cache state and means timings are exploratory composite measurements, not a method ranking or DRAM-bandwidth result. Protocol v2 with counterbalanced order, explicit cold/warm phases and hardware counters remains an UNTESTED IDEA.
+
 ### Other active streams
 
 - **AquaSignal / NOEMA-006:** Decree №447 annual monitoring-plan deadline is 2026-12-01; it had not elapsed at this snapshot. NEA data payload and submission/approval/publication evidence remain blocked.
