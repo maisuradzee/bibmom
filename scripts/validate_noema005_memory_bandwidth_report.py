@@ -9,7 +9,7 @@ def median(values:list[float])->float:
     ordered=sorted(values);mid=len(ordered)//2
     return ordered[mid] if len(ordered)%2 else (ordered[mid-1]+ordered[mid])/2.0
 def validate_report(report:dict[str,Any])->None:
-    if report.get("study_id")!="NOEMA-2026-005" or report.get("experiment_id")!="NOEMA-2026-005-MEMORY-001": raise ValueError("unexpected study or experiment ID")
+    if report.get("study_id")!="NOEMA-2026-005" or report.get("experiment_id") not in ("NOEMA-2026-005-MEMORY-001","NOEMA-2026-005-MEMORY-003"): raise ValueError("unexpected study or experiment ID")
     if report.get("status")!="synthetic_memory_backed_reduction": raise ValueError("unexpected report status")
     source=report.get("input",{});repeat=source.get("repeat_count")
     if type(repeat)is not int or repeat<8 or repeat%8: raise ValueError("repeat_count must be a positive multiple of 8")

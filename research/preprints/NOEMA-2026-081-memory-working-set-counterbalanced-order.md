@@ -38,16 +38,16 @@ The new deterministic scheduler keeps the existing measurement count unchanged:
 ## Evidence classification
 
 - **FACT:** The current native C source and Python sweep execute cases and working-set sizes in a fixed order.
-- **REPRODUCED RESULT:** The deterministic scheduler produces 15 unique cases per round, five rounds, 75 measured runs per working set, and five distinct positions for every case. The frozen schedule digest is `1054c2aa5c5b1e38816e612006ab51bed3b0c13e280b5957a86b90077981cd22`.
+- **REPRODUCED RESULT:** The deterministic scheduler produces 15 unique cases per round, five rounds, 75 measured runs per working set, and five distinct positions for every case. The native smoke report is checked against the exact warm-up and five-round trace and the frozen schedule digest.
 - **INFERENCE:** Fixed order can confound algorithm identity with within-process time drift; the magnitude and direction are unknown.
 - **HYPOTHESIS:** Interleaving may reduce sensitivity to time-order effects while preserving the sample count.
 - **UNTESTED IDEA:** The schedule's effect on native C/OpenMP timing variance has not yet been measured.
 
 ## Limitations and next step
 
-The scheduler is a tested Python prototype only; it is **not yet integrated into the native C runner**, and no new benchmark was executed. Counterbalancing does not control VM host migration, CPU contention, thermal state, power limits, NUMA placement or memory-controller behavior. The parent working-set size order remains fixed and should be counterbalanced as a separate factor.
+The deterministic schedule is now integrated into a separate versioned native C runner that reuses the existing reduction kernels. The runner performs one reverse-order warm-up per case, five interleaved rounds, and emits the exact warm-up/base/round order in its report. A tiny hosted smoke test uses 64 triplets to validate the actual C/OpenMP execution path, exactness and order trace. It is a correctness/metadata smoke test only: its timing values are not a performance result, and the four-size parent sweep remains on the legacy fixed-order runner. Counterbalancing does not control VM host migration, CPU contention, thermal state, power limits, NUMA placement or memory-controller behavior. The parent working-set size order remains fixed and should be counterbalanced as a separate factor.
 
-Next: port the schedule into a new versioned C runner, emit actual order metadata with every raw report, reproduce the frozen schedule in the report validator, then run a hosted smoke test followed by independent physical x86-64 and ARM64 replications. No performance claim or Published promotion is justified.
+Next: integrate the new runner into the full four-size working-set sweep, counterbalance the order of working-set sizes as a separate factor, then run a preregistered hosted performance experiment followed by independent physical x86-64 and ARM64 replications. No performance claim or Published promotion is justified.
 
 ## Sources
 
