@@ -43,7 +43,7 @@ Expected deterministic corpus size is 146 input arrays. Each array is evaluated 
 - OpenMP requested team sizes do not guarantee that every runner creates the full team; actual team sizes are recorded and constrained to 1..requested.
 - No timing correction, speedup, memory-bandwidth or physical-host claim is made.
 
-## Sources
+## წყაროები
 
 1. IEEE Std 754-2019, IEEE Standard for Floating-Point Arithmetic, https://standards.ieee.org/ieee/754/6210/ — primary floating-point format and rounding specification.
 2. Repository exact reference implementation: https://github.com/maisuradzee/bibmom/blob/main/noema_core/exact_binary64_sum.py — finite binary64 inputs are accumulated as exact integer multiples of 2^-1074 and converted once.
