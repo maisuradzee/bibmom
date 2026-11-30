@@ -25,9 +25,9 @@ These are service-coverage estimates. They are not the same as the percentage of
 
 ## FACT — service-specific source coverage
 
-The UNICEF topic page and the full JMP 2026 report describe different country/region coverage by service. The full report's Table 1, p.4, states that environmental-cleaning estimates are available for **54 countries and two SDG regions, representing 40% of the global population**. This is source-data population coverage, not the 40% global basic-sanitation service estimate.
+The UNICEF topic page reports **54 countries and two SDG regions with regional estimates** for environmental cleaning. The full JMP 2026 report's Table 1, p.4, states that these 54 country sources represent **40% of the global population**. The two-region figure counts regional estimates meeting the JMP 30% relevant-population threshold; it is not the count of regions with any country-level data. Table 1's regional rows show country-level environmental-cleaning estimates in **seven of eight SDG regions** (only Australia and New Zealand has zero). The 40% is source-data population coverage, not the 40% global basic-sanitation service estimate.
 
-| Service | Countries | SDG regions | Population represented |
+| Service | Countries | SDG regions with regional estimates | Population represented by source data |
 |---|---:|---:|---:|
 | Drinking water | 84 | 3 | 52% |
 | Sanitation | 70 | 3 | 48% |
@@ -35,7 +35,7 @@ The UNICEF topic page and the full JMP 2026 report describe different country/re
 | Environmental cleaning | 54 | 2 | 40% |
 | Health-care waste management | 79 | 4 | 52% |
 
-The country workbook remains unretrieved. The figures above are source-reported, not independently recomputed from workbook bytes.
+The country workbook remains unretrieved. The figures above are source-reported, not independently recomputed from workbook bytes. For environmental cleaning, Table 1's eight SDG-region rows show country-level estimates in seven regions: Central and Southern Asia 97% (9 countries), Eastern and South-Eastern Asia 20% (6), Europe and Northern America 4% (6), Latin America and the Caribbean 1% (2), Northern Africa and Western Asia 71% (16), Oceania 7% (2), and Sub-Saharan Africa 23% (13); Australia and New Zealand is 0% (0). The two regions with regional estimates are Central and Southern Asia and Northern Africa and Western Asia. The country counts sum to 54. This regional breakdown is a transcription of Table 1, not a new facility-service estimate.
 
 ## FACT — Georgia 2025 country rows
 
@@ -54,7 +54,8 @@ The table values may not sum to exactly 100% because of rounding. These Georgia 
 ## Evidence classification
 
 - **FACT:** JMP reports the five global 2025 basic-service estimates above.
-- **FACT:** JMP Table 1 p.4 reports 54 countries, two regions and 40% global population represented for environmental-cleaning source data.
+- **FACT:** UNICEF reports 54 countries and two SDG regions with regional estimates for environmental cleaning; JMP Table 1 p.4 reports 54 countries representing 40% of the global population.
+- **REPRODUCED RESULT:** Counting Table 1's eight SDG-region rows gives country-level environmental-cleaning data in seven regions and regional estimates in two regions; the country counts sum to 54.
 - **FACT:** The PDF Annex 3 publishes Georgia's 2025 rows for all five service ladders.
 - **INFERENCE:** The environmental-cleaning and sanitation evidence gaps cannot be treated as equivalent: one is country/source-data representation, the other is facility service coverage.
 - **INFERENCE:** Missing country or service data can conceal local service gaps; country counts alone do not reveal representativeness within each country.
