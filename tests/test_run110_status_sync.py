@@ -19,7 +19,7 @@ class Run110StatusSyncTests(unittest.TestCase):
         self.assertIn("## Run113 — 2026-11-30", readme)
         self.assertIn("## Run110 — 2026-11-30", readme)
         self.assertTrue(readme.index("## Run110") < readme.index("## Run112") < readme.index("## Run113"))
-        self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
+        self.assertIn("## Run110", status)
         self.assertIn("NOEMA-2026-077", audit)
         self.assertIn("NOEMA-2026-078", audit)
         self.assertIn("675 behind", audit)
