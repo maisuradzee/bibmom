@@ -12,14 +12,14 @@ Does the existing native C/OpenMP exact accumulator have sufficient signed integ
 
 ## FACT — existing C implementation
 
-The pinned source `scripts/noema005_native_accumulator_benchmark.c` (blob SHA `6273bf5651a8ba7df0ca70eb1848c296fe2811c3`) already contains a native exact accumulator:
+The pinned source `scripts/noema005_native_accumulator_benchmark.c` (blob SHA `50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1`) already contains a native exact accumulator:
 
 - `EXACT_LIMBS = 40`, each 64 bits: 2,560-bit signed two's-complement state.
 - Values are represented in integer units of (2^{-1074}).
 - `exact_add_double_checked` rejects non-finite inputs.
 - `exact_add_accumulator_checked` detects signed overflow and leaves the target unchanged on overflow.
 - `exact_to_binary64` performs a round-to-nearest, ties-to-even conversion.
-- The benchmark driver accepts `--repeat-count` up to (10^{12}) and constructs exactly three values per repeat.
+- The benchmark driver now declares `MAX_REPEAT_COUNT = 10^12` and `VALUES_PER_REPEAT = 3` as named C macros; the cap guard, count expression and triplet index use those macros.
 - The current fixture values are (+2^{53}), (+1), and (-2^{53}).
 
 This is an existing C/OpenMP implementation. The Python prototype in NOEMA-2026-072 is a separate arbitrary-precision implementation, not the first C implementation in the repository.
@@ -56,7 +56,7 @@ sum |x_i| < 2^{42},2^{53}=2^{95},
 
 leaving at least **2,464 bits** below the positive signed limit.
 
-The repository reproducer recomputes these integer inequalities from the pinned constants:
+The repository reproducer first verifies the exact Git blob SHA-1, parses the three C macros, and checks that the source still enforces the repeat cap and derives the element count/index from the declared macros. Only then does it recompute these integer inequalities from the pinned constants:
 
 ```bash
 python scripts/reproduce_noema005_native_range_bound.py
@@ -75,7 +75,7 @@ A deterministic differential harness that feeds identical binary64 bit patterns 
 
 ## Methodology and limitations
 
-This is a static integer proof based on the source's current constants and loop construction. It is not a runtime test, compiler run, OpenMP execution, performance benchmark or independent hardware replication. The arithmetic is reproduced by Python integer operations; the C implementation was source-inspected but not compiled in this run.
+This is a static integer proof bound to the exact C Git blob and the parsed source contract. It is not itself a runtime test, compiler run, OpenMP execution, performance benchmark or independent hardware replication. The arithmetic is reproduced by Python integer operations; the C implementation was source-inspected but not compiled in this run.
 
 ## Next steps
 
