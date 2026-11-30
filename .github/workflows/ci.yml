@@ -432,6 +432,25 @@ jobs:
           test -f data/noema-005/run73-native-openmp-algorithms-derived.schema.json
           test -f tests/test_noema005_run73.py
           test -f research/preprints/NOEMA-2026-033-noema005-openmp-algorithm-comparison-2026-11-29.md
+          test -f data/noema-006/nea-gis-catalogue-access-2026-11-30.json
+          test -f data/noema-006/nea-gis-catalogue-access-2026-11-30.schema.json
+          test -f noema_core/aquasignal_gis_access.py
+          test -f tests/test_aquasignal_gis_catalogue_access.py
+          test -f data/noema-006/nea-groundwater-network-context-2026-11-30.json
+          test -f data/noema-006/nea-groundwater-network-context-2026-11-30.schema.json
+          test -f tests/test_aquasignal_groundwater_network_context.py
+          test -f noema_core/aquasignal_well_registry_privacy.py
+          test -f tests/test_aquasignal_well_registry_privacy.py
+          test -f docs/architecture/aquasignal-decree424-private-well-registry-boundary.md
+          test -f docs/run-audits/2026-11-30-run-108.md
+          test -f tests/test_run108_status_sync.py
+          test -f research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md
+          test -f data/noema-006/water-data-authority-crosswalk-2026-11-30.json
+          test -f data/noema-006/water-data-authority-crosswalk-2026-11-30.schema.json
+          test -f noema_core/aquasignal_authority_scope.py
+          test -f tests/test_aquasignal_authority_scope.py
+          test -f docs/run-audits/2026-11-30-run-109.md
+          test -f research/preprints/NOEMA-2026-075-noema005-hosted-native-replication-2026-11-30.md
       - name: Validate draft completeness
         run: python scripts/validate_drafts.py
       - name: Validate research index
@@ -560,6 +579,16 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_noema007_nea_meteo_app_evidence.py' -v
       - name: Validate Run105 portfolio and final audit synchronization
         run: python -m unittest discover -s tests -p 'test_run105_status_sync.py' -v
+      - name: Validate AquaSignal MEPA GIS catalogue access boundary
+        run: python -m unittest discover -s tests -p 'test_aquasignal_gis_catalogue_access.py' -v
+      - name: Validate official NEA groundwater network context and denominator separation
+        run: python -m unittest discover -s tests -p 'test_aquasignal_groundwater_network_context.py' -v
+      - name: Validate Decree 424 field-level privacy gate
+        run: python -m unittest discover -s tests -p 'test_aquasignal_well_registry_privacy.py' -v
+      - name: Validate Run109 status synchronization
+        run: python -m unittest discover -s tests -p 'test_run108_status_sync.py' -v
+      - name: Validate AquaSignal statutory authority scope and data-access boundary
+        run: python -m unittest discover -s tests -p 'test_aquasignal_authority_scope.py' -v
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
       - name: Reproduce NOEMA-003 trend analysis and compare frozen results
@@ -687,7 +716,7 @@ jobs:
         run: python scripts/reproduce_noema005_run97.py
       - name: Validate NOEMA-005 Run97 Kahan-state schemas and exactness results
         run: python -m unittest discover -s tests -p 'test_noema005_run97_kahan_state.py' -v
-      - name: Validate NOEMA-005 C/Python exact accumulator and partition merge trees
+      - name: Validate NOEMA-005 C/Python actual OpenMP partitions and exact accumulator
         run: python -m unittest discover -s tests -p 'test_noema005_c_python_differential.py' -v
       - name: Reproduce NOEMA-007 MHEWS 2026 reporting-gap snapshot
         run: python -m unittest discover -s tests -p 'test_noema007_mhews_snapshot.py' -v
