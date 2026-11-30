@@ -1,4 +1,4 @@
-"""Validate a preregistered physical-host protocol without implying execution."""
+"""Validate source-aligned NOEMA-005 physical-host benchmark preregistration."""
 from __future__ import annotations
 
 import re
@@ -6,15 +6,16 @@ from typing import Any
 
 
 class BenchmarkProtocolError(ValueError):
-    """Raised when the preregistration contract is incomplete or overclaims evidence."""
+    """Raised when the preregistration overstates the pinned native source."""
 
 
 _TOP = {
-    "schema_version", "protocol_id", "record_id", "snapshot_date", "status",
-    "baseline_main_sha", "baseline_source_path", "baseline_source_blob_sha",
+    "schema_version", "protocol_id", "protocol_revision", "record_id", "snapshot_date",
+    "status", "baseline_main_sha", "baseline_source_path", "baseline_source_blob_sha",
     "baseline_source_sha256", "research_question", "primary_algorithms",
     "candidate_algorithms", "correctness_fixtures", "performance_workloads",
-    "input_sizes", "requested_team_sizes", "openmp_schedules",
+    "repeat_counts", "values_per_repeat", "element_counts", "source_contract",
+    "deferred_workloads", "requested_team_sizes", "openmp_schedules",
     "hardware_requirements", "measurement", "correctness", "compile_contract",
     "acceptance_rules", "execution_observed", "limitations",
 }
@@ -30,7 +31,16 @@ _MEASUREMENT = {
     "warmup_runs_per_configuration", "measured_runs_per_configuration",
     "randomized_configuration_order", "randomization_seed", "isolate_benchmark_process",
     "record_actual_openmp_team_size", "do_not_request_more_threads_than_physical_cores",
-    "performance_summaries", "uncertainty",
+    "performance_summaries", "uncertainty", "memory_scope",
+}
+_MEMORY_SCOPE = {
+    "process_peak_rss_scope", "per_algorithm_peak_rss_available",
+    "per_algorithm_memory_comparison_permitted", "dram_bandwidth_measured", "explanation",
+}
+_SOURCE_CONTRACT = {
+    "input_generation", "layout_names", "values_per_repeat",
+    "resident_array_workload_implemented", "pairwise_array_role",
+    "memory_bandwidth_claim_permitted", "process_peak_rss_scope",
 }
 _CORRECTNESS = {
     "exact_oracles", "exact_algorithm_requirement",
@@ -45,8 +55,7 @@ _COMPILE = {
 def _closed(value: Any, fields: set[str], label: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise BenchmarkProtocolError(f"{label} must be an object")
-    unknown = set(value) - fields
-    missing = fields - set(value)
+    unknown, missing = set(value) - fields, fields - set(value)
     if unknown or missing:
         raise BenchmarkProtocolError(
             f"{label} violates the closed contract; unknown={sorted(unknown)}, missing={sorted(missing)}"
@@ -55,37 +64,38 @@ def _closed(value: Any, fields: set[str], label: str) -> dict[str, Any]:
 
 
 def validate_physical_host_protocol(record: dict[str, Any]) -> dict[str, Any]:
-    """Validate the frozen protocol and return deterministic configuration counts."""
+    """Validate protocol identity, source-matched workload counts and evidence limits."""
     _closed(record, _TOP, "protocol")
-    if record.get("schema_version") != 1 or record.get("protocol_id") != "NOEMA005-PHYSICAL-HOST-2026-11-30":
-        raise BenchmarkProtocolError("unsupported protocol identity or schema version")
-    if record.get("record_id") != "NOEMA-2026-078" or record.get("status") != "preregistered_not_executed":
-        raise BenchmarkProtocolError("protocol must remain Preliminary and not executed")
-    if record.get("execution_observed") is not False:
+    if (record["schema_version"] != 1
+        or record["protocol_id"] != "NOEMA005-PHYSICAL-HOST-2026-11-30-R2"
+        or record["protocol_revision"] != 2
+        or record["record_id"] != "NOEMA-2026-078"):
+        raise BenchmarkProtocolError("unsupported protocol identity or revision")
+    if record["status"] != "preregistered_not_executed" or record["execution_observed"] is not False:
         raise BenchmarkProtocolError("this record is a preregistration, not an execution report")
     for field, width in (("baseline_main_sha", 40), ("baseline_source_blob_sha", 40), ("baseline_source_sha256", 64)):
-        value = record.get(field)
+        value = record[field]
         if not isinstance(value, str) or len(value) != width or not re.fullmatch(r"[0-9a-f]+", value):
             raise BenchmarkProtocolError(f"{field} must be a lowercase hexadecimal digest of length {width}")
-    if record.get("baseline_source_path") != "scripts/noema005_native_accumulator_benchmark.c":
+    if record["baseline_source_path"] != "scripts/noema005_native_accumulator_benchmark.c":
         raise BenchmarkProtocolError("baseline source path does not identify the pinned native benchmark")
 
-    primary = record.get("primary_algorithms")
+    primary = record["primary_algorithms"]
     expected_primary = {"naive", "pairwise", "neumaier", "long_double", "exact_40_limb"}
-    if not isinstance(primary, list) or len(primary) != len(expected_primary):
+    if not isinstance(primary, list) or len(primary) != 5:
         raise BenchmarkProtocolError("primary algorithm matrix is incomplete")
     primary_ids = set()
     for index, item in enumerate(primary):
-        algorithm = _closed(item, _ALGORITHM, f"primary_algorithms[{index}]")
-        primary_ids.add(algorithm["id"])
-        if algorithm["implementation_status"] != "present_in_native_benchmark":
+        alg = _closed(item, _ALGORITHM, f"primary_algorithms[{index}]")
+        primary_ids.add(alg["id"])
+        if alg["implementation_status"] != "present_in_native_benchmark":
             raise BenchmarkProtocolError("primary algorithms must exist in the pinned native benchmark")
     if primary_ids != expected_primary:
         raise BenchmarkProtocolError("primary algorithm IDs do not match the pinned native benchmark")
 
-    candidates = record.get("candidate_algorithms")
+    candidates = record["candidate_algorithms"]
     expected_candidates = {"kahan", "gill_moller", "binned_reproducible", "fastaccsum"}
-    if not isinstance(candidates, list) or len(candidates) != len(expected_candidates):
+    if not isinstance(candidates, list) or len(candidates) != 4:
         raise BenchmarkProtocolError("candidate algorithm matrix is incomplete")
     candidate_ids = set()
     for index, item in enumerate(candidates):
@@ -96,61 +106,119 @@ def validate_physical_host_protocol(record: dict[str, Any]) -> dict[str, Any]:
     if candidate_ids != expected_candidates:
         raise BenchmarkProtocolError("candidate algorithm IDs do not match the preregistered literature set")
 
-    hardware = _closed(record.get("hardware_requirements"), _HARDWARE, "hardware_requirements")
-    if hardware != {
-        "architectures": ["x86_64", "arm64"],
-        "minimum_physical_hosts_per_architecture": 2,
-        "independent_administration_required": True,
-        "physical_hosts_only": True,
-        "distinct_cpu_models_per_architecture": True,
-        "vm_or_container_runs_are_bare_metal_evidence": False,
-        "record_fields": hardware["record_fields"],
-    }:
-        raise BenchmarkProtocolError("host matrix must require independently administered bare-metal x86-64 and ARM64 systems")
-    if len(hardware["record_fields"]) < 10 or len(set(hardware["record_fields"])) != len(hardware["record_fields"]):
-        raise BenchmarkProtocolError("hardware metadata fields must be unique and sufficiently complete")
+    if record["correctness_fixtures"] != ["cancellation", "mixed_exponent", "subnormal_edge", "overflow_rejection"]:
+        raise BenchmarkProtocolError("correctness fixture matrix changed")
+    if record["performance_workloads"] != ["triplet_order", "grouped_cancellation"]:
+        raise BenchmarkProtocolError("active performance workloads must match the two pinned C layouts")
+    if record["repeat_counts"] != [349525, 5592405] or record["values_per_repeat"] != 3:
+        raise BenchmarkProtocolError("repeat counts must match the source-backed benchmark input generator")
+    if record["element_counts"] != [n * record["values_per_repeat"] for n in record["repeat_counts"]]:
+        raise BenchmarkProtocolError("element counts must equal repeat_count times VALUES_PER_REPEAT")
 
-    measurement = _closed(record.get("measurement"), _MEASUREMENT, "measurement")
+    source = _closed(record["source_contract"], _SOURCE_CONTRACT, "source_contract")
+    expected_source = {
+        "input_generation": "value_at_on_the_fly",
+        "layout_names": ["triplet_order", "grouped_cancellation"],
+        "values_per_repeat": 3,
+        "resident_array_workload_implemented": False,
+        "pairwise_array_role": "worker_partial_merge_only",
+        "memory_bandwidth_claim_permitted": False,
+        "process_peak_rss_scope": "whole_benchmark_process_across_all_cases",
+    }
+    if source != expected_source:
+        raise BenchmarkProtocolError("source contract does not match the pinned C implementation")
+    if record["deferred_workloads"] != [{
+        "id": "resident_array",
+        "implementation_status": "not_implemented_in_pinned_source",
+        "reason": record["deferred_workloads"][0]["reason"],
+    }] or len(record["deferred_workloads"][0]["reason"]) < 80:
+        raise BenchmarkProtocolError("resident-array workload must remain explicitly deferred")
+
+    hardware = _closed(record["hardware_requirements"], _HARDWARE, "hardware_requirements")
+    if (hardware["architectures"] != ["x86_64", "arm64"]
+        or hardware["minimum_physical_hosts_per_architecture"] != 2
+        or hardware["independent_administration_required"] is not True
+        or hardware["physical_hosts_only"] is not True
+        or hardware["distinct_cpu_models_per_architecture"] is not True
+        or hardware["vm_or_container_runs_are_bare_metal_evidence"] is not False):
+        raise BenchmarkProtocolError("host matrix must require independently administered bare-metal x86-64 and ARM64 systems")
+    fields = hardware["record_fields"]
+    required_fields = {
+        "cpu_model", "physical_cores", "logical_cpus", "numa_topology",
+        "cache_hierarchy_sizes_bytes", "last_level_cache_size_bytes", "cache_line_bytes",
+        "memory_capacity", "kernel", "governor", "compiler", "compiler_version",
+        "openmp_runtime", "cpu_affinity", "virtualization_and_container_status",
+    }
+    if len(fields) != len(set(fields)) or not required_fields.issubset(fields):
+        raise BenchmarkProtocolError("host metadata must include unique CPU, cache, memory and virtualization fields")
+
+    measurement = _closed(record["measurement"], _MEASUREMENT, "measurement")
     if measurement["warmup_runs_per_configuration"] != 5 or measurement["measured_runs_per_configuration"] != 20:
         raise BenchmarkProtocolError("warm-up and measured repetition counts differ from preregistration")
-    if measurement["randomized_configuration_order"] is not True or measurement["isolate_benchmark_process"] is not True:
-        raise BenchmarkProtocolError("configuration order must be randomized and runs isolated")
-    if measurement["record_actual_openmp_team_size"] is not True or measurement["do_not_request_more_threads_than_physical_cores"] is not True:
-        raise BenchmarkProtocolError("actual OpenMP team size and physical-core cap are mandatory")
+    for flag in ("randomized_configuration_order", "isolate_benchmark_process", "record_actual_openmp_team_size", "do_not_request_more_threads_than_physical_cores"):
+        if measurement[flag] is not True:
+            raise BenchmarkProtocolError(f"{flag} must be true")
+    if "generated_input_elements_per_s" not in measurement["performance_summaries"] or "effective_memory_bandwidth_bytes_per_s" in measurement["performance_summaries"]:
+        raise BenchmarkProtocolError("generated-input throughput must not be mislabeled as memory bandwidth")
+    memory = _closed(measurement["memory_scope"], _MEMORY_SCOPE, "memory_scope")
+    if (memory["process_peak_rss_scope"] != "whole_benchmark_process_across_all_cases"
+        or memory["per_algorithm_peak_rss_available"] is not False
+        or memory["per_algorithm_memory_comparison_permitted"] is not False
+        or memory["dram_bandwidth_measured"] is not False):
+        raise BenchmarkProtocolError("memory reporting must remain process-level and must not claim DRAM bandwidth")
 
-    correctness = _closed(record.get("correctness"), _CORRECTNESS, "correctness")
+    correctness = _closed(record["correctness"], _CORRECTNESS, "correctness")
     if correctness["exact_oracles"] != ["python_fraction_exact_sum", "mpfr_4_2_1"]:
         raise BenchmarkProtocolError("exact correctness oracles must remain Fraction and MPFR 4.2.1")
-    compile_contract = _closed(record.get("compile_contract"), _COMPILE, "compile_contract")
+    compile_contract = _closed(record["compile_contract"], _COMPILE, "compile_contract")
     if compile_contract["fast_math_permitted"] is not False or compile_contract["rounding_mode"] != "FE_TONEAREST":
         raise BenchmarkProtocolError("fast-math must be disabled and round-to-nearest recorded")
     if "-fno-fast-math" not in compile_contract["baseline_flags"] or "-ffp-contract=off" not in compile_contract["baseline_flags"]:
         raise BenchmarkProtocolError("baseline flags must disable fast-math and implicit FMA contraction")
 
-    correctness_configs = (
-        len(record["correctness_fixtures"]) * len(primary) *
-        len(record["requested_team_sizes"]) * len(record["openmp_schedules"])
-    )
-    performance_configs = (
-        len(record["performance_workloads"]) * len(record["input_sizes"]) * len(primary) *
-        len(record["requested_team_sizes"]) * len(record["openmp_schedules"])
-    )
+    correctness_configs = len(record["correctness_fixtures"]) * len(primary) * len(record["requested_team_sizes"]) * len(record["openmp_schedules"])
+    performance_configs = len(record["performance_workloads"]) * len(record["repeat_counts"]) * len(primary) * len(record["requested_team_sizes"]) * len(record["openmp_schedules"])
+    hosts = len(hardware["architectures"]) * hardware["minimum_physical_hosts_per_architecture"]
+    total = correctness_configs + performance_configs
     return {
-        "protocol_id": record["protocol_id"],
-        "status": record["status"],
-        "primary_algorithm_count": len(primary),
-        "candidate_algorithm_count": len(candidates),
+        "protocol_id": record["protocol_id"], "status": record["status"],
+        "primary_algorithm_count": len(primary), "candidate_algorithm_count": len(candidates),
         "correctness_configurations_per_host": correctness_configs,
         "performance_configurations_per_host": performance_configs,
-        "total_configurations_per_host": correctness_configs + performance_configs,
-        "minimum_physical_hosts": len(hardware["architectures"]) * hardware["minimum_physical_hosts_per_architecture"],
+        "total_configurations_per_host": total, "minimum_physical_hosts": hosts,
         "measured_runs_per_configuration": measurement["measured_runs_per_configuration"],
         "warmup_runs_per_configuration": measurement["warmup_runs_per_configuration"],
-        "minimum_measured_runs_across_all_hosts": (
-            (correctness_configs + performance_configs)
-            * len(hardware["architectures"])
-            * hardware["minimum_physical_hosts_per_architecture"]
-            * measurement["measured_runs_per_configuration"]
-        ),
+        "minimum_measured_runs_across_all_hosts": total * hosts * measurement["measured_runs_per_configuration"],
+        "minimum_warmup_runs_across_all_hosts": total * hosts * measurement["warmup_runs_per_configuration"],
+        "element_counts": record["element_counts"],
+        "memory_bandwidth_measured": False,
+        "per_algorithm_memory_comparison_permitted": False,
         "execution_observed": False,
+    }
+
+
+def verify_native_source_contract(source_text: str, record: dict[str, Any]) -> dict[str, Any]:
+    """Fail closed if the C workload names or value-generation contract drift."""
+    expected = record["source_contract"]
+    match = re.search(r"^#define\s+VALUES_PER_REPEAT\s+(\d+)LL\s*$", source_text, flags=re.MULTILINE)
+    if not match or int(match.group(1)) != expected["values_per_repeat"]:
+        raise BenchmarkProtocolError("VALUES_PER_REPEAT differs from the frozen source contract")
+    layout_match = re.search(
+        r'const char \*layouts\[\]\s*=\s*\{\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\};',
+        source_text,
+    )
+    if not layout_match or list(layout_match.groups()) != expected["layout_names"]:
+        raise BenchmarkProtocolError("native C layouts differ from the source-aligned protocol")
+    if "static double value_at(" not in source_text or "value_at(i, repeats, layout)" not in source_text:
+        raise BenchmarkProtocolError("native benchmark no longer generates values through value_at()")
+    if "resident_array" in source_text:
+        raise BenchmarkProtocolError("resident_array cannot be deferred if it appears in the pinned source without protocol review")
+    if 'printf("],\\"process_peak_rss' not in source_text and "process_peak_rss" not in source_text:
+        raise BenchmarkProtocolError("process-level peak RSS output is missing")
+    return {
+        "values_per_repeat": int(match.group(1)),
+        "layout_names": list(layout_match.groups()),
+        "input_generation": "value_at_on_the_fly",
+        "resident_array_workload_implemented": False,
+        "memory_bandwidth_claim_permitted": False,
     }
