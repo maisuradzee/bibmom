@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import shlex
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +11,23 @@ from noema_core.service import (
 )
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _systemd_exec_arguments(path: Path) -> dict[str, str]:
+    text = path.read_text(encoding="utf-8")
+    line = next((item for item in text.splitlines() if item.startswith("ExecStart=")), None)
+    if line is None:
+        raise AssertionError(f"Missing ExecStart in {path}")
+    args = shlex.split(line.split("=", 1)[1])
+    result: dict[str, str] = {}
+    for option in ("--db", "--intake-dir"):
+        if option not in args or args.index(option) + 1 >= len(args):
+            raise AssertionError(f"Missing {option} in {path}")
+        result[option] = args[args.index(option) + 1]
+    return result
+
+
 class NoemaServiceRuntimeTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory(prefix="noema-service-test-")
@@ -17,6 +35,13 @@ class NoemaServiceRuntimeTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.database = self.root / "noema.sqlite3"
         self.intake = self.root / "intake"
+
+    def test_systemd_worker_and_api_share_database_and_intake_directory(self) -> None:
+        worker = _systemd_exec_arguments(ROOT / "deploy/systemd/noema.service")
+        api = _systemd_exec_arguments(ROOT / "deploy/systemd/noema-upload-api.service")
+        self.assertEqual(worker["--db"], api["--db"])
+        self.assertEqual(worker["--intake-dir"], api["--intake-dir"])
+        self.assertEqual(worker["--intake-dir"], "/var/lib/noema/intake")
 
     def test_build_service_registers_file_audit_and_internal_diagnostic_tasks(self) -> None:
         service = build_service(
