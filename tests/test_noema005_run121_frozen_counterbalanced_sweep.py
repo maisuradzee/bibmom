@@ -18,7 +18,7 @@ class Noema005Run121FrozenCounterbalancedSweepTests(unittest.TestCase):
             self.assertEqual(cases[("serial_naive", 1)]["correct_runs"], 0)
             self.assertEqual(cases[("serial_long_double", 1)]["correct_runs"], 5)
             self.assertEqual(cases[("serial_neumaier", 1)]["correct_runs"], 5)
-            self.assertEqual(cases[("openmp_naive_partials", 4)]["correct_runs"], 5)
+            self.assertEqual(cases[("openmp_naive_partials", 4)]["correct_runs"], 0)
             self.assertEqual(cases[("openmp_long_double", 4)]["correct_runs"], 5)
             self.assertEqual(cases[("openmp_neumaier_state", 4)]["correct_runs"], 5)
             for method, expected_correct in (("openmp_naive_partials", 0), ("openmp_long_double", 20), ("openmp_neumaier_state", 20)):
