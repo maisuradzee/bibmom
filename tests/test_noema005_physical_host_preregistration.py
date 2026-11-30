@@ -11,6 +11,7 @@ from noema_core.noema005_benchmark_protocol import (
     BenchmarkProtocolError,
     validate_physical_host_protocol,
     verify_native_source_contract,
+    verify_native_source_binding,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,11 @@ class Noema005PhysicalHostPreregistrationTests(unittest.TestCase):
         Draft202012Validator.check_schema(self.frozen_schema)
         Draft202012Validator(self.frozen_schema, format_checker=FormatChecker()).validate(self.frozen)
 
-    def test_source_contract_and_frozen_configuration_counts_reproduce(self):
+    def test_source_binding_contract_and_frozen_configuration_counts_reproduce(self):
+        source_bytes = SOURCE.read_bytes()
+        binding = verify_native_source_binding(source_bytes, self.protocol)
+        self.assertEqual(binding["git_blob_sha1"], self.protocol["baseline_source_blob_sha"])
+        self.assertEqual(binding["sha256"], self.protocol["baseline_source_sha256"])
         self.assertEqual(verify_native_source_contract(self.source_text, self.protocol), {
             "values_per_repeat":3,"layout_names":["triplet_order","grouped_cancellation"],
             "input_generation":"value_at_on_the_fly","resident_array_workload_implemented":False,
@@ -84,6 +89,11 @@ class Noema005PhysicalHostPreregistrationTests(unittest.TestCase):
         candidate["measurement"]["memory_scope"]["per_algorithm_memory_comparison_permitted"]=True
         with self.assertRaisesRegex(BenchmarkProtocolError,"process-level"):
             validate_physical_host_protocol(candidate)
+
+    def test_source_hash_drift_is_rejected(self):
+        changed = SOURCE.read_bytes() + b"\\n/* unreviewed change */\\n"
+        with self.assertRaisesRegex(BenchmarkProtocolError, "Git blob SHA"):
+            verify_native_source_binding(changed, self.protocol)
 
     def test_source_layout_drift_is_rejected(self):
         changed=self.source_text.replace('"grouped_cancellation"','"resident_array"')
