@@ -15,6 +15,7 @@ Supported formats in this first release:
 - JSONL: every non-empty line is independently parsed and counted.
 - XML: well-formedness and element/attribute counts; DTD and entity declarations are rejected.
 - TXT and Markdown: UTF-8 decoding, line counts and unexpected control characters.
+- Textual HTTPS links: unique source references are extracted and shown for owner review; the API does not fetch them automatically.
 
 The default upload limit is 50 MiB. The API stores files under a private server directory, uses generated UUID object names, records byte length and SHA-256, and verifies both again before parsing. Audit reports are stored separately and are also SHA-256 verified when read.
 
@@ -33,7 +34,7 @@ A source-access request records:
 
 All requests start as **pending**. The owner must approve or deny them. Approval can only grant a subset of requested scopes and expires after at most 90 days. Every request and decision is written to a SHA-256-linked permission audit chain.
 
-The system does not ask for blanket credentials or admin/write access. It does not bypass paywalls, authentication or access restrictions. Recording an approval is not yet the same as connecting an external provider; provider-specific OAuth/API connectors and their scoped token handling are a separate implementation phase. Public sources can be used only under the project's source-use and reuse rules.
+The system does not ask for blanket credentials or admin/write access. It does not bypass paywalls, authentication or access restrictions. Recording an approval is not yet the same as connecting an external provider; provider-specific OAuth/API connectors and their scoped token handling are a separate implementation phase. Discovered HTTPS links are candidates only: NOEMA does not fetch them or decide whether a source is public, licensed or user-authorized in this release. Public sources can be used only under the project's source-use and reuse rules.
 
 ## 3. Continuous execution
 
