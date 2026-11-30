@@ -6,14 +6,16 @@ TLS reverse proxy). It never accepts or executes uploaded code.
 from __future__ import annotations
 
 import argparse
+from collections import deque
 import hmac
 import json
 import logging
 import os
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import unquote, urlsplit
 
 from .file_intake import (
@@ -23,9 +25,16 @@ from .file_intake import (
     FileIntakeStore,
 )
 from .jobs import DEFAULT_DB_PATH, JobQueue, JobNotFound
+from .chat import ChatConfigurationError, ChatProviderError, create_chat_reply
 
 LOGGER = logging.getLogger("noema.upload_api")
 MAX_JSON_BODY = 16 * 1024
+MAX_CHAT_BODY = 64 * 1024
+MAX_CHAT_MESSAGE_CHARS = 4000
+MAX_CHAT_HISTORY_MESSAGES = 12
+MAX_CHAT_CONTEXT_CHARS = 48_000
+CHAT_RATE_WINDOW_SECONDS = 60.0
+CHAT_MAX_REQUESTS_PER_WINDOW = 20
 
 
 def _positive_int(value: str) -> int:
@@ -44,7 +53,26 @@ def build_handler(
     queue: JobQueue,
     token: str,
     allowed_origins: set[str],
+    chat_completion: Callable[[str, list[dict[str, str]]], str] | None = None,
 ):
+    chat_attempts: dict[str, deque[float]] = {}
+    chat_attempts_lock = threading.Lock()
+
+    def chat_rate_limited(client_ip: str) -> bool:
+        now = time.monotonic()
+        with chat_attempts_lock:
+            attempts = chat_attempts.setdefault(client_ip, deque())
+            while attempts and now - attempts[0] >= CHAT_RATE_WINDOW_SECONDS:
+                attempts.popleft()
+            if len(attempts) >= CHAT_MAX_REQUESTS_PER_WINDOW:
+                return True
+            attempts.append(now)
+            if len(chat_attempts) > 2048:
+                stale = [key for key, values in chat_attempts.items() if not values or now - values[-1] >= CHAT_RATE_WINDOW_SECONDS]
+                for key in stale:
+                    chat_attempts.pop(key, None)
+            return False
+
     class IntakeHandler(BaseHTTPRequestHandler):
         server_version = "NOEMA-Intake"
         sys_version = ""
@@ -90,12 +118,12 @@ def build_handler(
             self._send_json(401, {"error": "unauthorized", "message": "A valid bearer token is required."})
             return False
 
-        def _read_json(self) -> dict[str, Any]:
+        def _read_json(self, max_bytes: int = MAX_JSON_BODY) -> dict[str, Any]:
             raw_length = self.headers.get("Content-Length")
             if not raw_length or not raw_length.isdigit():
                 raise FileIntakeError("A valid Content-Length header is required.")
             length = int(raw_length)
-            if length < 1 or length > MAX_JSON_BODY:
+            if length < 1 or length > max_bytes:
                 raise FileIntakeError("JSON request body is outside the allowed size.")
             raw = self.rfile.read(length)
             if len(raw) != length:
@@ -132,6 +160,63 @@ def build_handler(
             if not self._require_auth():
                 return
             try:
+                if route == "/api/v1/chat":
+                    body = self._read_json(max_bytes=MAX_CHAT_BODY)
+                    message = body.get("message")
+                    history = body.get("history", [])
+                    if not isinstance(message, str) or not message.strip():
+                        raise FileIntakeError("message must be a non-empty string.")
+                    message = message.strip()
+                    if len(message) > MAX_CHAT_MESSAGE_CHARS:
+                        raise FileIntakeError("message exceeds the 4,000 character limit.")
+                    if not isinstance(history, list) or len(history) > MAX_CHAT_HISTORY_MESSAGES:
+                        raise FileIntakeError("history must contain at most 12 messages.")
+                    clean_history: list[dict[str, str]] = []
+                    context_chars = len(message)
+                    for item in history:
+                        if not isinstance(item, dict):
+                            raise FileIntakeError("history entries must be objects.")
+                        role = item.get("role")
+                        content = item.get("content")
+                        if role not in {"user", "assistant"} or not isinstance(content, str):
+                            raise FileIntakeError("history roles must be user or assistant with text content.")
+                        content = content.strip()
+                        if not content or len(content) > MAX_CHAT_MESSAGE_CHARS:
+                            raise FileIntakeError("history message is empty or exceeds 4,000 characters.")
+                        context_chars += len(content)
+                        clean_history.append({"role": role, "content": content})
+                    if context_chars > MAX_CHAT_CONTEXT_CHARS:
+                        raise FileIntakeError("conversation context exceeds the allowed size.")
+                    if chat_rate_limited(self.client_address[0]):
+                        self._send_json(429, {
+                            "error": "chat_rate_limited",
+                            "message": "Too many chat requests. Please wait one minute and try again.",
+                        })
+                        return
+                    provider = chat_completion or create_chat_reply
+                    try:
+                        reply = provider(message, clean_history)
+                    except ChatConfigurationError:
+                        self._send_json(503, {
+                            "error": "chat_not_configured",
+                            "message": "NOEMA AI chat is not configured on the server yet.",
+                        })
+                        return
+                    except ChatProviderError:
+                        self._send_json(502, {
+                            "error": "chat_provider_unavailable",
+                            "message": "The AI service could not complete the request. Please try again.",
+                        })
+                        return
+                    if not isinstance(reply, str) or not reply.strip():
+                        self._send_json(502, {"error": "chat_empty_reply", "message": "The AI service returned an empty reply."})
+                        return
+                    self._send_json(200, {
+                        "reply": reply.strip(),
+                        "model": os.environ.get("OPENAI_MODEL", "gpt-6.2-sol"),
+                    })
+                    return
+
                 if route == "/api/v1/files":
                     self._send_json(200, {"files": store.list_files()})
                     return
