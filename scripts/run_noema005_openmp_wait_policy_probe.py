@@ -26,7 +26,7 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def run_probe(pairs: int = 10, serial_iterations: int = 50_000_000, parallel_iterations: int = 1_000_000) -> dict:
+def run_probe(pairs: int = 10) -> dict:
     if pairs < 2:
         raise ValueError("pairs must be >= 2")
     compiler_name = os.environ.get("CC", "gcc")
@@ -51,8 +51,6 @@ def run_probe(pairs: int = 10, serial_iterations: int = 50_000_000, parallel_ite
                 env["OMP_WAIT_POLICY"] = policy
                 env["OMP_NUM_THREADS"] = "4"
                 env["OMP_DYNAMIC"] = "FALSE"
-                env["NOEMA_SERIAL_ITERATIONS"] = str(serial_iterations)
-                env["NOEMA_PARALLEL_ITERATIONS"] = str(parallel_iterations)
                 completed = subprocess.run([str(binary)], env=env, check=True, capture_output=True, text=True)
                 sample = json.loads(completed.stdout)
                 sample["pair"] = pair
@@ -93,8 +91,8 @@ def run_probe(pairs: int = 10, serial_iterations: int = 50_000_000, parallel_ite
             "pairs": pairs,
             "order": ["ACTIVE", "PASSIVE"],
             "requested_team_size": 4,
-            "parallel_iterations_per_thread": parallel_iterations,
-            "serial_iterations": serial_iterations,
+            "parallel_iterations_per_thread": 1_000_000,
+            "serial_iterations": 50_000_000,
             "timing_order": ["wall_start", "process_cpu_start", "thread_cpu_start", "thread_cpu_end", "process_cpu_end", "wall_end"],
         },
         "summary": summary,
@@ -111,11 +109,9 @@ def run_probe(pairs: int = 10, serial_iterations: int = 50_000_000, parallel_ite
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pairs", type=int, default=10)
-    parser.add_argument("--serial-iterations", type=int, default=50_000_000)
-    parser.add_argument("--parallel-iterations", type=int, default=1_000_000)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = run_probe(args.pairs, args.serial_iterations, args.parallel_iterations)
+    report = run_probe(args.pairs)
     rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
