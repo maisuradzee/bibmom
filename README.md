@@ -1,5 +1,17 @@
 ## Latest research run — 2026-11-30
 
+### Run109 — AquaSignal authority separation and NOEMA-005 real OpenMP differential
+
+- **AquaSignal / NOEMA-2026-076:** primary Georgian law distinguishes NEA state water-resource monitoring and request-based quantitative/qualitative observation data (Water Resources Management Law Art.32(3)) from NFA drinking-water quality state control and consumer information (Art.31(3)). Decree No.447 Art.3(2)(c) subjects monitoring-data access to environmental-information, data-protection and confidentiality law. Added a closed-schema crosswalk and fail-closed routing tests; a role match never authorizes data release.
+- **2027 monitoring plan:** the 1 December 2026 deadline had not elapsed at the 30 November snapshot. No public receipt/approved plan was located in checked pages; submission, approval and publication remain unverified. No non-submission finding is made.
+- **NOEMA-005 / PR #497:** the C/Python differential harness now performs real OpenMP parallel accumulation with `schedule(static)` and `schedule(static, 1)`, then checks forward/reverse/balanced merges against Python Fraction. 74 vectors × 4 requested team sizes × 2 schedules = 592 cases per hosted architecture; x86-64 and ARM64 jobs passed at head 18b006f. Subsequent metadata/status commits require exact-head CI before merge.
+- **INFRA-001:** Main remains unprotected; PR #429 remains diverged (14 ahead / 481 behind) and mergeable=false. No restore or protection change was performed.
+- **Portfolio:** five active streams; all new records remain Preliminary; no Published promotion.
+
+Full audit: [Run109](docs/run-audits/2026-11-30-run-109.md).
+
+---
+
 ### Run108 — Decree 424 privacy boundary and AquaSignal access-gate hardening
 
 - **AquaSignal / existing NOEMA-2026-008:** re-opened the primary Matsne text for Government Decree No.424 and cross-checked NEA's 2026-09-01 notice. NEA's 2021/2025/2026 announcements separately report 7 Alazani automatic stations, 72 groundwater water-points and Tianeti field training; these unlike units do not establish a 7-to-72 growth trend or public telemetry access. The decree covers fresh-drinking-water boreholes deeper than 20 m and sets separate 15-working-day driller submission and 10-working-day Agency database-notice clocks. The Agency notice states an additional homestead-household-well exclusion; Article 2 does not separately name that category. This remains a legal-clarification issue, not a conclusion about every domestic well.

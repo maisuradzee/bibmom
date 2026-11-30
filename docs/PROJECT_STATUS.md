@@ -1,3 +1,34 @@
+## Run109 — 2026-11-30
+
+**Inspected Main at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. This run adds independent branch work only; no direct Main write or merge is claimed.
+
+### AquaSignal — statutory authority and data-access crosswalk
+
+- Water Resources Management Law Article 32(3): NEA conducts state water monitoring and supplies quantitative/qualitative observation data to interested parties on request; it also disseminates hydrological forecasts/warnings and water-body pollution information.
+- The same law Article 31(3): NFA carries out state control of drinking-water quality and provides consumers with quality-status information. The cited clause does not establish open raw-sample microdata.
+- Government Decree No.447 Article 3(2)(c): monitoring-data access remains subject to environmental-information access, data-protection and confidentiality laws.
+- Added `water-data-authority-crosswalk-2026-11-30.json`, closed schema, `aquasignal_authority_scope.py` and tests. NEA and NFA request purposes are separate; a statutory role match never authorizes data release.
+- 2027 plan deadline: 2026-12-01. At the 2026-11-30 snapshot it had not elapsed; no public receipt/approved plan was located in checked pages. Submission/approval/publication remain unverified; no non-submission finding is made.
+- No agency request, raw sample, owner record or private-well coordinate was accessed or published.
+
+### NOEMA-005 — real OpenMP differential follow-up
+
+- Replaced the serial shard simulator with actual OpenMP parallel accumulation under `schedule(static)` and `schedule(static, 1)`.
+- 74 vectors × requested teams 1/2/4/8 × 2 schedules = 592 cases per architecture. Each thread updates a private 2,560-bit exact accumulator; post-region serial/forward/reverse/balanced merges are compared with Python Fraction exact units and binary64 bits.
+- x86-64 and ARM64 native jobs passed on exact head `18b006f698c6e2b7c1ca0a3aac0822e2bfca20cb`; the quality and WRP workflows passed at that head. A later metadata-only commit and log enhancement require exact-head CI before merge.
+- This is correctness evidence, not a new timing result, bare-metal replication or representative scientific workload.
+
+### INFRA-001 — governance read-back
+
+- Main SHA remains `bd0d6d056bff4689b324bad852d610b00124f183`; `protected=false`, required status checks enforcement is off and repository rulesets are empty.
+- PR #429 remains open, 14 commits ahead / 481 behind, mergeable=false, 8 files changed and no reviews observed. No rebase, merge, production restore or branch-protection mutation was attempted.
+
+### Portfolio and publication
+
+- Five active streams remain: AquaSignal, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
+- New work remains Preliminary. No study is marked Published.
+- PR #497 and PR #499 remain separate; both touch shared research metadata/CI, so integration is deferred until conflict-safe reconciliation and exact-head checks are complete.
+
 ## Run108 — 2026-11-30
 
 **Inspected Main at run start:** bd0d6d056bff4689b324bad852d610b00124f183. This is a branch/PR update only; no direct-Main write or merge is claimed.

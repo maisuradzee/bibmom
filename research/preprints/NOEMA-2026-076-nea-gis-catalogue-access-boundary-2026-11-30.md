@@ -101,3 +101,35 @@ A separate source snapshot now records three NEA statements without merging thei
 **INFERENCE:** these official statements support the existence of an operating groundwater-monitoring programme, but they do not establish that NEA122 is the same station set, that the 2021 seven stations are included in the 2025 72 water-points, or that a public telemetry/API feed is available. The figures are not a 7-to-72 growth trend. The GIS catalogue's missing portal-placement URL remains an access-metadata gap, not evidence that the monitoring network is absent.
 
 Frozen context snapshot: data/noema-006/nea-groundwater-network-context-2026-11-30.json. The schema and tests preserve source-reported units, dates and matrix boundaries.
+
+
+## Run109 — statutory separation of environmental monitoring and drinking-water control
+
+**FACT — Water Resources Management Law, Article 32(3):** the National Environmental Agency (NEA) conducts state water monitoring and supplies quantitative and qualitative observation data to interested parties on request. It also regularly disseminates hydrological forecasts/warnings and information about water-body pollution.
+
+**FACT — the same Law, Article 31(3):** the National Food Agency (NFA) carries out state control of drinking-water quality and provides consumers with information about drinking-water quality status. The cited clause does not itself establish an open raw-sample API or automatic third-party access to microdata.
+
+**FACT — Government Decree No.447, Article 3(2)(a)-(c):** NEA prepares the annual state water-monitoring plan for ministerial approval by 1 December, stores monitoring data in standardised formats and provides access subject to environmental-information access, data-protection and confidentiality laws.
+
+**INFERENCE:** AquaSignal must maintain two separate authority routes: NEA for environmental state-monitoring observations and NFA for drinking-water quality state-control information. A statutory role match does not grant access, establish reuse permission, or make the two datasets interchangeable. A groundwater station-location layer is also not a sample-result time series.
+
+**REPRODUCED RESULT:** a closed-schema legal crosswalk and unit tests now verify the NEA/NFA role mapping, reject crossed authorities and unknown purposes, and enforce that no role match can set `data_release_authorized=true`. This is a software-contract test, not a test of an agency service or a legal determination.
+
+### 2027 monitoring-plan deadline checkpoint
+
+At the 2026-11-30 snapshot the 2027 plan submission deadline (2026-12-01) had not elapsed. The checked public pages did not expose a submission receipt, approved instrument or published plan. These absences are recorded as `unverified`; no non-submission or non-compliance conclusion is made. The next review should occur after the deadline and should separately check submission, ministerial approval, publication and implementation.
+
+### Safety and limitations
+
+- No agency data request was submitted and no water sample, station payload, personal record or private well-registry row was obtained.
+- The cited law supports the NEA/NFA role distinction, not unrestricted disclosure of raw records.
+- NFA's consumer-information role is not treated as proof that raw laboratory microdata are public.
+- The 2027 plan status is a pre-deadline snapshot, not a compliance finding.
+- The crosswalk is a research aid, not legal advice; obtain written agency/legal clarification for edge cases.
+
+### Sources
+
+1. [Water Resources Management Law of Georgia, Articles 31(3) and 32(3)](https://matsne.gov.ge/ka/document/view/5846594), consolidated text accessed 2026-11-30.
+2. [Government Decree No.447, Article 3(2)(a)-(c)](https://www.matsne.gov.ge/ka/document/view/7000572), accessed 2026-11-30.
+3. [MEPA GIS catalogue, page 7](https://portal.mepa.gov.ge/Ge/User/data?Links-page=7), accessed 2026-11-30.
+4. [NEA groundwater monitoring report announcement](https://nea.gov.ge/ajs/News/3461), 2026-11-26.

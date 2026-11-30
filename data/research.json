@@ -5677,10 +5677,10 @@
       "title": "MEPA GIS კატალოგში NEA122 მიწისქვეშა წყლების დაკვირვების წერტილები — საჯარო კლასიფიკაცია და რეალური წვდომის საზღვარი",
       "date": "2026-11-30",
       "category": "წყლის მონაცემთა წარმოშობა და წვდომის სანდოობა",
-      "summary": "ოფიციალური MEPA GIS კატალოგის მე-7 გვერდზე NEA122 მიწისქვეშა წყლების დაკვირვების წერტილების ფენა მონიშნულია როგორც საჯარო/უფასო, თუმცა ჩანაწერი მიუთითებს SQL SDE/პერსონალურ კომპიუტერზე შენახვას და პორტალზე განთავსების URL არ აქვს. ეს ადასტურებს კატალოგის მეტამონაცემს და არა ჩამოტვირთვად payload-ს, მონაცემთა ლექსიკონს, CRS-ს ან ხელახალი გამოყენების უფლებას; AquaSignal ბლოკავს ingest-ს შესაბამისი მტკიცებულებების მიღებამდე. NEA's own 2021 and 2025 reports also confirm groundwater monitoring activity (7 automatic stations in the Alazani basin in 2021; 72 groundwater water-points reported in 2025) and 2026 field training at Tianeti. These are differently scoped source-reported units, not a 7-to-72 growth series; no public payload or telemetry feed is established.",
+      "summary": "ოფიციალური MEPA GIS კატალოგის მე-7 გვერდზე NEA122 მიწისქვეშა წყლების დაკვირვების წერტილების ფენა მონიშნულია როგორც საჯარო/უფასო, თუმცა ჩანაწერი მიუთითებს SQL SDE/პერსონალურ კომპიუტერზე შენახვას და პორტალზე განთავსების URL არ აქვს. ეს ადასტურებს კატალოგის მეტამონაცემს და არა ჩამოტვირთვად payload-ს, მონაცემთა ლექსიკონს, CRS-ს ან ხელახალი გამოყენების უფლებას; AquaSignal ბლოკავს ingest-ს შესაბამისი მტკიცებულებების მიღებამდე. NEA's own 2021 and 2025 reports also confirm groundwater monitoring activity (7 automatic stations in the Alazani basin in 2021; 72 groundwater water-points reported in 2025) and 2026 field training at Tianeti. These are differently scoped source-reported units, not a 7-to-72 growth series; no public payload or telemetry feed is established. Run109 added a primary-law crosswalk: Water Resources Management Law Article 32(3) assigns state water-resource monitoring observations and request-based quantitative/qualitative data supply to NEA; Article 31(3) assigns drinking-water quality state control and consumer information to NFA. Decree No.447 Article 3(2)(c) subjects monitoring-data access to environmental-information, data-protection and confidentiality laws. A software contract keeps the two authority routes separate and never treats a role match as a release permission.",
       "file": "research/preprints/NOEMA-2026-076-nea-gis-catalogue-access-boundary-2026-11-30.md",
       "status": "preliminary",
-      "version": "1.1",
+      "version": "1.2",
       "sources": [
         {
           "title": "MEPA GIS spatial-data catalogue, page 7 (records 91–96 of 96)",
@@ -5751,6 +5751,28 @@
           "type": "official_primary_source",
           "publication_date": "2026-06-09",
           "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Water Resources Management Law of Georgia — Articles 31(3) and 32(3)",
+          "authors": [
+            "Parliament of Georgia"
+          ],
+          "citation": "Consolidated law, Article 31(3) assigns drinking-water quality state control and consumer information to NFA; Article 32(3) assigns state water monitoring and request-based quantitative/qualitative observation data to NEA. Accessed 2026-11-30.",
+          "url": "https://matsne.gov.ge/ka/document/view/5846594",
+          "type": "official_primary_legal_source",
+          "publication_date": "2026-09-16",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Government Decree No.447 — water-resources monitoring planning and implementation",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Article 3(2)(a)-(c): annual plan deadline, standardised storage, and data access subject to environmental-information, data-protection and confidentiality law. Accessed 2026-11-30.",
+          "url": "https://www.matsne.gov.ge/ka/document/view/7000572",
+          "type": "official_primary_legal_source",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -5761,7 +5783,9 @@
         "reproduction": "Closed JSON Schema validation and deterministic unit tests exercise the metadata-only and fail-closed ingestion states using the frozen public snapshot and synthetic fixtures.",
         "payload_retrieval": false,
         "field_testing": false,
-        "network_context": "Cross-check official NEA statements from 2021, 2025 and 2026. Keep 7 Alazani automatic stations, 72 groundwater water-points, 238 surface-water locations and 12 Black Sea locations as separate source-reported units; do not infer growth, unique-site continuity or public telemetry access."
+        "network_context": "Cross-check official NEA statements from 2021, 2025 and 2026. Keep 7 Alazani automatic stations, 72 groundwater water-points, 238 surface-water locations and 12 Black Sea locations as separate source-reported units; do not infer growth, unique-site continuity or public telemetry access.",
+        "statutory_authority_crosswalk": "Manual review of the consolidated Water Resources Management Law Articles 31(3) and 32(3), and Government Decree No.447 Article 3(2)(a)-(c), on 2026-11-30. A closed-schema snapshot and unit tests map state water-resource monitoring to NEA and drinking-water quality state control to NFA; mismatch and unknown-purpose states fail closed. This validates a routing contract only, not access or legal entitlement.",
+        "plan_deadline_checkpoint": "As of 2026-11-30, the 2027 plan submission deadline of 2026-12-01 had not elapsed. No public submission receipt, approval instrument or plan was located in the checked pages; all remain unverified, with no inference of non-submission."
       },
       "limitations": [
         "Only public catalogue metadata was reviewed; no GIS payload, public service endpoint or API response was retrieved.",
@@ -5770,7 +5794,9 @@
         "Public/free labels are transcribed as catalogue metadata and are not interpreted as a legal open-data licence.",
         "No water-quality, potability, nitrate, sample-frequency or legal-compliance conclusion is made.",
         "No independent external review has been completed; the record remains Preliminary.",
-        "Official NEA announcements confirm monitoring activity but do not provide a station-ID crosswalk, time-series continuity, public payload, telemetry feed or reuse licence."
+        "Official NEA announcements confirm monitoring activity but do not provide a station-ID crosswalk, time-series continuity, public payload, telemetry feed or reuse licence.",
+        "The legal crosswalk maps the statutory roles in Articles 31(3) and 32(3); it does not establish that raw NFA laboratory microdata are publicly downloadable or that every NEA record must be released without restrictions.",
+        "The 2027 plan status is a pre-deadline snapshot on 2026-11-30. No public submission receipt or approval instrument was located in the checked pages, but the deadline had not elapsed and no non-submission inference is made."
       ]
     }
   ]
