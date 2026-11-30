@@ -1,3 +1,13 @@
+## Run135 — 2026-11-30
+
+NOEMA-009 rechecked the official UNICEF Data healthcare-facility WASH topic page and pinned service-specific country, SDG-region and represented-population coverage. The earlier unsupported environmental-cleaning `54/40%` coverage notation was withdrawn: the page reports 54 countries and two regions but no represented-population percentage for that service. The new record remains Preliminary; the country XLSX is still unretrieved. See [PR #589](https://github.com/maisuradzee/bibmom/pull/589) and `docs/run-audits/2026-11-30-run-135.md`.
+
+NOEMA-005 corrective PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; the Run134 bit-decode draft now uses unique ID `NOEMA-2026-134`. Its exact-head Quality CI passed (run [46491196521](https://github.com/maisuradzee/bibmom/actions/runs/46491196521)). This run adds no new CPU-thread or performance result.
+
+Portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published. No post-merge Pages deployment for Main `7cb7ef3` was verified. AquaSignal's annual plan submission deadline is 2026-12-01; submission and approval remain unverified.
+
+---
+
 ## Run134 — 2026-11-30
 
 Run134 adds a separate bit-field exact-summation cross-check to NOEMA-005 (Research ID NOEMA-2026-134, draft only). On managed CPython 3.13.5/Linux x86-64, 16,376 selected singleton cases across all 2,047 finite exponent fields, 500 seeded Fraction-reference arrays (4,375 values), 2,000 simulated integer partition/merge trials, 24 cancellation permutations and four ties-to-even fixtures produced zero mismatches. The partition trials did not start CPU threads; no C/OpenMP, MPFR, performance or bare-metal claim is made.
