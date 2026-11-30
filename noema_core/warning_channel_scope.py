@@ -18,7 +18,8 @@ _SERVICE = {
 _APP = {"name", "functions", "gps_location_sharing", "download_metrics"}
 _GPS = {"conditional_on_gps_activation", "initiator_may_share_coordinates_during_conversation"}
 _DOWNLOADS = {"report_year", "downloads_during_report_year", "cumulative_downloads_lower_bound", "cumulative_relation", "interpretation"}
-_SOURCE = {"source_id", "title", "publisher", "publication_date", "accessed_at", "url", "source_type", "pages", "facts_supported"}
+_SOURCE_REQUIRED = {"source_id", "title", "publisher", "publication_date", "accessed_at", "url", "source_type", "facts_supported"}
+_SOURCE_ALLOWED = _SOURCE_REQUIRED | {"pages"}
 
 
 def _closed(value: Any, fields: set[str], label: str) -> dict[str, Any]:
@@ -74,7 +75,15 @@ def validate_112_emergency_contact_record(record: dict[str, Any]) -> None:
         raise WarningChannelScopeError("exactly two official source records are required")
     ids = set()
     for index, item in enumerate(sources):
-        source = _closed(item, _SOURCE, f"sources[{index}]")
+        if not isinstance(item, dict):
+            raise WarningChannelScopeError(f"sources[{index}] must be an object")
+        unknown = set(item) - _SOURCE_ALLOWED
+        missing = _SOURCE_REQUIRED - set(item)
+        if unknown or missing:
+            raise WarningChannelScopeError(
+                f"sources[{index}] fields violate the closed contract; unknown={sorted(unknown)}, missing={sorted(missing)}"
+            )
+        source = item
         if source["source_id"] in ids:
             raise WarningChannelScopeError("source IDs must be unique")
         ids.add(source["source_id"])
