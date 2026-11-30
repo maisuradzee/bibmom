@@ -11,6 +11,7 @@
 **Validation on PR #570 exact head `f14ce5a0ad85497c016b371dc713d9b07c763341`:** Quality CI passed 1,936 unit tests with one optional skip; native x86-64/ARM64 replication and WRP reproduction passed; site build and publication-boundary checks passed. Pages deployment for merge SHA `e6e7ad...` has not been verified, so the portal is not declared updated for that SHA.
 
 - [PR #570 — NOEMA-009 WASH feasibility protocol](https://github.com/maisuradzee/bibmom/pull/570)
+- [PR #571 — citation correction and final status sync](https://github.com/maisuradzee/bibmom/pull/571)
 - [Run127 full audit](docs/run-audits/2026-11-30-run-127.md)
 - [NOEMA-2026-089 protocol](research/preprints/NOEMA-2026-089-georgia-hcf-wash-feasibility-pilot.md)
 
