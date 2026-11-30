@@ -581,6 +581,10 @@ jobs:
           test -f data/infra001/run119-live-governance-readback-2026-11-30.schema.json
           test -f scripts/reproduce_infra001_run119_readback.py
           test -f tests/test_infra001_run119_readback.py
+          test -f data/infra001/run122-post-merge-governance-readback-2026-11-30.json
+          test -f data/infra001/run122-post-merge-governance-readback-2026-11-30.schema.json
+          test -f scripts/reproduce_infra001_run122_pr429_readback.py
+          test -f tests/test_infra001_run122_pr429_readback.py
           test -f docs/run-audits/2026-11-30-run-119.md
           test -f tests/test_run119_status_sync.py
       - name: Validate draft completeness
@@ -753,6 +757,8 @@ jobs:
         run: python scripts/reproduce_aquasignal_wisgeorgia_quality_catalogue.py --check && python -m unittest discover -s tests -p 'test_aquasignal_wisgeorgia_quality_catalogue.py' -v
       - name: Validate INFRA-001 Run119 live governance read-back
         run: python scripts/reproduce_infra001_run119_readback.py --check && python -m unittest discover -s tests -p 'test_infra001_run119_readback.py' -v
+      - name: Reproduce INFRA-001 Run122 post-merge governance read-back
+        run: python scripts/reproduce_infra001_run122_pr429_readback.py && python -m unittest discover -s tests -p 'test_infra001_run122_pr429_readback.py' -v
       - name: Validate Run119 portfolio and catalogue synchronization
         run: python -m unittest discover -s tests -p 'test_run119_status_sync.py' -v
       - name: Run Python unit tests
