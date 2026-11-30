@@ -45,7 +45,7 @@ class AquaSignalGisCatalogueAccessTests(unittest.TestCase):
         self.assertEqual(control["sharing_type"], "public")
         self.assertEqual(control["price"], "free")
 
-    def test_neA122_preserves_source_spelling_and_storage_boundary(self):
+    def test_nea122_preserves_source_spelling_and_storage_boundary(self):
         record = next(r for r in self.snapshot["records"] if r["id"] == "NEA122")
         self.assertEqual(record["layer_name"], "Groundwtaer_Monitoring_Stations_NEA")
         self.assertEqual(record["server_location"], "GISSQLFC01")
@@ -64,8 +64,8 @@ class AquaSignalGisCatalogueAccessTests(unittest.TestCase):
         self.assertEqual(classify_catalogue_access(candidate), "payload_received_but_schema_or_reuse_unverified")
         self.assertFalse(ingestion_eligible(candidate))
 
-    def test_only_complete_authorised_evidence_allows_ingestion(self):
-        candidate = {
+    def _complete_candidate(self):
+        return {
             "sharing_type": "public",
             "price": "free",
             "payload_retrieved": True,
@@ -73,8 +73,50 @@ class AquaSignalGisCatalogueAccessTests(unittest.TestCase):
             "reuse_terms_verified": True,
             "authorized_access_reference": "https://example.org/authorised-transfer"
         }
-        self.assertEqual(classify_catalogue_access(candidate), "ingestion_eligible")
-        self.assertTrue(ingestion_eligible(candidate))
+
+    def test_url_and_metadata_flags_alone_do_not_authorise_ingestion(self):
+        candidate = self._complete_candidate()
+        self.assertEqual(classify_catalogue_access(candidate), "authorization_review_required")
+        self.assertFalse(ingestion_eligible(candidate))
+
+    def test_trusted_verifier_must_explicitly_accept(self):
+        candidate = self._complete_candidate()
+        self.assertEqual(
+            classify_catalogue_access(candidate, authorization_verifier=lambda _: True),
+            "ingestion_eligible",
+        )
+        self.assertTrue(ingestion_eligible(candidate, authorization_verifier=lambda _: True))
+        self.assertEqual(
+            classify_catalogue_access(candidate, authorization_verifier=lambda _: False),
+            "authorization_not_verified",
+        )
+        self.assertFalse(ingestion_eligible(candidate, authorization_verifier=lambda _: False))
+
+    def test_verifier_exception_fails_closed(self):
+        candidate = self._complete_candidate()
+
+        def unavailable(_):
+            raise RuntimeError("synthetic verifier unavailable")
+
+        self.assertEqual(
+            classify_catalogue_access(candidate, authorization_verifier=unavailable),
+            "authorization_not_verified",
+        )
+        self.assertFalse(ingestion_eligible(candidate, authorization_verifier=unavailable))
+
+    def test_authorization_reference_rejects_non_https_userinfo_and_controls(self):
+        for reference in (
+            "http://example.org/data",
+            "https://user:password@example.org/data",
+            "https://example.org/\nheader",
+            "https:///missing-host",
+            "not-a-url",
+        ):
+            candidate = self._complete_candidate()
+            candidate["authorized_access_reference"] = reference
+            self.assertEqual(classify_catalogue_access(candidate, authorization_verifier=lambda _: True),
+                             "payload_received_but_schema_or_reuse_unverified")
+            self.assertFalse(ingestion_eligible(candidate, authorization_verifier=lambda _: True))
 
     def test_no_personal_contact_fields_are_published(self):
         encoded = json.dumps(self.snapshot, ensure_ascii=False)
