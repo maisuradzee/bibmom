@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "NOEMA-009-JMP-HCF-COVERAGE-2026-11-30",
+  "study_id": "NOEMA-2026-079",
+  "snapshot_date": "2026-11-30",
+  "source": {
+    "publisher": "WHO/UNICEF Joint Monitoring Programme via UNICEF Data",
+    "topic_page_url": "https://data.unicef.org/topic/water-and-sanitation/wash-in-health-care-facilities/",
+    "report_page_url": "https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/",
+    "dataset_catalogue_url": "https://data.unicef.org/resources/dataset/drinking-water-sanitation-hygiene-database/",
+    "country_dataset_title": "Drinking water, sanitation and hygiene in health care facilities by country, 2000-2025",
+    "country_dataset_date": "2026-08-18",
+    "download_url": "https://data.unicef.org/wp-content/uploads/2017/07/JMP-WASH-in-health-care-facilities-2026-data-by-country.xlsx",
+    "file_format": "xlsx",
+    "dataset_license": "CC BY 3.0 IGO",
+    "page_content_license": "CC BY-NC 3.0 IGO",
+    "accessed_at": "2026-11-30",
+    "coverage_rule": "JMP reports that regional or global estimates are produced when available country data represent at least 30% of the relevant regional or global population."
+  },
+  "coverage": {
+    "countries_with_estimates": {
+      "water": 84,
+      "sanitation": 70,
+      "hygiene": 67,
+      "environmental_cleaning": 54,
+      "waste_management": 79
+    },
+    "sdg_regions_with_estimates": {
+      "water": 3,
+      "sanitation": 3,
+      "hygiene": 3,
+      "environmental_cleaning": 2,
+      "waste_management": 4
+    },
+    "global_population_covered_pct": {
+      "water": 52,
+      "sanitation": 48,
+      "hygiene": 46,
+      "environmental_cleaning": null,
+      "waste_management": 52
+    }
+  },
+  "interpretation": {
+    "FACT": "The official UNICEF Data topic page reports service-specific country counts, SDG-region counts and global-population coverage for water, sanitation, hygiene and waste management. For environmental cleaning it reports 54 countries and two SDG regions but does not state a global-population coverage percentage on that page. The JMP page says regional/global estimates require data representing at least 30% of the relevant population.",
+    "REPRODUCED_RESULT": "Not claimed. This record transcribes published page metadata; the underlying country XLSX bytes were not retrieved, hashed or recalculated.",
+    "INFERENCE": "Coverage is not uniform across service ladders. Environmental-cleaning population coverage is unknown from this page and must not be inferred from the 40% basic-sanitation estimate or treated as zero.",
+    "HYPOTHESIS": "Differences in country and regional coverage may produce different representativeness and uncertainty across service-specific global estimates; this needs source-country and model-vintage inspection.",
+    "UNTESTED_IDEA": "Keep service-specific country sets, SDG-region coverage, represented-population share and workbook source hashes as separate required metadata before any cross-service comparison or composite indicator."
+  },
+  "limitations": [
+    "The global_population_covered_pct field describes the population represented by source data, not the percentage of facilities with a basic service.",
+    "The official topic page does not state the global-population coverage percentage for environmental cleaning; null means not reported on that page, not zero.",
+    "Country counts and regional coverage differ by service and do not share one common denominator.",
+    "The JMP's 30% data-coverage threshold is an estimate-production rule, not proof of full representativeness or low uncertainty.",
+    "The country XLSX payload remains unretrieved; no byte hash, sheet inventory, row count, Georgia row or underlying observation years are verified.",
+    "The report's 2025 reference year does not prove that all underlying country observations were collected in 2025.",
+    "No service coverage values are combined into a composite score."
+  ],
+  "privacy_boundary": "Public aggregate source metadata only. No facility names, exact coordinates, patient data, respondent records or restricted administrative data are included.",
+  "research_status": "preliminary"
+}

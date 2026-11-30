@@ -17,7 +17,21 @@ What do the latest WHO/UNICEF JMP estimates indicate about basic WASH service ga
 
 ## Discovery
 
-The 2026 JMP report provides a Georgia row for all five health-care-facility service ladders in Annex 3. The 2025 global estimates are 85% basic water, 40% basic sanitation, 72% basic hygiene, 59% basic environmental cleaning and 71% basic waste management. Country coverage differs by service: 84 countries/52% of the global population for water, 70 countries for sanitation, 67 for hygiene, 54/40% for cleaning, and 79/52% for waste management.
+### Global source-coverage metadata (2025)
+
+| Service | Countries with estimates | SDG regions with estimates | Global population represented |
+|---|---:|---:|---:|
+| Water | 84 | 3 | 52% |
+| Sanitation | 70 | 3 | 48% |
+| Hygiene | 67 | 3 | 46% |
+| Environmental cleaning | 54 | 2 | Not stated on the cited topic page |
+| Health-care waste management | 79 | 4 | 52% |
+
+JMP states that regional/global estimates are produced when available country data represent at least 30% of the relevant regional/global population. This threshold is an estimate-production rule, not a guarantee of full representativeness or low uncertainty. The environmental-cleaning population-coverage field is intentionally unknown, not zero.
+
+**Source correction (2026-11-30):** the earlier draft notation “54/40%” for environmental-cleaning coverage is withdrawn. The cited UNICEF topic page reports 54 countries and two SDG regions but no global-population coverage percentage for environmental cleaning. The 40% figure is the separate global basic-sanitation service estimate (share of facilities), not environmental-cleaning source-data population coverage.
+
+The 2026 JMP report provides a Georgia row for all five health-care-facility service ladders in Annex 3. The 2025 global estimates are 85% basic water, 40% basic sanitation, 72% basic hygiene, 59% basic environmental cleaning and 71% basic health-care waste management. Source-data coverage differs by service: water 84 countries, three SDG regions and 52% of the global population; sanitation 70, three and 48%; hygiene 67, three and 46%; environmental cleaning 54 and two, with no global-population coverage percentage stated on the cited topic page; waste management 79, four and 52%. These population percentages describe the population represented by source data, not the share of facilities receiving a service. Service-specific denominators must remain separate.
 
 ### Georgia — 2025 reference-year estimates
 
@@ -101,3 +115,4 @@ The schema was tested only with an in-memory synthetic example and negative priv
 2. WHO/UNICEF JMP (2025), *Methodology for global monitoring of WASH in health care facilities*, Annex 1 pp.31–35. [Methodology](https://washdata.org/report/jmp-2025-methodology-wash-hcf).
 3. Watson J, D’Mello-Guyett L, Flynn E, et al. (2019). *Interventions to improve water supply and quality, sanitation and handwashing facilities in healthcare facilities, and their effect on healthcare-associated infections in low-income and middle-income countries: a systematic review and supplementary scoping review.* BMJ Global Health 4(4):e001632. [DOI](https://doi.org/10.1136/bmjgh-2019-001632).
 4. [JMP downloads index](https://washdata.org/data/downloads) and [Georgia Healthcare Country file endpoint](https://washdata.org/data/country/GEO/healthcare/download). The workbook was not retrieved.
+5. UNICEF Data, [WASH in health care facilities](https://data.unicef.org/topic/water-and-sanitation/wash-in-health-care-facilities/), accessed 2026-11-30; service-specific country, SDG-region and represented-population coverage; estimate-availability threshold. The page content carries a general CC BY-NC 3.0 IGO notice; the linked country dataset has its own CC BY 3.0 IGO notice.
