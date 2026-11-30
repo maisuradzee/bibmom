@@ -43,7 +43,7 @@ class Run131StatusSyncTests(unittest.TestCase):
     def test_existing_study_is_versioned_preliminary_not_published(self):
         records = self.catalogue["research"]
         self.assertEqual(len(records), 83)
-        self.assertEqual(sum(x["status"] == "preliminary" for x in records), 81)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in records), 83)
         self.assertEqual(sum(x["status"] == "published" for x in records), 0)
         record = next(x for x in records if x["id"] == "NOEMA-2026-042")
         self.assertEqual((record["version"], record["status"]), ("1.1", "preliminary"))
