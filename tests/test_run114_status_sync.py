@@ -49,6 +49,12 @@ class Run114StatusSyncTests(unittest.TestCase):
         self.assertFalse(current_87["pull_request"]["mergeable"])
         comparison = json.loads((ROOT / "data/noema-005/memory-working-set-sweep-cross-runner-comparison-2026-11-30.json").read_text(encoding="utf-8"))
         self.assertEqual(len(comparison["runs"]), 3)
+        catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
+        study = next(x for x in catalogue["research"] if x["id"] == "NOEMA-2026-005")
+        sweep = study["methodology"]["memory_backed_working_set_sweep"]
+        self.assertIn("Fixed:", sweep["case_order"])
+        self.assertTrue(sweep["input_array_reused_across_cases"])
+        self.assertIn("No explicit cache flush", sweep["cache_state_control"])
         self.assertEqual({x["l3_cache_bytes"] for x in comparison["runs"]}, {33554432, 503316480})
 
     def test_run114_audit_records_final_main_ci_and_pages(self):
