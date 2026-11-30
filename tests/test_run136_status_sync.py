@@ -29,7 +29,8 @@ class Run136StatusSyncTests(unittest.TestCase):
                      "physical x86-64/ARM64", "alternate compiler/OpenMP runtime"):
             self.assertIn(term, n5["next_step"])
         n9 = next(s for s in portfolio["streams"] if s["id"] == "NOEMA-2026-095")
-        self.assertIn("54/40%", n9["next_step"])
+        self.assertIn("54 countries", n9["next_step"])
+        self.assertIn("40% of the global population", n9["next_step"])
         self.assertIn("XLSX remains unretrieved", n9["next_step"])
 
     def test_catalogue_remains_preliminary(self):
