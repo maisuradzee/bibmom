@@ -2640,7 +2640,7 @@ PRs: [AquaSignal #499](https://github.com/maisuradzee/bibmom/pull/499) (quality 
 
 ## Run111 — 2026-11-30
 
-**Main at run start:** `9ba8de1f1714ef641c2d1bade91d9ce529fb130d`. **NOEMA-005 protocol revision 2 merged:** PR #506, merge commit `8ab1338b8599eea36db89869377199ac4dd1884c`. **Current EIA evidence update:** PR #507, head `e9785b39d8e1a7d5830d28efaca3f73b34b2127a` before this status-document update; PR checks were running and no merge was performed.
+**Main at run start:** `9ba8de1f1714ef641c2d1bade91d9ce529fb130d`. **NOEMA-005 protocol revision 2 merged:** PR #506, merge commit `8ab1338b8599eea36db89869377199ac4dd1884c`. **Current EIA evidence update:** PR #507 merged at `14cade5ca34eb0f0cedf294779c34b4f3aa73016` after exact-head CI; the final checked head was `26797b64d88f933e54649f031068d97b105a1799`.
 
 ### NOEMA-005 — source-aligned physical-host benchmark
 
