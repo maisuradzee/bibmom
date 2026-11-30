@@ -16,6 +16,19 @@ NOEMA-007 semantic correction: [PR #517](https://github.com/maisuradzee/bibmom/p
 
 PRs: [#511 corrective governance PR](https://github.com/maisuradzee/bibmom/pull/511) · [#512 NOEMA-005 current-Main integration](https://github.com/maisuradzee/bibmom/pull/512) · [#513 NOEMA-007 presence-context extension](https://github.com/maisuradzee/bibmom/pull/513) · [#514 NOEMA-005 second hosted run](https://github.com/maisuradzee/bibmom/pull/514). Full audit: [Run112](docs/run-audits/2026-11-30-run-112.md).
 
+### Run110 — accessible emergency-contact scope, NOEMA-005 physical-host preregistration and governance read-back
+
+- **Main at run start:** `59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3`. **Research-integrated Main after PR #502:** `e0ca76dec894113f426b6f99ef95f1e70dc9d605`. **Post-status-sync Main snapshot after PR #503:** `d70c7ee5d2f88b37ff6e16b195a70124ffd1570e`.
+- **NOEMA-007 / NOEMA-2026-077:** official 112 sources distinguish the free, nationwide, 24/7 SMS/video emergency-contact service for deaf and hard-of-hearing people (prior registration required) from authority-to-public warning distribution. The 112 Georgia app's 2024 report records 13,907 downloads in 2024 and >88,500 cumulative; downloads are not unique active users, warning receipts or protective actions. Added a fail-closed channel-scope contract and frozen reproduction.
+- **NOEMA-005 / NOEMA-2026-078:** added a preregistered but unexecuted bare-metal benchmark protocol. Five algorithms already in the native benchmark; four literature comparators are explicitly not implemented. It specifies 160 correctness and 240 performance configurations per host, two independently administered physical hosts per architecture (x86-64/ARM64), 5 warm-ups and 20 measured repetitions. Minimum 32,000 measured configuration-runs. No physical-host experiment is claimed.
+- **AquaSignal:** the 2027 water-monitoring-plan deadline is 2026-12-01 and had not elapsed at the 2026-11-30 snapshot. No new submission/approval/publication evidence was found in this run. The 2021–2025 NEA report archive remains metadata-only until the binary is retrieved, hashed, and reuse terms checked; no sample data are inferred.
+- **INFRA-001:** Main remains `protected=false`; repository rulesets count is 0. PR #429 remains open and diverged (14 ahead / 675 behind); current mergeable state is unknown. Keep it unmerged. Issue #362 records the owner action.
+- **Run110 PRs:** #501 and #502 were merged through the GitHub PR merge endpoint with exact expected head SHAs. This corrects the integration method for this run. PR #499's earlier closed/merged=false flag despite its head appearing as a second parent of Main is recorded as a prior provenance anomaly.
+- **Portfolio:** five active streams; 68 Preliminary / 0 Published. No new stream added and no study promoted to Published.
+- **CI:** Main Quality CI 1,626 passed / 1 optional skip; WRP reproduction passed; Pages build and deploy both passed for post-status-sync Main snapshot d70c7ee.
+
+PRs: [#501 NOEMA-007](https://github.com/maisuradzee/bibmom/pull/501) · [#502 NOEMA-005](https://github.com/maisuradzee/bibmom/pull/502) · [#503 Run110 status sync](https://github.com/maisuradzee/bibmom/pull/503). Full audit: [Run110](docs/run-audits/2026-11-30-run-110.md).
+
 ### Run109 — AquaSignal authority separation and NOEMA-005 real OpenMP differential
 
 - **AquaSignal / NOEMA-2026-076:** primary Georgian law distinguishes NEA state water-resource monitoring and request-based quantitative/qualitative observation data (Water Resources Management Law Art.32(3)) from NFA drinking-water quality state control and consumer information (Art.31(3)). Decree No.447 Art.3(2)(c) subjects monitoring-data access to environmental-information, data-protection and confidentiality law. Added a closed-schema crosswalk and fail-closed routing tests; a role match never authorizes data release.
