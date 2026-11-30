@@ -2,8 +2,14 @@
 
 **Status:** Draft  
 **Evidence class:** REPRODUCED RESULT (single container); no independent physical-host replication  
-**Captured:** 2026-11-30  
-**Research stream:** NOEMA-005 — numerical accuracy and parallel reduction
+- **თარიღი:** 2026-11-30
+- **სტატუსი:** draft
+- **მტკიცებულების სტატუსი:** REPRODUCED RESULT (single container); no independent physical-host replication
+- **სფერო:** NOEMA-005 — numerical accuracy and parallel reduction
+
+## საკვლევი კითხვა
+
+How much do per-worker CLOCK_THREAD_CPUTIME_ID reads and diagnostic stores change the wall-time and process-CPU measurements of the synthetic OpenMP Neumaier reduction, and are those changes stable enough to justify a correction or direct comparison with uninstrumented historical runs?
 
 ## Research question
 
@@ -82,3 +88,29 @@ To execute a new local capture, compile the preserved C source twice with the fl
 
 1. OpenMP Architecture Review Board. OpenMP API Specification, Version 6.1, §4.3.3, OMP_WAIT_POLICY (November 2026). https://www.openmp.org/spec-html/6.1/openmpsu20.html. Primary specification; accessed 2026-11-30.
 2. Linux man-pages project. pthread_getcpuclockid(3), Library Functions Manual. https://www.linuxman7.org/linux/man-pages/man3/pthread_getcpuclockid.3.html. Defines retrieval/use of per-thread CPU-time clocks; accessed 2026-11-30.
+
+
+## მეთოდი ან ექსპერიმენტის გეგმა
+
+The executed method is described in the Method section above. It used two binaries from one pinned C source, 2/4 OpenMP workers, requested ACTIVE/PASSIVE wait-policy hints, 12 randomized paired runs per cell, a 96 MiB synthetic cancellation input, and per-thread clock-pair calibration. No calibration value was subtracted.
+
+## შემდეგი ნაბიჯები
+
+- Repeat on independently administered physical x86-64 and ARM64 hosts with at least 20 randomized pairs per cell.
+- Capture runtime-specific wait-policy diagnostics where supported; do not treat the requested value as confirmed effective state.
+- Keep PR #558 unmerged until its current-Main branch is reviewed and selectively reconciled.
+- Do not use this single-container probe to correct or rank historical performance results.
+
+## შემოწმების სტატუსი
+
+- Local frozen-result reproduction: passed.
+- Closed JSON Schema validation: passed.
+- Five focused unit tests: passed.
+- Full repository Quality CI: first run failed because this draft lacked the repository's required Georgian metadata and section headings; corrected in this commit, pending rerun.
+- Physical-host replication: not performed.
+- Independent numerical-method review: not performed.
+
+## წყაროები
+
+- OpenMP Architecture Review Board, OpenMP API Specification 6.1, §4.3.3, OMP_WAIT_POLICY: https://www.openmp.org/spec-html/6.1/openmpsu20.html
+- Linux man-pages, pthread_getcpuclockid(3): https://www.linuxman7.org/linux/man-pages/man3/pthread_getcpuclockid.3.html
