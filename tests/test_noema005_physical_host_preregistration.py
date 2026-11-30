@@ -91,7 +91,7 @@ class Noema005PhysicalHostPreregistrationTests(unittest.TestCase):
             validate_physical_host_protocol(candidate)
 
     def test_source_hash_drift_is_rejected(self):
-        changed = SOURCE.read_bytes() + b"\\n/* unreviewed change */\\n"
+        changed = SOURCE.read_bytes() + b"\n/* unreviewed change */\n"
         with self.assertRaisesRegex(BenchmarkProtocolError, "Git blob SHA"):
             verify_native_source_binding(changed, self.protocol)
 
