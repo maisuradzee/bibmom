@@ -2839,3 +2839,15 @@ PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh r
 - Catalogue remains 68 Preliminary / 0 Published. Main build, reproduction, Quality validate and Pages deploy succeeded for the exact SHA above.
 
 Full audit: `docs/run-audits/2026-11-30-run-115.md`.
+
+
+## Run118 — 2026-11-30
+
+- **NOEMA-005:** PR #548 merged; exact-head MEMORY-004 full counterbalanced sweep passed with 300 measured case-runs on one GitHub-hosted AWS x86-64 context. Frozen raw artifact and deterministic reproducer added. Correctness counts were consistent across all four sizes; eight-worker cases were oversubscribed on a four-CPU runner. No portable performance or DRAM-bandwidth conclusion.
+- **AquaSignal / NOEMA-006:** PR #550 merged; official WIS Georgia landing-page access boundary recorded. No underlying freshwater view/API retrieved. Submission, ministerial approval, public release, implementation and data access remain unverified; 2026-12-01 deadline is upcoming at this snapshot.
+- **NOEMA-007:** reviewed; no new warning receipt/action outcome dataset.
+- **NOEMA-009:** reviewed; no new JMP/GLAAS or Georgian wastewater input data.
+- **INFRA-001:** Main protection remains owner-blocked: branch metadata `protected=false`, rulesets empty, protection endpoint 403. PR #358 is 6 ahead / 1,288 behind; PR #429 is 14 ahead / 1,067 behind. Neither was merged or rebased.
+- Catalogue: 73 Preliminary / 0 Published. Pages deployment after Run118 has not been verified.
+
+Full audit: `docs/run-audits/2026-11-30-run-118.md`.
