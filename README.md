@@ -8,7 +8,7 @@ Added a closed source-country schema, derived-result schema, Decimal reproducer 
 
 **INFRA-001 live read-back (Main SHA 663c5ed2a5ebc02a40bdfe70f9a6073d6f286d22):** branch metadata reports `protected=false`; repository rulesets collection is empty; the classic protection endpoint returns HTTP 403 to this integration. PR comparisons against this exact Main are #429 14 ahead / 1,523 behind, #358 6 / 1,744, and #558 31 / 321. All three compare states are diverged and direct PR mergeability is null/unknown, not true; all remain held. No protection setting was changed.
 
-**Run130 PR #581 validation repair:** six legacy assertions were corrected to read immutable historical Run111/101/113/114/129 evidence separately from the current Run130 portfolio. Native x86-64/ARM64 replication and WRP reproduction passed on the corrected head; Quality CI revalidation is pending. No Pages deployment is claimed for Run131.
+**Run130 PR #581 validation repair:** six legacy assertions were corrected to read immutable historical Run111/101/113/114/129 evidence separately from the current Run130 portfolio. Exact head eb12038 passed Quality CI run 46466280056 (1,990 tests, one optional skip), native x86-64/ARM64 run 46466280026 and WRP reproduction run 46466227173. PR #581 merged at 663c5ed. Main Quality CI run 46466591513 passed 1,990 tests with one optional skip; Pages build/deploy run 46466591298 succeeded.
 
 - Research note: `research/preprints/NOEMA-2026-042-early-warning-effectiveness-evidence-2026-11-29.md` (version 1.1, Preliminary).
 - Frozen source: `data/noema-007/wmo-roadmaps-2026-source-snapshot.json`.
