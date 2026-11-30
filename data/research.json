@@ -7415,16 +7415,12 @@
         {
           "title": "Sample size determination for external pilot cluster randomised trials with binary feasibility outcomes: a tutorial",
           "authors": [
-            "K. N. L. Avery",
-            "P. R. Williamson",
-            "C. Gamble",
-            "E. O'Connell Francischetto",
-            "C. Metcalfe",
-            "P. Davidson",
-            "H. Williams",
-            "J. Blazeby"
+            "Karla Hemming",
+            "Monica Taljaard",
+            "E. Gkini",
+            "Jonathan Bishop"
           ],
-          "citation": "Pilot Feasibility Stud. 2023. DOI: 10.1186/s40814-023-01384-1.",
+          "citation": "Hemming K, Taljaard M, Gkini E, Bishop J. Pilot Feasibility Stud. 2023;9:163. DOI: 10.1186/s40814-023-01384-1.",
           "url": "https://doi.org/10.1186/s40814-023-01384-1",
           "type": "peer_reviewed_methods_article",
           "publication_date": "2023",
