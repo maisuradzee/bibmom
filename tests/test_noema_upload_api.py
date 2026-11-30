@@ -236,7 +236,9 @@ class NoemaUploadApiTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(headers.get("Access-Control-Allow-Origin"), "https://noema.example")
         response = json.loads(response_body)
-        self.assertEqual(response["reply"], "NOEMA პასუხი: გამარჯობა, NOEMA")
+        self.assertEqual(response["reply"], "გამარჯობა, ეს NOEMA-ს საცდელი პასუხია.")
+        self.assertEqual(self.chat_calls[0][0], "გამარჯობა, NOEMA")
+        self.assertEqual(self.chat_calls[0][1], [{"role": "user", "content": "წინა კითხვა"}])
         self.assertEqual(response["model"], "gpt-6.2-sol")
 
     def test_chat_endpoint_rejects_unauthorized_and_invalid_history(self) -> None:
