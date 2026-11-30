@@ -1,5 +1,18 @@
 ## Latest research run — 2026-11-30
 
+### Run108 — Decree 424 privacy boundary and AquaSignal access-gate hardening
+
+- **AquaSignal / existing NOEMA-2026-008:** re-opened the primary Matsne text for Government Decree No.424 and cross-checked NEA's 2026-09-01 notice. The decree covers fresh-drinking-water boreholes deeper than 20 m and sets separate 15-working-day driller submission and 10-working-day Agency database-notice clocks. The Agency notice states an additional homestead-household-well exclusion; Article 2 does not separately name that category. This remains a legal-clarification issue, not a conclusion about every domestic well.
+- **Privacy engineering:** extended the existing Decree 424 study with field-level classifications for owner/driller identifiers, contacts, exact UTM coordinates/cadastral/address fields, controlled technical data and sample/lab results. Aggregate candidates remain subject to independent disclosure review; no automatic release or numeric suppression threshold is asserted. No real registry values were accessed or committed.
+- **AquaSignal GIS access gate:** an HTTPS reference and caller-supplied metadata flags are no longer sufficient to enable ingestion. A trusted authorization-verifier callback is now required; absent/rejecting/raising verifiers fail closed. Credential-like URL query/fragment parameters are rejected as public metadata hygiene.
+- **NOEMA-005 / PR #497:** Run106 hosted x86-64/ARM64 accuracy results remain fixture-specific; exact superaccumulator and Neumaier matched all 200/200 aggregate runs per method across two hosted workflow runs. Hosted timing variability and four-CPU oversubscription remain explicit limitations.
+- **INFRA-001:** Main remains unprotected; PR #429 stays open and unmerged. No production restore or security certification occurred.
+- **Portfolio:** five active streams; research remains Preliminary until independent review.
+
+Full audit: [Run108](docs/run-audits/2026-11-30-run-108.md). Existing Decree 424 study: [NOEMA-2026-008](research/preprints/NOEMA-2026-008-decree424-well-registry-data-governance.md).
+
+---
+
 ### Run107 — 2026-11-30 (AquaSignal and NOEMA-005 follow-up)
 
 **Main inspected at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. This run adds a new AquaSignal catalogue-access evidence record and repairs missing frozen reports on the separate NOEMA-005 PR branch. It does not claim either branch has merged.
