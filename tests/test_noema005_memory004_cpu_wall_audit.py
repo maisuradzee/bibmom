@@ -31,7 +31,7 @@ class Memory004CpuWallAuditTests(unittest.TestCase):
         self.assertEqual(result["host"]["reported_cpu_count"], 4)
         self.assertFalse(result["host"]["effective_cpuset_recorded"])
         self.assertIn("not an effective cpuset", result["methodology"]["threshold_basis"])
-        self.assertIn("not proof", result["interpretation"])
+        self.assertIn("rather than proof", result["interpretation"])
 
     def test_serial_cpu_time_anomaly_is_preserved_without_causal_claim(self):
         result = json.loads(EXPECTED.read_text(encoding="utf-8"))
