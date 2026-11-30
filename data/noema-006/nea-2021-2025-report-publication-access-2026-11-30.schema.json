@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal official groundwater report archive access evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "study_id",
+    "observed_at",
+    "evidence_status",
+    "publication",
+    "archive",
+    "retrieval",
+    "claims_not_established",
+    "next_step",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "const": "NOEMA-2026-006-NEA-RAR-ACCESS-2026-11-30"
+    },
+    "study_id": {
+      "const": "NOEMA-2026-006"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_status": {
+      "const": "official_link_verified_payload_unretrieved"
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "publication_date",
+        "title_ka",
+        "official_page_url",
+        "page_claims"
+      ],
+      "properties": {
+        "publisher": {
+          "const": "National Environmental Agency of Georgia"
+        },
+        "publication_date": {
+          "const": "2026-11-26",
+          "format": "date"
+        },
+        "title_ka": {
+          "type": "string",
+          "minLength": 30
+        },
+        "official_page_url": {
+          "const": "https://nea.gov.ge/Ge/News/3461",
+          "format": "uri"
+        },
+        "page_claims": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 40
+          }
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "format",
+        "official_link_url",
+        "host",
+        "linked_from_official_page",
+        "payload_retrieved",
+        "payload_bytes",
+        "sha256",
+        "internal_file_inventory_verified",
+        "reuse_terms_verified"
+      ],
+      "properties": {
+        "filename": {
+          "const": "ჰიდროგეოლოგიური ანგარიში - 2026 - ელ-ვერსიები.rar"
+        },
+        "format": {
+          "const": "RAR"
+        },
+        "official_link_url": {
+          "const": "https://ftp.mepa.gov.ge/Public/NEA/%E1%83%B0%E1%83%98%E1%83%93%E1%83%A0%E1%83%9D%E1%83%92%E1%83%94%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98%20-%202026%20-%20%E1%83%94%E1%83%9A-%E1%83%95%E1%83%94%E1%83%A0%E1%83%A1%E1%83%98%E1%83%94%E1%83%91%E1%83%98.rar",
+          "format": "uri"
+        },
+        "host": {
+          "const": "ftp.mepa.gov.ge"
+        },
+        "linked_from_official_page": {
+          "const": true
+        },
+        "payload_retrieved": {
+          "const": false
+        },
+        "payload_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "internal_file_inventory_verified": {
+          "const": false
+        },
+        "reuse_terms_verified": {
+          "const": false
+        }
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempted",
+        "method",
+        "attempted_at",
+        "outcome",
+        "origin_http_status",
+        "note"
+      ],
+      "properties": {
+        "attempted": {
+          "const": true
+        },
+        "method": {
+          "const": "follow_official_page_archive_link"
+        },
+        "attempted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "outcome": {
+          "const": "reader_timeout"
+        },
+        "origin_http_status": {
+          "type": "null"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "claims_not_established": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 100
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "exact_well_coordinates_included",
+        "raw_sample_records_included",
+        "restricted_payload_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "exact_well_coordinates_included": {
+          "const": false
+        },
+        "raw_sample_records_included": {
+          "const": false
+        },
+        "restricted_payload_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}
