@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 adversarial mantissa and rounding-boundary protocol",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "snapshot_date",
+    "status",
+    "base_main_sha",
+    "question",
+    "corpus",
+    "execution",
+    "acceptance",
+    "evidence_boundary",
+    "limitations",
+    "next_step"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "protocol_id": {
+      "const": "NOEMA-005-MANTISSA-TIE-ADVERSARIAL-RUN130"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "status": {
+      "const": "protocol_pending_execution"
+    },
+    "base_main_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 80
+    },
+    "corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finite_exponent_field_min",
+        "finite_exponent_field_max",
+        "finite_exponent_field_count",
+        "mantissa_patterns_per_exponent",
+        "mantissa_patterns_hex",
+        "sign_bits",
+        "stratified_values",
+        "chunk_size",
+        "stratified_group_count",
+        "stratified_group_sizes",
+        "rounding_boundary_case_count",
+        "total_input_arrays",
+        "max_input_array_length"
+      ],
+      "properties": {
+        "finite_exponent_field_min": {
+          "const": 0
+        },
+        "finite_exponent_field_max": {
+          "const": 2046
+        },
+        "finite_exponent_field_count": {
+          "const": 2047
+        },
+        "mantissa_patterns_per_exponent": {
+          "const": 4
+        },
+        "mantissa_patterns_hex": {
+          "const": [
+            "0000000000000",
+            "0000000000001",
+            "8000000000000",
+            "fffffffffffff"
+          ]
+        },
+        "sign_bits": {
+          "const": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "stratified_values": {
+          "const": 8188
+        },
+        "chunk_size": {
+          "const": 256
+        },
+        "stratified_group_count": {
+          "const": 32
+        },
+        "stratified_group_sizes": {
+          "const": [
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            252
+          ]
+        },
+        "rounding_boundary_case_count": {
+          "const": 23
+        },
+        "total_input_arrays": {
+          "const": 55
+        },
+        "max_input_array_length": {
+          "const": 256
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested_workers",
+        "schedules",
+        "merge_orders",
+        "partition_executions_per_architecture",
+        "reference",
+        "native"
+      ],
+      "properties": {
+        "requested_workers": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "schedules": {
+          "const": [
+            "static",
+            "static_chunk_1"
+          ]
+        },
+        "merge_orders": {
+          "const": [
+            "forward",
+            "reverse",
+            "balanced"
+          ]
+        },
+        "partition_executions_per_architecture": {
+          "const": 440
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 40
+        },
+        "native": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exact_accumulator_state_mismatches",
+        "final_binary64_bit_mismatches",
+        "all_actual_team_sizes_recorded",
+        "performance_claim_allowed",
+        "physical_host_claim_allowed"
+      ],
+      "properties": {
+        "exact_accumulator_state_mismatches": {
+          "const": 0
+        },
+        "final_binary64_bit_mismatches": {
+          "const": 0
+        },
+        "all_actual_team_sizes_recorded": {
+          "const": true
+        },
+        "performance_claim_allowed": {
+          "const": false
+        },
+        "physical_host_claim_allowed": {
+          "const": false
+        }
+      }
+    },
+    "evidence_boundary": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 40
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 100
+    }
+  }
+}

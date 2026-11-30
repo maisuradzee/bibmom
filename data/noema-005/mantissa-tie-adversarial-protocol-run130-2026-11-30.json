@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "protocol_id": "NOEMA-005-MANTISSA-TIE-ADVERSARIAL-RUN130",
+  "snapshot_date": "2026-11-30",
+  "status": "protocol_pending_execution",
+  "base_main_sha": "5ca70e6b39417aec4deece29211ac49be7f317c5",
+  "question": "Does the native signed 2560-bit C/OpenMP accumulator produce the same exact state and correctly rounded binary64 bits as the Python Fraction reference for four mantissa patterns at every finite exponent field and a fixed set of adversarial rounding-boundary arrays?",
+  "corpus": {
+    "finite_exponent_field_min": 0,
+    "finite_exponent_field_max": 2046,
+    "finite_exponent_field_count": 2047,
+    "mantissa_patterns_per_exponent": 4,
+    "mantissa_patterns_hex": [
+      "0000000000000",
+      "0000000000001",
+      "8000000000000",
+      "fffffffffffff"
+    ],
+    "sign_bits": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "stratified_values": 8188,
+    "chunk_size": 256,
+    "stratified_group_count": 32,
+    "stratified_group_sizes": [
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      252
+    ],
+    "rounding_boundary_case_count": 23,
+    "total_input_arrays": 55,
+    "max_input_array_length": 256
+  },
+  "execution": {
+    "requested_workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "schedules": [
+      "static",
+      "static_chunk_1"
+    ],
+    "merge_orders": [
+      "forward",
+      "reverse",
+      "balanced"
+    ],
+    "partition_executions_per_architecture": 440,
+    "reference": "Python Fraction exact rational sum on the 2^-1074 lattice; final conversion through Python binary64",
+    "native": "Existing NOEMA C/OpenMP signed 40-limb accumulator and differential harness"
+  },
+  "acceptance": {
+    "exact_accumulator_state_mismatches": 0,
+    "final_binary64_bit_mismatches": 0,
+    "all_actual_team_sizes_recorded": true,
+    "performance_claim_allowed": false,
+    "physical_host_claim_allowed": false
+  },
+  "evidence_boundary": [
+    "This protocol defines a deterministic synthetic correctness corpus; it is not an observed result until the exact-head CI job passes.",
+    "Four selected fraction patterns per finite exponent field do not exhaust all 2^52 mantissas or all finite binary64 sequences.",
+    "Tie-adjacent arrays test a small, explicit set of round-to-nearest boundaries and do not constitute a formal proof of all rounding cases.",
+    "The existing harness compares serial exact state with forward, reverse and balanced OpenMP shard merges.",
+    "Correctness evidence is separate from runtime, RSS, cache and DRAM-bandwidth measurements."
+  ],
+  "limitations": [
+    "The protocol uses GCC/OpenMP as supplied by the CI runner; no alternate compiler/runtime is required in this first execution.",
+    "GitHub-hosted runners are not independently administered bare-metal systems.",
+    "No production scientific workload or field data is included.",
+    "Independent numerical-method review remains outstanding."
+  ],
+  "next_step": "Run the exact-head Quality CI corpus on the current hosted x86-64 runner; then port the same frozen corpus to the existing native x86-64/ARM64 workflow and an alternate compiler/runtime before making broader claims."
+}
