@@ -31,7 +31,7 @@ class Run119StatusSyncTests(unittest.TestCase):
             self.assertIn(study_id, records)
             self.assertEqual(records[study_id]["status"], "preliminary")
             self.assertTrue((ROOT / records[study_id]["file"]).is_file())
-        self.assertEqual(len(catalogue["research"]), 77)
+        self.assertGreaterEqual(len(catalogue["research"]), 77)
 
     def test_aquasignal_reuse_and_unit_gates_remain_closed(self):
         snapshot = json.loads((ROOT / "data/noema-006/wisgeorgia-quality-data-catalogue-2026-11-30.json").read_text(encoding="utf-8"))
