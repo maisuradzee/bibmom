@@ -1,5 +1,18 @@
 ## Latest research run — 2026-11-30
 
+### Run114 — NOEMA-005 working-set preregistration, cache-topology audit and status-test correction
+
+- **Main at run start:** `1d5df613e0c7bb510a2f2bb701cbd787d4058a79`.
+- **NOEMA-005 / NOEMA-2026-005:** preregistered a four-size resident-array sweep (24/96/384/768 MiB), 15 cases per size and five measured repetitions per case (300 measured runs total). No sweep result is claimed until the exact-head workflow artifact validates.
+- **Cache-topology correction:** the memory benchmark runner now enumerates Linux sysfs cache entries for every CPU and reads level, type, size, shared_cpu_list and id. Repeated views are deduplicated only when explicit sharing metadata agrees. A capacity ratio is emitted only for one level-3 Unified instance; multiple L3 instances are not summed. This is a nominal capacity comparison, not cache residency, cache-miss or DRAM-bandwidth evidence.
+- **NOEMA-007:** corrected the Run110 historical README regression test in PR #523. It now requires Run113/Run112 to lead README while preserving Run110 anywhere in the history. PR #523 merged at `49c2aeacd518e6bc1cfc632655bf07e9e7e5b6c1`; exact-head Quality CI and native accumulator checks passed.
+- **NOEMA-005 legacy PR #87:** still open/unmerged, 31 commits, 22 changed files, 0 submitted reviews, 25 commits ahead / 1,639 behind current Main, diverged and mergeable=false. It was not rebased or merged.
+- **INFRA-001:** PR #524 and the PR #87 read-back PR #525 are integrated. PR #429 remains open/unmerged, 14 commits, 8 files, mergeable=false; current Main comparison is 14 ahead / 843 behind. The last recorded branch-protection read-back (Main 49c2 snapshot) was protected=false with zero repository rulesets; this run did not mutate settings or access private restore assets.
+- **Portfolio:** five active streams; 68 Preliminary / 0 Published. No stream was added or promoted.
+- **Validation:** the four-size sweep protocol, strict result schema, report reproducer, cache-topology tests and separate workflow are added on a current-Main research branch. Exact-head Quality CI, native workflow and working-set sweep are pending for this branch. Main post-merge CI and Pages deployment have not been independently verified at the final Main SHA.
+
+Full audit: [Run114](docs/run-audits/2026-11-30-run-114.md).
+
 ### Run113 — direct portal-history evidence, warning-context contract and benchmark reconciliation
 
 - **Main at run start:** `b45aa64722b54b750c06917fd6ca35a4a46cb825`. **After NOEMA-005 PR #514:** `250cba887723f6718a339bd2fe9ff83ccf62e45d`. **After NOEMA-007 PR #517:** `60566077096a4639d152cad65b08ba818a984a81`. **After catalogue PR #518:** `a449b60d5822105d3aaa2d9f47764d45e474e195`. **After NOEMA-009 PR #519:** `5680a3c597352cffe772f45378bdbe39c5853f2e`.
