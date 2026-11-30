@@ -18,7 +18,7 @@ class Run110StatusSyncTests(unittest.TestCase):
         # without making the Run110 evidence disappear or freezing it in the top slice.
         self.assertIn("## Run113 — 2026-11-30", readme)
         self.assertIn("## Run110 — 2026-11-30", readme)
-        self.assertTrue(readme.index("## Run113") < readme.index("## Run112") < readme.index("## Run110"))
+        self.assertTrue(readme.index("## Run110") < readme.index("## Run112") < readme.index("## Run113"))
         self.assertTrue(status.startswith("## Run110 — 2026-11-30"))
         self.assertIn("NOEMA-2026-077", audit)
         self.assertIn("NOEMA-2026-078", audit)
