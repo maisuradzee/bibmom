@@ -1,3 +1,18 @@
+## Run134 — 2026-11-30
+
+Run134 adds a separate bit-field exact-summation cross-check to NOEMA-005 (Research ID NOEMA-2026-073, draft only). On managed CPython 3.13.5/Linux x86-64, 16,376 selected singleton cases across all 2,047 finite exponent fields, 500 seeded Fraction-reference arrays (4,375 values), 2,000 simulated integer partition/merge trials, 24 cancellation permutations and four ties-to-even fixtures produced zero mismatches. The partition trials did not start CPU threads; no C/OpenMP, MPFR, performance or bare-metal claim is made.
+
+INFRA-001 was re-read at Main `0b88c62730f2be7c8aca7119368fd82f36e1c916`: branch metadata still reports `protected=false`, repository rulesets remain empty, and Issue #362 is open. PR #429, #358 and #558 remain diverged; no rebase, restore or protection change occurred.
+
+QULUP's user-designated K1 HTML was statically audited and compared with current repository Main. K1 remains owner-supplied and was not committed; the documentation-only report is in [QULUP PR #7](https://github.com/maisuradzee/qulani-/pull/7). Current Main is not K1, and no production deployment is claimed.
+
+- NOEMA-005 draft/reproducer/tests: [PR #587](https://github.com/maisuradzee/bibmom/pull/587).
+- Full Run134 audit: `docs/run-audits/2026-11-30-run-134.md`.
+- Portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published.
+- Main Quality CI and Pages deployment were successful at the pre-Run134 Main SHA; this PR's exact-head checks and post-merge deployment remain pending.
+
+---
+
 ## Run132 — 2026-11-30
 
 Run132 merged PR #584 at Main SHA `c1f0fa349e197a4294860c6a0b56fc319586dad0` from exact head `241dd331616960fae1e78e08392478e20c8f81b1`. The portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published.
