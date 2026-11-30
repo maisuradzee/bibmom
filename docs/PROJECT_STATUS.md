@@ -1,3 +1,20 @@
+## Run127 — 2026-11-30
+
+**Main at run start:** `d43def418444ed130c150346d2462b87bb4e69ee`.  
+**Portfolio:** 5 active streams; Main had 78 Preliminary / 0 Published. PR #570 proposes NOEMA-2026-089 as a 79th Preliminary record; it is not merged.  
+**NOEMA-009:** Added a design-only repeated-measures WASH FIT second-edition feasibility protocol for Georgian healthcare facilities. Baseline/6/12-month assessments, domain-specific service outputs, organisational outcomes and clinical impacts are separated. No fixed facility count, power, randomisation, causal effect, HAI outcome or patient data. Facility sampling frame, authorisation, ethics determination and data-use terms are outstanding.  
+**NOEMA-005:** Submitted a non-approval methodological COMMENT on exact PR #558 head `a294c8189e83bd95177dbf9cd8db74a73ea051c1`. Worker CPU intervals include work-share/runtime and end-clock overhead; process/wall windows include instrumentation perturbation. Recommended instrumentation-off control/calibration. PR #558 remains diverged (31 ahead / 119 behind) and unmerged.  
+**INFRA-001:** Current-Main comparisons: PR #429 14 ahead / 1,321 behind; PR #358 6 ahead / 1,542 behind. Both diverged, mergeable=false; no rebase, merge or restore. Run126's branch-protection read-back is historical for SHA 51a15957..., not re-certified on current Main.  
+**Other streams:** AquaSignal's 2027 monitoring-plan deadline is 2026-12-01 and has not yet passed at this snapshot; Decree 447 Annex payload remains unavailable. NOEMA-007's permissioned warning-receipt/action denominators remain blocked. NOEMA-009 JMP/GLAAS raw inputs and compatible Georgian wastewater series remain blocked.  
+**PR #570:** exact head `a744c36fd15fd6a886e2af45127e31b260cadb68`, base `d43def418444ed130c150346d2462b87bb4e69ee`, 11 ahead / 0 behind, mergeable=true at read-back. Quality CI, native x86-64/ARM64 and WRP reproduction were in progress. No merge performed.  
+**Pages:** last confirmed deployment is Run126's SHA 51a15957...; deployment for current Main d43def... was not verified.
+
+- [PR #570 — NOEMA-009 WASH feasibility protocol](https://github.com/maisuradzee/bibmom/pull/570)
+- [PR #558 — NOEMA-005 worker CPU diagnostics](https://github.com/maisuradzee/bibmom/pull/558)
+- [PR #429 — Signed backup restore](https://github.com/maisuradzee/bibmom/pull/429)
+- [PR #358 — Restore verification composition](https://github.com/maisuradzee/bibmom/pull/358)
+- [Run127 full audit](docs/run-audits/2026-11-30-run-127.md)
+
 ## Run126 — 2026-11-30
 
 **Main at read-back:** `51a15957b1a5bf8b2821945bfd913c2173d09014` (PR #568 merged).  
