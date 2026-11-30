@@ -2,21 +2,17 @@
   "study_id": "NOEMA-2026-005",
   "experiment_id": "NOEMA-2026-005-INSTRUMENTATION-CAL-LOCAL-001",
   "evidence_label": "REPRODUCED RESULT",
-  "gzip_sha256": "e704692b0f56637fef5f6a4a455422308864462ee8a23f05b58f70373b7580e3",
+  "gzip_sha256": "59a2e83a7e84b72a3c70c0eec8e111002b3782454009f9dbec20ba0b47b47d5e",
   "raw_report_sha256": "6fad622ac34f576eb39fcd9cbf3836f9c204b41f405a629aa54c365712f78c24",
   "source_path": "data/noema-005/frozen-sources/run128/noema005_instrumentation_calibration.c",
   "source_sha256": "c56e22c425289ca8aa56937c745a107222e831f104eb32da8d8801cb211300c2",
   "runner_path": "data/noema-005/frozen-sources/run128/run_noema005_instrumentation_calibration.py",
-  "schema_path": "data/noema-005/instrumentation-calibration-run128-2026-11-30.schema.json",
+  "schema_path": "data/noema-005/instrumentation-calibration-run128-2026-11-30.compact.schema.json",
   "capture_scope": "One containerized x86-64 Linux environment; not physical bare metal; no cross-host replication.",
   "reuse": "Synthetic numerical workload and runtime diagnostics only; no personal, private, or third-party data.",
   "capture_runner_sha256": "6081802222d5f2ed8e77d1bec37eb0ff4937fcda4ccfd93debec9d6c48e12501",
   "public_runner_path": "data/noema-005/frozen-sources/run128/run_noema005_instrumentation_calibration.py",
   "public_runner_sha256": "caed9b97131ce7999eecb8c67392ced926743184fa81efa6fe1d2221d64e1c1b",
-  "redacted_report_sha256": "864358579b148b05e65e0721c78655620c16dc3a318960d3c1dcc45559dade57",
-  "artifact_parts": [
-    "data/noema-005/instrumentation-calibration-run128-2026-11-30.part-1.b64",
-    "data/noema-005/instrumentation-calibration-run128-2026-11-30.part-2.b64",
-    "data/noema-005/instrumentation-calibration-run128-2026-11-30.part-3.b64"
-  ]
+  "redacted_report_sha256": "1eaab36257399a5035908eacf7a1262a4eb6f2962dfe0c02edb34ae880b36acb",
+  "artifact_path": "data/noema-005/instrumentation-calibration-run128-2026-11-30.compact.json.gz.b64"
 }
