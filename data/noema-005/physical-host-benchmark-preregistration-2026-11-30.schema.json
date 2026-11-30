@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-005 physical-host benchmark preregistration",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "record_id",
+    "snapshot_date",
+    "status",
+    "baseline_main_sha",
+    "baseline_source_path",
+    "baseline_source_blob_sha",
+    "baseline_source_sha256",
+    "research_question",
+    "primary_algorithms",
+    "candidate_algorithms",
+    "correctness_fixtures",
+    "performance_workloads",
+    "input_sizes",
+    "requested_team_sizes",
+    "openmp_schedules",
+    "hardware_requirements",
+    "measurement",
+    "correctness",
+    "compile_contract",
+    "acceptance_rules",
+    "execution_observed",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "protocol_id": {
+      "const": "NOEMA005-PHYSICAL-HOST-2026-11-30"
+    },
+    "record_id": {
+      "const": "NOEMA-2026-078"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "preregistered_not_executed"
+    },
+    "baseline_main_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "baseline_source_path": {
+      "const": "scripts/noema005_native_accumulator_benchmark.c"
+    },
+    "baseline_source_blob_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "baseline_source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 40
+    },
+    "primary_algorithms": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "implementation_status",
+          "guarantee_scope"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "naive",
+              "pairwise",
+              "neumaier",
+              "long_double",
+              "exact_40_limb"
+            ]
+          },
+          "implementation_status": {
+            "const": "present_in_native_benchmark"
+          },
+          "guarantee_scope": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "candidate_algorithms": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "implementation_status",
+          "source_basis"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "kahan",
+              "gill_moller",
+              "binned_reproducible",
+              "fastaccsum"
+            ]
+          },
+          "implementation_status": {
+            "const": "not_in_current_native_matrix"
+          },
+          "source_basis": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "correctness_fixtures": {
+      "type": "array",
+      "minItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "cancellation",
+          "mixed_exponent",
+          "subnormal_edge",
+          "overflow_rejection"
+        ]
+      }
+    },
+    "performance_workloads": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "cancellation",
+          "mixed_exponent",
+          "resident_array"
+        ]
+      }
+    },
+    "input_sizes": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "requested_team_sizes": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "openmp_schedules": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "static",
+          "static_1"
+        ]
+      }
+    },
+    "hardware_requirements": {
+      "type": "object",
+      "required": [
+        "architectures",
+        "minimum_physical_hosts_per_architecture",
+        "independent_administration_required",
+        "physical_hosts_only",
+        "distinct_cpu_models_per_architecture",
+        "vm_or_container_runs_are_bare_metal_evidence",
+        "record_fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "architectures": {
+          "const": [
+            "x86_64",
+            "arm64"
+          ]
+        },
+        "minimum_physical_hosts_per_architecture": {
+          "const": 2
+        },
+        "independent_administration_required": {
+          "const": true
+        },
+        "physical_hosts_only": {
+          "const": true
+        },
+        "distinct_cpu_models_per_architecture": {
+          "const": true
+        },
+        "vm_or_container_runs_are_bare_metal_evidence": {
+          "const": false
+        },
+        "record_fields": {
+          "type": "array",
+          "minItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "warmup_runs_per_configuration",
+        "measured_runs_per_configuration",
+        "randomized_configuration_order",
+        "randomization_seed",
+        "isolate_benchmark_process",
+        "record_actual_openmp_team_size",
+        "do_not_request_more_threads_than_physical_cores",
+        "performance_summaries",
+        "uncertainty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "warmup_runs_per_configuration": {
+          "const": 5
+        },
+        "measured_runs_per_configuration": {
+          "const": 20
+        },
+        "randomized_configuration_order": {
+          "const": true
+        },
+        "randomization_seed": {
+          "const": 20261130
+        },
+        "isolate_benchmark_process": {
+          "const": true
+        },
+        "record_actual_openmp_team_size": {
+          "const": true
+        },
+        "do_not_request_more_threads_than_physical_cores": {
+          "const": true
+        },
+        "performance_summaries": {
+          "type": "array",
+          "minItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainty": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "required": [
+        "exact_oracles",
+        "exact_algorithm_requirement",
+        "compensated_algorithm_requirement",
+        "reproducibility_requirement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "exact_oracles": {
+          "const": [
+            "python_fraction_exact_sum",
+            "mpfr_4_2_1"
+          ]
+        },
+        "exact_algorithm_requirement": {
+          "type": "string",
+          "minLength": 40
+        },
+        "compensated_algorithm_requirement": {
+          "type": "string",
+          "minLength": 40
+        },
+        "reproducibility_requirement": {
+          "type": "string",
+          "minLength": 40
+        }
+      }
+    },
+    "compile_contract": {
+      "type": "object",
+      "required": [
+        "baseline_flags",
+        "rounding_mode",
+        "record_compiler_and_flags",
+        "record_fma_support",
+        "fast_math_permitted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "baseline_flags": {
+          "const": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fopenmp"
+          ]
+        },
+        "rounding_mode": {
+          "const": "FE_TONEAREST"
+        },
+        "record_compiler_and_flags": {
+          "const": true
+        },
+        "record_fma_support": {
+          "const": true
+        },
+        "fast_math_permitted": {
+          "const": false
+        }
+      }
+    },
+    "acceptance_rules": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "execution_observed": {
+      "const": false
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      }
+    }
+  }
+}

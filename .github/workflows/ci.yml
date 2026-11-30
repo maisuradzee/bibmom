@@ -36,6 +36,14 @@ jobs:
           test -f requirements-site.txt
           test -f requirements-test.txt
           test -f data/research.json
+          test -f data/noema-005/physical-host-benchmark-preregistration-2026-11-30.json
+          test -f data/noema-005/physical-host-benchmark-preregistration-2026-11-30.schema.json
+          test -f data/noema-005/physical-host-benchmark-preregistration-derived-2026-11-30.json
+          test -f data/noema-005/physical-host-benchmark-preregistration-derived.schema.json
+          test -f noema_core/noema005_benchmark_protocol.py
+          test -f scripts/validate_noema005_physical_host_preregistration.py
+          test -f tests/test_noema005_physical_host_preregistration.py
+          test -f research/preprints/NOEMA-2026-078-noema005-physical-host-preregistration-2026-11-30.md
           test -f data/noema-007/georgia-112-emergency-contact-scope-2026-11-30.json
           test -f data/noema-007/georgia-112-emergency-contact-scope-2026-11-30.schema.json
           test -f data/noema-007/georgia-112-emergency-contact-scope-derived-2026-11-30.json
