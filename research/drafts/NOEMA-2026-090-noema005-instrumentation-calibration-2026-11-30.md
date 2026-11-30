@@ -63,7 +63,7 @@ The paired ratios vary widely, including values below 1 and a 4-worker ACTIVE pr
 
 ## Reproduction
 
-The exact C source and capture runner are preserved under data/noema-005/frozen-sources/run128/. The raw report is gzip-compressed, base64-encoded and SHA-256 pinned in the adjacent manifest. Run:
+The exact C source and a privacy-redacted public capture runner are preserved under data/noema-005/frozen-sources/run128/. The manifest pins both the original capture-runner digest and the redacted public-runner digest. The public report is gzip-compressed, base64-encoded and SHA-256 pinned in the adjacent manifest. Run:
 
     python scripts/reproduce_noema005_instrumentation_calibration.py
 
