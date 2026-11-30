@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal 2027 water-monitoring plan milestone evidence snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "snapshot_date",
+    "observed_at",
+    "status",
+    "legal_basis",
+    "deadline",
+    "milestones",
+    "rules",
+    "privacy",
+    "next_step"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "const": "AQUASIGNAL-2027-PLAN-MILESTONES-RUN130"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "const": "evidence_snapshot"
+    },
+    "legal_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "publication_date",
+        "official_url",
+        "provisions"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 30
+        },
+        "publication_date": {
+          "const": "2026-09-15",
+          "format": "date"
+        },
+        "official_url": {
+          "const": "https://matsne.gov.ge/ka/document/view/7000572",
+          "format": "uri"
+        },
+        "provisions": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "article",
+              "meaning"
+            ],
+            "properties": {
+              "article": {
+                "enum": [
+                  "3(2)(a)",
+                  "3(2)(b)",
+                  "3(2)(c)",
+                  "4(1)"
+                ]
+              },
+              "meaning": {
+                "type": "string",
+                "minLength": 40
+              }
+            }
+          }
+        }
+      }
+    },
+    "deadline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "status_at_snapshot"
+      ],
+      "properties": {
+        "date": {
+          "const": "2026-12-01",
+          "format": "date"
+        },
+        "status_at_snapshot": {
+          "const": "upcoming_at_snapshot"
+        }
+      }
+    },
+    "milestones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "submission",
+        "ministerial_approval",
+        "public_release",
+        "implementation",
+        "monitoring_data_access"
+      ],
+      "properties": {
+        "submission": {
+          "$ref": "#/$defs/milestone"
+        },
+        "ministerial_approval": {
+          "$ref": "#/$defs/milestone"
+        },
+        "public_release": {
+          "$ref": "#/$defs/milestone"
+        },
+        "implementation": {
+          "$ref": "#/$defs/milestone"
+        },
+        "monitoring_data_access": {
+          "$ref": "#/$defs/milestone"
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "milestones_are_independent",
+        "absence_of_public_document_is_non_submission_evidence",
+        "deadline_expiry_alone_proves_non_submission",
+        "plan_approval_proves_implementation",
+        "public_access_proves_open_reuse_licence"
+      ],
+      "properties": {
+        "milestones_are_independent": {
+          "const": true
+        },
+        "absence_of_public_document_is_non_submission_evidence": {
+          "const": false
+        },
+        "deadline_expiry_alone_proves_non_submission": {
+          "const": false
+        },
+        "plan_approval_proves_implementation": {
+          "const": false
+        },
+        "public_access_proves_open_reuse_licence": {
+          "const": false
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "station_level_coordinates_included",
+        "raw_monitoring_data_included",
+        "restricted_documents_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "station_level_coordinates_included": {
+          "const": false
+        },
+        "raw_monitoring_data_included": {
+          "const": false
+        },
+        "restricted_documents_included": {
+          "const": false
+        }
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 100
+    }
+  },
+  "$defs": {
+    "milestone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "checked_at",
+        "evidence",
+        "interpretation"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unverified",
+            "verified"
+          ]
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 50
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unverified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_url",
+                  "source_type",
+                  "observed_at"
+                ],
+                "properties": {
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "source_type": {
+                    "enum": [
+                      "official_registry",
+                      "official_publication",
+                      "written_agency_confirmation",
+                      "official_dataset",
+                      "verified_observation"
+                    ]
+                  },
+                  "observed_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "document_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  },
+                  "sha256": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
