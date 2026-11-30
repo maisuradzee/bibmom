@@ -1,0 +1,14 @@
+{
+  "protocol_id": "NOEMA005-PHYSICAL-HOST-2026-11-30",
+  "status": "preregistered_not_executed",
+  "primary_algorithm_count": 5,
+  "candidate_algorithm_count": 4,
+  "correctness_configurations_per_host": 160,
+  "performance_configurations_per_host": 240,
+  "total_configurations_per_host": 400,
+  "minimum_physical_hosts": 4,
+  "measured_runs_per_configuration": 20,
+  "warmup_runs_per_configuration": 5,
+  "minimum_measured_runs_across_all_hosts": 32000,
+  "execution_observed": false
+}
