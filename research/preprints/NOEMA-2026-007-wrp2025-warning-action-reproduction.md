@@ -129,3 +129,20 @@ NOEMA-მ GitHub Actions-ის ცალკე workflow-ში ჩამოტ�
 - Aggregate-only artifact ID 15219814678; ZIP SHA-256 1da128c3b32fcf6898867ac77b7d6197322483836a527bde69c0c8f6dea25e15; JSON SHA-256 4e52e493a213b88346abae58871763842bd075672e5ae9878b21e1bd535fb1c4.
 - პირველი PR-ის dedicated data workflow წარმატებული იყო, მაგრამ main Quality CI დრაფტის ფორმატირების მოთხოვნებზე შეჩერდა. ეს ჩანაწერი განახლებულია შაბლონის სავალდებულო ქართული სათაურებით; განახლებული PR-ის exact-head CI და Parquet workflow კვლავ აუცილებელია.
 - სტატუსი: preliminary; დამოუკიდებელი გარე რეცენზია დასრულებული არ არის.
+
+
+## 2026-11-30 — WMO/UNDRR 2026 system-level context (kept separate from WRP microdata)
+
+**FACT (source-reported, not independently reproduced):** The WMO/UNDRR *Global Status of Multi-Hazard Early Warning Systems 2026*, published 11 November 2026, reports that 136 countries had some multi-hazard early-warning capability as of August 2026 (70% of countries; +17 since March 2025). Fewer than half of reporting countries demonstrated capability across all four pillars. The accompanying WMO/UNDRR press release reports that countries with substantial-to-comprehensive capabilities had 6.1 times lower disaster-related mortality and 3.2 times fewer people affected than countries with limited-to-moderate systems. These are reported associations, not causal effects.
+
+The same press release reports that active anticipatory-action frameworks increased from 154 to 262 in 2025, spanning 75 countries; 146 activations in 54 countries directly reached 9.6 million people and were backed by US$119.9 million in pre-arranged financing. These are distinct administrative/action indicators, not household warning-receipt rates.
+
+**Evidence boundary:** The WMO/UNDRR figures are country/system-level and refer to an August 2026 reporting snapshot; the WRP results above are individual respondent-level, survey-weighted estimates from the 2025 Wave 4 survey. They have different units, reference periods, denominators and collection methods. No country-level join, composite readiness score, causal estimate or Georgia operational rating is produced.
+
+**INFERENCE:** The two sources point to complementary but non-interchangeable bottlenecks: system capability across four pillars and the household's ability to act after receiving a warning. A useful evidence product should preserve both layers and their provenance instead of collapsing them into one index.
+
+**HYPOTHESIS:** A privacy-preserving warning-to-action evidence ledger can make the system-level readiness gap and individual-level action-enabler gap visible separately, then connect them only where country, reference period, geography and denominator are compatible.
+
+**UNTESTED IDEA:** Add an inclusive last-mile channel matrix (cell broadcast, SMS, radio, local authorities, disability-accessible formats and community relay) with explicit reach, delivery confirmation, comprehension, protective action and financing fields. Do not treat the existence of a channel as evidence that people received or acted on a warning.
+
+**Sources:** [WMO Global Status of MHEWS 2026](https://public.wmo.int/resources/publication-series/global-status-of-multi-hazard-early-warning-systems/gsmhews-2026) (11 November 2026); [WMO/UNDRR press release](https://public.wmo.int/news/media-centre/early-warning-protection-expands-worldwide) (11 November 2026). The full report link was opened but the PDF/data annex was not extracted in this run.
