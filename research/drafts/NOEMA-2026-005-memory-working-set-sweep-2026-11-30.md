@@ -63,6 +63,18 @@ The two Azure-labelled runs show material run-to-run throughput variation despit
 
 All runs requested eight OpenMP workers on a four-CPU cpuset; those cases were oversubscribed. Effective input throughput includes arithmetic, allocation, OpenMP runtime and scheduling overhead. It is not DRAM bandwidth. The nominal working-set/L3 ratio does not prove cache residency, eviction, memory-controller traffic or NUMA placement.
 
+## მეთოდოლოგიური აუდიტი — fixed order და shared-array confounding
+
+Direct C-source inspection found an important performance-comparison limitation:
+- One aligned binary64 input array is allocated and initialized once, then reused for all 15 cases.
+- Cases execute in fixed order: three serial methods first, then OpenMP methods grouped by requested worker count and method.
+- There is no explicit cache flush, counterbalanced/randomized method order, per-method process isolation or cold/warm phase.
+- The timed OpenMP function allocates and frees three worker-state arrays inside every run; wall time also includes OpenMP runtime and scheduling overhead.
+
+Therefore later methods may observe a different cache state from earlier methods, and effective input throughput is a composite metric. The current timings are exploratory and must not be used to rank algorithms or infer DRAM bandwidth. The correctness counts remain valid for the tested fixture and code path.
+
+**Future protocol v2 (UNTESTED IDEA):** preregister counterbalanced/randomized method order, explicit warm-cache and controlled cold/streaming phases, separate process/RSS measurements, first-touch/NUMA policy, CPU model/microcode/frequency, and hardware cache/memory-controller counters. Report state-allocation overhead separately from reduction time. Do not alter protocol v1 or retroactively reinterpret its frozen runs.
+
 ## შედეგების შენახვა და წარმომავლობა
 
 - Azure first summary: `data/noema-005/memory-working-set-sweep-summary-2026-11-30.json`; raw JSON SHA-256 `cdebbeb06532cbda27b51d1d810bb71196ed8c9a88a19c48f5e94626b585a1e7`; artifact digest `sha256:f0d49cce21ca60b92559b2fb795ba77c049db989638732306e248e6a93dac401`.
