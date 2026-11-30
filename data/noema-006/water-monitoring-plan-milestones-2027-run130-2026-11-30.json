@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "AQUASIGNAL-2027-PLAN-MILESTONES-RUN130",
+  "snapshot_date": "2026-11-30",
+  "observed_at": "2026-11-30T20:09:15+04:00",
+  "status": "evidence_snapshot",
+  "legal_basis": {
+    "title": "საქართველოს მთავრობის დადგენილება №447 — წყლის რესურსების მონიტორინგის დაგეგმვისა და განხორციელების წესი",
+    "publication_date": "2026-09-15",
+    "official_url": "https://matsne.gov.ge/ka/document/view/7000572",
+    "provisions": [
+      {
+        "article": "3(2)(a)",
+        "meaning": "NEA annually develops the state water-monitoring plan and submits it to the Minister for approval no later than 1 December."
+      },
+      {
+        "article": "3(2)(b)",
+        "meaning": "Monitoring data are stored in standardised formats for national reporting and basin-management plans."
+      },
+      {
+        "article": "3(2)(c)",
+        "meaning": "Access to monitoring data and information is provided subject to applicable environmental-information, data-protection and confidentiality law."
+      },
+      {
+        "article": "4(1)",
+        "meaning": "The state monitoring plan is representative, risk-based and uses standardised methods and indices to support comparability over time."
+      }
+    ]
+  },
+  "deadline": {
+    "date": "2026-12-01",
+    "status_at_snapshot": "upcoming_at_snapshot"
+  },
+  "milestones": {
+    "submission": {
+      "status": "unverified",
+      "checked_at": "2026-11-30T20:09:15+04:00",
+      "evidence": null,
+      "interpretation": "No submission evidence was verified in this snapshot; this is not evidence that submission did not occur."
+    },
+    "ministerial_approval": {
+      "status": "unverified",
+      "checked_at": "2026-11-30T20:09:15+04:00",
+      "evidence": null,
+      "interpretation": "Approval is a separate milestone and was not verified in this snapshot."
+    },
+    "public_release": {
+      "status": "unverified",
+      "checked_at": "2026-11-30T20:09:15+04:00",
+      "evidence": null,
+      "interpretation": "No public copy was verified; absence of a public copy is not evidence of non-submission or non-approval."
+    },
+    "implementation": {
+      "status": "unverified",
+      "checked_at": "2026-11-30T20:09:15+04:00",
+      "evidence": null,
+      "interpretation": "Operational implementation was not verified and cannot be inferred from a submitted or approved plan."
+    },
+    "monitoring_data_access": {
+      "status": "unverified",
+      "checked_at": "2026-11-30T20:09:15+04:00",
+      "evidence": null,
+      "interpretation": "Data availability, format and reuse permissions were not verified and are independent of plan approval."
+    }
+  },
+  "rules": {
+    "milestones_are_independent": true,
+    "absence_of_public_document_is_non_submission_evidence": false,
+    "deadline_expiry_alone_proves_non_submission": false,
+    "plan_approval_proves_implementation": false,
+    "public_access_proves_open_reuse_licence": false
+  },
+  "privacy": {
+    "personal_data_included": false,
+    "station_level_coordinates_included": false,
+    "raw_monitoring_data_included": false,
+    "restricted_documents_included": false
+  },
+  "next_step": "After 2026-12-01, verify the submission milestone from an official registry or written agency confirmation. Verify ministerial approval, public release, operational implementation and monitoring-data access separately, preserving the source, observation time, document date and SHA-256 where an actual file is retrieved."
+}
