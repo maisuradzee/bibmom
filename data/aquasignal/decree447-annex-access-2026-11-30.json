@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-082",
+  "snapshot_date": "2026-11-30",
+  "source_page": {
+    "url": "https://matsne.gov.ge/ka/document/view/7000572",
+    "publisher": "საქართველოს საკანონმდებლო მაცნე",
+    "accessed_at": "2026-11-30",
+    "attachment": {
+      "link_text": "447-დან.docx (46049b) - კორექტირებული",
+      "declared_size_bytes": 46049,
+      "size_semantics": "source_page_listed_size_not_downloaded_payload_measurement",
+      "download_url": "https://matsne.gov.ge/ka/document/download/7000572/0/1",
+      "listed": true
+    }
+  },
+  "retrieval_attempt": {
+    "web_reader_status": "rejected_unsupported_content_type",
+    "reported_content_type": "application/msword",
+    "container_downloader_status": "failed",
+    "bytes_retrieved": false,
+    "payload_sha256": null,
+    "text_extracted": false
+  },
+  "interpretation": {
+    "evidence_status": "FACT",
+    "annex_content_verified": false,
+    "annex_specific_frequencies_usable": false,
+    "secondary_transcription_can_replace_primary_annex": false,
+    "submission_or_compliance_claim_permitted": false
+  },
+  "limitations": [
+    "The official Matsne page lists a corrected DOCX attachment and displays a 46,049-byte size; this is listing metadata, not a measurement of bytes retrieved by NOEMA.",
+    "The web reader rejected the direct download because it reported application/msword; the container-side download attempt failed.",
+    "No DOCX bytes, SHA-256, extracted text, Annex 1 or Annex 2 table rows, or reuse terms were obtained.",
+    "No secondary transcription is promoted to a primary-source fact and no annex-specific production sampling frequency is encoded."
+  ],
+  "next_step": "Obtain the exact official attachment bytes through a supported public or agency-authorised transfer, compute SHA-256 before extraction, inspect the complete DOCX, and compare every Annex 1/2 row before operational use."
+}
