@@ -1,3 +1,5 @@
+Historical Run135 baseline: PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; exact-head Quality CI `46491196521` passed before Run136's PR #589/#591 merges.
+
 ## Run136 — final status (2026-11-30)
 
 - **NOEMA-005:** [PR #591](https://github.com/maisuradzee/bibmom/pull/591) merged at Main `bbf33623a5dab53a80dffd35ece30b2145cddd46` from exact head `fffc4c21260fc4f2a4b7714b3bac9d449450bb32`. Quality CI, native x86_64/AArch64 benchmark and WRP reproduction all succeeded on that exact head. Hosted native result: exact superaccumulator 40/40 and Neumaier state 40/40 per architecture; pairwise/naive 0/40; long double 20/40 x86_64 and 40/40 AArch64. Four-worker exact speedup 2.291×/3.057× versus matching serial exact, but absolute runtime remained slower than serial Neumaier. Two synthetic layouts, five repetitions and four reported CPUs do not justify general performance claims; eight workers were oversubscribed. No independent physical-host replication or independent review is claimed. Keep Preliminary.
