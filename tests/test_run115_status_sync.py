@@ -16,7 +16,7 @@ class Run115StatusSyncTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         self.assertEqual(len(portfolio["streams"]), 5)
         self.assertTrue(all(x["status"] == "active" for x in portfolio["streams"]))
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 69)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 70)
         self.assertIn("NOEMA-2026-079", {x["id"] for x in catalogue["research"]})
         self.assertIn("NOEMA-2026-080", {x["id"] for x in catalogue["research"]})
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
