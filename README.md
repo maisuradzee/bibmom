@@ -2838,3 +2838,11 @@ PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh r
 - INFRA-001 live read-back: Main reports `protected=false`, rulesets empty; PR #358 and #429 remain stale/divergent and unmerged.
 - Five active streams remain. Catalogue: 73 Preliminary / 0 Published. No physical-host replication, DRAM-bandwidth claim, or independent peer review is claimed.
 - Full audit: `docs/run-audits/2026-11-30-run-118.md`.
+
+
+## Run118 follow-up — 2026-11-30
+
+- PR #552 merged at Main `beeddcf1842fc2979aca4f99c25eb4d3996f1a8c`; its INFRA-001 governance read-back is frozen and reproduced.
+- PR #551 Run118 MEMORY-004 branch incorporated the Main merge using a two-parent merge commit `e4f8cc7350ecf2372ef793a22ae89df4a35c036f` (25 ahead / 0 behind before this status-only commit).
+- Exact-head verification found and corrected a stale 72-entry catalogue assertion and a gzip/base64 payload digest mismatch. The raw report SHA and deterministic gzip SHA now match the manifest; a fresh exact-head CI run is pending.
+- No physical-host replication, portable performance ranking or DRAM-bandwidth claim is made. Catalogue remains Preliminary-only.
