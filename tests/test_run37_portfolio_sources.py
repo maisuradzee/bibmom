@@ -47,7 +47,7 @@ class Run37PortfolioSourceTests(unittest.TestCase):
         numerical = self.streams["NOEMA-2026-005"]
         infra = self.streams["NOEMA-INFRA-001"]
         self.assertTrue(any("coarse hosted Linux provider family" in item for item in numerical["methodology"]))
-        self.assertIn("physical", numerical["status_detail"].casefold())
+        self.assertIn("bare-metal", numerical["status_detail"].casefold())
         self.assertIn("independent security review", infra["status_detail"].casefold())
 
 

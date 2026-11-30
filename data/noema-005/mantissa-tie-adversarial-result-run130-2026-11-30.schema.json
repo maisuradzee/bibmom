@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA-2026-092 adversarial mantissa/tie differential result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "snapshot_date",
+    "status",
+    "base_main_sha",
+    "tested_head_sha",
+    "merge_commit_sha",
+    "protocol_id",
+    "source_files",
+    "corpus",
+    "execution",
+    "result",
+    "claims",
+    "limitations",
+    "next_step"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-092"
+    },
+    "snapshot_date": {
+      "const": "2026-11-30",
+      "format": "date"
+    },
+    "status": {
+      "const": "reproduced_result"
+    },
+    "base_main_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "tested_head_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "merge_commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "protocol_id": {
+      "const": "NOEMA-005-MANTISSA-TIE-ADVERSARIAL-RUN130"
+    },
+    "source_files": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "git_blob_sha",
+          "role"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 10
+          },
+          "git_blob_sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "role": {
+            "enum": [
+              "frozen_protocol",
+              "protocol_schema",
+              "native_differential_test",
+              "schema_validation_test",
+              "native_c_openmp_harness",
+              "python_exact_reference"
+            ]
+          }
+        }
+      }
+    },
+    "corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finite_exponent_fields",
+        "mantissa_patterns_per_exponent",
+        "mantissa_patterns_hex",
+        "sign_bits",
+        "stratified_values",
+        "stratified_group_count",
+        "stratified_group_sizes",
+        "rounding_boundary_arrays",
+        "total_arrays",
+        "requested_workers",
+        "schedules",
+        "merge_orders",
+        "partition_executions_per_architecture"
+      ],
+      "properties": {
+        "finite_exponent_fields": {
+          "const": 2047
+        },
+        "mantissa_patterns_per_exponent": {
+          "const": 4
+        },
+        "mantissa_patterns_hex": {
+          "const": [
+            "0000000000000",
+            "0000000000001",
+            "8000000000000",
+            "fffffffffffff"
+          ]
+        },
+        "sign_bits": {
+          "const": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "stratified_values": {
+          "const": 8188
+        },
+        "stratified_group_count": {
+          "const": 32
+        },
+        "stratified_group_sizes": {
+          "const": [
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            252
+          ]
+        },
+        "rounding_boundary_arrays": {
+          "const": 23
+        },
+        "total_arrays": {
+          "const": 55
+        },
+        "requested_workers": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "schedules": {
+          "const": [
+            "static",
+            "static_chunk_1"
+          ]
+        },
+        "merge_orders": {
+          "const": [
+            "forward",
+            "reverse",
+            "balanced"
+          ]
+        },
+        "partition_executions_per_architecture": {
+          "const": 440
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quality_ci",
+        "native_replication",
+        "existing_openmp_reference_test_actual_team_sizes"
+      ],
+      "properties": {
+        "quality_ci": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "job_id",
+            "conclusion",
+            "tests_passed",
+            "tests_skipped"
+          ],
+          "properties": {
+            "run_id": {
+              "const": 46460798577
+            },
+            "job_id": {
+              "const": 141996162376
+            },
+            "conclusion": {
+              "const": "success"
+            },
+            "tests_passed": {
+              "const": 1980
+            },
+            "tests_skipped": {
+              "const": 1
+            }
+          }
+        },
+        "native_replication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "conclusion",
+            "mpfr_version",
+            "mpfr_crosscheck",
+            "integer_decimal_crosscheck",
+            "jobs"
+          ],
+          "properties": {
+            "run_id": {
+              "const": 46460798603
+            },
+            "conclusion": {
+              "const": "success"
+            },
+            "mpfr_version": {
+              "const": "4.2.1"
+            },
+            "mpfr_crosscheck": {
+              "const": "passed"
+            },
+            "integer_decimal_crosscheck": {
+              "const": "passed"
+            },
+            "jobs": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "architecture",
+                  "runner",
+                  "job_id",
+                  "conclusion",
+                  "adversarial_tests"
+                ],
+                "properties": {
+                  "architecture": {
+                    "enum": [
+                      "linux-x86_64",
+                      "linux-arm64"
+                    ]
+                  },
+                  "runner": {
+                    "enum": [
+                      "ubuntu-24.04",
+                      "ubuntu-24.04-arm"
+                    ]
+                  },
+                  "job_id": {
+                    "type": "integer"
+                  },
+                  "conclusion": {
+                    "const": "success"
+                  },
+                  "adversarial_tests": {
+                    "const": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "existing_openmp_reference_test_actual_team_sizes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "linux_x86_64",
+            "linux_arm64",
+            "schedules"
+          ],
+          "properties": {
+            "linux_x86_64": {
+              "const": [
+                1,
+                2,
+                4,
+                8
+              ]
+            },
+            "linux_arm64": {
+              "const": [
+                1,
+                2,
+                4,
+                8
+              ]
+            },
+            "schedules": {
+              "const": [
+                "static",
+                "static_chunk_1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exact_accumulator_state_mismatches",
+        "final_binary64_bit_mismatches",
+        "x86_64",
+        "arm64",
+        "new_adversarial_corpus_multithread_team_observed"
+      ],
+      "properties": {
+        "exact_accumulator_state_mismatches": {
+          "const": 0
+        },
+        "final_binary64_bit_mismatches": {
+          "const": 0
+        },
+        "x86_64": {
+          "const": "passed"
+        },
+        "arm64": {
+          "const": "passed"
+        },
+        "new_adversarial_corpus_multithread_team_observed": {
+          "const": true
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hosted_correctness_reproduced",
+        "exhaustive_mantissa_proof",
+        "formal_proof",
+        "physical_bare_metal_replication",
+        "alternate_compiler_runtime_replication",
+        "performance_speedup_claimed",
+        "dram_bandwidth_claimed",
+        "production_workload_claimed",
+        "independent_external_review_completed"
+      ],
+      "properties": {
+        "hosted_correctness_reproduced": {
+          "const": true
+        },
+        "exhaustive_mantissa_proof": {
+          "const": false
+        },
+        "formal_proof": {
+          "const": false
+        },
+        "physical_bare_metal_replication": {
+          "const": false
+        },
+        "alternate_compiler_runtime_replication": {
+          "const": false
+        },
+        "performance_speedup_claimed": {
+          "const": false
+        },
+        "dram_bandwidth_claimed": {
+          "const": false
+        },
+        "production_workload_claimed": {
+          "const": false
+        },
+        "independent_external_review_completed": {
+          "const": false
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 40
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 100
+    }
+  }
+}

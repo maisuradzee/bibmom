@@ -30,14 +30,20 @@ class Run114PostMergeInfraReadbackTests(unittest.TestCase):
             self.assertEqual(item["pull_request"]["mergeable_state"], "dirty")
             self.assertEqual(item["decision"], "do_not_merge_or_rebase")
 
-    def test_portfolio_marks_pre_merge_counts_historical_and_current_counts_explicit(self):
+    def test_portfolio_keeps_run114_counts_historical_and_run130_counts_current(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
         numeric = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-2026-005")
-        self.assertIn("951 behind", infra["status_detail"])
-        self.assertIn("mergeable=false/dirty", infra["status_detail"])
-        self.assertIn("1,747 behind", numeric["status_detail"])
-        self.assertIn("mergeable=false/dirty", numeric["status_detail"])
+        audit = (ROOT / "docs/run-audits/2026-11-30-run-114-post-merge-infra-readback.md").read_text(encoding="utf-8")
+        self.assertIn("14 / 951", audit)
+        self.assertIn("25 / 1,747", audit)
+        self.assertIn("27b9b9e6269789197f1309fb024c706739b8252c", audit)
+        self.assertIn("`false` / dirty", audit)
+        self.assertIn("Do not interpret the 403", audit)
+        self.assertIn("14 ahead / 1,487 behind", infra["status_detail"])
+        self.assertIn("mergeable=false", infra["status_detail"])
+        self.assertIn("no bare-metal", numeric["status_detail"].casefold())
+
 
     def test_post_merge_audit_preserves_evidence_boundary(self):
         audit = (ROOT / "docs/run-audits/2026-11-30-run-114-post-merge-infra-readback.md").read_text(encoding="utf-8")

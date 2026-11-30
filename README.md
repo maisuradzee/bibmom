@@ -1,3 +1,19 @@
+## Run130 — 2026-11-30
+
+Research-integrated Main before this status-sync PR: 6fdd35f78dfc14ea040d916d9b47e5ab204679f8.  
+Merged PRs: #579 AquaSignal (exact head 05e7359ad244bca9a482f46f8d9f99869bacb5ae; merge 5ca70e6b39417aec4deece29211ac49be7f317c5); #580 NOEMA-005 (exact head 2e4e408470f50c7d849261133cb7079b22e0738b; merge 6fdd35f78dfc14ea040d916d9b47e5ab204679f8).  
+Portfolio/catalogue: 5 active streams; 81 Preliminary / 0 Published. NOEMA-2026-092 is Preliminary; independent external review remains outstanding.
+
+AquaSignal: added a five-milestone evidence contract for NEA submission, ministerial approval, public release, implementation and monitoring-data access. At the 2026-11-30 snapshot the 1 December deadline was still upcoming; all five milestones remain unverified. The NEA 2021–2025 groundwater report RAR link is verified, but archive bytes, SHA-256, internal inventory and reuse terms remain unavailable.
+
+NOEMA-005: Run130 expands the C/Python exact accumulator corpus to four selected mantissa patterns across all 2,047 finite exponent fields, 23 boundary arrays and 55 arrays total. Hosted x86-64 and ARM64 native jobs each passed 440 partition executions; exact accumulator-state and final binary64 bit mismatches were zero. This is a hosted correctness result, not an exhaustive proof, bare-metal replication or performance claim.
+
+INFRA-001: current Main comparisons show PR #429 14 ahead / 1,487 behind, #358 6 / 1,708, and #558 31 / 285; all are diverged and mergeable=false. Branch-protection state was not re-read in Run130; the Run129 unprotected snapshot is historical, not current. Owner/admin action remains required.
+
+PR #578 was closed unmerged after the first native run failed because jsonschema was unavailable in that workflow. The issue was fixed in #580 by separating the stdlib-only native corpus test from the Quality-CI schema test. The failed attempt remains recorded and was not treated as a result.
+
+Quality CI passed on the exact heads for #579 and #580; native x86-64/ARM64 replication passed for #580. The site build and publication-boundary checks passed in Quality CI. A final Main Pages deploy job was not independently verified, so Pages are not claimed updated by this run.
+
 ## Run129 — 2026-11-30
 
 Research-integrated Main before this status-sync PR: 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  

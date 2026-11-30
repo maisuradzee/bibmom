@@ -31,7 +31,7 @@ class Infra001Run111PR429ReadbackTests(unittest.TestCase):
         self.assertIsNone(pr["behind_by"])
         self.assertEqual(record["decision"], "do_not_merge_or_rebase")
 
-    def test_portfolio_does_not_reuse_historical_behind_count_as_current(self):
+    def test_portfolio_uses_run130_current_counts_and_preserves_run111_boundary(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
         historical_audit = (ROOT / "docs/run-audits/2026-11-30-run-111.md").read_text(encoding="utf-8")
@@ -41,7 +41,9 @@ class Infra001Run111PR429ReadbackTests(unittest.TestCase):
         self.assertIn("Owner/admin action", infra["next_step"])
         self.assertIn("PR-only Main protection", infra["next_step"])
         self.assertIn("clean-host restore", infra["next_step"])
-        self.assertIn("14 ahead/1,154 behind", infra["status_detail"])
+        self.assertIn("Run130 exact Main comparison", infra["status_detail"])
+        self.assertIn("14 ahead / 1,487 behind", infra["status_detail"])
+        self.assertNotIn("14 ahead / 1,154 behind", infra["status_detail"])
 
     def test_project_status_records_current_readback_without_claiming_protection_changed(self):
         status = (ROOT / "docs/PROJECT_STATUS.md").read_text(encoding="utf-8")

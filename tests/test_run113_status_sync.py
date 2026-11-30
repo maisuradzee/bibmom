@@ -41,8 +41,10 @@ class Run113StatusSyncTests(unittest.TestCase):
     def test_infra_owner_blocker_is_explicit(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         infra = next(x for x in portfolio["streams"] if x["id"] == "NOEMA-INFRA-001")
-        self.assertIn("843 behind", infra["status_detail"])
-        self.assertIn("1,639 behind", next(x for x in portfolio["streams"] if x["id"] == "NOEMA-2026-005")["status_detail"])
+        historical = (ROOT / "docs/run-audits/2026-11-30-run-113.md").read_text(encoding="utf-8")
+        self.assertIn("813 behind", historical)
+        self.assertIn("Run130 exact Main comparison", infra["status_detail"])
+        self.assertIn("14 ahead / 1,487 behind", infra["status_detail"])
         self.assertIn("owner", infra["next_step"].lower())
 
 
