@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA INFRA-001 Run121 live PR divergence and governance read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "observed_at",
+    "repository",
+    "main_sha",
+    "evidence_status",
+    "comparisons",
+    "protection_readback",
+    "methodology",
+    "limitations",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "audit_id": {
+      "const": "NOEMA-INFRA001-RUN121-PR-DIVERGENCE-READBACK"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "comparisons": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pr_number",
+          "title",
+          "state",
+          "merged",
+          "mergeable",
+          "head_sha",
+          "merge_base_sha",
+          "ahead_of_current_main",
+          "behind_current_main",
+          "total_head_commits",
+          "changed_files",
+          "submitted_review_count",
+          "compare_status",
+          "merge_decision"
+        ],
+        "properties": {
+          "pr_number": {
+            "enum": [
+              358,
+              429
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 10
+          },
+          "state": {
+            "const": "open"
+          },
+          "merged": {
+            "const": false
+          },
+          "mergeable": {
+            "type": "boolean"
+          },
+          "head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "merge_base_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "ahead_of_current_main": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "behind_current_main": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total_head_commits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "changed_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "submitted_review_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "compare_status": {
+            "const": "diverged"
+          },
+          "merge_decision": {
+            "const": "blocked"
+          }
+        }
+      }
+    },
+    "protection_readback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "branch_metadata_protected",
+        "required_status_checks_enforcement",
+        "repository_rulesets_count",
+        "classic_protection_endpoint_status",
+        "classic_protection_detail",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "const": "read_in_run"
+        },
+        "branch_metadata_protected": {
+          "const": false
+        },
+        "required_status_checks_enforcement": {
+          "const": "off"
+        },
+        "repository_rulesets_count": {
+          "const": 0
+        },
+        "classic_protection_endpoint_status": {
+          "const": "forbidden"
+        },
+        "classic_protection_detail": {
+          "type": "null"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "procedure",
+        "merge_gate",
+        "mergeability_note"
+      ],
+      "properties": {
+        "procedure": {
+          "type": "string",
+          "minLength": 80
+        },
+        "merge_gate": {
+          "type": "string",
+          "minLength": 80
+        },
+        "mergeability_note": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "personal_data_included",
+        "secrets_included",
+        "backup_bytes_included",
+        "signing_material_included"
+      ],
+      "properties": {
+        "personal_data_included": {
+          "const": false
+        },
+        "secrets_included": {
+          "const": false
+        },
+        "backup_bytes_included": {
+          "const": false
+        },
+        "signing_material_included": {
+          "const": false
+        }
+      }
+    }
+  }
+}
