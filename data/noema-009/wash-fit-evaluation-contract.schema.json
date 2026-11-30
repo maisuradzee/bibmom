@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA WASH FIT logic-model evaluation observation contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_status",
+    "facility_ref",
+    "wsh_fit_edition",
+    "period",
+    "geography",
+    "logic_model_stage",
+    "service_domain",
+    "indicator_id",
+    "value",
+    "source",
+    "evaluation",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_status": {
+      "enum": [
+        "synthetic_example_only",
+        "observed_aggregate"
+      ]
+    },
+    "facility_ref": {
+      "type": "string",
+      "pattern": "^hmac:v1:[a-f0-9]{64}$"
+    },
+    "wsh_fit_edition": {
+      "enum": [
+        "first_edition_2017",
+        "second_edition_2022",
+        "not_applicable"
+      ]
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_date",
+        "end_date"
+      ],
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region_code",
+        "municipality_code",
+        "settlement_type"
+      ],
+      "properties": {
+        "region_code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]{3,24}$"
+        },
+        "municipality_code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]{3,24}$"
+        },
+        "settlement_type": {
+          "enum": [
+            "urban",
+            "rural"
+          ]
+        }
+      }
+    },
+    "logic_model_stage": {
+      "enum": [
+        "input",
+        "activity",
+        "output",
+        "outcome",
+        "impact"
+      ]
+    },
+    "service_domain": {
+      "enum": [
+        "water",
+        "sanitation",
+        "healthcare_waste",
+        "hand_hygiene",
+        "environmental_cleaning",
+        "energy_environment",
+        "management_personnel",
+        "equity_inclusion",
+        "climate_resilience"
+      ]
+    },
+    "indicator_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{3,64}$"
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "numerator",
+        "denominator",
+        "unit",
+        "value"
+      ],
+      "properties": {
+        "numerator": {
+          "type": "number",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_uri",
+        "source_sha256",
+        "methodology_version",
+        "rights_status",
+        "measurement_date"
+      ],
+      "properties": {
+        "source_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "source_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "methodology_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights_status": {
+          "enum": [
+            "approved",
+            "pending",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "measurement_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design",
+        "comparison_group_present",
+        "repeated_assessments",
+        "preregistered",
+        "independent_review_status",
+        "causal_claim_status"
+      ],
+      "properties": {
+        "design": {
+          "enum": [
+            "descriptive",
+            "repeated_measures",
+            "before_after",
+            "controlled_before_after",
+            "cluster_randomized",
+            "stepped_wedge",
+            "other"
+          ]
+        },
+        "comparison_group_present": {
+          "type": "boolean"
+        },
+        "repeated_assessments": {
+          "type": "boolean"
+        },
+        "preregistered": {
+          "type": "boolean"
+        },
+        "independent_review_status": {
+          "enum": [
+            "not_requested",
+            "pending",
+            "completed"
+          ]
+        },
+        "causal_claim_status": {
+          "enum": [
+            "descriptive_only",
+            "requires_independent_review",
+            "reviewed_no_causal_claim"
+          ]
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patient_level_data_included",
+        "direct_identifiers_included",
+        "facility_name_included",
+        "exact_coordinates_included",
+        "authorization_status"
+      ],
+      "properties": {
+        "patient_level_data_included": {
+          "const": false
+        },
+        "direct_identifiers_included": {
+          "const": false
+        },
+        "facility_name_included": {
+          "const": false
+        },
+        "exact_coordinates_included": {
+          "const": false
+        },
+        "authorization_status": {
+          "enum": [
+            "approved",
+            "pending",
+            "unknown",
+            "not_required"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_status": {
+            "const": "observed_aggregate"
+          }
+        },
+        "required": [
+          "record_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "rights_status": {
+                "const": "approved"
+              }
+            }
+          },
+          "privacy": {
+            "properties": {
+              "authorization_status": {
+                "const": "approved"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evaluation": {
+            "properties": {
+              "causal_claim_status": {
+                "const": "reviewed_no_causal_claim"
+              }
+            }
+          }
+        },
+        "required": [
+          "evaluation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evaluation": {
+            "properties": {
+              "independent_review_status": {
+                "const": "completed"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
