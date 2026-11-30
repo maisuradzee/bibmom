@@ -1,3 +1,46 @@
+## Run110 — 2026-11-30
+
+**Main inspected at run start:** 59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3. **Final Main after exact-head PR merges:** e0ca76dec894113f426b6f99ef95f1e70dc9d605.
+
+### NOEMA-007 — accessible emergency-contact channel scope
+
+- Added NOEMA-2026-077 from the official 112 communication-channel page and 2024 annual report.
+- The cited SMS/video service for deaf and hard-of-hearing people is free, nationwide, 24/7 and requires prior registration.
+- The 112 Georgia app's 2024 report lists silent alarm, chat, voice and video functions; GPS coordinate sharing is conditional on activation. The report records 13,907 downloads during 2024 and more than 88,500 cumulative downloads.
+- These facts describe emergency contact and app reach, not mass-warning distribution, warning receipt, comprehension or protective action.
+- Added a closed evidence snapshot, schema, fail-closed channel-scope validator, frozen output, reproduction script and tests. No live service telemetry, personal data or production integration was accessed.
+
+### NOEMA-005 — physical-host benchmark preregistration
+
+- Added NOEMA-2026-078 with a pinned native C source and a preregistered, unexecuted bare-metal benchmark protocol.
+- Five algorithms already exist in the native matrix; Kahan, Gill-Møller, binned and FastAccSum are literature comparators only.
+- The protocol defines 160 correctness and 240 performance configurations per host, two independently administered physical hosts per architecture (x86-64/ARM64), five warm-ups and twenty measured repetitions. Minimum 32,000 measured configuration-runs.
+- Exact Fraction/MPFR oracles, actual OpenMP team sizes, physical-core caps, disabled fast-math/FMA contraction and per-host runtime/memory reporting are required.
+- No physical-host experiment was executed; hosted runners and VMs are not bare-metal evidence.
+
+### AquaSignal — data-access checkpoint
+
+- The 2027 monitoring-plan deadline is 2026-12-01; it had not elapsed at the 2026-11-30 snapshot. Submission, approval, publication and implementation remain separate verification steps.
+- The NEA 2021–2025 groundwater report archive remains a retrieval blocker. No binary payload, SHA-256, data values or reuse terms were verified in this run.
+- Existing NEA122–124 access and Decree 424 privacy gates remain fail-closed; no raw samples, owner identifiers or private-well coordinates were accessed or committed.
+
+### INFRA-001 — governance read-back
+
+- Main reports protected=false; repository rulesets count is zero. The detailed classic protection endpoint returned HTTP 403, so the exact required-check configuration could not be enumerated.
+- PR #429 remains open and diverged, 14 ahead / 651 behind current Main, 8 changed files; current mergeable state is unknown. Keep it unmerged.
+- PR #501 and #502 were merged through the GitHub PR merge endpoint with exact expected head SHAs. PR #499's earlier closed/merged=false state despite its head appearing as a second parent of Main commit 59ebef is recorded as a prior provenance anomaly.
+- No protection setting, private backup, signing key, production database or restore target was accessed or changed.
+
+### Portfolio and publication
+
+- Five active streams: AquaSignal / 006, NOEMA-005, NOEMA-007, INFRA-001 and NOEMA-009.
+- Catalogue: 68 Preliminary / 0 Published. No new stream added; no Published promotion.
+- PR #501 exact head 7da0aca: Quality 1,613 passed / 1 optional skip; WRP and native x86-64/ARM64 passed.
+- PR #502 exact head fa6491: Quality 1,621 passed / 1 optional skip; WRP and native x86-64/ARM64 passed.
+- Final Main e0ca76: Quality 1,621 passed / 1 optional skip; WRP passed; Pages build and deploy both passed.
+
+Full audit: docs/run-audits/2026-11-30-run-110.md.
+
 ## Run109 — 2026-11-30
 
 **Inspected Main at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. Run109 work began on separate research branches. NOEMA-005 PR #497 was merged after exact-head validation at Main commit `db0e33961e1b76b3650fb0ecbdeb6cbdbc704715`; PR #499 is being reconciled onto that Main without discarding either Git history.
