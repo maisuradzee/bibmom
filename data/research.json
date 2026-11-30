@@ -5696,10 +5696,10 @@
       "title": "საქართველოს 2027 წლის წყლის რესურსების სახელმწიფო მონიტორინგის გეგმის მტკიცებულებათა მდგომარეობა",
       "date": "2026-11-30",
       "category": "წყლის რესურსების მმართველობა და მტკიცებულებათა მიკვლევადობა",
-      "summary": "საქართველოს მთავრობის №447/2026 დადგენილების მუხლი 3(2)(ა) ადგენს, რომ NEA-მ წლიური წყლის რესურსების მონიტორინგის გეგმა მინისტრს დასამტკიცებლად არაუგვიანეს 1 დეკემბრისა უნდა წარუდგინოს. Run104-ის 2026-11-30 snapshot-ზე 2027 წლის გეგმის წარდგენა, დამტკიცება, გამოქვეყნება, განხორციელება და მონაცემებზე წვდომა ცალ-ცალკე unverified-ია. სინთეზურად შემოწმებული ვალიდატორი ვადის გასვლას წარდგენის არარსებობად არ განმარტავს და მტკიცებულების მდგომარეობებს ერთმანეთისგან აცალკევებს.",
+      "summary": "საქართველოს მთავრობის №447/2026 დადგენილების მუხლი 3(2)(ა) ადგენს, რომ NEA-მ წლიური წყლის რესურსების მონიტორინგის გეგმა მინისტრს დასამტკიცებლად არაუგვიანეს 1 დეკემბრისა უნდა წარუდგინოს. 2026-11-30-ის განახლებული snapshot-ზე ხუთივე სამართლებრივი/ოპერაციული ეტაპი ცალ-ცალკე unverified რჩება. WIS Georgia-ის ოფიციალური landing page ადასტურებს მონაცემთა პორტალის არსებობას, მაგრამ ამ reader-ში Freshwater ბმულიდან მონაცემთა view/API არ იქნა მიღებული; ეს არც პორტალის გაუმართაობას და არც გეგმის არწარდგენას არ ამტკიცებს.",
       "file": "research/preprints/NOEMA-2026-071-decree447-2027-monitoring-plan-evidence.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "წყლის რესურსების მონიტორინგის დაგეგმვისა და განხორციელების წესის დამტკიცების შესახებ — საქართველოს მთავრობის დადგენილება №447",
@@ -5724,6 +5724,18 @@
           "publication_date": "2026-11-26",
           "publication_note": "Announcement says the report and field methodology were prepared; it does not establish the 2027 plan submission, approval, public release, implementation or reuse rights.",
           "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Water Information System of Georgia — Welcome",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia"
+          ],
+          "citation": "Water Information System of Georgia. Official landing page, undated; accessed 30 November 2026.",
+          "url": "https://wis.mepa.gov.ge/Home/Welcome",
+          "type": "primary-official-data-portal",
+          "publication_date": "undated",
+          "publication_note": "The landing page describes WIS Georgia as a gateway to freshwater and marine-resource information. The content reader did not resolve the Freshwater link to a data view or API; no dataset or 2027 plan receipt was retrieved.",
+          "accessed_at": "2026-11-30"
         }
       ],
       "methodology": {
@@ -5742,14 +5754,22 @@
           "data_access"
         ],
         "validation": "Deterministic Python unit tests with synthetic milestone evidence and explicit as_of dates.",
-        "evidence_rule": "Absence of a public copy is not evidence of non-submission; deadline expiry leaves the milestone unverified unless an official document is inspected."
+        "evidence_rule": "Absence of a public copy is not evidence of non-submission; deadline expiry leaves the milestone unverified unless an official document is inspected.",
+        "public_portal_access_check": {
+          "snapshot_at": "2026-11-30T12:09:20+04:00",
+          "portal_url": "https://wis.mepa.gov.ge/Home/Welcome",
+          "observation": "official landing page read; Freshwater link click returned to the Welcome landing page in this content reader",
+          "interpretation": "reader navigation limitation only; not evidence that the portal is broken or that the 2027 plan was not submitted",
+          "milestone_effect": "none; submission, approval, public release, implementation and data access remain unverified"
+        }
       },
       "limitations": [
         "No 2027 plan submission receipt or plan copy was retrieved; this is not evidence of non-submission.",
         "Ministerial approval, public release, implementation and data access were not verified.",
         "The Decree 447 Annex DOCX was rejected as application/msword by the available reader and direct download failed; annex-specific parameters and sampling frequencies are not encoded.",
         "The validator checks metadata and state transitions only; it does not fetch/authenticate official content or make a legal-compliance determination.",
-        "The NEA 2021–2025 groundwater RAR archive remains uninspected; its bytes, hash and reuse terms are unknown."
+        "The NEA 2021–2025 groundwater RAR archive remains uninspected; its bytes, hash and reuse terms are unknown.",
+        "The WIS Georgia landing page is a discovery gateway. The reader did not retrieve the underlying freshwater data view/API; no claim is made that the portal is broken or that data are unavailable through other access routes."
       ]
     },
     {
