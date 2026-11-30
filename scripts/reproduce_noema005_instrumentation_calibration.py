@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/noema-005"
-B64 = DATA / "instrumentation-calibration-run128-2026-11-30.json.gz.b64"
+B64_PARTS = [DATA / f"instrumentation-calibration-run128-2026-11-30.part-{i}.b64" for i in (1, 2, 3)]
 MANIFEST = DATA / "instrumentation-calibration-run128-2026-11-30.manifest.json"
 SCHEMA = DATA / "instrumentation-calibration-run128-2026-11-30.schema.json"
 SOURCE = ROOT / "data/noema-005/frozen-sources/run128/noema005_instrumentation_calibration.c"
@@ -18,7 +18,8 @@ def sha256(value: bytes) -> str:
 
 def load_report() -> dict:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    compressed = base64.b64decode(B64.read_text(encoding="ascii").strip(), validate=True)
+    encoded = "".join(part.read_text(encoding="ascii").strip() for part in B64_PARTS)
+    compressed = base64.b64decode(encoded, validate=True)
     if sha256(compressed) != manifest["gzip_sha256"]:
         raise ValueError("compressed artifact SHA-256 mismatch")
     raw = gzip.decompress(compressed)
