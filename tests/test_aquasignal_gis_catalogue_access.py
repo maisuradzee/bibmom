@@ -109,6 +109,8 @@ class AquaSignalGisCatalogueAccessTests(unittest.TestCase):
             "http://example.org/data",
             "https://user:password@example.org/data",
             "https://example.org/\nheader",
+            "https://example.org/data?access_token=secret",
+            "https://example.org/data#api_key=secret",
             "https:///missing-host",
             "not-a-url",
         ):
