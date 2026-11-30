@@ -51,6 +51,16 @@ def reproduce(snapshot: dict[str, Any]) -> dict[str, Any]:
     youth = values["youth_age_18_24_approx"]
     investment = values["identified_investment_usd_approx"]
     countries = snapshot["analyzed_countries"]
+    country_verification = source["country_list_verification"]
+    if (
+        country_verification["status"] != "exact_match"
+        or country_verification["source_country_count"] != total
+        or country_verification["snapshot_country_count"] != total
+        or country_verification["matched_count"] != total
+        or country_verification["missing"]
+        or country_verification["extra"]
+    ):
+        raise ValueError("official WMO footnote country-list reconciliation is not an exact match")
 
     if len(countries) != total or len(set(countries)) != total:
         raise ValueError("analyzed country list must be unique and match the roadmap denominator")
