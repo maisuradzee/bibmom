@@ -1,13 +1,11 @@
 from __future__ import annotations
 
+import json
 import unittest
-from pathlib import Path
 
 from scripts.reproduce_noema005_measurement_order import DATA, SCHEMA, generate_schedule, reproduce
 from scripts.run_noema005_memory_bandwidth_counterbalanced import purpose_metadata
 from scripts.validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_report
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class CounterbalancedWorkingSetSweepTests(unittest.TestCase):
