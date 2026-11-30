@@ -34,7 +34,7 @@ class NOEMA007WMO2026ContextTests(unittest.TestCase):
         self.assertIn("No country-level join", self.note)
 
     def test_four_pillar_gap_and_association_are_not_overstated(self):
-        self.assertIn("fewer than half", self.note)
+        self.assertIn("fewer than half", self.note.lower())
         self.assertIn("6.1 times lower", self.note)
         self.assertIn("3.2 times fewer", self.note)
         self.assertIn("associations, not causal effects", self.note)
