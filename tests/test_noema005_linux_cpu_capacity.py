@@ -47,6 +47,27 @@ class LinuxCpuCapacityTests(unittest.TestCase):
         resolved = resolve_cgroup2_path("/tenant/job", mounts)
         self.assertEqual(resolved, (Path("/tmp/cgroup mount/job"), Path("/tmp/cgroup mount"), "/tenant"))
 
+    def test_ambiguous_equally_specific_mounts_are_not_guessed(self):
+        mounts = [("/tenant", "/mnt/a"), ("/tenant", "/mnt/b")]
+        self.assertIsNone(resolve_cgroup2_path("/tenant/job", mounts))
+
+    def test_empty_effective_cpuset_is_a_warning_not_zero_or_unlimited(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mountpoint = Path(directory) / "cg"
+            mountpoint.mkdir()
+            (mountpoint / "cpuset.cpus.effective").write_text("", encoding="utf-8")
+            def read_text(path: Path):
+                try:
+                    return path.read_text(encoding="utf-8")
+                except OSError:
+                    return None
+            mountinfo = f"29 23 0:26 / {mountpoint} rw - cgroup2 cgroup rw\\n"
+            result = collect_linux_cpu_capacity("0::/job\\n", mountinfo, None, read_text)
+            self.assertTrue(result["parse_warning"])
+            self.assertEqual(result["status"], "partial")
+            self.assertIsNone(result["cpuset_effective_cpu_count"])
+            self.assertIsNone(result["visible_cgroup_cpu_capacity_upper_bound"])
+
     def test_ancestor_quota_and_effective_cpuset_are_combined_without_path_output(self):
         with tempfile.TemporaryDirectory() as directory:
             mountpoint = Path(directory) / "cgroup"
