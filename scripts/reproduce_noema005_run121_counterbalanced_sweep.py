@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Reproduce the frozen Run121 NOEMA-005 counterbalanced four-size sweep."""
 from __future__ import annotations
-import argparse, hashlib, json, lzma, tempfile
+import argparse, hashlib, json, lzma, sys, tempfile
 from pathlib import Path
 from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
-from scripts.validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_sweep
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_noema005_memory_working_set_counterbalanced_sweep import validate_counterbalanced_sweep
 ARCHIVE = ROOT / "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.json.xz"
 MANIFEST = ROOT / "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.manifest.json"
 MANIFEST_SCHEMA = ROOT / "data/noema-005/frozen-results/NOEMA-2026-005-MEMORY-004-run121-2026-11-30.manifest.schema.json"
