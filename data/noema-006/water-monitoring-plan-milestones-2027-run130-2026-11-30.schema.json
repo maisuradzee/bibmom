@@ -24,7 +24,7 @@
       "const": "AQUASIGNAL-2027-PLAN-MILESTONES-RUN130"
     },
     "snapshot_date": {
-      "const": "2026-11-30",
+      "type": "string",
       "format": "date"
     },
     "observed_at": {
@@ -98,7 +98,11 @@
           "format": "date"
         },
         "status_at_snapshot": {
-          "const": "upcoming_at_snapshot"
+          "enum": [
+            "upcoming_at_snapshot",
+            "elapsed_at_snapshot",
+            "unknown_at_snapshot"
+          ]
         }
       }
     },
