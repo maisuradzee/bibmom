@@ -37,6 +37,9 @@ class Noema005WorkingSetSummaryTests(unittest.TestCase):
         text = " ".join(data["interpretation"] + data["limitations"]).lower()
         self.assertIn("not dram bandwidth", text)
         self.assertIn("physical-host", text)
+        comparison = json.loads((ROOT / "data/noema-005/memory-working-set-sweep-cross-runner-comparison-2026-11-30.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(comparison["runs"]), 3)
+        self.assertIn("Do not pool", " ".join(comparison["cross_run_findings"]))
 
 
 if __name__ == "__main__":
