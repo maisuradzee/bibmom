@@ -28,7 +28,7 @@ class Run136StatusSyncTests(unittest.TestCase):
         for term in ("Protocol revision 3", "OMP_WAIT_POLICY=PASSIVE",
                      "physical x86-64/ARM64", "alternate compiler/OpenMP runtime"):
             self.assertIn(term, n5["next_step"])
-        n9 = next(s for s in portfolio["streams"] if s["id"] == "NOEMA-2026-009")
+        n9 = next(s for s in portfolio["streams"] if s["id"] == "NOEMA-2026-095")
         self.assertIn("54/40%", n9["next_step"])
         self.assertIn("XLSX remains unretrieved", n9["next_step"])
 
