@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA INFRA-001 Run123 PR divergence read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "evidence_status",
+    "observed_at_utc",
+    "main_sha",
+    "repository_visibility",
+    "pull_requests",
+    "repository_governance",
+    "interpretation",
+    "sources",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "audit_id": {
+      "const": "NOEMA-INFRA-001-RUN123-PR-DIVERGENCE"
+    },
+    "evidence_status": {
+      "const": "REPRODUCED_RESULT"
+    },
+    "observed_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "main_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "repository_visibility": {
+      "const": "public"
+    },
+    "pull_requests": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "title",
+          "url",
+          "state",
+          "draft",
+          "merged",
+          "mergeable",
+          "head_branch",
+          "head_sha",
+          "declared_base_sha",
+          "current_main_sha",
+          "merge_base_sha",
+          "ahead_by",
+          "behind_by",
+          "compare_status",
+          "changed_files",
+          "submitted_review_count",
+          "decision"
+        ],
+        "properties": {
+          "number": {
+            "enum": [
+              429,
+              358
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "state": {
+            "const": "open"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "merged": {
+            "const": false
+          },
+          "mergeable": {
+            "type": "boolean"
+          },
+          "head_branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "head_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "declared_base_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "current_main_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "merge_base_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "ahead_by": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "behind_by": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "compare_status": {
+            "const": "diverged"
+          },
+          "changed_files": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "submitted_review_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "decision": {
+            "const": "hold_unmerged"
+          }
+        }
+      }
+    },
+    "repository_governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main_branch_protection_status",
+        "repository_rulesets_status",
+        "reason",
+        "owner_action_required"
+      ],
+      "properties": {
+        "main_branch_protection_status": {
+          "const": "not_observed"
+        },
+        "repository_rulesets_status": {
+          "const": "not_observed"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 30
+        },
+        "owner_action_required": {
+          "const": true
+        }
+      }
+    },
+    "interpretation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "role"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  }
+}
