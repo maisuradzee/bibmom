@@ -24,7 +24,8 @@ _WINDOW_FIELDS = {"start_utc", "end_utc"}
 _PRIVACY_FIELDS = {
     "aggregation_only", "person_level_records_included", "direct_identifiers_included",
     "disability_or_mobility_status_included", "exact_coordinates_included",
-    "raw_message_content_included", "small_cell_suppression_applied",
+    "raw_message_content_included", "device_ids_included", "raw_device_logs_included",
+    "small_cell_suppression_applied",
     "minimum_cell_size", "data_controller_approved", "privacy_reviewer_approved",
     "approval_date_utc",
 }
@@ -33,7 +34,7 @@ _COUNT_FIELDS = (
     "comprehension_assessed_n", "comprehension_correct_n",
     "action_feasibility_assessed_n", "action_feasible_n",
 )
-_CELL_FIELDS = {"channel", "language_code", "format", *_COUNT_FIELDS}
+_CELL_FIELDS = {"channel", "language_code", "format", "presence_context", "presence_context_basis", "presence_context_source_ref", *_COUNT_FIELDS}
 _CHANNELS = {
     "cell_broadcast", "sms", "radio", "siren", "official_app",
     "community_relay", "broadcast_tv", "other",
@@ -48,6 +49,9 @@ _LANGUAGE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?$")
 _RECORD_ID = re.compile(r"^wa_[A-Za-z0-9_-]{8,48}$")
 _AREA_CODE = re.compile(r"^[A-Z0-9][A-Z0-9_-]{1,31}$")
 _WARNING_REF = re.compile(r"^[A-Za-z0-9_-]{4,64}$")
+_PRESENCE_REF = re.compile(r"^(SYNTH|SRC|NOT)-[A-Za-z0-9_-]{3,48}$")
+_PRESENCE_CONTEXTS = {"usual_resident_presence", "temporary_presence", "transit_or_service_hub_presence", "work_or_school_presence", "movement_constraint_accessibility", "not_assessed"}
+_PRESENCE_BASES = {"official_aggregate", "transport_aggregate", "facility_occupancy_aggregate", "community_partner_aggregate", "synthetic", "not_assessed"}
 
 
 def _exact_fields(value: Any, expected: set[str], label: str) -> dict[str, Any]:
@@ -116,7 +120,7 @@ def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
     for field in (
         "person_level_records_included", "direct_identifiers_included",
         "disability_or_mobility_status_included", "exact_coordinates_included",
-        "raw_message_content_included",
+        "raw_message_content_included", "device_ids_included", "raw_device_logs_included",
     ):
         if privacy.get(field) is not False:
             raise WarningAccessibilityValidationError(f"{field} must be false")
@@ -137,16 +141,33 @@ def validate_warning_accessibility_record(record: dict[str, Any]) -> None:
     cells = record.get("cells")
     if not isinstance(cells, list) or not cells:
         raise WarningAccessibilityValidationError("cells must be a non-empty array")
-    seen: set[tuple[str, str, str]] = set()
+    seen: set[tuple[str, str, str, str]] = set()
     for index, raw_cell in enumerate(cells):
         cell = _exact_fields(raw_cell, _CELL_FIELDS, f"cell {index}")
-        key = (cell["channel"], cell["language_code"], cell["format"])
+        key = (cell["channel"], cell["language_code"], cell["format"], cell["presence_context"])
         if cell["channel"] not in _CHANNELS or cell["format"] not in _FORMATS:
             raise WarningAccessibilityValidationError(f"cell {index} channel or format is not supported")
         if not isinstance(cell["language_code"], str) or not _LANGUAGE.fullmatch(cell["language_code"]):
             raise WarningAccessibilityValidationError(f"cell {index} language_code has an invalid shape")
+        if cell["presence_context"] not in _PRESENCE_CONTEXTS:
+            raise WarningAccessibilityValidationError(f"cell {index} presence_context is not supported")
+        if cell["presence_context_basis"] not in _PRESENCE_BASES:
+            raise WarningAccessibilityValidationError(f"cell {index} presence_context_basis is not supported")
+        source_ref = cell["presence_context_source_ref"]
+        if not isinstance(source_ref, str) or not _PRESENCE_REF.fullmatch(source_ref):
+            raise WarningAccessibilityValidationError(f"cell {index} presence_context_source_ref has an invalid shape")
+        if cell["presence_context"] == "not_assessed":
+            if cell["presence_context_basis"] != "not_assessed" or not source_ref.startswith("NOT-"):
+                raise WarningAccessibilityValidationError("not_assessed presence context requires not_assessed basis and NOT source reference")
+        elif cell["presence_context_basis"] == "not_assessed":
+            raise WarningAccessibilityValidationError("assessed presence context cannot use not_assessed basis")
+        if record_type == "synthetic_fixture":
+            if cell["presence_context_basis"] != "synthetic" or not source_ref.startswith("SYNTH-"):
+                raise WarningAccessibilityValidationError("synthetic fixture presence context requires synthetic basis and SYNTH source reference")
+        elif cell["presence_context_basis"] == "synthetic" or not source_ref.startswith(("SRC-", "NOT-")):
+            raise WarningAccessibilityValidationError("observed aggregate presence context requires a non-synthetic source reference")
         if key in seen:
-            raise WarningAccessibilityValidationError("duplicate channel-language-format cell")
+            raise WarningAccessibilityValidationError("duplicate channel-language-format-presence-context cell")
         seen.add(key)
 
         values: dict[str, int] = {}
@@ -197,6 +218,9 @@ def compute_warning_accessibility_metrics(record: dict[str, Any]) -> dict[str, A
             "channel": cell["channel"],
             "language_code": cell["language_code"],
             "format": cell["format"],
+            "presence_context": cell["presence_context"],
+            "presence_context_basis": cell["presence_context_basis"],
+            "presence_context_source_ref": cell["presence_context_source_ref"],
             "human_receipt": _rate(
                 cell["received_n"], cell["receipt_assessed_n"],
                 "respondents_assessed_for_warning_receipt"

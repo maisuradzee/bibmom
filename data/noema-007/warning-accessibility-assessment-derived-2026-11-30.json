@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-047",
+  "record_id": "wa_synthetic_20261129_01",
+  "evidence_status": "synthetic_fixture",
+  "synthetic_fixture_only": true,
+  "cell_metrics": [
+    {
+      "channel": "sms",
+      "language_code": "ka",
+      "format": "plain_text",
+      "presence_context": "usual_resident_presence",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-001",
+      "human_receipt": {
+        "numerator": 80,
+        "denominator": 90,
+        "rate": 0.888889,
+        "denominator_unit": "respondents_assessed_for_warning_receipt"
+      },
+      "message_comprehension": {
+        "numerator": 60,
+        "denominator": 70,
+        "rate": 0.857143,
+        "denominator_unit": "respondents_assessed_for_comprehension"
+      },
+      "action_feasibility": {
+        "numerator": 70,
+        "denominator": 90,
+        "rate": 0.777778,
+        "denominator_unit": "respondents_assessed_for_action_feasibility"
+      }
+    },
+    {
+      "channel": "community_relay",
+      "language_code": "gss",
+      "format": "sign_language_video",
+      "presence_context": "movement_constraint_accessibility",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-002",
+      "human_receipt": {
+        "numerator": 20,
+        "denominator": 25,
+        "rate": 0.8,
+        "denominator_unit": "respondents_assessed_for_warning_receipt"
+      },
+      "message_comprehension": {
+        "numerator": 16,
+        "denominator": 18,
+        "rate": 0.888889,
+        "denominator_unit": "respondents_assessed_for_comprehension"
+      },
+      "action_feasibility": {
+        "numerator": 19,
+        "denominator": 25,
+        "rate": 0.76,
+        "denominator_unit": "respondents_assessed_for_action_feasibility"
+      }
+    },
+    {
+      "channel": "sms",
+      "language_code": "en",
+      "format": "plain_text",
+      "presence_context": "temporary_presence",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-003",
+      "human_receipt": {
+        "numerator": 30,
+        "denominator": 35,
+        "rate": 0.857143,
+        "denominator_unit": "respondents_assessed_for_warning_receipt"
+      },
+      "message_comprehension": {
+        "numerator": 25,
+        "denominator": 28,
+        "rate": 0.892857,
+        "denominator_unit": "respondents_assessed_for_comprehension"
+      },
+      "action_feasibility": {
+        "numerator": 20,
+        "denominator": 35,
+        "rate": 0.571429,
+        "denominator_unit": "respondents_assessed_for_action_feasibility"
+      }
+    },
+    {
+      "channel": "radio",
+      "language_code": "ka",
+      "format": "audio",
+      "presence_context": "transit_or_service_hub_presence",
+      "presence_context_basis": "synthetic",
+      "presence_context_source_ref": "SYNTH-PRES-004",
+      "human_receipt": {
+        "numerator": 50,
+        "denominator": 60,
+        "rate": 0.833333,
+        "denominator_unit": "respondents_assessed_for_warning_receipt"
+      },
+      "message_comprehension": {
+        "numerator": 40,
+        "denominator": 45,
+        "rate": 0.888889,
+        "denominator_unit": "respondents_assessed_for_comprehension"
+      },
+      "action_feasibility": {
+        "numerator": 35,
+        "denominator": 60,
+        "rate": 0.583333,
+        "denominator_unit": "respondents_assessed_for_action_feasibility"
+      }
+    }
+  ],
+  "pooled_across_cells": false,
+  "causal_effect_estimated": false,
+  "endpoint_delivery_is_human_receipt": false,
+  "personal_mobility_status_collected": false,
+  "device_ids_collected": false,
+  "raw_device_logs_collected": false,
+  "georgia_pilot_data_present": false,
+  "limitations": [
+    "Synthetic software fixture only; it is not an observed warning event or pilot dataset.",
+    "Receipt, comprehension and action-feasibility denominators are separate and must not be pooled across cells.",
+    "A channel-language-format test result does not establish population-wide warning effectiveness or a causal protective effect.",
+    "The minimum cell size is an engineering suppression floor, not a legal safe harbor or a guarantee against re-identification.",
+    "Presence-context values are coarse area-time categories, not individual mobility, disability, migration or health attributes.",
+    "Synthetic presence-context source references are placeholders; no observed population, transport, facility or community data were accessed."
+  ]
+}
