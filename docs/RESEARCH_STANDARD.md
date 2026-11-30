@@ -171,3 +171,16 @@ When mobility matters, use only coarse, source-attributed area-time presence con
 Observed aggregates require a named source reference, data-controller approval, independent privacy review, a documented denominator and period, and review of repeated-release/auxiliary-data disclosure risk. Small-cell suppression is a control, not a legal safe harbor. A minimum cell-size threshold does not by itself guarantee anonymity. Synthetic fixtures must remain labelled synthetic and must never be presented as observed population or event data.
 
 Country-level MHEWS capability counts, app downloads, device-delivery logs and national policy existence are not population-level warning reach or warning-to-action outcomes. State the analysis unit and evidence class explicitly; causal claims require a separate identification strategy and suitable data.
+
+
+## 11. Portal metadata versus document payload
+
+A portal record, a procedure-status row, a publication timestamp and the underlying report bytes are distinct evidence objects.
+
+- Record the **procedure start/status date**, **portal publication timestamp**, **document issue date** and **accessed-at date** in separate fields. Never promote one date into another because it is the only date visible.
+- Use an explicit retrieval state such as `metadata_only` when the portal record is inspected but the document payload is not obtained. A metadata-only read-back does not mean the report was retrieved, reviewed, hashed or accepted.
+- Blank attachment/document cells in a text-rendered portal view are observations about that view only. They do not prove that a document is absent or unavailable through interactive, authenticated or alternate routes.
+- Compute SHA-256 only from the exact bytes actually retrieved. Do not create placeholder hashes or infer a file's contents from a title, notice or related-document row.
+- Keep procedure events separate. A same-date related-document entry is not proof of causation unless the document text or an authoritative decision establishes the link.
+- Missing public evidence does not prove non-submission, legal breach, server outage or non-compliance. Record the exact missing item and keep the claim unverified.
+- For accessibility studies, keep area-time presence context separate from message channel and format. Do not encode or infer a person's mobility, disability or migration status from a presence-context category.

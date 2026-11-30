@@ -31,6 +31,13 @@ class Noema009EIAReviewEvidenceTests(unittest.TestCase):
         Draft202012Validator(self.derived_schema, format_checker=FormatChecker()).validate(self.derived)
         self.assertEqual(validate_eia_review_record(self.record), self.derived)
 
+    def test_metadata_only_portal_readback_does_not_imply_report_retrieval(self):
+        self.assertEqual(self.record["notice"]["portal_record_retrieval"], "retrieved_metadata_only")
+        self.assertFalse(self.record["verification"]["eia_report_retrieved"])
+        self.assertIsNone(self.record["verification"]["eia_report_sha256"])
+        self.assertIsNone(self.record["verification"]["portal_publication_date"])
+        self.assertEqual(validate_eia_review_record(self.record), self.derived)
+
     def test_procedure_start_date_is_not_promoted_to_publication_date(self):
         candidate = copy.deepcopy(self.record)
         candidate["notice"]["notice_publication_date"] = candidate["notice"]["notice_start_date"]

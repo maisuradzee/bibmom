@@ -1,6 +1,6 @@
 # NOEMA-2026-065 — Bakuriani and Didi Mitarbi wastewater EIA: process chronology and public-review evidence
 
-**Date:** 2026-11-30 · **Version:** 1.1 · **Status:** Preliminary · **Stream:** NOEMA-2026-009 / Global WASH  
+**Date:** 2026-11-30 · **Version:** 1.2 · **Status:** Preliminary · **Stream:** NOEMA-2026-009 / Global WASH  
 **Evidence boundary:** official notice and portal metadata only; the current EIA report's technical contents have not been extracted or reviewed.
 
 ## Research question
@@ -185,3 +185,29 @@ python -m unittest discover -s tests -p 'test_noema009_eia_review_evidence.py' -
 3. World Bank Group / IFC, Environmental, Health, and Safety Guidelines for Water and Sanitation (10 December 2007): https://www.ifc.org/content/dam/ifc/doc/2000/2007-water-and-sanitation-ehs-guidelines-en.pdf
 
 **Publication status remains Preliminary.** No EIA report content, project-specific pollution, legal compliance, permit approval, commissioning or health impact has been verified.
+
+
+## Run113 — direct Environmental Information Portal read-back
+
+On 2026-11-30 the linked EI portal project record was retrieved in text view: https://ei.gov.ge/ka/info/c8b42fe7-7634-40d5-b428-aa58e2340f53
+
+The portal displays four procedure events for the named project record:
+
+| Procedure | Status | Portal status date |
+|---|---|---:|
+| Scoping | Terminated | 2023-07-11 |
+| Scoping | Completed | 2023-10-25 |
+| EIA | Terminated | 2024-09-30 |
+| EIA | Active | 2026-11-19 |
+
+The related-documents table lists deficiency letter no. 2939 registered on 2024-09-30, the same date as the prior EIA termination. The letter body was not retrieved; the same-date association does not establish causation. The current 2026 EIA public-hearing notice row has blank document/accompanying-document cells in the extracted text view. This does not prove that attachments are absent or unavailable through interactive, authenticated or alternate routes.
+
+**FACT:** the portal's rendered project record displays the four procedure statuses and related-document metadata.
+
+**REPRODUCED RESULT:** the chronology is preserved in a dated, schema-validated snapshot and regression tests.
+
+**INFERENCE:** the 2024 terminated EIA and the 2026 active EIA must be treated as distinct administrative procedure states until package scope, documents and decisions are reconciled.
+
+**NOT ESTABLISHED:** why the 2024 EIA was terminated, whether the 2026 EIA reuses any earlier design, whether the report is downloadable through another route, whether a permit has been issued, or whether any environmental impact has occurred.
+
+The hearing remains scheduled for 2026-12-29 at 14:00; written comments remain accepted through 2027-01-20 inclusive. The EIA report, non-technical summary, document no. 2939, exact portal/hearing-notice timestamps and official working-day calendar remain outstanding. No legal-compliance, pollution or health-impact conclusion is made.
