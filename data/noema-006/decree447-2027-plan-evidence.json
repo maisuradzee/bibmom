@@ -2,7 +2,7 @@
   "schema_version": 1,
   "research_id": "NOEMA-2026-071",
   "snapshot_date": "2026-11-30",
-  "snapshot_at": "2026-11-30T02:17:03+04:00",
+  "snapshot_at": "2026-11-30T12:09:20+04:00",
   "legal_basis": {
     "instrument": "საქართველოს მთავრობის დადგენილება №447",
     "adopted_on": "2026-09-15",
@@ -64,11 +64,26 @@
       "retrieval_status": "unavailable_to_current_reader",
       "observed_content_type": "application/msword",
       "impact": "Annex-specific parameter lists and sampling frequencies are not encoded in this prototype."
+    },
+    "wis_georgia_portal": {
+      "url": "https://wis.mepa.gov.ge/Home/Welcome",
+      "page_title": "Welcome to Water Information System of Georgia",
+      "accessed_at": "2026-11-30T12:09:20+04:00",
+      "statement": "The official landing page describes WIS Georgia as a gateway to data and information on freshwater and marine resources. It identifies the Ministry of Environmental Protection and Agriculture of Georgia as responsible for the contents and notes technical support from the European Environment Agency under the SEIS East project.",
+      "navigation_observation": "The content reader's click on the Freshwater link resolved back to the Welcome landing page; the underlying freshwater data view, API and downloadable dataset were not retrieved in this run.",
+      "does_not_establish": [
+        "submission of the 2027 State Water Resources Monitoring Plan",
+        "ministerial approval of the 2027 plan",
+        "public release of the 2027 plan",
+        "availability of a machine-readable monitoring-data endpoint",
+        "the licence or reuse conditions for any dataset"
+      ]
     }
   },
   "evidence_boundary": [
     "No public submission receipt or 2027 plan document was retrieved in this run; this is not evidence of non-submission.",
     "Submission, ministerial approval, public release, implementation and data access are tracked as independent evidence states.",
-    "A status marked verified requires a human review note and a digest of the inspected document; the validator checks metadata only and does not authenticate content."
+    "A status marked verified requires a human review note and a digest of the inspected document; the validator checks metadata only and does not authenticate content.",
+    "The WIS Georgia landing page is a discovery gateway only. The reader navigation result does not establish that the portal itself is broken and does not verify the 2027 plan submission or any dataset/API."
   ]
 }
