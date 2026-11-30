@@ -8,11 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PortfolioGlobalWashLocalCaseAlignmentTests(unittest.TestCase):
-    def test_noema009_remains_global_wash_and_065_is_separate_local_case(self):
+    def test_noema095_remains_global_wash_and_065_is_separate_local_case(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
         streams = {x["id"]: x for x in portfolio["streams"]}
-        global_wash = streams["NOEMA-2026-009"]
+        global_wash = streams["NOEMA-2026-095"]
         self.assertIn("JMP", global_wash["next_step"])
         self.assertIn("GLAAS", global_wash["next_step"])
         self.assertIn("NOEMA-2026-065", global_wash["next_step"])
