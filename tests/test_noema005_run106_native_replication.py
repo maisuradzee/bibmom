@@ -64,6 +64,11 @@ class Noema005Run106NativeReplicationTests(unittest.TestCase):
         self.assertTrue(any("whole-process" in item for item in self.summary["limitations"]))
         self.assertTrue(any("Five timing repetitions" in item for item in self.summary["limitations"]))
 
+    def test_public_report_sanitization_is_enforced(self):
+        self.assertTrue(self.summary["sanitization"]["applied"])
+        self.assertIn("compile_command", self.summary["sanitization"]["fields_removed"])
+        self.assertIn("all raw timing and correctness samples", self.summary["sanitization"]["fields_retained"])
+
     def test_no_bare_metal_or_independent_replication_is_claimed(self):
         self.assertTrue(any("no bare-metal" in item.lower() for item in self.summary["limitations"]))
         self.assertEqual(self.summary["status"], "preliminary")
