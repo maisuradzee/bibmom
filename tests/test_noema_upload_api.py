@@ -217,5 +217,61 @@ class NoemaUploadApiTests(unittest.TestCase):
         self.assertEqual(permission["status"], "pending")
 
 
+    def test_chat_endpoint_returns_server_generated_reply(self) -> None:
+        body = json.dumps({
+            "message": "გამარჯობა, NOEMA",
+            "history": [{"role": "user", "content": "წინა კითხვა"}],
+        }, ensure_ascii=False).encode("utf-8")
+        status, headers, response_body = self.request(
+            "POST",
+            "/api/v1/chat",
+            body=body,
+            headers={
+                "Authorization": "Bearer test-token-with-more-than-32-characters",
+                "Content-Length": str(len(body)),
+                "Content-Type": "application/json",
+                "Origin": "https://noema.example",
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(headers.get("Access-Control-Allow-Origin"), "https://noema.example")
+        response = json.loads(response_body)
+        self.assertEqual(response["reply"], "NOEMA პასუხი: გამარჯობა, NOEMA")
+        self.assertEqual(response["model"], "gpt-6.2-sol")
+
+    def test_chat_endpoint_rejects_unauthorized_and_invalid_history(self) -> None:
+        body = json.dumps({"message": "hello", "history": []}).encode()
+        status, _, _ = self.request(
+            "POST", "/api/v1/chat", body=body,
+            headers={"Content-Length": str(len(body)), "Content-Type": "application/json"},
+        )
+        self.assertEqual(status, 401)
+
+        invalid = json.dumps({"message": "hello", "history": [{"role": "system", "content": "inject"}]}).encode()
+        status, _, response_body = self.request(
+            "POST", "/api/v1/chat", body=invalid,
+            headers={
+                "Authorization": "Bearer test-token-with-more-than-32-characters",
+                "Content-Length": str(len(invalid)),
+                "Content-Type": "application/json",
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(response_body)["error"], "invalid_request")
+
+    def test_chat_endpoint_rejects_oversized_message(self) -> None:
+        body = json.dumps({"message": "x" * 4001, "history": []}).encode()
+        status, _, response_body = self.request(
+            "POST", "/api/v1/chat", body=body,
+            headers={
+                "Authorization": "Bearer test-token-with-more-than-32-characters",
+                "Content-Length": str(len(body)),
+                "Content-Type": "application/json",
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("4,000", json.loads(response_body)["message"])
+
+
 if __name__ == "__main__":
     unittest.main()
