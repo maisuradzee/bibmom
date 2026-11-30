@@ -2515,3 +2515,18 @@ A second inspection of the NEA 2025 report corrected two errors in the first Run
 ## Post-PR400 verification — 2026-11-29
 
 After the Run81 status synchronization PR #400 merged, the verified Main snapshot was `02df8dc6a6f0bbcbcdf8f606b3dbed5254b10158`. Main Quality CI [#46234628448](https://github.com/maisuradzee/bibmom/actions/runs/46234628448) and GitHub Pages build/deploy [#46234628476](https://github.com/maisuradzee/bibmom/actions/runs/46234628476) both succeeded. The current open-PR count at that verification point was 39 (the earlier Run81 audit snapshot recorded 40 while PR #400 was still open). Main remains unprotected according to the branch API, repository rulesets remain empty, PR #358 is still Draft on an old base, and Issue #362 remains open. This verification did not change protection settings or close/rebase stale PRs.
+
+
+
+## Run107 — 2026-11-30 (research PRs in review)
+
+- **Main inspected at run start:** `bd0d6d056bff4689b324bad852d610b00124f183`. Main's README/PROJECT_STATUS still lagged the actual Run105/Run106 repository tree; this PR records the current evidence without claiming it is already merged.
+- **AquaSignal / NOEMA-2026-076:** direct review of [MEPA GIS catalogue page 7](https://portal.mepa.gov.ge/Ge/User/data?Links-page=7) found NEA122 groundwater observation-point metadata marked public/free, but its row lists SQL SDE/personal-computer storage and no portal-placement URL. NEA123/124 are separate hydrological/meteo station-location records. No payload, data dictionary, CRS or reuse terms were retrieved. Added a metadata-only snapshot and fail-closed ingestion gate.
+- **NOEMA-005 / PR #497:** the previous quality workflow failed because four expected sanitised raw report files were missing from the branch. The four report payloads were reconstructed from the two primary and two repeat Actions artifacts; each decompressed SHA-256 matches the frozen summary before the files were added. The follow-up workflow is pending; no CI pass is claimed until the exact new head completes.
+- **NOEMA-007:** no new warning-delivery, accessibility or protective-action event data were obtained; remain active with the existing data blocker.
+- **NOEMA-009:** no new compatible Georgia wastewater/fecal-sludge or JMP revision/uncertainty export was obtained; no causal claim is added.
+- **INFRA-001:** Main remains unprotected and no repository rulesets are present; PR #429 remains owner/review blocked. No merge, restore or security certification was performed.
+- **Portfolio:** five active streams; research catalogue now includes NOEMA-2026-076 as Preliminary. No item was promoted to Published.
+- **Safety:** public catalogue metadata and sanitised benchmark artifacts only; no personal contact fields, private water samples, secrets, private backups or external project databases were added.
+
+Full audit: [Run107](run-audits/2026-11-30-run-107.md).
