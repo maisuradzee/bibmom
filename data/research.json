@@ -5732,8 +5732,7 @@
         "Peak RSS is whole-process and cannot be attributed to an individual algorithm.",
         "The correctness result applies only to the two frozen layouts and known expected sum.",
         "No independent peer review has been completed; the record remains Preliminary."
-      ],
-      "evidence_status": "REPRODUCED_RESULT for the frozen hosted runs; inference and hypotheses are separately labelled in the preprint."
+      ]
     }
   ]
 }
