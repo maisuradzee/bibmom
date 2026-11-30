@@ -41,7 +41,7 @@ Each size uses the existing 15-case matrix: three serial baselines plus three Op
 
 ## Cache metadata correction
 
-The existing runner used /sys/devices/system/cpu/cpu0/cache/index3/size as an L3 hint. That is not a safe identification rule: Linux exposes cache level and type as separate attributes, and cache index numbering is not guaranteed to map index3 to level 3. The revised runner enumerates index* directories and accepts a capacity only when exactly one level-3 Unified instance is identified. If there are multiple L3 instances (for example, per-socket caches) or no unambiguous entry, the L3 ratio is recorded as unknown rather than summing capacities.
+The existing runner used /sys/devices/system/cpu/cpu0/cache/index3/size as an L3 hint. That is not a safe identification rule: Linux exposes cache level and type as separate attributes, and cache index numbering is not guaranteed to map index3 to level 3. The revised runner enumerates cache index directories for every CPU, deduplicates repeated views only when shared_cpu_list and cache metadata agree, and accepts a capacity only when exactly one level-3 Unified instance is identified. If there are multiple L3 instances (for example, per-socket caches) or no unambiguous entry, the L3 ratio is recorded as unknown rather than summing capacities.
 
 The ratio is nominal working-set bytes divided by reported L3 capacity. It does not establish actual cache residency, cache misses, DRAM traffic or NUMA placement.
 
