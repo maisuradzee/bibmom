@@ -1,3 +1,53 @@
+## Run132 — final status (2026-11-30)
+
+### NOEMA-007 — official WMO country-list reconciliation
+
+The official WMO 2026-10-29 EW4All roadmap article's Footnote 2 was re-read. The frozen source snapshot's 35 named countries match the official list exactly after Unicode NFKC, case-folding and separator normalization: 35/35 matched, zero missing, zero extra. Georgia is not among these 35; that is a sample boundary, not evidence that Georgia lacks a roadmap.
+
+The source metadata now records the locator, method and verification date. The closed Draft 2020-12 schema and Decimal reproducer validate the reconciliation record. The 20/35 clear-budget share (57.1429%), 15 roadmaps outside that subset and USD 69m mean across the 20 clear-budget roadmaps remain unchanged. The 15 are not zero-budget cases; the mean is not a representative cost benchmark or a Georgian estimate. Underlying country roadmap documents and row-level budget data were not retrieved.
+
+PR #584 merged from exact head `241dd331616960fae1e78e08392478e20c8f81b1` at Main SHA `c1f0fa349e197a4294860c6a0b56fc319586dad0`. Quality CI passed.
+
+### AquaSignal / NOEMA-006 — Georgian water monitoring requirements
+
+The official Georgian Decree No.447/2026 was re-opened and checked against the existing frozen requirements record. The 1 December 2026 annual State Water Resources Monitoring Plan submission deadline is still upcoming at the 30 November snapshot. The existing record already captures observational, operational and investigative monitoring; risk-based frequency; monthly/quarterly operational monitoring; incident/unknown-cause investigative monitoring; plan-review triggers; microbiological monitoring; and the 2028 biota/sediment transition.
+
+No submission receipt, ministerial approval, public plan copy, implementation evidence or raw monitoring data was verified. The 2021–2025 groundwater report RAR remains listed by NEA but its payload, SHA-256, internal file inventory and reuse terms remain unavailable.
+
+### NOEMA-005 — numerical accuracy and parallel reduction
+
+Run130's hosted x86-64/ARM64 exact-accumulator adversarial corpus remains the latest result. Physical x86-64/ARM64 replication, alternate compiler/runtime and broader mantissa sampling remain outstanding. No general speedup, DRAM bandwidth or bare-metal claim is made.
+
+### INFRA-001 — live governance read-back
+
+Pinned to post-Run132 Main SHA `c1f0fa349e197a4294860c6a0b56fc319586dad0`, branch metadata reports `protected=false`; the repository rulesets collection is empty; the classic protection endpoint returns HTTP 403 for this integration. The 403 is not evidence of protection.
+
+Current comparisons: PR #429 14 ahead / 1,549 behind, #358 6 / 1,770, and #558 31 / 347. All are diverged and mergeable=false. No rebase, force-push, restore or protection change was performed. Owner/admin action remains required for PR-only Main protection and required checks.
+
+### NOEMA private file intake — PR #583
+
+A source review found that the API unit used `/var/lib/noema/intake` while the existing worker unit relied on a home-directory default. Because the file store has its own metadata database, the worker could not find the API's uploaded file record/object under that deployment configuration.
+
+PR #583 now explicitly sets `--intake-dir /var/lib/noema/intake` in the worker unit and adds a regression test requiring both systemd units to share the same database and intake directory. Exact head `7d059b9e3c56486b56afa6fd0b818d8c46cbf847` passed Quality CI and native replication. PR #583 remains Draft/open, 27 ahead / 26 behind Main; no merge or deployment occurred. The first-release bearer token is single-owner and must not be distributed to untrusted users.
+
+### Portfolio
+
+- AquaSignal / NOEMA-006: active; official plan milestone evidence and NEA archive payload still blocked.
+- NOEMA-005: active; hosted correctness passed, physical-host/alternate-runtime replication outstanding.
+- NOEMA-007: active; WMO list reconciliation is exact, but underlying roadmaps and operational warning-to-action data remain unavailable.
+- INFRA-001: active; Main protection and independent restore review remain owner-blocked.
+- NOEMA-009: active; JMP/GLAAS and compatible Georgian wastewater series remain data-blocked.
+
+Five streams remain active. Catalogue: 81 Preliminary / 0 Published. No study is promoted to Published without independent review.
+
+### CI, deployment and safety
+
+PR #584 exact-head Quality CI passed. Main Quality CI passed after merge; Pages deployment succeeded at Main SHA `c1f0fa349e197a4294860c6a0b56fc319586dad0`. No new Supabase project was created, no other project's database was used, and no private backup, signing key, credentials, respondent-level data, household identifier, personal water record or restricted report payload was added.
+
+Run audit: `docs/run-audits/2026-11-30-run-132.md`.
+
+---
+
 ## Run131 — final status (2026-11-30)
 
 ### NOEMA-007 — global roadmap financing and sample boundary
