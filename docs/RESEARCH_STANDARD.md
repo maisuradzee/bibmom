@@ -147,3 +147,27 @@ NOEMA-ს პირველი კვლევები ინახება `
 - Preserve the publisher's question universe, skip logic, weights, missing-value treatment and denominator. A planned, non-asked or DK/refused response must not silently become a measured zero.
 - For public country-level survey tables, record the unweighted base and suppress low-base estimates. A minimum base is a disclosure/precision guard, not proof of statistical reliability; do not imply confidence intervals when they were not computed.
 - Self-reported harm is not a laboratory measurement, regulatory compliance result, clinical diagnosis or operational hazard signal. Keep these evidence types separate in schemas, reports and user-facing claims.
+
+
+## Warning reach, mobility context and denominator integrity
+
+For early-warning research, preserve the full evidence chain as distinct stages:
+
+1. authority issues a warning;
+2. a channel transmits it;
+3. an endpoint reports delivery;
+4. a person confirms receipt;
+5. the person understands the message;
+6. the recommended protective action is feasible;
+7. the person reports taking action;
+8. an action or protective outcome is independently verified.
+
+Endpoint delivery is not human receipt. Human receipt is not comprehension. Comprehension is not action feasibility, and reported action is not independently verified protection. Never collapse these stages into one "coverage" or "effectiveness" score.
+
+Keep numerator, denominator, unit, period, area and denominator basis explicit for every metric. Do not pool cells that differ by channel, language, format, area-time presence context, measurement period, unit or denominator basis. Unknown and not-assessed values remain explicit; do not impute them as zero or as resident population.
+
+When mobility matters, use only coarse, source-attributed area-time presence contexts (for example usual resident presence, temporary presence, transit/service hub, work/school, movement-constraint accessibility, or not assessed). These are aggregate settings, not person-level mobility, disability, migration, health or legal status. Do not collect exact GPS, device IDs, raw device logs, movement histories or raw message content for this purpose.
+
+Observed aggregates require a named source reference, data-controller approval, independent privacy review, a documented denominator and period, and review of repeated-release/auxiliary-data disclosure risk. Small-cell suppression is a control, not a legal safe harbor. A minimum cell-size threshold does not by itself guarantee anonymity. Synthetic fixtures must remain labelled synthetic and must never be presented as observed population or event data.
+
+Country-level MHEWS capability counts, app downloads, device-delivery logs and national policy existence are not population-level warning reach or warning-to-action outcomes. State the analysis unit and evidence class explicitly; causal claims require a separate identification strategy and suitable data.
