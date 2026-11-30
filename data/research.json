@@ -5744,7 +5744,8 @@
         "Peak RSS is whole-process and cannot be attributed to an individual algorithm.",
         "The correctness result applies only to the two frozen layouts and known expected sum.",
         "No independent peer review has been completed; the record remains Preliminary.",
-        "Run-to-run speedup variation was substantial on x86-64; shared-host contention, CPU frequency and scheduling are plausible confounders but were not measured."
+        "Run-to-run speedup variation was substantial on x86-64; shared-host contention, CPU frequency and scheduling are plausible confounders but were not measured.",
+        "The Run108 C/Python harness tests serial partition and merge-tree order; it does not execute concurrent OpenMP threads. Hosted x86-64 and ARM64 jobs are from the same CI provider, not independent physical hosts."
       ]
     }
   ]
