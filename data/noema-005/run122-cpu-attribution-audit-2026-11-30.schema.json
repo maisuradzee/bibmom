@@ -19,7 +19,8 @@
     "process_cpu_to_wall_by_requested_team",
     "process_cpu_capacity_diagnostic",
     "eight_worker_comparison",
-    "limitations"
+    "limitations",
+    "source_timing_window_audit"
   ],
   "properties": {
     "schema_version": {
@@ -253,6 +254,42 @@
       "items": {
         "type": "string",
         "minLength": 10
+      }
+    },
+    "source_timing_window_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_path",
+        "source_sha256",
+        "process_cpu_start_line",
+        "wall_start_line",
+        "wall_end_line",
+        "process_cpu_end_line",
+        "process_cpu_window_relation"
+      ],
+      "properties": {
+        "source_path": {
+          "const": "scripts/noema005_memory_bandwidth_counterbalanced.c"
+        },
+        "source_sha256": {
+          "const": "3b9554ba3c2a43544ee7a758291f350500b4a921e6885f8fd6c147eae1f681a3"
+        },
+        "process_cpu_start_line": {
+          "const": 169
+        },
+        "wall_start_line": {
+          "const": 170
+        },
+        "wall_end_line": {
+          "const": 173
+        },
+        "process_cpu_end_line": {
+          "const": 174
+        },
+        "process_cpu_window_relation": {
+          "const": "extends_outside_wall_window"
+        }
       }
     }
   },

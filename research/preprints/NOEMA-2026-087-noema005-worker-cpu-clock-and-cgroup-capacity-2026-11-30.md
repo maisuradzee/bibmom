@@ -191,3 +191,21 @@ A new standard-library analysis script re-reads the frozen Run122 artifact and i
 - Command: `python scripts/analyze_noema005_run122_cpu_attribution.py --check`
 
 The original Run122 raw artifact, archive, manifest and tested source remain immutable. This analysis does not replace the need for independently administered physical x86-64 and ARM64 hosts, per-worker affinity evidence, hardware counters or a resident-array DRAM experiment.
+
+
+### Run123 source-level timing-window audit
+
+The exact C source SHA-256 recorded in the Run122 reports is `3b9554ba3c2a43544ee7a758291f350500b4a921e6885f8fd6c147eae1f681a3`. Static inspection of that source found:
+
+- line 169: process CPU start (`CLOCK_PROCESS_CPUTIME_ID`);
+- line 170: wall start (`CLOCK_MONOTONIC`);
+- line 173: wall end;
+- line 174: process CPU end.
+
+Therefore the process CPU measurement interval **extends outside** the wall-clock interval. The process clock includes CPU time sampled before wall timing begins and after wall timing ends. Linux documents `CLOCK_PROCESS_CPUTIME_ID` as CPU time consumed by all threads in the process and `CLOCK_THREAD_CPUTIME_ID` as CPU time consumed by the calling thread: https://www.man7.org/linux/man-pages/man2/clock_gettime.2.html
+
+**FACT:** the timer windows are not nested.  
+**INFERENCE:** this scope mismatch confounds process-CPU/wall ratios and is a plausible contributor to the seven small-working-set outliers. The available samples do not quantify how much of each outlier comes from the timing-window skew.  
+**UNTESTED IDEA:** reverse the sampling order so wall timing begins before process CPU timing and process CPU timing ends before wall timing; then rerun the same counterbalanced sweep and verify that the process/worker clock discrepancy is reduced. This is a protocol correction to test, not a claim that it will explain every outlier.
+
+The Run122 source and frozen artifact remain immutable. The correction is reserved for a separate PR and a new exact-head run.

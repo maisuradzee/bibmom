@@ -24,6 +24,11 @@ class Noema005Run122CpuAttributionTests(unittest.TestCase):
         self.assertEqual(result["validated_measurement_samples"], 300)
         self.assertEqual(result["recomputed_speedup_values"], 48)
         self.assertEqual(result["worker_clock_sample_checks"], 300)
+        timing = result["source_timing_window_audit"]
+        self.assertEqual(timing["source_sha256"], "3b9554ba3c2a43544ee7a758291f350500b4a921e6885f8fd6c147eae1f681a3")
+        self.assertEqual(timing["process_cpu_window_relation"], "extends_outside_wall_window")
+        self.assertLess(timing["process_cpu_start_line"], timing["wall_start_line"])
+        self.assertLess(timing["wall_end_line"], timing["process_cpu_end_line"])
         self.assertEqual(result["process_cpu_capacity_diagnostic"]["samples_over_threshold"], 7)
         self.assertTrue(result["process_cpu_capacity_diagnostic"]["all_over_threshold_in_24MiB"])
         self.assertAlmostEqual(result["process_cpu_capacity_diagnostic"]["maximum_ratio"], 7.545751, places=6)
@@ -43,6 +48,12 @@ class Noema005Run122CpuAttributionTests(unittest.TestCase):
         case["worker_cpu_sum_samples_ns"][0] = case["wall_samples_ns"][0] * 4.5
         case["worker_cpu_max_samples_ns"][0] = case["worker_cpu_sum_samples_ns"][0]
         with self.assertRaisesRegex(ValueError, "worker CPU sum exceeds visible capacity bound"):
+            analyze(report, self.manifest)
+
+    def test_rejects_source_hash_mismatch(self):
+        report = copy.deepcopy(self.report)
+        report["working_sets"][0]["report"]["provenance"]["source_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "source path or SHA-256 changed across working sets|C source SHA-256"):
             analyze(report, self.manifest)
 
     def test_process_clock_outliers_are_flagged_not_mislabelled_as_worker_loop_time(self):

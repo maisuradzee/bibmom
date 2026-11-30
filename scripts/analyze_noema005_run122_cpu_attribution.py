@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import statistics
@@ -34,7 +35,7 @@ def _close(actual: float, expected: float, *, rel: float = 1e-9, abs_: float = 1
     return math.isclose(float(actual), float(expected), rel_tol=rel, abs_tol=abs_)
 
 
-def analyze(report: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
+def analyze(report: dict[str, Any], manifest: dict[str, Any], source_text: str | None = None) -> dict[str, Any]:
     """Validate sample-level arithmetic and summarize clock attribution.
 
     This is a derived audit of an existing frozen artifact, not a new benchmark.
@@ -48,6 +49,36 @@ def analyze(report: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("expected exactly four working sets")
     if tuple(item.get("label") for item in working_sets) != EXPECTED_LABELS:
         raise ValueError("working-set labels or order differ from the preregistered set")
+
+    first_provenance = working_sets[0]["report"].get("provenance", {})
+    source_path = first_provenance.get("source_path")
+    source_sha256 = first_provenance.get("source_sha256")
+    if not isinstance(source_path, str) or not isinstance(source_sha256, str):
+        raise ValueError("frozen report must identify the exact C source path and SHA-256")
+    for ws in working_sets:
+        provenance = ws["report"].get("provenance", {})
+        if provenance.get("source_path") != source_path or provenance.get("source_sha256") != source_sha256:
+            raise ValueError("source path or SHA-256 changed across working sets")
+    if source_text is None:
+        source_bytes = (ROOT / source_path).read_bytes()
+        source_text = source_bytes.decode("utf-8")
+    else:
+        source_bytes = source_text.encode("utf-8")
+    if hashlib.sha256(source_bytes).hexdigest() != source_sha256:
+        raise ValueError("C source SHA-256 does not match the frozen Run122 provenance")
+
+    def source_line(fragment: str) -> int:
+        matches = [index + 1 for index, line in enumerate(source_text.splitlines()) if fragment in line]
+        if len(matches) != 1:
+            raise ValueError(f"expected exactly one source line containing {fragment!r}")
+        return matches[0]
+
+    process_start_line = source_line("double cpu_start = now_ns(CLOCK_PROCESS_CPUTIME_ID);")
+    wall_start_line = source_line("double wall_start = now_ns(CLOCK_MONOTONIC);")
+    wall_end_line = source_line("double wall = now_ns(CLOCK_MONOTONIC) - wall_start;")
+    process_end_line = source_line("double cpu = now_ns(CLOCK_PROCESS_CPUTIME_ID) - cpu_start;")
+    if not process_start_line < wall_start_line < wall_end_line < process_end_line:
+        raise ValueError("Run122 process CPU clock window is no longer outside the wall-clock window")
 
     capacity = manifest["runner_context"]["visible_cgroup_cpu_capacity_upper_bound"]
     if not isinstance(capacity, (int, float)) or capacity <= 0:
@@ -198,6 +229,15 @@ def analyze(report: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
         "validated_measurement_samples": sample_count,
         "recomputed_speedup_values": speedup_checks,
         "worker_clock_sample_checks": worker_checks,
+        "source_timing_window_audit": {
+            "source_path": source_path,
+            "source_sha256": source_sha256,
+            "process_cpu_start_line": process_start_line,
+            "wall_start_line": wall_start_line,
+            "wall_end_line": wall_end_line,
+            "process_cpu_end_line": process_end_line,
+            "process_cpu_window_relation": "extends_outside_wall_window",
+        },
         "worker_cpu_sum_to_wall_by_requested_team": worker_summary,
         "process_cpu_to_wall_by_requested_team": process_summary,
         "process_cpu_capacity_diagnostic": {
