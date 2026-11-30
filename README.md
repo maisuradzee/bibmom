@@ -1,12 +1,12 @@
 ## Run131 — 2026-11-30
 
-Research work is stacked on the Run130 status-sync branch pending its exact-head CI revalidation. The portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published.
+Run130 PR #581 merged at Main SHA 663c5ed2a5ebc02a40bdfe70f9a6073d6f286d22 from exact head eb12038ba4f451ca90cd759ce610bb3200f50dc0. Run131 NOEMA-007 research is based on that Main. The portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published.
 
 **NOEMA-007 / NOEMA-2026-042 v1.1:** Re-opened WMO's 2026-10-29 analysis of 35 government-validated EW4All roadmaps. The named set covers five regions and approximately 960 million people (including 339 million children aged 0–14 and 128 million youth aged 18–24); 20 roadmaps have clear budget allocations totalling approximately USD 1.38 billion; 16 hazard types are prioritised. The named 35-country list does not include Georgia, but this does not establish that Georgia has no national roadmap. Decimal reproduction gives 20/35 = 57.1429%, 15 outside the clear-budget subset, and USD 69 million mean across the 20 budgeted roadmaps. This is not a representative unit-cost benchmark or a Georgia estimate. The roadmap aggregates are not joined to the separate 136-country MHEWS capability counts or WRP survey denominators.
 
 Added a closed source-country schema, derived-result schema, Decimal reproducer and mutation tests. The official UNDRR Appendix C country mapping PDF is linked but its bytes were not retrieved; no country-level crosswalk was created.
 
-**INFRA-001 live read-back (pre-Run130 Main SHA 6fdd35f78dfc14ea040d916d9b47e5ab204679f8):** branch metadata reports `protected=false`; repository rulesets collection is empty; the classic protection endpoint returns HTTP 403 to this integration. PR comparisons against that exact Main were #429 14 ahead / 1,487 behind, #358 6 / 1,708, and #558 31 / 285. PR mergeability was null/unknown at read time, so all remain held. This snapshot is pinned to the pre-Run130 Main and must be refreshed after the stacked PRs merge. No protection setting was changed.
+**INFRA-001 live read-back (Main SHA 663c5ed2a5ebc02a40bdfe70f9a6073d6f286d22):** branch metadata reports `protected=false`; repository rulesets collection is empty; the classic protection endpoint returns HTTP 403 to this integration. PR comparisons against this exact Main are #429 14 ahead / 1,523 behind, #358 6 / 1,744, and #558 31 / 321. All three compare states are diverged and direct PR mergeability is null/unknown, not true; all remain held. No protection setting was changed.
 
 **Run130 PR #581 validation repair:** six legacy assertions were corrected to read immutable historical Run111/101/113/114/129 evidence separately from the current Run130 portfolio. Native x86-64/ARM64 replication and WRP reproduction passed on the corrected head; Quality CI revalidation is pending. No Pages deployment is claimed for Run131.
 
