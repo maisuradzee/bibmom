@@ -7,7 +7,7 @@
 - NOEMA-007: Run132's official WMO 35-country reconciliation remains 35/35; Georgia's absence from the sample is not evidence of roadmap absence.
 - NOEMA-009: UNICEF/WHO JMP HCF workbook metadata/licence remain recorded; workbook bytes, SHA-256, sheet/row inventory and Georgia row remain unverified.
 - Portfolio: five active streams; catalogue 81 Preliminary / 0 Published. No new stream and no Published study.
-- Current Main Quality CI (run 46478124156), Pages deployment (46478124098) and WRP reproduction (46478124088) succeeded at pre-Run134 Main SHA. Run134 PR #587 exact-head checks remain pending at this status snapshot.
+- Current Main Quality CI (run 46478124156), Pages deployment (46478124098) and WRP reproduction (46478124088) succeeded at pre-Run134 Main SHA. PR #587 exact pre-status-sync head e590b401b909972db4b036abe5836d6ec1e463c5 passed Quality CI (46489430284), native x86-64/ARM64 replication (46489430592) and WRP reproduction (46489430581). Native tests validated 50 cases per architecture, MPFR 4.2.1 and actual OpenMP static/cyclic teams 1/2/4/8. The raw timing/RSS artifacts were not extracted; the native workflow tested the existing C/OpenMP accumulator, not the new Python bit decoder. A post-merge Pages deploy is still required before Main can be called current.
 - Run audit: docs/run-audits/2026-11-30-run-134.md. Research PR: https://github.com/maisuradzee/bibmom/pull/587.
 
 ---
