@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "INFRA-001 current PR429 read-back",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_date",
+    "repository",
+    "main_sha",
+    "pull_request",
+    "branch_protection",
+    "decision",
+    "evidence_boundary",
+    "next_actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "repository": {
+      "const": "maisuradzee/bibmom"
+    },
+    "main_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "pull_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "url",
+        "state",
+        "merged",
+        "mergeable",
+        "head_sha",
+        "base_sha",
+        "commits",
+        "changed_files",
+        "submitted_reviews",
+        "ahead_by",
+        "behind_by",
+        "ahead_behind_status"
+      ],
+      "properties": {
+        "number": {
+          "const": 429
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "state": {
+          "const": "open"
+        },
+        "merged": {
+          "const": false
+        },
+        "mergeable": {
+          "const": false
+        },
+        "head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "base_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "commits": {
+          "const": 14
+        },
+        "changed_files": {
+          "const": 8
+        },
+        "submitted_reviews": {
+          "const": 0
+        },
+        "ahead_by": {
+          "type": "null"
+        },
+        "behind_by": {
+          "type": "null"
+        },
+        "ahead_behind_status": {
+          "const": "not_returned_by_current_connector_readback"
+        }
+      }
+    },
+    "branch_protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_run_readback",
+        "last_recorded_status",
+        "last_recorded_detail"
+      ],
+      "properties": {
+        "current_run_readback": {
+          "const": "not_rechecked"
+        },
+        "last_recorded_status": {
+          "const": "protected_false_rulesets_zero"
+        },
+        "last_recorded_detail": {
+          "type": "string",
+          "minLength": 80
+        }
+      }
+    },
+    "decision": {
+      "const": "do_not_merge_or_rebase"
+    },
+    "evidence_boundary": {
+      "type": "string",
+      "minLength": 80
+    },
+    "next_actions": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    }
+  }
+}
