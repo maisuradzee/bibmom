@@ -46,7 +46,7 @@ class Run117StatusSyncTests(unittest.TestCase):
 
     def test_catalogue_preserves_prior_runs_and_run127_preliminary_only(self):
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 79)
+        self.assertGreaterEqual(len(records), 79, "later runs may append records; historical IDs must remain")
         self.assertTrue(all(item["status"] == "preliminary" for item in records))
         self.assertEqual(sum(item["status"] == "published" for item in records), 0)
         aqua = next(item for item in records if item["id"] == "NOEMA-2026-082")
@@ -78,6 +78,12 @@ class Run117StatusSyncTests(unittest.TestCase):
         self.assertEqual(run127["version"], "1.0")
         self.assertIn("feasibility", run127["summary"].lower())
         self.assertIn("პაციენტის მონაცემებს", run127["summary"])
+        run129 = next(item for item in records if item["id"] == "NOEMA-2026-091")
+        self.assertEqual(run129["status"], "preliminary")
+        self.assertEqual(run129["version"], "1.0")
+        self.assertIn("2,047", run129["summary"])
+        self.assertIn("1,168", run129["summary"])
+        self.assertIn("hosted", run129["summary"].lower())
 
 
     def test_aquasignal_annex_access_is_fail_closed(self):
