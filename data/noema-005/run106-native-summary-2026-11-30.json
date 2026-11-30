@@ -392,7 +392,7 @@
     "Synthetic cancellation fixtures only; no representative scientific application dataset.",
     "Five timing repetitions per configuration per run (ten across two runs) remain insufficient for broad performance generalization or strong confidence intervals.",
     "Eight requested workers exceeded the four-CPU count reported by each runner; oversubscription and shared-runner noise affect timing.",
-    "process_peak_rss is the whole process peak across all methods, not a per-method memory measurement or comparative memory benchmark.",
+    "process_peak_rss is the whole-process peak across all methods, not a per-method memory measurement or comparative memory benchmark.",
     "The benchmark's correctness result applies to these two fixed layouts and known expected sum, not all possible binary64 arrays.",
     "No external peer review has been completed; status remains Preliminary.",
     "Run-to-run speedup variation was substantial on x86-64; shared-host contention, CPU frequency and scheduling are plausible confounders but were not measured."
