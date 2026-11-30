@@ -77,7 +77,7 @@ class Run117StatusSyncTests(unittest.TestCase):
         self.assertEqual(run127["status"], "preliminary")
         self.assertEqual(run127["version"], "1.0")
         self.assertIn("feasibility", run127["summary"].lower())
-        self.assertIn("patient-level data", run127["summary"])
+        self.assertIn("პაციენტის მონაცემებს", run127["summary"])
 
 
     def test_aquasignal_annex_access_is_fail_closed(self):
