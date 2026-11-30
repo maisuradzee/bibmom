@@ -178,7 +178,7 @@ def build_handler(
                             raise FileIntakeError("history entries must be objects.")
                         role = item.get("role")
                         content = item.get("content")
-                        if role not in {"user", "assistant"} or not isinstance(content, str):
+                        if role not in ("user", "assistant") or not isinstance(content, str):
                             raise FileIntakeError("history roles must be user or assistant with text content.")
                         content = content.strip()
                         if not content or len(content) > MAX_CHAT_MESSAGE_CHARS:
