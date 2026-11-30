@@ -5,7 +5,7 @@
   "status": "preliminary",
   "source_code": {
     "path": "scripts/noema005_native_accumulator_benchmark.c",
-    "blob_sha": "6273bf5651a8ba7df0ca70eb1848c296fe2811c3",
+    "blob_sha": "50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1",
     "constants": {
       "exact_limbs": 40,
       "limb_bits": 64,
@@ -19,6 +19,13 @@
       "checked_accumulator_merge": true,
       "checked_signed_overflow": true,
       "rounding": "round-to-nearest, ties-to-even"
+    },
+    "source_contract": {
+      "repeat_cap_macro": "MAX_REPEAT_COUNT",
+      "values_per_repeat_macro": "VALUES_PER_REPEAT",
+      "repeat_cap_guard": "repeats > MAX_REPEAT_COUNT",
+      "count_expression": "VALUES_PER_REPEAT * repeats",
+      "triplet_index_expression": "i % VALUES_PER_REPEAT"
     }
   },
   "arithmetic": {
@@ -53,7 +60,8 @@
     "The generic exact-add function accepts finite binary64 inputs; the conservative bound uses the largest finite binary64 magnitude for every element.",
     "The current benchmark fixture uses only +2^53, +1 and -2^53; its absolute-sum bound is much smaller than the generic finite-binary64 bound.",
     "The proof applies to the current benchmark's count cap. Any future streaming API, larger count, or changed scale/limb width must re-derive the bound.",
-    "The existing checked-overflow branches remain necessary as fail-closed protection and must not be removed."
+    "The existing checked-overflow branches remain necessary as fail-closed protection and must not be removed.",
+    "The reproducer verifies the exact Git blob SHA-1, parses EXACT_LIMBS/MAX_REPEAT_COUNT/VALUES_PER_REPEAT, and checks the repeat-cap, element-count and triplet-index source expressions before accepting the frozen arithmetic result."
   ],
   "limitations": [
     "No C compiler or OpenMP benchmark was executed in this audit.",
