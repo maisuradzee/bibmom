@@ -32,7 +32,8 @@
         "publication_date",
         "figure_source_date",
         "url",
-        "accessed_at"
+        "accessed_at",
+        "country_list_verification"
       ],
       "properties": {
         "title": {
@@ -56,6 +57,51 @@
         "accessed_at": {
           "const": "2026-11-30",
           "format": "date"
+        },
+        "country_list_verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "locator",
+            "method",
+            "verified_at",
+            "source_country_count",
+            "snapshot_country_count",
+            "matched_count",
+            "missing",
+            "extra"
+          ],
+          "properties": {
+            "status": {
+              "const": "exact_match"
+            },
+            "locator": {
+              "const": "Footnote 2 — country list in the official WMO article"
+            },
+            "method": {
+              "const": "Unicode NFKC, casefold and non-alphanumeric separator normalization followed by exact set comparison"
+            },
+            "verified_at": {
+              "const": "2026-11-30",
+              "format": "date"
+            },
+            "source_country_count": {
+              "const": 35
+            },
+            "snapshot_country_count": {
+              "const": 35
+            },
+            "matched_count": {
+              "const": 35
+            },
+            "missing": {
+              "const": []
+            },
+            "extra": {
+              "const": []
+            }
+          }
         }
       }
     },
