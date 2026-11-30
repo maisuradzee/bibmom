@@ -32,20 +32,29 @@ A representative, risk-based and standardized monitoring plan can improve the ab
 
 Added a frozen legal-requirement snapshot and a reproducible deadline-state validator. When the official plan becomes available, the validator can record requirement-by-requirement status, missing evidence, source page/section locators and the distinction between planned and implemented coverage.
 
-No plan document was retrieved. No water-quality results, private well-owner data, household identifiers, personal data, exact private-property coordinates or restricted laboratory records were added.
+The 2027 plan itself was not retrieved. The official Matsne page lists a corrected attachment, `447-დან.docx (46049b)`. On 2026-11-30 the direct download reader rejected the attachment with `application/msword`, and the container-side download attempt failed. No DOCX bytes, SHA-256, extracted text, Annex 1/2 table rows or reuse terms were obtained. No water-quality results, private well-owner data, household identifiers, personal data, exact private-property coordinates or restricted laboratory records were added.
+
+## Annex access boundary — live official-page recheck
+
+The official Matsne HTML page exposes a corrected DOCX attachment and labels its listed size as 46,049 bytes. The download endpoint is `https://matsne.gov.ge/ka/document/download/7000572/0/1`. The web reader returned an unsupported-content-type error identifying `application/msword`; the container downloader also failed. The listed size is page metadata, not a locally measured payload size. The attachment remains **listed but not retrieved**: no byte-level SHA-256 or extracted annex content is claimed. The secondary annex transcription already present in the research history remains `SECONDARY_TRANSCRIPTION_ONLY`; no Annex-specific sampling frequency or field method is promoted to a primary-source fact.
+
+The fail-closed access snapshot is `data/aquasignal/decree447-annex-access-2026-11-30.json`; reproduce it with `python scripts/reproduce_aquasignal_decree447_annex_access.py`.
 
 ## Next verification sequence
 
-1. After 1 December, locate an official submission or registry record and preserve its publication/submission timestamp.
-2. Verify ministerial approval separately.
-3. Verify publication separately and record the exact document version and SHA-256.
-4. Compare the published plan with R01–R06, including surface/groundwater coverage, risk rationale, methods, units, frequencies, quality control and public-access conditions.
-5. Verify implementation only from operational monitoring records, not from the plan itself.
+1. Obtain the exact official Annex DOCX bytes through a supported public route or an agency-authorised transfer; record the payload SHA-256 before extraction.
+2. Inspect the complete DOCX and compare every Annex 1/2 frequency, parameter, method and sampling-condition row against any secondary transcription; retain unresolved differences.
+3. After 1 December, locate an official 2027-plan submission or registry record and preserve its publication/submission timestamp.
+4. Verify ministerial approval separately.
+5. Verify publication separately and record the exact plan version and SHA-256.
+6. Compare the published plan with R01–R06, including surface/groundwater coverage, risk rationale, methods, units, frequencies, quality control and public-access conditions.
+7. Verify implementation only from operational monitoring records, not from the plan itself.
 
 ## Limitations
 
 - This is a legal readiness snapshot, not a water-quality assessment.
 - The 1 December date is a submission deadline to the Minister, not an approval/publication deadline.
 - No evidence of submission, approval, publication or implementation was retrieved.
+- The Annex DOCX is listed on the official page but was not retrieved; its 46,049-byte displayed size is not a payload checksum or evidence of its contents.
 - The plan's monitoring coverage cannot be assumed to equal operating coverage.
 - No private or restricted source data are stored.
