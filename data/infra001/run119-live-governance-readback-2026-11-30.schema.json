@@ -1,0 +1,34 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"INFRA-001 Run119 live governance read-back",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","snapshot_id","captured_at","repository","main","open_pull_requests","decision","evidence_boundary","privacy"],
+  "properties":{
+    "schema_version":{"const":1},"snapshot_id":{"const":"INFRA-001-RUN119-LIVE-GOVERNANCE-READBACK"},
+    "captured_at":{"type":"string","format":"date"},"repository":{"const":"maisuradzee/bibmom"},
+    "main":{"type":"object","additionalProperties":false,"required":["sha","protected","required_status_checks_enforcement","required_status_check_contexts","repository_ruleset_count","classic_protection_endpoint_http_status","classic_protection_endpoint_message"],"properties":{
+      "sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},"protected":{"const":false},"required_status_checks_enforcement":{"const":"off"},
+      "required_status_check_contexts":{"const":[]},"repository_ruleset_count":{"const":0},
+      "classic_protection_endpoint_http_status":{"const":403},"classic_protection_endpoint_message":{"const":"Resource not accessible by integration"}
+    }},
+    "open_pull_requests":{"type":"object","additionalProperties":false,"required":["429","358"],"properties":{
+      "429":{"type":"object","additionalProperties":false,"required":["title","state","draft","head_sha","ahead_by","behind_by","comparison_status","mergeable","changed_files","submitted_review_count"],"properties":{
+        "title":{"const":"Signed Backup Restore"},"state":{"const":"open"},"draft":{"const":false},"head_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+        "ahead_by":{"const":14},"behind_by":{"const":1154},"comparison_status":{"const":"diverged"},"mergeable":{"const":false},"changed_files":{"const":8},"submitted_review_count":{"const":0}
+      }},
+      "358":{"type":"object","additionalProperties":false,"required":["title","state","draft","head_sha","ahead_by","behind_by","comparison_status","mergeable","changed_files","submitted_review_count"],"properties":{
+        "title":{"const":"Ridge/NOEMA backup and restore governance"},"state":{"const":"open"},"draft":{"const":true},"head_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+        "ahead_by":{"const":6},"behind_by":{"const":1375},"comparison_status":{"const":"diverged"},"mergeable":{"const":false},"changed_files":{"const":4},"submitted_review_count":{"const":0}
+      }}
+    }},
+    "decision":{"type":"object","additionalProperties":false,"required":["merge_pr429","merge_pr358","automatic_rebase","force_push","restore_certified","required_owner_actions"],"properties":{
+      "merge_pr429":{"const":false},"merge_pr358":{"const":false},"automatic_rebase":{"const":false},"force_push":{"const":false},"restore_certified":{"const":false},
+      "required_owner_actions":{"type":"array","minItems":4,"items":{"type":"string","minLength":20}}
+    }},
+    "evidence_boundary":{"type":"array","minItems":5,"items":{"type":"string","minLength":30}},
+    "privacy":{"type":"object","additionalProperties":false,"required":["secret_values_included","backup_payloads_included","signing_key_material_included","personal_data_included"],"properties":{
+      "secret_values_included":{"const":false},"backup_payloads_included":{"const":false},"signing_key_material_included":{"const":false},"personal_data_included":{"const":false}
+    }}
+  }
+}
