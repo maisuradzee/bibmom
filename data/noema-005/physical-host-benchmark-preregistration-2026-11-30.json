@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "protocol_id": "NOEMA005-PHYSICAL-HOST-2026-11-30",
+  "record_id": "NOEMA-2026-078",
+  "snapshot_date": "2026-11-30",
+  "status": "preregistered_not_executed",
+  "baseline_main_sha": "59ebef26075a1d31fbdd9feb5c4da8e8568ce3d3",
+  "baseline_source_path": "scripts/noema005_native_accumulator_benchmark.c",
+  "baseline_source_blob_sha": "50f3ef40ee5c28d56c643c0e9fe79992faf8c8a1",
+  "baseline_source_sha256": "87891f16a425f5d79eb779fb8e2593c7f116da0cf550afd28f69044c4d6a6023",
+  "research_question": "How do the repository's exact 40-limb, Neumaier, pairwise, long-double and naive OpenMP reductions compare for correctness, reproducibility, runtime and memory on independently administered bare-metal x86-64 and ARM64 hosts?",
+  "primary_algorithms": [
+    {
+      "id": "naive",
+      "implementation_status": "present_in_native_benchmark",
+      "guarantee_scope": "baseline_recursive_sum"
+    },
+    {
+      "id": "pairwise",
+      "implementation_status": "present_in_native_benchmark",
+      "guarantee_scope": "tree_dependent_finite_precision_sum"
+    },
+    {
+      "id": "neumaier",
+      "implementation_status": "present_in_native_benchmark",
+      "guarantee_scope": "compensated_sum_not_claimed_correctly_rounded"
+    },
+    {
+      "id": "long_double",
+      "implementation_status": "present_in_native_benchmark",
+      "guarantee_scope": "wider_accumulator_platform_dependent_precision"
+    },
+    {
+      "id": "exact_40_limb",
+      "implementation_status": "present_in_native_benchmark",
+      "guarantee_scope": "exact_binary64_accumulation_then_correct_rounding"
+    }
+  ],
+  "candidate_algorithms": [
+    {
+      "id": "kahan",
+      "implementation_status": "not_in_current_native_matrix",
+      "source_basis": "Dmitruk and Stpiczynski 2023"
+    },
+    {
+      "id": "gill_moller",
+      "implementation_status": "not_in_current_native_matrix",
+      "source_basis": "Dmitruk and Stpiczynski 2023"
+    },
+    {
+      "id": "binned_reproducible",
+      "implementation_status": "not_in_current_native_matrix",
+      "source_basis": "Ahrens, Demmel and Nguyen 2020"
+    },
+    {
+      "id": "fastaccsum",
+      "implementation_status": "not_in_current_native_matrix",
+      "source_basis": "Rump 2009"
+    }
+  ],
+  "correctness_fixtures": [
+    "cancellation",
+    "mixed_exponent",
+    "subnormal_edge",
+    "overflow_rejection"
+  ],
+  "performance_workloads": [
+    "cancellation",
+    "mixed_exponent",
+    "resident_array"
+  ],
+  "input_sizes": [
+    1048576,
+    16777216
+  ],
+  "requested_team_sizes": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "openmp_schedules": [
+    "static",
+    "static_1"
+  ],
+  "hardware_requirements": {
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "minimum_physical_hosts_per_architecture": 2,
+    "independent_administration_required": true,
+    "physical_hosts_only": true,
+    "distinct_cpu_models_per_architecture": true,
+    "vm_or_container_runs_are_bare_metal_evidence": false,
+    "record_fields": [
+      "cpu_model",
+      "microcode",
+      "physical_cores",
+      "logical_cpus",
+      "smt",
+      "numa_topology",
+      "memory_capacity",
+      "memory_channels_if_known",
+      "kernel",
+      "governor",
+      "compiler",
+      "compiler_version",
+      "openmp_runtime",
+      "cpu_affinity",
+      "ldbl_mant_dig",
+      "flt_eval_method"
+    ]
+  },
+  "measurement": {
+    "warmup_runs_per_configuration": 5,
+    "measured_runs_per_configuration": 20,
+    "randomized_configuration_order": true,
+    "randomization_seed": 20261130,
+    "isolate_benchmark_process": true,
+    "record_actual_openmp_team_size": true,
+    "do_not_request_more_threads_than_physical_cores": true,
+    "performance_summaries": [
+      "median_wall_time_ns",
+      "iqr_wall_time_ns",
+      "median_process_cpu_time_ns",
+      "cpu_to_wall_ratio",
+      "peak_rss_bytes",
+      "per_thread_accumulator_bytes",
+      "speedup_vs_same_host_serial_baseline",
+      "effective_memory_bandwidth_bytes_per_s"
+    ],
+    "uncertainty": "Report host-specific medians and IQR; do not pool hosts. Any cross-host interval must use a predeclared bootstrap procedure and retain host as the resampling unit."
+  },
+  "correctness": {
+    "exact_oracles": [
+      "python_fraction_exact_sum",
+      "mpfr_4_2_1"
+    ],
+    "exact_algorithm_requirement": "Exact 40-limb output must match the correctly rounded binary64 oracle bit-for-bit for every accepted finite fixture.",
+    "compensated_algorithm_requirement": "Report absolute error, relative error where defined, ULP distance and reproducibility; do not label compensated output correctly rounded without a proof.",
+    "reproducibility_requirement": "Record bitwise equality across thread counts and both OpenMP schedules; preserve failures and non-finite rejection results."
+  },
+  "compile_contract": {
+    "baseline_flags": [
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fopenmp"
+    ],
+    "rounding_mode": "FE_TONEAREST",
+    "record_compiler_and_flags": true,
+    "record_fma_support": true,
+    "fast_math_permitted": false
+  },
+  "acceptance_rules": [
+    "Do not claim bare-metal replication unless all required physical hosts are identified and their host metadata is recorded.",
+    "Do not pool results from different hosts into one performance number.",
+    "Do not declare an algorithm superior unless correctness, runtime and memory are reported together.",
+    "A run with unavailable requested team sizes is marked not_applicable rather than silently oversubscribed.",
+    "All input generators, seeds, source hashes, compiler flags and raw reports must be retained."
+  ],
+  "execution_observed": false,
+  "limitations": [
+    "This is a preregistered protocol only; no physical-host benchmark was executed in this run.",
+    "Current GitHub-hosted x86-64 and ARM64 OpenMP runs are hosted virtual-machine evidence, not independent bare-metal replication.",
+    "Kahan, Gill-Moller, binned reproducible accumulation and FastAccSum are literature comparators only until separately implemented and validated in the repository.",
+    "The protocol does not guarantee that two available hosts per architecture represent the full hardware population.",
+    "Peak RSS is process-level and must not be presented as per-algorithm memory without a dedicated isolated measurement."
+  ]
+}
