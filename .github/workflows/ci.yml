@@ -426,6 +426,9 @@ jobs:
           test -f data/noema-006/nea-gis-catalogue-access-2026-11-30.schema.json
           test -f noema_core/aquasignal_gis_access.py
           test -f tests/test_aquasignal_gis_catalogue_access.py
+          test -f data/noema-006/nea-groundwater-network-context-2026-11-30.json
+          test -f data/noema-006/nea-groundwater-network-context-2026-11-30.schema.json
+          test -f tests/test_aquasignal_groundwater_network_context.py
           test -f noema_core/aquasignal_well_registry_privacy.py
           test -f tests/test_aquasignal_well_registry_privacy.py
           test -f docs/architecture/aquasignal-decree424-private-well-registry-boundary.md
@@ -438,6 +441,8 @@ jobs:
         run: python scripts/validate_research.py
       - name: Validate AquaSignal MEPA GIS catalogue access boundary
         run: python -m unittest discover -s tests -p 'test_aquasignal_gis_catalogue_access.py' -v
+      - name: Validate official NEA groundwater network context and denominator separation
+        run: python -m unittest discover -s tests -p 'test_aquasignal_groundwater_network_context.py' -v
       - name: Validate Decree 424 field-level privacy gate
         run: python -m unittest discover -s tests -p 'test_aquasignal_well_registry_privacy.py' -v
       - name: Validate Run108 status synchronization
