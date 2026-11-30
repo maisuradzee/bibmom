@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://noema.example/schemas/noema007-wmo-roadmaps-derived-v1.json",
   "title": "NOEMA-007 WMO roadmap derived arithmetic",
   "type": "object",
   "additionalProperties": false,
