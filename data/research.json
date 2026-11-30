@@ -7496,7 +7496,8 @@
         "No fixed sample size, power, causal effect, healthcare-associated infection effect or mortality effect is claimed.",
         "Purposive feasibility sampling is not nationally representative.",
         "A stepped-wedge design is conditional, not the default; time trends, ICC, cluster count and rollout randomization must be addressed.",
-        "No real facility, patient, staff, location or private operational data were processed."
+        "No real facility, patient, staff, location or private operational data were processed.",
+        "The feasibility schedule, implementation strategy and progression metrics are proposals; they have not yet been co-designed or approved by the competent health authority and frontline facility teams."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-089-georgia-hcf-wash-feasibility-pilot.md"
     }
