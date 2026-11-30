@@ -43,6 +43,17 @@ jobs:
           test -f tests/test_noema009_eia_review_evidence.py
           test -f index.html
           test -f assets/styles.css
+          test -f noema_core/file_intake.py
+          test -f noema_core/upload_api.py
+          test -f noema_core/chat.py
+          test -f docs/FILE_INGESTION_AND_AUDIT.md
+          test -f docs/NOEMA_CHAT_API.md
+          test -f deploy/systemd/noema-upload-api.service
+          test -f deploy/noema-upload.env.example
+          test -f tests/test_noema_file_intake.py
+          test -f tests/test_noema_upload_api.py
+          test -f tests/test_noema_chat.py
+          test -f tests/test_noema_homepage_ui.py
           test -f assets/articles.css
           test -f requirements-site.txt
           test -f requirements-test.txt
@@ -978,6 +989,16 @@ jobs:
         run: python scripts/short_sequence_bias_simulation.py --trials 2000
       - name: Validate Georgia 11-basin MHRM status reconciliation
         run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_status_reconciliation.py' -v
+      - name: Validate NOEMA private file intake and structural audit
+        run: python -m unittest discover -s tests -p 'test_noema_file_intake.py' -v
+      - name: Validate NOEMA Responses API chat client
+        run: python -m unittest discover -s tests -p 'test_noema_chat.py' -v
+      - name: Validate authenticated NOEMA upload and chat API
+        run: python -m unittest discover -s tests -p 'test_noema_upload_api.py' -v
+      - name: Validate NOEMA homepage search and chat
+        run: python -m unittest discover -s tests -p 'test_noema_homepage_ui.py' -v
+      - name: Validate NOEMA continuous file-audit worker integration
+        run: python -m unittest discover -s tests -p 'test_noema_service.py' -v
       - name: Build public site and verify publication boundary
         run: |
           python scripts/build_site.py --output "$RUNNER_TEMP/noema-site"
