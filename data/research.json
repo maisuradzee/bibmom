@@ -1663,7 +1663,7 @@
           "type": "primary_legal_source",
           "publication_date": "2023-06-30",
           "accessed_at": "2026-11-28",
-          "note": "Current consolidated page; relevant transitional deadline remains 2027-09-01."
+          "publication_note": "Current consolidated page; relevant transitional deadline remains 2027-09-01."
         },
         {
           "title": "Government Decree No.447/2026 — water-resource monitoring planning and implementation rules",
@@ -1675,7 +1675,7 @@
           "type": "primary_legal_source",
           "publication_date": "2026-09-15",
           "accessed_at": "2026-11-28",
-          "note": "Annual-plan submission and approval are separate from nitrate-vulnerable-zone designation and public release."
+          "publication_note": "Annual-plan submission and approval are separate from nitrate-vulnerable-zone designation and public release."
         }
       ],
       "methodology": {
@@ -5407,7 +5407,7 @@
           "type": "technical_good_industry_practice",
           "publication_date": "2007-12-10",
           "accessed_at": "2026-11-30",
-          "note": "Used as non-binding technical context only; not Georgian law or a finding about the project."
+          "publication_note": "Used as non-binding technical context only; not Georgian law or a finding about the project."
         },
         {
           "title": "Environmental Information Portal project record — Bakuriani and Didi Mitarbi wastewater system and treatment plant",
@@ -6707,6 +6707,234 @@
         "Nominal working-set/L3 ratios do not prove cache residency, cache misses or DRAM traffic.",
         "Effective input throughput is not DRAM bandwidth; it includes reduction and runtime overhead.",
         "The cancellation fixture is synthetic and does not establish external validity for a production scientific workload."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-084",
+      "title": "WiseGeorgia public water-quality data access, coverage and reuse-boundary audit",
+      "date": "2026-11-30",
+      "category": "AquaSignal / water-data provenance",
+      "summary": "Official WiseGeorgia pages expose historical aggregate water-quality metadata, but visible rights restrictions, stale indicator periods, unresolved station denominators and nitrate-basis differences prevent safe operational reuse. No raw rows or workbook bytes were copied.",
+      "file": "research/preprints/NOEMA-2026-084-wisgeorgia-quality-data-access-and-freshness-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "WiseGeorgia — Water Quality Data",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia / WiseGeorgia"
+          ],
+          "citation": "Visible aggregate HTML table; ALL RIGHTS RESERVED notice; accessed 2026-11-30.",
+          "url": "https://wis.mepa.gov.ge/Wis/WisQualityData",
+          "type": "primary_public_data_catalogue",
+          "publication_date": "undated",
+          "publication_note": "No open reuse licence or written permission verified.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WiseGeorgia C10 — BOD5 and ammonium in Georgian rivers",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia / WiseGeorgia"
+          ],
+          "citation": "Indicator page with 2004-2018 reference period and 17-river/48-point narrative; accessed 2026-11-30.",
+          "url": "https://wis.mepa.gov.ge/Wis/C10?Id=2121",
+          "type": "primary_indicator_page",
+          "publication_date": "2020-06",
+          "publication_note": "Page-level update metadata is historical and does not prove network-wide cessation.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WiseGeorgia C11 — Nutrients in freshwater",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia / WiseGeorgia"
+          ],
+          "citation": "Indicator page with surface/groundwater periods, monitoring-point denominators and nitrate unit statements; accessed 2026-11-30.",
+          "url": "https://wis.mepa.gov.ge/Wis/C11?Id=2122",
+          "type": "primary_indicator_page",
+          "publication_date": "2020-06",
+          "publication_note": "Groundwater nitrate basis remains unresolved.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WiseGeorgia C2 — Freshwater abstraction in Georgia",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia / WiseGeorgia"
+          ],
+          "citation": "C2 page states underlying source data are not yet available online; period 1990-2015; accessed 2026-11-30.",
+          "url": "https://wis.mepa.gov.ge/News/Topic?Id=2109",
+          "type": "primary_indicator_page",
+          "publication_date": "2022-04",
+          "publication_note": "Do not infer that no other data channel exists.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WiseGeorgia — Water Quantity Data",
+          "authors": [
+            "Ministry of Environmental Protection and Agriculture of Georgia / WiseGeorgia"
+          ],
+          "citation": "Reader-visible page showed heading and rights notice only; accessed 2026-11-30.",
+          "url": "https://wis.mepa.gov.ge/Wis/WisQuantityData",
+          "type": "primary_data_portal_page",
+          "publication_date": "undated",
+          "publication_note": "No conclusion about data availability outside this page.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Government of Georgia Decree No. 447",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Official legal text on annual water-monitoring plans, standardised storage and access under applicable law.",
+          "url": "https://matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary_legal_text",
+          "publication_date": "2026-09-15",
+          "publication_note": "2027 plan milestones remain unverified as of 2026-11-30.",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "approach": "Metadata-only review of official WiseGeorgia quality, C10, C11, C2 and quantity pages; record visible columns, periods, site denominators, unit strings, update metadata and rights notices. Preserve unresolved differences; exclude raw observations and coordinates.",
+        "reproduction": "scripts/reproduce_aquasignal_wisgeorgia_quality_catalogue.py validates the closed snapshot and mutation boundaries.",
+        "evidence_status": "FACT + REPRODUCED_RESULT for page metadata; no raw dataset reproduction."
+      },
+      "limitations": [
+        "WIS quality page carries ALL RIGHTS RESERVED; reuse permission is not verified.",
+        "C10/C11 narrative 48-point denominator and visible 32-site table denominator remain unreconciled.",
+        "Groundwater nitrate units/basis remain unresolved across mg NO3/L, mg NO3-N/L and mg{N}/L.",
+        "Visible indicator data end in 2018 for surface water and 2017 for groundwater; not a 2026 operational baseline.",
+        "No raw station-level export, downloadable spreadsheet bytes, precise coordinates, compliance result or health outcome was obtained."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-085",
+      "title": "MEMORY-004 process CPU/wall attribution audit",
+      "date": "2026-11-30",
+      "category": "Numerical computing / benchmark integrity",
+      "summary": "A deterministic re-analysis of the frozen Run118 artifact found 19 of 300 process-CPU/wall ratios above the reported four-CPU count plus a 0.05 diagnostic margin; all were in the 24 MiB group. The report lacks effective cpuset, cgroup quota and per-thread CPU clocks, so the finding is a measurement-provenance warning, not proof of a host or code defect.",
+      "file": "research/preprints/NOEMA-2026-085-noema005-memory004-process-cpu-wall-audit-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "NOEMA-005 MEMORY-004 workflow artifact",
+          "authors": [
+            "NOEMA research pipeline"
+          ],
+          "citation": "Run118 frozen native benchmark artifact and manifest; artifact ZIP and raw-report digests checked during Run119.",
+          "url": "https://github.com/maisuradzee/bibmom/actions/runs/46380616429",
+          "type": "primary_experimental_artifact",
+          "publication_date": "2026-11-30",
+          "publication_note": "One hosted x86-64 run; not physical-host replication.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "clock_gettime(2) — clock and time functions",
+          "authors": [
+            "Linux man-pages project"
+          ],
+          "citation": "Technical reference defining process CPU-time and thread CPU-time clock IDs.",
+          "url": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+          "type": "technical_reference",
+          "publication_date": "undated",
+          "publication_note": "Process CPU clock is process-wide.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "Control Group v2",
+          "authors": [
+            "Linux kernel documentation maintainers"
+          ],
+          "citation": "Technical reference for cpuset and CPU quota accounting.",
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+          "type": "technical_reference",
+          "publication_date": "undated",
+          "publication_note": "Effective capacity requires the applicable cgroup/affinity context.",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "approach": "Verify the archived artifact ZIP and raw report digests; re-open the frozen raw report; compute every paired process_cpu_samples_ns / wall_samples_ns ratio; group by working set and serial/parallel method.",
+        "reproduction": "scripts/reproduce_noema005_memory004_cpu_wall_audit.py verifies the Run118 reproducer, manifest, source blob pins and exact derived JSON.",
+        "evidence_status": "REPRODUCED_RESULT for deterministic re-analysis; not a new benchmark run."
+      },
+      "limitations": [
+        "Only one GitHub-hosted AWS Linux x86-64 artifact was re-analysed.",
+        "Reported cpu_count=4 is not an effective cpuset or cgroup quota measurement.",
+        "CLOCK_PROCESS_CPUTIME_ID is process-wide; worker-local CLOCK_THREAD_CPUTIME_ID samples were not recorded.",
+        "The 4.05 threshold is diagnostic only, not a confidence bound or effective-capacity proof.",
+        "Five repeats per case do not support general speedup or DRAM-bandwidth claims."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-086",
+      "title": "INFRA-001 Run119 live Main protection and restore-PR read-back",
+      "date": "2026-11-30",
+      "category": "Research platform / governance and recovery",
+      "summary": "A point-in-time GitHub read-back reports Main protected=false, required checks off and zero repository rulesets; the classic protection endpoint returned 403. PR #429 and draft PR #358 are diverged and unmergeable with no submitted reviews. Neither was rebased, merged or restore-certified.",
+      "file": "research/preprints/NOEMA-2026-086-infra001-run119-live-governance-readback-2026-11-30.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "GitHub repository Main branch metadata",
+          "authors": [
+            "GitHub REST API"
+          ],
+          "citation": "Point-in-time branch metadata read-back captured 2026-11-30.",
+          "url": "https://api.github.com/repos/maisuradzee/bibmom/branches/main",
+          "type": "primary_repository_metadata",
+          "publication_date": "2026-11-30",
+          "publication_note": "protected=false and required checks enforcement off at captured SHA.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "GitHub repository rulesets",
+          "authors": [
+            "GitHub REST API"
+          ],
+          "citation": "Point-in-time repository rulesets response captured 2026-11-30.",
+          "url": "https://api.github.com/repos/maisuradzee/bibmom/rulesets",
+          "type": "primary_repository_metadata",
+          "publication_date": "2026-11-30",
+          "publication_note": "Empty list at capture time.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "PR #429 — Signed Backup Restore",
+          "authors": [
+            "GitHub"
+          ],
+          "citation": "Open PR metadata and exact Main comparison captured 2026-11-30.",
+          "url": "https://github.com/maisuradzee/bibmom/pull/429",
+          "type": "primary_repository_metadata",
+          "publication_date": "2026-11-30",
+          "publication_note": "14 ahead / 1,154 behind, diverged, mergeable=false, no submitted reviews.",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "PR #358 — Ridge/NOEMA backup and restore governance",
+          "authors": [
+            "GitHub"
+          ],
+          "citation": "Open draft PR metadata and exact Main comparison captured 2026-11-30.",
+          "url": "https://github.com/maisuradzee/bibmom/pull/358",
+          "type": "primary_repository_metadata",
+          "publication_date": "2026-11-30",
+          "publication_note": "6 ahead / 1,375 behind, diverged, mergeable=false, no submitted reviews.",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "approach": "Read Main branch metadata, repository rulesets, classic protection endpoint, PR metadata, compare-commit results and submitted-review lists. Freeze exact SHA and API error state.",
+        "reproduction": "scripts/reproduce_infra001_run119_readback.py validates the closed frozen snapshot without network access.",
+        "evidence_status": "FACT at capture time + REPRODUCED_RESULT for snapshot validation."
+      },
+      "limitations": [
+        "Classic branch-protection details were inaccessible to the integration (HTTP 403); hidden settings remain unknown.",
+        "Ahead/behind counts are tied to the captured Main SHA and change as branches advance.",
+        "No backup bytes, signing keys, restore logs or private artifacts were accessed.",
+        "No independent security review, clean-host restore or anti-rollback test was executed.",
+        "This is a point-in-time snapshot, not continuous monitoring."
       ]
     }
   ]

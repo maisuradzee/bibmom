@@ -8,6 +8,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "data" / "research.json"
 SCHEMA = ROOT / "data" / "research.schema.json"
@@ -62,6 +64,13 @@ def validate_index(root: Path = ROOT) -> int:
         raise ValueError("research.json: research must be an array")
 
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    schema_errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(data))
+    if schema_errors:
+        first = schema_errors[0]
+        location = ".".join(str(part) for part in first.absolute_path) or "<root>"
+        prefix = "public status validation failed" if location.endswith(".status") else "JSON Schema validation failed"
+        raise ValueError(f"research.json: {prefix} at {location}: {first.message}")
     if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         raise ValueError("research.schema.json: unsupported JSON Schema dialect")
     if schema.get("properties", {}).get("schema_version", {}).get("const") != 2:

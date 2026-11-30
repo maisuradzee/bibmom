@@ -27,8 +27,8 @@ class Run116StatusSyncTests(unittest.TestCase):
 
     def test_catalogue_is_72_preliminary_and_none_published(self):
         records=self.catalogue["research"]
-        self.assertEqual(len(records),73)
-        self.assertEqual(sum(x["status"]=="preliminary" for x in records),73)
+        self.assertEqual(len(records),76)
+        self.assertEqual(sum(x["status"]=="preliminary" for x in records),76)
         self.assertEqual(sum(x["status"]=="published" for x in records),0)
 
     def test_three_new_studies_are_catalogued(self):

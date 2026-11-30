@@ -1,3 +1,29 @@
+## Run119 — 2026-11-30
+
+**Research-integrated Main before status synchronization:** `a07ac6befb9388ffabc0cf2f0de5a2c568809f41`.  
+**Status-sync PR:** #556 (Run119 portfolio, catalogue, CI and status synchronization), based on Main `a07ac6befb9388ffabc0cf2f0de5a2c568809f41`.  
+**Merged research PRs:** #553 (NOEMA-005 CPU/wall audit), #554 (AquaSignal WiseGeorgia catalogue), #555 (INFRA-001 live governance read-back).  
+**Portfolio:** 5 active streams; catalogue 76 Preliminary / 0 Published.
+
+### Research and engineering
+
+- **NOEMA-005 / NOEMA-2026-085:** re-analysed the frozen Run118 MEMORY-004 artifact. All 300 paired process-CPU/wall samples were recomputed. 19 ratios exceeded the reported 4-CPU count + 0.05 diagnostic margin, all in the 24 MiB group; 5/60 serial samples exceeded it. The report lacks effective cpuset, cgroup quota ancestry and worker-local CPU clocks. This is a measurement/provenance warning, not proof of a host/code defect. No portable speedup or DRAM-bandwidth claim.
+- **AquaSignal / NOEMA-2026-084:** official WiseGeorgia quality table shows historical aggregate coverage (river 2004–2018, 32 sites; groundwater nitrate 2016–2017, 34 sites) under an ALL RIGHTS RESERVED notice. C10/C11 narratives describe 48 monitoring points; the denominator is unresolved. C11 nitrate basis remains unresolved. No raw rows or spreadsheet bytes copied; reuse permission unverified. The 2027 plan deadline is 1 December 2026 and has not elapsed at this snapshot.
+- **INFRA-001 / NOEMA-2026-086:** Main at SHA `6f67885d333bb9d778746e695d77357d01e00f08` reports `protected=false`, required checks off, 0 rulesets; classic protection endpoint 403. PR #429 is 14 ahead / 1,154 behind; PR #358 is 6 ahead / 1,375 behind. Both are diverged, unmergeable and have 0 reviews. Neither was rebased or merged; restore is not certified.
+- **INFRA-001 catalogue integrity:** the full JSON Schema check exposed three legacy `note` source fields where the contract requires `publication_note`. The text was preserved while normalizing all three fields; `scripts/validate_research.py` now applies Draft 2020-12 validation to the complete catalogue, including additional-property and format checks.
+- **NOEMA-007 and NOEMA-009:** reviewed; no new permissioned warning/action denominators, JMP/GLAAS exports or compatible Georgian wastewater series. No new operational or causal result.
+
+### Verification
+
+- PR #554 exact head `fd7b9f83f3394483155b1a9b9bd07e2d0e239131`: Quality CI run 46389600749 passed; merge `a80a50d84a4412fe21549a02f4faf2737bb91f5a`.
+- PR #553 exact head `e483235d9837482b6ba503b81816714553f3a381`: Quality CI run 46389990435 passed; merge `6f67885d333bb9d778746e695d77357d01e00f08`.
+- PR #555 exact head `239187bbbc741410f95c1424f9ec5db45dda6397`: Quality CI run 46390587599 passed; merge `a07ac6befb9388ffabc0cf2f0de5a2c568809f41`.
+- Main push Quality CI run 46390275733 passed and Pages deployment run 46390275676 passed for Main `6f67885d333bb9d778746e695d77357d01e00f08`. A separate deploy for later Main/status-sync commits must be checked before claiming Pages updated.
+
+No private backup, signing key, raw restricted WIS data, exact site coordinates, personal data or secrets were added. No new Supabase project or other project's database was used.
+
+Full audit: `docs/run-audits/2026-11-30-run-119.md`.
+
 ## Run117 — 2026-11-30
 
 **Research-integrated Main:** `41889eca27f49aa01b53f13a8b7016a389592472`.  
