@@ -36,8 +36,8 @@ class Noema005MeasurementOrderTests(unittest.TestCase):
 
     def test_case_ids_match_native_method_names(self):
         source = NATIVE_SOURCE.read_text(encoding="utf-8")
-        for method in ("naive_serial", "long_double_serial", "neumaier_serial",
-                       "naive_openmp_partial", "long_double_openmp_partial", "neumaier_openmp_state"):
+        for method in ("serial_naive", "serial_long_double", "serial_neumaier",
+                       "openmp_naive_partials", "openmp_long_double", "openmp_neumaier_state"):
             self.assertIn(f'"{method}"', source)
         self.assertEqual(len(CASE_IDS), 15)
 
