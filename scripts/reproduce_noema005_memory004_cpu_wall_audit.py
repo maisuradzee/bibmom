@@ -17,13 +17,13 @@ EXPECTED = DATA / "memory004-process-cpu-wall-audit-run118-2026-11-30.json"
 EXPECTED_SCHEMA = DATA / "memory004-process-cpu-wall-audit-run118-2026-11-30.schema.json"
 
 try:
-    from scripts.reproduce_noema005_counterbalanced_sweep_run118 import (
-        decode_payload, validate_frozen_report, reproduce as reproduce_sweep,
-    )
+    from scripts import reproduce_noema005_counterbalanced_sweep_run118 as frozen_sweep
 except ModuleNotFoundError:
-    from reproduce_noema005_counterbalanced_sweep_run118 import (
-        decode_payload, validate_frozen_report, reproduce as reproduce_sweep,
-    )
+    import reproduce_noema005_counterbalanced_sweep_run118 as frozen_sweep
+
+decode_payload = frozen_sweep.decode_payload
+validate_frozen_report = frozen_sweep.validate_frozen_report
+reproduce_sweep = frozen_sweep.reproduce
 
 SOURCE_PINS = {
     "scripts/noema005_memory_bandwidth_benchmark.c": "8cd072540f8c2ef7ba388055a75e0439660d3cbc",
@@ -178,7 +178,6 @@ def reproduce() -> dict[str, Any]:
         if actual != expected_sha:
             raise ValueError(f"pinned source drift: {path}")
     manifest = json.loads(manifest_bytes)
-    from scripts.reproduce_noema005_counterbalanced_sweep_run118 import decode_payload, validate_frozen_report
     raw = decode_payload(PAYLOAD.read_text(encoding="ascii"), manifest)
     validate_frozen_report(raw, manifest)
     result = summarize_report(json.loads(raw), manifest)
