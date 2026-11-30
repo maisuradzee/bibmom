@@ -15,8 +15,8 @@ class Run119StatusSyncTests(unittest.TestCase):
         schema = json.loads((ROOT / "data/research-portfolio.schema.json").read_text(encoding="utf-8"))
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(portfolio)
         expected = {
-            "NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
-            "NOEMA-INFRA-001", "NOEMA-2026-009",
+            "NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007",
+            "NOEMA-INFRA-001", "NOEMA-2026-095",
         }
         self.assertEqual({item["id"] for item in portfolio["streams"]}, expected)
         self.assertTrue(all(item["status"] == "active" for item in portfolio["streams"]))
