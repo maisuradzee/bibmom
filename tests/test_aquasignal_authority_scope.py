@@ -46,6 +46,15 @@ class AquaSignalAuthorityScopeTests(unittest.TestCase):
         self.assertEqual(result["status"], "legal_scope_review_required")
         self.assertIsNone(result["expected_authority"])
 
+    def test_predeadline_snapshot_does_not_claim_non_submission(self):
+        deadline = self.snapshot["plan_deadline"]
+        self.assertEqual(deadline["status"], "upcoming_not_due")
+        self.assertEqual(deadline["submission_deadline"], "2026-12-01")
+        self.assertFalse(deadline["submission_receipt_located"])
+        self.assertFalse(deadline["approval_instrument_located"])
+        self.assertFalse(deadline["public_plan_located"])
+        self.assertIn("no conclusion about non-submission", deadline["interpretation"])
+
     def test_role_match_never_authorizes_data_release(self):
         for purpose, authority in (
             ("state_water_resource_monitoring", "NEA"),
