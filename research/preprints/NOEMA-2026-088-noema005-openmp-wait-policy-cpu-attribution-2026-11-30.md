@@ -26,7 +26,7 @@ The Run125 workflow completed the preregistered MEMORY-004 four-size sweep on on
 - counterbalanced round offsets [0, 4, 8, 12, 1];
 - protocol revision 2 with the process CPU interval nested inside the wall-clock interval.
 
-The exact tested head was `648e268d51d47e0221c7ed5afc17bf29d8a5f63e`; workflow run 46420925247; artifact 15379630715. The raw result is frozen and SHA-256 verified by `scripts/reproduce_noema005_run125_counterbalanced_sweep.py`.
+The exact tested head was `648e268d51d47e0221c7ed5afc17bf29d8a5f63e`; workflow run 46420925247; artifact 15379630715. The raw result is frozen and SHA-256 verified by `scripts/reproduce_noema005_run125_counterbalanced_sweep.py`. The three manifest-listed benchmark sources are also frozen under `data/noema-005/frozen-sources/run125/`; the reproducer verifies each file's SHA-256 against the exact tested-head manifest before analyzing the result.
 
 Sample-level re-analysis found:
 
