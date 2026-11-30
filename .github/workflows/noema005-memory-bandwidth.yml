@@ -68,6 +68,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: noema005-memory-working-set-sweep
-          path: "$RUNNER_TEMP/noema005-working-set-sweep.json"
+          path: ${{ runner.temp }}/noema005-working-set-sweep.json
           if-no-files-found: error
           retention-days: 30
