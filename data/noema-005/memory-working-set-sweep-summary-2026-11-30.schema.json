@@ -54,15 +54,13 @@
       "const": 8876
     },
     "artifact_zip_sha256": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
+      "const": "f0d49cce21ca60b92559b2fb795ba77c049db989638732306e248e6a93dac401"
     },
     "result_json_size_bytes": {
       "const": 81627
     },
     "result_json_sha256": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
+      "const": "cdebbeb06532cbda27b51d1d810bb71196ed8c9a88a19c48f5e94626b585a1e7"
     },
     "protocol_sha256": {
       "const": "230549b3bbdf4e000cc49c7f741432cc23ff14003f91a1fc7e2e9d9ab12f42cc"
@@ -71,8 +69,7 @@
       "const": "dd62d21e579c8baf6e1e13587362b48ef9e015d259ae8d90c6264200d56f34ac"
     },
     "runner_sha256": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
+      "const": "58034078b99afc89802ed789c9e76b5de9ba5bf1224172a66be202b3ba85ef05"
     },
     "host": {
       "type": "object",
