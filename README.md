@@ -9,7 +9,7 @@ QULUP's user-designated K1 HTML was statically audited and compared with current
 - NOEMA-005 draft/reproducer/tests: [PR #587](https://github.com/maisuradzee/bibmom/pull/587).
 - Full Run134 audit: `docs/run-audits/2026-11-30-run-134.md`.
 - Portfolio remains five active streams; catalogue remains 81 Preliminary / 0 Published.
-- Main Quality CI and Pages deployment were successful at the pre-Run134 Main SHA; this PR's exact-head checks and post-merge deployment remain pending.
+- PR #587's exact pre-status-sync head passed NOEMA Quality CI (46489430284), hosted native x86-64/ARM64 replication (46489430592) and AquaSignal WRP reproduction (46489430581). The native workflow validated 50 cases per architecture, MPFR 4.2.1, actual OpenMP static/cyclic teams 1/2/4/8; raw timing/RSS artifacts were uploaded but not extracted. This native workflow validates the existing C/OpenMP accumulator, not the new Python bit decoder. Main Pages remain current only at pre-Run134 Main until a post-merge deployment succeeds.
 
 ---
 
