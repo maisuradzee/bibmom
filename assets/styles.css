@@ -93,3 +93,9 @@
  .permission-form>label,.permission-scopes,.permission-form .button,.permission-form .intake-privacy{grid-column:1}
  .permission-scopes{grid-template-columns:1fr}
 }
+
+.source-reference-list{display:flex;flex-direction:column;gap:7px;margin:10px 0 18px}
+.source-reference{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#e8e7df;min-width:0}
+.source-reference a{font-size:10px;line-height:1.6;overflow-wrap:anywhere;color:#586c36;text-decoration:underline;text-underline-offset:3px}
+.source-reference .button{flex:0 0 auto;padding:8px 10px;font-size:9px}
+@media(max-width:760px){.source-reference{align-items:flex-start;flex-direction:column}.source-reference .button{align-self:flex-start}}
