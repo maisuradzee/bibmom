@@ -44,9 +44,9 @@ class Run117StatusSyncTests(unittest.TestCase):
             {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-009"},
         )
 
-    def test_catalogue_adds_run118_preliminary_only(self):
+    def test_catalogue_preserves_run118_and_adds_run119_preliminary_only(self):
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 73)
+        self.assertEqual(len(records), 76)
         self.assertTrue(all(item["status"] == "preliminary" for item in records))
         self.assertEqual(sum(item["status"] == "published" for item in records), 0)
         aqua = next(item for item in records if item["id"] == "NOEMA-2026-082")
@@ -56,6 +56,9 @@ class Run117StatusSyncTests(unittest.TestCase):
         self.assertEqual(run118["version"], "1.0")
         self.assertIn("GitHub-hosted AWS x86-64", run118["summary"])
         self.assertIn("300 გაზომვა", run118["summary"])
+        run119_ids = {"NOEMA-2026-084", "NOEMA-2026-085", "NOEMA-2026-086"}
+        self.assertTrue(run119_ids.issubset({item["id"] for item in records}))
+        self.assertTrue(all(next(item for item in records if item["id"] == study_id)["status"] == "preliminary" for study_id in run119_ids))
 
     def test_aquasignal_annex_access_is_fail_closed(self):
         attempt = self.aqua["retrieval_attempt"]
