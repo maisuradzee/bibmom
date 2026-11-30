@@ -6454,6 +6454,58 @@
         "The report is CC BY-NC-SA 3.0 IGO; no PDF, image, figure, full table or workbook is copied into this repository."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md"
+    },
+    {
+      "id": "NOEMA-2026-080",
+      "title": "WASH FIT-ის განხორციელების მტკიცებულება — 2025 წლის სისტემური მიმოხილვა და შედეგების/გავლენის გამიჯვნა",
+      "date": "2026-11-30",
+      "category": "healthcare_facility_wash_evaluation",
+      "summary": "2025 წლის რეცენზირებული სისტემური მიმოხილვა მოიცავს 31 განხორციელების კვლევას 20 ქვეყანაში. 23/31 აღწერს რაოდენობრივ სერვისულ შედეგებს, მხოლოდ 9/31 — გრძელვადიან ცვლილებებს, 6/31 — რაოდენობრივ outcomes-ს; არცერთი კვლევა პირდაპირ არ ზომავდა impact-ს ან არ იყენებდა მკაცრ საკონტროლო ჯგუფს. მიმოხილვა ვერ ადგენს WASH FIT-ის მიზეზობრივ ეფექტს და ყველა ჩართული კვლევა 2022 წლამდე, პირველი გამოცემით ჩატარდა. დაემატა განმეორებადი არითმეტიკა და privacy-safe logic-model contract; Georgia-specific effect არ მტკიცდება.",
+      "file": "research/preprints/NOEMA-2026-080-wash-fit-implementation-evidence-2025.md",
+      "status": "preliminary",
+      "version": "1.0",
+      "sources": [
+        {
+          "title": "Does WASH FIT Improve Water, Sanitation, and Hygiene and Related Health Impacts in Healthcare Facilities? A Systematic Review",
+          "authors": [
+            "Hannah Lineberger",
+            "Ryan Cronk",
+            "Sena Kpodzro",
+            "Aaron Salzberg",
+            "Darcy M. Anderson"
+          ],
+          "citation": "Lineberger et al. Int J Environ Res Public Health. 2025;22(5):708. doi:10.3390/ijerph22050708. CC BY 4.0.",
+          "url": "https://doi.org/10.3390/ijerph22050708",
+          "type": "peer_reviewed_journal_article",
+          "publication_date": "2025-04-30",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WASH FIT: A practical guide for improving quality of care through water, sanitation and hygiene in health care facilities. Second edition",
+          "authors": [
+            "World Health Organization",
+            "UNICEF"
+          ],
+          "citation": "WHO/UNICEF, 2022. ISBN 978-92-4-004323-7. CC BY-NC-SA 3.0 IGO; only bibliographic metadata and original summary are used.",
+          "url": "https://www.who.int/publications-detail-redirect/9789240043237",
+          "type": "official_primary_guideline",
+          "publication_date": "2022-04-25",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "evidence_snapshot": "data/noema-009/wash-fit-2025-systematic-review-evidence.json",
+        "reproduction": "python scripts/reproduce_noema009_washfit_review.py",
+        "validation": "Closed JSON Schema, design-count reconciliation, exact derived-percentage tests and privacy/rights negative tests.",
+        "reuse": "Compact counts and original arithmetic only; no article text, figure, image, table or supplementary file copied."
+      },
+      "limitations": [
+        "The review includes LMIC implementations and does not establish a Georgia-specific effect.",
+        "Searches ended in February 2024; later evidence may be missing.",
+        "All included studies used WASH FIT first edition and do not evaluate the 2022 second edition.",
+        "No study directly measured impact or used a rigorous control group; no pooled causal effect is available.",
+        "The new facility contract is synthetic-only and does not authorize data collection or production deployment."
+      ]
     }
   ]
 }
