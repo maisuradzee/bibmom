@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-30",
+  "repository": "maisuradzee/bibmom",
+  "main_sha": "27b9b9e6269789197f1309fb024c706739b8252c",
+  "pull_request": {
+    "number": 87,
+    "url": "https://github.com/maisuradzee/bibmom/pull/87",
+    "title": "NOEMA-005: add memory-backed native reduction benchmark",
+    "state": "open",
+    "merged": false,
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "head_sha": "87b4253bac196714e1637226df427a9afafc9fd3",
+    "base_sha": "b97b30de2c4a25127c81f3ca601203104f9421fd",
+    "commits": 31,
+    "changed_files": 22,
+    "submitted_reviews": 0
+  },
+  "compare": {
+    "base_sha": "27b9b9e6269789197f1309fb024c706739b8252c",
+    "head_sha": "87b4253bac196714e1637226df427a9afafc9fd3",
+    "ahead_by": 25,
+    "behind_by": 1747,
+    "status": "diverged",
+    "merge_base_sha": "8a69e6d91a6151f61ace784e1d3161833ce4c94b"
+  },
+  "branch_protection": {
+    "main_protected": false,
+    "repository_rulesets": 0,
+    "classic_protection_endpoint_status": 403
+  },
+  "decision": "do_not_merge_or_rebase",
+  "evidence_boundary": "Fresh read-only API snapshot after PR #527 merged into Main 27b9b9e6269789197f1309fb024c706739b8252c. PR #87 remains open/unmerged, 31 commits, 22 changed files, zero submitted reviews; compare is 25 ahead/1,747 behind and diverged. GitHub's PR API returned mergeable=null and mergeable_state=unknown at retrieval; mergeability was not computed and must not be represented as false or true. Main metadata reports protected=false and rulesets=0; classic protection endpoint returned 403 to this integration. The binary ZIP in the old PR was not downloaded or inspected.",
+  "next_actions": [
+    "Do not merge or rebase PR #87 as-is while it is 1,747 commits behind current Main.",
+    "Review the 22-file diff and inspect binary assets separately before considering any extraction.",
+    "Extract only reviewed resident-array implementation, exact fixture, provenance and tests to a clean branch based on current Main.",
+    "Require independent physical x86-64/ARM64 replication and memory-controller/NUMA evidence before DRAM-bandwidth claims."
+  ]
+}
