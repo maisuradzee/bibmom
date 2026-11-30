@@ -7781,6 +7781,244 @@
         "No production scientific workload or private data was used.",
         "Independent external numerical-method review remains outstanding."
       ]
+    },
+    {
+      "id": "NOEMA-2026-094",
+      "title": "AquaSignal — Georgia groundwater monitoring coverage and nitrate-risk evidence",
+      "date": "2026-11-30",
+      "category": "water-safety",
+      "summary": "საქართველოს მთავრობის №447 დადგენილება (15.09.2026) NEA-ს ავალდებულებს ყოველწლიური სახელმწიფო წყლის მონიტორინგის გეგმის მინისტრისთვის წარდგენას არაუგვიანეს 1 დეკემბრისა; გეგმა უნდა იყოს წარმომადგენლობითი, რისკზე დაფუძნებული, სტანდარტიზებული და მონაცემები ხელმისაწვდომი კანონით დაშვებულ ფარგლებში. №424 ტექნიკური რეგლამენტი (31.08.2026) ვრცელდება 20 მ-ზე ღრმა, 2026-09-01-ის შემდეგ გაბურღულ მტკნარი სასმელი წყლის ჭაბურღილებზე; NEA განმარტავს, რომ საკარმიდამო ნაკვეთების საყოფაცხოვრებო ჭები გამორიცხულია. ეს ქმნის ძველი/საყოფაცხოვრებო ჭების შესაძლო დაფარვის ხარვეზს; რეალური დაფარვა ჯერ გაზომილი არ არის. NEA-მ 26.11.2026 გამოაცხადა 2021–2025 მონიტორინგის ანგარიში და ნიტრატის საველე მეთოდოლოგია, მაგრამ RAR ამ გაშვებაში ვერ ჩამოიტვირთა. 2027 გეგმის წარდგენა/დამტკიცება/გამოქვეყნება 30.11.2026-ის მდგომარეობით დაუდასტურებელია; არ ვასკვნით, რომ გეგმა არ წარდგენილა.",
+      "status": "preliminary",
+      "file": "research/preprints/NOEMA-2026-094-aquasignal-groundwater-monitoring.md",
+      "sources": [
+        {
+          "title": "Government Decree No.447 — water resources monitoring planning and implementation",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government of Georgia. (2026-09-15). Decree No.447, Articles 3–7.",
+          "url": "https://www.matsne.gov.ge/ka/document/view/7000572",
+          "type": "primary-legal-source",
+          "publication_date": "2026-09-15",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NEA announcement — 2021–2025 groundwater monitoring report and nitrate field methodology",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA. (2026-11-26). Hydrogeological report on 2021–2025 groundwater monitoring and field methodology for identifying nitrate-contaminated or at-risk groundwater.",
+          "url": "https://nea.gov.ge/ajs/News/3461",
+          "type": "official-primary-announcement",
+          "publication_date": "2026-11-26",
+          "accessed_at": "2026-11-30",
+          "publication_note": "Linked RAR: https://ftp.mepa.gov.ge/Public/NEA/%E1%83%B0%E1%83%98%E1%83%93%E1%83%A0%E1%83%9D%E1%83%92%E1%83%94%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%A0%E1%83%98%E1%83%A8%E1%83%98%20-%202026%20-%20%E1%83%94%E1%83%9A-%E1%83%95%E1%83%94%E1%83%A0%E1%83%A1%E1%83%98%E1%83%94%E1%83%91%E1%83%98.rar; archive retrieval failed, no contents inspected."
+        },
+        {
+          "title": "Government Decree No.424 — groundwater well registration technical regulation",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "Government of Georgia. (2026-08-31). Decree No.424, effective 2026-09-01.",
+          "url": "https://www.matsne.gov.ge/document/view/6991245?publication=0",
+          "type": "primary-legal-source",
+          "publication_date": "2026-08-31",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "NEA announcement — new groundwater well registration rule",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA. (2026-09-01). State registration rule for freshwater drinking-water wells.",
+          "url": "https://nea.gov.ge/Ge/News/2430",
+          "type": "official-primary-announcement",
+          "publication_date": "2026-09-01",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "review_date": "2026-11-30",
+        "decree447_article3_deadline": "2026-12-01",
+        "decree447_plan_requirements": [
+          "representative monitoring",
+          "risk-based selection",
+          "standardized methods and indices",
+          "time-series comparability",
+          "standardized data storage",
+          "public access subject to privacy and law"
+        ],
+        "decree424_scope": {
+          "effective_date": "2026-09-01",
+          "minimum_depth_m_exclusive": 20,
+          "well_use": "fresh drinking-water extraction",
+          "excluded": [
+            "wells drilled before 2026-09-01",
+            "household wells on homestead plots (per NEA notice)",
+            "mineral, thermal and medicinal waters"
+          ]
+        },
+        "registry_passport_fields": [
+          "location",
+          "cadastral code if available",
+          "UTM WGS84 coordinates",
+          "owner",
+          "drilling dates",
+          "driller",
+          "depth and construction",
+          "geological/hydrogeological data",
+          "sampling and laboratory results if sampled"
+        ],
+        "nea_rar_retrieved": false,
+        "monitoring_plan_submission_verified": false,
+        "registry_dataset_retrieved": false
+      },
+      "limitations": [
+        "The NEA RAR archive could not be downloaded in this execution environment; report tables, field-methodology details and internal data were not inspected.",
+        "The 2027 annual monitoring plan is due by 2026-12-01; as of 2026-11-30 submission, approval, public release and implementation are not verified. This is not evidence of non-submission.",
+        "Decree424 registry eligibility does not cover legacy wells and NEA explicitly excludes household wells on homestead plots; actual coverage and sampling completeness have not been measured.",
+        "A well registry entry is not proof of water quality: laboratory sampling is recorded only when performed, and no registry dataset or lab-result extract was obtained.",
+        "Potential under-representation of legacy/household wells is an inference to test, not a measured national coverage gap."
+      ]
+    },
+    {
+      "id": "NOEMA-2026-095",
+      "title": "Global WASH in health-care facilities — service coverage and monitoring gaps",
+      "date": "2026-11-30",
+      "category": "healthcare-wash",
+      "summary": "WHO/UNICEF JMP 2026 reports 2025 basic-service coverage across health-care facilities of 85% water, 40% sanitation, 72% hygiene, 59% environmental cleaning and 71% health-care waste management. UNICEF reports 54 countries and two SDG regions with regional estimates for basic environmental cleaning; the full JMP report Table 1 p.4 states these 54 country sources represent 40% of the global population. Table 1 also shows country-level estimates in 7 of 8 SDG regions; the two-region count refers to regional estimates meeting the JMP 30% relevant-population threshold, not any country-level presence. The 40% source-data coverage is distinct from the 40% basic-sanitation service estimate. Georgia's 2025 rows remain in child study NOEMA-2026-079. The official country XLSX remains unretrieved.",
+      "status": "preliminary",
+      "file": "research/preprints/NOEMA-2026-095-global-hcf-wash-monitoring.md",
+      "sources": [
+        {
+          "title": "UNICEF Data — WASH in health-care facilities",
+          "authors": [
+            "UNICEF"
+          ],
+          "citation": "UNICEF. (2026). WASH in health-care facilities: 2025 estimates and service-specific country coverage.",
+          "url": "https://data.unicef.org/topic/water-and-sanitation/wash-in-health-care-facilities/",
+          "type": "official-data-topic-page",
+          "publication_date": "2026-08-18",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WHO/UNICEF JMP 2026 report — WASH in health-care facilities",
+          "authors": [
+            "World Health Organization",
+            "UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP. (2026). Progress on WASH in health-care facilities 2000–2025. Table 1 p.4; Annex 3 pp.65,75,83,89,97. CC BY-NC-SA 3.0 IGO.",
+          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3",
+          "type": "official-primary-report",
+          "publication_date": "2026-08-18",
+          "accessed_at": "2026-11-30"
+        },
+        {
+          "title": "WHO/UNICEF JMP 2026 country workbook",
+          "authors": [
+            "WHO/UNICEF Joint Monitoring Programme"
+          ],
+          "citation": "WHO/UNICEF JMP. (2026). Drinking water, sanitation and hygiene in health-care facilities by country, 2000–2025. Country XLSX dataset, CC BY 3.0 IGO.",
+          "url": "https://data.unicef.org/wp-content/uploads/2017/07/JMP-WASH-in-health-care-facilities-2026-data-by-country.xlsx",
+          "type": "official-primary-dataset",
+          "publication_date": "2026-09-01",
+          "accessed_at": "2026-11-30",
+          "publication_note": "Direct URL identified; current container download failed. No workbook bytes, sheets or checksum verified."
+        },
+        {
+          "title": "Georgia health-care-facility WASH estimates — child study NOEMA-2026-079",
+          "authors": [
+            "NOEMA Research"
+          ],
+          "citation": "NOEMA. (2026-11-30). Georgia health-care-facility WASH estimates (JMP 2025), Preliminary.",
+          "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md",
+          "type": "internal-preliminary-research-note",
+          "publication_date": "2026-11-30",
+          "accessed_at": "2026-11-30"
+        }
+      ],
+      "methodology": {
+        "review_date": "2026-11-30",
+        "global_2025_basic_service_pct": {
+          "water": 85,
+          "sanitation": 40,
+          "hygiene": 72,
+          "environmental_cleaning": 59,
+          "healthcare_waste": 71
+        },
+        "environmental_cleaning_source_coverage": {
+          "countries": 54,
+          "sdg_regions_with_regional_estimates": 2,
+          "sdg_regions_with_any_country_data": 7,
+          "sdg_regions_total": 8,
+          "regional_estimate_regions": [
+            "Central and Southern Asia",
+            "Northern Africa and Western Asia"
+          ],
+          "represented_global_population_pct": 40,
+          "regional_coverage_by_sdg_region": [
+            {
+              "region": "Australia and New Zealand",
+              "population_covered_pct": 0,
+              "countries": 0
+            },
+            {
+              "region": "Central and Southern Asia",
+              "population_covered_pct": 97,
+              "countries": 9
+            },
+            {
+              "region": "Eastern and South-Eastern Asia",
+              "population_covered_pct": 20,
+              "countries": 6
+            },
+            {
+              "region": "Europe and Northern America",
+              "population_covered_pct": 4,
+              "countries": 6
+            },
+            {
+              "region": "Latin America and the Caribbean",
+              "population_covered_pct": 1,
+              "countries": 2
+            },
+            {
+              "region": "Northern Africa and Western Asia",
+              "population_covered_pct": 71,
+              "countries": 16
+            },
+            {
+              "region": "Oceania",
+              "population_covered_pct": 7,
+              "countries": 2
+            },
+            {
+              "region": "Sub-Saharan Africa",
+              "population_covered_pct": 23,
+              "countries": 13
+            }
+          ],
+          "definition": "Two SDG regions have regional estimates at the JMP 30% relevant-population threshold; seven of eight SDG regions have at least one country-level environmental-cleaning estimate in Table 1."
+        },
+        "georgia_2025_basic_service_pct": {
+          "water": 85,
+          "sanitation": 23,
+          "hygiene": 80,
+          "environmental_cleaning": 42,
+          "healthcare_waste": 44,
+          "source": "JMP 2026 report Annex 3"
+        },
+        "country_xlsx_retrieved": false,
+        "georgia_values_transcribed_from_pdf_annex3": true,
+        "composite_score_created": false
+      },
+      "limitations": [
+        "The country XLSX download failed in the current environment; its bytes, checksum, sheets and country-year source inventory were not inspected.",
+        "Georgia estimates are transcribed from the published PDF Annex 3, not independently reproduced from workbook bytes.",
+        "Service coverage, data-source coverage, facility counts and population represented are different denominators; no composite score is justified.",
+        "The child Georgia study NOEMA-2026-079 remains Preliminary.",
+        "The two-SDG-region figure refers to regions with regional estimates under the JMP 30% relevant-population threshold; Table 1 shows country-level estimates in seven of eight SDG regions. These are different coverage measures."
+      ]
     }
   ]
 }

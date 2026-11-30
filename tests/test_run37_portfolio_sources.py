@@ -19,13 +19,13 @@ class Run37PortfolioSourceTests(unittest.TestCase):
 
     def test_portfolio_matches_schema_and_preserves_required_streams(self):
         Draft202012Validator(self.schema).validate(self.portfolio)
-        required_streams = {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-2026-009", "NOEMA-INFRA-001"}
+        required_streams = {"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-2026-095", "NOEMA-INFRA-001"}
         self.assertTrue(required_streams.issubset(set(self.streams)))
         self.assertGreaterEqual(len(self.streams), 3)
         self.assertLessEqual(len(self.streams), 5)
 
     def test_aquasignal_sources_keep_planned_and_observed_counts_distinct(self):
-        aqua = self.streams["NOEMA-2026-006"]
+        aqua = self.streams["NOEMA-2026-094"]
         urls = {source["url"] for source in aqua["sources"]}
         self.assertIn("https://www.nfa.gov.ge/Ge/Files/ViewFile/8866", urls)
         self.assertIn("https://www.nfa.gov.ge/en/News/Details/3868", urls)

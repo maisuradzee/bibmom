@@ -1,3 +1,19 @@
+## Run137 — research portfolio identity correction (2026-11-30)
+
+Main base at start of this branch: `414ab87685b555fbeca167a6666126ed66469451` (after NOEMA-079 PDF correction PR #595 merged).
+
+The five active streams remain five; no new stream was created. Two portfolio IDs were re-keyed because they collided with unrelated catalogue studies:
+- AquaSignal portfolio stream: `NOEMA-2026-006` → `NOEMA-2026-094`. Catalogue record `NOEMA-2026-006` remains the separate WRP 2025 personal-harm study.
+- Global health-care-facility WASH stream: `NOEMA-2026-009` → `NOEMA-2026-095`. Catalogue record `NOEMA-2026-009` remains the separate Georgia nitrate-risk study. Georgia HCF WASH remains child study `NOEMA-2026-079`.
+
+Two dedicated preliminary records and notes were added: `NOEMA-2026-094` (AquaSignal groundwater monitoring/regulatory coverage) and `NOEMA-2026-095` (global HCF WASH service/evidence coverage). Catalogue now contains 83 records; all remain Preliminary (0 Published).
+
+AquaSignal: Decree No.447 requires the 2027 annual monitoring plan to be submitted by 2026-12-01; as of 2026-11-30 submission/approval/publication were not verified, and no absence is inferred. Decree No.424 registers only eligible new wells deeper than 20 m after 2026-09-01; legacy and household wells are excluded. NEA's 2021–2025 report/methodology RAR remains unretrieved.
+
+Global WASH: JMP 2026 Table 1 p.4 confirms environmental-cleaning source coverage of 54 countries representing 40% of the global population. UNICEF reports two SDG regions with regional estimates; Table 1 shows country-level data in seven of eight regions. The two-region and seven-region counts describe different levels of coverage; 40% is source-data representation, not the separate 40% sanitation service estimate. Georgia 2025 Annex 3 values remain in child study 079; country XLSX remains unretrieved.
+
+This ID-integrity change is proposed in PR #596 (open, not merged); the initial Quality CI failed because historical tests still asserted old IDs; those assertions are now updated, but the latest head has no new workflow run yet. The reopened Quality CI run 46507900731 was cancelled by GitHub and the rerun endpoint refused it as non-retryable; a fresh run on the latest head is still required. Do not merge until exact-head CI passes. Historical Run136 IDs are retained in the Run136 audit as historical context.
+
 Run135 historical baseline: corrective PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; exact-head Quality CI run `46491196521` passed. Run136 advances from that baseline through PRs #589 and #591.
 
 ## Run136 — 2026-11-30

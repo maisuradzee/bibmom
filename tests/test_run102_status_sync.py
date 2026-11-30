@@ -28,7 +28,7 @@ class Run102StatusSyncTests(unittest.TestCase):
     def test_portfolio_remains_five_independent_streams(self):
         streams = self.portfolio["streams"]
         self.assertEqual(len(streams), 5)
-        self.assertEqual({x["id"] for x in streams}, {"NOEMA-2026-006","NOEMA-2026-005","NOEMA-2026-007","NOEMA-INFRA-001","NOEMA-2026-009"})
+        self.assertEqual({x["id"] for x in streams}, {"NOEMA-2026-094","NOEMA-2026-005","NOEMA-2026-007","NOEMA-INFRA-001","NOEMA-2026-095"})
 
     def test_catalogue_preserves_run102_records_without_freezing_future_count(self):
         records = self.catalogue["research"]

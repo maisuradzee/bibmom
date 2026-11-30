@@ -41,7 +41,7 @@ class Run117StatusSyncTests(unittest.TestCase):
         ids = {item["id"] for item in streams}
         self.assertEqual(
             ids,
-            {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-009"},
+            {"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-095"},
         )
 
     def test_catalogue_preserves_prior_runs_and_run127_preliminary_only(self):

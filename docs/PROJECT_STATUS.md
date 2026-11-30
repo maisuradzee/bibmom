@@ -1,3 +1,17 @@
+## Run137 — portfolio identity correction (2026-11-30)
+
+Main base at start of this branch: `414ab87685b555fbeca167a6666126ed66469451` (post PR #595).
+
+The active research portfolio remains five streams. To prevent cross-registry ambiguity, AquaSignal's portfolio ID changed from `NOEMA-2026-006` to `NOEMA-2026-094` because catalogue ID 006 is already the separate WRP 2025 study. The global HCF WASH portfolio ID changed from `NOEMA-2026-009` to `NOEMA-2026-095` because catalogue ID 009 is already the Georgia nitrate-risk study. The existing Georgia HCF WASH note remains child study `NOEMA-2026-079`.
+
+Dedicated Preliminary records/notes 094 and 095 were added; catalogue count is 83 Preliminary, 0 Published. No new stream was created and no result was promoted to Published.
+
+AquaSignal: Decree No.447 annual-plan deadline is 2026-12-01; 2027 plan submission, approval and publication are not verified as of 2026-11-30. Decree No.424's new-well registry excludes legacy wells and household wells on homestead plots. NEA's 2021–2025 report/methodology RAR was not retrieved.
+
+Global WASH: JMP 2026 Table 1 p.4 supports 54 countries representing 40% of the global population for environmental-cleaning source data. UNICEF reports two SDG regions with regional estimates; Table 1's regional rows show country-level data in seven of eight regions. These are different coverage measures; 40% is source-data representation, distinct from 40% basic-sanitation service coverage. Georgia 2025 Annex 3 figures are in child study 079. The official country XLSX remains unretrieved.
+
+This correction is proposed in PR #596 (open, not merged); the initial Quality CI failed because historical tests still asserted old IDs; those assertions are now updated, but the latest head has no new workflow run yet. The reopened Quality CI run 46507900731 was cancelled by GitHub and the rerun endpoint refused it as non-retryable; a fresh run on the latest head is still required. Do not merge until exact-head CI passes. Historical Run136 IDs remain unchanged in the historical audit.
+
 Historical Run135 baseline: PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; exact-head Quality CI `46491196521` passed before Run136's PR #589/#591 merges.
 
 ## Run136 — final status (2026-11-30)

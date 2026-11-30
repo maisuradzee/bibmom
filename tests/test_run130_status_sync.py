@@ -28,13 +28,13 @@ class Run130StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(active), 5)
         self.assertEqual(
             {item["id"] for item in active},
-            {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-009"},
+            {"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001", "NOEMA-2026-095"},
         )
 
-    def test_catalogue_has_81_preliminary_and_no_published_records(self):
+    def test_catalogue_has_83_preliminary_and_no_published_records(self):
         records = self.catalogue["research"]
-        self.assertEqual(len(records), 81)
-        self.assertEqual(sum(item["status"] == "preliminary" for item in records), 81)
+        self.assertEqual(len(records), 83)
+        self.assertEqual(sum(item["status"] == "preliminary" for item in records), 83)
         self.assertEqual(sum(item["status"] == "published" for item in records), 0)
         record = next(item for item in records if item["id"] == "NOEMA-2026-092")
         self.assertEqual(record["status"], "preliminary")

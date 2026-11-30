@@ -14,11 +14,11 @@ class Run93StatusSyncTests(unittest.TestCase):
         self.assertEqual(len(portfolio["streams"]), 5)
         ids = {stream["id"] for stream in portfolio["streams"]}
         self.assertEqual(ids, {
-            "NOEMA-2026-006",
+            "NOEMA-2026-094",
             "NOEMA-2026-005",
             "NOEMA-2026-007",
             "NOEMA-INFRA-001",
-            "NOEMA-2026-009",
+            "NOEMA-2026-095",
         })
         noema005 = next(item for item in catalogue["research"] if item["id"] == "NOEMA-2026-005")
         noema058 = next(item for item in catalogue["research"] if item["id"] == "NOEMA-2026-058")

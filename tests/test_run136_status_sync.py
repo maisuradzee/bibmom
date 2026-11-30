@@ -19,8 +19,8 @@ class Run136StatusSyncTests(unittest.TestCase):
             self.assertTrue(required.issubset(stream))
             self.assertTrue(stream["success_metrics"])
         ids = {stream["id"] for stream in portfolio["streams"]}
-        self.assertEqual(ids, {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
-                               "NOEMA-INFRA-001", "NOEMA-2026-009"})
+        self.assertEqual(ids, {"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007",
+                               "NOEMA-INFRA-001", "NOEMA-2026-095"})
 
     def test_noema005_run135_gate_and_noema009_source_boundary(self):
         portfolio = json.loads((ROOT / "data/research-portfolio.json").read_text(encoding="utf-8"))
@@ -28,13 +28,14 @@ class Run136StatusSyncTests(unittest.TestCase):
         for term in ("Protocol revision 3", "OMP_WAIT_POLICY=PASSIVE",
                      "physical x86-64/ARM64", "alternate compiler/OpenMP runtime"):
             self.assertIn(term, n5["next_step"])
-        n9 = next(s for s in portfolio["streams"] if s["id"] == "NOEMA-2026-009")
-        self.assertIn("54/40%", n9["next_step"])
+        n9 = next(s for s in portfolio["streams"] if s["id"] == "NOEMA-2026-095")
+        self.assertIn("54 countries", n9["next_step"])
+        self.assertIn("40% of the global population", n9["next_step"])
         self.assertIn("XLSX remains unretrieved", n9["next_step"])
 
     def test_catalogue_remains_preliminary(self):
         catalogue = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 81)
+        self.assertEqual(sum(x["status"] == "preliminary" for x in catalogue["research"]), 83)
         self.assertEqual(sum(x["status"] == "published" for x in catalogue["research"]), 0)
 
     def test_readme_status_and_audit_match_exact_main(self):

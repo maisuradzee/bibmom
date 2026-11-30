@@ -22,7 +22,7 @@ class Run85StatusSyncTests(unittest.TestCase):
 
     def test_portfolio_schema_preserves_original_streams_and_allows_new_discovery(self):
         Draft202012Validator(self.portfolio_schema).validate(self.portfolio)
-        original_streams = {"NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001"}
+        original_streams = {"NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007", "NOEMA-INFRA-001"}
         self.assertTrue(original_streams.issubset(set(self.streams)))
         self.assertGreaterEqual(len(self.streams), 4)
         self.assertLessEqual(len(self.streams), 5)
@@ -48,7 +48,7 @@ class Run85StatusSyncTests(unittest.TestCase):
         self.assertIn("46244421656", self.audit)
 
     def test_aquasignal_historical_denominators_and_evidence_boundary_are_preserved(self):
-        detail = self.streams["NOEMA-2026-006"]["status_detail"].casefold()
+        detail = self.streams["NOEMA-2026-094"]["status_detail"].casefold()
         self.assertIn("750", detail)
         self.assertIn("694", detail)
         self.assertIn("129", detail)

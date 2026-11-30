@@ -65,8 +65,8 @@ class Run104StatusSyncTests(unittest.TestCase):
         if "NOEMA-2026-073" in by_id:
             self.assertEqual(by_id["NOEMA-2026-073"]["status"], "preliminary")
         self.assertEqual({x["id"] for x in streams}, {
-            "NOEMA-2026-006", "NOEMA-2026-005", "NOEMA-2026-007",
-            "NOEMA-INFRA-001", "NOEMA-2026-009"
+            "NOEMA-2026-094", "NOEMA-2026-005", "NOEMA-2026-007",
+            "NOEMA-INFRA-001", "NOEMA-2026-095"
         })
 
     def test_decree447_plan_evidence_snapshot_and_deadline_boundary(self):
