@@ -7214,6 +7214,18 @@
           "accessed_at": "2026-11-30"
         },
         {
+          "title": "OpenMP API Specification 6.1 — OMP_WAIT_POLICY",
+          "authors": [
+            "OpenMP Architecture Review Board"
+          ],
+          "citation": "Version 6.1, November 2026, §4.3.3.",
+          "url": "https://www.openmp.org/spec-html/6.1/openmpsu20.html",
+          "type": "primary_technical_specification",
+          "publication_date": "2026-11",
+          "publication_note": "Current specification states that OMP_WAIT_POLICY is a hint a compliant implementation may or may not honor; ACTIVE/PASSIVE behavior remains implementation-defined.",
+          "accessed_at": "2026-11-30"
+        },
+        {
           "title": "clock_gettime(2)",
           "authors": [
             "Linux man-pages project"
@@ -7315,7 +7327,7 @@
         "evidence_classification": {
           "fact": [
             "Linux process CPU clock includes all process threads; thread CPU clock measures the calling thread.",
-            "OpenMP OMP_WAIT_POLICY is a hint with implementation-defined behavior."
+            "OpenMP 6.1 §4.3.3 (November 2026) states that OMP_WAIT_POLICY is a hint that may not be honored and that ACTIVE/PASSIVE behavior is implementation-defined."
           ],
           "reproduced_result": [
             "Run125 300-sample process/thread-clock audit.",
