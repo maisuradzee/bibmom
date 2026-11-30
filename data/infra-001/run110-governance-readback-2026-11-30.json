@@ -4,8 +4,8 @@
   "snapshot_date": "2026-11-30",
   "repository": "maisuradzee/bibmom",
   "main": {
-    "sha": "e0ca76dec894113f426b6f99ef95f1e70dc9d605",
-    "commit_date_utc": "2026-11-30T02:49:40Z"
+    "sha": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e",
+    "commit_date_utc": "2026-11-30T02:55:42Z"
   },
   "branch_protection": {
     "branch_api_protected": false,
@@ -23,7 +23,7 @@
     "merge_base_sha": "50aac5e905fcf09b13c433acd82824d56c5d9231",
     "comparison_status": "diverged",
     "ahead_by": 14,
-    "behind_by": 651,
+    "behind_by": 675,
     "changed_files": 8,
     "mergeable_state": "unknown"
   },
@@ -81,20 +81,20 @@
   ],
   "main_ci": {
     "quality": {
-      "run_id": 46343266589,
-      "head_sha": "e0ca76dec894113f426b6f99ef95f1e70dc9d605",
+      "run_id": 46343859779,
+      "head_sha": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e",
       "conclusion": "success",
-      "tests": 1621,
+      "tests": 1626,
       "skipped": 1
     },
     "wrp": {
-      "run_id": 46343266606,
-      "head_sha": "e0ca76dec894113f426b6f99ef95f1e70dc9d605",
+      "run_id": 46343859796,
+      "head_sha": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e",
       "conclusion": "success"
     },
     "pages_deployment": {
-      "run_id": 46343266596,
-      "head_sha": "e0ca76dec894113f426b6f99ef95f1e70dc9d605",
+      "run_id": 46343859799,
+      "head_sha": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e",
       "conclusion": "success",
       "build_job_conclusion": "success",
       "deploy_job_conclusion": "success",
@@ -112,10 +112,31 @@
     "production_restore_performed": false
   },
   "interpretation_limits": [
-    "PR #429 is diverged and 651 commits behind current Main; mergeability is reported unknown by the current PR endpoint. Keep it open and unmerged.",
+    "PR #429 is diverged and 675 commits behind the post-status-sync Main snapshot; mergeability is reported unknown by the current PR endpoint. Keep it open and unmerged.",
     "The detailed classic branch-protection endpoint returned 403; do not infer the hidden required-check list. The branch endpoint directly reports protected=false and the repository rulesets list is empty.",
     "PR #499's closed/unmerged flag conflicts with its head appearing as a second parent of Main commit 59ebef; the Run110 PRs were merged using the GitHub PR merge endpoint.",
     "Successful Quality CI and Pages deployment apply only to the exact Main SHA e0ca76...; they do not certify repository protection, restore safety or research correctness.",
     "No private backup, production database, signing key, user data or repository protection setting was accessed or mutated."
-  ]
+  ],
+  "status_sync_pr": {
+    "number": 503,
+    "merged": true,
+    "merge_operation": "GitHub pull-request merge endpoint",
+    "head_sha": "895fca1d0f6b63fd9851fdc9b8e083eb38d7e946",
+    "merge_commit_sha": "d70c7ee5d2f88b37ff6e16b195a70124ffd1570e",
+    "quality": {
+      "run_id": 46343735355,
+      "conclusion": "success",
+      "tests": 1626,
+      "skipped": 1
+    },
+    "wrp": {
+      "run_id": 46343735342,
+      "conclusion": "success"
+    },
+    "native_x86_64_arm64": {
+      "run_id": 46343735373,
+      "conclusion": "success"
+    }
+  }
 }
