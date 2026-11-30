@@ -1,18 +1,34 @@
-## Run127 — 2026-11-30
+## Run127 — final status (2026-11-30)
 
-**Main at run start:** `d43def418444ed130c150346d2462b87bb4e69ee`.  
-**Portfolio:** 5 active streams; Main had 78 Preliminary / 0 Published. PR #570 proposes NOEMA-2026-089 as a 79th Preliminary record; it is not merged.  
-**NOEMA-009:** Added a design-only repeated-measures WASH FIT second-edition feasibility protocol for Georgian healthcare facilities. Baseline/6/12-month assessments, domain-specific service outputs, organisational outcomes and clinical impacts are separated. No fixed facility count, power, randomisation, causal effect, HAI outcome or patient data. Facility sampling frame, authorisation, ethics determination and data-use terms are outstanding.  
-**NOEMA-005:** Submitted a non-approval methodological COMMENT on exact PR #558 head `a294c8189e83bd95177dbf9cd8db74a73ea051c1`. Worker CPU intervals include work-share/runtime and end-clock overhead; process/wall windows include instrumentation perturbation. Recommended instrumentation-off control/calibration. PR #558 remains diverged (31 ahead / 119 behind) and unmerged.  
-**INFRA-001:** Current-Main comparisons: PR #429 14 ahead / 1,321 behind; PR #358 6 ahead / 1,542 behind. Both diverged, mergeable=false; no rebase, merge or restore. Run126's branch-protection read-back is historical for SHA 51a15957..., not re-certified on current Main.  
-**Other streams:** AquaSignal's 2027 monitoring-plan deadline is 2026-12-01 and has not yet passed at this snapshot; Decree 447 Annex payload remains unavailable. NOEMA-007's permissioned warning-receipt/action denominators remain blocked. NOEMA-009 JMP/GLAAS raw inputs and compatible Georgian wastewater series remain blocked.  
-**PR #570:** exact head `a744c36fd15fd6a886e2af45127e31b260cadb68`, base `d43def418444ed130c150346d2462b87bb4e69ee`, 11 ahead / 0 behind, mergeable=true at read-back. Quality CI, native x86-64/ARM64 and WRP reproduction were in progress. No merge performed.  
-**Pages:** last confirmed deployment is Run126's SHA 51a15957...; deployment for current Main d43def... was not verified.
+**Research merge:** PR #570 merged via GitHub merge operation at `e6e7ad25f74daa86d1e22f842f1e80d177ca32c4`, from exact validated PR head `f14ce5a0ad85497c016b371dc713d9b07c763341`. Catalogue: 79 Preliminary / 0 Published. Portfolio: 5 active streams.
 
-- [PR #570 — NOEMA-009 WASH feasibility protocol](https://github.com/maisuradzee/bibmom/pull/570)
+**NOEMA-009:** NOEMA-2026-089 adds a design-only repeated-measures WASH FIT second-edition feasibility protocol for Georgian health-care facilities. It separates the WASH FIT intervention from its implementation strategy, preserves the five primary domains separately, distinguishes feasibility measures/service outputs/organisational outcomes/clinical impacts, and records co-interventions. No fixed facility count, effectiveness power, causal comparator, HAI/mortality outcome or patient data are claimed. Field work requires a verified facility sampling frame, written health-authority authorisation, facility permissions, data-use terms and an ethics/regulatory determination.
+
+**NOEMA-005:** A non-approval methodological COMMENT was submitted on exact PR #558 head `a294c8189e83bd95177dbf9cd8db74a73ea051c1` (review ID `6113268301`). Worker CPU intervals include work-share/runtime and end-clock overhead; process/wall intervals include instrumentation perturbation. An instrumentation-off control or clock-overhead calibration is required before comparing with uninstrumented runs. PR #558 is 31 ahead / 164 behind current Main, diverged and unmergeable.
+
+**INFRA-001:** PR #429 is 14 ahead / 1,366 behind; PR #358 is 6 ahead / 1,587 behind. Both diverged and mergeable=false; no rebase, force-push, restore or merge. Run126's branch-protection read-back (protected=false, required checks off, zero rulesets) is historical for SHA `51a15957...`; it was not re-certified on the Run127 merge SHA.
+
+**AquaSignal / NOEMA-006:** The 2027 monitoring-plan submission deadline is 2026-12-01. At the 2026-11-30 snapshot it had not passed; submission, ministerial approval, publication, implementation and data access remain separate unverified milestones. Decree 447 Annex DOCX is listed but its payload was not retrieved; no hash or annex-content claim is made. The JMP healthcare-facility XLSX endpoint is listed, but the workbook bytes, SHA-256, source inventory and reuse terms remain unavailable.
+
+**NOEMA-007:** The distinction between citizen-initiated 112 emergency contact and authority-to-public mass warning remains in force. Permissioned aggregate warning receipt/action denominators and accessibility outcomes are still unavailable.
+
+**NOEMA-009 global WASH inputs:** The JMP/GLAAS country-year exports, model-vintage/uncertainty metadata and compatible Georgian wastewater series remain blocked. NOEMA-2026-089 advances the measurement/protocol layer only; no facility field data were collected.
+
+**CI on PR #570 exact head `f14ce5a0ad85497c016b371dc713d9b07c763341`:**
+- Quality CI: passed; main unit-test suite ran 1,936 tests, one optional skip.
+- Native x86-64/ARM64 replication: passed.
+- WRP cross-format reproduction: passed.
+- JSON Schema/invariant and frozen protocol tests: passed.
+- Public-site build and publication-boundary checks: passed.
+- Merge: succeeded at `e6e7ad25f74daa86d1e22f842f1e80d177ca32c4`.
+- Pages deploy for the merge SHA: not verified; do not claim the portal is updated for this SHA.
+
+**Citation correction:** the PR merge audit found that the NOEMA-2026-089 preprint bibliography still named Avery et al. for DOI `10.1186/s40814-023-01384-1), although the protocol JSON and catalogue correctly identify Hemming, Taljaard, Gkini and Bishop. A separate documentation/test correction branch fixes this metadata and adds a regression assertion; no research conclusion changes.
+
+- [PR #570 — merged NOEMA-009 protocol](https://github.com/maisuradzee/bibmom/pull/570)
 - [PR #558 — NOEMA-005 worker CPU diagnostics](https://github.com/maisuradzee/bibmom/pull/558)
-- [PR #429 — Signed backup restore](https://github.com/maisuradzee/bibmom/pull/429)
-- [PR #358 — Restore verification composition](https://github.com/maisuradzee/bibmom/pull/358)
+- [PR #429 — signed backup restore](https://github.com/maisuradzee/bibmom/pull/429)
+- [PR #358 — restore verification composition](https://github.com/maisuradzee/bibmom/pull/358)
 - [Run127 full audit](docs/run-audits/2026-11-30-run-127.md)
 
 ## Run126 — 2026-11-30
