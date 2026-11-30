@@ -993,3 +993,15 @@ jobs:
         run: |
           grep -q '<html lang="ka">' index.html
           grep -q '<title>NOEMA' index.html
+      - name: Syntax-check homepage inline JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.IGNORECASE | re.DOTALL)
+          if not scripts:
+              raise SystemExit("No inline JavaScript blocks found")
+          Path("/tmp/noema-inline.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/noema-inline.js
