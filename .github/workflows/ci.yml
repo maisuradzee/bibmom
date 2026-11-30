@@ -104,7 +104,6 @@ jobs:
           test -f docs/run-audits/2026-11-30-run-122.md
           test -f tests/test_run122_status_sync.py
           test -f research/preprints/NOEMA-2026-087-noema005-worker-cpu-clock-and-cgroup-capacity-2026-11-30.md
-          python scripts/analyze_noema005_run122_cpu_attribution.py --check
           test -f data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.json
           test -f data/noema-005/worker-cpu-capacity-diagnostics-protocol-2026-11-30.schema.json
           test -f data/noema-005/frozen-sources/run118/noema005_memory_bandwidth_benchmark.c
@@ -889,6 +888,8 @@ jobs:
         run: python scripts/reproduce_noema005_run121_counterbalanced_sweep.py
       - name: Reproduce frozen NOEMA-005 Run122 counterbalanced four-size sweep
         run: python scripts/reproduce_noema005_run122_counterbalanced_sweep.py
+      - name: Recompute NOEMA-005 Run122 sample-level CPU attribution
+        run: python scripts/analyze_noema005_run122_cpu_attribution.py --check
       - name: Validate Run122 status synchronization
         run: python -m unittest discover -s tests -p 'test_run122_status_sync.py' -v
       - name: Validate NOEMA-005 Run97 Kahan-state schemas and exactness results
