@@ -69,7 +69,6 @@ jobs:
           test -f scripts/validate_noema005_memory_working_set_sweep.py
           test -f tests/test_noema005_memory_working_set_sweep.py
           test -f research/drafts/NOEMA-2026-005-memory-working-set-sweep-2026-11-30.md
-          test -f .github/workflows/noema005-memory-working-set-sweep.yml
           test -f data/noema-005/memory-bandwidth-local-kvm-protocol-2026-11-27.json
           test -f data/noema-005/memory-bandwidth-local-kvm-protocol-2026-11-27.schema.json
           test -f data/noema-005/memory-bandwidth-local-kvm-run-2026-11-27-a.json
