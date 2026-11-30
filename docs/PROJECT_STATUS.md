@@ -1,6 +1,6 @@
 ## Run134 — final status (2026-11-30)
 
-- NOEMA-005: added a structurally separate bit-field decoder for the exact 2^-1074 integer lattice. Run134 passed 16,376 selected singleton cases across all 2,047 finite exponent fields; 500 seeded Fraction-reference arrays / 4,375 values; 2,000 sequential partition/merge simulations; 24 cancellation permutations; four ties-to-even fixtures; and the subnormal-to-normal boundary. Zero bitwise/state mismatches. This is a managed CPython 3.13.5 x86-64 correctness cross-check, not actual CPU-thread execution, a C/OpenMP kernel, MPFR verification, performance measurement or bare-metal replication. Research ID NOEMA-2026-073 remains in research/drafts, not the catalogue.
+- NOEMA-005: added a structurally separate bit-field decoder for the exact 2^-1074 integer lattice. Run134 passed 16,376 selected singleton cases across all 2,047 finite exponent fields; 500 seeded Fraction-reference arrays / 4,375 values; 2,000 sequential partition/merge simulations; 24 cancellation permutations; four ties-to-even fixtures; and the subnormal-to-normal boundary. Zero bitwise/state mismatches. This is a managed CPython 3.13.5 x86-64 correctness cross-check, not actual CPU-thread execution, a C/OpenMP kernel, MPFR verification, performance measurement or bare-metal replication. Research ID NOEMA-2026-134 remains in research/drafts, not the catalogue.
 - INFRA-001: current Main is 0b88c62730f2be7c8aca7119368fd82f36e1c916. Branch metadata reports protected=false; repository rulesets endpoint is empty; classic protection details returned HTTP 403 to this integration. PR #429 is 14 ahead / 1,559 behind (diverged, mergeable=false); #358 is 6 / 1,780 (diverged, mergeable=true but stale); #558 is 31 / 357 (diverged, mergeable=false). Issue #362 remains open. No rebase, merge, restore or protection change.
 - QULUP: latest user-designated K1 HTML was statically audited (416 unique IDs; 12/12 inline scripts pass Node syntax check). It is not present in current QULUP Main. Visual card structure is shared for partner/admin tasks and regular/business challenges, but partner-task CTA remains an external link rather than the standard submission flow. Moderator client/server guards differ; active-campaign expiry filtering is a preventative gap (0 active expired rows at the live snapshot). See [QULUP PR #7](https://github.com/maisuradzee/qulani-/pull/7). CoolANProject was read-only; no production writes or deployment.
 - AquaSignal: 1 December 2026 annual plan deadline is still upcoming at this 30 November snapshot; submission, approval and implementation remain unverified. NEA RAR bytes remain unavailable.
@@ -506,7 +506,7 @@ Full audit: docs/run-audits/2026-11-30-run-110.md.
 **Frozen reproduction:** WRP cross-format run [46323629006](https://github.com/maisuradzee/bibmom/actions/runs/46323629006) succeeded.  
 **Pages:** exact-Main build and deploy [46323628751](https://github.com/maisuradzee/bibmom/actions/runs/46323628751) both succeeded. Portal deployment is verified for this SHA.
 
-### NOEMA-007 — Georgia meteo.gov.ge app evidence (NOEMA-2026-073)
+### NOEMA-007 — Georgia meteo.gov.ge app evidence (NOEMA-2026-134)
 
 - NEA's 2026-11-16 COP31 announcement identifies the Agency-developed meteo.gov.ge app and its forecast/hydrological/early-warning purpose.
 - Google Play lists 1K+ downloads and developer-declared location/device-or-other-ID categories with data not encrypted. Apple lists version 1.1.1, English/Georgian, four ratings and developer-declared data not collected; accessibility features are not indicated.
@@ -3196,3 +3196,8 @@ Full audit: `docs/run-audits/2026-11-30-run-118.md`.
 - PR #551 incorporated that Main commit without rewriting history. Its corrected frozen Run118 payload now matches the manifest gzip SHA-256; its catalogue regression test now expects 73 Preliminary records and checks NOEMA-2026-083.
 - The first post-correction CI attempts exposed these issues; both were fixed. A fresh exact-head Quality CI, frozen-result reproduction, WRP reproduction, native smoke, site build and publication-boundary run is required before PR #551 can merge.
 - PR #429 and #358 remain open/unmerged and require owner-controlled protection and independent restore review.
+
+
+## Run134 identifier integrity follow-up
+
+A post-merge catalogue read-back found NOEMA-2026-073 already belongs to the existing NEA meteo.gov.ge privacy study. The NOEMA-005 bit-decode draft was moved to the unused NOEMA-2026-134 identifier in corrective PR #588. The existing catalogue record and the 81-item preliminary catalogue were not changed. A new regression test checks draft/catalogue ID uniqueness.
