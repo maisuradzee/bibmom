@@ -124,7 +124,11 @@ def resolve_cgroup2_path(membership: str, mounts: Iterable[tuple[str, str]]) -> 
         candidates.append((len(root_text_normal), mountpoint / relative, mountpoint, root_text_normal))
     if not candidates:
         return None
-    _, cgroup_path, mountpoint, selected_root = max(candidates, key=lambda item: item[0])
+    best_length = max(item[0] for item in candidates)
+    best = [item for item in candidates if item[0] == best_length]
+    if len({(str(item[1]), str(item[2]), item[3]) for item in best}) != 1:
+        return None
+    _, cgroup_path, mountpoint, selected_root = best[0]
     try:
         cgroup_path.relative_to(mountpoint)
     except ValueError:
@@ -174,11 +178,14 @@ def collect_linux_cpu_capacity(
                 except ValueError:
                     parse_error = True
             raw_cpuset = read_text(current / "cpuset.cpus.effective")
-            if raw_cpuset is not None and raw_cpuset.strip():
-                try:
-                    cpuset_sets.append(parse_cpu_list(raw_cpuset))
-                except ValueError:
+            if raw_cpuset is not None:
+                if not raw_cpuset.strip():
                     parse_error = True
+                else:
+                    try:
+                        cpuset_sets.append(parse_cpu_list(raw_cpuset))
+                    except ValueError:
+                        parse_error = True
             if current == mountpoint:
                 break
             parent = current.parent
