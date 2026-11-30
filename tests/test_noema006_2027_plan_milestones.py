@@ -45,10 +45,15 @@ class AquaSignal2027PlanMilestoneTests(unittest.TestCase):
         changed["milestones"]["public_release"]["evidence"] = {"source_url": "https://example.org"}
         self.assertTrue(list(self.validator.iter_errors(changed)))
 
-    def test_elapsed_deadline_does_not_change_unverified_state(self):
+    def test_elapsed_deadline_does_not_infer_non_submission(self):
         changed = copy.deepcopy(self.record)
-        changed["deadline"]["status_at_snapshot"] = "elapsed"
-        self.assertTrue(list(self.validator.iter_errors(changed)), "the frozen snapshot must remain immutable")
+        changed["snapshot_date"] = "2026-12-02"
+        changed["observed_at"] = "2026-12-02T10:00:00+04:00"
+        changed["deadline"]["status_at_snapshot"] = "elapsed_at_snapshot"
+        self.assertEqual(list(self.validator.iter_errors(changed)), [])
+        self.assertTrue(all(item["status"] == "unverified" for item in changed["milestones"].values()))
+        self.assertFalse(changed["rules"]["absence_of_public_document_is_non_submission_evidence"])
+        self.assertFalse(changed["rules"]["deadline_expiry_alone_proves_non_submission"])
 
     def test_frozen_reproducer(self):
         completed = subprocess.run(
