@@ -1,3 +1,51 @@
+## Run130 — final status (2026-11-30)
+
+Research-integrated Main before this status-sync PR: 6fdd35f78dfc14ea040d916d9b47e5ab204679f8.  
+Merged PR #579 AquaSignal: exact head 05e7359ad244bca9a482f46f8d9f99869bacb5ae, merge 5ca70e6b39417aec4deece29211ac49be7f317c5.  
+Merged PR #580 NOEMA-005: exact head 2e4e408470f50c7d849261133cb7079b22e0738b, merge 6fdd35f78dfc14ea040d916d9b47e5ab204679f8.  
+Portfolio/catalogue: 5 active streams; 81 Preliminary / 0 Published. NOEMA-2026-092 remains Preliminary pending independent review.
+
+### AquaSignal / NOEMA-2026-006
+
+NEA's official 2026-11-26 announcement states that its 2021–2025 groundwater monitoring report and nitrate-risk field methodology were prepared and links to the report/methodology archive. The announcement describes groundwater quantity/quality, automatic monitoring, historical-data digitisation and network development. The RAR link is verified, but the payload did not arrive through the available reader path; no archive bytes, SHA-256, internal file inventory, sample measurements or reuse terms are claimed.
+
+Run130 added a closed five-milestone evidence contract for: (1) NEA submission to the Minister, (2) ministerial approval, (3) public release, (4) operational implementation and (5) monitoring-data access. Decree No. 447, Article 3(2)(a), sets the annual submission deadline at no later than 1 December; Articles 3(2)(b)-(c) address standardised storage and lawful access; Article 4(1) requires representative, risk-based, standardised planning. At the 2026-11-30 snapshot the deadline remained upcoming. All milestones are unverified; no non-submission or non-compliance inference is made.
+
+### NOEMA-005 / NOEMA-2026-092
+
+Run130's deterministic corpus uses four selected sign/mantissa patterns for each of 2,047 finite binary64 exponent fields, producing 8,188 stratified values in 32 bounded groups, plus 23 explicit tie/overflow/subnormal/cancellation arrays. Total: 55 arrays. Each native architecture ran 440 partition executions across requested 1/2/4/8 workers, static/cyclic schedules and forward/reverse/balanced merge checks. The C/OpenMP 40-limb accumulator's exact state and final binary64 bits matched the Python Fraction reference; zero mismatches on hosted x86-64 and ARM64.
+
+Quality CI run 46460798577 passed 1,980 tests with one optional skip. Native replication run 46460798603 passed x86-64 job 141996155712 and ARM64 job 141996156342. MPFR 4.2.1 and integer/Decimal cross-checks passed on both native runners. The existing differential test in the same workflow observed 1/2/4/8 OpenMP teams under both schedules on both runners.
+
+Evidence status: REPRODUCED RESULT for this deterministic hosted corpus. Four patterns do not exhaust all 2^52 mantissas; 23 boundary arrays do not prove every rounding case. No formal proof, bare-metal replication, alternate compiler/runtime, speedup, RSS or DRAM-bandwidth claim is made. Independent external numerical-method review remains outstanding.
+
+### NOEMA-007
+
+No new permissioned Georgian warning receipt/comprehension/protective-action denominators were obtained. The warning-to-action effectiveness gap remains unmeasured. Keep authority-to-public mass-warning distinct from user-initiated emergency contact through 112.
+
+### INFRA-001
+
+Current exact Main comparisons (Main before this status-sync PR, 6fdd35f78dfc14ea040d916d9b47e5ab204679f8): PR #429 is 14 ahead / 1,487 behind; PR #358 is 6 ahead / 1,708 behind; PR #558 is 31 ahead / 285 behind. All three are diverged and mergeable=false. Submitted reviews: #429 zero, #358 zero, #558 one COMMENTED (not approval).
+
+Run130 could not re-read current branch-protection/ruleset settings with the available connector. Run129's protected=false / zero-ruleset snapshot is historical and must not be represented as current. No rebase, force-push, restore or merge was attempted. Owner/admin action remains required.
+
+### NOEMA-009
+
+No new pinned JMP/GLAAS input export or compatible Georgian wastewater time series was obtained. The Georgia WASH FIT protocol remains design-only pending an authorised sampling frame, health-authority/ethics determination and data-use terms; no facility field data or causal clinical effect is claimed.
+
+### PR, CI and deployment
+
+- PR #579: Quality CI run 46460006561 passed 1,974 tests with one optional skip; native replication run 46460006484 passed x86-64 and ARM64 jobs.
+- PR #580: Quality CI run 46460798577 passed 1,980 tests with one optional skip; native replication run 46460798603 passed x86-64 and ARM64 jobs, including the new adversarial corpus on both.
+- PR #578 was closed unmerged after its first native attempt failed because the native workflow did not install jsonschema. The correction was split into a stdlib-only native corpus test and a Quality-CI-only schema test in PR #580.
+- Quality CI site build and publication-boundary checks passed. A final Main Pages deploy job was not independently verified; do not claim Pages updated.
+
+### Safety and next priorities
+
+No direct Main commit was made. No private backup, credentials, personal water data, raw station coordinates or restricted report payload was added. No new Supabase project was created and no other project's database was used.
+
+Next: after 2026-12-01, verify AquaSignal submission, approval, publication, implementation and data access separately; obtain the NEA RAR through an authorised transfer route; repeat NOEMA-005 on independently administered physical x86-64/ARM64 hosts and an alternate compiler/runtime; keep PR #429/#358/#558 held until exact-current-Main reconciliation, owner-level protection read-back and independent review; obtain authorised warning-to-action and WASH/JMP datasets for NOEMA-007/009.
+
 ## Run129 — final status (2026-11-30)
 
 Research-integrated Main before this status-sync PR: 046d2b8a90246a26ddb7accf7d6b61cc400395ef.  
