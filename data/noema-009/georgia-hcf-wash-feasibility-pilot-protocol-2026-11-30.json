@@ -262,7 +262,7 @@
       "doi": "10.1186/s40814-016-0105-8",
       "url": "https://doi.org/10.1186/s40814-016-0105-8",
       "type": "peer_reviewed_reporting_guideline",
-      "use": "Adjacent reporting principles only: this extension formally covers randomised pilot/feasibility trials and does not directly apply to this non-randomised feasibility protocol."
+      "use": "The CONSORT extension was developed for randomised pilot/feasibility trials; it is not claimed as directly applicable or as a compliance checklist here. Lancaster and Thabane (2019) discuss adapting relevant items for non-randomised feasibility studies."
     },
     {
       "title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015-2025",
@@ -297,6 +297,18 @@
       "url": "https://doi.org/10.1136/bmj.i6795",
       "type": "peer_reviewed_reporting_guideline",
       "use": "Primary reporting guidance for implementation studies across a broad range of designs; separates implementation strategy from the intervention and emphasises context, fidelity/adaptation and implementation outcomes."
+    },
+    {
+      "title": "Guidelines for reporting non-randomised pilot and feasibility studies",
+      "authors": [
+        "Lancaster GA",
+        "Thabane L"
+      ],
+      "year": 2019,
+      "doi": "10.1186/s40814-019-0499-1",
+      "url": "https://doi.org/10.1186/s40814-019-0499-1",
+      "type": "peer_reviewed_reporting_guideline",
+      "use": "Specific guidance for non-randomised pilot/feasibility studies; recommends adapting relevant CONSORT extension items and adding design-appropriate checklists."
     }
   ],
   "limitations": [
