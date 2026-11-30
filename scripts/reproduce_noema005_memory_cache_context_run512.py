@@ -125,7 +125,8 @@ def build_summary(report: dict[str, Any], raw: bytes) -> dict[str, Any]:
             "Eight OpenMP workers were created on a four-CPU effective cpuset and are oversubscribed.",
             "The synthetic [2^53, 1, -2^53] cancellation fixture is adversarial and does not establish performance on representative scientific datasets.",
             "Five measured repetitions and one warm-up per case are exploratory, not a confidence interval or a general performance guarantee.",
-            "Peak RSS is whole-process and not attributable to an individual algorithm."
+            "Peak RSS is whole-process and not attributable to an individual algorithm.",
+            "This hosted runner reports a different L3 size and different serial baseline from the first hosted run; cross-run speedups are not a portable performance claim."
         ]
     }
 
