@@ -1,3 +1,5 @@
+Run135 historical baseline: corrective PR #588 merged at Main `7cb7ef330222c7f03fc9eb6deacda2bde3f2f147`; exact-head Quality CI run `46491196521` passed. Run136 advances from that baseline through PRs #589 and #591.
+
 ## Run136 — 2026-11-30
 
 NOEMA-005 Run135 native C/OpenMP evidence was rebased and merged in [PR #591](https://github.com/maisuradzee/bibmom/pull/591) at Main `bbf33623a5dab53a80dffd35ece30b2145cddd46`. Exact-head Quality CI, native x86_64/AArch64 replication and AquaSignal WRP reproduction all passed on head `fffc4c2`. Hosted runners only: 50 cases/architecture, five measured repetitions, OpenMP teams 1/2/4/8; exact superaccumulator and Neumaier state matched the fixed exact reference 40/40 per architecture. Pairwise/naive matched 0/40; long double matched 20/40 x86_64 and 40/40 AArch64 (64 vs 113 mantissa bits). Four-worker exact speedup was 2.291×/3.057× versus matching serial exact, but absolute runtime remained slower than serial Neumaier for this synthetic workload. This is not independent bare-metal replication.
