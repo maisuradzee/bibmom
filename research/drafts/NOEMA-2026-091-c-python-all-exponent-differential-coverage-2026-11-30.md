@@ -1,11 +1,11 @@
 # NOEMA-2026-091 — Full finite-exponent differential coverage for the C/Python exact binary64 accumulator
 
-**Status:** draft  
-**Evidence class:** pending exact-head CI; no result is claimed in this draft  
-**Date:** 2026-11-30  
-**Parent stream:** NOEMA-2026-005
+- **თარიღი:** 2026-11-30
+- **სტატუსი:** draft
+- **მტკიცებულების სტატუსი:** pending exact-head CI; no result is claimed in this draft
+- **Parent stream:** NOEMA-2026-005
 
-## Research question
+## საკვლევი კითხვა
 
 Does the native 40-limb C/OpenMP accumulator produce the same exact signed accumulator state and final binary64 bit pattern as the Python fixed-point reference across every finite binary64 exponent field, varied input grouping, static/cyclic partitions, and forward/reverse/balanced shard merges?
 
@@ -13,7 +13,7 @@ Does the native 40-limb C/OpenMP accumulator produce the same exact signed accum
 
 The existing differential harness already compares Python Fraction references, the Python fixed-point accumulator and a C/OpenMP 40-limb accumulator. Its randomized corpus selected from a small set of exponent fields. The new test adds stratified coverage of all 2,047 finite exponent-field values (0 through 2,046), plus seeded mixed-exponent arrays. This is a coverage improvement, not a new numerical algorithm or a performance claim.
 
-## Pre-registered method
+## მეთოდი ან ექსპერიმენტის გეგმა
 
 - Preserve the ten existing edge fixtures.
 - Generate one finite binary64 bit pattern for every exponent field 0–2,046, with deterministic random sign and 52-bit fraction, using seed 0x4E4F454D41313038.
@@ -43,10 +43,16 @@ Expected deterministic corpus size is 146 input arrays. Each array is evaluated 
 - OpenMP requested team sizes do not guarantee that every runner creates the full team; actual team sizes are recorded and constrained to 1..requested.
 - No timing correction, speedup, memory-bandwidth or physical-host claim is made.
 
-## Reproduction
+## Sources
 
-The test is tests/test_noema005_c_python_differential.py and compiles tests/noema005_c_python_differential_harness.c against scripts/noema005_native_accumulator_benchmark.c. It uses GCC, OpenMP, Python Fraction, deterministic seeds and exact binary64 bit comparisons. Run the repository's full NOEMA Quality CI on the exact PR head; the evidence status must remain pending until the run completes successfully.
+1. IEEE Std 754-2019, IEEE Standard for Floating-Point Arithmetic, https://standards.ieee.org/ieee/754/6210/ — primary floating-point format and rounding specification.
+2. Repository exact reference implementation: https://github.com/maisuradzee/bibmom/blob/main/noema_core/exact_binary64_sum.py — finite binary64 inputs are accumulated as exact integer multiples of 2^-1074 and converted once.
+3. Repository native implementation and differential harness: https://github.com/maisuradzee/bibmom/blob/main/scripts/noema005_native_accumulator_benchmark.c and https://github.com/maisuradzee/bibmom/blob/main/tests/noema005_c_python_differential_harness.c.
 
-## Next step
+## შემდეგი ნაბიჯები
 
 After exact-head CI, preserve the test-run ID, tested head SHA, observed OpenMP team sizes, compiler/runtime versions and the final pass/skip counts. Only then update this draft's result section. Keep physical-host replication as a separate future experiment.
+
+## შემოწმების სტატუსი
+
+Pending exact-head Quality CI and native accumulator replication. The draft remains unpublished and is excluded from the public research catalogue until the checks finish and an independent review is available.
