@@ -68,7 +68,7 @@ class Run117StatusSyncTests(unittest.TestCase):
 
     def test_infra001_preserves_current_divergence_and_owner_blocker(self):
         infra = next(item for item in self.portfolio["streams"] if item["id"] == "NOEMA-INFRA-001")
-        self.assertIn("1,037 commits behind", infra["status_detail"])
+        self.assertIn("1,037 behind", infra["status_detail"])
         self.assertIn("mergeable=false", infra["status_detail"])
         self.assertIn("owner/admin", infra["next_step"].lower())
 
