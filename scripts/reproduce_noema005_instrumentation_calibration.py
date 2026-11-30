@@ -18,7 +18,8 @@ def load_report():
     raw=gzip.decompress(compressed)
     if sha256(raw)!=m["redacted_report_sha256"]: raise ValueError("redacted report SHA-256 mismatch")
     if sha256(SOURCE.read_bytes())!=m["source_sha256"]: raise ValueError("C source SHA-256 mismatch")
-    if sha256(RUNNER.read_bytes())!=m["public_runner_sha256"]: raise ValueError("public runner SHA-256 mismatch")
+    runner_sha=sha256(RUNNER.read_bytes())
+    if runner_sha!=m["public_runner_sha256"]: raise ValueError(f"public runner SHA-256 mismatch: expected {m['public_runner_sha256']}, got {runner_sha}")
     report=json.loads(raw); schema=json.loads(SCHEMA.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema); Draft202012Validator(schema,format_checker=FormatChecker()).validate(report)
     return report
