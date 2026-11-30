@@ -3016,3 +3016,15 @@ PR #527 was merged at Main `27b9b9e6269789197f1309fb024c706739b8252c`. A fresh r
 - PR #551 Run118 MEMORY-004 branch incorporated the Main merge using a two-parent merge commit `e4f8cc7350ecf2372ef793a22ae89df4a35c036f` (25 ahead / 0 behind before this status-only commit).
 - Exact-head verification found and corrected a stale 72-entry catalogue assertion and a gzip/base64 payload digest mismatch. The raw report SHA and deterministic gzip SHA now match the manifest; a fresh exact-head CI run is pending.
 - No physical-host replication, portable performance ranking or DRAM-bandwidth claim is made. Catalogue remains Preliminary-only.
+
+
+## Run133 — NOEMA-009 source-access and QULUP engineering audit (2026-11-30)
+
+- NOEMA-009 now records the official UNICEF Data JMP healthcare-facility country workbook (2000–2025, XLSX, 2026-08-18) and its dataset-specific CC BY 3.0 IGO notice. The workbook payload was not retrieved; no SHA-256, sheet inventory, Georgia row or workbook-derived reproduction is claimed. Official 2025 global HCF WASH report-page estimates are preserved with separate service denominators.
+- AquaSignal: NEA's 2026-11-26 groundwater-report announcement and RAR link remain verified at page level; the RAR payload remains inaccessible to this runtime. The 2027 plan submission deadline is still upcoming on 2026-11-30; submission, approval, publication and implementation remain unverified.
+- NOEMA-007: Run132's 35/35 WMO roadmap country-list reconciliation remains unchanged; Georgia's absence from that sample is not evidence of roadmap absence.
+- NOEMA-005: Run130 hosted x86-64/ARM64 correctness remains the latest result; physical-host and alternate-runtime replication remain outstanding.
+- INFRA-001: current Main reports protected=false and zero repository rulesets; owner/admin action remains required.
+- QULUP Run12 read-only audit and copy-only V90 parity verification are documented separately in [QULUP PR #5](https://github.com/maisuradzee/qulani-/pull/5). No QULUP production deployment or Supabase write occurred.
+
+Five research streams remain active; catalogue remains 81 Preliminary / 0 Published. No new stream or Published study was added.
