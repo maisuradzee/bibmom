@@ -40,9 +40,9 @@ class NoemaDeploymentAssetsTests(unittest.TestCase):
         content = (ROOT / "deploy" / "Caddyfile.example").read_text(encoding="utf-8")
         self.assertIn("@api path /api/*", content)
         self.assertIn("reverse_proxy 127.0.0.1:8766", content)
-        self.assertIn("max_size 55MB", content)
         self.assertIn('respond "not found" 404', content)
         self.assertNotIn("0.0.0.0:8766", content)
+        self.assertNotIn("request_body", content)
 
     def test_georgian_backend_runbook_covers_production_boundaries(self) -> None:
         content = (ROOT / "docs" / "NOEMA_BACKEND_DEPLOYMENT_GE.md").read_text(encoding="utf-8")
