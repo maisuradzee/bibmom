@@ -39,6 +39,20 @@ def read_environment(path: Path) -> dict[str, str]:
     return values
 
 
+def chat_provider_is_configured(values: dict[str, str]) -> bool:
+    """Return whether a valid optional chat key is present.
+
+    File intake and structural audit do not depend on the AI chat provider.
+    An absent key is the expected state while chat activation is deferred.
+    """
+    api_key = values.get("OPENAI_API_KEY", "")
+    if not api_key:
+        return False
+    if len(api_key) < 20 or any(x in api_key for x in ("REPLACE_WITH", "YOUR_", "CHANGE_ME")):
+        raise ValueError("OPENAI_API_KEY is present but invalid or still contains a placeholder")
+    return True
+
+
 def main() -> int:
     if os.name != "posix" or not Path("/run/systemd/system").exists():
         fail("Linux with systemd is required")
@@ -59,9 +73,10 @@ def main() -> int:
     if len(token) < 32 or any(x in token for x in ("REPLACE_WITH", "CHANGE_ME")):
         fail("NOEMA_UPLOAD_TOKEN is missing, a placeholder, or shorter than 32 characters")
 
-    api_key = values.get("OPENAI_API_KEY", "")
-    if len(api_key) < 20 or any(x in api_key for x in ("REPLACE_WITH", "YOUR_", "CHANGE_ME")):
-        fail("OPENAI_API_KEY is missing or still contains a placeholder")
+    try:
+        chat_configured = chat_provider_is_configured(values)
+    except ValueError as exc:
+        fail(str(exc))
 
     origins = [x.strip() for x in values.get("NOEMA_CORS_ORIGINS", "").split(",") if x.strip()]
     if not origins:
@@ -101,6 +116,11 @@ def main() -> int:
     print("Protected environment configuration: OK")
     print("NOEMA worker and API services: active")
     print("Loopback API health: healthy")
+    print(
+        "AI chat provider: configured"
+        if chat_configured
+        else "AI chat provider: not configured (activation deferred)"
+    )
     print("NOEMA backend verification passed.")
     return 0
 
