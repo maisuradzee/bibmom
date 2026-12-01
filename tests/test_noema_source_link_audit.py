@@ -10,8 +10,10 @@ from urllib.request import Request
 
 from noema_core.source_link_audit import (
     SourceLinkAuditError,
+    UnsafeDestinationError,
     UnsafeRedirectError,
     _SafeRedirectHandler,
+    _assert_public_destination,
     audit_catalogue_bytes,
     classify_http_status,
     collect_unique_sources,
@@ -201,6 +203,36 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
         )
         self.assertEqual(report["status_counts"], {"timeout": 1})
         self.assertIsNone(report["results"][0]["http_status"])
+
+    def test_non_public_ip_destinations_are_blocked(self) -> None:
+        for address in (
+            "127.0.0.1",
+            "10.0.0.8",
+            "169.254.169.254",
+            "192.168.1.2",
+            "::1",
+            "fc00::1",
+        ):
+            with self.subTest(address=address):
+                with self.assertRaises(UnsafeDestinationError):
+                    _assert_public_destination(address)
+
+    def test_localhost_and_internal_hostnames_are_blocked(self) -> None:
+        for host in ("localhost", "service.local", "db.internal", "local.test"):
+            with self.subTest(host=host):
+                with self.assertRaises(UnsafeDestinationError):
+                    _assert_public_destination(host)
+
+    def test_dns_results_must_all_be_publicly_routable(self) -> None:
+        from unittest.mock import patch
+
+        public_record = (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))
+        private_record = (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.0.0.4", 443))
+        with patch("noema_core.source_link_audit.socket.getaddrinfo", return_value=[public_record]):
+            _assert_public_destination("public.example")
+        with patch("noema_core.source_link_audit.socket.getaddrinfo", return_value=[public_record, private_record]):
+            with self.assertRaises(UnsafeDestinationError):
+                _assert_public_destination("mixed.example")
 
     def test_https_redirect_cannot_downgrade_to_http(self) -> None:
         handler = _SafeRedirectHandler()
