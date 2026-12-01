@@ -37,18 +37,18 @@
       </div>
       <div class="noema-chat-panel" id="noema-assistant">
         <div class="assistant-heading">
-          <div><div class="assistant-kicker">NOEMA / AI ASSISTANT</div><h2>ესაუბრე NOEMA-ს</h2></div>
-          <span class="assistant-live"><span></span> CHAT</span>
+          <div><div class="assistant-kicker">NOEMA / AI ASSISTANT · PAUSED</div><h2>ჩატი მოგვიანებით ჩაირთვება</h2></div>
+          <span class="assistant-live">LATER</span>
         </div>
         <div id="noema-chat-log" class="noema-chat-log" role="log" aria-live="polite" aria-relevant="additions">
-          <div class="noema-chat-bubble assistant-bubble">გამარჯობა. მე ვარ NOEMA-ს ასისტენტი. დასვი კითხვა კვლევებზე, იდეებზე ან პროექტის განვითარებაზე. პასუხები გენერირდება მხოლოდ მაშინ, როცა სერვერთან კავშირი გამართულია.</div>
+          <div class="noema-chat-bubble assistant-bubble">NOEMA-ს AI ჩატი ამ ეტაპზე განზრახ გამორთულია. ახლა აქტიურია საიტის ძიება, კვლევების დათვალიერება და მტკიცებულებების ფაილური შემოწმება. ჩატის გააქტიურება მოგვიანებით მოხდება.</div>
         </div>
         <form id="noema-chat-form" class="noema-chat-form">
           <label class="visually-hidden" for="noema-chat-input">შეტყობინება NOEMA-ს</label>
-          <input id="noema-chat-input" type="text" placeholder="დაწერე შეტყობინება…" maxlength="4000" autocomplete="off">
-          <button id="noema-chat-send" class="button button-primary" type="submit">გაგზავნა <span>↗</span></button>
+          <input id="noema-chat-input" type="text" placeholder="ჩატი მოგვიანებით გააქტიურდება" maxlength="4000" autocomplete="off" disabled>
+          <button id="noema-chat-send" class="button button-primary" type="submit" disabled>მოგვიანებით</button>
         </form>
-        <p id="noema-chat-status" class="noema-chat-status" role="status" aria-live="polite">ჩატისთვის ჯერ დააკონფიგურირე HTTPS API მისამართი და NOEMA-ს წვდომის გასაღები.</p>
+        <p id="noema-chat-status" class="noema-chat-status" role="status" aria-live="polite">ჩატის გააქტიურება გადადებულია. API გასაღები არ არის დაყენებული და ჩატის მოთხოვნები არ გაიგზავნება.</p>
         <details class="assistant-settings" id="noema-chat-settings">
           <summary>სერვერთან დაკავშირება და API პარამეტრები</summary>
       <div class="intake-connect">
@@ -515,8 +515,13 @@
         chatStatus.className = 'noema-chat-status' + (kind ? ' ' + kind : '');
       }
 
+      const CHAT_ACTIVATION_ENABLED = false;
       chatForm.addEventListener('submit', async event => {
         event.preventDefault();
+        if (!CHAT_ACTIVATION_ENABLED) {
+          setChatStatus('ჩატი ჯერ არ არის გააქტიურებული. გამოიყენე NOEMA-ს ძიება და კვლევების გვერდები.', 'pending');
+          return;
+        }
         const message = chatInput.value.trim();
         if (!message || chatSend.disabled) return;
         if (message.length > 4000) {
