@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This monitor checks whether the public URLs already cited in `data/research.json` respond to a lightweight HTTP HEAD request. It is an endpoint-availability signal for maintenance triage, not a research-quality or source-truth score.
+This monitor checks whether the public URLs already cited in `data/research.json` respond to a lightweight HTTP HEAD request. It is an endpoint-availability signal for maintenance triage, not a research-quality or source-truth score. It separately reports how recently NOEMA recorded each citation as accessed; that is an internal review-age measure, not the publisher's content-update date.
 
 At the 2026-12-01 catalogue snapshot, the inventory contained 81 studies, 376 source citations, 255 unique URLs and 68 unique hosts. Duplicate citations are checked once and remain linked to all research IDs that cite the URL.
 
@@ -20,6 +20,7 @@ The GitHub Actions workflow `.github/workflows/noema-source-link-audit.yml` is c
 - No cookies, credentials, API keys, query-based crawling, GET requests or response-body downloads.
 - URLs containing credential-like query parameters (for example `token`, `api_key`, `signature` or `password`) and non-standard ports are rejected before network access.
 - The JSON report is uploaded as a workflow artifact for 90 days and summarized in the workflow run.
+- Citation review-age buckets are calculated from each catalogue source's `accessed_at` date and the audit date: 0–30, 31–90, 91–180, over 180 days, missing and future.
 - Report contract: `data/noema-source-link-audit.schema.json`; CI validates the report shape with the pinned JSON Schema 2020-12 validator.
 
 The schedule only becomes active after this workflow is merged into the repository's default branch. A successful pull-request test does not enable the schedule.
@@ -50,6 +51,7 @@ This monitor does **not**:
 - verify licence, copyright, permission to reuse, or permission to republish;
 - treat a valid DOI or GitHub URL as an independent source when it points to another version;
 - automatically change research status, publication eligibility, conclusions or source citations.
+- infer source-content freshness or validity from an `accessed_at` date; it only measures when NOEMA last recorded its source access.
 
 Every `not_found`, repeated transport error or unexpected redirect must be reviewed against the publisher's own page and the relevant research record. Source-content and evidence review remain separate human/reproducibility gates.
 
