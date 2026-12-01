@@ -86,7 +86,11 @@ def create_chat_reply(
     if not 5 <= timeout <= 90:
         raise ChatConfigurationError("OPENAI_TIMEOUT_SECONDS must be between 5 and 90.")
 
-    input_messages: list[dict[str, str]] = []
+    # GPT-6.2 recommends keeping stable instructions at the start of input.
+    # This also makes the developer prefix eligible for prompt caching.
+    input_messages: list[dict[str, str]] = [
+        {"role": "developer", "content": NOEMA_CHAT_INSTRUCTIONS}
+    ]
     for item in history or ():
         role = item.get("role")
         content = item.get("content")
@@ -97,8 +101,8 @@ def create_chat_reply(
 
     request_payload = {
         "model": model,
-        "instructions": NOEMA_CHAT_INSTRUCTIONS,
         "input": input_messages,
+        "reasoning": {"effort": "medium"},
         "max_output_tokens": MAX_OUTPUT_TOKENS,
         "store": False,
     }
