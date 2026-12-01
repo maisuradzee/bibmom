@@ -48,6 +48,14 @@ class NoemaHomepageUiTests(unittest.TestCase):
         self.assertIn("window.addEventListener('pagehide'", self.html)
         self.assertIn("tokenInput.value = '';", self.html)
 
+    def test_search_ranks_title_hits_and_links_to_the_matched_item(self) -> None:
+        self.assertIn("const targetLink = card.querySelector('a[href]');", self.html)
+        self.assertIn("href: targetLink ? targetLink.getAttribute('href')", self.html)
+        self.assertIn("title.startsWith(term)", self.html)
+        self.assertIn("localeCompare(b.entry.title, 'ka-GE')", self.html)
+        self.assertIn("noema:research-index-ready", self.html)
+        self.assertIn("noema:discussion-index-ready", self.html)
+
     def test_provider_secret_is_not_embedded_in_static_website(self) -> None:
         self.assertNotIn("OPENAI_API_KEY", self.html)
         self.assertNotIn("api.openai.com/v1/responses", self.html)
