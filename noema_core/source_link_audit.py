@@ -234,10 +234,11 @@ def _check_one(
     opener: Any,
     timeout_seconds: float,
     throttle: _HostThrottle,
+    enforce_public_hosts: bool,
 ) -> dict[str, Any]:
     url, host = _validate_url(item["url"], "source.url")
     parsed = urlsplit(url)
-    if opener is None:
+    if enforce_public_hosts:
         _assert_public_destination(host, parsed.port)
     throttle.wait(host)
     request = Request(
@@ -319,6 +320,7 @@ def audit_catalogue_bytes(
         raise SourceLinkAuditError("catalogue must be valid UTF-8 JSON") from exc
 
     inventory = collect_unique_sources(catalogue)
+    enforce_public_hosts = opener is None
     selected_opener = (
         opener
         if opener is not None
@@ -334,6 +336,7 @@ def audit_catalogue_bytes(
                 opener=selected_opener,
                 timeout_seconds=timeout_seconds,
                 throttle=throttle,
+                enforce_public_hosts=enforce_public_hosts,
             )
             for item in inventory
         ]
