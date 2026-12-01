@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 import unittest
@@ -10,6 +11,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class NoemaDeploymentAssetsTests(unittest.TestCase):
+    def test_backend_verifier_does_not_require_chat_provider_key(self) -> None:
+        script = ROOT / "deploy" / "verify-noema-backend.py"
+        spec = importlib.util.spec_from_file_location("noema_backend_verifier", script)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertFalse(module.chat_provider_is_configured({
+            "NOEMA_UPLOAD_TOKEN": "a" * 64,
+            "NOEMA_CORS_ORIGINS": "https://example.test",
+        }))
+        self.assertTrue(module.chat_provider_is_configured({
+            "OPENAI_API_KEY": "sk-" + "a" * 40,
+        }))
+        with self.assertRaises(ValueError):
+            module.chat_provider_is_configured({"OPENAI_API_KEY": "REPLACE_WITH_KEY"})
+
     def test_backend_verifier_compiles_without_executing(self) -> None:
         script = ROOT / "deploy" / "verify-noema-backend.py"
         result = subprocess.run(
@@ -74,6 +92,9 @@ class NoemaDeploymentAssetsTests(unittest.TestCase):
         self.assertIn("sizeGB: 10", blueprint)
         self.assertIn("autoDeploy: false", blueprint)
         self.assertIn("sync: false", blueprint)
+        self.assertNotIn("key: OPENAI_API_KEY", blueprint)
+        env_example = (ROOT / "deploy" / "noema-upload.env.example").read_text(encoding="utf-8")
+        self.assertNotIn("OPENAI_API_KEY=", env_example)
         self.assertNotIn("0.0.0.0:8766", entrypoint + proxy)
 
     def test_render_entrypoint_has_valid_bash_syntax(self) -> None:
