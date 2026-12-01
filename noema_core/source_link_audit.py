@@ -473,8 +473,22 @@ def render_github_summary(report: Mapping[str, Any]) -> str:
     for category in order:
         if counts.get(category, 0):
             lines.append(f"| {category} | {counts[category]} |")
+    review_ages = report.get("citation_review_age_buckets", {})
     lines.extend(
         [
+            "",
+            "### Citation review age (accessed_at; not source-content freshness)",
+            "",
+            "| Review age | Citation count |",
+            "|---|---:|",
+            f"| 0–30 days | {review_ages.get('0_30_days', 0)} |",
+            f"| 31–90 days | {review_ages.get('31_90_days', 0)} |",
+            f"| 91–180 days | {review_ages.get('91_180_days', 0)} |",
+            f"| Over 180 days | {review_ages.get('over_180_days', 0)} |",
+            f"| Missing date | {review_ages.get('missing', 0)} |",
+            f"| Future date | {review_ages.get('future', 0)} |",
+            "",
+            "This review-age measure records when NOEMA last accessed a cited source. It does not report the publisher's content-update date.",
             "",
             "This is an endpoint-availability signal only. Access restrictions, unsupported HEAD methods, "
             "timeouts and server errors do not establish that the cited evidence is false or invalid. "
