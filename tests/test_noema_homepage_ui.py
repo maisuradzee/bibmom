@@ -34,6 +34,14 @@ class NoemaHomepageUiTests(unittest.TestCase):
         ):
             self.assertIn(element_id, ids)
 
+    def test_chat_remains_disabled_until_explicit_activation(self) -> None:
+        self.assertIn('id="noema-chat-input"', self.html)
+        self.assertRegex(self.html, r'<input[^>]*id="noema-chat-input"[^>]*disabled')
+        self.assertRegex(self.html, r'<button[^>]*id="noema-chat-send"[^>]*disabled')
+        self.assertIn("const CHAT_ACTIVATION_ENABLED = false;", self.html)
+        self.assertIn("ჩატის გააქტიურება გადადებულია", self.html)
+        self.assertIn("api('/api/v1/chat'", self.html)
+
     def test_chat_posts_only_to_authenticated_noema_api(self) -> None:
         self.assertIn("api('/api/v1/chat'", self.html)
         self.assertIn("headers: authHeaders({ 'Content-Type': 'application/json' })", self.html)
