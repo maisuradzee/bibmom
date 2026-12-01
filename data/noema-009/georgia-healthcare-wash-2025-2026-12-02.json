@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-079",
+  "snapshot_date": "2026-12-02",
+  "country": "Georgia",
+  "iso3": "GEO",
+  "reference_year": 2025,
+  "unit": "percent_of_healthcare_facilities",
+  "country_context": {
+    "population_thousands": 3807,
+    "urban_population_share_pct": 61,
+    "facility_count_denominator": null,
+    "note": "The population and urban-share columns are national population context in the JMP annex; 3,807 is not a health-care-facility count or denominator."
+  },
+  "service_estimates": {
+    "water": {
+      "basic_service_pct": {
+        "total": 85,
+        "urban": 96,
+        "rural": 59
+      },
+      "global_basic_service_pct": 85,
+      "annex_page": 65
+    },
+    "sanitation": {
+      "basic_service_pct": {
+        "total": 23,
+        "urban": 18,
+        "rural": 3
+      },
+      "global_basic_service_pct": 40,
+      "annex_page": 75
+    },
+    "hygiene": {
+      "basic_service_pct": {
+        "total": 80,
+        "urban": 91,
+        "rural": 50
+      },
+      "global_basic_service_pct": 72,
+      "annex_page": 83
+    },
+    "environmental_cleaning": {
+      "basic_service_pct": {
+        "total": 42,
+        "urban": 51,
+        "rural": 6
+      },
+      "global_basic_service_pct": 59,
+      "annex_page": 89
+    },
+    "waste_management": {
+      "basic_service_pct": {
+        "total": 44,
+        "urban": 57,
+        "rural": 6
+      },
+      "global_basic_service_pct": 71,
+      "annex_page": 97
+    }
+  },
+  "rural_urban_basic_gap_pp": {
+    "water": 37,
+    "sanitation": 15,
+    "hygiene": 41,
+    "environmental_cleaning": 45,
+    "waste_management": 51
+  },
+  "global_data_coverage": {
+    "water": {
+      "countries_with_estimate": 84,
+      "global_population_coverage_pct": 52,
+      "coverage_note": "2025 estimate coverage reported as 52% of the global population."
+    },
+    "sanitation": {
+      "countries_with_estimate": 70,
+      "global_population_coverage_pct": null,
+      "coverage_note": "The report states coverage remains below 50% of countries; no population percentage is assigned here."
+    },
+    "hygiene": {
+      "countries_with_estimate": 67,
+      "global_population_coverage_pct": null,
+      "coverage_note": "The report states coverage remains below 50% of countries; no population percentage is assigned here."
+    },
+    "environmental_cleaning": {
+      "countries_with_estimate": 54,
+      "global_population_coverage_pct": 40,
+      "coverage_note": "2025 estimates represent 40% of the world's population."
+    },
+    "waste_management": {
+      "countries_with_estimate": 79,
+      "global_population_coverage_pct": 52,
+      "coverage_note": "2025 estimate coverage reported as 52% of the global population."
+    }
+  },
+  "service_definitions": {
+    "water": "An improved water source is available on the facility premises for general purposes; medical uses such as dialysis are outside this global indicator.",
+    "sanitation": "The basic ladder requires improved and usable sanitation plus staff-dedicated toilets, sex separation with menstrual-hygiene facilities, and accessibility for people with limited mobility.",
+    "hygiene": "Functional hand-hygiene facilities are available at points of care and water with soap is available at toilets.",
+    "environmental_cleaning": "Cleaning protocols exist and all staff with cleaning responsibilities have received training.",
+    "waste_management": "Waste is safely segregated into at least three bins, and sharps and infectious waste are treated and safely disposed of."
+  },
+  "methodology": {
+    "estimation_method": "The JMP report states that country estimates use linear regression combining available data sources. Estimates may extend up to four years beyond the latest data point, or up to six years when multiple data points support trend analysis.",
+    "reference_year_note": "2025 is the published estimate reference year; it does not establish that the underlying facility observations were collected in 2025.",
+    "transcription_method": "On 2026-12-02, rechecked the official WHO/UNICEF JMP 2026 report PDF and transcribed Georgia's 2025 Total/Urban/Rural basic, limited and no-service ladder percentages plus the two supporting component indicators printed for each service. Source values such as <1 and >99 are preserved as strings; whole-number estimates are not normalized. Printed annex pages and zero-based PDF page indices are stored separately in annex_table_map. The Georgia country workbook and underlying national source records remain uninspected.",
+    "derived_gap_formula": "urban basic-service estimate minus rural basic-service estimate, in percentage points; calculated from rounded published values only.",
+    "country_file_contents": "The JMP methodology says each country workbook contains a Data Summary tab listing national sources, Estimates, and service-specific source-data tabs with definitions and extraction notes.",
+    "country_consultation": "The methodology describes WHO/UNICEF-facilitated national consultation in November 2025–February 2026. A Georgia-specific review response for this row has not been verified.",
+    "reproduction_status": "Official-report transcription and arithmetic validation only. Basic-service rural/urban gaps are calculated from rounded printed values. Full ladder category values and supporting indicators are stored as transcribed. The Georgia country workbook, underlying source records, unrounded estimates and model inputs were not retrieved."
+  },
+  "data_access": {
+    "country_file_url": "https://washdata.org/data/country/GEO/healthcare/download",
+    "downloads_index_url": "https://washdata.org/data/downloads",
+    "retrieval_status": "not_retrieved",
+    "raw_bytes_retrieved": false,
+    "sha256": null,
+    "source_inventory_verified": false,
+    "underlying_observation_years_verified": false,
+    "georgia_specific_country_consultation_verified": false,
+    "reuse_terms_for_country_workbook": "not_verified"
+  },
+  "evidence_status": {
+    "FACT": "The WHO/UNICEF JMP 2026 report publishes Georgia 2025 Total/Urban/Rural estimates for all five basic WASH service ladders. This snapshot records basic, limited and no-service shares and two supporting indicators per service from the corresponding Annex 3 tables. Population context is not a facility denominator.",
+    "REPRODUCED_RESULT": "The five urban-minus-rural basic-service gaps reproduce from the rounded published values: water 37, sanitation 15, hygiene 41, environmental cleaning 45 and waste management 51 percentage points. Tests also verify each basic value against the matching service-ladder distribution.",
+    "INFERENCE": "Rural sanitation (3% basic), environmental cleaning (6% basic) and waste management (6% basic) are priority gaps for source-level verification and targeted assessment. This is a prioritization inference, not a measured infection or mortality effect.",
+    "HYPOTHESIS": "Rural facility WASH deficits may increase infection-prevention, dignity and continuity-of-care risks; the country estimates are not linked to patient-level or facility-level health outcomes here.",
+    "UNTESTED_IDEA": "A privacy-preserving facility evidence and corrective-action register could combine source provenance, service-specific indicators, coarse geography and verified closure records without collecting patient data or publishing named-facility rankings."
+  },
+  "sources": [
+    {
+      "title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015–2025",
+      "publisher": "WHO/UNICEF Joint Monitoring Programme",
+      "url": "https://data.unicef.org/wp-content/uploads/2026/08/jmp-2026-wash-hcf-launch-version.pdf",
+      "publication_date": "2026",
+      "reference": "Annex 3 printed pages: water 58, sanitation 68, hygiene 76, environmental cleaning 82, waste management 90. Zero-based PDF page indices: 65, 75, 83, 89, 97. Global estimates pp.3–4; licence p.iii.",
+      "accessed_at": "2026-12-02",
+      "source_type": "primary_official_report"
+    },
+    {
+      "title": "Methodology for global monitoring of WASH in health care facilities",
+      "publisher": "WHO/UNICEF Joint Monitoring Programme",
+      "url": "https://washdata.org/report/jmp-2025-methodology-wash-hcf",
+      "publication_date": "2025",
+      "reference": "Country consultation and country-file documentation, Annex 1 pp.31–35; country file Data Summary and source-data tabs.",
+      "accessed_at": "2026-11-30",
+      "source_type": "primary_methodology_report"
+    },
+    {
+      "title": "Interventions to improve water supply and quality, sanitation and handwashing facilities in healthcare facilities, and their effect on healthcare-associated infections in LMICs",
+      "publisher": "BMJ Global Health",
+      "url": "https://doi.org/10.1136/bmjgh-2019-001632",
+      "publication_date": "2019",
+      "reference": "BMJ Global Health 4(4):e001632. The systematic review included only three studies, all hygiene interventions and at medium-high risk of bias; evidence for water and sanitation interventions remained sparse.",
+      "accessed_at": "2026-11-30",
+      "source_type": "peer_reviewed_systematic_review"
+    },
+    {
+      "title": "JMP country files download index",
+      "publisher": "WHO/UNICEF Joint Monitoring Programme",
+      "url": "https://washdata.org/data/downloads",
+      "publication_date": "undated",
+      "reference": "The Healthcare Country file download list includes Georgia.",
+      "accessed_at": "2026-11-30",
+      "source_type": "primary_dataset_catalogue"
+    },
+    {
+      "title": "Georgia health-care-facility WASH country file download",
+      "publisher": "WHO/UNICEF Joint Monitoring Programme",
+      "url": "https://washdata.org/data/country/GEO/healthcare/download",
+      "publication_date": "undated",
+      "reference": "Official country-file download endpoint; workbook not retrieved in this run.",
+      "accessed_at": "2026-11-30",
+      "source_type": "primary_country_dataset"
+    },
+    {
+      "title": "UNICEF Data — Progress on WASH in health-care facilities 2015–2025",
+      "publisher": "UNICEF Data / WHO-UNICEF JMP",
+      "url": "https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/",
+      "publication_date": "2026",
+      "reference": "Official report landing page and data-access page; landing page explains that country estimates use latest available data and may not reflect subsequent changes.",
+      "accessed_at": "2026-12-02",
+      "source_type": "official_report_landing_page"
+    }
+  ],
+  "limitations": [
+    "The 2025 reference year is an estimate year, not proof of 2025 data collection; JMP uses regression and may project beyond the latest source observation.",
+    "WHO/UNICEF explicitly state that JMP estimates are not necessarily the official statistics of the country.",
+    "The Georgia country workbook was not retrieved; national source names, observation years, facility counts, denominators, missingness, unrounded values and model diagnostics remain unverified.",
+    "The annex population value of 3,807 thousand and urban share of 61% are population context, not a facility denominator.",
+    "Basic sanitation is a strict composite including staff-dedicated, sex-separated, menstrual-hygiene and accessibility requirements; 23% basic does not mean only 23% of facilities have toilets.",
+    "Basic environmental cleaning requires protocols and training for all staff with cleaning responsibilities; 42% basic does not mean the remainder never clean.",
+    "Basic waste management requires segregation and safe treatment/disposal of sharps and infectious waste; it is not equivalent to the presence of bins alone.",
+    "Basic water in this report is for general facility purposes; it does not measure water used for clinical procedures such as dialysis.",
+    "Percentages are rounded; rural–urban gaps are arithmetic on rounded published values only.",
+    "The global estimates have different country/population coverage by service; cross-country ranking or a single composite score is not justified.",
+    "No facility-level observations, patient outcomes, healthcare-associated infection rates or causal effects were retrieved or analysed.",
+    "The 2019 systematic review found very few direct intervention studies and medium-high risk of bias; it does not establish a Georgia-specific causal effect.",
+    "The report is licensed CC BY-NC-SA 3.0 IGO. This repository stores only a compact factual summary and original arithmetic, not the report, figures or country workbook; commercial reuse rights are not assessed.",
+    "JMP percentages are rounded independently. Some displayed category totals may sum to 99, 100 or 101 (for example, environmental-cleaning Total: 42 + 30 + 29 = 101); values are preserved as published and are not normalized.",
+    "The country-level service ladder tables in the published report are sufficient for reproducing the displayed rounded aggregates but do not replace inspection of the Georgia workbook, source observations or country consultation record."
+  ],
+  "report_license": "CC BY-NC-SA 3.0 IGO",
+  "reuse_boundary": "No report PDF, figure, image, full table or country workbook is copied into the repository. Only a compact set of factual aggregate percentages and original arithmetic are recorded with attribution; commercial reuse rights are not assessed.",
+  "research_status": "preliminary",
+  "record_id": "NOEMA-2026-079-JMP-HCF-DISTRIBUTION-2026-12-02",
+  "service_ladder_distribution_pct": {
+    "water": {
+      "total": {
+        "basic": 85,
+        "limited": 8,
+        "no_service": 7
+      },
+      "urban": {
+        "basic": 96,
+        "limited": 3,
+        "no_service": "<1"
+      },
+      "rural": {
+        "basic": 59,
+        "limited": 20,
+        "no_service": 20
+      }
+    },
+    "sanitation": {
+      "total": {
+        "basic": 23,
+        "limited": 72,
+        "no_service": 5
+      },
+      "urban": {
+        "basic": 18,
+        "limited": 80,
+        "no_service": 2
+      },
+      "rural": {
+        "basic": 3,
+        "limited": 64,
+        "no_service": 33
+      }
+    },
+    "hygiene": {
+      "total": {
+        "basic": 80,
+        "limited": 12,
+        "no_service": 8
+      },
+      "urban": {
+        "basic": 91,
+        "limited": 7,
+        "no_service": 2
+      },
+      "rural": {
+        "basic": 50,
+        "limited": 25,
+        "no_service": 25
+      }
+    },
+    "environmental_cleaning": {
+      "total": {
+        "basic": 42,
+        "limited": 30,
+        "no_service": 29
+      },
+      "urban": {
+        "basic": 51,
+        "limited": 34,
+        "no_service": 15
+      },
+      "rural": {
+        "basic": 6,
+        "limited": 28,
+        "no_service": 66
+      }
+    },
+    "waste_management": {
+      "total": {
+        "basic": 44,
+        "limited": 53,
+        "no_service": 3
+      },
+      "urban": {
+        "basic": 57,
+        "limited": 40,
+        "no_service": 2
+      },
+      "rural": {
+        "basic": 6,
+        "limited": 88,
+        "no_service": 6
+      }
+    }
+  },
+  "supporting_indicators_pct": {
+    "water": {
+      "total": {
+        "improved_water_source": 93,
+        "improved_water_on_premises": 85
+      },
+      "urban": {
+        "improved_water_source": ">99",
+        "improved_water_on_premises": 99
+      },
+      "rural": {
+        "improved_water_source": 80,
+        "improved_water_on_premises": 73
+      }
+    },
+    "sanitation": {
+      "total": {
+        "improved_sanitation": 95,
+        "improved_and_usable": 90
+      },
+      "urban": {
+        "improved_sanitation": 98,
+        "improved_and_usable": 97
+      },
+      "rural": {
+        "improved_sanitation": 67,
+        "improved_and_usable": 59
+      }
+    },
+    "hygiene": {
+      "total": {
+        "hand_hygiene_at_points_of_care": 90,
+        "handwashing_facility_near_toilets": 82
+      },
+      "urban": {
+        "hand_hygiene_at_points_of_care": 97,
+        "handwashing_facility_near_toilets": 92
+      },
+      "rural": {
+        "hand_hygiene_at_points_of_care": 72,
+        "handwashing_facility_near_toilets": 53
+      }
+    },
+    "environmental_cleaning": {
+      "total": {
+        "protocols_for_cleaning": 55,
+        "staff_training_on_cleaning": 42
+      },
+      "urban": {
+        "protocols_for_cleaning": 70,
+        "staff_training_on_cleaning": 54
+      },
+      "rural": {
+        "protocols_for_cleaning": 13,
+        "staff_training_on_cleaning": 8
+      }
+    },
+    "waste_management": {
+      "total": {
+        "waste_segregated": 78,
+        "waste_treated": 84
+      },
+      "urban": {
+        "waste_segregated": 70,
+        "waste_treated": 91
+      },
+      "rural": {
+        "waste_segregated": 19,
+        "waste_treated": 63
+      }
+    }
+  },
+  "annex_table_map": {
+    "water": {
+      "printed_page": 58,
+      "pdf_page_index_zero_based": 65
+    },
+    "sanitation": {
+      "printed_page": 68,
+      "pdf_page_index_zero_based": 75
+    },
+    "hygiene": {
+      "printed_page": 76,
+      "pdf_page_index_zero_based": 83
+    },
+    "environmental_cleaning": {
+      "printed_page": 82,
+      "pdf_page_index_zero_based": 89
+    },
+    "waste_management": {
+      "printed_page": 90,
+      "pdf_page_index_zero_based": 97
+    }
+  }
+}
