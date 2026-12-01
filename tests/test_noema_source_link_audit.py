@@ -1,0 +1,229 @@
+from __future__ import annotations
+
+from email.message import Message
+import json
+import socket
+import threading
+import unittest
+from urllib.error import HTTPError, URLError
+from urllib.request import Request
+
+from noema_core.source_link_audit import (
+    SourceLinkAuditError,
+    UnsafeRedirectError,
+    _SafeRedirectHandler,
+    audit_catalogue_bytes,
+    classify_http_status,
+    collect_unique_sources,
+    render_github_summary,
+)
+
+
+class FakeResponse:
+    def __init__(self, status: int = 200, final_url: str | None = None) -> None:
+        self.status = status
+        self.final_url = final_url
+
+    def __enter__(self) -> "FakeResponse":
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+    def getcode(self) -> int:
+        return self.status
+
+    def geturl(self) -> str:
+        return self.final_url or "https://source.example/a"
+
+
+class FakeOpener:
+    def __init__(self, routes: dict[str, object]) -> None:
+        self.routes = routes
+        self.requests: list[tuple[str, str, float]] = []
+        self.lock = threading.Lock()
+
+    def open(self, request: Request, timeout: float):
+        with self.lock:
+            self.requests.append((request.full_url, request.get_method(), timeout))
+        route = self.routes[request.full_url]
+        if isinstance(route, BaseException):
+            raise route
+        return route
+
+
+def _catalogue() -> dict[str, object]:
+    return {
+        "project": "NOEMA",
+        "schema_version": 2,
+        "research": [
+            {
+                "id": "NOEMA-2026-001",
+                "sources": [
+                    {"title": "Source A", "url": "https://source.example/a"},
+                    {"title": "Source A repeated", "url": "https://source.example/a"},
+                ],
+            },
+            {
+                "id": "NOEMA-2026-002",
+                "sources": [
+                    {"title": "Source A", "url": "https://source.example/a"},
+                    {"title": "Source B", "url": "https://other.example/b"},
+                ],
+            },
+        ],
+    }
+
+
+class NoemaSourceLinkAuditTests(unittest.TestCase):
+    def test_inventory_deduplicates_urls_but_preserves_all_citations(self) -> None:
+        inventory = collect_unique_sources(_catalogue())
+        self.assertEqual(len(inventory), 2)
+        first = inventory[0]
+        self.assertEqual(first["url"], "https://other.example/b")
+        second = inventory[1]
+        self.assertEqual(second["url"], "https://source.example/a")
+        self.assertEqual(second["study_ids"], ["NOEMA-2026-001", "NOEMA-2026-002"])
+        self.assertEqual(second["citation_count"], 3)
+
+    def test_inventory_rejects_unknown_or_private_url_forms(self) -> None:
+        for url in (
+            "file:///etc/passwd",
+            "https://user:password@source.example/private",
+            "https://source.example/path#fragment",
+            "https://",
+        ):
+            with self.subTest(url=url):
+                catalogue = _catalogue()
+                catalogue["research"][0]["sources"][0]["url"] = url
+                with self.assertRaises(SourceLinkAuditError):
+                    collect_unique_sources(catalogue)
+
+    def test_http_status_classification_does_not_call_restricted_sources_missing(self) -> None:
+        expectations = {
+            200: "reachable",
+            204: "reachable",
+            301: "redirect_error",
+            401: "access_limited",
+            403: "access_limited",
+            404: "not_found",
+            405: "head_unsupported",
+            410: "not_found",
+            429: "rate_limited",
+            500: "server_error",
+            501: "head_unsupported",
+            503: "server_error",
+        }
+        for code, expected in expectations.items():
+            with self.subTest(code=code):
+                self.assertEqual(classify_http_status(code), expected)
+
+    def test_audit_uses_head_only_and_counts_endpoint_results(self) -> None:
+        catalogue = _catalogue()
+        routes = {
+            "https://other.example/b": FakeResponse(200, "https://other.example/b"),
+            "https://source.example/a": HTTPError(
+                "https://source.example/a", 404, "Not Found", Message(), None
+            ),
+        }
+        opener = FakeOpener(routes)
+        report = audit_catalogue_bytes(
+            json.dumps(catalogue).encode("utf-8"),
+            timeout_seconds=3,
+            max_workers=2,
+            per_host_delay_seconds=0,
+            generated_at="2026-12-01T00:00:00Z",
+            opener=opener,
+        )
+        self.assertEqual(report["generated_at_utc"], "2026-12-01T00:00:00Z")
+        self.assertEqual(report["catalogue_study_count"], 2)
+        self.assertEqual(report["source_citation_count"], 4)
+        self.assertEqual(report["unique_url_count"], 2)
+        self.assertEqual(report["status_counts"], {"not_found": 1, "reachable": 1})
+        self.assertEqual({method for _, method, _ in opener.requests}, {"HEAD"})
+        self.assertEqual({timeout for _, _, timeout in opener.requests}, {3})
+
+    def test_403_is_reported_as_access_limited_and_not_unavailable(self) -> None:
+        url = "https://restricted.example/report"
+        opener = FakeOpener({
+            url: HTTPError(url, 403, "Forbidden", Message(), None),
+        })
+        catalogue = {
+            "project": "NOEMA",
+            "research": [{"id": "NOEMA-2026-010", "sources": [{"url": url}]}],
+        }
+        report = audit_catalogue_bytes(
+            json.dumps(catalogue).encode("utf-8"),
+            per_host_delay_seconds=0,
+            opener=opener,
+        )
+        self.assertEqual(report["status_counts"], {"access_limited": 1})
+        self.assertEqual(report["results"][0]["http_status"], 403)
+
+    def test_timeout_is_a_review_signal_not_a_false_404(self) -> None:
+        url = "https://slow.example/report"
+        opener = FakeOpener({url: URLError(socket.timeout("timed out"))})
+        catalogue = {
+            "project": "NOEMA",
+            "research": [{"id": "NOEMA-2026-011", "sources": [{"url": url}]}],
+        }
+        report = audit_catalogue_bytes(
+            json.dumps(catalogue).encode("utf-8"),
+            per_host_delay_seconds=0,
+            opener=opener,
+        )
+        self.assertEqual(report["status_counts"], {"timeout": 1})
+        self.assertIsNone(report["results"][0]["http_status"])
+
+    def test_https_redirect_cannot_downgrade_to_http(self) -> None:
+        handler = _SafeRedirectHandler()
+        request = Request("https://source.example/start")
+        with self.assertRaises(UnsafeRedirectError):
+            handler.redirect_request(
+                request,
+                None,
+                302,
+                "Found",
+                Message(),
+                "http://source.example/final",
+            )
+
+    def test_https_redirect_to_https_is_allowed(self) -> None:
+        handler = _SafeRedirectHandler()
+        request = Request("https://source.example/start")
+        redirected = handler.redirect_request(
+            request,
+            None,
+            302,
+            "Found",
+            Message(),
+            "https://cdn.example/final",
+        )
+        self.assertIsNotNone(redirected)
+        self.assertEqual(redirected.full_url, "https://cdn.example/final")
+
+    def test_summary_explains_what_a_link_audit_does_not_prove(self) -> None:
+        summary = render_github_summary({
+            "generated_at_utc": "2026-12-01T00:00:00Z",
+            "catalogue_study_count": 81,
+            "source_citation_count": 376,
+            "unique_url_count": 255,
+            "unique_host_count": 68,
+            "status_counts": {"reachable": 250, "access_limited": 5},
+        })
+        self.assertIn("HEAD only", summary)
+        self.assertIn("does not verify factual correctness", summary)
+        self.assertIn("250", summary)
+
+    def test_audit_rejects_invalid_worker_and_timeout_limits(self) -> None:
+        from noema_core.source_link_audit import audit_catalogue_bytes
+
+        raw = json.dumps(_catalogue()).encode("utf-8")
+        with self.assertRaises(SourceLinkAuditError):
+            audit_catalogue_bytes(raw, max_workers=0, opener=FakeOpener({}))
+        with self.assertRaises(SourceLinkAuditError):
+            audit_catalogue_bytes(raw, timeout_seconds=0, opener=FakeOpener({}))
+
+
+if __name__ == "__main__":
+    unittest.main()
