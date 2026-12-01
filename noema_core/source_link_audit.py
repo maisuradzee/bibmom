@@ -19,7 +19,7 @@ import threading
 import time
 from typing import Any, Mapping
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
@@ -125,6 +125,18 @@ def _validate_url(value: Any, context: str) -> tuple[str, str]:
         or parsed.password is not None
     ):
         raise SourceLinkAuditError(f"{context} must be HTTP(S), without embedded credentials")
+    if parsed.port not in (None, 80, 443):
+        raise SourceLinkAuditError(f"{context} uses a non-standard port")
+    sensitive_query_keys = {
+        "token", "access_token", "auth", "authorization", "key", "api_key",
+        "apikey", "secret", "password", "signature", "sig", "credential",
+    }
+    try:
+        query_keys = {key.strip().lower() for key, _ in parse_qsl(parsed.query, keep_blank_values=True)}
+    except ValueError as exc:
+        raise SourceLinkAuditError(f"{context} has an invalid query string") from exc
+    if query_keys & sensitive_query_keys:
+        raise SourceLinkAuditError(f"{context} contains a credential-like query parameter")
     # Fragments are not part of an HTTP request. Drop them for endpoint deduplication.
     request_url = parsed._replace(fragment="").geturl()
     return request_url, parsed.hostname.lower()
