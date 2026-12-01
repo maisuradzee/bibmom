@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from email.message import Message
 import hashlib
+import ipaddress
 import json
 from pathlib import Path
 import socket
@@ -36,8 +37,47 @@ class UnsafeRedirectError(URLError):
     """Raised when a source attempts an unsafe redirect."""
 
 
+class UnsafeDestinationError(URLError):
+    """Raised when a source resolves to a non-public network address."""
+
+
+def _assert_public_destination(host: str, port: int | None = None) -> None:
+    """Reject localhost and DNS results that are not globally routable."""
+    normalized = host.rstrip(".").lower()
+    if normalized in {"localhost", "localhost.localdomain"} or normalized.endswith(
+        (".localhost", ".local", ".internal", ".test", ".invalid")
+    ):
+        raise UnsafeDestinationError("non-public hostnames are blocked")
+
+    try:
+        addresses = [ipaddress.ip_address(normalized)]
+    except ValueError:
+        try:
+            records = socket.getaddrinfo(
+                normalized,
+                port or 443,
+                type=socket.SOCK_STREAM,
+            )
+        except socket.gaierror:
+            raise
+        addresses = []
+        for record in records:
+            address_text = record[4][0].split("%", 1)[0]
+            try:
+                addresses.append(ipaddress.ip_address(address_text))
+            except ValueError as exc:
+                raise UnsafeDestinationError("DNS returned an invalid IP address") from exc
+
+    if not addresses or any(not address.is_global for address in addresses):
+        raise UnsafeDestinationError("source resolves to a non-public network address")
+
+
 class _SafeRedirectHandler(HTTPRedirectHandler):
-    """Follow ordinary redirects, but never downgrade HTTPS to HTTP."""
+    """Follow ordinary public redirects, but never downgrade HTTPS to HTTP."""
+
+    def __init__(self, *, enforce_public_hosts: bool = True) -> None:
+        super().__init__()
+        self.enforce_public_hosts = enforce_public_hosts
 
     max_repeats = 2
     max_redirections = 5
@@ -63,6 +103,8 @@ class _SafeRedirectHandler(HTTPRedirectHandler):
             raise UnsafeRedirectError("redirect target is not an allowed HTTP(S) URL")
         if old.scheme.lower() == "https" and new.scheme.lower() != "https":
             raise UnsafeRedirectError("HTTPS-to-HTTP redirect is blocked")
+        if self.enforce_public_hosts:
+            _assert_public_destination(new.hostname, new.port)
         # URL fragments identify a browser-side location and are never sent to the server.
         destination = new._replace(fragment="").geturl()
         return super().redirect_request(req, fp, code, msg, headers, destination)
@@ -148,6 +190,10 @@ def classify_http_status(status: int) -> str:
 
 
 def _error_category(exc: BaseException) -> tuple[str, str]:
+    if isinstance(exc, UnsafeDestinationError):
+        return "unsafe_destination", type(exc).__name__
+    if isinstance(exc, UnsafeRedirectError):
+        return "redirect_blocked", type(exc).__name__
     reason: Any = exc.reason if isinstance(exc, URLError) else exc
     if isinstance(reason, (TimeoutError, socket.timeout)):
         return "timeout", type(reason).__name__
@@ -155,8 +201,6 @@ def _error_category(exc: BaseException) -> tuple[str, str]:
         return "tls_error", type(reason).__name__
     if isinstance(reason, socket.gaierror):
         return "dns_error", type(reason).__name__
-    if isinstance(exc, UnsafeRedirectError):
-        return "redirect_blocked", type(exc).__name__
     if isinstance(exc, URLError):
         return "connection_error", type(reason).__name__
     return "request_error", type(exc).__name__
@@ -192,6 +236,9 @@ def _check_one(
     throttle: _HostThrottle,
 ) -> dict[str, Any]:
     url, host = _validate_url(item["url"], "source.url")
+    parsed = urlsplit(url)
+    if opener is None:
+        _assert_public_destination(host, parsed.port)
     throttle.wait(host)
     request = Request(
         url,
@@ -272,7 +319,11 @@ def audit_catalogue_bytes(
         raise SourceLinkAuditError("catalogue must be valid UTF-8 JSON") from exc
 
     inventory = collect_unique_sources(catalogue)
-    selected_opener = opener if opener is not None else build_opener(_SafeRedirectHandler())
+    selected_opener = (
+        opener
+        if opener is not None
+        else build_opener(_SafeRedirectHandler(enforce_public_hosts=True))
+    )
     throttle = _HostThrottle(per_host_delay_seconds)
     results: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="noema-source-head") as pool:
@@ -327,6 +378,7 @@ def render_github_summary(report: Mapping[str, Any]) -> str:
         "dns_error",
         "connection_error",
         "redirect_blocked",
+        "unsafe_destination",
         "redirect_error",
         "http_error",
         "request_error",
