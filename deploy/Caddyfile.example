@@ -1,0 +1,18 @@
+# Replace NOEMA_API_DOMAIN with the API hostname, for example api.example.com.
+# Caddy obtains and renews HTTPS certificates automatically when DNS points
+# to this host and inbound TCP ports 80/443 are reachable.
+NOEMA_API_DOMAIN {
+    @api path /api/*
+    handle @api {
+        request_body {
+            # API upload cap is 50 MiB; allow a small HTTP/proxy margin.
+            max_size 55MB
+        }
+        reverse_proxy 127.0.0.1:8766
+    }
+
+    # Keep the internal health endpoint private.
+    handle {
+        respond "not found" 404
+    }
+}
