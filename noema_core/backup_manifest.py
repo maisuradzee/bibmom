@@ -354,21 +354,36 @@ def _verify_document_signature(
     }
 
 
+def verify_signed_backup_manifest(
+    manifest_bytes: bytes,
+    signature_bytes: bytes,
+    trusted_public_keys: Mapping[str, bytes],
+    schema_path: str | Path = DEFAULT_SCHEMA,
+) -> dict[str, Any]:
+    """Return the strictly parsed manifest only after its exact-byte signature verifies.
+
+    The caller must supply public keys from a separately trusted source. The
+    returned manifest is safe to use as signed metadata, but the signature does
+    not establish freshness, revocation state, provider retention or that this
+    is the newest backup generation.
+    """
+    document = _load_manifest_bytes(manifest_bytes, schema_path)
+    signature_result = _verify_document_signature(
+        document, manifest_bytes, signature_bytes, trusted_public_keys
+    )
+    return {"manifest": document, "signature": signature_result}
+
+
 def verify_backup_manifest_signature(
     manifest_bytes: bytes,
     signature_bytes: bytes,
     trusted_public_keys: Mapping[str, bytes],
     schema_path: str | Path = DEFAULT_SCHEMA,
 ) -> dict[str, str]:
-    """Verify a detached Ed25519 signature over the exact UTF-8 manifest bytes.
-
-    Public keys must be supplied by the caller from a separately trusted source;
-    this function never trusts a key obtained from the manifest or backup object.
-    """
-    document = _load_manifest_bytes(manifest_bytes, schema_path)
-    return _verify_document_signature(
-        document, manifest_bytes, signature_bytes, trusted_public_keys
-    )
+    """Verify a detached Ed25519 signature over the exact UTF-8 manifest bytes."""
+    return verify_signed_backup_manifest(
+        manifest_bytes, signature_bytes, trusted_public_keys, schema_path
+    )["signature"]
 
 
 def verify_signed_backup_artifacts(
@@ -385,11 +400,10 @@ def verify_signed_backup_artifacts(
     does not decrypt the ciphertext, authenticate provider metadata, prove
     retention/object immutability, validate SQLite contents, or perform a restore.
     """
-    document = _load_manifest_bytes(manifest_bytes, schema_path)
-    signature_result = _verify_document_signature(
-        document, manifest_bytes, signature_bytes, trusted_public_keys
+    verified = verify_signed_backup_manifest(
+        manifest_bytes, signature_bytes, trusted_public_keys, schema_path
     )
     artifacts = verify_backup_artifacts(
-        document, plaintext_path, ciphertext_path, schema_path
+        verified["manifest"], plaintext_path, ciphertext_path, schema_path
     )
-    return {"signature": signature_result, "artifacts": artifacts}
+    return {"signature": verified["signature"], "artifacts": artifacts}

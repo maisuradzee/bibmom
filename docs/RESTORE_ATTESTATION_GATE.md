@@ -50,3 +50,20 @@ Obtain a designated recovery owner and independent security reviewer; approve th
 The byte entry point `load_restore_attestation_bytes()` now accepts exact UTF-8 bytes only and applies a 1 MiB size ceiling plus a 64-container JSON nesting ceiling before parsing. It rejects duplicate keys at every object depth, non-standard NaN/Infinity constants, invalid UTF-8 and non-object roots; a residual parser `RecursionError` is normalized to a controlled validation error.
 
 These checks prevent ambiguous or resource-heavy JSON interpretation. They do **not** authenticate the SQLite database, manifest, signatures, provider, high-water service or clean host. The gate remains a completeness/consistency check over caller-supplied evidence.
+
+
+## High-level signed restore entry point
+
+`restore_from_signed_backup()` composes the exact-byte Ed25519 manifest check,
+both plaintext/ciphertext digest checks, and the existing staged-byte restore
+path. The trusted public-key mapping is supplied by the caller and must be
+provisioned independently of the manifest and backup object. The function
+passes the signed plaintext digest/length into the lower-level restore helper,
+which re-hashes and stages the exact bytes consumed by SQLite.
+
+The ciphertext is integrity-checked but is not decrypted or used as the SQLite
+input. This wrapper does not prove provider object version/retention, newest
+generation, rollback resistance, key revocation, clean-host recovery or
+production disaster-recovery readiness. Those remain separate trust-domain
+requirements. The 3x temporary-space budget applies to the plaintext restore
+path; no private backup or key material is committed to this repository.
