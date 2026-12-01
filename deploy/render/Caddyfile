@@ -2,7 +2,9 @@
 # and forwards only API routes to the loopback-only NOEMA API.
 :{$PORT:10000} {
     @platform_health path /healthz
-    respond @platform_health "ok" 200
+    handle @platform_health {
+        respond "ok" 200
+    }
 
     @api path /api/*
     handle @api {
