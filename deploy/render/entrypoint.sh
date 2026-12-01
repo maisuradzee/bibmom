@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+export HOME=/var/lib/noema
 : "${PORT:=10000}"
 : "${NOEMA_JOBS_DB:=/var/lib/noema/noema-jobs.sqlite3}"
 : "${NOEMA_INTAKE_DIR:=/var/lib/noema/intake}"
