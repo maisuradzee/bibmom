@@ -1,5 +1,7 @@
 # NOEMA Chat API
 
+> **Current status — deferred (2026-12-01):** Owner requested that live chat activation happen later. Do not add `OPENAI_API_KEY`, restart the API for chat, or run a live chat test until separately authorized. The homepage chat control remains disabled. Keep the implementation and this API contract for the later activation phase.
+
 ## Scope
 
 The file-intake API now exposes an authenticated chat route backed by the OpenAI Responses API. The API key is read only by the backend process. The static website sends messages to NOEMA and never calls OpenAI directly.
