@@ -1,7 +1,7 @@
 {
   "project": "NOEMA",
   "schema_version": 2,
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-02",
   "research": [
     {
       "id": "NOEMA-2026-005",
@@ -6428,12 +6428,12 @@
     {
       "id": "NOEMA-2026-079",
       "title": "საქართველოს ჯანდაცვის დაწესებულებების WASH სერვისები — 2025 წლის JMP შეფასებები და სოფელ-ქალაქის სხვაობა",
-      "date": "2026-11-30",
+      "date": "2026-12-02",
       "category": "healthcare_facility_wash_georgia",
-      "summary": "The WHO/UNICEF JMP 2026 report publishes Georgia 2025 health-care-facility estimates for five basic WASH services: water 85%, sanitation 23%, hygiene 80%, environmental cleaning 42% and waste management 44%. Rural estimates are 59%, 3%, 50%, 6% and 6%. These are modelled reference-year estimates, not a facility census or patient-outcome dataset. The Georgia country workbook and underlying national source inventory remain uninspected; this study is Preliminary. The same report's Table 1 (p.4) states that environmental-cleaning source estimates cover 54 countries representing 40% of the global population. This 40% is source-data population coverage, not the separate 40% global basic-sanitation service estimate.",
+      "summary": "WHO/UNICEF JMP 2026 publishes Georgia 2025-reference-year health-care-facility estimates for five basic WASH services: water 85%, sanitation 23%, hygiene 80%, environmental cleaning 42% and waste management 44%. The expanded 2026-12-02 snapshot records basic/limited/no-service distributions for Total, Urban and Rural, plus ten supporting service-component indicators. The largest rural basic-service gaps are waste management 51 pp, environmental cleaning 45 pp and hygiene 41 pp. Estimates are modelled/rounded, not a facility census or patient-outcome dataset. The annex population context 3,807 thousand is not a facility count. The Georgia country workbook, underlying national sources, observation years, facility denominators and country consultation remain unverified; status remains Preliminary.",
       "file": "research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md",
       "status": "preliminary",
-      "version": "1.0",
+      "version": "1.1",
       "sources": [
         {
           "title": "Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015–2025",
@@ -6441,11 +6441,11 @@
             "World Health Organization",
             "United Nations Children’s Fund"
           ],
-          "citation": "Geneva: WHO/UNICEF, 2026. ISBN 978-92-4-012459-2 (electronic). Licence: CC BY-NC-SA 3.0 IGO. Tables referenced: Table 1 p.4 (global source-data coverage) and Annex 3 pp.65, 75, 83, 89, 97 (Georgia service ladders).",
-          "url": "https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3",
+          "citation": "Geneva: WHO/UNICEF, 2026. ISBN 978-92-4-012459-2 (electronic). Licence: CC BY-NC-SA 3.0 IGO. Global source-data coverage Table 1 p.4; Georgia Annex 3 printed pages 58, 68, 76, 82, 90 (PDF page indices 65, 75, 83, 89, 97).",
+          "url": "https://data.unicef.org/wp-content/uploads/2026/08/jmp-2026-wash-hcf-launch-version.pdf",
           "type": "primary-official-report",
           "publication_date": "2026",
-          "accessed_at": "2026-11-30"
+          "accessed_at": "2026-12-02"
         },
         {
           "title": "Methodology for global monitoring of WASH in health care facilities",
@@ -6502,12 +6502,13 @@
         }
       ],
       "methodology": {
-        "source_extract": "Transcribed the Georgia 2025 Total/Urban/Rural basic-service percentages from Annex 3 tables for water, sanitation, hygiene, environmental cleaning and waste management.",
+        "source_extract": "Transcribed Georgia 2025-reference-year Total/Urban/Rural basic, limited and no-service distributions and two supporting component indicators for each of five WASH service ladders from WHO/UNICEF JMP 2026 Annex 3. The report's printed annex pages are 58, 68, 76, 82 and 90; corresponding zero-based PDF page indices are 65, 75, 83, 89 and 97. The source's rounded values, including <1 and >99, are preserved without normalization.",
         "unit": "Percent of health-care facilities, not people or households.",
         "estimation": "The JMP combines available sources using linear regression; the 2025 reference year does not prove 2025 data collection.",
         "derived_gaps": "Urban basic-service percentage minus rural basic-service percentage; arithmetic is tested from source-rounded values.",
-        "country_file": "The official Georgia workbook is linked but not retrieved; underlying national sources and denominators are unverified.",
-        "prototype": "Closed facility-observation JSON Schema tested only with synthetic in-memory examples; no real facility records processed."
+        "country_file": "Official Georgia Healthcare Country file is linked but not retrieved. The Data Summary, source-data tabs, underlying national source names, observation years, sample sizes, denominators, missingness, unrounded values, model inputs and Georgia-specific consultation feedback remain unverified.",
+        "prototype": "Closed facility-observation JSON Schema tested only with synthetic in-memory examples; no real facility records processed.",
+        "validation": "Closed JSON Schema and focused regression tests validate the full ladder distribution, consistency of basic percentages with the original country estimate record, rural-urban gap arithmetic, component fields, exact page map, preservation of <1/>99 strings and unnormalized rounded totals. This is source transcription and software validation, not independent reproduction from the underlying country workbook."
       },
       "limitations": [
         "The 2025 reference year is an estimate year, not proof of 2025 field collection.",
@@ -6519,7 +6520,9 @@
         "No Georgian patient outcomes or healthcare-associated infection data were joined to the estimates.",
         "The peer-reviewed intervention evidence remains limited and does not establish a causal Georgia-specific effect.",
         "The report is CC BY-NC-SA 3.0 IGO; no PDF, image, figure, full table or workbook is copied into this repository.",
-        "The UNICEF topic page omits the environmental-cleaning represented-population field; the full JMP 2026 report Table 1 p.4 supplies 54 countries and 40% of global population. This is source-data coverage, not service coverage."
+        "The UNICEF topic page omits the environmental-cleaning represented-population field; the full JMP 2026 report Table 1 p.4 supplies 54 countries and 40% of global population. This is source-data coverage, not service coverage.",
+        "Full ladder category values are source-rounded and independently rounded; some displayed totals differ from 100. Values are preserved as published and are not normalized.",
+        "The Georgia country workbook remains not retrieved; no file bytes, SHA-256, national source inventory, facility denominator, model diagnostics or underlying observation years have been verified."
       ],
       "url": "https://github.com/maisuradzee/bibmom/blob/main/research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md"
     },
