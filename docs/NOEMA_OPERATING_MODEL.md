@@ -77,7 +77,7 @@ The vector is a triage aid, not a probability of harm. Record the rationale and 
 
 NOEMA may autonomously retrieve permitted public sources, normalize permitted data, run reproducible analysis, draft reports, create internal prototypes and run quality checks. It must fail closed on unknown source permissions and unknown action types. It must not bypass access controls, claim unearned legal rights, expose private material in the public repository, or make high-impact decisions without authorized review.
 
-Routine work can be automated. Independent scientific review, permission grants, funding, physical intervention and final high-impact decisions cannot be manufactured by the software itself.
+Routine work can be automated. NOEMA may also run a low-impact, HEAD-only availability check against URLs already cited in its public research catalogue. This check is limited to endpoint reachability and must not download source content, infer factual correctness, establish reuse rights or automatically alter research records. Independent scientific review, permission grants, funding, physical intervention and final high-impact decisions cannot be manufactured by the software itself.
 
 ## 7. Public repository boundary
 

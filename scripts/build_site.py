@@ -250,6 +250,16 @@ def build_site(root: Path, output: Path) -> dict[str, int]:
 """
         (output / "research" / "articles" / f"{slug}.html").write_text(page, encoding="utf-8")
 
+    (output / "_headers").write_text(
+        """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+""",
+        encoding="utf-8",
+    )
+
     (output / ".nojekyll").write_text("", encoding="utf-8")
     published_count = sum(item["status"] == "published" for item in items)
     preliminary_count = sum(item["status"] == "preliminary" for item in items)

@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .file_intake import DEFAULT_INTAKE_DIR, FileIntakeStore, audit_uploaded_file
 from .jobs import DEFAULT_DB_PATH, JobQueue
 from .mission import load_mission
 from .scheduler import IntervalScheduler
@@ -37,6 +38,7 @@ class NoemaService:
     """Fully wired service components and safe diagnostic operations."""
 
     queue: JobQueue
+    intake_store: FileIntakeStore
     registry: HandlerRegistry
     workflow_engine: WorkflowEngine
     scheduler: IntervalScheduler
@@ -49,6 +51,8 @@ class NoemaService:
         integrity = self.queue.integrity_check()
         schedule = self.scheduler.get(SERVICE_SCHEDULE_ID)
         recent_fires = self.scheduler.list_fires(limit=10)
+        intake_files = self.intake_store.list_files(limit=100)
+        permission_requests = self.intake_store.list_access_requests()
         return {
             "service": "NOEMA",
             "mission_schema_version": mission["schema_version"],
@@ -70,6 +74,15 @@ class NoemaService:
                 }
                 for fire in recent_fires
             ],
+            "file_intake": {
+                "files_seen": len(intake_files),
+                "file_status_counts": {
+                    status: sum(item["status"] == status for item in intake_files)
+                    for status in ("uploaded", "queued", "running", "succeeded", "issues_found", "failed")
+                },
+                "pending_access_requests": sum(item["status"] == "pending" for item in permission_requests),
+                "permission_audit": self.intake_store.verify_permission_audit(),
+            },
             "registered_job_types": list(self.registry.job_types),
             "self_check_schedule": {
                 "schedule_id": schedule.schedule_id,
@@ -102,6 +115,7 @@ class NoemaService:
 def _register_builtin_handlers(
     registry: HandlerRegistry,
     queue: JobQueue,
+    intake_store: FileIntakeStore,
 ) -> None:
     """Register only static, reviewed internal diagnostics."""
 
@@ -139,14 +153,30 @@ def _register_builtin_handlers(
             "checked_at": time.time(),
         }
 
+    def inspect_uploaded_file(payload: dict[str, Any], context: Any) -> dict[str, Any]:
+        file_id = payload.get("file_id")
+        if not isinstance(file_id, str):
+            raise NonRetryableJobError("file.audit.inspect requires a file_id.")
+        intake_store.set_status(file_id, "running")
+        report = audit_uploaded_file(intake_store, file_id, heartbeat=context.heartbeat)
+        report_sha256 = intake_store.save_report(file_id, report)
+        return {
+            "file_id": file_id,
+            "audit_status": report["status"],
+            "report_sha256": report_sha256,
+            "findings": report["summary"]["findings_total"],
+        }
+
     registry.register("system.selfcheck.mission", validate_mission)
     registry.register("system.selfcheck.queue", verify_queue)
     registry.register("system.selfcheck.runtime", inspect_runtime)
+    registry.register("file.audit.inspect", inspect_uploaded_file)
 
 
 def build_service(
     *,
     db_path: str | Path | None = None,
+    intake_dir: str | Path | None = None,
     worker_id: str | None = None,
     poll_interval_seconds: float = 1.0,
     self_check_interval_seconds: float = 300.0,
@@ -157,8 +187,11 @@ def build_service(
 ) -> NoemaService:
     """Create the complete single-host runtime using trusted built-in handlers."""
     queue = JobQueue(db_path)
+    intake_store = FileIntakeStore(
+        intake_dir if intake_dir is not None else os.environ.get("NOEMA_INTAKE_DIR", DEFAULT_INTAKE_DIR)
+    )
     registry = HandlerRegistry()
-    _register_builtin_handlers(registry, queue)
+    _register_builtin_handlers(registry, queue, intake_store)
 
     workflow_engine = WorkflowEngine(queue, registry)
     scheduler = IntervalScheduler(workflow_engine)
@@ -205,6 +238,7 @@ def build_service(
     )
     return NoemaService(
         queue=queue,
+        intake_store=intake_store,
         registry=registry,
         workflow_engine=workflow_engine,
         scheduler=scheduler,
@@ -235,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Run the NOEMA single-host autonomous service runtime."
     )
     parser.add_argument("--db", help="SQLite DB path (default: NOEMA_JOBS_DB or ~/.noema/noema-jobs.sqlite3)")
+    parser.add_argument("--intake-dir", help="Private upload/report directory (default: NOEMA_INTAKE_DIR or ~/.noema/intake)")
     parser.add_argument("--worker-id", help="Explicit worker identifier (default: hostname + PID)")
     parser.add_argument("--poll-interval", type=_positive_seconds, default=1.0)
     parser.add_argument("--self-check-interval", type=_positive_seconds, default=300.0)
@@ -256,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         service = build_service(
             db_path=_database_from_args(args.db),
+            intake_dir=args.intake_dir,
             worker_id=args.worker_id,
             poll_interval_seconds=args.poll_interval,
             self_check_interval_seconds=args.self_check_interval,

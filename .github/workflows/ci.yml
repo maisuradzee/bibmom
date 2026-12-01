@@ -43,6 +43,28 @@ jobs:
           test -f tests/test_noema009_eia_review_evidence.py
           test -f index.html
           test -f assets/styles.css
+          test -f noema_core/file_intake.py
+          test -f noema_core/upload_api.py
+          test -f noema_core/chat.py
+          test -f docs/FILE_INGESTION_AND_AUDIT.md
+          test -f docs/NOEMA_CHAT_API.md
+          test -f deploy/systemd/noema-upload-api.service
+          test -f deploy/noema-upload.env.example
+          test -f tests/test_noema_file_intake.py
+          test -f tests/test_noema_upload_api.py
+          test -f render.yaml
+          test -f deploy/render/Dockerfile
+          test -f deploy/render/Caddyfile
+          test -f deploy/render/entrypoint.sh
+          test -f docs/NOEMA_RENDER_DEPLOYMENT_GE.md
+          test -f tests/test_noema_deployment_assets.py
+          test -f tests/test_noema_chat.py
+          test -f tests/test_noema_homepage_ui.py
+          test -f noema_core/source_link_audit.py
+          test -f data/noema-source-link-audit.schema.json
+          test -f tests/test_noema_source_link_audit.py
+          test -f docs/NOEMA_SOURCE_LINK_MONITORING.md
+          test -f .github/workflows/noema-source-link-audit.yml
           test -f assets/articles.css
           test -f requirements-site.txt
           test -f requirements-test.txt
@@ -978,6 +1000,40 @@ jobs:
         run: python scripts/short_sequence_bias_simulation.py --trials 2000
       - name: Validate Georgia 11-basin MHRM status reconciliation
         run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_status_reconciliation.py' -v
+      - name: Validate NOEMA private file intake and structural audit
+        run: python -m unittest discover -s tests -p 'test_noema_file_intake.py' -v
+      - name: Validate NOEMA Responses API chat client
+        run: python -m unittest discover -s tests -p 'test_noema_chat.py' -v
+      - name: Validate authenticated NOEMA upload and chat API
+        run: python -m unittest discover -s tests -p 'test_noema_upload_api.py' -v
+      - name: Validate NOEMA homepage search and chat
+        run: python -m unittest discover -s tests -p 'test_noema_homepage_ui.py' -v
+      - name: Validate NOEMA Linux and Render deployment assets
+        run: python -m unittest discover -s tests -p 'test_noema_deployment_assets.py' -v
+      - name: Build and smoke-test the Render backend container
+        run: |
+          docker build -f deploy/render/Dockerfile -t noema-backend:ci .
+          docker run -d --name noema-render-smoke -p 10000:10000 \
+            -e PORT=10000 \
+            -e NOEMA_UPLOAD_TOKEN=ci-only-test-token-0123456789abcdef0123456789abcdef \
+            -e NOEMA_CORS_ORIGINS=https://noema-ci.example \
+            noema-backend:ci
+          cleanup() { docker logs noema-render-smoke || true; docker rm -f noema-render-smoke >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:10000/healthz >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:10000/healthz | grep -qx ok
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X POST http://127.0.0.1:10000/api/v1/chat \
+            -H 'Content-Type: application/json' --data '{"message":"test"}')" = "401"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            http://127.0.0.1:10000/health)" = "404"
+      - name: Validate NOEMA continuous file-audit worker integration
+        run: python -m unittest discover -s tests -p 'test_noema_service.py' -v
       - name: Build public site and verify publication boundary
         run: |
           python scripts/build_site.py --output "$RUNNER_TEMP/noema-site"
@@ -986,6 +1042,14 @@ jobs:
           test -f "$RUNNER_TEMP/noema-site/data/research.json"
           test ! -d "$RUNNER_TEMP/noema-site/research/drafts"
           test ! -d "$RUNNER_TEMP/noema-site/research/published"
+      - name: Package public NOEMA website for Netlify
+        uses: actions/upload-artifact@v4
+        with:
+          name: noema-netlify-site
+          path: ${{ runner.temp }}/noema-site
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 14
       - name: Verify pinned SignBase 2.0 audit snapshot
         run: |
           BASE="https://raw.githubusercontent.com/christianbentz/PaleoSigns/b376bd87d9676fbf63f8555d03e06b4c28113740/data/signBase"

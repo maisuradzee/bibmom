@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maisuradzee/bibmom/blob/main/data/noema-source-link-audit.schema.json",
+  "title": "NOEMA cited-source link audit report",
+  "description": "Metadata-only endpoint availability report. It does not verify claim truth, source currency, licences or reuse rights.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at_utc",
+    "citation_review_age_buckets",
+    "audit_scope",
+    "catalogue_sha256",
+    "catalogue_study_count",
+    "source_citation_count",
+    "unique_url_count",
+    "unique_host_count",
+    "status_counts",
+    "results"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "audit_scope": {
+      "type": "string",
+      "minLength": 30
+    },
+    "catalogue_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "catalogue_study_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_citation_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unique_url_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "unique_host_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reachable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "access_limited": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_found": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "head_unsupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rate_limited": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "server_error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "redirect_error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "redirect_blocked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsafe_destination": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tls_error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dns_error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "connection_error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_error": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "study_ids",
+          "citation_count",
+          "host",
+          "status",
+          "http_status",
+          "final_url",
+          "redirected",
+          "response_ms",
+          "error_class"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "study_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^NOEMA-[0-9]{4}-[0-9]{3}$"
+            }
+          },
+          "citation_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "host": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "reachable",
+              "access_limited",
+              "not_found",
+              "head_unsupported",
+              "rate_limited",
+              "server_error",
+              "redirect_error",
+              "redirect_blocked",
+              "unsafe_destination",
+              "timeout",
+              "tls_error",
+              "dns_error",
+              "connection_error",
+              "http_error",
+              "request_error"
+            ]
+          },
+          "http_status": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 599
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "final_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "redirected": {
+            "type": "boolean"
+          },
+          "response_ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "error_class": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "citation_review_age_buckets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "0_30_days",
+        "31_90_days",
+        "91_180_days",
+        "over_180_days",
+        "missing",
+        "future"
+      ],
+      "properties": {
+        "0_30_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "31_90_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "91_180_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "over_180_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "future": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

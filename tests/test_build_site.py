@@ -70,6 +70,11 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("<h1", article_html)
         self.assertIn("<strong>მტკიცებულებით</strong>", article_html)
         self.assertTrue((output / "assets" / "articles.css").is_file())
+        headers = (output / "_headers").read_text(encoding="utf-8")
+        self.assertIn("X-Content-Type-Options: nosniff", headers)
+        self.assertIn("Referrer-Policy: strict-origin-when-cross-origin", headers)
+        self.assertIn("X-Frame-Options: DENY", headers)
+
 
         public_index = json.loads((output / "data" / "research.json").read_text(encoding="utf-8"))
         self.assertEqual(public_index["schema_version"], 2)

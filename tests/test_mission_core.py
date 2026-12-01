@@ -79,6 +79,7 @@ class NoemaMissionCoreTests(unittest.TestCase):
             "run_due_schedules",
             "recover_pending_schedule_fires",
             "apply_schedule_misfire_policy",
+            "audit_cited_source_endpoint_availability",
         ):
             with self.subTest(action=action):
                 self.assertEqual(autonomy_decision(action).mode, "autonomous")

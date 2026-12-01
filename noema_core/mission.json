@@ -52,6 +52,7 @@
       "create_internal_recommendations",
       "archive_verified_results",
       "monitor_own_quality",
+      "audit_cited_source_endpoint_availability",
       "enqueue_internal_jobs",
       "record_job_state",
       "recover_expired_jobs",
