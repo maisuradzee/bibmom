@@ -90,7 +90,6 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
         for url in (
             "file:///etc/passwd",
             "https://user:password@source.example/private",
-            "https://source.example/path#fragment",
             "https://",
         ):
             with self.subTest(url=url):
@@ -98,6 +97,25 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
                 catalogue["research"][0]["sources"][0]["url"] = url
                 with self.assertRaises(SourceLinkAuditError):
                     collect_unique_sources(catalogue)
+
+    def test_url_fragments_are_removed_only_for_endpoint_checks(self) -> None:
+        catalogue = {
+            "project": "NOEMA",
+            "research": [
+                {
+                    "id": "NOEMA-2026-003",
+                    "sources": [
+                        {"url": "https://docs.example/guide#section-a"},
+                        {"url": "https://docs.example/guide#section-b"},
+                        {"url": "https://docs.example/guide"},
+                    ],
+                }
+            ],
+        }
+        inventory = collect_unique_sources(catalogue)
+        self.assertEqual(len(inventory), 1)
+        self.assertEqual(inventory[0]["url"], "https://docs.example/guide")
+        self.assertEqual(inventory[0]["citation_count"], 3)
 
     def test_http_status_classification_does_not_call_restricted_sources_missing(self) -> None:
         expectations = {
