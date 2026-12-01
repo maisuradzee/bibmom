@@ -4,10 +4,6 @@
 NOEMA_API_DOMAIN {
     @api path /api/*
     handle @api {
-        request_body {
-            # API upload cap is 50 MiB; allow a small HTTP/proxy margin.
-            max_size 55MB
-        }
         reverse_proxy 127.0.0.1:8766
     }
 
