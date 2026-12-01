@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "study_id": "NOEMA-2026-082",
+  "snapshot_date": "2026-12-02",
+  "legal_instrument": {
+    "title": "წყლის რესურსების მონიტორინგის დაგეგმვისა და განხორციელების წესის დამტკიცების შესახებ",
+    "decree_number": 447,
+    "adoption_date": "2026-09-15",
+    "effective_date": "2026-09-01",
+    "official_gazette_url": "https://matsne.gov.ge/ka/document/view/7000572",
+    "article_3_2_a": "The National Environmental Agency develops the state water monitoring plan annually and submits it to the Minister for approval no later than 1 December each year.",
+    "article_3_2_c": "The Agency ensures access to monitoring data and information subject to applicable environmental-information, data-protection and confidentiality law."
+  },
+  "annual_plan": {
+    "plan_year": 2027,
+    "submission_deadline": "2026-12-01",
+    "deadline_state": "elapsed_not_verified",
+    "submission_status": "not_verified",
+    "ministerial_approval_status": "not_verified",
+    "publication_status": "not_verified",
+    "implementation_status": "not_verified",
+    "important_distinction": "The statutory 1 December 2026 submission deadline has elapsed as of this 2 December snapshot. Submission to the Minister, ministerial approval, publication and implementation remain not verified. Deadline expiry alone is not evidence that the plan was not submitted or that a legal breach occurred. The submission deadline is not itself an approval or publication deadline."
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "article": "Article 4(1)",
+      "requirement": "The plan must be representative, risk-based and use standardized methods and indices to support comparability over time."
+    },
+    {
+      "id": "R02",
+      "article": "Article 4(2)",
+      "requirement": "Monitoring planning and reporting covers defined surface-water bodies and all groundwater-body types."
+    },
+    {
+      "id": "R03",
+      "article": "Article 4(3)-(4)",
+      "requirement": "Background indicators and their methodology/assumptions must be documented for relevant surface-water and groundwater bodies."
+    },
+    {
+      "id": "R04",
+      "article": "Article 5(2)",
+      "requirement": "The state monitoring system includes hydrological, hydrochemical, hydrobiological, hydromorphological and hydrogeological programmes."
+    },
+    {
+      "id": "R05",
+      "article": "Article 6(1)",
+      "requirement": "The plan specifies applicable biological, physico-chemical, hydromorphological, specific-pollutant, priority-substance, groundwater quantitative/chemical and microbiological monitoring."
+    },
+    {
+      "id": "R06",
+      "article": "Article 3(2)(c)",
+      "requirement": "Monitoring data and information are made accessible subject to environmental-information, data-protection and confidentiality law."
+    }
+  ],
+  "monitoring_programmes": [
+    "hydrological",
+    "hydrochemical",
+    "hydrobiological",
+    "hydromorphological",
+    "hydrogeological"
+  ],
+  "interpretation": {
+    "evidence_status": "FACT",
+    "human_benefit": "A verified, representative and risk-based plan can define where, how often and by which standardized methods surface and groundwater are monitored; the regulation also provides a basis for public access to monitoring information subject to law.",
+    "inference": "The plan can be used as an early-warning readiness baseline, but legal requirements do not prove that stations are operating or that water quality is safe.",
+    "hypothesis": "A machine-readable coverage checklist can identify missing monitoring components before plan approval and later compare planned versus implemented coverage.",
+    "claim_of_submission_or_approval_permitted": false
+  },
+  "innovation": {
+    "component": "AquaSignal Plan Readiness Validator v0.1",
+    "purpose": "Validate the 2027 plan's public, non-sensitive contents against the Decree 447 checklist once the official plan is available.",
+    "inputs_required": [
+      "official plan URL and publication/submission metadata",
+      "monitoring-object register and surface/groundwater coverage",
+      "risk rationale and representative-site justification",
+      "method, parameter, unit, frequency and quality-control metadata",
+      "background indicators and documented assumptions",
+      "public-access and reuse terms"
+    ],
+    "outputs": [
+      "requirement-by-requirement status",
+      "missing-evidence list",
+      "source-page/section locator",
+      "planned-versus-implemented distinction"
+    ],
+    "safety_boundary": "Do not ingest private well-owner records, household identifiers, exact private-property coordinates, raw personal data or restricted laboratory records."
+  },
+  "sources": [
+    {
+      "title": "საქართველოს მთავრობის დადგენილება №447 — წყლის რესურსების მონიტორინგის დაგეგმვისა და განხორციელების წესი",
+      "publisher": "საქართველოს საკანონმდებლო მაცნე",
+      "adoption_date": "2026-09-15",
+      "effective_date": "2026-09-01",
+      "url": "https://matsne.gov.ge/ka/document/view/7000572",
+      "article_references": [
+        "3(2)(a)",
+        "3(2)(c)",
+        "4(1)-(4)",
+        "5(2)",
+        "6(1)"
+      ],
+      "accessed_at": "2026-12-02",
+      "type": "official_primary_legal_source"
+    }
+  ],
+  "limitations": [
+    "No 2027 plan submission receipt, approved plan, published plan or implementation record was retrieved in this run.",
+    "The decree defines monitoring planning requirements but does not itself establish current water quality, station operation, sample results or public-warning effectiveness.",
+    "No private well, household, personal or restricted laboratory data are included.",
+    "At the 2026-12-02 snapshot, the 2026-12-01 submission deadline has elapsed, but no official submission receipt or plan copy was retrieved; submission remains not verified and non-submission is not inferred.",
+    "Ministerial approval, publication and implementation are separate milestones and remain not verified; absence of a discovered public copy is not proof that the plan was not submitted.",
+    "NEA's public homepage and current news list were checked on 2026-12-02; no 2027 plan announcement was located in the reviewed public listing. This is a bounded discovery result, not a complete search of all correspondence or official records."
+  ]
+}
