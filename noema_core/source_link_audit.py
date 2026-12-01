@@ -238,8 +238,6 @@ def _check_one(
 ) -> dict[str, Any]:
     url, host = _validate_url(item["url"], "source.url")
     parsed = urlsplit(url)
-    if enforce_public_hosts:
-        _assert_public_destination(host, parsed.port)
     throttle.wait(host)
     request = Request(
         url,
@@ -252,6 +250,8 @@ def _check_one(
     )
     started = time.perf_counter()
     try:
+        if enforce_public_hosts:
+            _assert_public_destination(host, parsed.port)
         with opener.open(request, timeout=timeout_seconds) as response:
             status = int(response.getcode())
             final_url = response.geturl()
