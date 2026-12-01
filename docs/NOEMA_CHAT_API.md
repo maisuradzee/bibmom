@@ -16,7 +16,7 @@ Add the following to /etc/noema/noema-upload.env on the backend host:
 
 The existing noema-upload-api.service already loads this EnvironmentFile. Keep the file readable only by the service manager/administrator (for example, owner root:root, mode 0600). Never add the key to the website, a Git commit, Netlify variables exposed to browser code, or a user-facing field.
 
-gpt-6.2-sol is the default for everyday assistant work. OPENAI_MODEL can be changed to another model available to the configured OpenAI project. The request uses the Responses API and sets store to false.
+gpt-6.2-sol is the default for everyday assistant work. OPENAI_MODEL can be changed to another model available to the configured OpenAI project. The request uses the Responses API and sets store to false. The stable NOEMA prompt is sent as the first `developer` item in `input`, following the GPT-6.2 guidance for reusable prompt prefixes; reasoning effort is set to `medium`.
 
 ## HTTP contract
 
