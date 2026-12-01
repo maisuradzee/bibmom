@@ -1,0 +1,35 @@
+# NOEMA backend — one web service keeps the worker, API, proxy and SQLite
+# files on one persistent disk. Applying this Blueprint creates billable
+# Render resources; review the plan before approving it.
+services:
+  - type: web
+    name: noema-backend
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./deploy/render/Dockerfile
+    autoDeploy: false
+    healthCheckPath: /healthz
+    disk:
+      name: noema-data
+      mountPath: /var/lib/noema
+      sizeGB: 10
+    envVars:
+      - key: NOEMA_UPLOAD_TOKEN
+        sync: false
+      - key: NOEMA_CORS_ORIGINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.2-sol
+      - key: OPENAI_TIMEOUT_SECONDS
+        value: "45"
+      - key: NOEMA_MAX_UPLOAD_BYTES
+        value: "52428800"
+      - key: NOEMA_JOBS_DB
+        value: /var/lib/noema/noema-jobs.sqlite3
+      - key: NOEMA_INTAKE_DIR
+        value: /var/lib/noema/intake
