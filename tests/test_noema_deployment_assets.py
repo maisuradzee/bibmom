@@ -87,5 +87,18 @@ class NoemaDeploymentAssetsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
+    def test_render_runbook_documents_billing_and_secret_boundaries(self) -> None:
+        content = (ROOT / "docs" / "NOEMA_RENDER_DEPLOYMENT_GE.md").read_text(encoding="utf-8")
+        for required in (
+            "need_payment_info",
+            "Persistent Disk",
+            "NOEMA_UPLOAD_TOKEN",
+            "NOEMA_CORS_ORIGINS",
+            "OPENAI_API_KEY",
+            "owner-only",
+            "auto deploy",
+        ):
+            self.assertIn(required, content)
+
 if __name__ == "__main__":
     unittest.main()
