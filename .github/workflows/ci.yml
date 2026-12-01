@@ -52,6 +52,11 @@ jobs:
           test -f deploy/noema-upload.env.example
           test -f tests/test_noema_file_intake.py
           test -f tests/test_noema_upload_api.py
+          test -f render.yaml
+          test -f deploy/render/Dockerfile
+          test -f deploy/render/Caddyfile
+          test -f deploy/render/entrypoint.sh
+          test -f tests/test_noema_deployment_assets.py
           test -f tests/test_noema_chat.py
           test -f tests/test_noema_homepage_ui.py
           test -f assets/articles.css
@@ -997,6 +1002,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_noema_upload_api.py' -v
       - name: Validate NOEMA homepage search and chat
         run: python -m unittest discover -s tests -p 'test_noema_homepage_ui.py' -v
+      - name: Validate NOEMA Linux and Render deployment assets
+        run: python -m unittest discover -s tests -p 'test_noema_deployment_assets.py' -v
       - name: Validate NOEMA continuous file-audit worker integration
         run: python -m unittest discover -s tests -p 'test_noema_service.py' -v
       - name: Build public site and verify publication boundary
