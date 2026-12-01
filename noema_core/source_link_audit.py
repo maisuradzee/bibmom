@@ -59,11 +59,12 @@ class _SafeRedirectHandler(HTTPRedirectHandler):
             or not new.hostname
             or new.username is not None
             or new.password is not None
-            or new.fragment
         ):
             raise UnsafeRedirectError("redirect target is not an allowed HTTP(S) URL")
         if old.scheme.lower() == "https" and new.scheme.lower() != "https":
             raise UnsafeRedirectError("HTTPS-to-HTTP redirect is blocked")
+        # URL fragments identify a browser-side location and are never sent to the server.
+        destination = new._replace(fragment="").geturl()
         return super().redirect_request(req, fp, code, msg, headers, destination)
 
 
@@ -80,10 +81,11 @@ def _validate_url(value: Any, context: str) -> tuple[str, str]:
         or not parsed.hostname
         or parsed.username is not None
         or parsed.password is not None
-        or parsed.fragment
     ):
-        raise SourceLinkAuditError(f"{context} must be HTTP(S), without credentials or fragment")
-    return value, parsed.hostname.lower()
+        raise SourceLinkAuditError(f"{context} must be HTTP(S), without embedded credentials")
+    # Fragments are not part of an HTTP request. Drop them for endpoint deduplication.
+    request_url = parsed._replace(fragment="").geturl()
+    return request_url, parsed.hostname.lower()
 
 
 def collect_unique_sources(catalogue: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -95,7 +97,6 @@ def collect_unique_sources(catalogue: Mapping[str, Any]) -> list[dict[str, Any]]
         raise SourceLinkAuditError("catalogue research must be an array")
 
     collected: dict[str, dict[str, int]] = {}
-    citation_count = 0
     for index, study in enumerate(studies):
         if not isinstance(study, Mapping):
             raise SourceLinkAuditError(f"research[{index}] must be an object")
@@ -111,7 +112,6 @@ def collect_unique_sources(catalogue: Mapping[str, Any]) -> list[dict[str, Any]]
             url, _ = _validate_url(source.get("url"), f"{study_id}.sources[{source_index}].url")
             by_study = collected.setdefault(url, {})
             by_study[study_id] = by_study.get(study_id, 0) + 1
-            citation_count += 1
 
     if not collected:
         raise SourceLinkAuditError("catalogue contains no source URLs to audit")
