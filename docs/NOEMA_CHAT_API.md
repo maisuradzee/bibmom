@@ -70,3 +70,10 @@ Status codes: 200 reply; 400 invalid request; 401 missing/invalid NOEMA bearer t
 `store: false` disables Responses API application-state storage for this request. It does not replace review of the organization's OpenAI API data-retention, abuse-monitoring, or contractual data-processing settings.
 
 A successful GitHub Actions run does not deploy the backend host or configure the OpenAI key. The website's static hosting and the persistent Linux API/worker host are separate deployment targets.
+
+
+## Netlify static deployment
+
+The CI build emits a clean static-site directory with `index.html`, `assets/`, `data/`, generated `research/articles/`, `.nojekyll` and a Netlify `_headers` file. Download the `noema-netlify-site` artifact from the latest successful **NOEMA quality checks** workflow run and upload the ZIP (or extracted folder) to Netlify Drop. The security headers add MIME sniffing protection, strict referrer handling, clickjacking protection and disable camera/microphone/geolocation permissions. The static site does not contain the server OpenAI key or the owner bearer token.
+
+The Netlify site is only the frontend. The authenticated API and worker still need a separately deployed persistent Linux host, HTTPS reverse proxy, configured `NOEMA_UPLOAD_TOKEN`, exact website origin in `NOEMA_CORS_ORIGINS`, and server-side `OPENAI_API_KEY`. Do not put the provider key in Netlify client-visible variables. The owner bearer token is currently single-owner and must not be provided to public visitors.
