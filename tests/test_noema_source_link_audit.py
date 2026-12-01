@@ -189,6 +189,28 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
         self.assertEqual(report["status_counts"], {"access_limited": 1})
         self.assertEqual(report["results"][0]["http_status"], 403)
 
+    def test_non_public_source_destination_is_recorded_without_request(self) -> None:
+        from unittest.mock import patch
+
+        url = "https://private.example/report"
+        fake_opener = FakeOpener({url: FakeResponse(200, url)})
+        catalogue = {
+            "project": "NOEMA",
+            "research": [{"id": "NOEMA-2026-012", "sources": [{"url": url}]}],
+        }
+        with (
+            patch("noema_core.source_link_audit._assert_public_destination",
+                  side_effect=UnsafeDestinationError("private network blocked")),
+            patch("noema_core.source_link_audit.build_opener", return_value=fake_opener),
+        ):
+            report = audit_catalogue_bytes(
+                json.dumps(catalogue).encode("utf-8"),
+                per_host_delay_seconds=0,
+            )
+        self.assertEqual(report["status_counts"], {"unsafe_destination": 1})
+        self.assertEqual(fake_opener.requests, [])
+        self.assertEqual(report["results"][0]["error_class"], "UnsafeDestinationError")
+
     def test_timeout_is_a_review_signal_not_a_false_404(self) -> None:
         url = "https://slow.example/report"
         opener = FakeOpener({url: URLError(socket.timeout("timed out"))})
