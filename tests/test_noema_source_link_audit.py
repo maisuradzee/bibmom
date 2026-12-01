@@ -8,6 +8,8 @@ import unittest
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 from noema_core.source_link_audit import (
     SourceLinkAuditError,
     UnsafeDestinationError,
@@ -297,6 +299,39 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
         )
         self.assertIsNotNone(redirected)
         self.assertEqual(redirected.full_url, "https://cdn.example/final")
+
+    def test_report_matches_the_published_closed_json_schema(self) -> None:
+        from pathlib import Path
+
+        schema_path = Path(__file__).resolve().parents[1] / "data" / "noema-source-link-audit.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        opener = FakeOpener({
+            "https://other.example/b": FakeResponse(200, "https://other.example/b"),
+            "https://source.example/a": FakeResponse(204, "https://source.example/a"),
+        })
+        report = audit_catalogue_bytes(
+            json.dumps(_catalogue()).encode("utf-8"),
+            per_host_delay_seconds=0,
+            generated_at="2026-12-01T00:00:00Z",
+            opener=opener,
+        )
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(report))
+        self.assertEqual(errors, [])
+
+    def test_scheduled_workflow_is_read_only_and_keeps_report_as_artifact(self) -> None:
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github" / "workflows" / "noema-source-link-audit.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "17 6 * * 1"', workflow)
+        self.assertIn("workflow_dispatch", workflow)
+        self.assertIn("permissions:", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("retention-days: 90", workflow)
+        self.assertIn("--per-host-delay 0.5", workflow)
+        self.assertNotIn("contents: write", workflow)
+        self.assertNotIn("GITHUB_TOKEN", workflow)
 
     def test_summary_explains_what_a_link_audit_does_not_prove(self) -> None:
         summary = render_github_summary({
