@@ -1,0 +1,38 @@
+name: NOEMA cited-source link monitor
+
+on:
+  # Scheduled monitoring begins after this workflow is merged to the default branch.
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noema-source-link-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Audit cited source endpoints (HEAD only)
+        run: |
+          python -m noema_core.source_link_audit \
+            --catalogue data/research.json \
+            --output artifacts/noema-source-link-audit.json \
+            --summary "$GITHUB_STEP_SUMMARY" \
+            --timeout 8 \
+            --workers 4 \
+            --per-host-delay 0.5
+      - name: Upload monitoring report
+        uses: actions/upload-artifact@v5
+        with:
+          name: noema-source-link-audit
+          path: artifacts/noema-source-link-audit.json
+          if-no-files-found: error
+          retention-days: 90
