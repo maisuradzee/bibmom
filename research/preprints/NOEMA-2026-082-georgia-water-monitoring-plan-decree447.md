@@ -58,3 +58,42 @@ The fail-closed access snapshot is `data/aquasignal/decree447-annex-access-2026-
 - The Annex DOCX is listed on the official page but was not retrieved; its 46,049-byte displayed size is not a payload checksum or evidence of its contents.
 - The plan's monitoring coverage cannot be assumed to equal operating coverage.
 - No private or restricted source data are stored.
+
+
+## Evidence addendum — 2026-12-02: submission-deadline read-back
+
+### FACT — deadline has elapsed; milestone remains unverified
+
+Government Decree №447, Article 3(2)(a), requires the National Environmental Agency to prepare the annual State Water Monitoring Plan and submit it to the Minister of Environmental Protection and Agriculture for approval no later than 1 December of each year. The 2027 plan's submission deadline was therefore **1 December 2026**.
+
+This snapshot is dated **2 December 2026**, one day after that deadline. The deadline state is now recorded as `elapsed_not_verified`. The following remain separate and unverified:
+
+- submission to the Minister;
+- ministerial approval;
+- public release;
+- implementation of the plan.
+
+The official NEA homepage/news listing was reviewed on 2 December 2026. Its visible news list included the 26 November 2026 hydrogeological report/methodology announcement, but no 2027 State Water Monitoring Plan submission or approval notice was located in the reviewed listing. No submission receipt, approved plan, published plan or implementation record was obtained. This bounded public-site search is **not** evidence that the Agency did not submit the plan, and no legal-breach conclusion is made.
+
+### Legal milestone separation
+
+The consolidated Water Resources Management Law, Article 32(4), separately states that the annual state water monitoring plan is prepared by NEA and approved by the Minister. Decree №447 specifies the annual submission date. The date for submission must not be conflated with the date of ministerial approval or public publication.
+
+The same Law's Article 37(2)(b) contains separate ministerial tasks with a **1 September 2027** deadline, including approval of relevant water-resource management methodologies and identification of nitrate-polluted / nitrate-risk areas in surface and groundwater, including groundwater nitrate-vulnerable zones. These are not substitutes for the 2027 annual monitoring-plan submission milestone and are not claimed complete here.
+
+### Structured record update
+
+- New snapshot: `data/aquasignal/monitoring-plan-2027-decree447-2026-12-02.json`.
+- Closed schema: `data/aquasignal/monitoring-plan-2027-decree447-2026-12-02.schema.json`.
+- Regression tests: `tests/test_aquasignal_plan_deadline_2026_12_02.py`.
+- Deadline status is `elapsed_not_verified`; submission, approval, publication and implementation each remain `not_verified`.
+- Historical 2026-11-30 snapshot remains unchanged for time-series provenance.
+
+### Evidence boundaries
+
+The Decree establishes plan requirements and an annual submission obligation; it does not prove current station operation, the existence or completeness of all monitoring datasets, current water quality, nitrate prevalence, or warning effectiveness. The 2021–2025 NEA groundwater report announcement is a separate source and does not prove the 2027 annual plan was submitted or approved.
+
+Primary legal sources:
+1. [Government Decree №447/2026, Article 3(2)(a), 4–7](https://matsne.gov.ge/ka/document/view/7000572).
+2. [Water Resources Management Law, consolidated version, Articles 32 and 37](https://www.matsne.gov.ge/ka/document/view/5846594).
+3. [NEA official homepage/news listing](https://nea.gov.ge/), reviewed 2026-12-02.
