@@ -8,6 +8,7 @@
   "required": [
     "schema_version",
     "generated_at_utc",
+    "citation_review_age_buckets",
     "audit_scope",
     "catalogue_sha256",
     "catalogue_study_count",
@@ -208,6 +209,44 @@
               }
             ]
           }
+        }
+      }
+    },
+    "citation_review_age_buckets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "0_30_days",
+        "31_90_days",
+        "91_180_days",
+        "over_180_days",
+        "missing",
+        "future"
+      ],
+      "properties": {
+        "0_30_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "31_90_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "91_180_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "over_180_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "future": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }
