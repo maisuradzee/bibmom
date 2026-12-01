@@ -16,7 +16,7 @@ Add the following to /etc/noema/noema-upload.env on the backend host:
 
 The existing noema-upload-api.service already loads this EnvironmentFile. Keep the file readable only by the service manager/administrator (for example, owner root:root, mode 0600). Never add the key to the website, a Git commit, Netlify variables exposed to browser code, or a user-facing field.
 
-gpt-6.2-sol is the default for everyday assistant work. OPENAI_MODEL can be changed to another model available to the configured OpenAI project. The request uses the Responses API and sets store to false.
+gpt-6.2-sol is the default for everyday assistant work. OPENAI_MODEL can be changed to another model available to the configured OpenAI project. The request uses the Responses API and sets `store` to `false`. The stable NOEMA prompt is the first `developer` item in `input`, followed by user/assistant history and the current message; the request uses medium reasoning effort. This follows the GPT-6.2 prompt-prefix guidance.
 
 ## HTTP contract
 
@@ -61,10 +61,12 @@ Status codes: 200 reply; 400 invalid request; 401 missing/invalid NOEMA bearer t
 
 ## Deploy and verify
 
-1. Deploy the updated noema/file-evidence-intake-v1 branch to the backend host using the normal reviewed deployment procedure.
+1. After PR #597 is reviewed and merged, deploy the reviewed mainline revision to the backend host using the normal deployment procedure.
 2. Add the OpenAI key to /etc/noema/noema-upload.env on that host only and protect the file permissions.
 3. Restart noema-upload-api.service and check the service journal for startup errors. No secret value should be written to logs.
 4. Configure the website with the HTTPS API base URL and the NOEMA owner bearer token. The token remains in page memory and is not written to local storage.
 5. Send a short Georgian test prompt. Confirm the browser receives reply and inspect server logs only for status/error class, not request bodies or credentials.
+
+`store: false` disables Responses API application-state storage for this request. It does not replace review of the organization's OpenAI API data-retention, abuse-monitoring, or contractual data-processing settings.
 
 A successful GitHub Actions run does not deploy the backend host or configure the OpenAI key. The website's static hosting and the persistent Linux API/worker host are separate deployment targets.
