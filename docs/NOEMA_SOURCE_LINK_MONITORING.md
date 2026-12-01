@@ -20,6 +20,7 @@ The GitHub Actions workflow `.github/workflows/noema-source-link-audit.yml` is c
 - No cookies, credentials, API keys, query-based crawling, GET requests or response-body downloads.
 - URLs containing credential-like query parameters (for example `token`, `api_key`, `signature` or `password`) and non-standard ports are rejected before network access.
 - The JSON report is uploaded as a workflow artifact for 90 days and summarized in the workflow run.
+- Report contract: `data/noema-source-link-audit.schema.json`; CI validates the report shape with the pinned JSON Schema 2020-12 validator.
 
 The schedule only becomes active after this workflow is merged into the repository's default branch. A successful pull-request test does not enable the schedule.
 
