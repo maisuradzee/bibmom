@@ -109,6 +109,21 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
                 with self.assertRaises(SourceLinkAuditError):
                     collect_unique_sources(catalogue)
 
+    def test_credential_query_parameters_and_nonstandard_ports_are_rejected(self) -> None:
+        for url in (
+            "https://source.example/report?token=secret",
+            "https://source.example/report?api_key=secret",
+            "https://source.example/report?signature=secret",
+            "https://source.example:8443/report",
+        ):
+            with self.subTest(url=url):
+                catalogue = {
+                    "project": "NOEMA",
+                    "research": [{"id": "NOEMA-2026-013", "sources": [{"url": url}]}],
+                }
+                with self.assertRaises(SourceLinkAuditError):
+                    collect_unique_sources(catalogue)
+
     def test_url_fragments_are_removed_only_for_endpoint_checks(self) -> None:
         catalogue = {
             "project": "NOEMA",
