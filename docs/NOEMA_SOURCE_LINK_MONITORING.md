@@ -25,6 +25,18 @@ The GitHub Actions workflow `.github/workflows/noema-source-link-audit.yml` is c
 
 The schedule only becomes active after this workflow is merged into the repository's default branch. A successful pull-request test does not enable the schedule.
 
+The `accessed_at` buckets are operational reminders, not publication gates:
+
+| Bucket | Meaning |
+|---|---|
+| 0–30 days | NOEMA recorded a recent source access |
+| 31–90 days | Recheck may be appropriate during the next relevant research update |
+| 91–180 days | Review is due before treating the citation as recently rechecked |
+| Over 180 days | Recheck the source before relying on it for a current claim |
+| Missing / future | Correct the catalogue's access-date metadata |
+
+At the 2026-12-01 catalogue snapshot, all 376 source citations had an `accessed_at` date within the prior 30 days; none was missing or future-dated. This says only when NOEMA recorded its last access, not when the publisher last changed the content.
+
 ## Result interpretation
 
 | Result | Meaning | Required treatment |
