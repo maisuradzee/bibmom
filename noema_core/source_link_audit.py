@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.message import Message
 import hashlib
 import ipaddress
@@ -182,6 +182,48 @@ def collect_unique_sources(catalogue: Mapping[str, Any]) -> list[dict[str, Any]]
     ]
 
 
+def citation_review_age_buckets(
+    catalogue: Mapping[str, Any],
+    *,
+    as_of: date,
+) -> dict[str, int]:
+    """Count citation review dates; this is not publisher-content freshness."""
+    buckets = {
+        "0_30_days": 0,
+        "31_90_days": 0,
+        "91_180_days": 0,
+        "over_180_days": 0,
+        "missing": 0,
+        "future": 0,
+    }
+    for study in catalogue["research"]:
+        for source in study.get("sources", []):
+            accessed_at = source.get("accessed_at")
+            if accessed_at is None:
+                buckets["missing"] += 1
+                continue
+            if not isinstance(accessed_at, str):
+                raise SourceLinkAuditError("source.accessed_at must be an ISO date when present")
+            try:
+                reviewed_on = date.fromisoformat(accessed_at)
+            except ValueError as exc:
+                raise SourceLinkAuditError("source.accessed_at must be an ISO date when present") from exc
+            if reviewed_on.isoformat() != accessed_at:
+                raise SourceLinkAuditError("source.accessed_at must use canonical YYYY-MM-DD format")
+            age_days = (as_of - reviewed_on).days
+            if age_days < 0:
+                buckets["future"] += 1
+            elif age_days <= 30:
+                buckets["0_30_days"] += 1
+            elif age_days <= 90:
+                buckets["31_90_days"] += 1
+            elif age_days <= 180:
+                buckets["91_180_days"] += 1
+            else:
+                buckets["over_180_days"] += 1
+    return buckets
+
+
 def classify_http_status(status: int) -> str:
     """Classify endpoint response without equating access denial to source failure."""
     if 200 <= status <= 299:
@@ -332,6 +374,22 @@ def audit_catalogue_bytes(
         raise SourceLinkAuditError("catalogue must be valid UTF-8 JSON") from exc
 
     inventory = collect_unique_sources(catalogue)
+    try:
+        generated_datetime = (
+            datetime.now(timezone.utc)
+            if generated_at is None
+            else datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+        )
+    except (AttributeError, TypeError, ValueError) as exc:
+        raise SourceLinkAuditError("generated_at must be an ISO-8601 timestamp") from exc
+    if generated_datetime.tzinfo is None:
+        raise SourceLinkAuditError("generated_at must include a timezone")
+    generated_datetime = generated_datetime.astimezone(timezone.utc)
+    generated_at_utc = generated_datetime.isoformat().replace("+00:00", "Z")
+    review_age_buckets = citation_review_age_buckets(
+        catalogue,
+        as_of=generated_datetime.date(),
+    )
     enforce_public_hosts = opener is None
     selected_opener = (
         opener
@@ -363,7 +421,8 @@ def audit_catalogue_bytes(
     catalogue_sha256 = hashlib.sha256(catalogue_bytes).hexdigest()
     return {
         "schema_version": 1,
-        "generated_at_utc": generated_at or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "generated_at_utc": generated_at_utc,
+        "citation_review_age_buckets": review_age_buckets,
         "audit_scope": (
             "HEAD-only availability check of URLs already cited in the public catalogue; "
             "no source body downloaded and no claim, licence, or reuse right verified"
