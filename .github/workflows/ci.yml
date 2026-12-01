@@ -60,6 +60,10 @@ jobs:
           test -f tests/test_noema_deployment_assets.py
           test -f tests/test_noema_chat.py
           test -f tests/test_noema_homepage_ui.py
+          test -f noema_core/source_link_audit.py
+          test -f tests/test_noema_source_link_audit.py
+          test -f docs/NOEMA_SOURCE_LINK_MONITORING.md
+          test -f .github/workflows/noema-source-link-audit.yml
           test -f assets/articles.css
           test -f requirements-site.txt
           test -f requirements-test.txt
