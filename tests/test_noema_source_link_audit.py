@@ -5,6 +5,7 @@ import json
 import socket
 import threading
 import unittest
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
@@ -15,6 +16,7 @@ from noema_core.source_link_audit import (
     audit_catalogue_bytes,
     classify_http_status,
     collect_unique_sources,
+    DEFAULT_CATALOGUE,
     render_github_summary,
 )
 
@@ -76,6 +78,14 @@ def _catalogue() -> dict[str, object]:
 
 
 class NoemaSourceLinkAuditTests(unittest.TestCase):
+    def test_current_public_catalogue_has_a_valid_monitoring_inventory(self) -> None:
+        catalogue = json.loads(DEFAULT_CATALOGUE.read_text(encoding="utf-8"))
+        inventory = collect_unique_sources(catalogue)
+        expected_citations = sum(len(study.get("sources", [])) for study in catalogue["research"])
+        self.assertEqual(sum(item["citation_count"] for item in inventory), expected_citations)
+        self.assertEqual(len({item["url"] for item in inventory}), len(inventory))
+        self.assertTrue(all(item["study_ids"] for item in inventory))
+
     def test_inventory_deduplicates_urls_but_preserves_all_citations(self) -> None:
         inventory = collect_unique_sources(_catalogue())
         self.assertEqual(len(inventory), 2)
