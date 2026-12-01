@@ -1,0 +1,15 @@
+# Render terminates public TLS. Caddy listens on Render's private service port
+# and forwards only API routes to the loopback-only NOEMA API.
+:{$PORT:10000} {
+    @platform_health path /healthz
+    respond @platform_health "ok" 200
+
+    @api path /api/*
+    handle @api {
+        reverse_proxy 127.0.0.1:8766
+    }
+
+    handle {
+        respond "not found" 404
+    }
+}
