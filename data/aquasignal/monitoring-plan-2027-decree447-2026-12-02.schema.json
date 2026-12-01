@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AquaSignal Georgia 2027 state water monitoring plan Decree 447 evidence snapshot — deadline elapsed status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "study_id",
+    "snapshot_date",
+    "legal_instrument",
+    "annual_plan",
+    "requirements",
+    "monitoring_programmes",
+    "interpretation",
+    "innovation",
+    "sources",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "study_id": {
+      "const": "NOEMA-2026-082"
+    },
+    "snapshot_date": {
+      "const": "2026-12-02"
+    },
+    "legal_instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "decree_number",
+        "adoption_date",
+        "effective_date",
+        "official_gazette_url",
+        "article_3_2_a",
+        "article_3_2_c"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "decree_number": {
+          "const": 447
+        },
+        "adoption_date": {
+          "const": "2026-09-15"
+        },
+        "effective_date": {
+          "const": "2026-09-01"
+        },
+        "official_gazette_url": {
+          "const": "https://matsne.gov.ge/ka/document/view/7000572"
+        },
+        "article_3_2_a": {
+          "type": "string"
+        },
+        "article_3_2_c": {
+          "type": "string"
+        }
+      }
+    },
+    "annual_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_year",
+        "submission_deadline",
+        "deadline_state",
+        "submission_status",
+        "ministerial_approval_status",
+        "publication_status",
+        "implementation_status",
+        "important_distinction"
+      ],
+      "properties": {
+        "plan_year": {
+          "const": 2027
+        },
+        "submission_deadline": {
+          "const": "2026-12-01"
+        },
+        "deadline_state": {
+          "const": "elapsed_not_verified"
+        },
+        "submission_status": {
+          "const": "not_verified"
+        },
+        "ministerial_approval_status": {
+          "const": "not_verified"
+        },
+        "publication_status": {
+          "const": "not_verified"
+        },
+        "implementation_status": {
+          "const": "not_verified"
+        },
+        "important_distinction": {
+          "type": "string",
+          "minLength": 100
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "article",
+          "requirement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R0[1-6]$"
+          },
+          "article": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string",
+            "minLength": 30
+          }
+        }
+      }
+    },
+    "monitoring_programmes": {
+      "const": [
+        "hydrological",
+        "hydrochemical",
+        "hydrobiological",
+        "hydromorphological",
+        "hydrogeological"
+      ]
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_status",
+        "human_benefit",
+        "inference",
+        "hypothesis",
+        "claim_of_submission_or_approval_permitted"
+      ],
+      "properties": {
+        "evidence_status": {
+          "const": "FACT"
+        },
+        "human_benefit": {
+          "type": "string"
+        },
+        "inference": {
+          "type": "string"
+        },
+        "hypothesis": {
+          "type": "string"
+        },
+        "claim_of_submission_or_approval_permitted": {
+          "const": false
+        }
+      }
+    },
+    "innovation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "purpose",
+        "inputs_required",
+        "outputs",
+        "safety_boundary"
+      ],
+      "properties": {
+        "component": {
+          "const": "AquaSignal Plan Readiness Validator v0.1"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "inputs_required": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "safety_boundary": {
+          "type": "string",
+          "minLength": 60
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "publisher",
+          "adoption_date",
+          "effective_date",
+          "url",
+          "article_references",
+          "accessed_at",
+          "type"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "adoption_date": {
+            "const": "2026-09-15"
+          },
+          "effective_date": {
+            "const": "2026-09-01"
+          },
+          "url": {
+            "const": "https://matsne.gov.ge/ka/document/view/7000572"
+          },
+          "article_references": {
+            "type": "array",
+            "minItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
+          "accessed_at": {
+            "const": "2026-12-02"
+          },
+          "type": {
+            "const": "official_primary_legal_source"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 30
+      }
+    }
+  }
+}
