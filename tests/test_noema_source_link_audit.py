@@ -287,7 +287,8 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
             )
 
     def test_https_redirect_to_https_is_allowed(self) -> None:
-        handler = _SafeRedirectHandler()
+        # DNS enforcement is covered separately; this unit test isolates redirect semantics.
+        handler = _SafeRedirectHandler(enforce_public_hosts=False)
         request = Request("https://source.example/start")
         redirected = handler.redirect_request(
             request,
@@ -332,6 +333,25 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
         self.assertIn("--per-host-delay 0.5", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertNotIn("GITHUB_TOKEN", workflow)
+
+    def test_https_redirect_private_destination_is_blocked(self) -> None:
+        from unittest.mock import patch
+
+        handler = _SafeRedirectHandler()
+        request = Request("https://source.example/start")
+        with patch(
+            "noema_core.source_link_audit._assert_public_destination",
+            side_effect=UnsafeDestinationError("private redirect blocked"),
+        ):
+            with self.assertRaises(UnsafeDestinationError):
+                handler.redirect_request(
+                    request,
+                    None,
+                    302,
+                    "Found",
+                    Message(),
+                    "https://private.example/final",
+                )
 
     def test_summary_explains_what_a_link_audit_does_not_prove(self) -> None:
         summary = render_github_summary({
