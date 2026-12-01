@@ -97,6 +97,9 @@ class NoemaDeploymentAssetsTests(unittest.TestCase):
             "OPENAI_API_KEY",
             "owner-only",
             "auto deploy",
+            "ჩატის გააქტიურება განზრახ გადადებულია",
+            "OPENAI_API_KEY ჯერ არ შეავსოთ",
+            "არ ჩაატაროთ live AI chat smoke test",
         ):
             self.assertIn(required, content)
 
