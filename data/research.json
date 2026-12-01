@@ -1,7 +1,7 @@
 {
   "project": "NOEMA",
   "schema_version": 2,
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-02",
   "research": [
     {
       "id": "NOEMA-2026-005",
@@ -6630,12 +6630,12 @@
     {
       "id": "NOEMA-2026-082",
       "title": "საქართველოს 2027 წლის სახელმწიფო წყლის მონიტორინგის გეგმა — მთავრობის №447 დადგენილების readiness baseline",
-      "date": "2026-11-30",
+      "date": "2026-12-02",
       "category": "aquasignal_state_water_monitoring_plan",
-      "summary": "მთავრობის №447 დადგენილების 3(2)(ა) მუხლით NEA-მ სახელმწიფო წყლის მონიტორინგის გეგმა ყოველწლიურად მინისტრს დასამტკიცებლად უნდა წარუდგინოს არაუგვიანეს 1 დეკემბრისა. 2026-11-30 snapshot-ზე 2027 გეგმის ვადა ჯერ არ გასულა. ცალკე და დაუდასტურებელია წარდგენა, მინისტრის დამტკიცება, გამოქვეყნება და განხორციელება. დაფიქსირებულია რისკზე დაფუძნებული, წარმომადგენლობითი, სტანდარტიზებული მონიტორინგის მოთხოვნები და ხუთი პროგრამის ტიპი. ოფიციალური Matsne გვერდი ჩამოთვლის კორექტირებულ 46,049-ბაიტიან DOCX დანართს, თუმცა პირდაპირი ჩამოტვირთვა application/msword ტიპზე reader-ის უარყოფით და downloader-ის შეცდომით ვერ შესრულდა; payload, SHA-256 და დანართის შინაარსი დაუდასტურებელია, ამიტომ Annex-ის სიხშირეები ოპერაციულად არ გამოიყენება.",
+      "summary": "Government Decree №447 Article 3(2)(a) requires NEA to submit the 2027 State Water Monitoring Plan to the Minister for approval by 2026-12-01. The 2026-12-02 snapshot records the deadline as elapsed, but submission, ministerial approval, publication and implementation each remain not verified. The NEA public homepage/news listing was reviewed; no plan announcement was located in the visible listing, which is not proof of non-submission. The plan's risk-based and representative monitoring requirements and five monitoring programme types remain the readiness baseline. The separate Water Resources Management Law Article 37 ministerial groundwater/surface-water nitrate-zone and methodology duties have a 2027-09-01 deadline; they are not conflated with annual plan submission. Historical 2026-11-30 snapshot remains preserved.",
       "file": "research/preprints/NOEMA-2026-082-georgia-water-monitoring-plan-decree447.md",
       "status": "preliminary",
-      "version": "1.1",
+      "version": "1.2",
       "sources": [
         {
           "title": "საქართველოს მთავრობის დადგენილება №447 — წყლის რესურსების მონიტორინგის დაგეგმვისა და განხორციელების წესი",
@@ -6646,14 +6646,36 @@
           "url": "https://matsne.gov.ge/ka/document/view/7000572",
           "type": "official_primary_legal_source",
           "publication_date": "2026-09-15",
-          "accessed_at": "2026-11-30"
+          "accessed_at": "2026-12-02"
+        },
+        {
+          "title": "Water Resources Management Law — consolidated text",
+          "authors": [
+            "Government of Georgia"
+          ],
+          "citation": "საქართველოს კანონი „წყლის რესურსების მართვის შესახებ“, consolidated version, Articles 32(4) and 37(2)(b); 2026 amendments include Law No.1766 (24 June 2026) and Law No.1862/2 (16 September 2026).",
+          "url": "https://www.matsne.gov.ge/ka/document/view/5846594",
+          "type": "primary_consolidated_legal_source",
+          "publication_date": "2026-09-16",
+          "accessed_at": "2026-12-02"
+        },
+        {
+          "title": "National Environmental Agency official homepage and public news listing",
+          "authors": [
+            "National Environmental Agency of Georgia"
+          ],
+          "citation": "NEA official homepage/news listing, reviewed 2026-12-02. No 2027 State Water Monitoring Plan notice was located in the visible listing; this does not establish non-submission.",
+          "url": "https://nea.gov.ge/",
+          "type": "official_public_site_discovery",
+          "publication_date": "undated",
+          "accessed_at": "2026-12-02"
         }
       ],
       "methodology": {
-        "snapshot": "data/aquasignal/monitoring-plan-2027-decree447-2026-11-30.json",
+        "snapshot": "data/aquasignal/monitoring-plan-2027-decree447-2026-12-02.json",
         "schema": "data/aquasignal/monitoring-plan-2027-decree447-2026-11-30.schema.json",
         "reproduction": "python scripts/reproduce_aquasignal_plan_deadline.py",
-        "validation": "Closed JSON Schema; deterministic deadline-state reproduction; six legal requirement checks; separate submission/approval/publication/implementation states.",
+        "validation": "Closed JSON Schema; deterministic deadline-state reproduction; six legal requirement checks; deadline-elapsed/not-verified state; separate submission, approval, publication and implementation milestones; regression tests prevent absence-of-public-announcement from being recoded as non-submission.",
         "annex_access_snapshot": "data/aquasignal/decree447-annex-access-2026-11-30.json",
         "annex_access_validation": "Closed JSON Schema and frozen access-state reproduction; rejects any payload hash, extracted-text or annex-frequency claim while bytes remain unavailable."
       },
@@ -6661,7 +6683,9 @@
         "The 2027 plan submission receipt, ministerial approval, publication and implementation were not verified in this run.",
         "The 1 December date is a submission deadline to the Minister, not an approval or publication deadline.",
         "The legal text does not establish actual station operation, water quality or warning effectiveness.",
-        "No private well-owner, household, personal or restricted laboratory data are included."
+        "No private well-owner, household, personal or restricted laboratory data are included.",
+        "Submission, ministerial approval, public release and implementation remain separate, unverified milestones after the 2026-12-01 submission deadline.",
+        "The reviewed NEA homepage/news listing did not show a 2027 plan announcement; this bounded search does not prove non-submission."
       ]
     },
     {
