@@ -397,9 +397,19 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
             "unique_url_count": 255,
             "unique_host_count": 68,
             "status_counts": {"reachable": 250, "access_limited": 5},
+            "citation_review_age_buckets": {
+                "0_30_days": 300,
+                "31_90_days": 50,
+                "91_180_days": 20,
+                "over_180_days": 4,
+                "missing": 1,
+                "future": 1,
+            },
         })
         self.assertIn("HEAD only", summary)
         self.assertIn("does not verify factual correctness", summary)
+        self.assertIn("Citation review age", summary)
+        self.assertIn("20", summary)
         self.assertIn("250", summary)
 
     def test_audit_rejects_invalid_worker_and_timeout_limits(self) -> None:
