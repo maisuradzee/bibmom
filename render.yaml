@@ -21,12 +21,7 @@ services:
         sync: false
       - key: NOEMA_CORS_ORIGINS
         sync: false
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: OPENAI_MODEL
-        value: gpt-6.2-sol
-      - key: OPENAI_TIMEOUT_SECONDS
-        value: "45"
+      # Chat activation is deferred; do not configure an OpenAI key in this Blueprint.
       - key: NOEMA_MAX_UPLOAD_BYTES
         value: "52428800"
       - key: NOEMA_JOBS_DB
