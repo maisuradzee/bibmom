@@ -16,6 +16,7 @@ from noema_core.source_link_audit import (
     UnsafeRedirectError,
     _SafeRedirectHandler,
     _assert_public_destination,
+    citation_review_age_buckets,
     audit_catalogue_bytes,
     classify_http_status,
     collect_unique_sources,
@@ -65,15 +66,15 @@ def _catalogue() -> dict[str, object]:
             {
                 "id": "NOEMA-2026-001",
                 "sources": [
-                    {"title": "Source A", "url": "https://source.example/a"},
-                    {"title": "Source A repeated", "url": "https://source.example/a"},
+                    {"title": "Source A", "url": "https://source.example/a", "accessed_at": "2026-12-01"},
+                    {"title": "Source A repeated", "url": "https://source.example/a", "accessed_at": "2026-11-01"},
                 ],
             },
             {
                 "id": "NOEMA-2026-002",
                 "sources": [
-                    {"title": "Source A", "url": "https://source.example/a"},
-                    {"title": "Source B", "url": "https://other.example/b"},
+                    {"title": "Source A", "url": "https://source.example/a", "accessed_at": "2026-10-01"},
+                    {"title": "Source B", "url": "https://other.example/b", "accessed_at": "2026-05-31"},
                 ],
             },
         ],
@@ -145,6 +146,33 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
         self.assertEqual(inventory[0]["url"], "https://docs.example/guide")
         self.assertEqual(inventory[0]["citation_count"], 3)
 
+    def test_citation_review_age_reports_missing_future_and_invalid_dates(self) -> None:
+        from datetime import date
+
+        catalogue = {
+            "project": "NOEMA",
+            "research": [{
+                "id": "NOEMA-2026-014",
+                "sources": [
+                    {"url": "https://a.example", "accessed_at": "2026-11-30"},
+                    {"url": "https://b.example", "accessed_at": "2027-01-01"},
+                    {"url": "https://c.example"},
+                ],
+            }],
+        }
+        buckets = citation_review_age_buckets(catalogue, as_of=date(2026, 12, 1))
+        self.assertEqual(buckets, {
+            "0_30_days": 1,
+            "31_90_days": 0,
+            "91_180_days": 0,
+            "over_180_days": 0,
+            "missing": 1,
+            "future": 1,
+        })
+        catalogue["research"][0]["sources"][0]["accessed_at"] = "01-12-2026"
+        with self.assertRaises(SourceLinkAuditError):
+            citation_review_age_buckets(catalogue, as_of=date(2026, 12, 1))
+
     def test_http_status_classification_does_not_call_restricted_sources_missing(self) -> None:
         expectations = {
             200: "reachable",
@@ -184,6 +212,14 @@ class NoemaSourceLinkAuditTests(unittest.TestCase):
         self.assertEqual(report["generated_at_utc"], "2026-12-01T00:00:00Z")
         self.assertEqual(report["catalogue_study_count"], 2)
         self.assertEqual(report["source_citation_count"], 4)
+        self.assertEqual(report["citation_review_age_buckets"], {
+            "0_30_days": 2,
+            "31_90_days": 1,
+            "91_180_days": 0,
+            "over_180_days": 1,
+            "missing": 0,
+            "future": 0,
+        })
         self.assertEqual(report["unique_url_count"], 2)
         self.assertEqual(report["status_counts"], {"not_found": 1, "reachable": 1})
         self.assertEqual({method for _, method, _ in opener.requests}, {"HEAD"})
