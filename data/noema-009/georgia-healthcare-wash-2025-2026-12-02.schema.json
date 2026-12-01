@@ -5,6 +5,7 @@
   "additionalProperties": false,
   "required": [
     "schema_version",
+    "record_id",
     "study_id",
     "snapshot_date",
     "country",
@@ -463,6 +464,9 @@
           "$ref": "#/$defs/page_map"
         }
       }
+    },
+    "record_id": {
+      "const": "NOEMA-2026-079-JMP-HCF-DISTRIBUTION-2026-12-02"
     }
   },
   "$defs": {
