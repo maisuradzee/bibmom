@@ -1007,6 +1007,14 @@ jobs:
           test -f "$RUNNER_TEMP/noema-site/data/research.json"
           test ! -d "$RUNNER_TEMP/noema-site/research/drafts"
           test ! -d "$RUNNER_TEMP/noema-site/research/published"
+      - name: Package public NOEMA website for Netlify
+        uses: actions/upload-artifact@v4
+        with:
+          name: noema-netlify-site
+          path: ${{ runner.temp }}/noema-site
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 14
       - name: Verify pinned SignBase 2.0 audit snapshot
         run: |
           BASE="https://raw.githubusercontent.com/christianbentz/PaleoSigns/b376bd87d9676fbf63f8555d03e06b4c28113740/data/signBase"
