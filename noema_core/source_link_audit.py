@@ -94,7 +94,7 @@ def collect_unique_sources(catalogue: Mapping[str, Any]) -> list[dict[str, Any]]
     if not isinstance(studies, list):
         raise SourceLinkAuditError("catalogue research must be an array")
 
-    collected: dict[str, set[str]] = {}
+    collected: dict[str, dict[str, int]] = {}
     citation_count = 0
     for index, study in enumerate(studies):
         if not isinstance(study, Mapping):
@@ -109,7 +109,8 @@ def collect_unique_sources(catalogue: Mapping[str, Any]) -> list[dict[str, Any]]
             if not isinstance(source, Mapping):
                 raise SourceLinkAuditError(f"{study_id}.sources[{source_index}] must be an object")
             url, _ = _validate_url(source.get("url"), f"{study_id}.sources[{source_index}].url")
-            collected.setdefault(url, set()).add(study_id)
+            by_study = collected.setdefault(url, {})
+            by_study[study_id] = by_study.get(study_id, 0) + 1
             citation_count += 1
 
     if not collected:
@@ -120,10 +121,10 @@ def collect_unique_sources(catalogue: Mapping[str, Any]) -> list[dict[str, Any]]
     return [
         {
             "url": url,
-            "study_ids": sorted(study_ids),
-            "citation_count": len(study_ids),
+            "study_ids": sorted(study_citations),
+            "citation_count": sum(study_citations.values()),
         }
-        for url, study_ids in sorted(collected.items())
+        for url, study_citations in sorted(collected.items())
     ]
 
 
