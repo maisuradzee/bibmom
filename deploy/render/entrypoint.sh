@@ -17,7 +17,7 @@ if [[ -z "${NOEMA_CORS_ORIGINS:-}" ]]; then
 fi
 
 mkdir -p "$(dirname "$NOEMA_JOBS_DB")" "$NOEMA_INTAKE_DIR" /var/lib/noema/caddy
-chown -R noema:noema /var/lib/noema
+chown noema:noema /var/lib/noema "$NOEMA_INTAKE_DIR" /var/lib/noema/caddy
 
 gosu noema python -m noema_core.service \
   --db "$NOEMA_JOBS_DB" --intake-dir "$NOEMA_INTAKE_DIR" &
