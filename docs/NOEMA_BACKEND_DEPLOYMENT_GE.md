@@ -6,6 +6,8 @@
 
 ეს ინსტრუქცია არ ნიშნავს, რომ სერვერი უკვე განთავსებულია. საჭიროა Linux ჰოსტი, DNS/API დომენი, HTTPS reverse proxy და სერვერზე კონფიგურირებული საიდუმლო გასაღებები.
 
+**ჩატის live გააქტიურება გადადებულია.** მიმდინარე backend-ის მიზანია დაცული file intake, მონაცემთა სტრუქტურული აუდიტი და worker-ის მონიტორინგი. `OPENAI_API_KEY` არ შეავსოთ; ჩატის კოდი ინახება მომავალი ეტაპისთვის, მაგრამ AI პროვაიდერი არ უნდა ჩაირთოს მფლობელის ცალკე მოთხოვნამდე.
+
 ## არქიტექტურა
 
 - NOEMA worker: systemd ერთეული noema.service.
@@ -13,7 +15,7 @@
 - Worker და API იყენებენ ერთ SQLite ბაზას: /var/lib/noema/noema-jobs.sqlite3.
 - პირადი ფაილები და ანგარიშები ინახება: /var/lib/noema/intake.
 - Caddy იღებს HTTPS მოთხოვნებს და მხოლოდ /api/* გზას გადაამისამართებს loopback API-ზე.
-- OpenAI გასაღები ინახება მხოლოდ /etc/noema/noema-upload.env ფაილში.
+- Render/Linux environment ფაილი ინახავს მხოლოდ იმ საიდუმლოებებს, რომლებიც მიმდინარე ფუნქციებს სჭირდება. OpenAI key დაემატება მხოლოდ ჩატის მომავალ გააქტიურებაზე.
 
 ## 1. ჰოსტის მომზადება
 
@@ -34,13 +36,13 @@
     sudo install -o root -g root -m 0600 /opt/noema/deploy/noema-upload.env.example /etc/noema/noema-upload.env
     sudoedit /etc/noema/noema-upload.env
 
-შეცვალეთ ყველა placeholder:
+შეცვალეთ მიმდინარე სერვისისთვის საჭირო placeholder-ები:
 
 - NOEMA_UPLOAD_TOKEN — გენერაცია: openssl rand -hex 32.
 - NOEMA_CORS_ORIGINS — NOEMA frontend-ის ზუსტი HTTPS origin, მაგალითად https://your-site.netlify.app. მიუთითეთ მხოლოდ origin და არა გვერდის გზა.
-- OPENAI_API_KEY — შექმენით OpenAI პროექტის API key და ჩაწერეთ მხოლოდ ამ სერვერის ფაილში.
-- OPENAI_MODEL — ნაგულისხმევად gpt-6.2-sol.
-- OPENAI_TIMEOUT_SECONDS — ნაგულისხმევად 45.
+- NOEMA_MAX_UPLOAD_BYTES — ატვირთვის მაქსიმალური ზომა; ნაგულისხმევად 50 MiB.
+
+**არ დაამატოთ OPENAI_API_KEY, OPENAI_MODEL ან OPENAI_TIMEOUT_SECONDS ამ ეტაპზე.** ჩატის მომავალი გააქტიურებისთვის საჭირო გასაღები უნდა შეიქმნას მფლობელის ცალკე თანხმობის შემდეგ და ჩაიწეროს მხოლოდ backend-ის დაცულ environment ფაილში.
 
 ფაილის უფლებები უნდა დარჩეს root:root და 0600. გასაღებები არ ჩაწეროთ GitHub-ში, HTML-ში, Netlify frontend-ის გარემოს ცვლადებში ან საჯარო ჩატში. NOEMA_UPLOAD_TOKEN ერთმომხმარებლიანი მფლობელის bearer გასაღებია; მისი გადაცემა საიტის სტუმრებისთვის დაუშვებელია.
 
@@ -80,11 +82,12 @@ Caddy-ის მაგალითი მხოლოდ /api/* გზას გ
 
 შემოწმება ადასტურებს, რომ:
 - environment ფაილი არსებობს, root-ს ეკუთვნის და აქვს 0600 ან 0400 უფლება;
-- bearer token, OpenAI API key და ზუსტი HTTPS CORS origin შევსებულია;
+- NOEMA_UPLOAD_TOKEN და ზუსტი HTTPS CORS origin შევსებულია;
+- OpenAI API key არ არის სავალდებულო: მისი არქონა მოსალოდნელია ჩატის გადადებულ ეტაპზე; თუ გასაღები შეცდომით/placeholder-ითაა შეყვანილი, შემოწმება ჩაიჭრება;
 - worker და API systemd სერვისები აქტიურია;
 - loopback API /health აბრუნებს healthy=true-ს.
 
-სკრიპტი არ ბეჭდავს საიდუმლო მნიშვნელობებს. წარმატება არ ადასტურებს OpenAI-ის რეალურ პასუხს; შემდეგი ნაბიჯია საიტიდან ქართული სატესტო შეტყობინება.
+სკრიპტი არ ბეჭდავს საიდუმლო მნიშვნელობებს. წარმატება ადასტურებს backend-ის მზადყოფნას მიმდინარე file-intake/worker ფუნქციებისთვის და არა AI ჩატის მუშაობას.
 
 ## 6. frontend-ის დაკავშირება
 
@@ -93,7 +96,9 @@ Netlify-ში ატვირთული frontend-ის NOEMA server connecti
 - API Base URL: https://რეალური-api-დომენი
 - Owner bearer token: სერვერის NOEMA_UPLOAD_TOKEN-ის მნიშვნელობა.
 
-ეს ველი გამოიყენება მხოლოდ მფლობელის browser session-ში. საჯარო ვიზიტორებს ეს token არ გაუზიაროთ. ამ გამოშვებაში ჩატი owner-only არის; საჯარო მრავალმომხმარებლიანი ჩატი საჭიროებს ცალკე მომხმარებლის ავტორიზაციას, სესიებს, თითო მომხმარებელზე ლიმიტებსა და abuse protection-ს.
+ეს კავშირი გამოიყენება მფლობელის მიერ დაცული ფაილის ატვირთვის, აუდიტისა და წვდომის მოთხოვნების სამართავად. საჯარო ვიზიტორებს bearer token არ გაუზიაროთ. ჩატის ველი საიტზე გამორთულია და ჩატის API არ უნდა გამოიძახოს მანამ, სანამ მფლობელი მის ცალკე გააქტიურებას არ მოითხოვს.
+
+Public multi-user chat-ისთვის მომავალში საჭირო იქნება ცალკე მომხმარებლის ავტორიზაცია, სესიები, თითო მომხმარებელზე ლიმიტები და abuse protection.
 
 ## 7. განახლება და rollback
 
@@ -109,6 +114,7 @@ Rollback-ისას დააბრუნეთ წინა კოდის c
 - TLS/HTTPS არ მუშაობს;
 - CORS origin არ ემთხვევა ზუსტად frontend origin-ს;
 - environment file readable არის სხვა მომხმარებლებისთვის;
-- public UI-ში bearer token ფიქსირებულადაა ჩაწერილი.
+- public UI-ში bearer token ფიქსირებულადაა ჩაწერილი;
+- რესურსების ფასი და შენახვის ხარჯები წინასწარ არ არის გადამოწმებული.
 
 ეს პროცედურა არ ქმნის OpenAI API key-ს, არ აქვეყნებს საიტს Netlify-ზე და არ ცვლის Supabase-ს.
