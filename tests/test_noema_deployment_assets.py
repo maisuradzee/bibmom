@@ -59,5 +59,33 @@ class NoemaDeploymentAssetsTests(unittest.TestCase):
             self.assertIn(required, content)
 
 
+    def test_render_container_keeps_api_loopback_and_shared_persistent_state(self) -> None:
+        dockerfile = (ROOT / "deploy" / "render" / "Dockerfile").read_text(encoding="utf-8")
+        entrypoint = (ROOT / "deploy" / "render" / "entrypoint.sh").read_text(encoding="utf-8")
+        proxy = (ROOT / "deploy" / "render" / "Caddyfile").read_text(encoding="utf-8")
+        blueprint = (ROOT / "render.yaml").read_text(encoding="utf-8")
+        self.assertIn("COPY noema_core/ /app/noema_core/", dockerfile)
+        self.assertIn("127.0.0.1 --port 8766", entrypoint)
+        self.assertIn("NOEMA_JOBS_DB", entrypoint)
+        self.assertIn("NOEMA_INTAKE_DIR", entrypoint)
+        self.assertIn("reverse_proxy 127.0.0.1:8766", proxy)
+        self.assertIn("healthCheckPath: /healthz", blueprint)
+        self.assertIn("mountPath: /var/lib/noema", blueprint)
+        self.assertIn("sizeGB: 10", blueprint)
+        self.assertIn("autoDeploy: false", blueprint)
+        self.assertIn("sync: false", blueprint)
+        self.assertNotIn("0.0.0.0:8766", entrypoint + proxy)
+
+    def test_render_entrypoint_has_valid_bash_syntax(self) -> None:
+        script = ROOT / "deploy" / "render" / "entrypoint.sh"
+        result = subprocess.run(
+            ["bash", "-n", str(script)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
