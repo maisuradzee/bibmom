@@ -18,6 +18,7 @@ The GitHub Actions workflow `.github/workflows/noema-source-link-audit.yml` is c
 - Initial URLs and redirect destinations resolving to loopback, private, link-local, reserved or otherwise non-global IP addresses are blocked before a request is sent.
 - DNS is checked before connecting; because the standard HTTP client resolves the hostname again when opening the connection, this is a conservative preflight rather than a full DNS-pinning guarantee. The workflow has no application credentials and does not contact any source using an authenticated session.
 - No cookies, credentials, API keys, query-based crawling, GET requests or response-body downloads.
+- URLs containing credential-like query parameters (for example `token`, `api_key`, `signature` or `password`) and non-standard ports are rejected before network access.
 - The JSON report is uploaded as a workflow artifact for 90 days and summarized in the workflow run.
 
 The schedule only becomes active after this workflow is merged into the repository's default branch. A successful pull-request test does not enable the schedule.
@@ -34,7 +35,6 @@ The schedule only becomes active after this workflow is merged into the reposito
 | `server_error` | Endpoint returned HTTP 5xx | Likely transient; recheck before any source change |
 | `timeout`, `tls_error`, `dns_error`, `connection_error` | Network or transport check did not complete | Inconclusive; inspect a later run or manual browser access |
 | `unsafe_destination` | Host resolved to a non-public network address | Blocked before the HTTP request; review the source URL |
-| `redirect_blocked` | Redirect attempted to downgrade HTTPS to HTTP or use an unsafe destination | Review the publisher's canonical HTTPS URL |
 | `redirect_blocked` | Redirect attempted to downgrade HTTPS to HTTP or use an unsafe destination | Review the publisher's canonical HTTPS URL |
 
 The workflow succeeds when the audit completes and writes a report, even when individual links need review. It must not silently modify the catalogue or remove sources based on one network observation.
