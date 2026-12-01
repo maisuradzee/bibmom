@@ -57,8 +57,12 @@ class NoemaChatClientTests(unittest.TestCase):
         self.assertEqual(request.get_header("Authorization"), "Bearer sk-test-only-not-a-real-secret-key")
         self.assertEqual(payload["model"], "gpt-6.2-sol")
         self.assertFalse(payload["store"])
-        self.assertEqual(payload["input"][0], history[0])
+        self.assertEqual(payload["input"][0]["role"], "developer")
+        self.assertIn("Respond in Georgian by default", payload["input"][0]["content"])
+        self.assertEqual(payload["input"][1], history[0])
         self.assertEqual(payload["input"][-1], {"role": "user", "content": "გააგრძელე"})
+        self.assertEqual(payload["reasoning"]["effort"], "medium")
+        self.assertNotIn("instructions", payload)
         self.assertEqual(mocked.call_args.kwargs["timeout"], 30.0)
 
     def test_requires_server_side_api_key(self) -> None:
