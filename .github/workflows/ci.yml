@@ -56,6 +56,7 @@ jobs:
           test -f deploy/render/Dockerfile
           test -f deploy/render/Caddyfile
           test -f deploy/render/entrypoint.sh
+          test -f docs/NOEMA_RENDER_DEPLOYMENT_GE.md
           test -f tests/test_noema_deployment_assets.py
           test -f tests/test_noema_chat.py
           test -f tests/test_noema_homepage_ui.py
