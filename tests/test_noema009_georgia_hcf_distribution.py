@@ -33,6 +33,64 @@ class NOEMA009GeorgiaHCFDistributionTests(unittest.TestCase):
                     (service, geography),
                 )
 
+    def test_all_transcribed_values_match_the_frozen_source_table(self):
+        expected_ladders = {
+            "water": {
+                "total": {"basic": 85, "limited": 8, "no_service": 7},
+                "urban": {"basic": 96, "limited": 3, "no_service": "<1"},
+                "rural": {"basic": 59, "limited": 20, "no_service": 20},
+            },
+            "sanitation": {
+                "total": {"basic": 23, "limited": 72, "no_service": 5},
+                "urban": {"basic": 18, "limited": 80, "no_service": 2},
+                "rural": {"basic": 3, "limited": 64, "no_service": 33},
+            },
+            "hygiene": {
+                "total": {"basic": 80, "limited": 12, "no_service": 8},
+                "urban": {"basic": 91, "limited": 7, "no_service": 2},
+                "rural": {"basic": 50, "limited": 25, "no_service": 25},
+            },
+            "environmental_cleaning": {
+                "total": {"basic": 42, "limited": 30, "no_service": 29},
+                "urban": {"basic": 51, "limited": 34, "no_service": 15},
+                "rural": {"basic": 6, "limited": 28, "no_service": 66},
+            },
+            "waste_management": {
+                "total": {"basic": 44, "limited": 53, "no_service": 3},
+                "urban": {"basic": 57, "limited": 40, "no_service": 2},
+                "rural": {"basic": 6, "limited": 88, "no_service": 6},
+            },
+        }
+        expected_components = {
+            "water": {
+                "total": {"improved_water_source": 93, "improved_water_on_premises": 85},
+                "urban": {"improved_water_source": ">99", "improved_water_on_premises": 99},
+                "rural": {"improved_water_source": 80, "improved_water_on_premises": 73},
+            },
+            "sanitation": {
+                "total": {"improved_sanitation": 95, "improved_and_usable": 90},
+                "urban": {"improved_sanitation": 98, "improved_and_usable": 97},
+                "rural": {"improved_sanitation": 67, "improved_and_usable": 59},
+            },
+            "hygiene": {
+                "total": {"hand_hygiene_at_points_of_care": 90, "handwashing_facility_near_toilets": 82},
+                "urban": {"hand_hygiene_at_points_of_care": 97, "handwashing_facility_near_toilets": 92},
+                "rural": {"hand_hygiene_at_points_of_care": 72, "handwashing_facility_near_toilets": 53},
+            },
+            "environmental_cleaning": {
+                "total": {"protocols_for_cleaning": 55, "staff_training_on_cleaning": 42},
+                "urban": {"protocols_for_cleaning": 70, "staff_training_on_cleaning": 54},
+                "rural": {"protocols_for_cleaning": 13, "staff_training_on_cleaning": 8},
+            },
+            "waste_management": {
+                "total": {"waste_segregated": 78, "waste_treated": 84},
+                "urban": {"waste_segregated": 70, "waste_treated": 91},
+                "rural": {"waste_segregated": 19, "waste_treated": 63},
+            },
+        }
+        self.assertEqual(self.record["service_ladder_distribution_pct"], expected_ladders)
+        self.assertEqual(self.record["supporting_indicators_pct"], expected_components)
+
     def test_rural_urban_basic_gaps_reproduce(self):
         for service, ladder in self.record["service_ladder_distribution_pct"].items():
             self.assertEqual(
