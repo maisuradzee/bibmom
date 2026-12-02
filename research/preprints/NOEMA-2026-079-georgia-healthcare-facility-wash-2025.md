@@ -1,7 +1,7 @@
 # NOEMA-2026-079 — Georgia health-care-facility WASH estimates (JMP 2025)
 
 **Status:** Preliminary  
-**Date:** 2026-11-30  
+**Date:** 2026-12-02  
 **Portfolio:** NOEMA-2026-009 (global WASH inequality and monitoring-to-action)  
 **Raw country workbook:** Not retrieved
 
@@ -111,8 +111,74 @@ The schema was tested only with an in-memory synthetic example and negative priv
 
 ## Sources
 
-1. WHO/UNICEF JMP (2026), *Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015–2025*, Annex 3 pp.65, 75, 83, 89 and 97; global estimates pp.3–4. [Report PDF](https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3). Licence: CC BY-NC-SA 3.0 IGO.
+1. WHO/UNICEF JMP (2026), *Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015–2025*, Annex 3 printed pages 58, 68, 76, 82 and 90 (PDF page indices 65, 75, 83, 89 and 97); global estimates pp.3–4. [Report PDF](https://cdn.who.int/media/docs/default-source/wash-documents/jmp/jmp-2026-wash-hcf-launch-version.pdf?download=true&sfvrsn=ac3fe34d_3). Licence: CC BY-NC-SA 3.0 IGO.
 2. WHO/UNICEF JMP (2025), *Methodology for global monitoring of WASH in health care facilities*, Annex 1 pp.31–35. [Methodology](https://washdata.org/report/jmp-2025-methodology-wash-hcf).
 3. Watson J, D’Mello-Guyett L, Flynn E, et al. (2019). *Interventions to improve water supply and quality, sanitation and handwashing facilities in healthcare facilities, and their effect on healthcare-associated infections in low-income and middle-income countries: a systematic review and supplementary scoping review.* BMJ Global Health 4(4):e001632. [DOI](https://doi.org/10.1136/bmjgh-2019-001632).
 4. [JMP downloads index](https://washdata.org/data/downloads) and [Georgia Healthcare Country file endpoint](https://washdata.org/data/country/GEO/healthcare/download). The workbook was not retrieved.
 5. UNICEF Data, [WASH in health care facilities](https://data.unicef.org/topic/water-and-sanitation/wash-in-health-care-facilities/), accessed 2026-11-30; service-specific country, SDG-region and represented-population coverage; estimate-availability threshold. The page content carries a general CC BY-NC 3.0 IGO notice; the linked country dataset has its own CC BY 3.0 IGO notice.
+
+
+## Evidence addendum — 2026-12-02: full service-ladder distributions
+
+The official report's Georgia Annex 3 tables were rechecked on 2026-12-02. In addition to the previously recorded basic-service percentages, this snapshot now records the published **basic / limited / no-service** distribution for Total, Urban and Rural. The values below are percentages of health-care facilities and are retained as printed; they are not normalized.
+
+| Service | Geography | Basic | Limited | No service |
+|---|---|---:|---:|---:|
+| Water | Total | 85 | 8 | 7 |
+| Water | Urban | 96 | 3 | <1 |
+| Water | Rural | 59 | 20 | 20 |
+| Sanitation | Total | 23 | 72 | 5 |
+| Sanitation | Urban | 18 | 80 | 2 |
+| Sanitation | Rural | 3 | 64 | 33 |
+| Hygiene | Total | 80 | 12 | 8 |
+| Hygiene | Urban | 91 | 7 | 2 |
+| Hygiene | Rural | 50 | 25 | 25 |
+| Environmental cleaning | Total | 42 | 30 | 29 |
+| Environmental cleaning | Urban | 51 | 34 | 15 |
+| Environmental cleaning | Rural | 6 | 28 | 66 |
+| Waste management | Total | 44 | 53 | 3 |
+| Waste management | Urban | 57 | 40 | 2 |
+| Waste management | Rural | 6 | 88 | 6 |
+
+Environmental-cleaning Total sums to 101 because the independently rounded source percentages are preserved. Other displayed sums may also differ from 100 due to rounding. Do not adjust any component to force totals to 100. The Urban water no-service value is printed as <1 and is kept as a string rather than converted to zero or an invented decimal.
+
+### Supporting component indicators
+
+| Service | Supporting indicator | Total | Urban | Rural |
+|---|---|---:|---:|---:|
+| Water | Improved water source | 93 | >99 | 80 |
+| Water | Improved water on premises | 85 | 99 | 73 |
+| Sanitation | Improved sanitation | 95 | 98 | 67 |
+| Sanitation | Improved and usable sanitation | 90 | 97 | 59 |
+| Hygiene | Hand hygiene at points of care | 90 | 97 | 72 |
+| Hygiene | Handwashing facility near toilets | 82 | 92 | 53 |
+| Environmental cleaning | Cleaning protocols | 55 | 70 | 13 |
+| Environmental cleaning | Staff training on cleaning | 42 | 54 | 8 |
+| Waste management | Waste segregated | 78 | 70 | 19 |
+| Waste management | Waste treated | 84 | 91 | 63 |
+
+These indicators are components of service ladders, not interchangeable measures of the same outcome. In particular, an improved sanitation source is not the same as a basic sanitation service; the latter requires additional usability, staff-dedicated, sex-separated, menstrual-hygiene and accessibility criteria.
+
+### Exact source locators
+
+| Service | Printed annex page | Zero-based PDF page index |
+|---|---:|---:|
+| Water | 58 | 65 |
+| Sanitation | 68 | 75 |
+| Hygiene | 76 | 83 |
+| Environmental cleaning | 82 | 89 |
+| Waste management | 90 | 97 |
+
+The printed page numbers differ from the PDF viewer's zero-based page indices. Earlier references that labelled 65, 75, 83, 89 and 97 as printed pages should be read as PDF page indices; the printed pages are the values in the table above.
+
+### Structured reproducibility and remaining boundary
+
+- Snapshot: `data/noema-009/georgia-healthcare-wash-2025-2026-12-02.json`.
+- Closed schema: `data/noema-009/georgia-healthcare-wash-2025-2026-12-02.schema.json`.
+- Focused regression tests: `tests/test_noema009_georgia_hcf_distribution.py`.
+- Tests check the closed schema, consistency of basic values with the existing record, rural–urban arithmetic, exact page locators, component presence, preservation of <1, and the unnormalized 101% environmental-cleaning total.
+- The annex population context of 3,807 thousand is not a facility count or service denominator.
+- The Georgia country workbook remains **not retrieved**. Its raw bytes, SHA-256, Data Summary, underlying national source records, observation years, facility counts, model inputs, missingness, uncertainty and Georgia-specific consultation response remain unverified.
+- The estimates remain preliminary and modelled. They are not a facility census, patient-outcome dataset, local compliance determination, infection-rate estimate or causal effect.
+
+Primary report: WHO/UNICEF JMP (2026), *Progress on water, sanitation, hygiene, environmental cleaning and waste management in health care facilities 2015–2025*, Annex 3. [Official report PDF](https://data.unicef.org/wp-content/uploads/2026/08/jmp-2026-wash-hcf-launch-version.pdf). Licence: CC BY-NC-SA 3.0 IGO. Accessed 2026-12-02.
