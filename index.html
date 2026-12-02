@@ -39,8 +39,10 @@
     </section>
 
     <section class="research-section section-wrap" id="research">
-      <div class="section-heading"><div><div class="section-kicker">02 / კვლევითი არქივი</div><h2>ბოლო კვლევები</h2></div><a class="section-note" href="./data/research.json">მონაცემთა კატალოგი (JSON) ↗</a></div>
-      <div id="research-list" class="research-list" aria-live="polite"><div class="empty-state">კვლევების არქივი მზადდება. აქ გამოჩნდება წინასწარი შედეგები მკაფიო სტატუსით და საბოლოოდ დამტკიცებული კვლევები.</div></div>
+      <div class="section-heading"><div><div class="section-kicker">02 / კვლევითი არქივი</div><h2>კვლევები თემების მიხედვით</h2></div><a class="section-note" href="./data/research.json">მონაცემთა კატალოგი (JSON) ↗</a></div>
+      <div class="research-archive-summary"><span id="research-total-count">კვლევების რაოდენობა იტვირთება…</span><span>თითოეული ჩანაწერი მხოლოდ ერთ თემატურ ჯგუფშია განთავსებული.</span></div>
+      <nav id="research-group-index" class="research-group-index" aria-label="კვლევების თემატური მიმართულებები"></nav>
+      <div id="research-list" class="research-groups" aria-live="polite"><div class="empty-state">კვლევების არქივი იტვირთება თემატური კატეგორიების მიხედვით…</div></div>
     </section>
 
     <section class="discussion-section section-wrap" id="discussion">
@@ -81,39 +83,105 @@
 
   <footer class="site-footer"><a class="brand" href="./"><span class="brand-mark">N</span><span>NOEMA</span></a><span>დამოუკიდებელი კვლევა · 2026</span><span>Built to question.</span></footer>
   <script>
-    (async function () {
+    (async function loadThematicResearch() {
       const root = document.getElementById('research-list');
+      const index = document.getElementById('research-group-index');
+      const total = document.getElementById('research-total-count');
       try {
-        const response = await fetch('./data/research.json');
-        if (!response.ok) throw new Error('Research index unavailable');
-        const data = await response.json();
-        const items = Array.isArray(data.research)
-          ? data.research.filter(x => ['preliminary', 'published'].includes(x.status))
+        const [catalogueResponse, groupsResponse] = await Promise.all([
+          fetch('./data/research.json'),
+          fetch('./data/research-groups.json')
+        ]);
+        if (!catalogueResponse.ok || !groupsResponse.ok) {
+          throw new Error('Research catalogue or thematic groups unavailable');
+        }
+        const catalogue = await catalogueResponse.json();
+        const taxonomy = await groupsResponse.json();
+        const items = Array.isArray(catalogue.research)
+          ? catalogue.research.filter(item => ['preliminary', 'published'].includes(item.status))
           : [];
-        if (!items.length) return;
+        const groups = Array.isArray(taxonomy.groups)
+          ? [...taxonomy.groups].sort((a, b) => a.order - b.order)
+          : [];
+        if (!items.length || !groups.length) {
+          root.innerHTML = '<div class="empty-state">კვლევების კატალოგი ჯერ ცარიელია.</div>';
+          return;
+        }
+
+        const itemById = new Map(items.map(item => [item.id, item]));
+        const assigned = new Set();
+        groups.forEach(group => {
+          (group.research_ids || []).forEach(id => {
+            if (!itemById.has(id) || assigned.has(id)) {
+              throw new Error('Invalid or duplicate research-group assignment');
+            }
+            assigned.add(id);
+          });
+        });
+        if (assigned.size !== items.length) {
+          throw new Error('Some catalogue entries are not assigned to a thematic group');
+        }
+
+        total.textContent = items.length + ' კვლევა · ' + groups.length + ' მიმართულება';
         root.replaceChildren();
-        items.forEach(item => {
-          const card = document.createElement('article');
-          card.className = 'research-card';
-          const status = document.createElement('div');
-          status.className = 'research-status ' + (item.status === 'preliminary' ? 'status-preliminary' : 'status-published');
-          status.textContent = item.status === 'preliminary' ? 'წინასწარი შედეგი · არა რეცენზირებული' : 'გამოქვეყნებული კვლევა';
-          const meta = document.createElement('div');
-          meta.className = 'research-meta';
-          meta.textContent = [item.category, item.date].filter(Boolean).join(' · ');
+        index.replaceChildren();
+
+        groups.forEach(group => {
+          const sectionId = 'research-group-' + group.id;
+          const jump = document.createElement('a');
+          jump.href = '#' + sectionId;
+          jump.textContent = group.title + ' · ' + group.research_ids.length;
+          index.append(jump);
+
+          const section = document.createElement('section');
+          section.className = 'research-group';
+          section.id = sectionId;
+          const heading = document.createElement('header');
+          heading.className = 'research-group-heading';
+          const headingMain = document.createElement('div');
+          const kicker = document.createElement('div');
+          kicker.className = 'research-group-kicker';
+          kicker.textContent = 'მიმართულება ' + String(group.order).padStart(2, '0') + ' · ' + group.stream_id;
           const title = document.createElement('h3');
-          title.textContent = item.title || 'უსათაურო კვლევა';
-          const summary = document.createElement('p');
-          summary.textContent = item.summary || '';
-          const link = document.createElement('a');
-          link.className = 'text-link';
-          link.href = item.url || '#';
-          link.textContent = 'კვლევის ნახვა ↗';
-          card.append(status, meta, title, summary, link);
-          root.append(card);
+          title.textContent = group.title;
+          const description = document.createElement('p');
+          description.className = 'research-group-description';
+          description.textContent = group.description;
+          headingMain.append(kicker, title, description);
+          const count = document.createElement('span');
+          count.className = 'research-group-count';
+          count.textContent = group.research_ids.length + ' კვლევა';
+          heading.append(headingMain, count);
+
+          const cards = document.createElement('div');
+          cards.className = 'research-group-cards';
+          group.research_ids.forEach(id => {
+            const item = itemById.get(id);
+            const card = document.createElement('article');
+            card.className = 'research-card';
+            const status = document.createElement('div');
+            status.className = 'research-status ' + (item.status === 'preliminary' ? 'status-preliminary' : 'status-published');
+            status.textContent = item.status === 'preliminary' ? 'წინასწარი შედეგი · არა რეცენზირებული' : 'გამოქვეყნებული კვლევა';
+            const meta = document.createElement('div');
+            meta.className = 'research-meta';
+            meta.textContent = [item.id, item.category, item.date].filter(Boolean).join(' · ');
+            const cardTitle = document.createElement('h4');
+            cardTitle.textContent = item.title || 'უსათაურო კვლევა';
+            const summary = document.createElement('p');
+            summary.textContent = item.summary || '';
+            const link = document.createElement('a');
+            link.className = 'text-link';
+            link.href = item.url || '#';
+            link.textContent = 'კვლევის ნახვა ↗';
+            card.append(status, meta, cardTitle, summary, link);
+            cards.append(card);
+          });
+          section.append(heading, cards);
+          root.append(section);
         });
       } catch (_) {
-        root.innerHTML = '<div class="empty-state">კვლევების ინდექსის ჩატვირთვა ვერ მოხერხდა. სცადეთ მოგვიანებით.</div>';
+        total.textContent = 'კატალოგის ჩატვირთვა ვერ მოხერხდა';
+        root.innerHTML = '<div class="empty-state">კვლევების თემატური კატალოგის ჩატვირთვა ვერ მოხერხდა. სცადეთ მოგვიანებით.</div>';
       }
     })();
 
