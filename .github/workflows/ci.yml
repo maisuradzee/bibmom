@@ -53,6 +53,9 @@ jobs:
           test -f tests/test_noema009_hcf_service_coverage.py
           test -f tests/test_run135_status_sync.py
           test -f research/preprints/NOEMA-2026-079-georgia-healthcare-facility-wash-2025.md
+          test -f data/noema-009/georgia-healthcare-wash-2025-2026-12-02.json
+          test -f data/noema-009/georgia-healthcare-wash-2025-2026-12-02.schema.json
+          test -f tests/test_noema009_georgia_hcf_distribution.py
           test -f docs/run-audits/2026-11-30-run-135.md
           test -f docs/run-audits/2026-11-30-run-136.md
           test -f tests/test_run136_status_sync.py
