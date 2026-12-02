@@ -29,6 +29,32 @@ class BuildSiteTests(unittest.TestCase):
             json.dumps({"project": "NOEMA", "schema_version": 2, "research": items}),
             encoding="utf-8",
         )
+        # Keep the isolated fixture self-contained while exercising the builder's
+        # production rule that each catalogue record belongs to exactly one stream.
+        (self.root / "data" / "research-portfolio.json").write_text(
+            json.dumps({
+                "project": "NOEMA",
+                "schema_version": 1,
+                "streams": [{"id": "NOEMA-2026-005"}],
+            }),
+            encoding="utf-8",
+        )
+        (self.root / "data" / "research-groups.json").write_text(
+            json.dumps({
+                "project": "NOEMA",
+                "schema_version": 1,
+                "updated_at": "2026-12-02",
+                "groups": [{
+                    "id": "test-fixture",
+                    "order": 1,
+                    "stream_id": "NOEMA-2026-005",
+                    "title": "სატესტო ჯგუფი",
+                    "description": "სატესტო კვლევების იზოლირებული თემატური ჯგუფი.",
+                    "research_ids": [item["id"] for item in items],
+                }],
+            }),
+            encoding="utf-8",
+        )
 
     def published_item(self, file_name: str = "sample-study.md") -> dict[str, str]:
         return {
