@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOEMA thematic research groups",
+  "type": "object",
+  "required": [
+    "project",
+    "schema_version",
+    "updated_at",
+    "groups"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "const": "NOEMA"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "order",
+          "stream_id",
+          "title",
+          "description",
+          "research_ids"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stream_id": {
+            "type": "string",
+            "pattern": "^NOEMA-(?:2026-[0-9]{3}|INFRA-[0-9]{3})$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20
+          },
+          "research_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^NOEMA-[0-9]{4}-[0-9]{3}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

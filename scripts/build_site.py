@@ -166,6 +166,61 @@ def load_public_items(root: Path) -> list[dict[str, str]]:
     return output
 
 
+def load_research_groups(root: Path, catalogue_ids: set[str]) -> dict:
+    """Load a complete, non-overlapping mapping from catalogue IDs to streams."""
+    groups_path = root / "data" / "research-groups.json"
+    portfolio_path = root / "data" / "research-portfolio.json"
+    if not groups_path.is_file() or not portfolio_path.is_file():
+        raise ValueError("research-groups.json and research-portfolio.json are required")
+
+    data = json.loads(groups_path.read_text(encoding="utf-8"))
+    portfolio = json.loads(portfolio_path.read_text(encoding="utf-8"))
+    if data.get("project") != "NOEMA" or data.get("schema_version") != 1:
+        raise ValueError("research-groups.json has an unsupported project/schema version")
+    groups = data.get("groups")
+    streams = portfolio.get("streams")
+    if not isinstance(groups, list) or not groups:
+        raise ValueError("research-groups.json: groups must be a non-empty array")
+    if not isinstance(streams, list):
+        raise ValueError("research-portfolio.json: streams must be an array")
+
+    stream_ids = {stream.get("id") for stream in streams if isinstance(stream, dict)}
+    seen_groups: set[str] = set()
+    seen_streams: set[str] = set()
+    assigned_ids: set[str] = set()
+    for group in groups:
+        if not isinstance(group, dict):
+            raise ValueError("research-groups.json: every group must be an object")
+        for field in ("id", "title", "description", "stream_id"):
+            if not isinstance(group.get(field), str) or not group[field].strip():
+                raise ValueError(f"research-groups.json: missing non-empty field {field!r}")
+        if group["id"] in seen_groups:
+            raise ValueError(f"research-groups.json: duplicate group id {group['id']!r}")
+        if group["stream_id"] not in stream_ids or group["stream_id"] in seen_streams:
+            raise ValueError(f"{group['id']}: stream_id must map to one unique portfolio stream")
+        if not isinstance(group.get("order"), int) or group["order"] < 1:
+            raise ValueError(f"{group['id']}: order must be a positive integer")
+        ids = group.get("research_ids")
+        if not isinstance(ids, list) or not ids:
+            raise ValueError(f"{group['id']}: research_ids must be a non-empty array")
+        seen_groups.add(group["id"])
+        seen_streams.add(group["stream_id"])
+        for research_id in ids:
+            if not isinstance(research_id, str) or research_id not in catalogue_ids:
+                raise ValueError(f"{group['id']}: unknown catalogue id {research_id!r}")
+            if research_id in assigned_ids:
+                raise ValueError(f"{research_id}: assigned to more than one thematic group")
+            assigned_ids.add(research_id)
+
+    if seen_streams != stream_ids:
+        raise ValueError("Every portfolio stream must have exactly one thematic research group")
+    if assigned_ids != catalogue_ids:
+        missing = sorted(catalogue_ids - assigned_ids)
+        unknown = sorted(assigned_ids - catalogue_ids)
+        raise ValueError(f"Thematic groups must cover the catalogue exactly once; missing={missing}, unknown={unknown}")
+    return data
+
+
 def build_site(root: Path, output: Path) -> dict[str, int]:
     root = root.resolve()
     output = output.resolve()
@@ -173,6 +228,7 @@ def build_site(root: Path, output: Path) -> dict[str, int]:
         raise ValueError("output directory must not replace or contain the source repository")
 
     items = load_public_items(root)
+    groups_data = load_research_groups(root, {item["id"] for item in items})
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)
@@ -198,6 +254,10 @@ def build_site(root: Path, output: Path) -> dict[str, int]:
     schema_path = root / "data" / "research.schema.json"
     if schema_path.is_file():
         shutil.copy2(schema_path, output / "data" / "research.schema.json")
+    shutil.copy2(root / "data" / "research-groups.json", output / "data" / "research-groups.json")
+    groups_schema_path = root / "data" / "research-groups.schema.json"
+    if groups_schema_path.is_file():
+        shutil.copy2(groups_schema_path, output / "data" / "research-groups.schema.json")
 
     for item in items:
         url = item["url"]
