@@ -47,6 +47,9 @@ jobs:
           test -f requirements-site.txt
           test -f requirements-test.txt
           test -f data/research.json
+          test -f data/research-groups.json
+          test -f data/research-groups.schema.json
+          test -f tests/test_research_groups.py
           test -f data/noema-009/jmp-hcf-2026-coverage-2026-11-30.json
           test -f data/noema-009/jmp-hcf-2026-coverage-2026-11-30.schema.json
           test -f scripts/reproduce_noema009_hcf_coverage.py
@@ -978,12 +981,15 @@ jobs:
         run: python scripts/short_sequence_bias_simulation.py --trials 2000
       - name: Validate Georgia 11-basin MHRM status reconciliation
         run: python -m unittest discover -s tests -p 'test_noema007_georgia_mhrm_status_reconciliation.py' -v
+      - name: Validate complete NOEMA research taxonomy
+        run: python -m unittest discover -s tests -p 'test_research_groups.py' -v
       - name: Build public site and verify publication boundary
         run: |
           python scripts/build_site.py --output "$RUNNER_TEMP/noema-site"
           test -f "$RUNNER_TEMP/noema-site/index.html"
           test -f "$RUNNER_TEMP/noema-site/assets/articles.css"
           test -f "$RUNNER_TEMP/noema-site/data/research.json"
+          test -f "$RUNNER_TEMP/noema-site/data/research-groups.json"
           test ! -d "$RUNNER_TEMP/noema-site/research/drafts"
           test ! -d "$RUNNER_TEMP/noema-site/research/published"
       - name: Verify pinned SignBase 2.0 audit snapshot
