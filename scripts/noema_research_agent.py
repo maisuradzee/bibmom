@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKER = "<!-- NOEMA_RESEARCH_INTAKE_V1 -->"
+MARKER = "NOEMA Research Intake Form v1"
 MODEL_DEFAULT = "gpt-6.2-astra"
 MAX_FIELD_CHARS = 24_000
 
