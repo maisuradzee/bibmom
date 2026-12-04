@@ -1,0 +1,171 @@
+name: NOEMA research topic intake
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: noema-research-intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  research-intake:
+    if: |
+      github.event.issue.pull_request == null &&
+      (
+        (github.event_name == 'issues' && contains(github.event.issue.body, '<!-- NOEMA_RESEARCH_INTAKE_V1 -->')) ||
+        (github.event_name == 'issue_comment' &&
+          github.event.comment.body == '/noema-run' &&
+          github.event.comment.user.login == github.repository_owner)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Check whether the OpenAI API secret is configured
+        id: api-key
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Explain one-time API key setup
+        if: steps.api-key.outputs.available == 'false'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- NOEMA_OPENAI_SETUP_REQUIRED -->';
+            const body = marker + [
+              '### NOEMA-ს გაშვება დაბლოკილია — საჭიროა API გასაღები',
+              '',
+              'კვლევის ფორმა მიღებულია, მაგრამ AI-კვლევის დასაწყებად რეპოზიტორიაში ჯერ არ არის დამატებული OPENAI_API_KEY.',
+              '',
+              'ერთჯერადი კონფიგურაცია:',
+              '1. გახსენი Settings → Secrets and variables → Actions.',
+              '2. აირჩიე New repository secret.',
+              '3. Name: OPENAI_API_KEY; Secret: შენი OpenAI API key.',
+              '4. შეინახე გასაღები საიდუმლოდ — არ ჩაწერო Issue-ში ან კოდში.',
+              '',
+              'შემდეგ ამ Issue-ზე დაწერე ზუსტად /noema-run და კვლევა თავიდან გაეშვება.',
+              'API გასაღები workflow-ის კომენტარში ან არტეფაქტში არ გამოჩნდება.'
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.rest.issues.listComments({ owner, repo, issue_number, per_page: 100 });
+            const prior = comments.data.find(c => c.body && c.body.includes(marker));
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Set up Python
+        if: steps.api-key.outputs.available == 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Generate evidence-led research dossier
+        if: steps.api-key.outputs.available == 'true'
+        id: generate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.NOEMA_OPENAI_MODEL }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/noema_research_agent.py
+
+      - name: Propose the dossier as a draft pull request
+        if: steps.api-key.outputs.available == 'true'
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          base: main
+          branch: noema/research-intake-${{ github.event.issue.number }}
+          delete-branch: false
+          commit-message: NOEMA-create-initial-dossier-issue-${{ github.event.issue.number }}
+          title: NOEMA research dossier - issue #${{ github.event.issue.number }}
+          body: |
+            ## Automated research intake
+
+            This draft was generated from issue #${{ github.event.issue.number }} using the NOEMA research intake workflow and OpenAI web search.
+
+            - This is an AI-assisted initial research dossier.
+            - Human review of source quality, scope, methodology and evidence labels is required.
+            - It is not peer-reviewed and is not a public catalogue entry.
+            - data/research.json, publication statuses and the public site are unchanged.
+
+            Source request: ${{ github.event.issue.html_url }}
+          draft: true
+
+      - name: Report the research result on the source issue
+        if: steps.api-key.outputs.available == 'true' && success()
+        uses: actions/github-script@v7
+        env:
+          PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
+        with:
+          script: |
+            const marker = '<!-- NOEMA_RESEARCH_STATUS -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const branch = 'noema/research-intake-' + issue_number;
+            const prs = await github.rest.pulls.list({ owner, repo, state: 'open', head: owner + ':' + branch, base: 'main' });
+            const prUrl = (prs.data[0] && prs.data[0].html_url) || process.env.PR_URL || '';
+            const body = marker + [
+              '### NOEMA-მ საწყისი კვლევითი დოსიე მოამზადა',
+              '',
+              prUrl ? 'Draft PR: ' + prUrl : 'დოსიეს PR-ის ბმული ჯერ ვერ დადასტურდა — შეამოწმე Actions-ის ბოლო გაშვება.',
+              '',
+              'დოსიე მომზადებულია შენ მიერ მითითებული თემის, საკვლევი კითხვისა და მიმართულების მიხედვით; გამოყენებულია web search.',
+              '',
+              'აუცილებელია წყაროების, თარიღების, მეთოდის, გაურკვევლობებისა და მტკიცებულების ეტიკეტების შემოწმება. AI-ის დრაფტი ავტომატურად არ ემატება საჯარო კვლევების კატალოგს.',
+              '',
+              'ხელახლა გასაშვებად ან მიმართულების შესაცვლელად განაახლე Issue-ის ველები და შეინახე, ან დაწერე /noema-run.'
+            ].join('\n');
+            const comments = await github.rest.issues.listComments({ owner, repo, issue_number, per_page: 100 });
+            const prior = comments.data.find(c => c.body && c.body.includes(marker));
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Report a generation failure
+        if: failure() && steps.api-key.outputs.available == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- NOEMA_RESEARCH_FAILURE -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const body = marker + [
+              '### NOEMA-ს კვლევის გაშვება ვერ დასრულდა',
+              '',
+              'შედეგი არ გამოქვეყნებულა. ნახე ამ workflow-ის ბოლო გაშვების Logs, სადაც მითითებულია შეფერხების მიზეზი.',
+              'შეცდომის გამოსწორების შემდეგ დაწერე /noema-run, რომ იგივე საკვლევი დავალება თავიდან გაეშვას.'
+            ].join('\n');
+            const comments = await github.rest.issues.listComments({ owner, repo, issue_number, per_page: 100 });
+            const prior = comments.data.find(c => c.body && c.body.includes(marker));
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
