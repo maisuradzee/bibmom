@@ -20,7 +20,7 @@ jobs:
     if: |
       github.event.issue.pull_request == null &&
       (
-        (github.event_name == 'issues' && contains(github.event.issue.body, 'NOEMA Research Intake Form v1')) ||
+        (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && contains(github.event.issue.body, 'NOEMA Research Intake Form v1')) ||
         (github.event_name == 'issue_comment' &&
           github.event.comment.body == '/noema-run' &&
           github.event.comment.user.login == github.repository_owner)
