@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        <!-- NOEMA_RESEARCH_INTAKE_V1 -->
+        **NOEMA Research Intake Form v1**
         შეავსე ქვემოთ მოცემული სამი სავალდებულო ველი. დანარჩენი ველები დაგვეხმარება კვლევის ფარგლებისა და შედეგის სიზუსტის განსაზღვრაში.
   - type: textarea
     id: topic
