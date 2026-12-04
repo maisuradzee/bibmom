@@ -1,0 +1,80 @@
+name: NOEMA — ახალი საკვლევი თემა
+description: დაამატე თემა, ზუსტი კითხვა და კვლევის მიმართულება. GitHub ავტომატურად გაუშვებს NOEMA-ს საწყის AI-კვლევას.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <!-- NOEMA_RESEARCH_INTAKE_V1 -->
+        შეავსე ქვემოთ მოცემული სამი სავალდებულო ველი. დანარჩენი ველები დაგვეხმარება კვლევის ფარგლებისა და შედეგის სიზუსტის განსაზღვრაში.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Research topic
+      description: რა საკითხი უნდა გამოიკვლიოს NOEMA-მ? დაწერე მოკლე და კონკრეტული სათაური.
+      placeholder: მაგალითად — საქართველოში მიწისქვეშა წყლების ხარისხის გრძელვადიანი ცვლილებები
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Main research question
+      description: რომელ კონკრეტულ კითხვას უნდა გასცეს კვლევამ პასუხი?
+      placeholder: რა შეიცვალა, სად, რა პერიოდში და რა მტკიცებულებით შეიძლება ამის დადგენა?
+    validations:
+      required: true
+  - type: textarea
+    id: direction
+    attributes:
+      label: Desired direction
+      description: მიუთითე ზუსტი მიმართულება — რაზე გაამახვილოს ყურადღება, რა შეადაროს ან რა შესაძლებლობა მოძებნოს.
+      placeholder: შეადარე ოფიციალური მონაცემები და სამეცნიერო კვლევები; გამოყავი მიზეზები, რისკები და პრაქტიკული გადაწყვეტილებები.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and boundaries
+      description: გეოგრაფია, პერიოდი, ჯგუფი, ტექნოლოგია ან სხვა მნიშვნელოვანი ფარგლები.
+      placeholder: საქართველო; 2015–2026; მხოლოდ საჯარო და ოფიციალური წყაროები.
+    validations:
+      required: false
+  - type: dropdown
+    id: output
+    attributes:
+      label: Expected research output
+      description: აირჩიე სასურველი ძირითადი შედეგი.
+      options:
+        - Evidence map and literature review
+        - Comparative analysis
+        - Technical feasibility and prototype direction
+        - Policy, law and regulation analysis
+        - Data analysis and reproducible experiment
+        - Innovation opportunities and solution roadmap
+        - Comprehensive research dossier
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source preferences
+      description: კონკრეტული ორგანიზაციები, მონაცემთა ბაზები, ოფიციალური წყაროები ან სამეცნიერო ჟურნალები.
+      placeholder: პირველადი წყაროები, რეცენზირებული კვლევები, ოფიციალური მონაცემთა ბაზები.
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and exclusions
+      description: რა არ უნდა გამოიყენოს ან რა დასკვნა არ უნდა გამოიტანოს სისტემამ?
+      placeholder: არ გამოიყენოს დაუდასტურებელი მონაცემები; არ შეიტანოს პერსონალური ინფორმაცია.
+    validations:
+      required: false
+  - type: textarea
+    id: success
+    attributes:
+      label: What a useful answer must establish
+      description: რა უნდა იყოს მიღწეული, რომ კვლევა შენთვის სასარგებლო იყოს?
+      placeholder: წყაროებით გამყარებული დასკვნები, გაურკვევლობები და შემდეგი შემოწმების ნაბიჯები.
+    validations:
+      required: false
