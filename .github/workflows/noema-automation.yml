@@ -17,6 +17,7 @@ on:
       - 'scripts/noema_automation_cycle.py'
       - 'requirements-site.txt'
       - 'requirements-test.txt'
+      - '.github/workflows/noema-automation.yml'
 
 concurrency:
   group: noema-scheduled-automation
