@@ -1,5 +1,6 @@
 name: NOEMA — ახალი საკვლევი თემა
 description: დაამატე თემა, ზუსტი კითხვა და კვლევის მიმართულება. GitHub ავტომატურად გაუშვებს NOEMA-ს საწყის AI-კვლევას.
+title: "[NOEMA Research] "
 labels: ["enhancement"]
 body:
   - type: markdown
