@@ -111,6 +111,11 @@ def call_responses_api(api_key: str, model: str, prompt: str) -> dict[str, Any]:
                 return data
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:2500]
+            if exc.code == 429 and ("credit_balance_exhausted" in detail or "insufficient_quota" in detail):
+                raise RuntimeError(
+                    "OPENAI_API_CREDITS_EXHAUSTED: OpenAI API reports that the account has no credits remaining. "
+                    "Add API credits at https://platform.openai.com/settings/organization/billing/ before rerunning."
+                ) from exc
             last_error = RuntimeError(f"OpenAI API HTTP {exc.code}: {detail}")
             if exc.code not in {408, 409, 429, 500, 502, 503, 504}:
                 raise last_error from exc
@@ -310,5 +315,11 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except Exception as exc:
-        print(f"NOEMA research intake failed: {exc}", file=sys.stderr)
+        message = str(exc)
+        failure_code = "insufficient_quota" if "OPENAI_API_CREDITS_EXHAUSTED" in message else "research_failed"
+        output_file = os.environ.get("GITHUB_OUTPUT")
+        if output_file:
+            with open(output_file, "a", encoding="utf-8") as stream:
+                stream.write(f"failure_code={failure_code}\\n")
+        print(f"NOEMA research intake failed: {message}", file=sys.stderr)
         raise SystemExit(1)
