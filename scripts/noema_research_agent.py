@@ -320,6 +320,6 @@ if __name__ == "__main__":
         output_file = os.environ.get("GITHUB_OUTPUT")
         if output_file:
             with open(output_file, "a", encoding="utf-8") as stream:
-                stream.write(f"failure_code={failure_code}\\n")
+                stream.write(f"failure_code={failure_code}\n")
         print(f"NOEMA research intake failed: {message}", file=sys.stderr)
         raise SystemExit(1)
