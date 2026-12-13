@@ -1,0 +1,121 @@
+name: NOEMA autonomous portfolio cycle
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/noema_portfolio_cycle.py'
+      - '.github/workflows/noema-portfolio-cycle.yml'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: noema-autonomous-portfolio-cycle
+  cancel-in-progress: false
+
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout NOEMA main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Scan linked repositories and run optional AI research
+        id: scan
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NOEMA_OPENAI_MODEL: ${{ vars.NOEMA_OPENAI_MODEL }}
+        run: python scripts/noema_portfolio_cycle.py
+
+      - name: Upload portfolio evidence snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noema-portfolio-${{ github.run_id }}
+          path: |
+            research/portfolio/latest.md
+            research/portfolio/latest.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Propose AI research as a draft pull request
+        if: steps.scan.outputs.ai_research_enabled == 'true'
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          base: main
+          branch: noema/autonomous-portfolio-report
+          delete-branch: false
+          commit-message: NOEMA update autonomous portfolio research report
+          title: NOEMA autonomous portfolio research update
+          body: |
+            ## Automated NOEMA portfolio research
+
+            This draft was generated from public GitHub repository metadata, README files,
+            recent commits and open issue titles, with AI-assisted web research.
+
+            - Linked project repositories were read-only during this run.
+            - No project code, database, credentials, deployment or publication status was changed.
+            - Source quality, methodology, priorities and proposed actions require human review.
+            - This report is not peer-reviewed or an approval to deploy.
+
+            The latest snapshot is maintained at `research/portfolio/latest.md`.
+          draft: true
+
+      - name: Update the master portfolio issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          AI_STATUS: ${{ steps.scan.outputs.ai_research_status || 'scan_failed' }}
+          PROJECT_COUNT: ${{ steps.scan.outputs.project_count || '0' }}
+          AI_PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
+        with:
+          script: |
+            const marker = '<!-- NOEMA_PORTFOLIO_CYCLE_STATUS -->';
+            const { owner, repo } = context.repo;
+            const issue_number = 601;
+            const comments = await github.rest.issues.listComments({ owner, repo, issue_number, per_page: 100 });
+            const aiStatus = process.env.AI_STATUS;
+            const prLine = process.env.AI_PR_URL
+              ? '\n\nAI research draft PR: ' + process.env.AI_PR_URL
+              : '';
+            let explanation = '';
+            if (aiStatus === 'blocked_missing_secret') {
+              explanation = '\n\nAI research is blocked because repository secret `OPENAI_API_KEY` is missing. Add it under Settings → Secrets and variables → Actions. Do not post the key in an issue or commit.';
+            } else if (aiStatus === 'failed') {
+              explanation = '\n\nThe repository snapshot ran, but AI research failed. See the latest Actions run logs for the API error.';
+            } else if (aiStatus === 'completed') {
+              explanation = '\n\nAI-assisted research completed and was prepared for human review; it was not published.';
+            } else {
+              explanation = '\n\nThe portfolio scan did not complete; inspect the latest Actions run.';
+            }
+            const body = marker + [
+              '### NOEMA autonomous portfolio cycle',
+              '',
+              'Latest cycle attempted a read-only scan of ' + process.env.PROJECT_COUNT + ' linked repositories.',
+              'AI research status: **' + aiStatus + '**.',
+              'Project repositories, production deployments and public research publication were not changed.',
+              explanation,
+              prLine
+            ].join('\n');
+            const prior = comments.data.find(c => c.body && c.body.includes(marker));
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
