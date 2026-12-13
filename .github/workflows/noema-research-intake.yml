@@ -151,16 +151,28 @@ jobs:
       - name: Report a generation failure
         if: failure() && steps.api-key.outputs.available == 'true'
         uses: actions/github-script@v7
+        env:
+          FAILURE_CODE: ${{ steps.generate.outputs.failure_code || 'research_failed' }}
         with:
           script: |
             const marker = '<!-- NOEMA_RESEARCH_FAILURE -->';
             const { owner, repo } = context.repo;
             const issue_number = context.issue.number;
+            const quotaBlocked = process.env.FAILURE_CODE === 'insufficient_quota';
+            const details = quotaBlocked
+              ? [
+                  'შეფერხების მიზეზი: OpenAI API ანგარიშზე კრედიტი აღარ არის დარჩენილი (insufficient_quota).',
+                  'შეავსე API ბალანსი: https://platform.openai.com/settings/organization/billing/',
+                  'შემდეგ ამ Issue-ზე დაწერე /noema-run.'
+                ]
+              : [
+                  'შედეგი არ გამოქვეყნებულა. ნახე ამ workflow-ის ბოლო გაშვების Logs, სადაც მითითებულია შეფერხების მიზეზი.',
+                  'შეცდომის გამოსწორების შემდეგ დაწერე /noema-run, რომ იგივე საკვლევი დავალება თავიდან გაეშვას.'
+                ];
             const body = marker + [
               '### NOEMA-ს კვლევის გაშვება ვერ დასრულდა',
               '',
-              'შედეგი არ გამოქვეყნებულა. ნახე ამ workflow-ის ბოლო გაშვების Logs, სადაც მითითებულია შეფერხების მიზეზი.',
-              'შეცდომის გამოსწორების შემდეგ დაწერე /noema-run, რომ იგივე საკვლევი დავალება თავიდან გაეშვას.'
+              ...details
             ].join('\n');
             const comments = await github.rest.issues.listComments({ owner, repo, issue_number, per_page: 100 });
             const prior = comments.data.find(c => c.body && c.body.includes(marker));
