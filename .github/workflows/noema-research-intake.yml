@@ -173,7 +173,7 @@ jobs:
               '### NOEMA-ს კვლევის გაშვება ვერ დასრულდა',
               '',
               ...details
-            ].join('\\n');
+            ].join('\n');
             const comments = await github.rest.issues.listComments({ owner, repo, issue_number, per_page: 100 });
             const prior = comments.data.find(c => c.body && c.body.includes(marker));
             if (prior) {
